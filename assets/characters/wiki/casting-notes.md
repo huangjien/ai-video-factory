@@ -21,7 +21,7 @@
 | --- | --- | --- | --- |
 | 安东尼·洛克沃尔 | 肥皂商，炭黑三件套西装 | [older_man_01__magnate · manga/v2](../older_man_01/refs/manga/v2.jpg) | 底子是库里的老年男性 01（灰白长须、矮壮）✓，只换行头 —— 同一个人，煤铁商的身份靠衣着读出来 ✓ |
 | 理查德 | 儿子，浅灰三件套西装、乌木手杖 | [young_man_01 · manga/v1](../young_man_01/refs/manga/v1.jpg) | 新建的青年男性素材：瘦高、拘谨 ✓ 与老一辈的矮壮形成对照 ✓ |
-| 兰特里小姐 | 牧师之女，浅灰蓝高领长裙、系带帽 | [young_woman_01__church_dress · manga/v2](../young_woman_01/refs/manga/v2.jpg) | 底子是低辫的青年女性 01，换成教堂裙装 ✓ —— 与琼西/艾玛共用同一张脸 ✓ |
+| 兰特里小姐 | 牧师之女，象牙白蕾丝高领裙、深蓝丝绒斗篷、缀带宽檐帽、山羊皮手套 | [young_woman_01__church_dress · manga/v3](../young_woman_01/refs/manga/v3.jpg) | 底子是低辫的青年女性 01 ✓ 同一个人 ✓。v2（素净浅灰蓝裙+毛线披肩）读出来是家里主妇，**没有门第的气** ✗ → v3 把服装、姿态与道具都换掉：细蕾丝与丝绒、端正挺拔的站姿、珍珠项链与宽檐帽 —— 门第要靠衣服与气度读出来 ✓ |
 | 艾伦姑妈 | 叔叔的妹妹，墨黑丝绒裙、暗红围巾 | [older_woman_01 · manga/v1](../older_woman_01/refs/manga/v1.jpg) | 新建的中年女性素材：精明、挺直 ✓ 与两位年轻人的柔和形成对比 ✓ |
 | 凯利 | 舞台工，软呢帽、深褐外套 | [stagehand_01 · manga/v1](../stagehand_01/refs/manga/v1.jpg) | 新建：那双手必须是红的 ✓ —— 原文的红手是他的标记 ✓ |
 | 老派邻居 | 俱乐部绅士，黑晚礼服、白手套 | [gentleman_01 · manga/v1](../gentleman_01/refs/manga/v1.jpg) | 新建：鹰钩鼻、挺拔 ✓ 只在第 2 场露一次侧脸 ✓ |

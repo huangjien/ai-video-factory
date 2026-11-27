@@ -18,13 +18,27 @@ anchors:
     basis: inferred
 variants:
   - id: young_woman_01__church_dress
-    label: 教堂的浅色裙装
+    label: 门第人家的教堂裙装
     period: 1908 年纽约
     anchors:
       costume:
-        value: 淡灰蓝高领长裙、白色立领、浅色系带帽、灰色毛线披肩
+        value: 象牙白高领连衣裙，胸前与袖口缀细蕾丝，裙身垂坠丝绸光泽，腰间一条深蓝绸缎带；肩上深蓝丝绒短斗篷
         basis: inferred
-        note: 弗吉尼亚是牧师的女儿，服装比病榻上的睡裙端庄；同一个人，换一身行头
+        note: 弗吉尼亚是牧师的女儿，出行有车、有包厢戏票 —— 服装要读出的是门第与体面，不是清贫
+      silhouette:
+        value: 二十多岁，身形纤细但姿态端正挺拔，肩线平直，下巴微收，手交叠在身前
+        basis: inferred
+        note: 同一个人，但气度是另一种：被教养出来的站姿
+      hair:
+        value: 深栗色中分，鬓发梳得一丝不乱，发盘成髻，插一支珍珠发簪
+        basis: inferred
+      props:
+        value:
+          - 一顶缀丝带的宽檐帽
+          - 一串珍珠项链
+          - 一双小山羊皮手套
+        basis: inferred
+        note: 这三样是门第的标记，也是画面里的身份线索
 references:
   - style: manga
     version: v1
@@ -34,3 +48,7 @@ references:
     version: v2
     status: candidate
     file: refs/manga/v2.jpg
+  - style: manga
+    version: v3
+    status: candidate
+    file: refs/manga/v3.jpg

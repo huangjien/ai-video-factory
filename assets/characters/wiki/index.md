@@ -88,9 +88,10 @@
 - 二十多岁，身形纤细，肩窄
 - 深栗色中分，后背垂一条低辫
 - 米白长袖长睡裙、灰蓝色针织披肩、灰褐色软拖鞋
-- 外观变体 `young_woman_01__church_dress` · 教堂的浅色裙装
+- 外观变体 `young_woman_01__church_dress` · 门第人家的教堂裙装
 - [manga/v1](../young_woman_01/refs/manga/v1.png) · candidate
 - [manga/v2](../young_woman_01/refs/manga/v2.jpg) · candidate
+- [manga/v3](../young_woman_01/refs/manga/v3.jpg) · candidate
 
 ## 青年女性 02（高髻）
 

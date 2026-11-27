@@ -1,0 +1,29 @@
+schema: character-profile/1
+id: gentleman_01
+name: 绅士 01（鹰钩鼻）
+identity:
+  era_region: 20 世纪初的纽约
+anchors:
+  face_shape:
+    value: 窄长脸，鹰钩鼻高而弯，上唇薄，颧骨突出
+    basis: inferred
+  silhouette:
+    value: 五十多岁，身形瘦高挺拔，肩线平直，站姿僵硬
+    basis: inferred
+  hair:
+    value: 花白短发梳得一丝不苟，发际线高
+    basis: inferred
+  costume:
+    value: 黑色晚礼服礼服外套、白浆硬领、灰白马甲、丝质领结
+    basis: inferred
+  props:
+    value:
+      - 一根乌木手杖
+      - 白手套
+    basis: inferred
+variants: []
+references:
+  - style: manga
+    version: v1
+    status: candidate
+    file: refs/manga/v1.jpg

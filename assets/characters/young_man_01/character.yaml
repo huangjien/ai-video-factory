@@ -1,0 +1,29 @@
+schema: character-profile/1
+id: young_man_01
+name: 青年男性 01（细高个）
+identity:
+  era_region: 20 世纪初的纽约格林威治村
+anchors:
+  face_shape:
+    value: 窄长脸，下颌线清晰，眉骨略高，眼神专注少言
+    basis: inferred
+  silhouette:
+    value: 二十五六岁，身形瘦高，肩线平直，站姿略显拘谨
+    basis: inferred
+  hair:
+    value: 深栗色短发向后梳，额前自然垂一绺
+    basis: inferred
+  costume:
+    value: 浅灰三件套西装、同色马甲、浆硬白衬衫领、深色领带
+    basis: inferred
+  props:
+    value:
+      - 一根乌木手杖
+      - 塞在内袋的旧怀表
+    basis: inferred
+variants: []
+references:
+  - style: manga
+    version: v1
+    status: candidate
+    file: refs/manga/v1.jpg

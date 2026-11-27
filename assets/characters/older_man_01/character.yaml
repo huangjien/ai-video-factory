@@ -16,9 +16,26 @@ anchors:
   costume:
     value: 棕色灯芯绒工作外套、褪色赭黄马甲、炭灰长裤、旧棕色系带靴
     basis: inferred
-variants: []
+variants:
+  - id: older_man_01__magnate
+    label: 煤铁富商
+    period: 1908 年纽约
+    anchors:
+      costume:
+        value: 炭黑呢料三件套西装、深灰马甲、浆硬白衬衫立领、黑领带
+        basis: inferred
+        note: 故事里的洛克沃尔靠煤铁生意起家，这一身要读出财富；同一个人，换一身行头
+      props:
+        value:
+          - 金链怀表
+          - 乌木手杖
+        basis: inferred
 references:
   - style: manga
     version: v1
     status: candidate
     file: refs/manga/v1.png
+  - style: manga
+    version: v2
+    status: candidate
+    file: refs/manga/v2.jpg

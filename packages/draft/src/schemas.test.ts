@@ -265,6 +265,31 @@ describe("articleToStoryboardYaml (VDSL sync)", () => {
     expect(parsed["style"]).toMatchObject({ theme: "paper-light" });
   });
 
+  it("carries a scene's character citations into the storyboard yaml", () => {
+    // CS-12: the image brief reads the scene's characters and splices their
+    // bible anchors in. A citation that stops at the article never reaches
+    // the frame, and the person changes face from scene to scene.
+    const yaml = articleToStoryboardYaml({
+      ...fixture,
+      scenes: [
+        {
+          ...fixture.scenes[0]!,
+          characters: [{ id: "older_man_01__magnate" }, { id: "young_man_01" }],
+        },
+        fixture.scenes[1]!,
+      ],
+    });
+    const parsed = parseYaml(yaml) as {
+      scenes: { characters?: { id: string }[] }[];
+    };
+    expect(parsed.scenes[0]?.characters).toEqual([
+      { id: "older_man_01__magnate" },
+      { id: "young_man_01" },
+    ]);
+    // A scene without a cast carries no key at all.
+    expect(parsed.scenes[1]?.characters).toBeUndefined();
+  });
+
   it("format vertical flips the frame dims to 1080x1920", () => {
     const yaml = articleToStoryboardYaml({
       ...fixture,

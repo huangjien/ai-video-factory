@@ -1,0 +1,29 @@
+schema: character-profile/1
+id: older_woman_01
+name: 中年女性 01（干练）
+identity:
+  era_region: 20 世纪初的纽约格林威治村
+anchors:
+  face_shape:
+    value: 瘦长脸，鼻梁高而窄，嘴角下压，神情精明
+    basis: inferred
+  silhouette:
+    value: 四十多岁，身形瘦高挺直，肩背端平，颈长
+    basis: inferred
+  hair:
+    value: 深棕夹银白的发，高高盘起，鬓角一丝不乱
+    basis: inferred
+  costume:
+    value: 墨黑丝绒高领长裙、暗红丝质围巾、胸前一枚椭圆黄铜胸针
+    basis: inferred
+  props:
+    value:
+      - 一把黑檀木手杖
+      - 珠串手包
+    basis: inferred
+variants: []
+references:
+  - style: manga
+    version: v1
+    status: candidate
+    file: refs/manga/v1.jpg

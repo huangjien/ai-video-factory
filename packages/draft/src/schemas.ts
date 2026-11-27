@@ -406,6 +406,20 @@ export function articleToStoryboardYaml(article: ParsedArticle): string {
     }
     lines.push(`    narration:`);
     lines.push(`      text: ${yamlStr(s.narration ?? "")}`);
+    // CS-12: the characters on screen, cited by their character-bible id.
+    // The image brief splices their anchors in (resolveSceneIdentities), so
+    // without this line a person's face changes from scene to scene — and
+    // the bible's whole point (one identity, many films) never reaches the
+    // frame.
+    if (s.characters !== undefined && s.characters.length > 0) {
+      lines.push(`    characters:`);
+      for (const c of s.characters) {
+        lines.push(`      - id: ${yamlStr(c.id)}`);
+        if (c.variant !== undefined) {
+          lines.push(`        variant: ${yamlStr(c.variant)}`);
+        }
+      }
+    }
     lines.push(`    visual:`);
     lines.push(`      component: ${component}`);
     if (component === "DoodleScene") {

@@ -1,0 +1,29 @@
+schema: character-profile/1
+id: stagehand_01
+name: 舞台工人 01（红手）
+identity:
+  era_region: 20 世纪初的纽约
+anchors:
+  face_shape:
+    value: 方下颌，颧骨高，鼻梁宽，眉毛浓而短
+    basis: inferred
+  silhouette:
+    value: 五十上下，中等个，肩背厚实，重心低
+    basis: inferred
+  hair:
+    value: 深灰短发，向后梳，两鬓压平
+    basis: inferred
+  costume:
+    value: 深褐粗呢外套、皱领白衬衫、蓝色圆点领带、卷边袖口
+    basis: inferred
+  props:
+    value:
+      - 一顶软呢帽
+      - 沾满油墨与铁锈的双手
+    basis: inferred
+variants: []
+references:
+  - style: manga
+    version: v1
+    status: candidate
+    file: refs/manga/v1.jpg

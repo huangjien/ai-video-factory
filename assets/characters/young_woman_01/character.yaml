@@ -16,9 +16,21 @@ anchors:
   costume:
     value: 米白长袖长睡裙、灰蓝色针织披肩、灰褐色软拖鞋
     basis: inferred
-variants: []
+variants:
+  - id: young_woman_01__church_dress
+    label: 教堂的浅色裙装
+    period: 1908 年纽约
+    anchors:
+      costume:
+        value: 淡灰蓝高领长裙、白色立领、浅色系带帽、灰色毛线披肩
+        basis: inferred
+        note: 弗吉尼亚是牧师的女儿，服装比病榻上的睡裙端庄；同一个人，换一身行头
 references:
   - style: manga
     version: v1
     status: candidate
     file: refs/manga/v1.png
+  - style: manga
+    version: v2
+    status: candidate
+    file: refs/manga/v2.jpg

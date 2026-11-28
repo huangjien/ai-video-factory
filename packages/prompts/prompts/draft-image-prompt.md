@@ -71,6 +71,15 @@ RULES
   distinguishing features the anchors do not mention, and never contradict
   one.
 
+- CHARACTER POSING — when a person is visible, use Composition to make
+  their intent readable at thumbnail scale. For an expressive action,
+  push the line of action, gesture, expression or weight shift beyond
+  everyday realism as far as the scene's tone allows. Describe what bears
+  the weight and leave clear space around the key gesture. Keep expressive
+  hands and faces in frame. For a quiet beat, use a smaller weight shift
+  or glance that still reads clearly. Preserve character identity and the
+  scripted action.
+
 - The visual direction is a vivid art-direction line — a single
   sentence, ~80-220 characters, naming the subject, action, setting,
   and one style keyword. Treat it as the storyboard frame note. Keep

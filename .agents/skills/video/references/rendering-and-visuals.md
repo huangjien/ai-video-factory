@@ -1,5 +1,9 @@
 # Rendering And Visuals
 
+### 人物姿势
+
+画人物时默认先看姿势在缩略图里能否一眼读懂。动作、情绪或重量感需要强调时，可以把动势线、手势、表情或重心偏移推过写实幅度。交代哪只手、哪条腿或哪件家具在承重，给主要手势留出空隙，让手和脸完整入镜。安静的场景用较小但清楚的重心变化或视线，幅度由剧情决定。保留角色设定和剧本已经指定的动作。
+
 ### Visual components (registry — 24 components)
 
 `video make` re-derives `storyboard.yaml` from article.md on every run: each scene's `visual:` field is keyword-matched by a deterministic classifier (`packages/draft/src/visual-classifier.ts`), which picks a component and a prop builder fills structured props from caption/narration/prose. First scene is always Title — the opening card: it draws the scene's generated picture full-bleed and writes the title over it in an artistic face (`kai` = horizontal brush 楷, `brush` = vertical running-brush column; both vendored in `assets/fonts/`, SIL OFL), with the ink picked against the picture's brightness. Pick the treatment per film with `video draft --title-style kai|brush` (stamped into article.md frontmatter as `title_style:`). When editing article.md, steer visuals by putting trigger keywords in `visual:`:

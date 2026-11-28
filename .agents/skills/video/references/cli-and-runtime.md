@@ -69,6 +69,13 @@
   remote provider, 1 for a local model server (`TTS_POOL` overrides).
   Measured 2026-11-25 on a 15-scene article (181 s of speech): 36.9 s →
   10.5 s, per-call latency unchanged.
+- **多角色配音选角**：根据原著和角色设定确认年龄段、性别呈现和说话方式。
+  每个角色先试听一条实际对白，优先选与角色相符的原生音色，再微调语速和语气。
+  同性别的角色也要能凭耳朵区分，例如年轻人声线清亮、接话稍快，年长人物的
+  音色和节奏则贴合其性格。旁白单独选声，用一段旁白接两句对白来试听。
+  按角色 ID 和语言记录已选的 TTS 后端、音色 ID 与语速，在该语言的横屏和
+  Shorts 沿用同一套配音。切换语言时重新试听对应音色，保留同一角色的年龄感
+  和说话方式。
 - Web search in research: `--no-web` (LLM knowledge only)
 
 Provider fallback (minimax → glm) is automatic on quota / rate-limit errors.

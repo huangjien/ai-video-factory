@@ -32,7 +32,7 @@ cases:
     judged: skipped
   - case: era-poor-scene-stays-in-tang
     agent: image-prompt
-    prompt_hash: sha256:d174d607ca1dfc374b774827d132de951d2787a20f287e61963ae762a4c1019e
+    prompt_hash: sha256:8e13bd1afdeb0646ced154835e5d27947ee3f16de8b84ca9ea4c8f56f31d021f
     structural: pass
     judged: skipped
   - case: script-and-research-context-order

@@ -1,10 +1,10 @@
 case: era-poor-scene-stays-in-tang
 agent: image-prompt
-prompt_hash: sha256:d174d607ca1dfc374b774827d132de951d2787a20f287e61963ae762a4c1019e
+prompt_hash: sha256:8e13bd1afdeb0646ced154835e5d27947ee3f16de8b84ca9ea4c8f56f31d021f
 messages:
   - role: system
-    bytes: 11388
-    content_sha256: sha256:b77467a6792ea38283b198ef10a56b0667116dabf5ae91a130536749296a6076
+    bytes: 11917
+    content_sha256: sha256:7be19d719385b4186c5c0ebfa904e1cd44b8f12432eabbf7faf4d2506109d780
     blocks:
       - "Style:"
   - role: user

@@ -56,10 +56,13 @@ export class MiniMaxProvider implements Provider {
         ? { temperature: req.temperature }
         : {}),
       ...(req.response_format ? { response_format: req.response_format } : {}),
+      ...(req.maxTokens !== undefined ? { max_tokens: req.maxTokens } : {}),
       // MiniMax-M3 skips thinking and answers directly when thinking is
       // disabled (platform.minimax.io/docs/api-reference/text-openai-api
       // — "Thinking Control"). The judge does not need 30k tokens of
-      // hidden analysis to fill in a rubric.
+      // hidden analysis to fill in a rubric — and neither does a
+      // translation, which measured 14,581 reasoning tokens and 181 s
+      // for one article, against 125.6 s and zero with the switch off.
       ...(req.thinking !== undefined
         ? { thinking: { type: req.thinking } }
         : {}),
@@ -77,7 +80,7 @@ export class MiniMaxProvider implements Provider {
         // The header wait is bounded by the shared Agent (see
         // packages/llm/src/http.ts), not by undici's 300 s default.
         // `AbortSignal.timeout` is the outer bound on the whole request.
-        signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
+        signal: AbortSignal.timeout(req.timeoutMs ?? LLM_TIMEOUT_MS),
       });
       if (!res.ok) {
         const excerpt = (await res.text()).slice(0, 200);

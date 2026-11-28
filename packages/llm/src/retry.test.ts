@@ -136,4 +136,46 @@ describe("chatWithFallback — the primary's burnt requests", () => {
     expect(out.provider).toBe("burning");
     expect(out.failover).toBe(true);
   });
+
+  it("carries the thinking switch and the bounds to the fallback", async () => {
+    // Only `model` is dropped on a failover. Dropping `thinking` too
+    // would silently re-enable the reasoning the caller asked to turn
+    // off — on the one call where nobody is watching the tokens.
+    let seen: {
+      thinking?: "enabled" | "disabled" | undefined;
+      timeoutMs?: number | undefined;
+      maxTokens?: number | undefined;
+      model?: string | undefined;
+    } = {};
+    const fallback = {
+      name: "fallback",
+      chat: async (req: {
+        thinking?: "enabled" | "disabled" | undefined;
+        timeoutMs?: number | undefined;
+        maxTokens?: number | undefined;
+        model?: string | undefined;
+      }) => {
+        seen = req;
+        return { content: "ok", usage: { input: 1, output: 1 } };
+      },
+    };
+    const primary = new BurningProvider(99);
+    await chatWithFallback(
+      primary,
+      fallback,
+      {
+        messages: [],
+        model: "pinned-model",
+        thinking: "disabled",
+        timeoutMs: 240_000,
+        maxTokens: 24_000,
+      },
+      { sleeps: [1, 1, 1] },
+    );
+    expect(seen.thinking).toBe("disabled");
+    expect(seen.timeoutMs).toBe(240_000);
+    expect(seen.maxTokens).toBe(24_000);
+    // `model` IS dropped — the fallback uses its own default.
+    expect(seen.model).toBeUndefined();
+  });
 });

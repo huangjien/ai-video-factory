@@ -6,11 +6,13 @@ import path from "node:path";
 import {
   createDecisionProvider,
   defaultModel,
+  type DecisionProvider,
   type DecisionQuestion,
 } from "@video/llm";
 import { loadBacklogStore, type BacklogStore } from "./backlog-store.js";
 import {
   makeJudgeCacheRecord,
+  readJudgeCache,
   writeJudgeCache,
 } from "./backlog-judge-cache.js";
 import { inspectDecision } from "./decision-inspect.js";
@@ -46,6 +48,9 @@ type Rating = Record<Axis | "duplicate", number>;
 type Idea = { id: string; title: string; note: string; anchors?: string[] };
 type InspectResult = Awaited<ReturnType<typeof inspectDecision>>;
 type Provider = "google" | "openai";
+
+/** Every judge the experiment asks, in the order a result names them. */
+const JUDGES: readonly Provider[] = ["google", "openai"];
 
 export function buildExperimentRequest(ideas: Idea[], draftedTitles: string[]) {
   const candidates = ideas.map(({ title, note, anchors }, index) => {
@@ -100,32 +105,42 @@ function weightedScore(combined: Record<Axis, number>, scheme: Scheme): number {
   );
 }
 
+/** Rank the ideas by the judges that answered. `results` may hold one
+ *  judge or both: an absent judge is not a zero, it is simply not
+ *  averaged in — and with one judge, its duplicate vote is unanimous. */
 export function rankExperiment(
   ideas: Idea[],
-  results: Record<Provider, Rating[]>,
+  results: Partial<Record<Provider, Rating[]>>,
 ) {
+  const serving = JUDGES.filter((judge) => results[judge] !== undefined);
+  if (serving.length === 0) {
+    throw new Error("rankExperiment needs at least one judge's ratings");
+  }
   const scored = ideas.map((idea, i) => {
-    const google = results.google[i];
-    const openai = results.openai[i];
-    if (google === undefined || openai === undefined) {
-      throw new Error(`Missing paired ratings for ${idea.id}`);
-    }
+    const votes = serving.map((judge) => {
+      const rating = results[judge]?.[i];
+      if (rating === undefined) {
+        throw new Error(`Missing ${judge} ratings for ${idea.id}`);
+      }
+      return rating;
+    });
     const combined = {
-      click: (google.click + openai.click) / 2,
-      retention: (google.retention + openai.retention) / 2,
-      payoff: (google.payoff + openai.payoff) / 2,
+      click: votes.reduce((sum, v) => sum + v.click, 0) / votes.length,
+      retention: votes.reduce((sum, v) => sum + v.retention, 0) / votes.length,
+      payoff: votes.reduce((sum, v) => sum + v.payoff, 0) / votes.length,
     };
-    const duplicateVotes =
-      Number(google.duplicate >= 0.8) + Number(openai.duplicate >= 0.8);
+    // Duplicate takes every judge that answered; one dissenter sends the
+    // idea to review instead.
+    const duplicateVotes = votes.filter((v) => v.duplicate >= 0.8).length;
     let status = "shortlist";
-    if (duplicateVotes === 2) status = "duplicate";
+    if (duplicateVotes === votes.length) status = "duplicate";
     else if (duplicateVotes === 1) status = "verify";
     else if (axes.some((axis) => combined[axis] < 1)) status = "revise";
     return {
       ...idea,
       combined,
-      google,
-      openai,
+      google: results.google?.[i],
+      openai: results.openai?.[i],
       status,
       score: weightedScore(combined, "click"),
     };
@@ -194,6 +209,10 @@ function readRatings(
 
 export const WEIGHTED_JUDGE_CACHE = "backlog-judge-weighted.yaml";
 
+/** Not one judge produced a scorecard. An outage, not a broken run — the
+ *  one judge failure the auto-producer may continue past. */
+class NoJudgeAnswered extends Error {}
+
 function weightedJudgeInputs(store: BacklogStore) {
   const open = store.ideas
     .filter((idea) => idea.status === "idea" || idea.status === "proposed")
@@ -230,6 +249,27 @@ export function weightedJudgeFingerprint(store: BacklogStore): string {
   return weightedJudgeInputs(store).fingerprint;
 }
 
+/** Why the last judge run produced no ranking, when that reason is an
+ *  OUTAGE: not one judge answered, for the backlog as it stands.
+ *
+ *  Anything else returns undefined — a race with a changing backlog, a
+ *  broken store, a record left by an earlier backlog. Those are not the
+ *  judge being unavailable, and a caller must treat the run as failed:
+ *  ranking them would spend an idea the judge never got to look at. */
+export function noJudgeAnswered(
+  repoRoot: string,
+  store: BacklogStore,
+): string | undefined {
+  const record = readJudgeCache(repoRoot, WEIGHTED_JUDGE_CACHE);
+  if (
+    record?.failure?.no_judge !== true ||
+    record.fingerprint !== weightedJudgeFingerprint(store)
+  ) {
+    return undefined;
+  }
+  return record.failure.message;
+}
+
 export async function runBacklogJudgeExperiment(opts: {
   cwd?: string;
   json?: boolean;
@@ -247,20 +287,30 @@ export async function runBacklogJudgeExperiment(opts: {
       return 0;
     }
 
-    const googleProvider = createDecisionProvider({ provider: "google" });
-    const openaiProvider = createDecisionProvider({ provider: "openai" });
-    for (const provider of [googleProvider, openaiProvider]) {
-      if (!provider.available())
-        throw new Error(`provider unavailable: ${provider.name}`);
-    }
+    const providers: Record<Provider, DecisionProvider> = {
+      google: createDecisionProvider({ provider: "google" }),
+      openai: createDecisionProvider({ provider: "openai" }),
+    };
     const parent = path.join(root, "runs", "backlog-judge-experiment");
     await mkdir(parent, { recursive: true });
     const created = new Date().toISOString();
     const runDir = await mkdtemp(
       path.join(parent, `${created.replaceAll(":", "-")}-`),
     );
-    const google: InspectResult[] = [];
-    const openai: InspectResult[] = [];
+    // Each judge is collected on its own. One going quiet — no key, a
+    // quota wall, an unusable answer — must not throw away what the other
+    // scored (2026-11-28: OpenAI's credits ran out, the judge required
+    // BOTH responses, and three nightly auto checks did not fire while
+    // MiniMax sat idle at 100%).
+    const responses: Record<Provider, InspectResult[]> = {
+      google: [],
+      openai: [],
+    };
+    const missing: Partial<Record<Provider, string>> = {};
+    for (const judge of JUDGES) {
+      if (!providers[judge].available())
+        missing[judge] = `provider unavailable: ${judge}`;
+    }
     // The Decisions contract accepts up to 1,000 questions per request.
     for (let start = 0; start < request.questions.length; start += 1000) {
       const requestPath = path.join(runDir, `request-${1 + start / 1000}.yaml`);
@@ -275,36 +325,70 @@ export async function runBacklogJudgeExperiment(opts: {
           2,
         ),
       );
-      const pair = await Promise.all([
-        inspectDecision({ requestPath, provider: googleProvider }),
-        inspectDecision({ requestPath, provider: openaiProvider }),
-      ]);
-      google.push(pair[0]);
-      openai.push(pair[1]);
+      await Promise.all(
+        JUDGES.filter((judge) => missing[judge] === undefined).map(
+          async (judge) => {
+            try {
+              responses[judge].push(
+                await inspectDecision({
+                  requestPath,
+                  provider: providers[judge],
+                }),
+              );
+            } catch (err) {
+              missing[judge] = (err as Error).message;
+            }
+          },
+        ),
+      );
     }
     await Promise.all([
       writeFile(
         path.join(runDir, "gemini.json"),
-        JSON.stringify(google, null, 2),
+        JSON.stringify(responses.google, null, 2),
       ),
       writeFile(
         path.join(runDir, "openai.json"),
-        JSON.stringify(openai, null, 2),
+        JSON.stringify(responses.openai, null, 2),
       ),
     ]);
-    const ranking = rankExperiment(open, {
-      google: readRatings("google", google, open.length),
-      openai: readRatings("openai", openai, open.length),
-    });
-    const models = {
-      gemini: google[0]?.model ?? "",
-      openai: openai[0]?.model ?? "",
-    };
+    const ratings: Partial<Record<Provider, Rating[]>> = {};
+    const models = { gemini: "", openai: "" };
+    for (const judge of JUDGES) {
+      if (missing[judge] !== undefined) continue;
+      try {
+        ratings[judge] = readRatings(judge, responses[judge], open.length);
+      } catch (err) {
+        missing[judge] = (err as Error).message;
+        continue;
+      }
+      if (judge === "google") models.gemini = responses.google[0]?.model ?? "";
+      else models.openai = responses.openai[0]?.model ?? "";
+    }
+    const serving = JUDGES.filter((judge) => ratings[judge] !== undefined);
+    if (serving.length === 0) {
+      throw new NoJudgeAnswered(
+        JUDGES.map((judge) => missing[judge] ?? `${judge} did not answer`).join(
+          " | ",
+        ),
+      );
+    }
+    const ranking = rankExperiment(open, ratings);
     const result = {
       schema: "backlog-judge-experiment/1",
       created,
       fingerprint,
       models,
+      judges: {
+        google:
+          ratings.google !== undefined
+            ? { status: "served", model: models.gemini }
+            : { status: "missing", reason: missing.google ?? "no response" },
+        openai:
+          ratings.openai !== undefined
+            ? { status: "served", model: models.openai }
+            : { status: "missing", reason: missing.openai ?? "no response" },
+      },
       weights: schemes,
       ranking,
     };
@@ -316,7 +400,20 @@ export async function runBacklogJudgeExperiment(opts: {
       ),
     );
     const reportPath = path.join(reportDir, "report.html");
-    const html = renderExperimentReport(ranking, models, created);
+    const degraded = JUDGES.flatMap((judge) =>
+      missing[judge] === undefined
+        ? []
+        : [{ judge, reason: missing[judge] ?? "no response" }],
+    );
+    // Said in every mode, the auto-producer's quiet one included: a
+    // ranking built from one judge looks exactly like a full one unless
+    // the run says what is missing.
+    for (const { judge, reason } of degraded) {
+      console.error(
+        `  ! ${judge} did not answer — ranked by ${serving.join("+")} alone: ${reason.slice(0, 200)}`,
+      );
+    }
+    const html = renderExperimentReport(ranking, models, created, degraded);
     await Promise.all([
       writeFile(resultPath, JSON.stringify(result, null, 2)),
       writeFile(path.join(runDir, "report.html"), html),
@@ -325,19 +422,21 @@ export async function runBacklogJudgeExperiment(opts: {
     if (weightedJudgeFingerprint(loadBacklogStore(root)) !== fingerprint) {
       throw new Error("backlog changed while judging — rerun the judge");
     }
-    // Publish a complete selection snapshot only after both responses are validated.
+    // Publish a complete selection snapshot only after every answering
+    // judge's response is validated.
     writeJudgeCache(
       root,
       makeJudgeCacheRecord({
         fingerprint,
         created,
-        provider: "google+openai",
+        provider: serving.join("+"),
         ranking: ranking.map((row, index) => ({
           id: row.id,
           rank: index + 1,
           reason: `weighted score ${row.score.toFixed(3)}/6`,
           eligible: row.status === "shortlist",
         })),
+        ...(degraded.length > 0 ? { degraded } : {}),
       }),
       WEIGHTED_JUDGE_CACHE,
     );
@@ -356,9 +455,30 @@ export async function runBacklogJudgeExperiment(opts: {
     }
     return 0;
   } catch (error) {
-    console.error(
-      `backlog judge experiment failed: ${(error as Error).message}`,
-    );
+    const message = (error as Error).message;
+    console.error(`backlog judge experiment failed: ${message}`);
+    // The auto-producer only ever gets an exit code from this call; the
+    // reason (a dead API key, a quota wall) has to survive in the cache so
+    // `video backlog status` can name it and the auto-producer's unranked
+    // fallback can record it instead of guessing.
+    try {
+      const root = findRepoRoot(opts.cwd ?? process.cwd());
+      writeJudgeCache(
+        root,
+        makeJudgeCacheRecord({
+          fingerprint: weightedJudgeFingerprint(loadBacklogStore(root)),
+          provider: "google+openai",
+          created: new Date().toISOString(),
+          failure: {
+            message,
+            ...(error instanceof NoJudgeAnswered ? { no_judge: true } : {}),
+          },
+        }),
+        WEIGHTED_JUDGE_CACHE,
+      );
+    } catch {
+      /* the exit code is the truth; the cache is a courtesy */
+    }
     return 1;
   }
 }

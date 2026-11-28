@@ -423,4 +423,43 @@ describe("agent edges", () => {
     expect(r.markdown).toContain("      第一行");
     expect(r.markdown).toContain("      第二行");
   });
+
+  it("keeps the model's reasoning — the draft needs it", async () => {
+    // The draft is a GENERATION: the model has to plan the scene budget
+    // while it thinks. Measured (packages/draft/src/article-review.ts):
+    // without reasoning the article came out half-length — 19 scenes /
+    // 215 s against a 480 s target, versus 33 scenes / 480 s with it.
+    // So the draft must NOT set `thinking: "disabled"` the way the
+    // judge and the translator do. This test fails if someone copies the
+    // translate call shape here.
+    const seen: (string | undefined)[] = [];
+    const provider = {
+      name: "fake",
+      chat: async (req: { thinking?: string | undefined }) => {
+        seen.push(req.thinking);
+        return {
+          content: JSON.stringify({
+            title: "T",
+            hook: "H",
+            sections: [],
+            scenes: [
+              {
+                id: "scene_1",
+                duration: 5,
+                caption: "c",
+                visual: "v",
+                narration: "n",
+              },
+            ],
+          }),
+          usage: { input: 1, output: 1 },
+        };
+      },
+    } as unknown as Parameters<typeof callDraft>[1];
+    await callDraft(DRAFT_INPUT, provider);
+    expect(seen.length).toBeGreaterThan(0);
+    for (const thinking of seen) {
+      expect(thinking).not.toBe("disabled");
+    }
+  });
 });

@@ -20,9 +20,29 @@ export interface ChatRequest {
    *  was most of the wall clock too.
    *
    *  A provider that cannot honour this ignores it — GLM-5.3 forces
-   *  thinking and rejects `{"type":"disabled"}`, so the GLM provider
-   *  deliberately drops the field rather than sending it. */
+   *  thinking and rejects `{"type":"disabled"}`. The GLM provider
+   *  therefore sends the field and, if the model rejects it, re-issues
+   *  the call once without it (see packages/llm/src/glm.ts). */
   thinking?: "enabled" | "disabled" | undefined;
+  /** This call's wall-clock ceiling, in milliseconds. Defaults to the
+   *  package-wide `LLM_TIMEOUT_MS` (40 min) when unset.
+   *
+   *  The default is deliberately generous: a long draft streams tens of
+   *  thousands of output tokens and may take minutes before the server
+   *  sends its first byte. But a ceiling that generous is also a
+   *  ceiling a runaway call can hide behind — the translate path sets
+   *  its own (see packages/draft/src/translate-article.ts) so a wedged
+   *  translation fails in minutes instead of occupying the process for
+   *  three quarters of an hour. */
+  timeoutMs?: number | undefined;
+  /** Ceiling on the tokens this call may produce, output and reasoning
+   *  together. Unset means the provider's own default.
+   *
+   *  A reasoning model that ignores `thinking: "disabled"` can spend
+   *  the whole allowance before it writes a single visible token; the
+   *  cap is what makes that a fast, reportable failure rather than a
+   *  silent one. */
+  maxTokens?: number | undefined;
 }
 
 export interface Usage {

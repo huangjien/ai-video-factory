@@ -63,6 +63,7 @@ export class OpenAIProvider implements Provider {
         ? { temperature: req.temperature }
         : {}),
       ...(req.response_format ? { response_format: req.response_format } : {}),
+      ...(req.maxTokens !== undefined ? { max_tokens: req.maxTokens } : {}),
       // `thinking` is not an OpenAI field; the chat API has no switch for
       // it. Dropped deliberately (the same reasoning as GLM's provider).
     };
@@ -76,7 +77,7 @@ export class OpenAIProvider implements Provider {
           Authorization: `Bearer ${key}`,
         },
         body: JSON.stringify(requestBody),
-        signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
+        signal: AbortSignal.timeout(req.timeoutMs ?? LLM_TIMEOUT_MS),
       });
       if (!res.ok) {
         const excerpt = (await res.text()).slice(0, 200);

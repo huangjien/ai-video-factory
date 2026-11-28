@@ -79,6 +79,12 @@ export class GeminiProvider implements Provider {
     if (req.response_format?.type === "json_object") {
       generationConfig["responseMimeType"] = "application/json";
     }
+    // Gemini names the output ceiling `maxOutputTokens`, and it counts
+    // thinking tokens against it — the same budget the other providers
+    // call `max_tokens`.
+    if (req.maxTokens !== undefined) {
+      generationConfig["maxOutputTokens"] = req.maxTokens;
+    }
     const requestBody = {
       contents,
       ...(system !== ""
@@ -98,7 +104,7 @@ export class GeminiProvider implements Provider {
             "x-goog-api-key": key,
           },
           body: JSON.stringify(requestBody),
-          signal: AbortSignal.timeout(LLM_TIMEOUT_MS),
+          signal: AbortSignal.timeout(req.timeoutMs ?? LLM_TIMEOUT_MS),
         },
       );
       if (!res.ok) {

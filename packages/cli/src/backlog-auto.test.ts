@@ -185,6 +185,26 @@ function seedJudgeCache(rankFirstId: string): void {
   writeValidJudgeCache(rankFirstId);
 }
 
+/** What the real judge leaves in the cache when a run fails. */
+function writeJudgeFailure(
+  failure: { message: string; no_judge?: boolean },
+  fingerprint = "current",
+): void {
+  writeJudgeCache(
+    repoRoot,
+    makeJudgeCacheRecord({
+      fingerprint:
+        fingerprint === "current"
+          ? weightedJudgeFingerprint(loadBacklogStore(repoRoot))
+          : fingerprint,
+      provider: "google+openai",
+      created: "2026-11-28T00:00:00.000Z",
+      failure,
+    }),
+    WEIGHTED_JUDGE_CACHE,
+  );
+}
+
 /** The quota fetch is the network seam: default = healthy (both windows 90%). */
 function quotaOk(): typeof fetch {
   return (async () =>
@@ -552,6 +572,125 @@ describe("runBacklogAuto — the pipeline", () => {
     expect(code).toBe(0);
     expect(judgeMock).toHaveBeenCalledTimes(1);
     expect(draftMock).toHaveBeenCalled();
+  });
+
+  it("keeps producing from the oldest open idea when no judge answers", async () => {
+    // 2026-11-28: OpenAI ran out of credits, the weighted judge required
+    // BOTH judges, and three nightly checks in a row did not fire while
+    // MiniMax sat idle at 100%. The judge ranks; it must never gate.
+    seed({ id: "2026-11-20-newer", topic: "较新的点子", status: "idea" });
+    seed({ id: "2026-11-18-already-made", status: "drafted", project: "x" });
+    seed({ status: "proposed" });
+    judgeMock.mockImplementation(async () => {
+      writeJudgeFailure({
+        message:
+          "openai click_1: OpenAI Decisions API 429: no credits | google click_1: 429",
+        no_judge: true,
+      });
+      return 1;
+    });
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async () => 0,
+    });
+    expect(code).toBe(0);
+    expect(judgeMock).toHaveBeenCalledTimes(1);
+    // The oldest OPEN idea — the judge's own candidate order.
+    expect(draftMock.mock.calls[0]?.[0]).toMatchObject({
+      id: "2026-11-19-top-idea",
+    });
+    expect(consoleOutput.join("\n")).toMatch(/unranked/);
+    expect(vi.mocked(writeRun).mock.calls.at(-1)?.[1]).toMatchObject({
+      error: expect.stringMatching(/pick: 2026-11-19-top-idea \(unranked/),
+    });
+  });
+
+  it.each([
+    {
+      what: "the ranking was lost to a changing backlog, not to an outage",
+      failure: { message: "backlog changed while judging — rerun the judge" },
+      fingerprint: "current",
+    },
+    {
+      what: "the outage record belongs to an earlier backlog",
+      failure: {
+        message: "openai click_1: 429 | google click_1: 429",
+        no_judge: true,
+      },
+      fingerprint: "stale",
+    },
+  ])("still refuses when $what", async ({ failure, fingerprint }) => {
+    seed({});
+    judgeMock.mockImplementation(async () => {
+      writeJudgeFailure(failure, fingerprint === "stale" ? "f" : undefined);
+      return 1;
+    });
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async () => 0,
+    });
+    expect(code).toBe(0);
+    expect(draftMock).not.toHaveBeenCalled();
+    expect(consoleOutput.join("\n")).toMatch(
+      /weighted judge failed \(exit 1\) — no ranking to pick from/,
+    );
+  });
+
+  it("produces from a ranking that one judge supplied alone", async () => {
+    seed({});
+    const store = loadBacklogStore(repoRoot);
+    writeJudgeCache(
+      repoRoot,
+      makeJudgeCacheRecord({
+        fingerprint: weightedJudgeFingerprint(store),
+        provider: "google",
+        created: "2026-11-19T00:00:00.000Z",
+        ranking: expectedJudgeIds(store).map((id, index) => ({
+          id,
+          rank: index + 1,
+          reason: "r",
+          eligible: true,
+        })),
+        degraded: [
+          {
+            judge: "openai",
+            reason: "openai click_1: OpenAI Decisions API 429",
+          },
+        ],
+      }),
+      WEIGHTED_JUDGE_CACHE,
+    );
+    expect(
+      await runBacklogAuto({
+        cwd: repoRoot,
+        fetchImpl: quotaOk(),
+        runPublish: async () => 0,
+      }),
+    ).toBe(0);
+    expect(judgeMock).not.toHaveBeenCalled();
+    expect(draftMock.mock.calls[0]?.[0]).toMatchObject({
+      id: "2026-11-19-top-idea",
+    });
+  });
+
+  it("still skips when the judges answered and ranked nothing eligible", async () => {
+    // A verdict is not an outage: the judge spoke, and it said no.
+    seed({});
+    judgeMock.mockImplementation(async () => {
+      writeValidJudgeCache(undefined, false);
+      return 0;
+    });
+    expect(
+      await runBacklogAuto({
+        cwd: repoRoot,
+        fetchImpl: quotaOk(),
+        runPublish: async () => 0,
+      }),
+    ).toBe(0);
+    expect(draftMock).not.toHaveBeenCalled();
+    expect(consoleOutput.join("\n")).toContain("no eligible");
   });
 
   it("publishes every lane after make-en; a publish failure is non-fatal", async () => {

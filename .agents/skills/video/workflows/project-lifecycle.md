@@ -70,6 +70,7 @@ Full command set:
 | `video audio <project>` | TTS narration |
 | `video audio-asset <project>` | BGM + SFX |
 | `video make <project>` | Full render: TTS → assets → scenes → mix → `final-mixed.mp4` |
+| `video translate <project> <lang>` | Translate the article into `l10n/<lang>/` — same pictures, new narration. Both zh-CN and en-US use target-language speech guidance. A final rewrite uses the original narration to preserve meaning and voice. The validated translation is the fallback if polishing fails. |
 | `video preview <project>` | Fast preview render |
 | `video review <project>` | LLM review (content / visual / technical) |
 | `video revise <project>` | Apply the review's findings as a targeted article edit (no full rewrite) |

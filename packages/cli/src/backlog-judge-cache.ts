@@ -29,6 +29,18 @@ export interface JudgeRank {
 export interface JudgeFailure {
   message: string;
   raw_reply?: string;
+  /** True when NOT ONE judge produced a scorecard — an outage (no key,
+   *  no credits, a dead call), which is the only judge failure a caller
+   *  may continue past. Anything else is a broken run. */
+  no_judge?: boolean;
+}
+
+/** A judge the ranking ran WITHOUT. The weighted experiment asks two and
+ *  ranks with whichever answered (2026-11-28), so a ranking can be
+ *  complete and still be missing a judge's vote. */
+export interface JudgeDegradation {
+  judge: string;
+  reason: string;
 }
 
 export interface JudgeCacheRecord {
@@ -38,6 +50,7 @@ export interface JudgeCacheRecord {
   created: string;
   ranking?: JudgeRank[];
   failure?: JudgeFailure;
+  degraded?: JudgeDegradation[];
 }
 
 export function judgeCachePath(
@@ -204,6 +217,7 @@ export function makeJudgeCacheRecord(args: {
   created: string;
   ranking?: JudgeRank[];
   failure?: JudgeFailure;
+  degraded?: JudgeDegradation[];
 }): JudgeCacheRecord {
   return {
     schema: JUDGE_CACHE_SCHEMA,
@@ -212,6 +226,7 @@ export function makeJudgeCacheRecord(args: {
     created: args.created,
     ...(args.ranking !== undefined ? { ranking: args.ranking } : {}),
     ...(args.failure !== undefined ? { failure: args.failure } : {}),
+    ...(args.degraded !== undefined ? { degraded: args.degraded } : {}),
   };
 }
 

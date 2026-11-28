@@ -9,6 +9,12 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { parseArticle } from "@video/draft";
+
+const draftChat = vi.fn();
+vi.mock("./draft-command.js", () => ({
+  providerInstance: () => ({ name: "test", chat: draftChat }),
+}));
 
 const { probeMock, execFileMock } = vi.hoisted(() => ({
   probeMock: vi.fn(async (): Promise<number> => 30),
@@ -93,6 +99,14 @@ scenes:
 \`\`\`
 `;
 
+const CAST_ARTICLE = ARTICLE.replace(
+  "duration_target_sec: 180",
+  "duration_target_sec: 480\ncast: { hero: { name: Hero, asset: young_man_01, reference: manga/v1 } }",
+).replace(
+  "    visual: 画面",
+  "    visual: 画面\n    characters: [{ id: hero, variant: formal }]",
+);
+
 beforeEach(() => {
   repoRoot = mkdtempSync(path.join(tmpdir(), "video-vertical-"));
   const proj = path.join(repoRoot, "projects", "demo-film");
@@ -108,6 +122,7 @@ beforeEach(() => {
     "utf8",
   );
   makeMock.mockReset().mockResolvedValue(0);
+  draftChat.mockReset();
   probeMock.mockReset().mockResolvedValue(30);
   execFileMock.mockReset();
   execFileMock.mockImplementation(
@@ -147,6 +162,66 @@ describe("verticalArticleMd", () => {
 });
 
 describe("runVertical", () => {
+  it.each(["hero", undefined, "unknown"])(
+    "checks adapted scene casting before rendering (%s)",
+    async (role) => {
+      const proj = path.join(repoRoot, "projects", "demo-film");
+      writeFileSync(path.join(proj, "article.md"), CAST_ARTICLE);
+      const vRoot = verticalRootFor(proj);
+      mkdirSync(path.join(vRoot, "output"), { recursive: true });
+      writeFileSync(
+        path.join(vRoot, "article.md"),
+        verticalArticleMd(
+          CAST_ARTICLE.replace(
+            "    characters: [{ id: hero, variant: formal }]\n",
+            "",
+          ),
+        ),
+      );
+      writeFileSync(
+        path.join(vRoot, "output", "final-mixed.mp4"),
+        "old master",
+      );
+      const source = parseArticle(CAST_ARTICLE);
+      draftChat.mockResolvedValue({
+        content: JSON.stringify({
+          scenes: source.scenes.map(
+            ({ characters: _characters, ...scene }, index) => ({
+              ...scene,
+              duration: 25,
+              ...(index === 1 && role
+                ? { characters: [{ id: role, variant: "formal" }] }
+                : {}),
+            }),
+          ),
+        }),
+        usage: { input: 1, output: 1 },
+      });
+
+      const result = await runVertical({ project: "demo-film", cwd: repoRoot });
+
+      expect(draftChat).toHaveBeenCalledTimes(1);
+      expect(draftChat.mock.calls[0]?.[0].messages.at(-1).content).toContain(
+        "characters",
+      );
+      if (role === "hero") {
+        expect(result).toBe(0);
+        const vertical = parseArticle(
+          readFileSync(path.join(vRoot, "article.md"), "utf8"),
+        );
+        expect(vertical.frontmatter.cast).toEqual(source.frontmatter.cast);
+        expect(vertical.scenes[0]?.characters).toBeUndefined();
+        expect(vertical.scenes[1]?.characters).toEqual([
+          { id: "hero", variant: "formal" },
+        ]);
+        expect(makeMock).toHaveBeenCalledTimes(1);
+      } else {
+        expect(result).toBe(1);
+        expect(makeMock).not.toHaveBeenCalled();
+      }
+    },
+  );
+
   it("builds the vertical workdir and renders it", async () => {
     const code = await runVertical({ project: "demo-film", cwd: repoRoot });
     expect(code).toBe(0);

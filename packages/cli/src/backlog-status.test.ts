@@ -117,6 +117,76 @@ describe("runBacklogStatus", () => {
     void drafted;
   });
 
+  it("keeps a half-published episode open (zh published, English missing)", async () => {
+    seed({ status: "drafted", project: "半集" });
+    const zhRoot = path.join(repoRoot, "projects", "半集");
+    mkdirSync(path.join(zhRoot, "output"), { recursive: true });
+    mkdirSync(path.join(zhRoot, "bilibili"), { recursive: true });
+    writeFileSync(path.join(zhRoot, "article.md"), "# 半集\n");
+    writeFileSync(path.join(zhRoot, "output", "final-mixed.mp4"), "mp4");
+    writeFileSync(path.join(zhRoot, "bilibili", "bvid.txt"), "BV1\n");
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).toMatch(/publish-zh ✓/);
+    expect(text).toMatch(/publish-en ✗/);
+    expect(text).toMatch(/→ continue: video translate 半集 en-US/);
+    expect(text).not.toMatch(/nothing to continue/);
+  });
+
+  it("names the weighted judge's own failure reason", async () => {
+    seed({});
+    const runs = path.join(repoRoot, "runs");
+    mkdirSync(runs, { recursive: true });
+    writeFileSync(
+      path.join(runs, "backlog-judge-weighted.yaml"),
+      "schema: backlog-judge/2\n" +
+        "fingerprint: abc\n" +
+        "provider: google+openai\n" +
+        "created: 2026-11-19T00:00:00Z\n" +
+        "failure:\n" +
+        '  message: "openai click_1: OpenAI Decisions API 429: no credits"\n',
+    );
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+    expect(out.join("\n")).toMatch(
+      /latest weighted judge failure: .*OpenAI Decisions API 429/,
+    );
+  });
+
+  it("names a weighted ranking that ran without one judge", async () => {
+    seed({});
+    const runs = path.join(repoRoot, "runs");
+    mkdirSync(runs, { recursive: true });
+    writeFileSync(
+      path.join(runs, "backlog-judge-weighted.yaml"),
+      "schema: backlog-judge/2\n" +
+        "fingerprint: abc\n" +
+        "provider: google\n" +
+        "created: 2026-11-19T00:00:00Z\n" +
+        "ranking: []\n" +
+        "degraded:\n" +
+        "  - judge: openai\n" +
+        '    reason: "openai click_1: OpenAI Decisions API 429: no credits"\n',
+    );
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+    expect(out.join("\n")).toMatch(
+      /weighted ranking ran without openai: .*OpenAI Decisions API 429/,
+    );
+  });
+
   it("lists failed auto runs with their detail", async () => {
     seed({});
     autoRecord("failed", "make-zh failed (exit 1) — resume or reset", 30);

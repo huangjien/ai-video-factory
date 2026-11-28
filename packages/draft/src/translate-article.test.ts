@@ -90,6 +90,14 @@ scenes:
 \`\`\`
 `;
 
+/** The rewrite ask lists `scene_id: narration` — echo them back, which
+ *  is what a model answers when the English already reads well. */
+function echoAskedNarrations(prompt: string): string {
+  return [...prompt.matchAll(/^(scene_\d+): (.*)$/gm)]
+    .map((m) => `${m[1]}: ${m[2]}`)
+    .join("\n");
+}
+
 async function makeProject(): Promise<string> {
   const root = await mkdtemp(path.join(tmpdir(), "vidtranslate-"));
   await writeFile(path.join(root, "article.md"), CANONICAL, "utf8");
@@ -171,6 +179,74 @@ async function makeProjectWithScenes(n: number): Promise<string> {
   return root;
 }
 
+/** An article with the prose a reader sees: a hook line and a
+ *  section body, each carrying the Chinese syntax the translation
+ *  inherits. */
+const CANONICAL_WITH_PROSE = `---
+project: 测试项目
+language: zh-CN
+duration_target_sec: 60
+voice: narrator-zh
+image_style: editorial
+---
+
+# 测试项目
+
+> **Hook** (≤20s): 全麻醒来时，你只记得自己数到七。
+
+## 1. 两次醒来
+
+一位麻醉医生觉得，这与深度全麻后的醒来很相似。
+
+## Scenes
+
+\`\`\`yaml
+scenes:
+  - id: scene_1
+    duration: 10
+    caption: 标题场景
+    visual: 深蓝会议桌上的一份提案卡片，冷白顶灯
+    narration: |
+      第一段的旁白内容。
+\`\`\`
+`;
+
+const TRANSLATED_WITH_PROSE = `---
+project: 测试项目
+language: zh-CN
+duration_target_sec: 60
+voice: narrator-zh
+---
+
+# Test project
+
+> **Hook** (≤20s): You wake from anesthesia remembering you just counted to seven.
+
+## 1. Two awakenings
+
+An anesthesiologist thinks this is like waking up from deep general anesthesia.
+
+## Scenes
+
+\`\`\`yaml
+scenes:
+  - id: scene_1
+    duration: 10
+    caption: Title scene
+    visual: 深蓝会议桌上的一份提案卡片，冷白顶灯
+    narration: |
+      Narration for the first scene.
+\`\`\`
+`;
+
+async function makeProjectWithProse(): Promise<string> {
+  const root = await mkdtemp(path.join(tmpdir(), "vidtranslate-"));
+  await writeFile(path.join(root, "article.md"), CANONICAL_WITH_PROSE, "utf8");
+  await writeFile(path.join(root, "audio-config.yaml"), AUDIO_CONFIG, "utf8");
+  await mkdir(path.join(root, "assets", "images"), { recursive: true });
+  return root;
+}
+
 describe("translate prompt — name localization rule", () => {
   it("instructs the model to localize placeholder names, never transliterate", () => {
     const prompt = loadPrompt("translate-article");
@@ -186,6 +262,22 @@ describe("translate prompt — name localization rule", () => {
     expect(condense).toContain("scene_id:");
     expect(condense).toContain("185");
     expect(condense).toContain("{{SCENES_JSON}}");
+  });
+
+  it("names the translationese the pipeline produced", () => {
+    const prompt = loadPrompt("translate-article");
+    expect(prompt).toContain("{{TARGET_STYLE}}");
+    // The calques this repo's own English edition actually shipped.
+    expect(loadPrompt("translate-style-en")).toContain("the same living organ");
+    expect(loadPrompt("translate-style-zh")).toContain("预算少了两成");
+  });
+
+  it("asks for a native-prose rewrite that keeps the meaning", () => {
+    const rewrite = loadPrompt("translate-rewrite");
+    expect(rewrite).toContain("Same meaning");
+    expect(rewrite).toContain("185 characters of Latin text");
+    expect(rewrite).toContain("{{SCENES_JSON}}");
+    expect(rewrite).toContain("return it UNCHANGED");
   });
 });
 
@@ -447,14 +539,28 @@ scenes:
       const res = await translateArticle({
         projectRoot: root,
         targetLang: "en-US",
-        provider: fakeProvider(() => {
-          calls += 1;
-          return calls === 1 ? overlong : condensation;
-        }),
+        provider: {
+          name: "fake",
+          chat: async ({ messages }) => {
+            calls += 1;
+            const prompt = messages.map((m) => m.content).join("\n");
+            if (prompt.includes("Condense translated narration")) {
+              return { content: condensation, usage: { input: 1, output: 1 } };
+            }
+            if (prompt.includes("Rewrite translated narration")) {
+              return {
+                content: echoAskedNarrations(prompt),
+                usage: { input: 1, output: 1 },
+              };
+            }
+            return { content: overlong, usage: { input: 1, output: 1 } };
+          },
+        },
         voice: "en-US-ChristopherNeural",
         maxAttempts: 2,
       });
-      expect(calls).toBe(2);
+      // The translation, the condensation, and the native-prose rewrite.
+      expect(calls).toBe(3);
       const article = readFileSync(res.articlePath, "utf8");
       expect(article).toContain(
         "Employment for people aged twenty-two to twenty-five runs nineteen percent below trend",
@@ -557,6 +663,12 @@ scenes:
             usage: { input: 1, output: 1 },
           };
         }
+        if (prompt.includes("Rewrite translated narration")) {
+          return {
+            content: echoAskedNarrations(prompt),
+            usage: { input: 1, output: 1 },
+          };
+        }
         translateCalls += 1;
         return {
           content: translatedWithScenes(20, long),
@@ -612,6 +724,12 @@ scenes:
             calls += 1;
             const prompt = messages.map((m) => m.content).join("\n");
             if (!prompt.includes("Condense translated narration")) {
+              if (prompt.includes("Rewrite translated narration")) {
+                return {
+                  content: echoAskedNarrations(prompt),
+                  usage: { input: 1, output: 1 },
+                };
+              }
               return { content: overlong, usage: { input: 1, output: 1 } };
             }
             const asked = [...prompt.matchAll(/^(scene_\d+):/gm)].map(
@@ -631,7 +749,9 @@ scenes:
         voice: "en-US-ChristopherNeural",
         maxAttempts: 1,
       });
-      expect(calls).toBe(3);
+      // The translation, two condensation asks (one empty, one
+      // answered) and the native-prose rewrite.
+      expect(calls).toBe(4);
       expect(askedSizes).toEqual([1, 1]);
       const article = readFileSync(res.articlePath, "utf8");
       expect(article).toContain(
@@ -686,6 +806,216 @@ scenes:
     expect(prompts[1]).toContain("PREVIOUS answers");
   });
 
+  it.each([
+    [
+      "zh-CN",
+      "en-US",
+      "预算砍了两成，项目只能先搁着。",
+      "A 20 percent reduction was made to the budget, so the project was put on hold.",
+      "The budget fell by 20 percent, so the project had to wait.",
+      "Use contractions",
+      "把动作说出来",
+    ],
+    [
+      "en-US",
+      "zh-CN",
+      "When the budget fell by 20 percent, the project had to wait.",
+      "随着预算被削减了20%，项目不得不被搁置。",
+      "预算少了两成，项目只能先搁着。",
+      "把动作说出来",
+      "Use contractions",
+    ],
+  ])(
+    "rewrites %s narration for a %s audience",
+    async (
+      sourceLang,
+      targetLang,
+      original,
+      literal,
+      natural,
+      guideline,
+      otherGuideline,
+    ) => {
+      const root = await makeProject();
+      await writeFile(
+        path.join(root, "article.md"),
+        CANONICAL.replace("language: zh-CN", `language: ${sourceLang}`).replace(
+          "第一段的旁白内容。",
+          original,
+        ),
+      );
+      const translated = TRANSLATED().replace(
+        "Narration for the first scene.",
+        literal,
+      );
+      const prompts: string[] = [];
+      try {
+        const res = await translateArticle({
+          projectRoot: root,
+          targetLang,
+          provider: {
+            name: "fake",
+            chat: async ({ messages }) => {
+              const prompt = messages.map((m) => m.content).join("\n");
+              prompts.push(prompt);
+              if (prompt.includes("Rewrite translated narration")) {
+                // Only the first scene is answered — the second one keeps
+                // its translation.
+                return {
+                  content: `scene_1: ${natural}`,
+                  usage: { input: 1, output: 1 },
+                };
+              }
+              return { content: translated, usage: { input: 1, output: 1 } };
+            },
+          },
+          voice: "test-narrator",
+          maxAttempts: 1,
+        });
+        const article = readFileSync(res.articlePath, "utf8");
+        expect(article).toContain(natural);
+        expect(article).not.toContain(literal);
+        expect(prompts[0]).toContain(guideline);
+        const rewrite = prompts.find((prompt) =>
+          prompt.includes("Rewrite translated narration"),
+        );
+        expect(rewrite).toContain(guideline);
+        expect(rewrite).toContain(original);
+        expect(rewrite).not.toContain(otherGuideline);
+        // The scene the rewrite did not answer keeps its translation.
+        expect(article).toContain("Narration for the second scene.");
+        // The rewrite splices narration only — the pinned visual line is
+        // byte-identical to the canonical one.
+        expect(article).toContain("深蓝会议桌上的一份提案卡片，冷白顶灯");
+      } finally {
+        await rm(root, { recursive: true, force: true });
+      }
+    },
+  );
+
+  it.each(["empty", "unavailable"])(
+    "keeps the translated wording when the rewrite is %s",
+    async (scenario) => {
+      // Prose polish must never cost a translation: an empty answer
+      // leaves the translated narration exactly as it was.
+      const root = await makeProject();
+      const translated = TRANSLATED().replace(
+        "Narration for the first scene.",
+        "Its activity changed, but it stayed one living organ.",
+      );
+      try {
+        const res = await translateArticle({
+          projectRoot: root,
+          targetLang: "en-US",
+          provider: {
+            name: "fake",
+            chat: async ({ messages }) => {
+              const prompt = messages.map((m) => m.content).join("\n");
+              if (prompt.includes("Rewrite translated narration")) {
+                if (scenario === "unavailable")
+                  throw new Error("provider unavailable");
+                return { content: "", usage: { input: 1, output: 1 } };
+              }
+              return { content: translated, usage: { input: 1, output: 1 } };
+            },
+          },
+          voice: "en-US-ChristopherNeural",
+          maxAttempts: 1,
+        });
+        const article = readFileSync(res.articlePath, "utf8");
+        expect(article).toContain("one living organ");
+        if (scenario === "unavailable") {
+          expect(res.warnings).toContainEqual(
+            expect.stringContaining("provider unavailable"),
+          );
+        }
+      } finally {
+        await rm(root, { recursive: true, force: true });
+      }
+    },
+  );
+
+  it("keeps the translated wording when the rewrite would overflow the caption block", async () => {
+    // A rewrite that wraps past the safe area is discarded. The
+    // translation stands, and the condense pass owns the budget.
+    const root = await makeProject();
+    const translated = TRANSLATED().replace(
+      "Narration for the first scene.",
+      "Its activity changed, but it stayed one living organ.",
+    );
+    const tooLong = `scene_1: ${"detail ".repeat(40)}`;
+    try {
+      const res = await translateArticle({
+        projectRoot: root,
+        targetLang: "en-US",
+        provider: {
+          name: "fake",
+          chat: async ({ messages }) => {
+            const prompt = messages.map((m) => m.content).join("\n");
+            if (prompt.includes("Rewrite translated narration")) {
+              return { content: tooLong, usage: { input: 1, output: 1 } };
+            }
+            return { content: translated, usage: { input: 1, output: 1 } };
+          },
+        },
+        voice: "en-US-ChristopherNeural",
+        maxAttempts: 1,
+      });
+      const article = readFileSync(res.articlePath, "utf8");
+      expect(article).toContain("one living organ");
+      expect(article).not.toContain("detail detail");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("rewrites the prose a reader sees, not only the narration", async () => {
+    // The narration is what airs; the prose is what a reader reads and
+    // what the vertical edition is drafted from, so it carries the
+    // same syntax.
+    const root = await makeProjectWithProse();
+    try {
+      const res = await translateArticle({
+        projectRoot: root,
+        targetLang: "en-US",
+        provider: {
+          name: "fake",
+          chat: async ({ messages }) => {
+            const prompt = messages.map((m) => m.content).join("\n");
+            if (prompt.includes("Rewrite translated narration")) {
+              return {
+                content:
+                  "hook: You wake from anesthesia and only remember counting to seven.\nsection_1: An anesthesiologist thinks this is much like waking from deep general anesthesia.",
+                usage: { input: 1, output: 1 },
+              };
+            }
+            return {
+              content: TRANSLATED_WITH_PROSE,
+              usage: { input: 1, output: 1 },
+            };
+          },
+        },
+        voice: "en-US-ChristopherNeural",
+        maxAttempts: 1,
+      });
+      const article = readFileSync(res.articlePath, "utf8");
+      expect(article).toContain(
+        "You wake from anesthesia and only remember counting to seven.",
+      );
+      expect(article).toContain(
+        "An anesthesiologist thinks this is much like waking from deep general anesthesia.",
+      );
+      // The heading, the hook prefix, the frontmatter and the scenes
+      // all survive the prose splice.
+      expect(article).toContain("## 1. Two awakenings");
+      expect(article).toContain("> **Hook** (≤20s):");
+      expect(article).toContain("language: en-US");
+      expect(article).toContain("Narration for the first scene.");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("does not switch the caption source for any target", () => {
     // The English auto-switch burned the scene's short label at the
     // bottom — the same text the Pillow banner already puts at the top,
@@ -697,5 +1027,76 @@ scenes:
 
   it("reads the canonical language from frontmatter", () => {
     expect(canonicalLanguage(CANONICAL)).toBe("zh-CN");
+  });
+});
+
+describe("translateArticle — the shape of the model call", () => {
+  it("turns thinking off and sets a wall-clock and token budget", async () => {
+    // Translation is a transformation: the structure comes from the
+    // source article, so there is nothing to plan — but a reasoning
+    // model plans anyway. Measured 2026-11-27 (24.8 KB article,
+    // MiniMax-M3): thinking on cost 14,581 reasoning tokens and 181 s
+    // for one call and 15+ minutes for the translation; thinking off
+    // cost zero reasoning tokens and 92.1 s end to end.
+    const root = await makeProject();
+    const seen: {
+      thinking?: "enabled" | "disabled" | undefined;
+      timeoutMs?: number | undefined;
+      maxTokens?: number | undefined;
+    }[] = [];
+    const provider: Provider = {
+      name: "fake",
+      chat: async (req) => {
+        seen.push({
+          thinking: req.thinking,
+          timeoutMs: req.timeoutMs,
+          maxTokens: req.maxTokens,
+        });
+        return { content: TRANSLATED(), usage: { input: 1, output: 1 } };
+      },
+    };
+    try {
+      await translateArticle({
+        projectRoot: root,
+        targetLang: "en-US",
+        provider,
+        voice: "en-US-ChristopherNeural",
+      });
+      expect(seen.length).toBeGreaterThan(0);
+      for (const call of seen) {
+        expect(call.thinking).toBe("disabled");
+        expect(call.timeoutMs).toBeGreaterThan(0);
+        expect(call.timeoutMs!).toBeLessThanOrEqual(600_000);
+        expect(call.maxTokens).toBeGreaterThan(0);
+      }
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("reports an empty answer as a thinking-budget problem, not a template problem", async () => {
+    // A reasoning model that spends its whole output budget thinking
+    // returns nothing visible. The error has to name THAT, or the reader
+    // goes hunting for a prompt bug that isn't there.
+    const root = await makeProject();
+    const provider: Provider = {
+      name: "fake",
+      chat: async () => ({
+        content: "",
+        usage: { input: 10, output: 24_000 },
+      }),
+    };
+    try {
+      await expect(
+        translateArticle({
+          projectRoot: root,
+          targetLang: "en-US",
+          provider,
+          voice: "en-US-ChristopherNeural",
+        }),
+      ).rejects.toThrow(/reasoning|thinking/i);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
   });
 });

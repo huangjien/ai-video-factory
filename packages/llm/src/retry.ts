@@ -1,4 +1,9 @@
-import type { ProviderTelemetry } from "./provider.js";
+import type {
+  ChatRequest,
+  ChatResponse,
+  Provider,
+  ProviderTelemetry,
+} from "./provider.js";
 import { addTelemetry, emptyTelemetry } from "./provider.js";
 
 /** Bounded retry policy per doc §62.1:
@@ -161,13 +166,13 @@ export function isFallbackEligible(err: unknown): boolean {
  * If the fallback also fails, its error propagates. Non-eligible errors
  * (e.g. 400 invalid input) on the primary surface immediately. */
 export async function chatWithFallback(
-  primary: import("./provider.js").Provider,
-  fallback: import("./provider.js").Provider | null,
-  req: import("./provider.js").ChatRequest,
+  primary: Provider,
+  fallback: Provider | null,
+  req: ChatRequest,
   opts: { sleeps?: number[] | undefined } = {},
 ): Promise<{
   provider: string;
-  response: import("./provider.js").ChatResponse;
+  response: ChatResponse;
   /** True when the primary could not serve the request and the fallback
    *  did — the run record says so, because a failover also explains a
    *  long call (the primary burned its retry budget first). */
@@ -182,12 +187,19 @@ export async function chatWithFallback(
   } catch (err) {
     if (!fallback || !isFallbackEligible(err)) throw err;
     // Strip `model`: the fallback must use its own default model.
-    const fallbackReq: import("./provider.js").ChatRequest = {
+    // Everything else rides along — including `thinking` and the two
+    // bounds. Dropping `thinking` here would silently re-enable the
+    // reasoning the caller asked to turn off, on the one call where
+    // nobody is watching the tokens.
+    const fallbackReq: ChatRequest = {
       messages: req.messages,
       ...(req.temperature !== undefined
         ? { temperature: req.temperature }
         : {}),
       ...(req.response_format ? { response_format: req.response_format } : {}),
+      ...(req.thinking !== undefined ? { thinking: req.thinking } : {}),
+      ...(req.timeoutMs !== undefined ? { timeoutMs: req.timeoutMs } : {}),
+      ...(req.maxTokens !== undefined ? { maxTokens: req.maxTokens } : {}),
     };
     const response = await fallback.chat(fallbackReq);
     // The primary's discarded requests are part of this call's cost:

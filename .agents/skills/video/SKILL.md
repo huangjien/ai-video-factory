@@ -19,7 +19,7 @@ A pnpm TypeScript monorepo. Two human-edit files (`article.md`, `audio-config.ya
 ## Core principles and decision rules
 
 - `article.md` and `audio-config.yaml` are the human-editable sources. Treat storyboards and render outputs as derived; edit the source and regenerate derived files.
-- 小说改编默认忠实于原著。先核对底本，尽量保留原文的句子、对白、叙述语气和揭晓顺序。跨语言时做贴近原文的自译；时长有限时优先删节，保留人物口吻和关键段落。在 `article.md` 记录底本出处。
+- 文学作品先核对底本。同语种使用原著，跨语种优先使用经核实且可使用的目标语译著。找不到合适的译著时，直接依据原著自译，并标注自译。保留原著或所选译著的对白、叙述语气和揭晓顺序。篇幅有限时优先删节，保留人物口吻和关键段落。在 `article.md` 记录作者、书名、版本、译者（如有）和出处。
 - For end-to-end creation, follow [the project lifecycle](workflows/project-lifecycle.md). Load it when operating commands or handling draft/review/revise.
 - If a user asks about visuals, image generation, captions, or rendering behavior, load [rendering and visuals](references/rendering-and-visuals.md).
 - For provider selection, package boundaries, or runtime pitfalls, load [CLI and runtime reference](references/cli-and-runtime.md).

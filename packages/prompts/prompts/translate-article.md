@@ -12,6 +12,7 @@ contracts, not prose.
    block structure. Change nothing about the structure — only string
    values listed in rule 2.
 2. Translate ONLY these human-readable fields into {{TARGET_LANG}}:
+   - article title, hook, section headings and prose
    - each scene's `narration:` text
    - each scene's `caption:` text
    - frontmatter `topic:`/`audience:` if present
@@ -25,7 +26,7 @@ contracts, not prose.
 5. Keep `duration:`, `hold_after_sec:`, `lead_in_sec:` numbers identical.
 6. Keep `characters:` lists (ids and variants) identical if present.
 7. Frontmatter: set `language: {{TARGET_LANG}}`. Keep every other
-   frontmatter key with its value unchanged (the caller fixes `voice:`
+   frontmatter key except the fields in rule 2 (the caller fixes `voice:`
    and `captions_source:` itself).
 8. Keep each scene's narration short enough for the caption block: four
    lines of 24 units, at most 185 characters of Latin text. Keep every
@@ -41,6 +42,16 @@ contracts, not prose.
    name (小王，小李). Use ONE name per character consistently across
    the whole article. Real people are NOT placeholders — their names
    follow normal translation (Elon Musk ↔ 马斯克).
+10b. Keep the SOURCE'S OWN TERM for a named concept, and use that
+   one term everywhere it appears — in the title, the section
+   headings, the narrations and the captions. A concept the source
+   names (a collaboration mode, a document type, a standard) has ONE
+   name in the source; give it ONE name in the translation. Translate
+   the term the way the source's field does, not by picking a
+   different synonym in one place and another elsewhere: 白板 →
+   "whiteboard", not "blackboard" in one scene and "whiteboard" in
+   the next, and not "shared board" in a third. If the source spells a
+   term in a specific way, that spelling is the term.
 11. Keep the source's voice, including how it breathes. A translation
     that smooths the source into polished filler has failed: preserve
     the short sentences, the plain words, and the hedges. Do not add
@@ -49,6 +60,18 @@ contracts, not prose.
     statement into a parallel triplet or an "it's not just X, it's Y"
     construction, and do not close on a summary the source did not
     write. Translate the rhythm, not only the words.
+12. Follow this target-language guide for every translated field.
+13. For literature, use the supplied original or verified target-language
+    edition as the source of the dialogue and narration. Use the supplied
+    target-language passages verbatim. When only the original is supplied,
+    translate directly from it and mark it as a new translation in the
+    article's source note, outside the spoken narration. Preserve the
+    edition and translator attribution. Never reconstruct a
+    published translation from memory. Preserve literary names, period voice,
+    dialogue and reveal order. The literary source takes precedence over
+    placeholder localization and conversational style.
+
+{{TARGET_STYLE}}
 
 ## Input article
 

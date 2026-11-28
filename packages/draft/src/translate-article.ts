@@ -35,7 +35,12 @@ import {
   CAPTION_LINE_UNITS,
   captionBlockLineCount,
 } from "@video/media";
-import { stripReasoning, type Provider } from "@video/llm";
+import {
+  stripReasoning,
+  type ChatRequest,
+  type ChatResponse,
+  type Provider,
+} from "@video/llm";
 import { parseDocument, isSeq, isMap } from "yaml";
 import {
   articleToStoryboardYaml,
@@ -47,6 +52,61 @@ import {
 // .md on disk is in the loader cache after imports (orphan guard).
 const TRANSLATE_ARTICLE_PROMPT = loadPrompt("translate-article");
 const CONDENSE_NARRATION_PROMPT = loadPrompt("translate-condense");
+const REWRITE_NARRATION_PROMPT = loadPrompt("translate-rewrite");
+const ENGLISH_SPEECH_STYLE = loadPrompt("translate-style-en");
+const CHINESE_SPEECH_STYLE = loadPrompt("translate-style-zh");
+
+function targetSpeechStyle(lang: string): string {
+  if (lang === "en-US") return ENGLISH_SPEECH_STYLE;
+  if (lang === "zh-CN") return CHINESE_SPEECH_STYLE;
+  return "";
+}
+
+/** The shape of every model call this file makes.
+ *
+ *  Translation is a TRANSFORMATION: the structure, the scene order and
+ *  the field set all come from the source article, so there is nothing
+ *  for the model to plan — and a reasoning model plans anyway, at a
+ *  price. Measured on the 2026-11-27 article (24.8 KB, MiniMax-M3):
+ *  thinking on cost 14,581 reasoning tokens and 181 s for one call and
+ *  the whole translation ran 15+ minutes; thinking off cost zero
+ *  reasoning tokens, 125.6 s for that call, and 92.1 s end to end.
+ *  GLM-5.4 behaved the same way (76,817 reasoning tokens, 589.3 s
+ *  against 42.8 s).
+ *
+ *  The two bounds are the guard rail: a call that ignores the switch
+ *  and keeps thinking must fail in minutes, with the cap making that
+ *  visible, rather than occupying the process for the package-wide
+ *  40-minute ceiling. */
+const TRANSLATE_CALL = {
+  thinking: "disabled",
+  timeoutMs: 240_000,
+  maxTokens: 24_000,
+} as const;
+
+/** One model call, made through the translation's own bookkeeping. */
+type TranslateChat = (
+  stage: TranslateProgress["stage"],
+  req: ChatRequest,
+) => Promise<ChatResponse>;
+
+/** One narration splice: the YAML range to replace and its new text. */
+interface NarrationEdit {
+  start: number;
+  end: number;
+  text: string;
+}
+
+/** The id shapes the rewrite passes ask about: the narration of a
+ *  scene, and the prose items (a section body, the hook). */
+const SCENE_ID_PATTERN = /scene[_-]?\w+/i;
+const PROSE_ID_PATTERN = /(?:section[_-]?\d+|hook)/i;
+
+/** The scene id as the response parsers key it: alphanumerics only,
+ *  lowercased, so `scene-1` matches `scene_1`. */
+function sceneKey(id: string): string {
+  return id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+}
 
 export interface TranslateArticleOptions {
   projectRoot: string;
@@ -58,12 +118,37 @@ export interface TranslateArticleOptions {
   maxAttempts?: number;
   /** Overwrite an existing translation. */
   force?: boolean;
+  /** Called before and after every model call. A translation can take
+   *  minutes and used to print nothing until the very end, so a slow
+   *  call looked exactly like a hung process. */
+  onProgress?: ((event: TranslateProgress) => void) | undefined;
+}
+
+/** One model call, as the caller sees it. */
+export interface TranslateProgress {
+  /** 1-based index of this call within the translation. */
+  call: number;
+  /** What the call was for. */
+  stage: "translate" | "condense" | "rewrite-narration" | "rewrite-prose";
+  phase: "start" | "done";
+  /** Wall-clock milliseconds, on the "done" phase only. */
+  elapsedMs?: number | undefined;
+  usage?: { input: number; output: number } | undefined;
+  /** Reasoning tokens the model spent, when the provider reports them. */
+  reasoningTokens?: number | undefined;
 }
 
 export interface TranslateArticleResult {
   l10nRoot: string;
   articlePath: string;
   warnings: string[];
+  /** Tokens spent across every model call of this translation. */
+  usage: { input: number; output: number };
+  /** Reasoning tokens spent across every model call — 0 when the
+   *  provider honours `thinking: "disabled"`. */
+  reasoningTokens: number;
+  /** How many model calls the translation made. */
+  calls: number;
 }
 
 export class TranslateArticleError extends Error {
@@ -339,11 +424,12 @@ function buildCondenseMessages(
   note?: string,
 ) {
   const payload = over.map((o) => `${o.id}: ${o.narration}`).join("\n");
-  const system = (
-    CONDENSE_NARRATION_PROMPT.split("## Input")[0] ?? ""
-  ).replaceAll("{{TARGET_LANG}}", lang);
+  const system = (CONDENSE_NARRATION_PROMPT.split("## Input")[0] ?? "")
+    .replaceAll("{{TARGET_LANG}}", lang)
+    .replaceAll("{{TARGET_STYLE}}", targetSpeechStyle(lang));
   const user = fillPrompt(CONDENSE_NARRATION_PROMPT, {
     TARGET_LANG: lang,
+    TARGET_STYLE: targetSpeechStyle(lang),
     SCENES_JSON: payload,
   });
   return [
@@ -364,23 +450,31 @@ function yamlNarrationScalar(text: string): string {
   return `|\n      ${oneLine}\n`;
 }
 
-/** Parse a condensation response into id → shortened narration.
+/** Parse an edit response into id → text.
  *
  *  Primary contract is LINE-based (`scene_N: text on one line`). Lines
  *  are matched tolerantly: the model has been observed wrapping ids in
  *  quotes, numbering the list, or answering JSON-style with quoted
- *  keys — all accepted. A narration wrapped inside a JSON string value
- *  is invalid JSON (the real 15-scene payload failed exactly that way,
+ *  keys — all accepted. A text wrapped inside a JSON string value is
+ *  invalid JSON (the real 15-scene payload failed exactly that way,
  *  2026-11-15), so bare JSON.parse alone is not enough, but a clean
  *  JSON object is still accepted. Ids normalize to alphanumerics so
- *  `scene-1` matches `scene_1`. */
-function parseCondensations(raw: string): Record<string, string> | null {
+ *  `scene-1` matches `scene_1`.
+ *
+ *  The id shape is the caller's: the narration pass asks about
+ *  scenes, the prose pass about sections and the hook. */
+function parseIdEdits(
+  raw: string,
+  idPattern: RegExp,
+): Record<string, string> | null {
   const out: Record<string, string> = {};
-  const lineRe =
-    /^[\s`"'\]]*(?:\d+[.)]\s*)?[`"'\]]*(scene[_-]?\w+)[`"'\]]*\s*[:：=]\s*(.+)$/gim;
+  const lineRe = new RegExp(
+    `^[\\s\`"'\\]]*(?:\\d+[.)]\\s*)?[\`"'\\]]*(${idPattern.source})[\`"'\\]]*\\s*[:：=]\\s*(.+)$`,
+    "gim",
+  );
   let m: RegExpExecArray | null;
   while ((m = lineRe.exec(raw)) !== null) {
-    const id = m[1]!.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+    const id = sceneKey(m[1]!);
     const value = m[2]!.trim().replace(/^"/, "").replace(/",?$/, "");
     if (value) out[id] = value;
   }
@@ -426,7 +520,7 @@ async function condenseOverflowNarrations(
   translatedMd: string,
   canonical: ParsedArticle,
   lang: string,
-  provider: Provider,
+  chat: TranslateChat,
 ): Promise<{ text: string; violations: string[]; trimmed: string[] }> {
   const block = findScenesYamlBlock(translatedMd);
   if (!block) {
@@ -470,12 +564,13 @@ async function condenseOverflowNarrations(
         const attempt = attempts.get(o.id);
         return attempt && attempt.text ? { ...o, narration: attempt.text } : o;
       });
-      const res = await provider.chat({
+      const res = await chat("condense", {
         messages: buildCondenseMessages(ask, lang, retryNote),
         temperature: 0.3,
+        ...TRANSLATE_CALL,
       });
       const raw = stripFence(stripReasoning(res.content).trim());
-      const parsed = parseCondensations(raw);
+      const parsed = parseIdEdits(raw, SCENE_ID_PATTERN);
       if (!parsed) {
         for (const o of batch) {
           attempts.set(o.id, { lines: 0, unparsable: true, raw, text: "" });
@@ -484,7 +579,7 @@ async function condenseOverflowNarrations(
         continue;
       }
       for (const o of batch) {
-        const key = o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+        const key = sceneKey(o.id);
         const next = typeof parsed[key] === "string" ? parsed[key]!.trim() : "";
         if (!next) {
           stillPending.push(o);
@@ -517,12 +612,7 @@ async function condenseOverflowNarrations(
   const scenes = doc.get("scenes");
   const items = isSeq(scenes) ? scenes.items : [];
   const canonicalById = new Map(canonical.scenes.map((s) => [s.id, s]));
-  interface Edit {
-    start: number;
-    end: number;
-    text: string;
-  }
-  const edits: Edit[] = [];
+  const edits: NarrationEdit[] = [];
   const violations: string[] = [];
   for (const o of over) {
     const idx = parsed.scenes.findIndex((s) => s.id === o.id);
@@ -532,8 +622,7 @@ async function condenseOverflowNarrations(
         ? (item.get("narration", true) as
             { range?: [number, number, number] } | undefined)
         : undefined;
-    const nextRaw =
-      condensations[o.id.replace(/[^a-zA-Z0-9]/g, "").toLowerCase()];
+    const nextRaw = condensations[sceneKey(o.id)];
     const next = typeof nextRaw === "string" ? nextRaw.trim() : "";
     if (!node?.range) {
       violations.push(`scene ${o.id}: no narration line found in translation`);
@@ -575,6 +664,254 @@ async function condenseOverflowNarrations(
     yamlOut +
     translatedMd.slice(block.start + block.yaml.length);
   return { text, violations, trimmed: trimmedScenes };
+}
+
+/** The batch sizes for the rewrite pass. Smaller than the condense
+ *  batches: this ask carries the whole narration, not a request to
+ *  cut it, so the model's reasoning budget goes further per call. */
+const REWRITE_BATCH_SIZES = [6, 3, 1];
+
+/** The rewrite ask: the same meaning, in prose a native speaker would
+ *  have written. */
+function buildRewriteMessages(
+  batch: { id: string; text: string }[],
+  lang: string,
+  sourceLines: { id: string; narration: string }[] = [],
+) {
+  const payload = batch.map((o) => `${o.id}: ${o.text}`).join("\n");
+  const system = (REWRITE_NARRATION_PROMPT.split("## Input")[0] ?? "")
+    .replaceAll("{{TARGET_LANG}}", lang)
+    .replaceAll("{{TARGET_STYLE}}", targetSpeechStyle(lang));
+  const user = fillPrompt(REWRITE_NARRATION_PROMPT, {
+    TARGET_LANG: lang,
+    TARGET_STYLE: targetSpeechStyle(lang),
+    SCENES_JSON: payload,
+    SOURCE_LINES: JSON.stringify(
+      Object.fromEntries(
+        sourceLines.map(({ id, narration }) => [id, narration]),
+      ),
+    ),
+  });
+  return [
+    { role: "system" as const, content: system },
+    { role: "user" as const, content: user },
+  ];
+}
+
+/** Rewrite the translated narration into native prose.
+ *
+ *  The original line provides the meaning and voice when the draft still
+ *  carries the source's syntax or an idiom came through literally.
+ *
+ *  Best effort by design. A rewrite that comes back empty, unparsable
+ *  or past the caption budget is DISCARDED and the translation
+ *  stands: losing prose polish must never cost a translation. The
+ *  pass reports no violation — it is polish, not an invariant. */
+async function rewriteTranslatedNarrations(
+  translatedMd: string,
+  canonical: ParsedArticle,
+  lang: string,
+  chat: TranslateChat,
+): Promise<{ text: string; rewritten: number; kept: number }> {
+  const block = findScenesYamlBlock(translatedMd);
+  if (!block) return { text: translatedMd, rewritten: 0, kept: 0 };
+  const parsed = parseArticleLenient(translatedMd);
+  const scenes = parsed.scenes.map((s) => ({
+    id: s.id,
+    narration: s.narration,
+  }));
+  if (scenes.length === 0) return { text: translatedMd, rewritten: 0, kept: 0 };
+
+  const accepted = new Map<string, string>();
+  const sourceById = new Map(
+    canonical.scenes.map((scene) => [scene.id, scene]),
+  );
+  let pending = scenes;
+  for (const size of REWRITE_BATCH_SIZES) {
+    if (pending.length === 0) break;
+    const stillPending: OverflowScene[] = [];
+    for (const batch of chunkScenes(pending, size)) {
+      const res = await chat("rewrite-narration", {
+        messages: buildRewriteMessages(
+          batch.map((s) => ({ id: s.id, text: s.narration })),
+          lang,
+          batch.flatMap(({ id }) => {
+            const source = sourceById.get(id);
+            return source ? [source] : [];
+          }),
+        ),
+        temperature: 0.3,
+        ...TRANSLATE_CALL,
+      });
+      const raw = stripFence(stripReasoning(res.content).trim());
+      const edits = parseIdEdits(raw, SCENE_ID_PATTERN);
+      for (const scene of batch) {
+        const answer = edits?.[sceneKey(scene.id)];
+        const next = typeof answer === "string" ? answer.trim() : "";
+        // An empty answer, or one past the caption budget, keeps the
+        // translated wording — the next round asks again, smaller.
+        if (
+          next === "" ||
+          captionBlockLineCount(next) > CAPTION_BLOCK_MAX_LINES
+        ) {
+          stillPending.push(scene);
+          continue;
+        }
+        accepted.set(sceneKey(scene.id), next);
+      }
+    }
+    pending = stillPending;
+  }
+  if (accepted.size === 0)
+    return { text: translatedMd, rewritten: 0, kept: pending.length };
+
+  const doc = parseDocument(block.yaml);
+  const scenesNode = doc.get("scenes");
+  const items = isSeq(scenesNode) ? scenesNode.items : [];
+  const edits: NarrationEdit[] = [];
+  parsed.scenes.forEach((scene, idx) => {
+    const item = items[idx];
+    const node =
+      item && isMap(item)
+        ? (item.get("narration", true) as
+            { range?: [number, number, number] } | undefined)
+        : undefined;
+    const next = accepted.get(sceneKey(scene.id));
+    if (!node?.range || next === undefined) return;
+    edits.push({
+      start: node.range[0],
+      end: node.range[1],
+      text: yamlNarrationScalar(next),
+    });
+  });
+  let yamlOut = block.yaml;
+  for (const edit of [...edits].sort((a, b) => b.start - a.start)) {
+    yamlOut =
+      yamlOut.slice(0, edit.start) + edit.text + yamlOut.slice(edit.end);
+  }
+  const text =
+    translatedMd.slice(0, block.start) +
+    yamlOut +
+    translatedMd.slice(block.start + block.yaml.length);
+  return { text, rewritten: edits.length, kept: pending.length };
+}
+
+/** One piece of prose a reader may see: the hook line or a section
+ *  body. The narration is what airs; the prose is what a reader reads
+ *  and what the vertical edition is written from, so it carries the
+ *  same syntax the narration does. */
+interface ProsePart {
+  id: string;
+  /** The text to rewrite. */
+  text: string;
+  /** The character range in the article this text occupies. */
+  start: number;
+  end: number;
+}
+
+/** The hook and the section bodies of an article.
+ *
+ *  Both sit between the frontmatter and the `## Scenes` block. The
+ *  hook keeps its "> **Hook** (≤20s): " prefix — only the text after
+ *  it is rewritten. A section whose body holds more than one
+ *  paragraph is left alone: the rewrite answers one line, and folding
+ *  a multi-paragraph body into one line would change the layout. */
+function proseParts(md: string): ProsePart[] {
+  const parts: ProsePart[] = [];
+  const scenesAt = md.indexOf("\n## Scenes");
+  const proseEnd = scenesAt === -1 ? md.length : scenesAt;
+  const frontmatter = md.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  const bodyStart = frontmatter ? frontmatter[0].length : 0;
+  const prose = md.slice(bodyStart, proseEnd);
+  const hook = /^(> \*\*Hook\*\*[^*]*?:\s*)(.*)$/m.exec(prose);
+  if (hook?.[1] !== undefined && hook[2] !== undefined) {
+    const lead = hook[2].length - hook[2].trimStart().length;
+    const text = hook[2].trim();
+    parts.push({
+      id: "hook",
+      text,
+      start: bodyStart + hook.index + hook[1].length + lead,
+      end: bodyStart + hook.index + hook[1].length + lead + text.length,
+    });
+  }
+  const headings: { index: number; end: number }[] = [];
+  const heading = /^## .*$/gm;
+  let m: RegExpExecArray | null;
+  while ((m = heading.exec(prose)) !== null) {
+    headings.push({ index: m.index, end: m.index + m[0].length });
+  }
+  for (let i = 0; i < headings.length; i++) {
+    const h = headings[i]!;
+    const next = headings[i + 1];
+    const raw = prose.slice(h.end, next ? next.index : prose.length);
+    const text = raw.trim();
+    if (text === "" || text.includes("\n")) continue;
+    const lead = raw.length - raw.trimStart().length;
+    parts.push({
+      id: `section_${i + 1}`,
+      text,
+      start: bodyStart + h.end + lead,
+      end: bodyStart + h.end + lead + text.length,
+    });
+  }
+  return parts;
+}
+
+/** Rewrite the article's prose — the hook and the section bodies.
+ *
+ *  The narration is what airs; the prose is what a reader reads, and
+ *  what the vertical edition is drafted from, so it carries the same
+ *  syntax the narration does. Best effort like the narration pass: an
+ *  item the model does not answer keeps its text. */
+async function rewriteProse(
+  translatedMd: string,
+  lang: string,
+  chat: TranslateChat,
+): Promise<{ text: string; rewritten: number; kept: number }> {
+  const parts = proseParts(translatedMd);
+  if (parts.length === 0) return { text: translatedMd, rewritten: 0, kept: 0 };
+  const accepted = new Map<string, string>();
+  let pending = parts;
+  for (const size of REWRITE_BATCH_SIZES) {
+    if (pending.length === 0) break;
+    const stillPending: ProsePart[] = [];
+    for (let i = 0; i < pending.length; i += size) {
+      const batch = pending.slice(i, i + size);
+      const res = await chat("rewrite-prose", {
+        messages: buildRewriteMessages(
+          batch.map((p) => ({ id: p.id, text: p.text })),
+          lang,
+        ),
+        temperature: 0.3,
+        ...TRANSLATE_CALL,
+      });
+      const raw = stripFence(stripReasoning(res.content).trim());
+      const edits = parseIdEdits(raw, PROSE_ID_PATTERN);
+      for (const part of batch) {
+        const answer = edits?.[sceneKey(part.id)];
+        const next = typeof answer === "string" ? answer.trim() : "";
+        if (next === "") {
+          stillPending.push(part);
+          continue;
+        }
+        accepted.set(part.id, next);
+      }
+    }
+    pending = stillPending;
+  }
+  if (accepted.size === 0)
+    return { text: translatedMd, rewritten: 0, kept: pending.length };
+  const edits: NarrationEdit[] = [];
+  for (const part of parts) {
+    const next = accepted.get(part.id);
+    if (next === undefined) continue;
+    edits.push({ start: part.start, end: part.end, text: next });
+  }
+  let text = translatedMd;
+  for (const edit of [...edits].sort((a, b) => b.start - a.start)) {
+    text = text.slice(0, edit.start) + edit.text + text.slice(edit.end);
+  }
+  return { text, rewritten: edits.length, kept: pending.length };
 }
 
 /** Structural invariants the LLM must not break. */
@@ -635,12 +972,12 @@ function buildMessages(articleMd: string, lang: string, extra: string) {
   const template = TRANSLATE_ARTICLE_PROMPT;
   // system = the rules only (everything before the payload section);
   // user = the full filled template (rules + article + task).
-  const system = (template.split("## Input article")[0] ?? "").replaceAll(
-    "{{TARGET_LANG}}",
-    lang,
-  );
+  const system = (template.split("## Input article")[0] ?? "")
+    .replaceAll("{{TARGET_LANG}}", lang)
+    .replaceAll("{{TARGET_STYLE}}", targetSpeechStyle(lang));
   const user = fillPrompt(template, {
     TARGET_LANG: lang,
+    TARGET_STYLE: targetSpeechStyle(lang),
     ARTICLE: articleMd,
     EXTRA_RULES: extra,
   });
@@ -687,14 +1024,41 @@ export async function translateArticle(
   const maxAttempts = opts.maxAttempts ?? 2;
   let translatedMd = "";
   let violations: string[] = [];
+  // Every model call of this translation, counted and timed — the run
+  // record needs them and the caller needs to see progress.
+  const usage = { input: 0, output: 0 };
+  let reasoningTokens = 0;
+  let calls = 0;
+  const chat: TranslateChat = async (stage, req) => {
+    calls += 1;
+    const call = calls;
+    const started = Date.now();
+    opts.onProgress?.({ call, stage, phase: "start" });
+    const res = await provider.chat(req);
+    const elapsedMs = Date.now() - started;
+    usage.input += res.usage.input;
+    usage.output += res.usage.output;
+    const reasoning = res.telemetry?.reasoningTokens ?? 0;
+    reasoningTokens += reasoning;
+    opts.onProgress?.({
+      call,
+      stage,
+      phase: "done",
+      elapsedMs,
+      usage: { input: res.usage.input, output: res.usage.output },
+      reasoningTokens: reasoning,
+    });
+    return res;
+  };
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const extra =
       attempt === 1
         ? ""
         : `Your previous attempt violated these rules — fix ALL of them:\n${violations.map((v) => `- ${v}`).join("\n")}`;
-    const res = await provider.chat({
+    const res = await chat("translate", {
       messages: buildMessages(canonicalMd, targetLang, extra),
       temperature: 0.3,
+      ...TRANSLATE_CALL,
     });
     // A reasoning model answers with a leading `<think>…</think>` block.
     // Left in place, the frontmatter check fails ("missing YAML
@@ -728,7 +1092,7 @@ export async function translateArticle(
         translatedMd,
         canonical,
         targetLang,
-        provider,
+        chat,
       );
       translatedMd = condensed.text;
       if (condensed.trimmed.length > 0) {
@@ -743,6 +1107,33 @@ export async function translateArticle(
           ? condensed.violations
           : validateStructure(translatedMd, canonical, targetLang);
       if (violations.length === 0) break;
+    }
+  }
+  const warnings: string[] = [];
+  // Polish only a validated translation. Keep it if polishing is unavailable
+  // or the edits would break the article's structure or caption budget.
+  if (violations.length === 0) {
+    try {
+      const narration = await rewriteTranslatedNarrations(
+        translatedMd,
+        canonical,
+        targetLang,
+        chat,
+      );
+      const prose = await rewriteProse(narration.text, targetLang, chat);
+      const afterRewrite = validateStructure(prose.text, canonical, targetLang);
+      if (afterRewrite.length > 0) {
+        warnings.push(`Native rewrite discarded: ${afterRewrite[0]}`);
+      } else {
+        translatedMd = prose.text;
+        console.log(
+          `  ▷ native rewrite: ${narration.rewritten} narration and ${prose.rewritten} prose edits; ${narration.kept + prose.kept} items kept as translated`,
+        );
+      }
+    } catch (err) {
+      warnings.push(
+        `Native rewrite unavailable; kept the translation: ${(err as Error).message}`,
+      );
     }
   }
   if (violations.length > 0) {
@@ -778,7 +1169,6 @@ export async function translateArticle(
   // Per-language audio-config: canonical shape, voice swapped. Regex
   // replace (not YAML round-trip) to preserve comments.
   const audioConfigPath = path.join(projectRoot, "audio-config.yaml");
-  const warnings: string[] = [];
   if (existsSync(audioConfigPath)) {
     const cfg = await readFile(audioConfigPath, "utf8");
     const swapped = /^voice:.*$/m.test(cfg)
@@ -840,6 +1230,9 @@ history_tail: []
     l10nRoot,
     articlePath: path.join(l10nRoot, "article.md"),
     warnings,
+    usage,
+    reasoningTokens,
+    calls,
   };
 }
 

@@ -239,9 +239,8 @@ const HOOK_RE = /^>\s*\*\*Hook\*\*([^\n]*?[:：])[ \t]*(.*)$/m;
  * hook, sections, scenes) — not on markdown. A revision that starts
  * from an on-disk article.md therefore has to rebuild that shape first.
  *
- * The scene objects are copied WHOLE, so the keys the drafter never
- * emits but a human does (`characters`, `hold_after_sec`, `lead_in_sec`,
- * `map`) survive into the revision base and out of it again.
+ * The scene objects are copied whole so optional metadata (`characters`,
+ * `hold_after_sec`, `lead_in_sec`, `map`) survives into the revision base.
  */
 export function articleMdToRawArticle(article: ParsedArticle): RawArticle {
   const hook = article.proseBody.match(HOOK_RE);
@@ -256,7 +255,7 @@ export function articleMdToRawArticle(article: ParsedArticle): RawArticle {
     })),
     scenes: article.scenes.map((s) => ({
       // copy whole, then narrow: RawArticle's scene type only declares a
-      // subset of the parsed Scene (characters / hold_after_sec / … ride
+      // subset of the parsed Scene (hold_after_sec / … ride
       // along as extra props at runtime but don't type-check here).
       ...s,
       id: s.id,

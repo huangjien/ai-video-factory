@@ -25,5 +25,7 @@ variants: []
 references:
   - style: manga
     version: v1
-    status: candidate
+    status: approved
     file: refs/manga/v1.jpg
+    reviewedBy: owner
+    reviewedAt: 2026-11-27T11:07:11.572Z

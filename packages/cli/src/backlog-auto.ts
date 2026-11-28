@@ -39,6 +39,7 @@ import { runDraftFromBacklog } from "./backlog-draft.js";
 import { runMakeCli } from "./make-command.js";
 import { runTranslate } from "./translate-command.js";
 import {
+  noJudgeAnswered,
   runBacklogJudgeExperiment,
   weightedJudgeFingerprint,
   WEIGHTED_JUDGE_CACHE,
@@ -313,10 +314,19 @@ function topEligible(ranking: ReturnType<typeof readWeightedRanking>) {
   return ranking?.find((row) => row.eligible === true);
 }
 
+/** The idea an UNRANKED backlog yields: the oldest open one, in the
+ *  judge's own candidate order (ids are `<yyyy-mm-dd>-<slug>`, so id
+ *  order is arrival order). */
+export function oldestOpenId(store: BacklogStore): string | undefined {
+  return store.ideas
+    .filter((entry) => entry.status === "idea" || entry.status === "proposed")
+    .sort((a, b) => a.id.localeCompare(b.id))[0]?.id;
+}
+
 /** Reuse a complete weighted ranking only while its scoring inputs match. */
 async function pickTopOpenId(
   repoRoot: string,
-): Promise<{ id?: string; message: string }> {
+): Promise<{ id?: string; message: string; unranked?: boolean }> {
   const store = loadBacklogStore(repoRoot);
   removeLegacyJudgeCaches(repoRoot);
   if (expectedJudgeIds(store).length === 0) {
@@ -334,8 +344,32 @@ async function pickTopOpenId(
       background: true,
     });
     if (code !== 0) {
+      // An OUTAGE — not one judge answered (2026-11-28: OpenAI's credits
+      // ran out and three nightly checks did not fire while MiniMax sat
+      // idle at 100%). The judge RANKS the backlog; it must not gate it:
+      // take the oldest open idea instead, and say so wherever the pick
+      // is recorded. Every other failure keeps refusing — the judges may
+      // well have answered and lost the ranking to a backlog that changed
+      // under them, which the next check simply judges again.
+      const reason = noJudgeAnswered(repoRoot, store)?.slice(0, 200);
+      if (reason === undefined) {
+        return {
+          message: `weighted judge failed (exit ${code}) — no ranking to pick from`,
+        };
+      }
+      const id = oldestOpenId(loadBacklogStore(repoRoot));
+      if (id === undefined) {
+        return {
+          message: `no judge answered (${reason}) and no open idea to fall back to`,
+        };
+      }
+      console.log(
+        `  ! no judge answered (${reason}) — taking the oldest open idea, unranked: ${id}`,
+      );
       return {
-        message: `weighted judge failed (exit ${code}) — no ranking to pick from`,
+        id,
+        unranked: true,
+        message: `unranked — no judge answered (${reason}), took the oldest open idea`,
       };
     }
     ranking = readWeightedRanking(repoRoot, loadBacklogStore(repoRoot));
@@ -640,7 +674,7 @@ export async function runBacklogAuto(
     return code;
   };
 
-  let store;
+  let store: BacklogStore;
   try {
     store = loadBacklogStore(repoRoot);
   } catch (err) {
@@ -693,6 +727,12 @@ export async function runBacklogAuto(
   if (pick.id === undefined) {
     return refuse(pick.message);
   }
+  /** The pick must be what the CURRENT backlog still yields: a judged
+   *  pick from a matching ranking, an unranked one from the store itself. */
+  const pickStillCurrent = (): boolean =>
+    pick.unranked === true
+      ? oldestOpenId(store) === pick.id
+      : topEligible(readWeightedRanking(repoRoot, store))?.id === pick.id;
   try {
     store = loadBacklogStore(repoRoot);
   } catch (err) {
@@ -701,7 +741,7 @@ export async function runBacklogAuto(
       1,
     );
   }
-  if (topEligible(readWeightedRanking(repoRoot, store))?.id !== pick.id) {
+  if (!pickStillCurrent()) {
     return refuse(
       "backlog or judge inputs changed after ranking — refusing stale pick",
     );
@@ -728,7 +768,7 @@ export async function runBacklogAuto(
       1,
     );
   }
-  if (topEligible(readWeightedRanking(repoRoot, store))?.id !== pick.id) {
+  if (!pickStillCurrent()) {
     releaseAutoLock(repoRoot);
     return refuse(
       "backlog or judge inputs changed before drafting — refusing stale pick",

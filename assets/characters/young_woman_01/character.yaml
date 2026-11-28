@@ -42,13 +42,15 @@ variants:
 references:
   - style: manga
     version: v1
-    status: candidate
+    status: superseded
     file: refs/manga/v1.png
   - style: manga
     version: v2
-    status: candidate
+    status: superseded
     file: refs/manga/v2.jpg
   - style: manga
     version: v3
-    status: candidate
+    status: approved
     file: refs/manga/v3.jpg
+    reviewedBy: owner
+    reviewedAt: 2026-11-27T11:07:11.316Z

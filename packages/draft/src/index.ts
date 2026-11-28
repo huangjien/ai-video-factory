@@ -96,6 +96,7 @@ export {
   TranslateArticleError,
   type TranslateArticleOptions,
   type TranslateArticleResult,
+  type TranslateProgress,
 } from "./translate-article.js";
 export {
   PROFILE,

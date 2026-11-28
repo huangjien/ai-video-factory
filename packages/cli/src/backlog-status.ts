@@ -14,6 +14,7 @@ import {
   type BacklogScheduleOptions,
 } from "./backlog-schedule.js";
 import { readJudgeCache } from "./backlog-judge-cache.js";
+import { WEIGHTED_JUDGE_CACHE } from "./backlog-judge-experiment.js";
 
 /**
  * `video backlog status` — one screen answering: is anything running, did
@@ -47,24 +48,30 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
   const enMp4 = path.join(enRoot, "output", "final-mixed.mp4");
   const enArticle = path.join(enRoot, "article.md");
   const bvid = path.join(zhRoot, "bilibili", "bvid.txt");
+  const enBvid = path.join(enRoot, "bilibili", "bvid.txt");
 
   const draftZh =
     entry.status === "drafted" || existsSync(path.join(zhRoot, "article.md"));
   const makeZh = existsSync(zhMp4);
   const translate = existsSync(enArticle);
   const makeEn = existsSync(enMp4);
-  const published = existsSync(path.join(zhRoot, "bilibili", "bvid.txt"));
+  const published = existsSync(bvid);
+  const publishedEn = existsSync(enBvid);
 
   const stages = [
     { label: "draft-zh", done: draftZh },
     { label: "make-zh", done: makeZh },
     { label: "translate-en", done: translate },
     { label: "make-en", done: makeEn },
-    { label: "publish", done: published },
+    { label: "publish-zh", done: published },
+    { label: "publish-en", done: publishedEn },
   ];
 
+  // An episode is one pair of films: a zh publish does not close it
+  // while the English half is missing (2026-11-28: the zh publish short-
+  // circuited the list and the status called a half-built episode done).
   let next: string;
-  if (published) {
+  if (published && publishedEn) {
     next = "done — nothing to continue";
   } else if (!makeZh) {
     next = `video make ${slug}`;
@@ -72,8 +79,10 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
     next = `video translate ${slug} en-US`;
   } else if (!makeEn) {
     next = `video make ${slug} --lang en-US`;
-  } else {
+  } else if (!published) {
     next = `upload by hand (bilibili: python3 scripts/bilibili-upload.py ${slug}; zhihu: 创作中心)`;
+  } else {
+    next = `upload the English edition by hand (bilibili --standalone, then YouTube --upload)`;
   }
   return { entry, stages, next };
 }
@@ -223,6 +232,17 @@ export async function runBacklogStatus(
     console.log(
       `  ! latest judge failure: ${judgeFailure.message} — see runs/backlog-judge.yaml`,
     );
+  }
+  const weighted = readJudgeCache(repoRoot, WEIGHTED_JUDGE_CACHE);
+  if (weighted?.failure !== undefined) {
+    console.log(
+      `  ! latest weighted judge failure: ${weighted.failure.message}`,
+    );
+  }
+  // A ranking can be complete and still be one judge short — the pick it
+  // produced was ranked by part of the panel.
+  for (const { judge, reason } of weighted?.degraded ?? []) {
+    console.log(`  ! weighted ranking ran without ${judge}: ${reason}`);
   }
   if (records.length > 0 && failures.length === 0) {
     const newest = records[0]!;

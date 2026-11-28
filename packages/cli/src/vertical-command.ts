@@ -21,6 +21,7 @@ import {
   articleToStoryboardYaml,
   parseArticleWithRecovery,
   splitFrontmatterParts,
+  type ParsedArticle,
 } from "@video/draft";
 import { resolveProjectDir } from "./project-path.js";
 import { providerInstance } from "./draft-command.js";
@@ -108,6 +109,23 @@ export function verticalArticleMd(sourceMd: string): string {
   return `---\n${yamlStringify(fm)}---\n${parts.body}`;
 }
 
+function castIssue(
+  source: ParsedArticle,
+  vertical: ParsedArticle,
+): string | undefined {
+  const cast = source.frontmatter.cast;
+  if (cast === undefined) return;
+  const citations = vertical.scenes.flatMap((scene) => scene.characters ?? []);
+  if (
+    source.scenes.some((scene) => scene.characters?.length) &&
+    (!vertical.frontmatter.cast || citations.length === 0)
+  ) {
+    return "missing scene character assignments from the source cast";
+  }
+  const unknown = citations.find(({ id }) => !Object.hasOwn(cast, id));
+  if (unknown) return `unknown cast role "${unknown.id}"`;
+}
+
 export async function runVertical(opts: VerticalOptions): Promise<number> {
   const repoRoot = path.resolve(opts.cwd ?? ".");
   const resolved = resolveProjectDir(opts.project, opts.cwd);
@@ -125,14 +143,29 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
   }
   const verticalRoot = verticalRootFor(projectRoot);
   const masterPath = path.join(verticalRoot, "output", "final-mixed.mp4");
+  const verticalArticlePath = path.join(verticalRoot, "article.md");
+  const sourceMd = readFileSync(articlePath, "utf8");
+  const source = parseArticleWithRecovery(sourceMd).article;
 
   // Idempotent: an existing master that is newer than the source article
   // means the work is done — re-rendering 16 images is not free.
   if (existsSync(masterPath) && opts.force !== true) {
     const master = statSync(masterPath).mtimeMs;
-    const source = statSync(articlePath).mtimeMs;
+    let reusable = master >= statSync(articlePath).mtimeMs;
+    if (reusable && source.frontmatter.cast !== undefined) {
+      try {
+        const cached = parseArticleWithRecovery(
+          readFileSync(verticalArticlePath, "utf8"),
+        ).article;
+        reusable =
+          master >= statSync(verticalArticlePath).mtimeMs &&
+          castIssue(source, cached) === undefined;
+      } catch {
+        reusable = false;
+      }
+    }
     const seconds = await probeDurationSec(masterPath);
-    if (master >= source && seconds > 0 && seconds <= 180) {
+    if (reusable && seconds > 0 && seconds <= SHORTS_CAP_SEC) {
       console.log(`✓ vertical master already built: ${masterPath}`);
       console.log(`  (article.md unchanged since — pass --force to re-render)`);
       return 0;
@@ -152,8 +185,6 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     mkdirSync(path.join(verticalRoot, dir), { recursive: true });
   }
 
-  const sourceMd = readFileSync(articlePath, "utf8");
-  const source = parseArticleWithRecovery(sourceMd).article;
   let derived = verticalArticleMd(sourceMd);
   if (
     Math.max(
@@ -170,7 +201,10 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
         duration: 150,
         fromContent: sourceMd,
         feedback:
-          "Adapt the supplied landscape edition into a self-contained short. Keep the thesis, strongest evidence, essential caveats and conclusion. Drop secondary arguments. Rewrite transitions and narration for the shorter runtime. Use only facts from the source.",
+          "Adapt the supplied landscape edition into a self-contained short. Keep the thesis, strongest evidence, essential caveats and conclusion. Drop secondary arguments. Rewrite transitions and narration for the shorter runtime. Use only facts from the source." +
+          (source.frontmatter.cast === undefined
+            ? ""
+            : ' For every adapted scene, include a JSON characters array such as [{"id":"source_role","variant":"source_variant"}] for the cast members visible in its visual. Copy their exact role IDs and any appearance variants from the source, including when you merge or renumber scenes. Omit variant when the source uses the base appearance. Omit characters for shots with no cast members on screen.'),
       },
       providerInstance(primary),
       fallback ? providerInstance(fallback) : null,
@@ -180,7 +214,13 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     metadata.duration_target_sec = 150;
     derived = `---\n${yamlStringify(metadata)}---\n${body}`;
   }
-  writeFileSync(path.join(verticalRoot, "article.md"), derived, "utf8");
+  const vertical = parseArticleWithRecovery(derived).article;
+  const issue = castIssue(source, vertical);
+  if (issue !== undefined) {
+    console.error(`✗ cannot render vertical master: ${issue}`);
+    return 1;
+  }
+  writeFileSync(verticalArticlePath, derived, "utf8");
 
   // The audio plan travels with the film (same voice, BGM, SFX).
   const audioConfig = path.join(projectRoot, "audio-config.yaml");
@@ -206,13 +246,7 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
   // render-preview passes its gate on the FIRST pass (the landscape flow
   // gets this for free because the draft step leaves an approved
   // storyboard behind; the vertical workdir is derived, not drafted).
-  const verticalMd = readFileSync(
-    path.join(verticalRoot, "article.md"),
-    "utf8",
-  );
-  const verticalStoryboard = articleToStoryboardYaml(
-    parseArticleWithRecovery(verticalMd).article,
-  );
+  const verticalStoryboard = articleToStoryboardYaml(vertical);
   writeFileSync(
     path.join(verticalRoot, "storyboard", "storyboard.yaml"),
     verticalStoryboard,

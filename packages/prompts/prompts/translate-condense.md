@@ -14,6 +14,16 @@ video; only the scenes listed below are over budget.
    shorter, never delete its content.
 3. Natural spoken register: no markdown, no quotation marks around the
    text, no speaker labels, no stage directions.
+4. Compress in the target language, not by translating harder. The
+   shorter text must still be prose a native speaker would say: keep
+   the concrete nouns and the real verbs, and never fall back to a
+   compressed calque of the source sentence.
+5. For passages taken from a literary original or published translation,
+   shorten by selecting complete sentences or excerpts. Keep the retained
+   wording and dialogue order verbatim. This takes precedence over rewriting
+   sentences for brevity or a more conversational style.
+
+{{TARGET_STYLE}}
 
 ## Input
 
@@ -27,11 +37,9 @@ ONLY scenes over budget:
 Return one line per scene in the SAME shape — `scene_id: shortened
 narration on a single line`. Every input id must appear exactly once.
 
-Every shortened narration MUST be at most 185 characters, and you
-should aim for 160 or fewer. Count the characters of each line before
-you answer: 185 is the measured limit, and one character more wraps
-the caption to a fifth line and the render rejects the scene. Rewrite
-to fit — never cut a narration mid-sentence.
+Keep each shortened narration within four caption lines of 24 display
+units. Aim for at most 80 Chinese or 160 Latin characters to leave room
+for wrapping. Rewrite to fit — never cut a narration mid-sentence.
 
 Each entry is ONE physical line. No commentary, no fence, no blank
 line between entries.

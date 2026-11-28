@@ -771,6 +771,36 @@ cookies.
 
 ## 13. Troubleshooting
 
+### A translation hangs, or comes back with reasoning instead of an article
+
+`video translate` turns the model's hidden reasoning OFF and puts a
+wall-clock and token ceiling on every call it makes: 4 minutes and
+24 000 tokens per call. Translation is a transformation — the structure,
+the scene order and the field set all come from the source article, so
+there is nothing for the model to plan, and a reasoning model plans
+anyway at a price. Measured on a 24.8 KB article (2026-11-27): with
+reasoning on, one call cost 14 581 reasoning tokens and 181 s and the
+translation ran 15+ minutes; with it off, zero reasoning tokens and 92 s
+for the whole thing.
+
+So a translation that now fails inside four minutes is telling you
+something real. Read the run record — `l10n/<lang>/runs/translate-*.yaml`
+— and check `telemetry.reasoning_tokens`:
+
+- **non-zero** → the provider ignored the switch. The command prints the
+  count per call; a provider that honours it prints nothing.
+- **zero, and the error says the answer came back empty** → the model
+  spent its whole output budget thinking. The error names this case
+  explicitly ("the model spent its whole output budget on reasoning"),
+  because it is not a malformed article and reading it as one sends you
+  hunting for a template bug that isn't there.
+- **the call times out** → the article is large enough that even a
+  direct answer does not fit in four minutes. Split it, or raise the
+  ceiling in `packages/draft/src/translate-article.ts` (TRANSLATE_CALL).
+
+`video translate` prints every model call as it happens — the stage, the
+wall clock, the tokens — and writes a run record when it finishes.
+
 ### `video make` reports that the storyboard is not approved
 
 The render step is gated. Read `article.md` (mirrored into
@@ -966,9 +996,16 @@ weights the axes 40%, 30%, and 30%. The report highlights ideas that place in th
 top five under that weighting, equal weighting, and a payoff-first weighting.
 Run artifacts are saved under `runs/backlog-judge-experiment/`.
 `video backlog auto` uses the highest-ranked eligible idea from the same
-weighted ranking. Each combined axis must reach 1 and both duplicate
-probabilities must be below 80%. Auto refreshes the ranking when its inputs
-change and skips production if scoring fails or no idea qualifies.
+weighted ranking. Each combined axis must reach 1 and every duplicate
+probability must be below 80%. Auto refreshes the ranking when its inputs
+change and skips production when no idea qualifies.
+
+The judge ranks the backlog; it never gates it. A judge that cannot answer —
+no API key, exhausted credits, an unusable reply — is left out, and the other
+judge's scores stand alone. The run output, the report and
+`video backlog status` each name the missing judge and the reason. When
+neither judge answers, auto takes the oldest open idea, unranked, and records
+that in the run record.
 
 `video backlog judge --legacy` runs the previous analytics-based ranking.
 

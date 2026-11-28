@@ -63,10 +63,14 @@ describe("GLMProvider (todo 3) — docs.z.ai/devpack", () => {
     expect(p["defaultModel"]).toBe(defaultModel("chat", "glm"));
   });
 
-  it("never sends a thinking field — GLM-5.3 forces thinking", async () => {
-    // docs.bigmodel.cn — 思考模式: GLM-5.3 rejects
-    // `thinking: {"type":"disabled"}`. Sending it would fail the call,
-    // so the provider drops the request's wish and lets GLM reason.
+  it("sends the thinking switch — GLM-5.4 honours it", async () => {
+    // 2026-11-28: the old test asserted the field was DROPPED, on the
+    // grounds that GLM-5.3 rejects `thinking: {"type":"disabled"}`. That
+    // is true of 5.3 but not of the configured model (glm-5.4): the same
+    // request body, same model, same endpoint, differing only in this
+    // field, answered in 42.8 s with reasoning_tokens 0 — against
+    // 589.3 s and 76,817 reasoning tokens without it. Every call was
+    // paying for reasoning nobody read.
     process.env["GLM_API_KEY"] = "glm-test-key";
     let body: string | undefined;
     const server = createServer((req: IncomingMessage, res: ServerResponse) => {
@@ -83,7 +87,91 @@ describe("GLMProvider (todo 3) — docs.z.ai/devpack", () => {
     const port = (server.address() as AddressInfo).port;
     const p = new GLMProvider({ baseUrl: `http://127.0.0.1:${port}` });
     await p.chat({ ...baseReq, thinking: "disabled" });
-    expect(JSON.parse(body ?? "{}")).not.toHaveProperty("thinking");
+    expect(JSON.parse(body ?? "{}").thinking).toEqual({ type: "disabled" });
+    await new Promise<void>((r) => server.close(() => r()));
+  });
+
+  it("re-issues without the thinking field when the model rejects it", async () => {
+    // An older deployment (GLM-5.3) answers a rejected switch with a
+    // 400 that MENTIONS thinking. That one call is re-issued without
+    // the field — a slow answer beats no answer.
+    process.env["GLM_API_KEY"] = "glm-test-key";
+    const bodies: string[] = [];
+    let calls = 0;
+    const server = createServer((req: IncomingMessage, res: ServerResponse) => {
+      const chunks: Buffer[] = [];
+      req.on("data", (c) => chunks.push(c));
+      req.on("end", () => {
+        bodies.push(Buffer.concat(chunks).toString("utf8"));
+        calls += 1;
+        if (calls === 1) {
+          res.statusCode = 400;
+          res.setHeader("Content-Type", "application/json");
+          res.end(
+            JSON.stringify({
+              error: { message: "thinking.type 不支持，请移除该参数" },
+            }),
+          );
+          return;
+        }
+        res.statusCode = 200;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify(responseBody));
+      });
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
+    const port = (server.address() as AddressInfo).port;
+    const p = new GLMProvider({ baseUrl: `http://127.0.0.1:${port}` });
+    const r = await p.chat({ ...baseReq, thinking: "disabled" });
+    expect(r.content).toBe("ok-glm");
+    expect(calls).toBe(2);
+    expect(JSON.parse(bodies[0] ?? "{}")).toHaveProperty("thinking");
+    expect(JSON.parse(bodies[1] ?? "{}")).not.toHaveProperty("thinking");
+    await new Promise<void>((r) => server.close(() => r()));
+  });
+
+  it("does not re-issue when the failure is not about thinking", async () => {
+    // A 400 for another reason is a real failure: re-issuing without one
+    // field would not fix it and would double the cost.
+    process.env["GLM_API_KEY"] = "glm-test-key";
+    let calls = 0;
+    const server = createServer((req: IncomingMessage, res: ServerResponse) => {
+      calls += 1;
+      req.resume();
+      req.on("end", () => {
+        res.statusCode = 400;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ error: { message: "unknown model" } }));
+      });
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
+    const port = (server.address() as AddressInfo).port;
+    const p = new GLMProvider({ baseUrl: `http://127.0.0.1:${port}` });
+    await expect(
+      p.chat({ ...baseReq, thinking: "disabled" }),
+    ).rejects.toThrow(/unknown model/);
+    expect(calls).toBe(1);
+    await new Promise<void>((r) => server.close(() => r()));
+  });
+
+  it("carries the caller's token cap and timeout into the request", async () => {
+    process.env["GLM_API_KEY"] = "glm-test-key";
+    let body: string | undefined;
+    const server = createServer((req: IncomingMessage, res: ServerResponse) => {
+      const chunks: Buffer[] = [];
+      req.on("data", (c) => chunks.push(c));
+      req.on("end", () => {
+        body = Buffer.concat(chunks).toString("utf8");
+        res.statusCode = 200;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify(responseBody));
+      });
+    });
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
+    const port = (server.address() as AddressInfo).port;
+    const p = new GLMProvider({ baseUrl: `http://127.0.0.1:${port}` });
+    await p.chat({ ...baseReq, maxTokens: 24_000 });
+    expect(JSON.parse(body ?? "{}").max_tokens).toBe(24_000);
     await new Promise<void>((r) => server.close(() => r()));
   });
 

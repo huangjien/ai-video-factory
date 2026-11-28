@@ -56,6 +56,7 @@ export interface RawArticle {
     /** Explicit component routing — see ROUTABLE_COMPONENTS. Omitted →
      *  keyword classification. */
     component?: string | undefined;
+    characters?: { id: string; variant?: string | undefined }[] | undefined;
   }[];
 }
 
@@ -151,6 +152,9 @@ export function renderArticleMd(input: DraftInput, r: RawArticle): string {
       `    caption: ${yamlScalar(s.caption ?? "")}`,
       `    visual: ${yamlScalar(s.visual ?? "")}`,
       ...(s.component ? [`    component: ${yamlScalar(s.component)}`] : []),
+      ...(s.characters === undefined
+        ? []
+        : [`    characters: ${JSON.stringify(s.characters)}`]),
       `    narration: |`,
       ...(s.narration ?? "").split("\n").map((line) => `      ${line}`),
     ]),

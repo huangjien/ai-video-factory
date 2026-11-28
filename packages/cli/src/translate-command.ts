@@ -1,13 +1,21 @@
 import type { Command } from "commander";
-import { GLMProvider, MiniMaxProvider, type Provider } from "@video/llm";
+import {
+  GLMProvider,
+  MiniMaxProvider,
+  defaultModel,
+  type Provider,
+} from "@video/llm";
 import {
   TranslateArticleError,
   canonicalLanguage,
   captionsSourceFor,
   translateArticle,
+  type TranslateProgress,
 } from "@video/draft";
 import { resolveProjectDir } from "./project-path.js";
 import { MARK_OK, brandBannerLine } from "./ui.js";
+import { formatRunId, writeRun } from "@video/workflow";
+import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -32,6 +40,23 @@ function providerInstance(name: string): Provider {
   if (name === "minimax") return new MiniMaxProvider();
   return new GLMProvider();
 }
+
+/** The commit the work started from — "unknown" outside a checkout. */
+function safeGitHead(cwd: string): string {
+  try {
+    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
+  } catch {
+    return "unknown";
+  }
+}
+
+/** What each model call was for, in the operator's words. */
+const STAGE_LABEL: Record<TranslateProgress["stage"], string> = {
+  translate: "translate article",
+  condense: "shorten over-budget narration",
+  "rewrite-narration": "rewrite narration",
+  "rewrite-prose": "rewrite prose",
+};
 
 export async function runTranslate(opts: TranslateOptions): Promise<number> {
   if (!SUPPORTED_LANGS.has(opts.lang)) {
@@ -64,16 +89,68 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
   );
   console.log("");
 
+  const provider = providerInstance(opts.model ?? "glm");
+  const startedAt = Date.now();
+  // A translation can take minutes; before this it printed nothing at
+  // all until the end, so a slow call looked exactly like a hung
+  // process. Each model call now announces itself and reports what it
+  // cost — the reasoning tokens in particular, because a provider that
+  // ignores `thinking: "disabled"` shows up here first.
+  const onProgress = (event: TranslateProgress): void => {
+    if (event.phase === "start") {
+      console.log(
+        `  ▷ [${event.call}] ${STAGE_LABEL[event.stage]} …`,
+      );
+      return;
+    }
+    const secs = ((event.elapsedMs ?? 0) / 1000).toFixed(1);
+    const reasoning = event.reasoningTokens ?? 0;
+    console.log(
+      `  ${MARK_OK} [${event.call}] ${STAGE_LABEL[event.stage]} — ${secs}s` +
+        `  in=${event.usage?.input ?? 0} out=${event.usage?.output ?? 0}` +
+        (reasoning > 0 ? ` reasoning=${reasoning}` : ""),
+    );
+  };
+
   try {
     const result = await translateArticle({
       projectRoot,
       targetLang: opts.lang,
-      provider: providerInstance(opts.model ?? "glm"),
+      provider,
       voice: opts.voice ?? defaultVoice(opts.lang),
       ...(opts.force !== undefined ? { force: opts.force } : {}),
+      onProgress,
     });
     console.log(`  ${MARK_OK} translated article → ${result.articlePath}`);
     for (const w of result.warnings) console.log(`  ! ${w}`);
+    console.log(
+      `  calls=${result.calls} tokens in=${result.usage.input} out=${result.usage.output}` +
+        ` reasoning=${result.reasoningTokens}`,
+    );
+    // The run record — translate used to write none, so a slow or failed
+    // translation left no trace of what it cost. It lives in the l10n
+    // workdir, so its file lists are relative to THAT root.
+    await writeRun(result.l10nRoot, {
+      run_id: formatRunId("translate"),
+      stage: "translate",
+      status: "succeeded" as const,
+      actor: "tool" as const,
+      tool: provider.name,
+      input_commit: safeGitHead(projectRoot),
+      input_files: ["article.md"],
+      output_files: ["article.md", "storyboard/storyboard.yaml"],
+      created_at: new Date().toISOString(),
+      duration_ms: Date.now() - startedAt,
+      provider: provider.name,
+      model: defaultModel("chat", provider.name),
+      tokens: result.usage,
+      telemetry: {
+        requests: result.calls,
+        streams: 0,
+        headers_timeout_retries: 0,
+        reasoning_tokens: result.reasoningTokens,
+      },
+    });
     const captions = captionsSourceFor(opts.lang);
     const rel = path.relative(process.cwd(), result.l10nRoot);
     console.log(

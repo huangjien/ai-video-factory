@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import {
   l10nRootOrThrow,
   registerTranslate,
@@ -276,6 +276,32 @@ describe("runTranslate", () => {
     expect(readFileSync(path.join(l10n, "article.md"), "utf8")).toContain(
       "深蓝会议桌上的一份提案卡片，冷白顶灯",
     );
+  });
+
+  it("reports each model call and writes a run record", async () => {
+    // A translation used to print nothing until it finished, so a slow
+    // call looked like a hung process, and it wrote no run record at
+    // all — a failed translation left no trace of what it cost.
+    await makeProject(projectsRoot, "tr-trace");
+    const code = await runTranslate({
+      project: "tr-trace",
+      lang: "en-US",
+      cwd: projectsRoot,
+    });
+    expect(code).toBe(0);
+    const out = logs.join("\n");
+    expect(out).toMatch(/\[1\] translate article/);
+    expect(out).toMatch(/calls=\d+ tokens in=\d+ out=\d+/);
+    const l10n = path.join(projectsRoot, "projects", "tr-trace", "l10n", "en-US");
+    const runs = path.join(l10n, "runs");
+    const files = existsSync(runs) ? readdirSync(runs) : [];
+    expect(files.some((f) => f.startsWith("translate-"))).toBe(true);
+    const record = files
+      .filter((f) => f.startsWith("translate-"))
+      .map((f) => readFileSync(path.join(runs, f), "utf8"))
+      .join("\n");
+    expect(record).toContain("stage: translate");
+    expect(record).toContain("reasoning_tokens");
   });
 
   it("reports the structural violations when the translation breaks the contract", async () => {

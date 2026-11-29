@@ -314,6 +314,128 @@ export async function validateProject(
     }
   }
 
+  // AI-generated scene clips (`assets/ai-video/scene_N.mp4`). They live in
+  // their own directory because the public-domain rule above does not
+  // apply to them: an AI clip has no upstream licence to claim, and it
+  // is cut to THIS film's frame size rather than to a shared 9:16
+  // master. The same two duties still hold — the clip must be
+  // renderable, and what made it must be recorded — so the sidecar
+  // names the model, the prompt, and the cost instead of a licence.
+  const aiVideoDir = path.join(opts.projectRoot, "assets", "ai-video");
+  const aiClipFiles = existsSync(aiVideoDir)
+    ? readdirSync(aiVideoDir)
+        .filter((f) => /^scene_\d+\.mp4$/.test(f))
+        .sort()
+    : [];
+  const projectWidth = shape.data?.project?.width ?? 1920;
+  const projectHeight = shape.data?.project?.height ?? 1080;
+  for (const clipFile of aiClipFiles) {
+    const n = parseInt(clipFile.match(/^scene_(\d+)\.mp4$/)?.[1] ?? "0", 10);
+    const clipAbs = path.join(aiVideoDir, clipFile);
+    const field = `assets.ai_video.${clipFile}`;
+    const scene = scenes.find((s) => {
+      const idNum = s.id.match(/scene[-_]?(\d+)/)?.[1];
+      return idNum !== undefined && parseInt(idNum, 10) === n;
+    });
+    if (!scene) {
+      errors.push({
+        file,
+        field,
+        line: 0,
+        message: `AI clip ${clipFile} has no matching scene (scene ${n} is not in this storyboard) — delete it or renumber it.`,
+      });
+      continue;
+    }
+    const sidecarPath = path.join(aiVideoDir, `scene_${n}.source.json`);
+    if (!existsSync(sidecarPath)) {
+      errors.push({
+        file,
+        field,
+        line: 0,
+        message: `AI clip ${clipFile} has no provenance sidecar (scene_${n}.source.json) — generated footage on screen without a record of what made it is unshippable.`,
+        fix: "Write the sidecar: schema, model, provider, prompt, generated_at.",
+      });
+    } else {
+      try {
+        const sidecar = JSON.parse(readFileSync(sidecarPath, "utf8")) as {
+          schema?: string;
+          model?: string;
+          prompt?: string;
+        };
+        if (sidecar.schema !== "scene-ai-video/1") {
+          errors.push({
+            file,
+            field: `${field}.sidecar`,
+            line: 0,
+            message: `AI clip sidecar for scene ${n} is not scene-ai-video/1 — rewrite it with schema "scene-ai-video/1".`,
+          });
+        } else if (typeof sidecar.model !== "string" || sidecar.model === "") {
+          errors.push({
+            file,
+            field: `${field}.sidecar`,
+            line: 0,
+            message: `AI clip sidecar for scene ${n} does not name the model that generated it.`,
+          });
+        } else if (
+          typeof sidecar.prompt !== "string" ||
+          sidecar.prompt === ""
+        ) {
+          errors.push({
+            file,
+            field: `${field}.sidecar`,
+            line: 0,
+            message: `AI clip sidecar for scene ${n} does not record the prompt that generated it.`,
+          });
+        }
+      } catch {
+        errors.push({
+          file,
+          field: `${field}.sidecar`,
+          line: 0,
+          message: `AI clip sidecar for scene ${n} is not valid JSON.`,
+        });
+      }
+    }
+    if (opts.probeVideo === undefined) continue;
+    const meta = await opts.probeVideo(clipAbs);
+    if (meta === null) {
+      errors.push({
+        file,
+        field,
+        line: 0,
+        message: `AI clip ${clipFile} is unreadable by ffprobe.`,
+      });
+      continue;
+    }
+    if (meta.width !== projectWidth || meta.height !== projectHeight) {
+      errors.push({
+        file,
+        field,
+        line: 0,
+        message: `AI clip ${clipFile} is ${meta.width}x${meta.height} but the film renders ${projectWidth}x${projectHeight} — the clip must match the project's frame size.`,
+        fix: "Re-cut the clip to the project's frame size.",
+      });
+    }
+    if (meta.hasAudio) {
+      errors.push({
+        file,
+        field,
+        line: 0,
+        message: `AI clip ${clipFile} carries an audio track — scene audio is narration + BGM only; the clip must be silent.`,
+        fix: "Strip the clip's audio track.",
+      });
+    }
+    if (meta.durationSec < scene.duration - 0.5) {
+      errors.push({
+        file,
+        field,
+        line: 0,
+        message: `AI clip ${clipFile} runs ${meta.durationSec.toFixed(2)}s but scene ${n} lasts ${scene.duration}s — it cannot cover the scene.`,
+        fix: "Re-cut the clip, or pick a longer one.",
+      });
+    }
+  }
+
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, data: shape.data };
 }

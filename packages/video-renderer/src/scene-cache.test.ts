@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { Buffer } from "node:buffer";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -8,6 +8,7 @@ import {
   sceneCacheFile,
   sceneCacheIsFresh,
   sceneCacheUsable,
+  sceneClipPath,
   sceneImageDigest,
   writeSceneCacheMeta,
 } from "./scene-cache.js";
@@ -204,5 +205,30 @@ describe("sceneCacheUsable — a sidecar without its mp4 is not a cache hit", ()
     writeSceneCacheMeta(file, legacy as never);
     expect(sceneCacheIsFresh(readSceneCacheMeta(file), terms)).toBe(true);
     expect(sceneCacheUsable(file, readSceneCacheMeta(file), terms)).toBe(false);
+  });
+});
+
+describe("sceneClipPath — a clip is found in either directory", () => {
+  it("finds the public-domain clip in assets/video/", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "vf-clippath-"));
+    mkdirSync(path.join(dir, "assets", "video"), { recursive: true });
+    writeFileSync(path.join(dir, "assets", "video", "scene_3.mp4"), "x");
+    expect(sceneClipPath(dir, "scene-03", 2)).toBe(
+      path.join(dir, "assets", "video", "scene_3.mp4"),
+    );
+  });
+
+  it("finds the AI clip in assets/ai-video/", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "vf-clippath-ai-"));
+    mkdirSync(path.join(dir, "assets", "ai-video"), { recursive: true });
+    writeFileSync(path.join(dir, "assets", "ai-video", "scene_3.mp4"), "x");
+    expect(sceneClipPath(dir, "scene-03", 2)).toBe(
+      path.join(dir, "assets", "ai-video", "scene_3.mp4"),
+    );
+  });
+
+  it("returns null when the scene carries no clip", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "vf-clippath-none-"));
+    expect(sceneClipPath(dir, "scene-03", 2)).toBeNull();
   });
 });

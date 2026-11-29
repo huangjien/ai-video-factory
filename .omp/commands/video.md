@@ -71,7 +71,7 @@ review → approve review (GATE) → final
 | `preview`                  | render preview.mp4 (gated on approved storyboard; `--force` recorded) |
 | `final`                    | render final.mp4 (requires review APPROVED; QA error-level findings block it) |
 | `thumbnail <project>`      | YouTube thumbnail (`--provider mock\|minimax\|openai\|gemini`, mock default) |
-| `shorts <project>`         | Shorts package — full film by default; `--duration N` cuts a scene-aligned teaser |
+| `shorts <project>`         | Shorts package — full film by default; `--duration N` cuts a scene-aligned teaser; `--provider minimax-h3-lite` generates AI video with the balance-charging `MINIMAX_VIDEO_API_KEY` (`--provider minimax` uses the plan `MINIMAX_API_KEY` and never spends the balance) |
 | `youtube <project>`        | title/description/chapters/thumbnail-prompt package |
 
 Every step writes `runs/<id>.yaml` and updates `state.yaml`.

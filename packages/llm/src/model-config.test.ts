@@ -30,6 +30,7 @@ const EVERY_ENTRY: [Parameters<typeof defaultModel>[0], string][] = [
   ["image", "openai"],
   ["image", "gemini"],
   ["video", "minimax"],
+  ["video", "minimax-h3-lite"],
   ["tts", "minimax"],
 ];
 

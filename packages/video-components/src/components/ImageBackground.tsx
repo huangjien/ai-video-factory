@@ -78,9 +78,29 @@ export const ImageBackground: FC<ImageBackgroundProps> = ({
   // `eased` is a function of `frame`, so motion must be gated on `still`
   // too — otherwise a `kenBurnsScale: 0` frame keeps fading in.
   const still = kenBurnsScale === 0;
+  // Ken Burns, readable at arm's length: the frame both TIGHTENS and
+  // TRAVELS. The old expression scaled the image but moved it by
+  // `-k*60` px — 0.9 px at the documented k=0.015, which no one can
+  // see, so a "slow push" read as a still frame.
+  //
+  // The travel is now a share of the FRAME, so it scales with the
+  // resolution instead of being a fixed pixel count, and it stays
+  // proportional to `kenBurnsScale` — a still with k=0 must not drift
+  // at all. 0.25 of the frame width at k=1 puts the drift at 3% of the
+  // frame at k=0.12, which is what reads as "the camera moved" rather
+  // than "the picture got bigger".
+  //
+  // Transform order: CSS applies a transform list right-to-left, so
+  // `scale(S) translate(T)` TRANSLATES the image and THEN scales it
+  // about its centre — the subject stays put and the frame tightens
+  // around it, which is what a camera push looks like. The other order
+  // scales first and then shifts, so the subject drifts out of frame.
   const scale = 1 + kenBurnsScale * eased;
-  const tx = -kenBurnsScale * 60 * eased;
-  const ty = -kenBurnsScale * 40 * eased;
+  // Rounded to 2 dp: the raw product carries float noise
+  // (-57.599999999999994px) that would leak into the rendered markup
+  // and into any assertion about it.
+  const tx = -Math.round(width * 0.25 * kenBurnsScale * eased * 100) / 100;
+  const ty = -Math.round(height * 0.25 * kenBurnsScale * eased * 100) / 100;
   return (
     <AbsoluteFill
       style={{
@@ -98,7 +118,10 @@ export const ImageBackground: FC<ImageBackgroundProps> = ({
             width: "100%",
             height: "100%",
             objectFit: fit,
-            transform: `scale(${scale}) translate(${tx}px, ${ty}px)`,
+            // A still emits no transform at all: the browser then
+            // composites the picture at its native position, with no
+            // sub-pixel rounding of its own.
+            ...(still ? {} : { transform: `scale(${scale}) translate(${tx}px, ${ty}px)` }),
           }}
         />
       ) : null}

@@ -115,6 +115,11 @@ const videoBackgroundProps = z
      *  step copies assets/video/scene_N.mp4 there before rendering. */
     videoSrc: z.string().min(1),
     fit: z.enum(["cover", "contain"]).default("cover"),
+    /** v0.12: transparent PNG key-info title from the Pillow
+     *  text-overlay pass. Composited between the video and the bottom
+     *  captions strip — the same layer ImageBackground draws, so a scene
+     *  that swaps between the two surfaces never changes its banner. */
+    textOverlaySrc: z.string().optional(),
   })
   .passthrough();
 
@@ -267,5 +272,6 @@ export type RegistryPropsByName = {
   VideoBackground: {
     videoSrc: string;
     fit?: "cover" | "contain";
+    textOverlaySrc?: string;
   };
 };

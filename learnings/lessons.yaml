@@ -67,3 +67,17 @@ lessons:
       sides cannot disagree). A regenerated image now invalidates its cached
       mp4 automatically; the manual "rm scenes/*.mp4" workaround is no longer
       needed. Kept as the record of the incident, not as active advice.
+  - id: "scene-motion:a still with a Ken Burns push carries the motion for $0 - do not buy AI video for a static close-up"
+    scope: scene-motion
+    statement: >-
+      a still with a Ken Burns push (kenBurnsScale) carries the camera motion for
+      $0 - do not buy an AI video background for a static close-up; AI video
+      (H3-Lite 768P, $0.04/s) costs $17.52 for a 438s / 19-scene film and
+      stills that animate a painting contradict the narration (scene-19's leaf
+      is Behrman's painting on the wall)
+    seenCount: 1
+    projects:
+      - the-last-leaf-extended
+    firstSeenAt: 2026-11-29T00:00:00.000Z
+    lastSeenAt: 2026-11-29T00:00:00.000Z
+    highConfidence: true

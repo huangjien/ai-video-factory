@@ -465,10 +465,19 @@ export async function resolveImageSources(
         // then copies the clip into the bundler's public dir.
         const clip = findSceneVideo(plan, scene);
         if (clip !== null) {
+          // The Pillow key-info banner survives the swap — it is a
+          // separate layer, not part of the picture the clip replaces.
+          // Dropping it here made every public-domain clip lose its
+          // title banner, and the banner is what names the scene.
+          const withOverlay = await resolveTextOverlay(
+            scene,
+            plan.projectRoot,
+            warn,
+          );
           return {
-            ...scene,
+            ...withOverlay,
             component: "VideoBackground",
-            props: { videoSrc: clip },
+            props: { ...withOverlay.props, videoSrc: clip },
           };
         }
         const withSrc = await resolveComponentSrc(
@@ -483,6 +492,15 @@ export async function resolveImageSources(
       // as a prop instead of as the scene background layer.
       if (scene.component === "Title") {
         return resolveTitleCard(plan, scene);
+      }
+      // A video scene paints its own full-bleed frame, so the Pillow
+      // key-info banner rides as a prop (inlined here — the headless
+      // browser cannot read a file:// path) and the scene's own still
+      // is NOT bound as a background layer: it would be a second
+      // full-frame image behind the video, invisible but megabytes of
+      // base64 in the bundle.
+      if (scene.component === "VideoBackground") {
+        return resolveTextOverlay(scene, plan.projectRoot, warn);
       }
       const bound = await bindSceneBackground(plan, scene);
       return bound;
@@ -657,7 +675,12 @@ function findSceneImage(
 /** The scene's public-domain clip, by the convention the video-sources
  *  pipeline writes (`assets/video/scene_N.mp4`) — same scene-number rule
  *  as `findSceneImage`. Null when the project carries no clip, which is
- *  the normal state for every film made before the feature. */
+ *  the normal state for every film made before the feature.
+ *
+ *  `assets/ai-video/scene_N.mp4` is the AI-generated counterpart: same
+ *  scene-number rule, separate directory because its provenance (which
+ *  model, which prompt, what it cost) is recorded in its own sidecar
+ *  rather than a licence. */
 function findSceneVideo(
   plan: RenderPlan,
   scene: RenderPlanScene,
@@ -665,8 +688,11 @@ function findSceneVideo(
   if (!plan.projectRoot) return null;
   const idNum = scene.id.match(/scene[-_]?(\d+)/)?.[1];
   const n = String(idNum ? parseInt(idNum, 10) : scene.index + 1);
-  const file = path.join(plan.projectRoot, "assets", "video", `scene_${n}.mp4`);
-  return existsSync(file) ? file : null;
+  for (const dir of ["video", "ai-video"]) {
+    const file = path.join(plan.projectRoot, "assets", dir, `scene_${n}.mp4`);
+    if (existsSync(file)) return file;
+  }
+  return null;
 }
 
 /**

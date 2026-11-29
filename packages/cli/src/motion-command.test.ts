@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { Command } from "commander";
@@ -33,6 +33,33 @@ scenes:
       component: Title
       props:
         text: "hello"
+`;
+
+/** A still-first channel profile — the chinese-storybook one. The slow
+ *  push is expressed on the scene image itself, so the planner needs this
+ *  profile to route the scene through the Ken Burns branch. */
+const STILL_FIRST_STORYBOARD = `schema_version: "0.1"
+
+project:
+  id: motion-demo
+  language: zh-CN
+  fps: 30
+  width: 640
+  height: 360
+
+style:
+  channel_profile: chinese-storybook
+
+scenes:
+  - id: scene-01
+    duration: 4
+    narration:
+      text: "第一段"
+    visual:
+      component: ImageBackground
+      props:
+        src: assets/images/scene_1.jpg
+        fit: cover
 `;
 
 describe("runMotion", () => {
@@ -117,6 +144,64 @@ describe("runMotion", () => {
     const code = await runMotion({ project: "motion-demo", cwd });
     expect(code).toBe(0);
     expect(warnings.join("\n")).toContain("agent failed");
+  });
+
+  it("writes the requested Ken Burns push onto a still scene", async () => {
+    // The slow push is the whole point of the flag: a still scene must end
+    // up with kenBurnsScale > 0 so the renderer moves the camera. It
+    // reaches the planner through the still-first channel profile, which
+    // is what the chinese-storybook channel sets.
+    await writeFile(
+      path.join(project, "storyboard", "storyboard.yaml"),
+      STILL_FIRST_STORYBOARD,
+      "utf8",
+    );
+    const code = await runMotion({
+      project: "motion-demo",
+      cwd,
+      baseline: true,
+      kenBurnsScale: 0.02,
+    });
+    expect(code).toBe(0);
+    const after = await readFile(
+      path.join(project, "storyboard", "storyboard.yaml"),
+      "utf8",
+    );
+    expect(after).toMatch(/kenBurnsScale: 0\.02/);
+  });
+
+  it("carries the --ken-burns flag from the command line to the storyboard", async () => {
+    // Regression: Commander maps `--ken-burns` to `opts.kenBurns`, but the
+    // action read `opts.kenBurnsScale` — always undefined, so every still
+    // scene kept kenBurnsScale: 0 and the slow push was unreachable from
+    // the CLI. The flag must reach the storyboard through the real
+    // Commander wiring, not only through a direct runMotion() call.
+    await writeFile(
+      path.join(project, "storyboard", "storyboard.yaml"),
+      STILL_FIRST_STORYBOARD,
+      "utf8",
+    );
+    const program = new Command();
+    registerMotion(program);
+    await program.parseAsync(
+      [
+        "motion",
+        "motion-demo",
+        "--cwd",
+        cwd,
+        "--baseline",
+        "--ken-burns",
+        "0.02",
+      ],
+      { from: "user" },
+    );
+    expect(process.exitCode).toBe(0);
+    process.exitCode = undefined;
+    const after = await readFile(
+      path.join(project, "storyboard", "storyboard.yaml"),
+      "utf8",
+    );
+    expect(after).toMatch(/kenBurnsScale: 0\.02/);
   });
 });
 

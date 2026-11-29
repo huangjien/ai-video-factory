@@ -14,6 +14,7 @@ import { uploadVideo } from "@video/youtube";
 import { resolveYouTubeCredentials } from "./youtube-command.js";
 import { shortsDescription } from "./shorts-description.js";
 import {
+  MiniMaxH3LiteVideoProvider,
   MiniMaxVideoProvider,
   MockVideoProvider,
   type VideoProvider,
@@ -27,7 +28,7 @@ export interface ShortsOptions {
   cwd?: string | undefined;
   durationSec?: number;
   startSec?: number;
-  providerName?: "mock" | "minimax" | undefined;
+  providerName?: "mock" | "minimax" | "minimax-h3-lite" | undefined;
   /** Upload the extracted clip to YouTube as a Short (private). */
   upload?: boolean | undefined;
 }
@@ -262,14 +263,18 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
   await mkdir(path.join(projectRoot, "youtube"), { recursive: true });
 
   // Provider selection: mock (default, mechanical ffmpeg) or minimax (real AI
-  // video from thumbnail + shorts-hook). The minimax path requires:
-  //   - MINIMAX_API_KEY env var
+  // video from thumbnail + shorts-hook). The minimax paths require:
+  //   - minimax        → MINIMAX_API_KEY (the M Plan subscription key)
+  //   - minimax-h3-lite→ MINIMAX_VIDEO_API_KEY (the pay-as-you-go key; the
+  //                       only credential that may spend the balance)
   //   - youtube/thumbnail.{png|jpg} produced by `video thumbnail`
   //   - youtube/shorts-hook.txt produced by `video youtube`
   const provider: VideoProvider =
     opts.providerName === "minimax"
       ? new MiniMaxVideoProvider()
-      : new MockVideoProvider();
+      : opts.providerName === "minimax-h3-lite"
+        ? new MiniMaxH3LiteVideoProvider()
+        : new MockVideoProvider();
 
   let result: VideoResult;
   let runRecord: {
@@ -279,7 +284,10 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     prompt_hash: string;
   };
 
-  if (provider.name === "minimax-video") {
+  if (
+    provider.name === "minimax-video" ||
+    provider.name === "minimax-h3-lite-video"
+  ) {
     const thumb = readThumbnail(projectRoot);
     if (!thumb) {
       console.error(
@@ -319,7 +327,12 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     await writeFile(shortsPath, result.bytes);
     runRecord = {
       provider: provider.name,
-      model: defaultModel("video", "minimax"),
+      model: defaultModel(
+        "video",
+        provider.name === "minimax-h3-lite-video"
+          ? "minimax-h3-lite"
+          : "minimax",
+      ),
       input_files: [
         "youtube/thumbnail." + thumb.contentType.split("/")[1],
         "youtube/shorts-hook.txt",
@@ -457,7 +470,7 @@ export function registerShorts(program: Command): void {
     )
     .option(
       "--provider <name>",
-      "video provider: mock|minimax (default mock — minimax needs MINIMAX_API_KEY)",
+      "video provider: mock|minimax|minimax-h3-lite (default mock — minimax needs MINIMAX_API_KEY, minimax-h3-lite needs MINIMAX_VIDEO_API_KEY and is the only path that spends the account balance)",
     )
     .option(
       "--upload",
@@ -470,7 +483,7 @@ export function registerShorts(program: Command): void {
           cwd?: string;
           duration?: number;
           start?: number;
-          provider?: "mock" | "minimax";
+          provider?: "mock" | "minimax" | "minimax-h3-lite";
           upload?: boolean;
         },
       ) => {

@@ -139,6 +139,7 @@ packages/
 - **`video` not found**: symlink `bin/video` into a PATH dir (see §1). Verify with `which video` and `realpath $(which video)`.
 - **`Cannot find module '.../packages/cli/dist/index.js'`** — the `video` / `video` wrapper resolved the wrong project root. The bundled `bin/video` uses `realpath $0`, so this only happens with a custom wrapper that uses `dirname $0` or `$(pwd)`. Fix: either rebuild via `pnpm build`, or replace any custom wrapper with `bin/video`.
 - **`MINIMAX_API_KEY` missing**: needed for real image / video generation; not needed for `--fake`.
+- **`MINIMAX_VIDEO_API_KEY` missing**: only `video shorts --provider minimax-h3-lite` needs it. It is the pay-as-you-go key that pays for H3-Lite video and the ONLY credential in the repo that can spend the account balance; `MINIMAX_API_KEY` (the M Plan subscription key) covers every other MiniMax call and never touches the balance.
 - **`pnpm test` slow**: vitest runs across all packages with coverage. Use `pnpm vitest run packages/<name>` to scope.
 - **Render stuck on port**: Remotion needs a free port; check `output/` for crash logs.
 - **Render parallelism**: `RENDER_POOL` env (default 2, cap 4) runs scene

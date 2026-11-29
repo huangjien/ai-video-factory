@@ -230,6 +230,27 @@ values fall back to `paper-light` (the v0.4.3 default) at render time and
 | `npm run benchmark:verify` | render the benchmark twice and assert structural identity (§62.4) |
 | `pnpm run acceptance`      | full §62.4 audit (functional + video + engineering)               |
 
+### Sync to the website Data API
+
+Keep the `website` checkout next to this repository. From the AI Video Factory
+root, load a Data API token with write access into `DATA_API_TOKEN` and run:
+
+```sh
+pnpm data:sync project the-last-leaf
+pnpm data:sync asset brand/icon.png
+```
+
+Pass `project <id>` to sync a folder under `projects/`, or
+`asset <relative-path>` to sync a file or directory under `assets/`. Run
+`pnpm data:sync asset` to sync the entire assets directory.
+
+The uploader defaults to `https://data.huangjien.com/api/v1/`. For a local
+Worker, set `DATA_API_URL=http://localhost:8789/api/v1/` and use a local write
+token. The website uploader skips unchanged files and excludes images and
+videos from project sync. It limits uploads to 25 MiB per file and retains
+remote files after local deletion. The website checkout's
+`services/data-api/README.md` covers token creation and local Worker setup.
+
 ## Documentation
 
 | Document                                       | What it covers                                                                 |
@@ -340,7 +361,8 @@ hash-derived solid color.
 ```bash
 node packages/cli/dist/index.js final    # produces output/final-faststart.mp4
 node packages/cli/dist/index.js shorts "AI 思维链"      # mock (default, mechanical ffmpeg)
-node packages/cli/dist/index.js shorts "AI 思维链" --provider minimax  # REAL AI video
+node packages/cli/dist/index.js shorts "AI 思维链" --provider minimax         # REAL AI video (plan key)
+node packages/cli/dist/index.js shorts "AI 思维链" --provider minimax-h3-lite # REAL AI video (H3-Lite, balance)
 ```
 
 **v0.3 phase 2** adds the **MiniMaxVideoProvider** (`MiniMax-Hailuo-2.3`,
@@ -357,6 +379,15 @@ Needs `MINIMAX_API_KEY` and video quota on your MiniMax plan. The
 default `mock` path remains the offline ffmpeg-based clip (back-compat with
 v0.2) — use `--provider minimax` only when you have a thumbnail image
 and video quota available.
+
+**`--provider minimax-h3-lite`** adds the **MiniMaxH3LiteVideoProvider**
+(`MiniMax-H3-Lite`, `/v2/video_generation`): 480P/768P, 4–15 s, image-to-video
+from the thumbnail with a concrete ratio for text-only requests. It is the
+**only** provider that may spend the account balance — it reads
+`MINIMAX_VIDEO_API_KEY` (a pay-as-you-go key) and never `MINIMAX_API_KEY`
+(the M Plan subscription key every other MiniMax call uses). Keeping the
+balance-charging credential in its own variable is what confines recharged
+money to H3-Lite.
 
 ### Full v0.2 pipeline (now complete)
 

@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import {
+  mkdtemp,
+  mkdir,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -41,7 +48,19 @@ vi.mock("@video/media-generators", async (importOriginal) => {
       return generate(req);
     }
   }
-  return { ...actual, MiniMaxVideoProvider: FakeMiniMaxVideoProvider };
+  class FakeMiniMaxH3LiteVideoProvider {
+    readonly name = "minimax-h3-lite-video";
+    async generate(req: Parameters<typeof generate>[0]) {
+      const err = generateError();
+      if (err) throw err;
+      return generate(req);
+    }
+  }
+  return {
+    ...actual,
+    MiniMaxVideoProvider: FakeMiniMaxVideoProvider,
+    MiniMaxH3LiteVideoProvider: FakeMiniMaxH3LiteVideoProvider,
+  };
 });
 
 // Dynamic import is required: the vi.mock factory above must register
@@ -134,6 +153,29 @@ describe("runShorts", () => {
       durationSec: 7,
     });
     expect(existsSync(path.join(project, "runs"))).toBe(true);
+  });
+
+  it("uses the H3-Lite provider and records its model when asked", async () => {
+    await writeFile(path.join(project, "youtube", "thumbnail.jpg"), "x");
+    await writeFile(
+      path.join(project, "youtube", "shorts-hook.txt"),
+      "hook\n",
+      "utf8",
+    );
+    const code = await runShorts({
+      project: "demo",
+      cwd: root,
+      providerName: "minimax-h3-lite",
+    });
+    expect(code).toBe(0);
+    expect(existsSync(path.join(project, "youtube", "shorts.mp4"))).toBe(true);
+    const runs = await readdir(path.join(project, "runs"));
+    const record = await readFile(
+      path.join(project, "runs", runs[0] ?? ""),
+      "utf8",
+    );
+    expect(record).toContain("minimax-h3-lite-video");
+    expect(record).toContain("MiniMax-H3-Lite");
   });
 
   it("reports a video generation failure", async () => {

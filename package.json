@@ -10,6 +10,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "data:sync": "node ../website/services/data-api/sync.mjs .",
     "build": "tsc -b",
     "lint": "eslint .",
     "format": "prettier --write .",

@@ -82,7 +82,7 @@ export interface SceneCacheMeta {
  * Same contract as `IMAGE_PROMPT_REVISION` in @video/draft, and deliberately
  * manual: hashing the source tree would re-render on every comment edit.
  */
-export const RENDERER_REVISION = "16";
+export const RENDERER_REVISION = "18";
 // 2: caption type + halo + no-plate overlay
 // 3: the title card preserves inter-word spaces — each glyph is its own flex
 // item, so a bare space collapsed to zero width and headlines rendered run-on.
@@ -110,6 +110,13 @@ export const RENDERER_REVISION = "16";
 // burn the full narration (same cues as the exported SRT).
 // 13: ImageBackground's Ken-Burns default is 0.12 (was 0.08) — the slow
 // push-in now reads at arm's length instead of reading as a still frame.
+// 17: VideoBackground draws the Pillow key-info banner, and the
+// still→video swap keeps it — a video scene lost its title banner
+// entirely (the swap dropped the prop), and the banner names the scene.
+// 18: ImageBackground's Ken-Burns push now TRAVELS as well as zooms —
+// the travel was `-k*60` px, so at k=0.12 the picture moved 7 px and
+// read as a still frame; it is now a share of the frame (3% of the
+// width at k=0.12), and a still (k=0) emits no transform at all.
 
 /** Cache directory for a project — final renders in `scenes/`, draft-mode
  *  (960x540@15) renders in `scenes-draft/`. */
@@ -212,7 +219,8 @@ export function sceneCacheUsable(
 }
 
 /** The scene's clip path by the video-sources naming convention
- *  (`assets/video/scene_N.mp4`); null when absent. Mirrors the
+ *  (`assets/video/scene_N.mp4`) or its AI-generated counterpart
+ *  (`assets/ai-video/scene_N.mp4`); null when absent. Mirrors the
  *  renderer-side `findSceneVideo` — the cache must see the same file the
  *  render will bind. */
 export function sceneClipPath(
@@ -222,8 +230,11 @@ export function sceneClipPath(
 ): string | null {
   const idNum = sceneId.match(/scene[-_]?(\d+)/)?.[1];
   const n = String(idNum ? parseInt(idNum, 10) : index + 1);
-  const file = path.join(projectRoot, "assets", "video", `scene_${n}.mp4`);
-  return existsSync(file) ? file : null;
+  for (const dir of ["video", "ai-video"]) {
+    const file = path.join(projectRoot, "assets", dir, `scene_${n}.mp4`);
+    if (existsSync(file)) return file;
+  }
+  return null;
 }
 
 export function sceneImageDigest(src: string): string | null {

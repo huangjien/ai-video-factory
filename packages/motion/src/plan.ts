@@ -43,9 +43,10 @@ export interface SceneMotionInput {
   /** CS-09: channel profile. `chinese-storybook` plans a still shot by
    *  default — no entrance, no mid-scene emphasis. */
   channelProfile?: string;
-  /** CS-09: slow-push amount, 0 (still) or ~0.015 (1–2% push). Only
-   *  meaningful under a profile that opts into still shots; an explicit
-   *  human choice, never derived from the 80/15/5 sampling target. */
+  /** CS-09: slow-push amount, 0 (still) or ~0.12 (a push that reads
+   *  at arm's length). Only meaningful under a profile that opts into
+   *  still shots; an explicit human choice, never derived from the
+   *  80/15/5 sampling target. */
   kenBurnsScale?: number;
 }
 

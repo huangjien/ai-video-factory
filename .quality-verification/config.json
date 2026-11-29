@@ -1,0 +1,22 @@
+{
+  "modules": [
+    {
+      "name": "video-agent",
+      "path": ".",
+      "lint_cmd": ["pnpm", "lint"],
+      "test_cmd": ["pnpm", "test"],
+      "build_cmd": ["pnpm", "build"],
+      "coverage_log_path": null,
+      "min_total_coverage": 0,
+      "min_file_coverage": 0,
+      "file_scan_ignores": [
+        "projects/",
+        "docs/",
+        "assets/",
+        ".test.ts",
+        "test/fixtures",
+        "testdata"
+      ]
+    }
+  ]
+}

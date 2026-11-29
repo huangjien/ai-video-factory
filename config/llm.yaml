@@ -46,5 +46,8 @@ models:
     gemini: gemini-3.1-flash-image
   video:
     minimax: MiniMax-Hailuo-2.3
+    # H3-Lite is the only model the account balance may pay for — its
+    # provider reads MINIMAX_VIDEO_API_KEY, not MINIMAX_API_KEY.
+    minimax-h3-lite: MiniMax-H3-Lite
   tts:
     minimax: speech-2.8-hd

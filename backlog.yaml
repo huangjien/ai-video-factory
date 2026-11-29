@@ -1326,7 +1326,7 @@ ideas:
       - 板门店停战协定
   - id: 2026-11-19-the-duplicate-filter-that-ate-every-new-
     topic: The duplicate filter that ate every new idea
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
     created: 2026-11-19
     note: "A concrete automation-gone-wrong story with hard numbers that teaches why
@@ -1341,6 +1341,9 @@ ideas:
       - stopword filtering
       - keyword overlap detection
       - near-duplicate detection
+    drafting_at: 2026-11-29T05:00:04.119Z
+    project: the-duplicate-filter-that-ate-every-new
+    drafted_at: 2026-11-29T05:02:23.214Z
   - id: 2026-11-19-finding-duplicate-text-in-a-language-wit
     topic: Finding duplicate text in a language with no spaces
     status: proposed

@@ -429,3 +429,166 @@ describe("validateProject — scene clips must be renderable AND audited", () =>
     expect(result.ok).toBe(true);
   });
 });
+
+describe("validateProject — AI-generated scene clips", () => {
+  /** An AI clip lives in `assets/ai-video/`, NOT `assets/video/` — that
+   *  directory is reserved for public-domain footage, whose validator
+   *  demands a free licence and a 1080x1920 portrait clip. AI output is
+   *  neither, and writing a PD sidecar for it would be a false
+   *  provenance claim. Its own sidecar records what actually made it. */
+  function aiClipProject(sidecar: Record<string, unknown> | null): string {
+    const root = fixtureProject();
+    const dir = path.join(root, "assets", "ai-video");
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, "scene_2.mp4"), "mp4");
+    if (sidecar !== null) {
+      writeFileSync(
+        path.join(dir, "scene_2.source.json"),
+        JSON.stringify(sidecar),
+      );
+    }
+    return root;
+  }
+
+  const goodAiSidecar = {
+    schema: "scene-ai-video/1",
+    model: "MiniMax-H3-Lite",
+    provider: "minimax",
+    prompt: "a red ball rolling slowly on white paper",
+    generated_at: "2026-11-29T00:00:00.000Z",
+    cost_usd: 0.36,
+  };
+
+  const aiProbe = async () => ({
+    width: 1920,
+    height: 1080,
+    durationSec: 6,
+    hasAudio: false,
+  });
+
+  it("an AI clip with a provenance sidecar validates clean", async () => {
+    const root = aiClipProject(goodAiSidecar);
+    const result = await validateProject(
+      validStoryboardYaml,
+      "storyboard.yaml",
+      { projectRoot: root, registry, probeVideo: aiProbe },
+    );
+    expect(result.ok).toBe(true);
+  });
+
+  it("an AI clip without a sidecar is an error — provenance is mandatory", async () => {
+    const root = aiClipProject(null);
+    const result = await validateProject(
+      validStoryboardYaml,
+      "storyboard.yaml",
+      { projectRoot: root, registry, probeVideo: aiProbe },
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.map((e) => e.message).join("\n")).toMatch(
+        /no provenance sidecar/,
+      );
+    }
+  });
+
+  it("an AI sidecar must name the model that made the clip", async () => {
+    const root = aiClipProject({ ...goodAiSidecar, model: undefined });
+    const result = await validateProject(
+      validStoryboardYaml,
+      "storyboard.yaml",
+      { projectRoot: root, registry, probeVideo: aiProbe },
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.map((e) => e.message).join("\n")).toMatch(/model/);
+    }
+  });
+
+  it("an AI clip must match the project's own frame size", async () => {
+    const root = aiClipProject(goodAiSidecar);
+    const result = await validateProject(
+      validStoryboardYaml,
+      "storyboard.yaml",
+      {
+        projectRoot: root,
+        registry,
+        probeVideo: async () => ({
+          width: 1080,
+          height: 1920,
+          durationSec: 6,
+          hasAudio: false,
+        }),
+      },
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.map((e) => e.message).join("\n")).toMatch(
+        /1920x1080/,
+      );
+    }
+  });
+
+  it("an AI clip with an audio track is an error", async () => {
+    const root = aiClipProject(goodAiSidecar);
+    const result = await validateProject(
+      validStoryboardYaml,
+      "storyboard.yaml",
+      {
+        projectRoot: root,
+        registry,
+        probeVideo: async () => ({
+          width: 1920,
+          height: 1080,
+          durationSec: 6,
+          hasAudio: true,
+        }),
+      },
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.map((e) => e.message).join("\n")).toMatch(
+        /audio track/,
+      );
+    }
+  });
+
+  it("an AI clip too short to cover its scene is an error", async () => {
+    const root = aiClipProject(goodAiSidecar);
+    const result = await validateProject(
+      validStoryboardYaml,
+      "storyboard.yaml",
+      {
+        projectRoot: root,
+        registry,
+        probeVideo: async () => ({
+          width: 1920,
+          height: 1080,
+          durationSec: 2,
+          hasAudio: false,
+        }),
+      },
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.map((e) => e.message).join("\n")).toMatch(
+        /cannot cover the scene/,
+      );
+    }
+  });
+
+  it("an AI clip for a scene not in the storyboard is stale", async () => {
+    const root = aiClipProject(goodAiSidecar);
+    writeFileSync(path.join(root, "assets/ai-video/scene_9.mp4"), "mp4");
+    const result = await validateProject(
+      validStoryboardYaml,
+      "storyboard.yaml",
+      { projectRoot: root, registry },
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errors.map((e) => e.message).join("\n")).toMatch(
+        /no matching scene/,
+      );
+    }
+  });
+});

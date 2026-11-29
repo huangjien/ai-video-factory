@@ -420,6 +420,24 @@ a licence outside PD/CC0/PDM.
 
 **Design + status:** `docs/plans/2026-11-21-public-domain-video-scenes-design.md`.
 
+**AI-generated clips** (`assets/ai-video/scene_N.mp4`) are a separate
+directory with a separate sidecar schema (`scene-ai-video/1`: model,
+provider, prompt, generated_at, cost_usd — provenance instead of a licence).
+They are cut to THIS film's frame size, not to a shared 9:16 master, and the
+validator checks them the same way (frame size, silent, covers the scene,
+sidecar present). At render the storyboard binds `VideoBackground`
+automatically, exactly as for public-domain footage — **no storyboard edit,
+so the human approval of the storyboard stands.**
+
+**Before spending on one, read
+`docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md`.**
+It measures what a still + a Remotion Ken Burns push costs ($0) against what
+an AI segment costs ($0.04/s), and it records the defect that decides most
+cases: an AI segment does not animate the drawn composition, it RE-FRAMES it
+(the same character ends up drawn differently for those seconds, and the
+following still cannot match it). A scene whose subject is an artwork, a
+document, or a memory must not animate at all.
+
 **Gotchas.**
 
 - *A rich query finds nothing.* An archive ANDs its terms: `唐太宗` returns

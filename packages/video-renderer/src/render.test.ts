@@ -105,6 +105,7 @@ describe("renderPlanToVideo (todo 10)", () => {
   it("paints the bound scene background behind a non-ImageBackground component", async () => {
     // A loud flat-red JPEG as scene_1's art. If the background layer is
     // not actually drawn behind Title, the frame stays theme-coloured.
+    // (The push-in measurement lives in its own describe below.)
     const root = mkdtempSync(path.join(tmpdir(), "video-bg-render-"));
     mkdirSync(path.join(root, "assets", "images"), { recursive: true });
     const jpg = path.join(root, "assets", "images", "scene_1.jpg");
@@ -161,6 +162,131 @@ describe("renderPlanToVideo (todo 10)", () => {
     // The image is pure red, so its presence must pull average red UP.
     expect(withBg).toBeGreaterThan(withoutBg + 20);
   }, 180_000);
+});
+
+describe("ImageBackground — the Ken Burns push is visible on screen", () => {
+  /** A still whose only feature is a thin dark line at the EXACT centre
+   *  of the frame.
+   *
+   *  A centre marker is what makes this test meaningful: the push
+   *  scales the picture about its centre, so a zoom leaves a centre
+   *  feature exactly where it was. Only the pan moves it. An off-centre
+   *  marker also moves under the zoom, so the test would pass even for
+   *  a push that only zooms — which is what a still looks like to a
+   *  viewer.
+   *
+   *  The transition is pinned to `cut`: the renderer fades a scene in
+   *  and out by default, and a fade changes every pixel's brightness —
+   *  which a brightness-sensitive measurement reads as "movement" even
+   *  when the picture never moved. */
+  function sceneWithStill(root: string, kenBurnsScale: number): RenderPlan {
+    return {
+      ...samplePlan,
+      projectRoot: root,
+      totalFrames: 120,
+      scenes: [
+        {
+          ...samplePlan.scenes[0]!,
+          id: "scene-01",
+          index: 0,
+          startFrame: 0,
+          durationInFrames: 120,
+          component: "ImageBackground",
+          props: {
+            src: path.join(root, "assets", "images", "scene_1.jpg"),
+            fit: "cover",
+            kenBurnsScale,
+          },
+          transition: { in: "cut", out: "cut" },
+          captions: null,
+        },
+      ],
+    };
+  }
+
+  /** Column of the darkest line in a rendered frame — the marker.
+   *
+   *  Found on the COLUMN MEANS, so a fade (which scales every pixel's
+   *  brightness) does not move it. Frames are sampled at 1.0 s and
+   *  3.0 s of a 4 s scene — the film's head and tail fade through
+   *  black, and the first and last second of the clip is still dimmed
+   *  by that fade. */
+  async function markerColumn(out: string, t: number): Promise<number> {
+    const png = out.replace(/\.mp4$/, `-edge${t}.png`);
+    execFileSync(
+      "ffmpeg",
+      ["-y", "-ss", String(t), "-i", out, "-frames:v", "1", png],
+      { stdio: "ignore" },
+    );
+    const raw = execFileSync(
+      "ffmpeg",
+      ["-i", png, "-vf", "format=gray", "-f", "rawvideo", "-"],
+      { encoding: "buffer", maxBuffer: 1e8 },
+    );
+    const W = 1920;
+    const H = Math.floor(raw.length / W);
+    const colMean = new Float64Array(W);
+    for (let x = 0; x < W; x++) {
+      let sum = 0;
+      for (let y = 0; y < H; y++) sum += raw[y * W + x]!;
+      colMean[x] = sum / H;
+    }
+    let best = -1;
+    let darkest = Infinity;
+    for (let x = 0; x < W; x++) {
+      if (colMean[x]! < darkest) {
+        darkest = colMean[x]!;
+        best = x;
+      }
+    }
+    return best;
+  }
+
+  it("moves the picture when kenBurnsScale is set, and holds it still at 0", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "video-kb-"));
+    mkdirSync(path.join(root, "assets", "images"), { recursive: true });
+    // A white field with one black line at the exact horizontal centre
+    // (x = 960 of 1920, 8 px wide).
+    execFileSync(
+      "ffmpeg",
+      [
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=c=white:s=1920x1080",
+        "-vf",
+        "drawbox=x=956:y=0:w=8:h=1080:color=black:t=fill",
+        "-frames:v",
+        "1",
+        path.join(root, "assets", "images", "scene_1.jpg"),
+      ],
+      { stdio: "ignore" },
+    );
+    const outDir = mkdtempSync(path.join(tmpdir(), "video-kb-out-"));
+
+    const still = path.join(outDir, "still.mp4");
+    await renderPlanToVideo(sceneWithStill(root, 0), still);
+    const stillShift =
+      (await markerColumn(still, 1.0)) - (await markerColumn(still, 3.0));
+
+    const pushed = path.join(outDir, "pushed.mp4");
+    await renderPlanToVideo(sceneWithStill(root, 0.12), pushed);
+    const pushedShift =
+      (await markerColumn(pushed, 1.0)) - (await markerColumn(pushed, 3.0));
+
+    // A still must not drift at all.
+    expect(Math.abs(stillShift)).toBeLessThan(2);
+    // The push must read as a camera move: the picture has to travel a
+    // real share of the frame. The old expression moved it by `-k*60`
+    // px — about 6 px at k=0.12 on a 1920 frame, which no viewer can
+    // see; the travel is now a share of the frame, so 0.12 moves it
+    // about 2.5% of the width (48 px). The threshold sits between the
+    // two so a regression to the old formula fails here.
+    expect(Math.abs(pushedShift)).toBeGreaterThan(40);
+    rmSync(root, { recursive: true, force: true });
+    rmSync(outDir, { recursive: true, force: true });
+  }, 300_000);
 });
 
 describe("resolveImageSources — missing assets warn, mimes are honest", () => {
@@ -332,6 +458,87 @@ describe("resolveImageSources — every component gets a scene background", () =
     });
     expect(resolved.scenes[0]?.backgroundSrc).toBeUndefined();
     expect(resolved.scenes[0]?.props.src).toMatch(/^data:image\/png;base64,/);
+  });
+
+  it("gives a VideoBackground scene no still behind it (the video is full-bleed)", async () => {
+    // The scene's own still would be a second full-frame image under the
+    // video — invisible, but megabytes of base64 in the bundle.
+    const dir = mkdtempSync(path.join(tmpdir(), "video-bg-vb-"));
+    mkdirSync(path.join(dir, "assets", "images"), { recursive: true });
+    writeFileSync(path.join(dir, "assets", "images", "scene_2.jpg"), "x");
+    const resolved = await resolveImageSources({
+      ...samplePlan,
+      projectRoot: dir,
+      scenes: [
+        {
+          ...samplePlan.scenes[0]!,
+          id: "scene-2",
+          component: "VideoBackground",
+          props: { videoSrc: "scene-video-scene-02.mp4" },
+        },
+      ],
+    });
+    expect(resolved.scenes[0]?.backgroundSrc).toBeUndefined();
+  });
+
+  it("inlines the Pillow banner for a VideoBackground scene", async () => {
+    // The headless browser cannot read a file:// path, so the banner
+    // must be inlined — and it must survive the still→video swap, or
+    // every video scene loses its title.
+    const dir = mkdtempSync(path.join(tmpdir(), "video-bg-vbo-"));
+    mkdirSync(path.join(dir, "assets", "images"), { recursive: true });
+    const banner = path.join(dir, "banner.png");
+    writeFileSync(banner, "png-bytes");
+    const resolved = await resolveImageSources({
+      ...samplePlan,
+      projectRoot: dir,
+      scenes: [
+        {
+          ...samplePlan.scenes[0]!,
+          id: "scene-2",
+          component: "VideoBackground",
+          props: {
+            videoSrc: "scene-video-scene-02.mp4",
+            textOverlaySrc: banner,
+          },
+        },
+      ],
+    });
+    expect(resolved.scenes[0]?.props.textOverlaySrc).toMatch(
+      /^data:image\/png;base64,/,
+    );
+  });
+});
+
+describe("resolveImageSources — a clip replaces the still, banner included", () => {
+  it("swaps an ImageBackground scene for the AI clip and keeps its banner", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "video-ai-swap-"));
+    mkdirSync(path.join(dir, "assets", "ai-video"), { recursive: true });
+    mkdirSync(path.join(dir, "assets", "images"), { recursive: true });
+    const clip = path.join(dir, "assets", "ai-video", "scene_2.mp4");
+    writeFileSync(clip, "mp4");
+    const banner = path.join(dir, "banner.png");
+    writeFileSync(banner, "png-bytes");
+    const resolved = await resolveImageSources({
+      ...samplePlan,
+      projectRoot: dir,
+      scenes: [
+        {
+          ...samplePlan.scenes[0]!,
+          id: "scene-2",
+          component: "ImageBackground",
+          props: {
+            src: path.join(dir, "assets", "images", "scene_2.jpg"),
+            textOverlaySrc: banner,
+          },
+        },
+      ],
+    });
+    expect(resolved.scenes[0]?.component).toBe("VideoBackground");
+    expect(resolved.scenes[0]?.props.videoSrc).toBe(clip);
+    expect(resolved.scenes[0]?.props.textOverlaySrc).toMatch(
+      /^data:image\/png;base64,/,
+    );
   });
 });
 

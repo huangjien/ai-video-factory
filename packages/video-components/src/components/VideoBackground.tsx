@@ -19,6 +19,11 @@ export interface VideoBackgroundProps {
   /** Fit mode — cover fills the frame (may crop); contain fits
    *  without cropping. Defaults to cover. */
   fit?: "cover" | "contain";
+  /** v0.12: transparent PNG key-info title from the Pillow
+   *  text-overlay pass. The SAME layer ImageBackground draws over its
+   *  picture — a scene that swaps between the two surfaces must not
+   *  change its banner, or the swap is visible in the frame. */
+  textOverlaySrc?: string | undefined;
   /** Optional caption overlaid at the bottom — same type size and
    *  legibility treatment as `CaptionsOverlay` /
    *  `ImageBackground` so all three surfaces never disagree when
@@ -57,6 +62,7 @@ export const VideoBackground: FC<VideoBackgroundProps> = ({
   theme = darkTechTheme,
   videoSrc,
   fit = "cover",
+  textOverlaySrc,
   caption,
   width = 1920,
   height = 1080,
@@ -83,6 +89,23 @@ export const VideoBackground: FC<VideoBackgroundProps> = ({
           objectFit: fit,
         }}
       />
+      {/* The Pillow key-info banner, drawn as its own layer between the
+          video and the caption strip — the same stacking ImageBackground
+          uses, so the two surfaces are interchangeable within a film. */}
+      {textOverlaySrc !== undefined && textOverlaySrc.length > 0 ? (
+        <img
+          src={textOverlaySrc}
+          alt=""
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "fill",
+            pointerEvents: "none",
+          }}
+        />
+      ) : null}
       {/* Same bottom-weighted scrim as ImageBackground — see the note
           on SCRIM_CLEAN_UNTIL above. */}
       <div

@@ -34,6 +34,10 @@ export {
   type MiniMaxVideoProviderOptions,
 } from "./minimax-video.js";
 export {
+  MiniMaxH3LiteVideoProvider,
+  type MiniMaxH3LiteVideoProviderOptions,
+} from "./minimax-h3-lite-video.js";
+export {
   buildContactSheet,
   type ContactSheetOptions,
   type ContactSheetResult,

@@ -102,8 +102,9 @@ export interface MotionOptions {
   baseline?: boolean | undefined;
   model?: "minimax" | "glm" | undefined;
   /** CS-09: slow-push amount for a still-first channel profile. 0 (the
-   *  default, a held frame) or ~0.015 for a 1–2% push. An explicit human
-   *  choice — never derived from the 80/15/5 sampling reference. */
+   *  default, a held frame) or ~0.12 for a push that reads at arm's
+   *  length. An explicit human choice — never derived from the 80/15/5
+   *  sampling reference. */
   kenBurnsScale?: number | undefined;
   force?: boolean | undefined;
 }
@@ -366,7 +367,7 @@ export function registerMotion(program: Command): void {
     )
     .option(
       "--ken-burns <n>",
-      "CS-09: slow-push amount for a still-first channel profile — 0 (held frame, default) or ~0.015 for a 1–2% push",
+      "CS-09: slow-push amount for a still-first channel profile — 0 (held frame, default) or ~0.12 for a push that reads at arm's length",
       (v) => parseFloat(v),
     )
     .option(
@@ -382,7 +383,8 @@ export function registerMotion(program: Command): void {
           bpm?: number;
           baseline?: boolean;
           model?: "minimax" | "glm";
-          kenBurnsScale?: number;
+          /** Commander's name for `--ken-burns` — see the note in runMotion. */
+          kenBurns?: number;
           force?: boolean;
         },
       ) => {
@@ -393,8 +395,15 @@ export function registerMotion(program: Command): void {
           ...(opts.bpm !== undefined ? { bpm: opts.bpm } : {}),
           ...(opts.baseline !== undefined ? { baseline: opts.baseline } : {}),
           ...(opts.model !== undefined ? { model: opts.model } : {}),
-          ...(opts.kenBurnsScale !== undefined
-            ? { kenBurnsScale: opts.kenBurnsScale }
+          // Commander maps `--ken-burns` to `opts.kenBurns`, NOT
+          // `opts.kenBurnsScale` — reading the longer name here meant the
+          // flag was always undefined and every still scene kept
+          // `kenBurnsScale: 0` (a frozen frame). The slow push CS-09 added
+          // was unreachable from the CLI. Read the name Commander
+          // actually produces, and hand runMotion its documented
+          // `kenBurnsScale` option.
+          ...(opts.kenBurns !== undefined
+            ? { kenBurnsScale: opts.kenBurns }
             : {}),
           ...(opts.force !== undefined ? { force: opts.force } : {}),
         });

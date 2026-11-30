@@ -1314,7 +1314,7 @@ ideas:
       - 1972年西姆拉协定
   - id: 2026-11-19-为什么-冻结的冲突-对双方都有利
     topic: 为什么"冻结的冲突"对双方都有利
-    status: idea
+    status: drafted
     source: harvest:docs/plans/2026-11-18-backlog-feature-design.md
     created: 2026-11-19
     note: "反直觉的政治经济学解释，用具体停火线案例讲博弈论，能覆盖全球多个冻结冲突案例做对比 —
@@ -1324,6 +1324,9 @@ ideas:
     anchors:
       - 克什米尔 LoC
       - 板门店停战协定
+    drafting_at: 2026-11-30T08:57:09.137Z
+    project: 为什么-冻结的冲突-对双方都有利
+    drafted_at: 2026-11-30T09:01:41.896Z
   - id: 2026-11-19-the-duplicate-filter-that-ate-every-new-
     topic: The duplicate filter that ate every new idea
     status: drafted
@@ -2389,7 +2392,7 @@ ideas:
       - human-gated review
   - id: 2026-11-20-why-a-cache-can-ship-the-wrong-video
     topic: Why a cache can ship the wrong video
-    status: proposed
+    status: drafted
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-20
     note: "A visible, embarrassing failure (a mismatched published video) makes
@@ -2404,6 +2407,9 @@ ideas:
       - scene-mp4 cache sidecar
       - sha256 content digest
       - ai-era-software-engineering-11-shifts-en project
+    drafting_at: 2026-11-30T05:00:09.716Z
+    project: why-a-cache-can-ship-the-wrong-video
+    drafted_at: 2026-11-30T05:03:16.662Z
   - id: 2026-11-20-how-machines-detect-scene-cuts-and-why-y
     topic: How machines detect scene cuts (and why yours saw none)
     status: dropped
@@ -2578,7 +2584,7 @@ ideas:
       - Pindar, Olympian 10（赫拉克勒斯后裔归乡与奥林匹亚赛会的起源）
   - id: 2026-11-26-ai说有九成把握时-它真的对九成吗
     topic: AI说有九成把握时，它真的对九成吗？
-    status: proposed
+    status: drafted
     source: demand:AI可靠性与决策
     created: 2026-11-26
     note: "每次预测、实际对错和累计正确率都能同屏呈现，误差会非常直观；该区Bilibili互动率8.9%（频道3.8%）也显示出明确的受众兴趣。 —
@@ -2590,6 +2596,9 @@ ideas:
       - Language Models (Mostly) Know What They Know
       - Calibration curve
       - Brier score
+    drafting_at: 2026-11-30T01:00:05.369Z
+    project: ai说有九成把握时-它真的对九成吗
+    drafted_at: 2026-11-30T01:02:37.808Z
   - id: 2026-11-26-换个顺序-ai裁判就会改判吗
     topic: 换个顺序，AI裁判就会改判吗？
     status: drafted
@@ -2622,4 +2631,43 @@ ideas:
       - Shadow deployment
       - Traffic mirroring
       - Netflix Interleaving
+  - id: 2026-11-30-欧-亨利-纪念品-the-memento-牧师锁在盒里的-理想爱人-是她自己踢下
+    topic: 欧·亨利《纪念品》The Memento：牧师锁在盒里的"理想爱人"，是她自己踢下台的吊袜带
+    status: idea
+    source: manual
+    created: 2026-11-30
+    note: 舞台女星隐姓埋名嫁给牧师，被他的"只远远看过十几次的理想爱人"打动；偷开纪念盒，里面是她自己当年踢向观众的黄丝吊袜带。旅馆房间+倒叙两幕，约
+      2400 词。原文
+      1908《城市之声》https://en.wikisource.org/wiki/The_Voice_of_the_City_(1908)/The_Memento
+    anchors:
+      - 欧·亨利 O. Henry
+      - Rosalie Ray 罗莎莉·雷
+      - Arthur Lyle 牧师
+      - The Voice of the City 城市之声
+  - id: 2026-11-30-欧-亨利-蒂尔迪的短暂登场-the-brief-d-but-of-tildy-醉
+    topic: 欧·亨利《蒂尔迪的短暂登场》The Brief Début of Tildy：醉汉的一吻让她以为自己被爱，三天后他来道歉
+    status: idea
+    source: manual
+    created: 2026-11-30
+    note: 小餐馆两个女侍：美丽的艾琳人人捧，平凡的蒂尔迪无人问津；醉汉塞德斯亲了蒂尔迪一口，她两天里以为自己被爱；第三天他来道歉"醉了才会那样"，她扯下红发带。艾琳："真绅士根本不会来道歉"。单一场景三个人物，约
+      1900 词。原文
+      1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/The_Brief_Debut_of_Tildy
+    anchors:
+      - 欧·亨利 O. Henry
+      - Tildy 蒂尔迪
+      - Aileen 艾琳
+      - Seeders 塞德斯
+      - The Four Million 四百万
+  - id: 2026-11-30-欧-亨利-信使-by-courier-情侣吵架靠一个街头小孩传话-小孩把情话全译
+    topic: 欧·亨利《信使》By Courier：情侣吵架靠一个街头小孩传话，小孩把情话全译成俚语
+    status: idea
+    source: manual
+    created: 2026-11-30
+    note: 公园两张长椅，吵架全靠一个跑腿小孩传话，文绉绉的话被他译成街头俚语；一封信揭穿：他抱着的女人是心脏病发作被他接住的病人。几乎全对话，约 1100
+      词。原文 1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/By_Courier
+    anchors:
+      - 欧·亨利 O. Henry
+      - Dr. Arnold 阿诺德医生
+      - Miss Ashburton 阿什伯顿小姐
+      - The Four Million 四百万
 

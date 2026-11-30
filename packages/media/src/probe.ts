@@ -18,13 +18,14 @@ export interface VideoProbeMeta {
  *  message stays in one place. */
 export async function probeVideoMetaOrNull(
   file: string,
+  opts: { videoStreamDuration?: boolean } = {},
 ): Promise<VideoProbeMeta | null> {
   try {
     const stdout = await execFileAsync("ffprobe", [
       "-v",
       "error",
       "-show_entries",
-      "format=duration:stream=index,codec_type,width,height",
+      "format=duration:stream=index,codec_type,width,height,duration",
       "-of",
       "json",
       file,
@@ -35,17 +36,20 @@ export async function probeVideoMetaOrNull(
         codec_type?: string;
         width?: number;
         height?: number;
+        duration?: string;
       }[];
       format?: { duration?: string };
     };
     const video = parsed.streams?.find((s) => s.codec_type === "video");
-    const durationStr = parsed.format?.duration;
+    const durationStr = opts.videoStreamDuration
+      ? video?.duration
+      : parsed.format?.duration;
     const durationSec =
       durationStr !== undefined ? Number.parseFloat(durationStr) : Number.NaN;
     if (
       video?.width === undefined ||
       video.height === undefined ||
-      Number.isNaN(durationSec)
+      !Number.isFinite(durationSec)
     ) {
       return null;
     }

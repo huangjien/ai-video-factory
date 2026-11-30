@@ -10,6 +10,7 @@ import {
   validateProject,
   type CompileOptions,
   type RenderPlan,
+  type Storyboard,
 } from "@video/vdsl";
 import { syncSceneDurations, probeAudioDuration } from "@video/media";
 import {
@@ -47,6 +48,7 @@ import {
   resolveImageSources,
   workspaceRootFor,
 } from "./render.js";
+import { inspectFootage } from "./footage.js";
 
 const STORYBOARD_REL = "storyboard/storyboard.yaml";
 const VDSL_REL = "vdsl/vdsl.yaml";
@@ -248,6 +250,7 @@ async function renderScenesIncrementally(
   root: string,
   opts: {
     draft?: boolean;
+    requireFootage?: boolean;
     log?: (line: string) => void;
     /** Parallel scene-render workers. Default: $RENDER_POOL ?? 2 (one
      *  private Chrome per worker; 1 = serial with the shared singleton
@@ -261,6 +264,7 @@ async function renderScenesIncrementally(
     JSON.stringify({
       project: renderPlan.project,
       style: renderPlan.style,
+      ...(opts.requireFootage ? { requireFootage: true } : {}),
     }),
   );
   const result: IncrementalRenderResult = {
@@ -385,7 +389,10 @@ async function renderScenesIncrementally(
           renderPlan,
           job.sceneId,
           job.file,
-          browserPool ? { browserPool } : undefined,
+          {
+            ...(browserPool ? { browserPool } : {}),
+            ...(opts.requireFootage ? { requireFootage: true } : {}),
+          },
         );
         writeSceneCacheMeta(job.file, job.meta);
         result.renderedSceneIds.push(job.sceneId);
@@ -424,7 +431,12 @@ export interface PreviewOutcome {
  *  in-process, no nested CLI subprocess. */
 export async function renderPreviewProject(
   root: string,
-  opts: { draft?: boolean; force?: boolean; log?: (line: string) => void } = {},
+  opts: {
+    draft?: boolean;
+    force?: boolean;
+    requireFootage?: boolean;
+    log?: (line: string) => void;
+  } = {},
 ): Promise<PreviewOutcome> {
   const log = opts.log ?? (() => {});
   const fail = (error: string, lines: string[] = []): PreviewOutcome => ({
@@ -469,10 +481,47 @@ export async function renderPreviewProject(
     draft ? DRAFT_COMPILE : {},
   );
 
+  let validationText = storyboardText;
+  if (opts.requireFootage) {
+    const coverage = await inspectFootage(
+      root,
+      renderPlan.scenes.map((scene) => ({
+        id: scene.id,
+        duration: scene.durationInFrames / renderPlan.project.fps,
+      })),
+    );
+    if (coverage.errors.length > 0) return fail(coverage.errors.join("\n"));
+    renderPlan.scenes = renderPlan.scenes.map((scene, index) => ({
+      ...scene,
+      component: "VideoBackground",
+      renderer: "remotion",
+      props: {
+        videoSrc: coverage.clips[index]!,
+        ...(scene.props.textOverlaySrc !== undefined
+          ? { textOverlaySrc: scene.props.textOverlaySrc }
+          : {}),
+      },
+    }));
+    const storyboard = parseYaml(storyboardText) as Storyboard;
+    for (const [index, scene] of storyboard.scenes.entries()) {
+      scene.visual = {
+        component: "VideoBackground",
+        renderer: "remotion",
+        props: renderPlan.scenes[index]!.props,
+      };
+    }
+    validationText = stringifyYaml(storyboard);
+  }
+
   const validation = await validateProject(
-    storyboardText,
+    validationText,
     path.basename(STORYBOARD_REL),
-    { projectRoot: root, registry: REGISTRY, probeAudio: probeAudioDuration },
+    {
+      projectRoot: root,
+      registry: REGISTRY,
+      probeAudio: probeAudioDuration,
+      ...(opts.requireFootage ? { allowMissingVideoSidecars: true } : {}),
+    },
   );
   if (!validation.ok) {
     return fail(formatErrors(validation.errors));
@@ -505,7 +554,11 @@ export async function renderPreviewProject(
       resolvedPlan,
       storyboardText,
       root,
-      { ...(draft ? { draft: true } : {}), log },
+      {
+        ...(draft ? { draft: true } : {}),
+        ...(opts.requireFootage ? { requireFootage: true } : {}),
+        log,
+      },
     ));
   } finally {
     // The shared Chrome lives for the whole scene batch and is closed

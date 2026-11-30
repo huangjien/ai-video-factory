@@ -486,6 +486,9 @@ importers:
       '@video/media-generators':
         specifier: workspace:*
         version: link:../media-generators
+      '@video/prompts':
+        specifier: workspace:*
+        version: link:../prompts
       '@video/tts':
         specifier: workspace:*
         version: link:../tts

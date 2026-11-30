@@ -8,7 +8,10 @@ import {
 } from "./components/DoodleScene.js";
 import { EndCard } from "./components/EndCard.js";
 import { Image } from "./components/Image.js";
-import { ImageBackground } from "./components/ImageBackground.js";
+import {
+  DEFAULT_KEN_BURNS_SCALE,
+  ImageBackground,
+} from "./components/ImageBackground.js";
 import { VideoBackground } from "./components/VideoBackground.js";
 import { Paragraph } from "./components/Paragraph.js";
 import { Title } from "./components/Title.js";
@@ -101,7 +104,7 @@ const imageBackgroundProps = z
   .object({
     src: z.string().min(1).optional(),
     fit: z.enum(["cover", "contain"]).default("contain"),
-    kenBurnsScale: z.number().min(0).max(0.5).default(0),
+    kenBurnsScale: z.number().min(0).max(0.5).default(DEFAULT_KEN_BURNS_SCALE),
     /** v0.12: transparent PNG key-info title from the Pillow
      *  text-overlay pass. Composited between the background image
      *  and the bottom captions strip. */

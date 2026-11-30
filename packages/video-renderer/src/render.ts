@@ -22,7 +22,7 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import { isTitleStyle, TITLE_FONTS } from "@video/video-components";
 import { sharedBrowser, type BrowserPool } from "./browser.js";
 import { resolveRootSourcePath } from "./root-source.js";
-import { RENDERER_REVISION } from "./scene-cache.js";
+import { RENDERER_REVISION, sceneClipPath } from "./scene-cache.js";
 import {
   slicePlanScene,
   type RenderPlan,
@@ -295,7 +295,7 @@ export async function renderSceneToVideo(
   renderPlan: RenderPlan,
   sceneId: string,
   outPath: string,
-  opts: { browserPool?: BrowserPool } = {},
+  opts: { browserPool?: BrowserPool; requireFootage?: boolean } = {},
 ): Promise<void> {
   const { plan } = slicePlanScene(renderPlan, sceneId);
   await renderPlanToVideo(plan, outPath, opts);
@@ -340,7 +340,7 @@ export async function concatScenes(
 export async function renderPlanToVideo(
   renderPlan: RenderPlan,
   outPath: string,
-  opts: { browserPool?: BrowserPool } = {},
+  opts: { browserPool?: BrowserPool; requireFootage?: boolean } = {},
 ): Promise<void> {
   assertPlanRenderable(renderPlan);
   void sweepRemotionTemp().catch(() => {});
@@ -368,7 +368,9 @@ export async function renderPlanToVideo(
       // the workDir root, so clips copied here resolve via staticFile().
       const publicDir = path.join(workDir, "public");
       if (hasClip) {
-        planWithVideo = await resolveVideoSources(resolvedPlan, publicDir);
+        planWithVideo = await resolveVideoSources(resolvedPlan, publicDir, (message) => {
+          if (opts.requireFootage) throw new Error(message);
+        });
       }
       const entry = path.join(workDir, "entry.tsx");
       await writeFile(entry, staticEntry(), "utf8");
@@ -463,7 +465,9 @@ export async function resolveImageSources(
         // video-scenes-design.md). Captions ride the overlay track, so
         // the swap touches only the background layer; resolveVideoSources
         // then copies the clip into the bundler's public dir.
-        const clip = findSceneVideo(plan, scene);
+        const clip = plan.projectRoot === undefined
+          ? null
+          : sceneClipPath(plan.projectRoot, scene.id, scene.index);
         if (clip !== null) {
           // The Pillow key-info banner survives the swap — it is a
           // separate layer, not part of the picture the clip replaces.
@@ -667,29 +671,6 @@ function findSceneImage(
       "images",
       `scene_${n}${ext}`,
     );
-    if (existsSync(file)) return file;
-  }
-  return null;
-}
-
-/** The scene's public-domain clip, by the convention the video-sources
- *  pipeline writes (`assets/video/scene_N.mp4`) — same scene-number rule
- *  as `findSceneImage`. Null when the project carries no clip, which is
- *  the normal state for every film made before the feature.
- *
- *  `assets/ai-video/scene_N.mp4` is the AI-generated counterpart: same
- *  scene-number rule, separate directory because its provenance (which
- *  model, which prompt, what it cost) is recorded in its own sidecar
- *  rather than a licence. */
-function findSceneVideo(
-  plan: RenderPlan,
-  scene: RenderPlanScene,
-): string | null {
-  if (!plan.projectRoot) return null;
-  const idNum = scene.id.match(/scene[-_]?(\d+)/)?.[1];
-  const n = String(idNum ? parseInt(idNum, 10) : scene.index + 1);
-  for (const dir of ["video", "ai-video"]) {
-    const file = path.join(plan.projectRoot, "assets", dir, `scene_${n}.mp4`);
     if (existsSync(file)) return file;
   }
   return null;

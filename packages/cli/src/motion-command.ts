@@ -101,10 +101,8 @@ export interface MotionOptions {
   /** Skip the LLM — apply the deterministic heuristics verbatim. */
   baseline?: boolean | undefined;
   model?: "minimax" | "glm" | undefined;
-  /** CS-09: slow-push amount for a still-first channel profile. 0 (the
-   *  default, a held frame) or ~0.12 for a push that reads at arm's
-   *  length. An explicit human choice — never derived from the 80/15/5
-   *  sampling reference. */
+  /** Explicit slow-push override for a still-first channel profile.
+   *  Set to 0 to hold the frame. Never derived from the 80/15/5 reference. */
   kenBurnsScale?: number | undefined;
   force?: boolean | undefined;
 }
@@ -367,7 +365,7 @@ export function registerMotion(program: Command): void {
     )
     .option(
       "--ken-burns <n>",
-      "CS-09: slow-push amount for a still-first channel profile — 0 (held frame, default) or ~0.12 for a push that reads at arm's length",
+      "CS-09: slow-push override for a still-first channel profile — 0 for a held frame, 0.12 for the renderer default",
       (v) => parseFloat(v),
     )
     .option(

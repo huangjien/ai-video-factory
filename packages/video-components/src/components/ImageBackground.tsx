@@ -8,6 +8,8 @@ import {
   captionTextStyle,
 } from "../captionStyle.js";
 
+export const DEFAULT_KEN_BURNS_SCALE = 0.12;
+
 export interface ImageBackgroundProps {
   theme?: Theme;
   /** Image source — data URL (`data:image/jpeg;base64,...`) or any
@@ -19,7 +21,7 @@ export interface ImageBackgroundProps {
   fit?: "cover" | "contain";
   /** Ken-Burns motion: slow zoom + pan throughout the scene so the
    * background reads as alive rather than static. Set to 0 to disable.
-   * Defaults to 0 to preserve the original framing. */
+   * Defaults to a 12% push. */
   kenBurnsScale?: number;
   /** Optional caption overlaid at the bottom — keeps the scene
    *  informative even when the background image is a placeholder
@@ -64,7 +66,7 @@ export const ImageBackground: FC<ImageBackgroundProps> = ({
   theme = darkTechTheme,
   src,
   fit = "contain",
-  kenBurnsScale = 0,
+  kenBurnsScale = DEFAULT_KEN_BURNS_SCALE,
   caption,
   textOverlaySrc,
   width = 1920,
@@ -121,7 +123,9 @@ export const ImageBackground: FC<ImageBackgroundProps> = ({
             // A still emits no transform at all: the browser then
             // composites the picture at its native position, with no
             // sub-pixel rounding of its own.
-            ...(still ? {} : { transform: `scale(${scale}) translate(${tx}px, ${ty}px)` }),
+            ...(still
+              ? {}
+              : { transform: `scale(${scale}) translate(${tx}px, ${ty}px)` }),
           }}
         />
       ) : null}

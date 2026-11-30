@@ -114,6 +114,7 @@ describe("runMake progress events (video-progress/1)", () => {
       "tts scene_1",
       "tts scene_2",
       "tts",
+      "voice-cast",
       "sync-durations",
       "captions",
       "audio-assets",

@@ -1,0 +1,262 @@
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+import {
+  analyzeVoiceCast,
+  applyVoiceCastRewrite,
+  decideVoiceCast,
+  rewriteReportedSpeech,
+  segmentsFor,
+  type VoiceCastAnalysis,
+} from "./voice-cast.js";
+
+const narrator = {
+  provider: "minimax" as const,
+  voice: "Chinese (Mandarin)_Male_Announcer",
+};
+
+const twoRoles: VoiceCastAnalysis = {
+  roles: [
+    { id: "twenty", name: "二十元券", gender: "male", tone: "steady" },
+    { id: "mike", name: "迈克", gender: "male", tone: "gruff" },
+  ],
+  quotes: [
+    { scene: "scene_4", index: 0, role: "twenty" },
+    { scene: "scene_9", index: 0, role: "mike" },
+  ],
+  reported: [],
+};
+
+const scenes = [
+  { id: "scene_4", narration: "头顶那张说：“老杰克要大闹一场。”" },
+  { id: "scene_9", narration: "迈克说：“收。”" },
+];
+
+describe("decideVoiceCast", () => {
+  it("goes multi-voice when two roles each own a quoted line", () => {
+    const d = decideVoiceCast({ scenes, analysis: twoRoles, language: "zh-CN", narrator });
+
+    expect(d.mode).toBe("multi");
+    expect(d.dialogue).toEqual({ scene_4: { 0: "twenty" }, scene_9: { 0: "mike" } });
+    expect(d.narrator).toEqual(narrator);
+    expect(d.cast.twenty?.voice).toBe("zh-CN-YunjianNeural");
+    expect(d.cast.twenty?.rate).toBe("-4%");
+    expect(d.cast.mike?.voice).toBe("zh-CN-YunyangNeural");
+    expect(d.cast.mike?.rate).toBe("+4%");
+  });
+});
+
+describe("decideVoiceCast — the two-role threshold", () => {
+  it("stays single-voiced when only one role speaks", () => {
+    const oneRole: VoiceCastAnalysis = {
+      ...twoRoles,
+      quotes: [
+        { scene: "scene_4", index: 0, role: "twenty" },
+        { scene: "scene_9", index: 0, role: "twenty" },
+      ],
+    };
+    const d = decideVoiceCast({ scenes, analysis: oneRole, language: "zh-CN", narrator });
+
+    expect(d.mode).toBe("single");
+    expect(d.cast).toEqual({});
+    expect(d.reason).toMatch(/1 speaking role/);
+  });
+
+  it("drops attributions the article cannot back: unknown scene, out-of-range index, undeclared role", () => {
+    const sloppy: VoiceCastAnalysis = {
+      ...twoRoles,
+      quotes: [
+        { scene: "scene_99", index: 0, role: "twenty" },
+        { scene: "scene_4", index: 3, role: "twenty" },
+        { scene: "scene_9", index: 0, role: "narrator" },
+      ],
+    };
+    const d = decideVoiceCast({ scenes, analysis: sloppy, language: "zh-CN", narrator });
+
+    expect(d.mode).toBe("single");
+    expect(d.dialogue).toEqual({});
+  });
+});
+
+describe("assignVoices", () => {
+  it("casts English women and men from separate lists, never the narrator's voice", () => {
+    const d = decideVoiceCast({
+      scenes,
+      analysis: {
+        roles: [
+          { id: "woman", name: "the woman", gender: "female", tone: "weary" },
+          { id: "one", name: "the one-dollar bill", gender: "male", tone: "bright" },
+        ],
+        quotes: [
+          { scene: "scene_4", index: 0, role: "woman" },
+          { scene: "scene_9", index: 0, role: "one" },
+        ],
+        reported: [],
+      },
+      language: "en-US",
+      narrator: { provider: "edge", voice: "en-US-ChristopherNeural" },
+    });
+
+    expect(d.mode).toBe("multi");
+    expect(d.cast).toEqual({
+      woman: { voice: "en-US-AvaNeural", rate: "-8%" },
+      one: { voice: "en-US-AndrewNeural", rate: "+2%" },
+    });
+  });
+});
+
+describe("segmentsFor", () => {
+  it("splits a narration into narrator and role segments, quote marks stripped", () => {
+    const segs = segmentsFor("头顶那张说：“老杰克要大闹一场。”脏钱，是流行词。", { 0: "twenty" });
+
+    expect(segs).toEqual([
+      { speaker: "narrator", text: "头顶那张说：" },
+      { speaker: "twenty", text: "老杰克要大闹一场。" },
+      { speaker: "narrator", text: "脏钱，是流行词。" },
+    ]);
+  });
+
+  it("never hands a dangling quote mark to the synthesizer (Edge returns no audio for it)", () => {
+    const segs = segmentsFor('He said, "Take it."', { 0: "old_jack" });
+
+    expect(segs.map((s) => s.text)).toEqual(["He said,", "Take it."]);
+    expect(segs.every((s) => !/["“”]/.test(s.text))).toBe(true);
+  });
+});
+
+describe("analyzeVoiceCast", () => {
+  const reply = JSON.stringify({
+    roles: [{ id: "twenty", name: "二十元券", gender: "male", tone: "steady" }],
+    quotes: [{ scene: "scene_4", index: 0, role: "twenty" }],
+    reported: [{ scene: "scene_9", role: "mike", quote: "收。" }],
+  });
+
+  it("numbers every quoted line for the model and returns its JSON", async () => {
+    const asked: string[] = [];
+    const chat = async (messages: { content: string }[]) => {
+      asked.push(messages.map((m) => m.content).join("\n"));
+      return "```json\n" + reply + "\n```";
+    };
+
+    const a = await analyzeVoiceCast({ scenes, language: "zh-CN", chat });
+
+    expect(a).toEqual(JSON.parse(reply));
+    expect(asked[0]).toContain("scene_4");
+    expect(asked[0]).toContain("quote[0]");
+    expect(asked[0]).toContain("zh-CN");
+  });
+
+  it("returns null when the reply is not the expected JSON, so the film stays single-voiced", async () => {
+    const a = await analyzeVoiceCast({
+      scenes,
+      language: "zh-CN",
+      chat: async () => "Two voices would be nice here.",
+    });
+
+    expect(a).toBeNull();
+  });
+});
+
+describe("rewriteReportedSpeech", () => {
+  const reportedScenes = [
+    { id: "scene_9", narration: "老杰克把它揭下来，递给她，说这是一张脏钞。" },
+  ];
+  const reported = [{ scene: "scene_9", role: "old_jack", quote: "这是一张脏钞。" }];
+
+  it("turns a reported line into a quoted one and attributes it to the speaker", async () => {
+    const chat = async () => "老杰克把它揭下来，递给她：“这是一张脏钞。”";
+
+    const r = await rewriteReportedSpeech({
+      scenes: reportedScenes,
+      reported,
+      language: "zh-CN",
+      chat,
+    });
+
+    expect(r).toEqual({
+      scene_9: { narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”", role: "old_jack", index: 0 },
+    });
+  });
+
+  it("rejects a rewrite that adds no quote or balloons the narration", async () => {
+    const noQuote = await rewriteReportedSpeech({
+      scenes: reportedScenes,
+      reported,
+      language: "zh-CN",
+      chat: async () => "老杰克把它揭下来，递给她，说这是一张脏钞。",
+    });
+    const balloon = await rewriteReportedSpeech({
+      scenes: reportedScenes,
+      reported,
+      language: "zh-CN",
+      chat: async () => `他说：“这是一张脏钞。”${"很久很久以后，".repeat(60)}`,
+    });
+
+    expect(noQuote).toEqual({});
+    expect(balloon).toEqual({});
+  });
+});
+
+describe("applyVoiceCastRewrite", () => {
+  it("rewrites the narration lines in article.md and keeps a backup of the original", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "voice-cast-"));
+    const articlePath = path.join(dir, "article.md");
+    const original = [
+      "---",
+      "project: t",
+      "language: zh-CN",
+      "duration_target_sec: 60",
+      "voice: v",
+      "---",
+      "## Scenes",
+      "",
+      "```yaml",
+      "scenes:",
+      "  - id: scene_9",
+      "    duration: 8",
+      "    caption: c9",
+      "    visual: v9",
+      "    narration: |",
+      "      老杰克把它揭下来，递给她，说这是一张脏钞。",
+      "  - id: scene_10",
+      "    duration: 5",
+      "    caption: c10",
+      "    visual: v10",
+      "    narration: |",
+      "      别的，一个字也不肯再讲。",
+      "```",
+      "",
+    ].join("\n");
+    await writeFile(articlePath, original, "utf8");
+
+    const scenes = await applyVoiceCastRewrite(dir, {
+      scene_9: { narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”", role: "old_jack", index: 0 },
+    });
+
+    expect(await readFile(path.join(dir, "article.md.bak"), "utf8")).toBe(original);
+    expect(scenes.map(({ id, narration }) => ({ id, narration }))).toEqual([
+      { id: "scene_9", narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”\n" },
+      { id: "scene_10", narration: "别的，一个字也不肯再讲。\n" },
+    ]);
+  });
+});
+
+describe("analyzeVoiceCast — reasoning models", () => {
+  it("reads the JSON that follows a <think> block (MiniMax-M3 thinks before it answers)", async () => {
+    const a = await analyzeVoiceCast({
+      scenes,
+      language: "zh-CN",
+      chat: async () =>
+        "<think>scene 4's {quote} belongs to the twenty… I will answer now.</think>\n" +
+        JSON.stringify({
+          roles: [{ id: "twenty", name: "二十元券", gender: "male" }],
+          quotes: [{ scene: "scene_4", index: 0, role: "twenty" }],
+          reported: [],
+        }),
+    });
+
+    expect(a?.quotes).toEqual([{ scene: "scene_4", index: 0, role: "twenty" }]);
+  });
+});

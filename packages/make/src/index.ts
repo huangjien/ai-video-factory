@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  mkdtemp,
   mkdir,
   writeFile,
   readFile,
@@ -10,6 +11,7 @@ import {
 } from "node:fs/promises";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import {
   parseArticleWithRecovery,
@@ -21,7 +23,14 @@ import {
   IMAGE_PROMPT_REVISION,
   type ParsedArticle,
 } from "@video/draft";
-import { MiniMaxProvider, withRetry } from "@video/llm";
+import { MiniMaxProvider, stripReasoning, withRetry, type Provider } from "@video/llm";
+import {
+  applyVoiceCast,
+  runVoiceCast,
+  type SynthesizeSegment,
+  type VoiceCastStageResult,
+} from "./voice-cast-stage.js";
+import type { VoiceCastChat } from "./voice-cast.js";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import {
   FakeTTSProvider,
@@ -32,6 +41,7 @@ import {
   voiceboxStatus,
   TTSError,
   type TTSProvider,
+  type TTSResult,
 } from "@video/tts";
 import { resolveNarration } from "./narration.js";
 import { resolveSceneCast } from "./scene-cast.js";
@@ -360,12 +370,16 @@ export function heartbeat<T>(
 
 export interface MakeOptions {
   projectRoot: string;
+  requireFootage?: boolean;
   /** Use offline fake provider (no Edge-TTS network call). */
   fake?: boolean;
   /** Skip steps whose outputs are newer than their inputs. Default true. */
   idempotent?: boolean;
   /** If true, log what would be done without executing. */
   dryRun?: boolean;
+  /** Voice cast: "auto" (default) lets the stage decide whether quoted
+   *  characters get voices of their own; "off" never re-voices a film. */
+  voiceCast?: "auto" | "on" | "off" | undefined;
   /** Image provider for scene visuals: "minimax" | "openai" | "gemini"
    * (hosted AI image APIs), "mock" (deterministic placeholder), or
    * "none" (skip image generation; scenes without cached images use the
@@ -454,7 +468,7 @@ export async function runMake(
   }
 
   const articleMd = await readFile(articlePath, "utf8");
-  let article;
+  let article: ParsedArticle;
   try {
     const parsed = parseArticleWithRecovery(articleMd);
     article = parsed.article;
@@ -475,6 +489,19 @@ export async function runMake(
     );
     return report;
   }
+  if (opts.requireFootage) {
+    const { inspectFootage } = await import("@video/video-renderer");
+    const coverage = await inspectFootage(opts.projectRoot, article.scenes.map((_, index) => ({
+      id: `scene-${String(index + 1).padStart(2, "0")}`,
+    })));
+    report.steps.push({
+      name: "footage-coverage",
+      status: coverage.errors.length > 0 ? "fail" : "ran",
+      outputs: [...coverage.lines, ...coverage.errors],
+    });
+    if (coverage.errors.length > 0) return report;
+  }
+
   const audioConfig = parseYaml(
     await readFile(audioConfigPath, "utf8"),
   ) as AudioConfigShape;
@@ -511,20 +538,22 @@ export async function runMake(
     //    Produces assets/images/scene_N.jpg used by ImageBackground.
     //    `--fake` defaults to "none" so it can use cached images without
     //    making network requests; missing images remain quiet backgrounds.
-    await step("generate-visuals", () =>
-      generateSceneVisuals(opts.projectRoot, article, {
-        provider: resolveImageProvider(
-          opts.fake,
-          opts.imageProvider,
-          article.frontmatter.image_provider,
-        ),
-        onEvent: emit,
-        ...(opts.sources !== undefined ? { sources: opts.sources } : {}),
-        ...(opts.videoSources !== undefined
-          ? { videoSources: opts.videoSources }
-          : {}),
-      }),
-    );
+    if (!opts.requireFootage) {
+      await step("generate-visuals", () =>
+        generateSceneVisuals(opts.projectRoot, article, {
+          provider: resolveImageProvider(
+            opts.fake,
+            opts.imageProvider,
+            article.frontmatter.image_provider,
+          ),
+          onEvent: emit,
+          ...(opts.sources !== undefined ? { sources: opts.sources } : {}),
+          ...(opts.videoSources !== undefined
+            ? { videoSources: opts.videoSources }
+            : {}),
+        }),
+      );
+    }
 
     // 1b. v0.12: Pillow text-overlay pass. Reads storyboard.yaml, walks
     //     every scene, and writes a transparent PNG to
@@ -535,17 +564,76 @@ export async function runMake(
     //     no-op for non-image scenes, but the noise is not.
     await step("text-overlay", () => runTextOverlayPass(opts.projectRoot));
 
-    // 1b. TTS scenes — narrate each scene's voice-over text.
-    await step("tts", () =>
+    // 1b. TTS scenes — narrate each scene's voice-over text. The voice it
+    // settles on feeds the voice-cast stage below.
+    const narration: { provider?: TTSProvider; voice?: string } = {};
+    const ttsStep = () =>
       runTts(
         opts.projectRoot,
         article,
         audioConfig,
-        { fake: opts.fake === true },
+        { fake: opts.fake === true, narration },
         deps.mp3ToWav,
         emit,
-      ),
-    );
+      );
+    await step("tts", ttsStep);
+
+    // 1b′. Voice cast — should quoted characters get voices of their own?
+    // The model advises, the rule in voice-cast.ts decides (two roles, two
+    // lines); no model or no advice leaves the film single-voiced. A film
+    // that only REPORTS its dialogue gets those lines turned into quotes
+    // (article.md backed up first), so its narrations are re-synthesized
+    // before the dub.
+    // --fake / a mock image provider means an offline run: no model call.
+    const voiceCastModel =
+      opts.fake === true || opts.imageProvider === "mock" ? null : new MiniMaxProvider();
+    let voiceCast: VoiceCastStageResult | undefined;
+    await step("voice-cast", async () => {
+      voiceCast = await runVoiceCast({
+        projectRoot: opts.projectRoot,
+        article,
+        language: article.frontmatter.language,
+        mode: opts.voiceCast ?? "auto",
+        narrator: {
+          provider: narration.provider?.name ?? "",
+          voice: narration.voice ?? "",
+        },
+        chat: voiceCastModel === null ? null : voiceCastChat(voiceCastModel),
+        synthesize: null,
+      });
+      return voiceCast.lines;
+    });
+    if (voiceCast?.rewritten) {
+      article = voiceCast.article;
+      await step("sync-storyboard", () =>
+        syncStoryboardFromArticle(opts.projectRoot, article),
+      );
+      await step("tts", ttsStep);
+    }
+    const narratorProvider = narration.provider;
+    const narratorVoice = narration.voice;
+    const decided = voiceCast;
+    if (decided?.decision.mode === "multi" && narratorProvider !== undefined && narratorVoice !== undefined) {
+      const segmentDir = await mkdtemp(path.join(tmpdir(), "voice-cast-segs-"));
+      try {
+        await step("voice-cast-dub", () =>
+          applyVoiceCast({
+            projectRoot: opts.projectRoot,
+            article,
+            decision: decided.decision,
+            language: article.frontmatter.language,
+            narrator: { provider: narratorProvider.name, voice: narratorVoice },
+            synthesize: voiceCastSynthesizer(
+              narratorProvider,
+              article.frontmatter.language,
+              segmentDir,
+            ),
+          }),
+        );
+      } finally {
+        rm(segmentDir, { recursive: true, force: true }).catch(() => undefined);
+      }
+    }
 
     // 1b. Resync storyboard.yaml durations to actual TTS lengths.
     await step("sync-durations", () => syncSceneDurations(opts.projectRoot));
@@ -566,7 +654,9 @@ export async function runMake(
 
     // 3. Render preview (compile article → VDSL → mp4).
     await step("render-preview", () =>
-      (deps.renderPreview ?? runRenderPreview)(opts.projectRoot, article),
+      deps.renderPreview
+        ? deps.renderPreview(opts.projectRoot, article)
+        : runRenderPreview(opts.projectRoot, opts.requireFootage === true),
     );
 
     // 4. Mix narration + BGM + SFX cues.
@@ -1763,7 +1853,7 @@ async function runTts(
   projectRoot: string,
   article: ParsedArticle,
   audioConfig: AudioConfigShape,
-  opts: { fake?: boolean },
+  opts: { fake?: boolean; narration?: { provider?: TTSProvider; voice?: string } },
   convertMp3: (
     mp3Bytes: Uint8Array,
     minDurationSec: number,
@@ -1812,6 +1902,10 @@ async function runTts(
   });
   const provider: TTSProvider = decision.provider;
   const voice = decision.voice;
+  if (opts.narration !== undefined) {
+    opts.narration.provider = provider;
+    opts.narration.voice = voice;
+  }
   for (const w of decision.warnings) {
     console.warn(`warning: ${w}`);
   }
@@ -2296,12 +2390,13 @@ export async function resolveLibraryBgm(
 
 async function runRenderPreview(
   projectRoot: string,
-  _article: ParsedArticle,
+  requireFootage: boolean,
 ): Promise<string[]> {
   // In-process call into the shared preview operation (same one behind
   // `video preview`) — no nested CLI subprocess, no dist-path assumptions.
   const { renderPreviewProject } = await import("@video/video-renderer");
   const outcome = await renderPreviewProject(projectRoot, {
+    requireFootage,
     log: (l) => console.log(l),
   });
   for (const warning of outcome.warnings) console.warn(warning);
@@ -2432,3 +2527,46 @@ async function collectOutputs(projectRoot: string): Promise<string[]> {
 }
 
 export { MockAudioAssetProvider };
+
+/** The chat call the voice-cast stage makes, bound to make's own
+ *  expansion provider. */
+function voiceCastChat(provider: Provider): VoiceCastChat {
+  // No hidden reasoning: the answer is a small JSON object, and thinking
+  // only adds minutes (the judge measured the same trade-off).
+  return async (messages) =>
+    stripReasoning((await provider.chat({ messages, temperature: 0, thinking: "disabled" })).content);
+}
+
+/** One segment → one MP3 on disk. The narrator keeps its own provider;
+ *  every character goes through Edge at the cast's speaking rate. */
+function voiceCastSynthesizer(
+  narrator: TTSProvider,
+  language: string,
+  dir: string,
+): SynthesizeSegment {
+  const edge = new Map<string, TTSProvider>();
+  let n = 0;
+  return async (segment, voice) => {
+    let provider: TTSProvider = narrator;
+    if (voice.rate !== undefined) {
+      provider = edge.get(voice.rate) ?? new EdgeTTSProvider({ rate: voice.rate });
+      edge.set(voice.rate, provider);
+    }
+    // Edge now and then answers a perfectly good request with no audio
+    // at all; the same text goes through on a retry.
+    let result: TTSResult | undefined;
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        result = await provider.synthesize({ text: segment.text, voice: voice.voice, language });
+        break;
+      } catch (error) {
+        if (attempt === 3) throw error;
+        await new Promise((resolve) => setTimeout(resolve, attempt * 1200));
+      }
+    }
+    if (result === undefined) throw new Error("voice-cast: synthesis failed");
+    const file = path.join(dir, `seg-${n++}.mp3`);
+    await writeFile(file, result.audio);
+    return { file, durationSec: result.durationMs / 1000 };
+  };
+}

@@ -27,3 +27,4 @@ export {
   type SceneCacheMeta,
   type SceneCacheTerms,
 } from "./scene-cache.js";
+export { inspectFootage } from "./footage.js";

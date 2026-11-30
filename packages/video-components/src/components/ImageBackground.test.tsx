@@ -31,7 +31,7 @@ describe("ImageBackground Ken-Burns scale", () => {
     expect(markup).toContain("scale(1.12");
   });
 
-  it("defaults to the full image without zoom", () => {
+  it("defaults to a 12% push", () => {
     const markup = renderToStaticMarkup(
       <ImageBackground
         src={SRC}
@@ -41,7 +41,7 @@ describe("ImageBackground Ken-Burns scale", () => {
       />,
     );
     expect(markup).toContain("object-fit:contain");
-    expect(markup).not.toContain("scale(1.");
+    expect(markup).toContain("scale(1.12");
   });
 
   it("travels as well as zooms — the end frame pans a real share of the frame", () => {

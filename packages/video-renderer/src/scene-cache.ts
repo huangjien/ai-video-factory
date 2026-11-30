@@ -82,7 +82,7 @@ export interface SceneCacheMeta {
  * Same contract as `IMAGE_PROMPT_REVISION` in @video/draft, and deliberately
  * manual: hashing the source tree would re-render on every comment edit.
  */
-export const RENDERER_REVISION = "18";
+export const RENDERER_REVISION = "19";
 // 2: caption type + halo + no-plate overlay
 // 3: the title card preserves inter-word spaces — each glyph is its own flex
 // item, so a bare space collapsed to zero width and headlines rendered run-on.
@@ -117,6 +117,7 @@ export const RENDERER_REVISION = "18";
 // the travel was `-k*60` px, so at k=0.12 the picture moved 7 px and
 // read as a still frame; it is now a share of the frame (3% of the
 // width at k=0.12), and a still (k=0) emits no transform at all.
+// 19: image backgrounds use the 12% push when no scale was specified.
 
 /** Cache directory for a project — final renders in `scenes/`, draft-mode
  *  (960x540@15) renders in `scenes-draft/`. */
@@ -220,9 +221,8 @@ export function sceneCacheUsable(
 
 /** The scene's clip path by the video-sources naming convention
  *  (`assets/video/scene_N.mp4`) or its AI-generated counterpart
- *  (`assets/ai-video/scene_N.mp4`); null when absent. Mirrors the
- *  renderer-side `findSceneVideo` — the cache must see the same file the
- *  render will bind. */
+ *  (`assets/ai-video/scene_N.mp4`); null when absent. Shared by the renderer,
+ *  footage validation, and the scene cache. */
 export function sceneClipPath(
   projectRoot: string,
   sceneId: string,

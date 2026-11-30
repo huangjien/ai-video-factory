@@ -162,6 +162,21 @@ images remain visible; a scene without an image shows the theme background
 and narration captions. No geometric placeholder illustration is rendered.
 Pass `--image-provider mock` only when you want placeholder images.
 
+#### Render footage in every scene
+
+Run `video make-footage <project> --dry-run` to see which clip will play in
+each scene. Supply `assets/video/scene_1.mp4`, `scene_2.mp4`, and so on, or
+put generated clips under `assets/ai-video/` with the same names. When both
+folders have a clip for a scene, `assets/video/` takes precedence.
+
+Run `video make-footage <project>` to render with the approved storyboard's
+narration and captions. This command uses footage for the opener as well
+as all other scenes. It fails on missing or unreadable clips and checks clip
+length again against the final narration timing before rendering. The source
+clips play muted. Project approval gates apply as usual. Local renders accept
+supplied clips without sidecars. Standalone validation still checks footage
+provenance.
+
 #### Resolving the project argument
 
 Every verb that takes a project argument resolves it the same forgiving way,
@@ -987,6 +1002,25 @@ ten scenes per film and uses `VideoBackground` where it finds a matching
 public-domain clip. Scenes without a match follow the usual visual workflow.
 Disable retrieval with `--video-sources off` or `video_sources: "off"` in
 the article frontmatter. The command-line flag takes precedence.
+
+### Voice cast — one narrator or one voice per character
+
+`video make` runs a voice-cast stage after TTS. A model reads the narration
+and reports which quoted lines belong to a character (not to the narrator
+quoting an inscription), and a deterministic rule decides: two speaking roles
+with at least two quoted lines between them go multi-voice, anything else
+stays single-voiced. Characters are then voiced from the Edge TTS list
+(zh-CN: 云健 / 云扬 / 云希 / 晓晓, en-US: Andrew / Guy / Brian / Ava — the
+narrator keeps its own voice), and the scenes that carry a character line
+are rebuilt from per-speaker segments with a short pause at each speaker
+change. The decision is recorded in `voice-cast.json`.
+
+A script that only REPORTS its dialogue gets those lines turned into quotes
+first (the original is kept as `article.md.bak`), so a film whose dialogue
+is all indirect speech can still be voiced per character. `--voice-cast off`
+skips the stage; `--voice-cast auto` is the default. The stage never fails a
+render: no model, no usable answer, or a rewrite that does not validate all
+leave the film with a single narrator.
 
 ### Backlog judge experiment
 

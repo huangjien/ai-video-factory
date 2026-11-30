@@ -1,0 +1,434 @@
+/** Voice cast — should a film be narrated by one voice, or should quoted
+ *  characters get voices of their own?
+ *
+ *  The split follows the repo's decision-layer contract (§4 of the v0.11
+ *  plan): a model ADVISES (which quoted line belongs to which character),
+ *  deterministic code DECIDES (two roles, two lines, or the film stays
+ *  single-voiced). Everything here is pure; the synthesis lives in
+ *  `runVoiceCast` (index.ts). */
+
+import { copyFile, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+import { parseArticle, type ParsedArticle } from "@video/draft";
+import { stripReasoning } from "@video/llm";
+import { fillPrompt, loadPrompt } from "@video/prompts";
+
+export type VoiceGender = "male" | "female";
+export type VoiceTone = "bright" | "steady" | "gruff" | "weary" | "neutral";
+
+export interface VoiceCastScene {
+  id: string;
+  narration: string;
+}
+
+export interface VoiceCastRole {
+  id: string;
+  name: string;
+  gender: VoiceGender;
+  tone?: VoiceTone | undefined;
+}
+
+export interface VoiceCastQuote {
+  scene: string;
+  /** The n-th quoted span in that scene's narration, from 0. */
+  index: number;
+  role: string;
+}
+
+/** Direct speech the narration only REPORTS ("he said it was tainted")
+ *  — a candidate for rewriting into a quoted line. */
+export interface VoiceCastReported {
+  scene: string;
+  role: string;
+  quote: string;
+}
+
+/** What the model returns about one article. */
+export interface VoiceCastAnalysis {
+  roles: VoiceCastRole[];
+  quotes: VoiceCastQuote[];
+  reported: VoiceCastReported[];
+}
+
+export interface NarratorVoice {
+  provider: string;
+  voice: string;
+}
+
+export interface CastVoice {
+  voice: string;
+  rate: string;
+}
+
+export interface VoiceCastDecision {
+  mode: "multi" | "single";
+  reason: string;
+  narrator: NarratorVoice;
+  /** role id → Edge TTS voice. Empty when single. */
+  cast: Record<string, CastVoice>;
+  /** scene id → quote index → role id. Empty when single. */
+  dialogue: Record<string, Record<number, string>>;
+  roles: VoiceCastRole[];
+}
+
+/** Paired double quotes, curly or straight. The `s` flag lets a quote
+ *  span the line breaks of a block-scalar narration. */
+export const QUOTE_PATTERN = /“.*?”|".*?"/gs;
+
+export function quoteCount(narration: string): number {
+  return [...narration.matchAll(QUOTE_PATTERN)].length;
+}
+
+/** Edge TTS voices per language, in casting order. The narrator's own
+ *  voice (MiniMax zh / Christopher en) is deliberately absent, so a
+ *  character can never sound like the narrator. zh-CN has six Edge
+ *  voices; Yunxia (a child voice) is left out on purpose. */
+const CAST_VOICES: Record<string, { male: string[]; female: string[] }> = {
+  "zh-CN": {
+    male: ["zh-CN-YunjianNeural", "zh-CN-YunyangNeural", "zh-CN-YunxiNeural"],
+    female: ["zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural"],
+  },
+  "en-US": {
+    male: [
+      "en-US-AndrewNeural",
+      "en-US-GuyNeural",
+      "en-US-BrianNeural",
+      "en-US-RogerNeural",
+    ],
+    female: [
+      "en-US-AvaNeural",
+      "en-US-JennyNeural",
+      "en-US-MichelleNeural",
+    ],
+  },
+};
+
+/** How a character's temperament maps to the Edge speaking rate. */
+const TONE_RATE: Record<VoiceTone, string> = {
+  bright: "+2%",
+  steady: "-4%",
+  gruff: "+4%",
+  weary: "-8%",
+  neutral: "+0%",
+};
+
+/** Deterministic casting: each gender walks its own list in order, so the
+ *  same roles always get the same voices and no two roles of one gender
+ *  share a voice until the list is exhausted. */
+export function assignVoices(
+  language: string,
+  roles: VoiceCastRole[],
+): Record<string, CastVoice> {
+  const table = CAST_VOICES[language] ?? CAST_VOICES["en-US"]!;
+  const cursor = { male: 0, female: 0 };
+  const cast: Record<string, CastVoice> = {};
+  for (const role of roles) {
+    const list = table[role.gender];
+    const voice = list[cursor[role.gender] % list.length]!;
+    cursor[role.gender] += 1;
+    cast[role.id] = { voice, rate: TONE_RATE[role.tone ?? "neutral"]! };
+  }
+  return cast;
+}
+
+/** The rule, in code: a film goes multi-voice only when at least
+ *  MIN_ROLES distinct characters each own a quoted line and at least
+ *  MIN_QUOTES quoted lines are attributed in total. Everything the model
+ *  attributes to a scene that does not exist, a quote index that does not
+ *  exist, or a role it did not declare is dropped before counting — a
+ *  model cannot talk the pipeline into multi-voice on its own. */
+export const MIN_ROLES = 2;
+export const MIN_QUOTES = 2;
+
+export function decideVoiceCast(opts: {
+  scenes: VoiceCastScene[];
+  analysis: VoiceCastAnalysis;
+  language: string;
+  narrator: NarratorVoice;
+}): VoiceCastDecision {
+  const counts = new Map(opts.scenes.map((s) => [s.id, quoteCount(s.narration)]));
+  const roleIds = new Set(opts.analysis.roles.map((r) => r.id));
+  const dialogue: Record<string, Record<number, string>> = {};
+  let attributed = 0;
+  for (const q of opts.analysis.quotes) {
+    const count = counts.get(q.scene);
+    if (count === undefined || !Number.isInteger(q.index)) continue;
+    if (q.index < 0 || q.index >= count || !roleIds.has(q.role)) continue;
+    (dialogue[q.scene] ??= {})[q.index] = q.role;
+    attributed += 1;
+  }
+  const used = new Set(Object.values(dialogue).flatMap((m) => Object.values(m)));
+  const single = (reason: string): VoiceCastDecision => ({
+    mode: "single",
+    reason,
+    narrator: opts.narrator,
+    cast: {},
+    dialogue: {},
+    roles: [],
+  });
+  if (used.size < MIN_ROLES) {
+    return single(`${used.size} speaking role(s) with quoted lines; ${MIN_ROLES} needed`);
+  }
+  if (attributed < MIN_QUOTES) {
+    return single(`${attributed} quoted line(s) attributed; ${MIN_QUOTES} needed`);
+  }
+  // Cast in order of first appearance, so the earlier a character enters
+  // the story the earlier they draw from the voice list.
+  const order: string[] = [];
+  for (const scene of opts.scenes) {
+    const indices = Object.keys(dialogue[scene.id] ?? {}).map(Number).sort((a, b) => a - b);
+    for (const i of indices) {
+      const role = dialogue[scene.id]![i]!;
+      if (!order.includes(role)) order.push(role);
+    }
+  }
+  const roles = order.map((id) => opts.analysis.roles.find((r) => r.id === id)!);
+  return {
+    mode: "multi",
+    reason: `${used.size} roles, ${attributed} quoted lines`,
+    narrator: opts.narrator,
+    cast: assignVoices(opts.language, roles),
+    dialogue,
+    roles,
+  };
+}
+
+export interface VoiceSegment {
+  /** "narrator" or a role id. */
+  speaker: string;
+  text: string;
+}
+
+/** Spoken text: no quote marks (curly or straight — a dangling one makes
+ *  Edge TTS return no audio), single spaces. Apostrophes stay: they are
+ *  letters, not quotation. */
+function cleanSpeech(text: string): string {
+  return text.replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
+}
+
+/** One narration → the segments the synthesizer voices one by one.
+ *  `roles` maps a quote index to the speaker; an unlisted quote is the
+ *  narrator quoting something (an inscription, a scare quote). */
+export function segmentsFor(
+  narration: string,
+  roles: Record<number, string>,
+): VoiceSegment[] {
+  const out: VoiceSegment[] = [];
+  let cursor = 0;
+  let index = 0;
+  const push = (speaker: string, text: string) => {
+    const cleaned = cleanSpeech(text);
+    if (cleaned) out.push({ speaker, text: cleaned });
+  };
+  for (const match of narration.matchAll(QUOTE_PATTERN)) {
+    const start = match.index ?? 0;
+    push("narrator", narration.slice(cursor, start));
+    push(roles[index] ?? "narrator", match[0].slice(1, -1));
+    cursor = start + match[0].length;
+    index += 1;
+  }
+  push("narrator", narration.slice(cursor));
+  return out;
+}
+
+export const VOICE_CAST_ANALYZE_PROMPT = loadPrompt("voice-cast-analyze");
+
+/** The model call, abstracted so tests can answer it and the stage can
+ *  hand it any chat provider. */
+export type VoiceCastChat = (
+  messages: { role: "system" | "user"; content: string }[],
+) => Promise<string>;
+
+const GENDERS: Record<string, true> = { male: true, female: true };
+const TONES: Record<string, true> = {
+  bright: true,
+  steady: true,
+  gruff: true,
+  weary: true,
+  neutral: true,
+};
+
+function isRole(value: unknown): value is VoiceCastRole {
+  if (typeof value !== "object" || value === null) return false;
+  const r = value as Record<string, unknown>;
+  return (
+    typeof r.id === "string" &&
+    typeof r.name === "string" &&
+    typeof r.gender === "string" &&
+    r.gender in GENDERS &&
+    (r.tone === undefined || (typeof r.tone === "string" && r.tone in TONES))
+  );
+}
+
+function isQuote(value: unknown): value is VoiceCastQuote {
+  if (typeof value !== "object" || value === null) return false;
+  const q = value as Record<string, unknown>;
+  return (
+    typeof q.scene === "string" &&
+    typeof q.index === "number" &&
+    typeof q.role === "string"
+  );
+}
+
+function isReported(value: unknown): value is VoiceCastReported {
+  if (typeof value !== "object" || value === null) return false;
+  const r = value as Record<string, unknown>;
+  return (
+    typeof r.scene === "string" &&
+    typeof r.role === "string" &&
+    typeof r.quote === "string"
+  );
+}
+
+/** Bounded: anything that is not the expected JSON object yields null,
+ *  and a malformed ITEM is dropped rather than trusted. Null means "no
+ *  advice" — the caller runs the single-voice path it runs today. */
+function parseAnalysis(raw: string): VoiceCastAnalysis | null {
+  // A reasoning model answers after a <think> block; the braces inside
+  // it are not ours.
+  const body = stripReasoning(raw);
+  const start = body.indexOf("{");
+  const end = body.lastIndexOf("}");
+  if (start < 0 || end <= start) return null;
+  let data: unknown;
+  try {
+    data = JSON.parse(body.slice(start, end + 1));
+  } catch {
+    return null;
+  }
+  if (typeof data !== "object" || data === null) return null;
+  const d = data as Record<string, unknown>;
+  return {
+    roles: Array.isArray(d.roles) ? d.roles.filter(isRole) : [],
+    quotes: Array.isArray(d.quotes) ? d.quotes.filter(isQuote) : [],
+    reported: Array.isArray(d.reported) ? d.reported.filter(isReported) : [],
+  };
+}
+
+/** One model call about the whole article: who speaks which quoted line,
+ *  and where the narration only reports speech. Never throws. */
+export async function analyzeVoiceCast(opts: {
+  scenes: VoiceCastScene[];
+  language: string;
+  chat: VoiceCastChat;
+}): Promise<VoiceCastAnalysis | null> {
+  const listing = opts.scenes
+    .map((s) => {
+      const spans = [...s.narration.matchAll(QUOTE_PATTERN)].map(
+        (m, i) => `  quote[${i}] = ${m[0]}`,
+      );
+      return `${s.id}: ${s.narration.trim()}\n${spans.join("\n")}`;
+    })
+    .join("\n\n");
+  const user = fillPrompt(VOICE_CAST_ANALYZE_PROMPT, {
+    language: opts.language,
+    scenes: listing,
+  });
+  try {
+    const raw = await opts.chat([
+      { role: "system", content: "You answer with one JSON object only." },
+      { role: "user", content: user },
+    ]);
+    return parseAnalysis(raw);
+  } catch {
+    return null;
+  }
+}
+
+export const VOICE_CAST_REWRITE_PROMPT = loadPrompt("voice-cast-rewrite");
+
+export interface ReportedRewrite {
+  narration: string;
+  role: string;
+  /** The quote index the new line takes in the rewritten narration. */
+  index: number;
+}
+
+/** A rewrite is accepted only when it does exactly one thing — turns the
+ *  reported clause into ONE quoted span — and stays within ±40% of the
+ *  original length. The narration is a timed script, not a place to
+ *  improvise; anything else is dropped and the scene stays as written. */
+export async function rewriteReportedSpeech(opts: {
+  scenes: VoiceCastScene[];
+  reported: VoiceCastReported[];
+  language: string;
+  chat: VoiceCastChat;
+}): Promise<Record<string, ReportedRewrite>> {
+  const byId = new Map(opts.scenes.map((s) => [s.id, s]));
+  const out: Record<string, ReportedRewrite> = {};
+  for (const item of opts.reported) {
+    const scene = byId.get(item.scene);
+    // One rewrite per scene: a second reported line would shift the first.
+    if (scene === undefined || out[item.scene] !== undefined) continue;
+    const before = quoteCount(scene.narration);
+    const user = fillPrompt(VOICE_CAST_REWRITE_PROMPT, {
+      language: opts.language,
+      scene: scene.id,
+      narration: scene.narration.trim(),
+      role: item.role,
+      quote: item.quote,
+    });
+    let raw: string;
+    try {
+      raw = (
+        await opts.chat([
+          { role: "system", content: "You output only the rewritten narration." },
+          { role: "user", content: user },
+        ])
+      ).trim();
+    } catch {
+      continue;
+    }
+    if (quoteCount(raw) !== before + 1) continue;
+    if (raw.length < scene.narration.length * 0.6) continue;
+    if (raw.length > scene.narration.length * 1.4) continue;
+    out[item.scene] = { narration: raw, role: item.role, index: before };
+  }
+  return out;
+}
+
+/** Write accepted rewrites into article.md (the human-edit source), keeping
+ *  the FIRST original as article.md.bak so a later run never overwrites
+ *  it, and return the article as it now reads. */
+export async function applyVoiceCastRewrite(
+  projectRoot: string,
+  rewrites: Record<string, ReportedRewrite>,
+): Promise<ParsedArticle["scenes"]> {
+  const articlePath = path.join(projectRoot, "article.md");
+  const backupPath = `${articlePath}.bak`;
+  const text = await readFile(articlePath, "utf8");
+  const ids = Object.keys(rewrites);
+  if (ids.length === 0) return parseArticle(text).scenes;
+  try {
+    await readFile(backupPath, "utf8");
+  } catch {
+    await copyFile(articlePath, backupPath);
+  }
+  const lines = text.split("\n");
+  let current: string | undefined;
+  let inNarration = false;
+  const out: string[] = [];
+  for (const line of lines) {
+    const id = /^  - id: (\S+)$/.exec(line)?.[1];
+    if (id !== undefined) {
+      current = id;
+      inNarration = false;
+      out.push(line);
+      continue;
+    }
+    if (current !== undefined && rewrites[current] !== undefined) {
+      if (line.startsWith("    narration: |")) {
+        out.push(line, `      ${rewrites[current]!.narration}`);
+        inNarration = true;
+        continue;
+      }
+      if (inNarration && line.startsWith("      ")) continue;
+    }
+    inNarration = false;
+    out.push(line);
+  }
+  const next = out.join("\n");
+  await writeFile(articlePath, next, "utf8");
+  return parseArticle(next).scenes;
+}

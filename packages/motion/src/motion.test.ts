@@ -196,11 +196,11 @@ describe("planSceneMotion — still-first channel (CS-09)", () => {
     ).toEqual({ in: "fade", out: "cut" });
   });
 
-  it("defaults to still, and carries an explicit slow push when given one", () => {
+  it("inherits the component default and carries an explicit scale", () => {
     expect(
       planSceneMotion({ ...base, channelProfile: "chinese-storybook" })
         .kenBurnsScale,
-    ).toBe(0);
+    ).toBeUndefined();
     expect(
       planSceneMotion({
         ...base,

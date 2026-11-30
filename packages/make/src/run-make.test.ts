@@ -44,6 +44,7 @@ const STEP_ORDER = [
   "generate-visuals",
   "text-overlay",
   "tts",
+  "voice-cast",
   "sync-durations",
   "captions",
   "audio-assets",
@@ -79,6 +80,23 @@ describe("runMake — orchestration through injected process seams", () => {
 
   afterAll(async () => {
     await rm(dir, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it("reports all missing footage before making render assets", async () => {
+    const report = await runMake({
+      projectRoot: dir,
+      requireFootage: true,
+      dryRun: true,
+    }, fakeDeps);
+    expect(report.steps).toEqual([{
+      name: "footage-coverage",
+      status: "fail",
+      outputs: [
+        "scene-01: missing clip in assets/video or assets/ai-video",
+        "scene-02: missing clip in assets/video or assets/ai-video",
+      ],
+    }]);
+    expect(calls).toEqual([]);
   });
 
   it("runs all eight steps in pipeline order without spawning the CLI", async () => {

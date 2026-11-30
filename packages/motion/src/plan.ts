@@ -22,9 +22,7 @@ export type TransitionKind = "fade" | "cut";
 export interface MotionSpec {
   animations: TimelineAnimation[];
   transition: { in: TransitionKind; out: TransitionKind };
-  /** CS-09: slow push expressed as ImageBackground's Ken Burns amount.
-   *  Undefined for every pre-CS-09 profile, which keeps the existing
-   *  default (the component's own 0.08) untouched. */
+  /** Optional override for the image background's default slow push. */
   kenBurnsScale?: number;
 }
 
@@ -67,8 +65,8 @@ export function planSceneMotion(input: SceneMotionInput): MotionSpec {
     );
   }
   // CS-09: a still-first channel plans a still shot. No entrance, no
-  // mid-scene emphasis, no pan — the only permitted motion is the slow
-  // push, and even that is opt-in. Returning zero animations here is the
+  // mid-scene emphasis — the component supplies its default slow push
+  // unless the caller specifies a scale. Returning zero animations here is the
   // point: the agent may keep at most one, and is never obliged to add
   // one, so "no motion" survives the quality loop as a valid answer
   // instead of being averaged away by a 2–5-animations rule.
@@ -76,7 +74,9 @@ export function planSceneMotion(input: SceneMotionInput): MotionSpec {
     return {
       animations: [],
       transition: { in: "fade", out: "cut" },
-      kenBurnsScale: input.kenBurnsScale ?? 0,
+      ...(input.kenBurnsScale !== undefined
+        ? { kenBurnsScale: input.kenBurnsScale }
+        : {}),
     };
   }
   const targets =

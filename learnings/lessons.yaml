@@ -1,83 +1,120 @@
 schema: learn-lessons/1
 lessons:
-  - id: image-prompt:scenes 4 and 9 came back covered in unreadable fake signage
+  - id: "image-prompt:scenes 15, 18 and 19 rendered \"一张一元纸币\" as an rmb note with a
+      mao-style portrait and red seals; scenes 20 and 21 rendered the ten's back
+      and edge with asian-style ornament. fixed by naming the exact note in the
+      visual line (\"1899年版美国一美元银币券：黑白雕版、华盛顿肖像、四角黑色数字1\" /
+      \"1901年版美国十元金币券背面：雕版寓言女性持麦穗、几何机刻纹边框\"). lesson: whenever a banknote,
+      document or sign is the subject, write its country, series year and
+      portrait in the visual line — the image model defaults to rmb for
+      \"一元纸币\""
     scope: image-prompt
-    statement: scenes 4 and 9 came back covered in unreadable fake signage
-    seenCount: 2
+    statement: "scenes 15, 18 and 19 rendered \"一张一元纸币\" as an RMB note with a
+      Mao-style portrait and red seals; scenes 20 and 21 rendered the ten's back
+      and edge with Asian-style ornament. Fixed by naming the exact note in the
+      visual line (\"1899年版美国一美元银币券：黑白雕版、华盛顿肖像、四角黑色数字1\" /
+      \"1901年版美国十元金币券背面：雕版寓言女性持麦穗、几何机刻纹边框\"). Lesson: whenever a banknote,
+      document or sign is the subject, write its country, series year and
+      portrait in the visual line — the image model defaults to RMB for
+      \"一元纸币\"."
+    seenCount: 1
     projects:
-      - skill-vs-agent
-      - skills-first
-    firstSeenAt: 2026-10-17T09:00:00.000Z
-    lastSeenAt: 2026-10-18T09:00:00.000Z
-    highConfidence: false
-  - id: render:the calm bgm tag resolved to a silent placeholder every run
+      - the-tale-of-a-tainted-tenner
+    firstSeenAt: 2026-11-30T05:12:00.000Z
+    lastSeenAt: 2026-11-30T05:12:00.000Z
+    highConfidence: true
+  - id: "image-prompt:owner review: \"人物形象太过亚裔，需要有明显白人特征\" — scenes 12, 14, 16 and
+      17 drew the treasury clerk (in a qipao-like blouse), the bakery shopgirl
+      and the sick child as east asian in a 1900s new york story. the manga
+      preset defaults to east asian features. fixed by writing every character's
+      ethnicity into the visual line (\"白人/欧裔：高鼻梁、深眼窝、 浅色眼睛、发色\"). lesson: for
+      western-setting (欧美历史/文学) stories, state caucasian features explicitly for
+      every character in every scene; the opposite holds for chinese-setting
+      stories, so the rule is setting-dependent, never global. second mismatch:
+      binding cast reference older_woman_01 (a stylish lady with cane and
+      handbag) to the haggard woman overrode both the character and the scene
+      content — scene 17 lost the child and the prayer entirely. lesson: check a
+      reference sheet's look against the character before binding cast; a wrong
+      sheet beats the scene text every time"
+    scope: image-prompt
+    statement: "Owner review: \"人物形象太过亚裔，需要有明显白人特征\" — scenes 12, 14, 16 and 17 drew
+      the Treasury clerk (in a qipao-like blouse), the bakery shopgirl and the
+      sick child as East Asian in a 1900s New York story. The manga preset
+      defaults to East Asian features. Fixed by writing every character's
+      ethnicity into the visual line (\"白人/欧裔：高鼻梁、深眼窝、 浅色眼睛、发色\"). Lesson: for
+      Western-setting (欧美历史/文学) stories, state Caucasian features explicitly for
+      every character in every scene; the opposite holds for Chinese-setting
+      stories, so the rule is setting-dependent, never global. Second mismatch:
+      binding cast reference older_woman_01 (a stylish lady with cane and
+      handbag) to the haggard woman overrode both the character and the scene
+      content — scene 17 lost the child and the prayer entirely. Lesson: check a
+      reference sheet's look against the character before binding cast; a wrong
+      sheet beats the scene text every time."
+    seenCount: 1
+    projects:
+      - the-tale-of-a-tainted-tenner
+    firstSeenAt: 2026-11-30T05:12:00.000Z
+    lastSeenAt: 2026-11-30T05:12:00.000Z
+    highConfidence: true
+  - id: render:every one of the 21 scenes had a generated manga image; the film is
+      still illustrations with camera moves (first/last frame ssim 0.36),
+      narration, captions and headline overlays — no motion footage
+      (video_sources off, matching the channel's other o. henry films). for a
+      manga-styled period story pd footage would clash, so off is right here
     scope: render
-    statement: the calm bgm tag resolved to a silent placeholder every run
+    statement: Every one of the 21 scenes had a generated manga image; the film is
+      still illustrations with camera moves (first/last frame SSIM 0.36),
+      narration, captions and headline overlays — no motion footage
+      (video_sources off, matching the channel's other O. Henry films). For a
+      manga-styled period story PD footage would clash, so off is right here.
     seenCount: 1
     projects:
-      - skill-vs-agent
-    firstSeenAt: 2026-10-17T09:00:00.000Z
-    lastSeenAt: 2026-10-17T09:00:00.000Z
+      - the-tale-of-a-tainted-tenner
+    firstSeenAt: 2026-11-30T05:12:00.000Z
+    lastSeenAt: 2026-11-30T05:12:00.000Z
     highConfidence: false
-  - id: "image-prompt:avoid whiteboard/marker-sketch styles on the minimax provider - strokes come out as thin pen ink with off-palette colors"
-    scope: image-prompt
-    statement: >-
-      avoid whiteboard/marker-sketch styles on the minimax provider - strokes
-      come out as thin pen ink with off-palette colors; use painted styles
-      (editorial) on minimax, or switch provider for sketch idioms
+  - id: draft:narration (879 chinese characters over 238 s) matched the picture
+      scene by scene; the bill's first-person voice reads as the narrator's own
+      and carries o. henry's irony. judge flagged it as a second narrative
+      persona under the single-narrator storybook rule — the owner chose to keep
+      it
+    scope: draft
+    statement: Narration (879 Chinese characters over 238 s) matched the picture
+      scene by scene; the bill's first-person voice reads as the narrator's own
+      and carries O. Henry's irony. Judge flagged it as a second narrative
+      persona under the single-narrator storybook rule — the owner chose to keep
+      it.
     seenCount: 1
     projects:
-      - ai-era-software-engineering-11-shifts-en
-    firstSeenAt: 2026-10-24T00:00:00.000Z
-    lastSeenAt: 2026-10-24T00:00:00.000Z
-    highConfidence: true
-  - id: "image-prompt:pin the ground color per scene in the visual line when cross-scene style consistency matters"
-    scope: image-prompt
-    statement: >-
-      pin the ground color per scene in the visual line (e.g. 'on a warm cream
-      ground') when cross-scene style consistency matters - sampling otherwise
-      alternates warm and cool backgrounds between scenes
-    seenCount: 1
-    projects:
-      - ai-era-software-engineering-11-shifts-en
-    firstSeenAt: 2026-10-24T00:00:00.000Z
-    lastSeenAt: 2026-10-24T00:00:00.000Z
-    highConfidence: true
-  - id: "render:regenerated scene images do not invalidate cached scene mp4s - delete scenes/*.mp4 before re-rendering"
+      - the-tale-of-a-tainted-tenner
+    firstSeenAt: 2026-11-30T05:12:00.000Z
+    lastSeenAt: 2026-11-30T05:12:00.000Z
+    highConfidence: false
+  - id: render:minimax male_announcer is clear over the gymnopedie no. 3 bed. the
+      two whoosh sfx cues resolved to mock silence again (no sfx library dir) —
+      recurring gap across the channel, not specific to this film
     scope: render
-    statement: >-
-      regenerated scene images do not invalidate cached scene mp4s - after any
-      image regeneration, delete scenes/*.mp4 and scenes/*.json before
-      re-rendering or the video replays stale pictures (video qa flags this as
-      stale-render)
-    seenCount: 2
-    projects:
-      - ai-era-software-engineering-11-shifts-en
-    firstSeenAt: 2026-10-24T00:00:00.000Z
-    lastSeenAt: 2026-10-24T00:00:00.000Z
-    highConfidence: true
-    resolved: true
-    resolvedAt: 2026-10-24
-    resolution: >-
-      FIXED 2026-10-24. The scene-mp4 cache key now includes the scene image's
-      content digest (imageHash) and the Pillow text-overlay PNG's digest
-      (overlayHash) - packages/video-renderer/src/scene-cache.ts
-      (sceneImageDigest, sceneCacheIsFresh) and packages/make/src/impact.ts
-      (the dry-run computes the same digest through the same helper, so the two
-      sides cannot disagree). A regenerated image now invalidates its cached
-      mp4 automatically; the manual "rm scenes/*.mp4" workaround is no longer
-      needed. Kept as the record of the incident, not as active advice.
-  - id: "scene-motion:a still with a Ken Burns push carries the motion for $0 - do not buy AI video for a static close-up"
-    scope: scene-motion
-    statement: >-
-      a still with a Ken Burns push (kenBurnsScale) carries the camera motion for
-      $0 - do not buy an AI video background for a static close-up; AI video
-      (H3-Lite 768P, $0.04/s) costs $17.52 for a 438s / 19-scene film and
-      stills that animate a painting contradict the narration (scene-19's leaf
-      is Behrman's painting on the wall)
+    statement: MiniMax Male_Announcer is clear over the Gymnopedie No. 3 bed. The
+      two whoosh SFX cues resolved to mock silence again (no SFX library dir) —
+      recurring gap across the channel, not specific to this film.
     seenCount: 1
     projects:
-      - the-last-leaf-extended
-    firstSeenAt: 2026-11-29T00:00:00.000Z
-    lastSeenAt: 2026-11-29T00:00:00.000Z
-    highConfidence: true
+      - the-tale-of-a-tainted-tenner
+    firstSeenAt: 2026-11-30T05:12:00.000Z
+    lastSeenAt: 2026-11-30T05:12:00.000Z
+    highConfidence: false
+  - id: "draft:the payoff lands: the \"tainted\" ten buys bread for a sick child and
+      the film closes on the bill's back — \"legal tender for all debts public
+      and private\". the church-refusal backstory that motivates old jack is one
+      sentence; a viewer who blinks misses why he goes on the spree"
+    scope: draft
+    statement: "The payoff lands: the \"tainted\" ten buys bread for a sick child
+      and the film closes on the bill's back — \"legal tender for all debts
+      public and private\". The church-refusal backstory that motivates Old Jack
+      is one sentence; a viewer who blinks misses why he goes on the spree."
+    seenCount: 1
+    projects:
+      - the-tale-of-a-tainted-tenner
+    firstSeenAt: 2026-11-30T05:12:00.000Z
+    lastSeenAt: 2026-11-30T05:12:00.000Z
+    highConfidence: false

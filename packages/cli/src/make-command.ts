@@ -22,6 +22,7 @@ import {
 
 export interface MakeOptions {
   project: string;
+  requireFootage?: boolean;
   cwd?: string;
   fake?: boolean;
   dryRun?: boolean;
@@ -43,6 +44,7 @@ export interface MakeOptions {
 }
 
 export async function runMakeCli(opts: MakeOptions): Promise<number> {
+  const command = opts.requireFootage ? "make-footage" : "make";
   const resolvedProject = resolveProjectDir(opts.project, opts.cwd);
   if (!resolvedProject.ok) {
     console.error(resolvedProject.message);
@@ -66,7 +68,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   // project context, and watchers (agents polling output) know which
   // project is producing them.
   console.log(brandBannerLine());
-  console.log(`▷ ${opts.project}  ·  make`);
+  console.log(`▷ ${opts.project}  ·  ${command}`);
   console.log("");
 
   const report = await runMake({
@@ -74,6 +76,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     // final report table below stays the authoritative summary.
     onEvent: (e) => console.error(formatProgressEvent(e)),
     projectRoot,
+    ...(opts.requireFootage ? { requireFootage: true } : {}),
     ...(opts.fake !== undefined ? { fake: opts.fake } : {}),
     ...(opts.dryRun !== undefined ? { dryRun: opts.dryRun } : {}),
     ...(opts.imageProvider !== undefined
@@ -105,14 +108,14 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   const failed = report.steps.filter((s) => s.status === "fail");
   if (failed.length > 0) {
     console.error(
-      `\nmake: ${failed.length} step(s) failed — fix and re-run \`video make ${opts.project}\``,
+      `\n${command}: ${failed.length} step(s) failed — fix and re-run \`video ${command} ${opts.project}\``,
     );
     return 1;
   }
   // v0.8 (G2): with --dry-run, the step list says "would-run" — the impact
   // table says WHAT would actually happen (images/scenes/TTS vs caches,
   // visuals gate, storyboard drift). Read-only: no provider constructed.
-  if (opts.dryRun === true) {
+  if (opts.dryRun === true && !opts.requireFootage) {
     try {
       const impact = computeMakeImpact(projectRoot, {
         ...(opts.imageProvider !== undefined
@@ -126,11 +129,25 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
       console.error(`impact: ${(err as Error).message}`);
     }
   }
-  console.log(`\nmake: done`);
+  console.log(`\n${command}: done`);
   return 0;
 }
 
 export function registerMake(program: Command): void {
+  program
+    .command("make-footage")
+    .description("Render with a supplied video clip for every scene")
+    .argument("<project>", "project topic, folder name, path, or unique prefix")
+    .option("--cwd <dir>", "base directory for the project")
+    .option("--dry-run", "check clip availability without rendering")
+    .option("--fake", "use silent placeholder narration")
+    .option("--bgm-dir <dir>", "local BGM library directory")
+    .option("--sfx-dir <dir>", "local SFX library directory")
+    .option("--lang <lang>", "render the translated variant from l10n/<lang>")
+    .action(async (project: string, opts: Omit<MakeOptions, "project">) => {
+      process.exitCode = await runMakeCli({ ...opts, project, requireFootage: true });
+    });
+
   program
     .command("make")
     .argument(
@@ -155,6 +172,10 @@ export function registerMake(program: Command): void {
       "public-domain footage for scene backgrounds: on|off (default on)",
     )
     .option(
+      "--voice-cast <mode>",
+      "quoted characters get voices of their own when the voice-cast stage decides the film needs it (two speaking roles, two quoted lines): auto (default) | off (single narrator)",
+    )
+    .option(
       "--bgm-dir <dir>",
       "local BGM library dir — the bgm tag from audio-config.yaml resolves to {tag}.wav inside it (default: mock silent placeholder)",
     )
@@ -177,6 +198,7 @@ export function registerMake(program: Command): void {
             "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
           imageSources?: string;
           videoSources?: string;
+          voiceCast?: string;
           bgmDir?: string;
           sfxDir?: string;
           dryRun?: boolean;
@@ -185,6 +207,7 @@ export function registerMake(program: Command): void {
       ) => {
         const sources = parseImageSourcesMode(opts.imageSources);
         const videoSources = parseVideoSourcesMode(opts.videoSources);
+        const voiceCast = parseVoiceCastMode(opts.voiceCast);
         process.exitCode = await runMakeCli({
           project,
           ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
@@ -194,6 +217,7 @@ export function registerMake(program: Command): void {
             : {}),
           ...(sources !== undefined ? { sources } : {}),
           ...(videoSources !== undefined ? { videoSources } : {}),
+          ...(voiceCast !== undefined ? { voiceCast } : {}),
           ...(opts.bgmDir !== undefined ? { bgmDir: opts.bgmDir } : {}),
           ...(opts.sfxDir !== undefined ? { sfxDir: opts.sfxDir } : {}),
           ...(opts.dryRun !== undefined ? { dryRun: opts.dryRun } : {}),
@@ -201,4 +225,13 @@ export function registerMake(program: Command): void {
         });
       },
     );
+}
+
+/** Parse `--voice-cast`. An unknown value is ignored with a warning — the
+ *  stage keeps its default rather than failing a render over a typo. */
+function parseVoiceCastMode(value: string | undefined): "auto" | "on" | "off" | undefined {
+  if (value === undefined) return undefined;
+  if (value === "auto" || value === "on" || value === "off") return value;
+  console.warn(`warning: unknown --voice-cast "${value}" — using auto`);
+  return undefined;
 }

@@ -28,6 +28,7 @@
     "@video/image-sources": "workspace:*",
     "@video/learn": "workspace:*",
     "@video/llm": "workspace:*",
+    "@video/prompts": "workspace:*",
     "@video/media": "workspace:*",
     "@video/media-generators": "workspace:*",
     "@video/tts": "workspace:*",

@@ -21,6 +21,8 @@ export interface ValidateProjectOptions {
   projectRoot: string;
   registry: ComponentRegistry;
   probeAudio?: (file: string) => Promise<number>;
+  /** Local footage previews can use supplied clips with no source record. */
+  allowMissingVideoSidecars?: boolean;
   /** Scene-clip probe (geometry/duration/audio) — injectable like
    *  `probeAudio` so tests can fake it. Returning null = "unreadable",
    *  which is an error finding. Absent → only file-existence and
@@ -236,7 +238,8 @@ export async function validateProject(
       continue;
     }
     const sidecarPath = path.join(videoDir, `scene_${n}.source.json`);
-    if (!existsSync(sidecarPath)) {
+    const hasSidecar = existsSync(sidecarPath);
+    if (!hasSidecar && !opts.allowMissingVideoSidecars) {
       errors.push({
         file,
         field,
@@ -244,7 +247,7 @@ export async function validateProject(
         message: `Clip ${clipFile} has no attribution sidecar (scene_${n}.source.json) — footage on screen without provenance is unshippable.`,
         fix: "Re-run `video make --video-sources on` to re-retrieve with attribution.",
       });
-    } else {
+    } else if (hasSidecar) {
       try {
         const sidecar = JSON.parse(readFileSync(sidecarPath, "utf8")) as {
           schema?: string;
@@ -347,7 +350,8 @@ export async function validateProject(
       continue;
     }
     const sidecarPath = path.join(aiVideoDir, `scene_${n}.source.json`);
-    if (!existsSync(sidecarPath)) {
+    const hasSidecar = existsSync(sidecarPath);
+    if (!hasSidecar && !opts.allowMissingVideoSidecars) {
       errors.push({
         file,
         field,
@@ -355,7 +359,7 @@ export async function validateProject(
         message: `AI clip ${clipFile} has no provenance sidecar (scene_${n}.source.json) — generated footage on screen without a record of what made it is unshippable.`,
         fix: "Write the sidecar: schema, model, provider, prompt, generated_at.",
       });
-    } else {
+    } else if (hasSidecar) {
       try {
         const sidecar = JSON.parse(readFileSync(sidecarPath, "utf8")) as {
           schema?: string;

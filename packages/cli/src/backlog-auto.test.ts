@@ -9,6 +9,7 @@ import {
   readFileSync,
   statSync,
 } from "node:fs";
+import type * as PanelModule from "./backlog-judge-panel.js";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -59,9 +60,9 @@ vi.mock("./vertical-command.js", () => ({
   runVertical: (...a: unknown[]) =>
     (verticalMock as (...x: unknown[]) => unknown)(...a),
 }));
-vi.mock("./backlog-judge-experiment.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./backlog-judge-experiment.js")>()),
-  runBacklogJudgeExperiment: (...a: unknown[]) =>
+vi.mock("./backlog-judge-panel.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof PanelModule>()),
+  runBacklogJudgePanel: (...a: unknown[]) =>
     (judgeMock as (...x: unknown[]) => unknown)(...a),
 }));
 vi.mock("@video/workflow", () => ({
@@ -88,12 +89,10 @@ import {
 import {
   expectedJudgeIds,
   makeJudgeCacheRecord,
+  PANEL_JUDGE_CACHE,
   writeJudgeCache,
 } from "./backlog-judge-cache.js";
-import {
-  weightedJudgeFingerprint,
-  WEIGHTED_JUDGE_CACHE,
-} from "./backlog-judge-experiment.js";
+import { panelInputs } from "./backlog-judge-panel.js";
 import { writeRun } from "@video/workflow";
 
 let repoRoot: string;
@@ -156,7 +155,7 @@ function seed(partial: Partial<BacklogEntry>): BacklogEntry {
  *  current inputs. `rankFirstId`, when still open, goes first. */
 function writeValidJudgeCache(rankFirstId?: string, eligible = true): void {
   const store = loadBacklogStore(repoRoot);
-  const fingerprint = weightedJudgeFingerprint(store);
+  const fingerprint = panelInputs(repoRoot, store).fingerprint;
   const ids = expectedJudgeIds(store);
   const first =
     rankFirstId !== undefined && ids.includes(rankFirstId)
@@ -177,7 +176,7 @@ function writeValidJudgeCache(rankFirstId?: string, eligible = true): void {
         eligible,
       })),
     }),
-    WEIGHTED_JUDGE_CACHE,
+    PANEL_JUDGE_CACHE,
   );
 }
 
@@ -195,13 +194,13 @@ function writeJudgeFailure(
     makeJudgeCacheRecord({
       fingerprint:
         fingerprint === "current"
-          ? weightedJudgeFingerprint(loadBacklogStore(repoRoot))
+          ? panelInputs(repoRoot, loadBacklogStore(repoRoot)).fingerprint
           : fingerprint,
       provider: "google+openai",
       created: "2026-11-28T00:00:00.000Z",
       failure,
     }),
-    WEIGHTED_JUDGE_CACHE,
+    PANEL_JUDGE_CACHE,
   );
 }
 
@@ -549,7 +548,7 @@ describe("runBacklogAuto — the pipeline", () => {
     });
   });
 
-  it("skips production when the weighted ranking has no eligible idea", async () => {
+  it("skips production when the panel ranking has no eligible idea", async () => {
     const opts = readyToFire();
     writeValidJudgeCache(undefined, false);
     expect(await runBacklogAuto(opts)).toBe(0);
@@ -634,7 +633,7 @@ describe("runBacklogAuto — the pipeline", () => {
     expect(code).toBe(0);
     expect(draftMock).not.toHaveBeenCalled();
     expect(consoleOutput.join("\n")).toMatch(
-      /weighted judge failed \(exit 1\) — no ranking to pick from/,
+      /panel judge failed \(exit 1\) — no ranking to pick from/,
     );
   });
 
@@ -644,8 +643,8 @@ describe("runBacklogAuto — the pipeline", () => {
     writeJudgeCache(
       repoRoot,
       makeJudgeCacheRecord({
-        fingerprint: weightedJudgeFingerprint(store),
-        provider: "google",
+        fingerprint: panelInputs(repoRoot, store).fingerprint,
+        provider: "gemini",
         created: "2026-11-19T00:00:00.000Z",
         ranking: expectedJudgeIds(store).map((id, index) => ({
           id,
@@ -656,11 +655,11 @@ describe("runBacklogAuto — the pipeline", () => {
         degraded: [
           {
             judge: "openai",
-            reason: "openai click_1: OpenAI Decisions API 429",
+            reason: "OPENAI_API_KEY not set",
           },
         ],
       }),
-      WEIGHTED_JUDGE_CACHE,
+      PANEL_JUDGE_CACHE,
     );
     expect(
       await runBacklogAuto({

@@ -30,6 +30,7 @@ import {
 import {
   assertTransition,
   isStaleDrafting,
+  loadBacklogForJudging,
   loadBacklogStore,
   saveBacklogStore,
   type BacklogEntry,
@@ -40,16 +41,17 @@ import { runMakeCli } from "./make-command.js";
 import { runTranslate } from "./translate-command.js";
 import {
   noJudgeAnswered,
-  runBacklogJudgeExperiment,
-  weightedJudgeFingerprint,
-  WEIGHTED_JUDGE_CACHE,
-} from "./backlog-judge-experiment.js";
+  panelInputs,
+  runBacklogJudgePanel,
+} from "./backlog-judge-panel.js";
 import { runBacklogSchedule } from "./backlog-schedule.js";
 import {
   expectedJudgeIds,
+  PANEL_JUDGE_CACHE,
   readJudgeCache,
   removeLegacyJudgeCaches,
   validCachedRanking,
+  type JudgeRank,
 } from "./backlog-judge-cache.js";
 
 /**
@@ -299,10 +301,13 @@ export function releaseAutoLock(repoRoot: string): void {
 
 // --- pick ---------------------------------------------------------------
 
-function readWeightedRanking(repoRoot: string, store: BacklogStore) {
+function readPanelRanking(
+  repoRoot: string,
+  store: BacklogStore,
+): JudgeRank[] | null {
   const ranking = validCachedRanking(
-    readJudgeCache(repoRoot, WEIGHTED_JUDGE_CACHE),
-    weightedJudgeFingerprint(store),
+    readJudgeCache(repoRoot, PANEL_JUDGE_CACHE),
+    panelInputs(repoRoot, store).fingerprint,
     expectedJudgeIds(store),
   );
   return ranking?.every((row) => typeof row.eligible === "boolean")
@@ -310,7 +315,7 @@ function readWeightedRanking(repoRoot: string, store: BacklogStore) {
     : null;
 }
 
-function topEligible(ranking: ReturnType<typeof readWeightedRanking>) {
+function topEligible(ranking: JudgeRank[] | null) {
   return ranking?.find((row) => row.eligible === true);
 }
 
@@ -323,23 +328,23 @@ export function oldestOpenId(store: BacklogStore): string | undefined {
     .sort((a, b) => a.id.localeCompare(b.id))[0]?.id;
 }
 
-/** Reuse a complete weighted ranking only while its scoring inputs match. */
+/** Reuse a complete panel ranking only while its inputs match. */
 async function pickTopOpenId(
   repoRoot: string,
 ): Promise<{ id?: string; message: string; unranked?: boolean }> {
-  const store = loadBacklogStore(repoRoot);
+  const store = loadBacklogForJudging(repoRoot);
   removeLegacyJudgeCaches(repoRoot);
   if (expectedJudgeIds(store).length === 0) {
     return {
       message: "no open entries — the backlog needs new ideas (harvest or add)",
     };
   }
-  let ranking = readWeightedRanking(repoRoot, store);
+  let ranking = readPanelRanking(repoRoot, store);
   if (ranking === null) {
     console.log(
-      "  no valid weighted ranking for current inputs — running the judge first",
+      "  no valid panel ranking for current inputs — running the judge first",
     );
-    const code = await runBacklogJudgeExperiment({
+    const code = await runBacklogJudgePanel({
       cwd: repoRoot,
       background: true,
     });
@@ -354,10 +359,10 @@ async function pickTopOpenId(
       const reason = noJudgeAnswered(repoRoot, store)?.slice(0, 200);
       if (reason === undefined) {
         return {
-          message: `weighted judge failed (exit ${code}) — no ranking to pick from`,
+          message: `panel judge failed (exit ${code}) — no ranking to pick from`,
         };
       }
-      const id = oldestOpenId(loadBacklogStore(repoRoot));
+      const id = oldestOpenId(loadBacklogForJudging(repoRoot));
       if (id === undefined) {
         return {
           message: `no judge answered (${reason}) and no open idea to fall back to`,
@@ -372,18 +377,21 @@ async function pickTopOpenId(
         message: `unranked — no judge answered (${reason}), took the oldest open idea`,
       };
     }
-    ranking = readWeightedRanking(repoRoot, loadBacklogStore(repoRoot));
+    ranking = readPanelRanking(repoRoot, loadBacklogForJudging(repoRoot));
     if (ranking === null) {
       return {
         message:
-          "weighted judge wrote no valid ranking for current inputs — cannot pick",
+          "panel judge wrote no valid ranking for current inputs — cannot pick",
       };
     }
   }
   const top = topEligible(ranking);
   return top === undefined
-    ? { message: "weighted judge found no eligible ideas" }
-    : { id: top.id, message: `weighted judge rank ${top.rank}, ${top.reason}` };
+    ? { message: "panel judge found no eligible ideas" }
+    : {
+        id: top.id,
+        message: `panel judge rank ${top.rank}${top.reason === "" ? "" : `, ${top.reason}`}`,
+      };
 }
 
 // --- publishing ---------------------------------------------------------
@@ -494,80 +502,22 @@ async function defaultPublish(step: PublishStep): Promise<number> {
     const up = await spawnUpload([step.slug], step.repoRoot);
     return up.code;
   }
-  // bili-en: standalone — no bilibili/package.yaml exists for the l10n
-  // workdir, so the metadata comes from the en YouTube package.
-  const ytPkgPath = path.join(
-    step.repoRoot,
-    "projects",
-    step.slug,
-    "l10n",
-    "en-US",
-    "youtube",
-    "package.yaml",
-  );
-  if (!existsSync(ytPkgPath)) {
-    console.error(`  ! missing ${ytPkgPath} — run the yt-en publish first`);
-    return 1;
-  }
-  const meta = parseYaml(readFileSync(ytPkgPath, "utf8")) as {
-    title?: string;
-    description?: string;
-  };
-  const tags =
-    step.anchors.length > 0
-      ? [...step.anchors, "Chinese history", "documentary"].join(",")
-      : "Chinese history,Tang Dynasty,documentary";
-  const up = await spawnUpload(
-    [
-      "--standalone",
-      "--video",
-      path.join(
-        "projects",
-        step.slug,
-        "l10n",
-        "en-US",
-        "output",
-        "final-mixed.mp4",
-      ),
-      "--title",
-      meta.title ?? step.slug,
-      "--desc",
-      (meta.description ?? "").slice(0, 900),
-      "--tag",
-      tags,
-      "--tid",
-      // 人文历史 — the channel's history/mythology lane. (202 is 资讯
-      // now; the zone tree moved in 2025-11.)
-      "228",
-      "--cover",
-      path.join(
-        "projects",
-        step.slug,
-        "l10n",
-        "en-US",
-        "youtube",
-        "thumbnail.jpg",
-      ),
-    ],
-    step.repoRoot,
-  );
-  if (up.code !== 0) return up.code;
-  // Record the BV id the same way the zh project upload does — stats'
-  // published tier reads it.
-  const bv = up.output.match(/BV[0-9A-Za-z]{10}/)?.[0];
-  if (bv !== undefined) {
-    const dir = path.join(
-      step.repoRoot,
-      "projects",
-      step.slug,
-      "l10n",
-      "en-US",
-      "bilibili",
-    );
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(path.join(dir, "bvid.txt"), bv + "\n", "utf8");
-  }
-  return 0;
+  // bili-en: the English edition gets its own bilibili/package.yaml from
+  // the same packager as the zh lane — the prompt writes title, description
+  // and tags in the article's language, and BilibiliPackageSchema caps the
+  // tags at 10 × 20 chars (Bilibili rejects a longer tag with 21005; the
+  // research anchors this lane used to pass are 23–40-char citations).
+  // The uploader takes the l10n workdir as a project root and writes
+  // bvid.txt there, where stats' published tier reads it.
+  const enProject = path.join(step.slug, "l10n", "en-US");
+  const pkg = await runBilibili({
+    project: enProject,
+    cwd: step.repoRoot,
+    model: publishModel(),
+  });
+  if (pkg !== 0) return pkg;
+  const up = await spawnUpload([enProject], step.repoRoot);
+  return up.code;
 }
 
 // --- shorts derivative publishing ---------------------------------------
@@ -676,7 +626,7 @@ export async function runBacklogAuto(
 
   let store: BacklogStore;
   try {
-    store = loadBacklogStore(repoRoot);
+    store = loadBacklogForJudging(repoRoot);
   } catch (err) {
     console.error(`✗ ${(err as Error).message}`);
     return 1;
@@ -732,9 +682,9 @@ export async function runBacklogAuto(
   const pickStillCurrent = (): boolean =>
     pick.unranked === true
       ? oldestOpenId(store) === pick.id
-      : topEligible(readWeightedRanking(repoRoot, store))?.id === pick.id;
+      : topEligible(readPanelRanking(repoRoot, store))?.id === pick.id;
   try {
-    store = loadBacklogStore(repoRoot);
+    store = loadBacklogForJudging(repoRoot);
   } catch (err) {
     return refuse(
       `backlog changed after ranking: ${(err as Error).message}`,
@@ -760,7 +710,7 @@ export async function runBacklogAuto(
     return refuse(lock.reason);
   }
   try {
-    store = loadBacklogStore(repoRoot);
+    store = loadBacklogForJudging(repoRoot);
   } catch (err) {
     releaseAutoLock(repoRoot);
     return refuse(

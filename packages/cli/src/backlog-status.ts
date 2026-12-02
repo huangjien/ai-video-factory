@@ -13,8 +13,7 @@ import {
   schedulerState,
   type BacklogScheduleOptions,
 } from "./backlog-schedule.js";
-import { readJudgeCache } from "./backlog-judge-cache.js";
-import { WEIGHTED_JUDGE_CACHE } from "./backlog-judge-experiment.js";
+import { PANEL_JUDGE_CACHE, readJudgeCache } from "./backlog-judge-cache.js";
 
 /**
  * `video backlog status` — one screen answering: is anything running, did
@@ -233,16 +232,14 @@ export async function runBacklogStatus(
       `  ! latest judge failure: ${judgeFailure.message} — see runs/backlog-judge.yaml`,
     );
   }
-  const weighted = readJudgeCache(repoRoot, WEIGHTED_JUDGE_CACHE);
-  if (weighted?.failure !== undefined) {
-    console.log(
-      `  ! latest weighted judge failure: ${weighted.failure.message}`,
-    );
+  const panel = readJudgeCache(repoRoot, PANEL_JUDGE_CACHE);
+  if (panel?.failure !== undefined) {
+    console.log(`  ! latest panel judge failure: ${panel.failure.message}`);
   }
-  // A ranking can be complete and still be one judge short — the pick it
+  // A ranking can be complete and still be one editor short — the pick it
   // produced was ranked by part of the panel.
-  for (const { judge, reason } of weighted?.degraded ?? []) {
-    console.log(`  ! weighted ranking ran without ${judge}: ${reason}`);
+  for (const { judge, reason } of panel?.degraded ?? []) {
+    console.log(`  ! panel ranking ran without ${judge}: ${reason}`);
   }
   if (records.length > 0 && failures.length === 0) {
     const newest = records[0]!;

@@ -14,30 +14,53 @@ import type { BacklogEntry, BacklogStore } from "./backlog-store.js";
 
 export const JUDGE_CACHE_SCHEMA = "backlog-judge/2";
 export const JUDGE_CACHE_FILENAME = "backlog-judge.yaml";
+/** The panel judge keeps its own snapshot: two editors' orders and the
+ *  videos each idea was said to re-tell, where the legacy judge has one
+ *  list. */
+export const PANEL_JUDGE_CACHE = "backlog-judge-panel.yaml";
 /** Bumped whenever the judge's instructions change, so a ranking cached
  *  under the old ones is never served. "2": the report grew engagement and
  *  topic-lane evidence, and the prompt learned how to read them. */
 export const JUDGE_PROMPT_VERSION = "2";
+
+/** What the panel decided about ONE idea, written next to its rank so
+ *  every reader (the HTML report, the auto-producer) sees the grounds
+ *  and not only an order. */
+export interface PanelCard {
+  /** The idea's place under each answering editor, 1 = best. An editor
+   *  that did not answer has no entry. */
+  panel: Record<string, number>;
+  /** In EVERY answering editor's top five. */
+  stable: boolean;
+  /** `open` — no editor matched it to a finished film; `verify` — some
+   *  did; `duplicate` — every answering editor did. */
+  status: "open" | "verify" | "duplicate";
+  /** The finished films it was said to re-tell — the slug, the title,
+   *  the editors that named it and their one-line reasons. Absent when
+   *  the idea is open. */
+  retells?: { slug: string; title: string; by: string[]; why: string }[];
+}
 
 export interface JudgeRank {
   id: string;
   rank: number;
   reason: string;
   eligible?: boolean;
+  panel?: PanelCard;
 }
 
 export interface JudgeFailure {
   message: string;
   raw_reply?: string;
-  /** True when NOT ONE judge produced a scorecard — an outage (no key,
-   *  no credits, a dead call), which is the only judge failure a caller
-   *  may continue past. Anything else is a broken run. */
+  /** True when NOT ONE editor answered — an outage (no key, no credits,
+   *  a dead call), which is the only judge failure a caller may continue
+   *  past. Anything else is a broken run. */
   no_judge?: boolean;
 }
 
-/** A judge the ranking ran WITHOUT. The weighted experiment asks two and
- *  ranks with whichever answered (2026-11-28), so a ranking can be
- *  complete and still be missing a judge's vote. */
+/** An editor the ranking ran WITHOUT. The panel asks two and ranks with
+ *  whichever answered (2026-11-28), so a ranking can be complete and
+ *  still be missing one editor's order. */
 export interface JudgeDegradation {
   judge: string;
   reason: string;

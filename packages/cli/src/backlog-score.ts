@@ -1,5 +1,4 @@
 import path from "node:path";
-import type { Command } from "commander";
 import { parse as parseYaml } from "yaml";
 import {
   chatWithFallback,
@@ -10,10 +9,9 @@ import {
   quoteColonScalars,
 } from "@video/llm";
 import type { ChatMessage, Provider } from "@video/llm";
-import { runBacklogJudgeExperiment } from "./backlog-judge-experiment.js";
 import { findRepoRoot } from "./learn-command.js";
 import {
-  loadBacklogStore,
+  loadBacklogForJudging,
   type BacklogEntry,
   type BacklogStatus,
 } from "./backlog-store.js";
@@ -31,6 +29,7 @@ import {
   writeJudgeCache,
   type JudgeRank,
 } from "./backlog-judge-cache.js";
+import { writeBacklogHtml } from "./backlog-html.js";
 
 export { latestAnalyticsReport } from "./backlog-judge-cache.js";
 export type { JudgeRank } from "./backlog-judge-cache.js";
@@ -48,12 +47,13 @@ export type { JudgeRank } from "./backlog-judge-cache.js";
  * ranking, so it is left out entirely and the other weights stand alone
  * at 100.
  *
- * `judge` is the real judgment a sum cannot make: ONE batched LLM call
- * ranks all open entries. The parsed reply is cached in the single rolling
- * runs/backlog-judge.yaml snapshot and validated against every prompt input.
- * The prompt carries id/topic/note (capped at 200
- * chars)/anchors, NEVER the full content: the judge ranks ideas, not
- * drafts, and content is an unbounded dump.
+ * `runBacklogJudge` is the `--legacy` judge (`video backlog judge
+ * --legacy`): ONE batched LLM call ranks all open entries. The parsed
+ * reply is cached in the single rolling runs/backlog-judge.yaml snapshot
+ * and validated against every prompt input. The prompt carries
+ * id/topic/note (capped at 200 chars)/anchors, NEVER the full content:
+ * the judge ranks ideas, not drafts, and content is an unbounded dump.
+ * The default judge is the two-editor panel in backlog-judge-panel.ts.
  */
 
 // Weights — completeness parts must sum to COMPLETENESS_WEIGHT and the
@@ -378,7 +378,7 @@ export async function runBacklogJudge(
   const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
   let store;
   try {
-    store = loadBacklogStore(repoRoot);
+    store = loadBacklogForJudging(repoRoot);
   } catch (err) {
     console.error(`✗ ${(err as Error).message}`);
     return 1;
@@ -517,7 +517,7 @@ export async function runBacklogJudge(
 
     let currentStore;
     try {
-      currentStore = loadBacklogStore(repoRoot);
+      currentStore = loadBacklogForJudging(repoRoot);
     } catch (err) {
       const message = `backlog changed while judging: ${(err as Error).message}`;
       writeJudgeCache(
@@ -569,6 +569,10 @@ export async function runBacklogJudge(
   // invariant through the outer variable.
   if (ranking === null) return 1;
 
+  // The backlog page is the face of the ranking — every judge run leaves
+  // it in step with the snapshot on disk.
+  writeBacklogHtml(repoRoot);
+
   const rankById = new Map(ranking.map((r) => [r.id, r]));
   // flatMap only guards a hand-edited cache file missing an id; the
   // parser has already enforced full coverage for fresh judgments.
@@ -612,42 +616,4 @@ export async function runBacklogJudge(
   }
   console.log(`  cache: ${path.relative(repoRoot, cachePath)}`);
   return 0;
-}
-
-export function addJudgeCommand(backlog: Command): void {
-  backlog
-    .command("judge")
-    .description(
-      "compare Gemini and OpenAI scores for open ideas in a weighted experiment",
-    )
-    .option("--json", "machine-readable output (full ranked object)")
-    .option("--legacy", "use the previous analytics-based judge")
-    .option(
-      "--model <provider>",
-      "legacy model provider: minimax|glm (implies --legacy)",
-    )
-    .option(
-      "--cwd <dir>",
-      "repo root (default: walk up to pnpm-workspace.yaml)",
-    )
-    .action(
-      async (opts: {
-        json?: boolean;
-        legacy?: boolean;
-        model?: string;
-        cwd?: string;
-      }) => {
-        if (!opts.legacy && opts.model === undefined) {
-          process.exitCode = await runBacklogJudgeExperiment(opts);
-          return;
-        }
-        process.exitCode = await runBacklogJudge({
-          ...(opts.json === true ? { json: true } : {}),
-          ...(opts.model !== undefined
-            ? { model: opts.model as "minimax" | "glm" }
-            : {}),
-          ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
-        });
-      },
-    );
 }

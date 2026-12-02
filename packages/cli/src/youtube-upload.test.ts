@@ -1,8 +1,13 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { Command } from "commander";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   registerYouTube,
   resolveYouTubeCredentials,
@@ -16,6 +21,21 @@ afterEach(() => {
 });
 
 describe("resolveYouTubeCredentials", () => {
+  // The store wins over the environment, so the developer's real
+  // ~/.config/secrets/ai.env must not leak into these cases.
+  let home: string;
+  let savedHome: string | undefined;
+  beforeEach(() => {
+    savedHome = process.env["HOME"];
+    home = mkdtempSync(path.join(tmpdir(), "yt-home-"));
+    process.env["HOME"] = home;
+  });
+  afterEach(() => {
+    if (savedHome === undefined) delete process.env["HOME"];
+    else process.env["HOME"] = savedHome;
+    rmSync(home, { recursive: true, force: true });
+  });
+
   it("missing secret file → error with the Cloud-console steps", async () => {
     process.env["YOUTUBE_CLIENT_SECRET_FILE"] =
       "/tmp/definitely-missing-secret.json";
@@ -47,6 +67,28 @@ describe("resolveYouTubeCredentials", () => {
       clientSecret: "b",
       refreshToken: "rtok",
     });
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("a stored token wins over the environment — a plist or shell snapshot goes stale", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "yt-creds-"));
+    const secret = path.join(dir, "client_secret.json");
+    writeFileSync(
+      secret,
+      JSON.stringify({
+        installed: { client_id: "a", client_secret: "b" },
+      }),
+    );
+    process.env["YOUTUBE_CLIENT_SECRET_FILE"] = secret;
+    const secrets = path.join(home, ".config", "secrets");
+    mkdirSync(secrets, { recursive: true });
+    writeFileSync(
+      path.join(secrets, "ai.env"),
+      "MINIMAX_API_KEY=x\nYOUTUBE_REFRESH_TOKEN=stored\n",
+    );
+    process.env["YOUTUBE_REFRESH_TOKEN"] = "stale";
+    const creds = await resolveYouTubeCredentials();
+    expect(creds.refreshToken).toBe("stored");
     rmSync(dir, { recursive: true, force: true });
   });
 });

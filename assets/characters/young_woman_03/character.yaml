@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: young_woman_03
+name: 青年女性 03（梅紫小帽）
+identity:
+  era_region: 20 世纪初的纽约
+anchors:
+  face_shape:
+    value: 年轻而细腻的面部轮廓，眉眼清亮，嘴角一线克制的弧度
+    basis: inferred
+    note: 原文只写 "the fine and youthful contours of her cheek" 与 "the arch though
+      resolute curve of her lips"；具体五官为试装设定
+  silhouette:
+    value: 身形纤细，肩线窄，坐姿端正
+    basis: inferred
+    note: 原文只以 "the young lady" 称之；体型与姿态为美术设定
+  hair:
+    value: 深栗色头发在脑后盘起，鬓边留几缕碎发
+    basis: inferred
+    note: 发型为试装设定
+  costume:
+    value: 暗梅紫高领厚呢外套，同色小檐帽，帽上别一朵同色花，浅色皮手套
+    basis: inferred
+    note: 服装为试装设定，见 production/design/storyboard-plan.md 人物形象表
+  props:
+    value:
+      - 一封米色素封信
+    basis: sourced
+    source: 欧·亨利《By Courier》原文（Wikisource, The Four Million）："The young lady
+      unfolded the letter, somewhat doubtfully, and read it."；"The young lady
+      refolded the letter, and handed it back to the boy."
+    note: 信纸为原文所记，颜色属美术设定
+variants: []
+references:
+  - style: photoreal
+    version: v1
+    status: candidate
+    file: refs/photoreal/v1.jpg

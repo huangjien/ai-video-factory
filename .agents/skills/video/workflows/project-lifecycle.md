@@ -4,6 +4,10 @@
 
 除非用户另有说明，每个主题默认交付四个版本：中文横屏完整版、中文竖屏 Shorts、英文横屏完整版、英文竖屏 Shorts。先完成中文横屏主片，再从定稿翻译英文并制作英文横屏；中英文竖屏版分别从各自语言的横屏定稿改编，保留主张、关键证据和结论，按 150 秒编排，交付成片最多 180 秒。横屏完整版按内容需要讲清前因后果、论据和利弊，不为满足时长压缩观点。竖屏必须使用原生 9:16 构图，不裁切横屏画面。
 
+### 默认发布到 YouTube
+
+发布时直接上传中文完整版、英文完整版、中文 Short 和英文 Short，四支默认设为私有。中文完整版同步投稿 B 站时，也照常上传 YouTube，无需再次确认。
+
 ## 2. Major commands
 
 Minimal API (v0.3.9+ recommended) — two commands do the whole pipeline:
@@ -98,7 +102,8 @@ Full command set:
 | `video learn <project>` | Human-review learning loop (`--ask`/`--answer`/`--status`/`--propose`) |
 | `video backlog add/list/approve/drop/reset` | Idea store at repo-root `backlog.yaml` (`add` runs an overlap preflight vs `projects/<id>/article.md`, `--force` overrules) |
 | `video backlog harvest` | Two passes, both landing as `proposed` (a human approves every idea). The DOCUMENT pass extracts topics from `docs/plans/` + `learnings/` (dedup; overlap hits flag the note, approve decides; `--dry-run` writes nothing) and, when an analytics report exists, orders its candidates by the channel's own numbers — the document still decides what is possible, the evidence decides the order and the `why`. The DEMAND pass asks the other question — which lanes the audience rewards and the backlog cannot feed (from `video analytics`) — and proposes up to three topics per such lane, marked `demand:<lane>` with the evidence in the note; `--no-demand` skips it, and it needs an analytics snapshot |
-| `video backlog judge` | One batched LLM ranking of open ideas, fed the channel's latest analytics report; writes one rolling `runs/backlog-judge.yaml` snapshot whose fingerprint covers prompt inputs and provider route |
+| `video backlog judge` | Two chat models (Gemini + OpenAI, ids under `models.chat`) rank the open ideas as a panel: each reads the analytics digest, every finished film (rendered `final-mixed.mp4` or `PUBLISHED.md` in `projects/`) and the open ideas, names the films an idea would re-tell, and orders all ideas. The page shows mean place, 稳定前五 (in every editor's top five) and 重复 / 核对重复 (every / some editors matched it to a finished film); auto never picks a flagged one. Snapshot `runs/backlog-judge-panel.yaml`, fingerprinted over ideas, finished films, report and model ids; `--legacy` runs the single-model judge (`runs/backlog-judge.yaml`) |
+| `video backlog html` | Renders `backlog.html`: the open ideas in the judge's order, finished and dropped ideas left out (also written by every judge run) |
 | `video analytics` | The judge's evidence: pulls YouTube (public videos) + Bilibili (100 most recent) with views, likes, comments, and Bilibili coins/favorites/shares/danmaku → `docs/analytics/<date>-report.md`, which opens with a ranked digest — platform split, topic lanes by views/day AND engagement, new releases (<3 days, launch size), length, Shorts vs long-form, Chinese vs English, undervalued videos. With a backlog present it also sets each lane's open ideas against its demand (section 2: supply vs demand) — for people, never for the judge. `--offline` re-renders from the saved `<date>-data.json`. Needs a read-scoped token (`video youtube --auth --scope manage`; the token in `~/.config/secrets/ai.env` wins over the shell's). Exits non-zero with the fix when a pull fails — never a report that says "no videos" |
 | `video backlog auto` | Uses only a complete ranking whose fingerprint matches current inputs; missing/stale cache triggers judge, and judge failure or concurrent backlog changes stop the run. Spare-capacity producer: MiniMax idle ≥1h + both Token Plan windows ≥80% → judge's top idea becomes zh+en landscape MP4s + separate zh+en vertical Shorts and AUTO-PUBLISHES (bilibili zh+en public; YouTube zh+en+Shorts private; publish failure non-fatal; TikTok lane reserved; zhihu stays manual); nightly launchd (01:00/03:00/05:00) via `--install-scheduler`; refuses while an idea is stuck mid-pipeline |
 | `video backlog status` | One screen: scheduler state, live lock, per-entry stage checklist with the continue command, failed runs — nothing writes |

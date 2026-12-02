@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: messenger_boy_01
+name: 跑腿男孩 01（灰扑扑的脸）
+identity:
+  era_region: 20 世纪初的纽约
+anchors:
+  face_shape:
+    value: 圆脸，鼻梁短，眼神机灵明亮，脸上带一层薄灰
+    basis: inferred
+    note: 原文以 "bright, canny eyes out of a dirty, intelligent face" 记其神态；具体五官与灰痕为美术设定
+  silhouette:
+    value: 十二三岁的男孩个头，肩窄手小，身形轻快
+    basis: inferred
+    note: 年龄与体态为美术设定，见 production/design/storyboard-plan.md 人物形象表
+  hair:
+    value: 深棕色短发，压在旧格纹便帽之下
+    basis: inferred
+    note: 发型为试装设定
+  costume:
+    value: 褐橄榄色短呢外套，粗布衬衣，补过补丁的旧长裤，磨旧的皮鞋，脸颊有浅灰尘
+    basis: inferred
+    note: 服装为试装设定
+  props:
+    value:
+      - 一顶戴在后脑的旧格纹自行车便帽
+      - 一只磨旧的棕色皮箱
+      - 手心里的半美元硬币
+    basis: sourced
+    source: 欧·亨利《By Courier》原文（Wikisource, The Four Million）："Behind him tagged a
+      boy carrying a suit-case."；"He touched the brim of the old plaid bicycle
+      cap perched on the back of his head."；"The young man dropped a half-dollar
+      into the boy's hand."
+    note: 物件为原文所记，帽纹与皮箱磨损属美术设定
+variants: []
+references:
+  - style: photoreal
+    version: v1
+    status: candidate
+    file: refs/photoreal/v1.jpg

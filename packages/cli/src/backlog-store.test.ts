@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -14,6 +15,7 @@ import {
   initBacklogStore,
   isStaleDrafting,
   loadBacklogEntry,
+  loadBacklogForJudging,
   loadBacklogStore,
   nextBacklogId,
   saveBacklogStore,
@@ -161,4 +163,49 @@ describe("isStaleDrafting", () => {
     expect(isStaleDrafting(fresh)).toBe(false);
     expect(isStaleDrafting(entry({ status: "idea" }))).toBe(false);
   });
+});
+
+it("matches completed projects by explicit link or exact title and leaves nearby ideas open", () => {
+  const entries = [
+    { id: "courier", topic: "欧·亨利《信使》By Courier：一个跑腿男孩" },
+    { id: "linked", topic: "An alternate title", project: "by-courier" },
+    { id: "related", topic: "《信使》里的跑腿文化：纽约如何传递消息" },
+    { id: "unfinished", topic: "未完成的故事" },
+    { id: "same-title", topic: "同名故事" },
+  ];
+  saveBacklogStore(repoRoot, {
+    schema: "backlog/1",
+    ideas: entries.map((entry) => ({
+      ...entry,
+      status: "idea",
+      source: "manual",
+      created: "2026-11-30",
+    })),
+  });
+  const projects = [
+    ["by-courier", "信使", true],
+    ["unfinished", "未完成的故事", false],
+    ["one", "同名故事", true],
+    ["two", "同名故事", true],
+  ] as const;
+  for (const [slug, title, rendered] of projects) {
+    const dir = path.join(repoRoot, "projects", slug);
+    mkdirSync(path.join(dir, "output"), { recursive: true });
+    writeFileSync(path.join(dir, "article.md"), `# ${title}\n`);
+    if (rendered)
+      writeFileSync(path.join(dir, "output", "final-mixed.mp4"), "rendered");
+  }
+  expect(
+    loadBacklogForJudging(repoRoot).ideas.map(({ id, status, project }) => [
+      id,
+      status,
+      project,
+    ]),
+  ).toEqual([
+    ["courier", "drafted", "by-courier"],
+    ["linked", "drafted", "by-courier"],
+    ["related", "idea", undefined],
+    ["unfinished", "idea", undefined],
+    ["same-title", "idea", undefined],
+  ]);
 });

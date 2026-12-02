@@ -51,3 +51,7 @@ runs/frames/
 # ephemeral; the durable numbers they carried live in docs/. Everything
 # under it stays local (untracked since 2026-11-19).
 runs/
+
+# backlog.html — the backlog page, rebuilt from backlog.yaml + the judge
+# snapshot by `video backlog html` (and by every judge run).
+backlog.html

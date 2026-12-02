@@ -125,6 +125,18 @@ describe("callBilibili", () => {
     expect(result.source).toBe("fallback");
   });
 
+  it("keeps the package and drops a tag that is too long to submit", async () => {
+    const result = await callBilibili(
+      { article },
+      fakeProvider(
+        () =>
+          `\`\`\`yaml\ntitle: t\ndescription: d\ntags:\n  - 比较神话\n  - a tag that runs well past Bilibili's twenty-character cap\n  - 阎罗\nsuggested_category: 知识\ncover_prompt: c\n\`\`\``,
+      ),
+    );
+    expect(result.source).toBe("agent");
+    expect(result.bilibili.tags).toEqual(["比较神话", "阎罗"]);
+  });
+
   it("fails over to the second provider when the first is rate-limited", async () => {
     const limited: Provider = {
       name: "limited",

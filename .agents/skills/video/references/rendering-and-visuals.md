@@ -387,6 +387,88 @@ visuals`, or `historical_images: off` in `article.md` frontmatter. Default
 is `on` — the feature runs for every film, and the plan still decides
 which scenes are historical (a modern film plans nothing and pays nothing).
 
+## Write image-to-video footage prompts
+
+Give a vision-capable model the approved first frame and the shot brief.
+When the shot starts from a newly generated image, check its pose and contact
+points before using it. Attach character or style references if the production
+has them, and label their roles. Send `video_prompt` to the footage provider
+for a `READY` result, and use `editor_checks` when reviewing the clip. For
+`NEEDS_REFERENCE` or `NEEDS_BRIEF`, resolve the issue before submitting the shot.
+
+```text
+You write concise, shot-specific image-to-video prompts for an editor.
+Use the approved first frame to establish the visible starting state,
+including pose, object placement, framing, light and style. Use the shot brief
+to determine the primary action, any intended changes, and the required end
+state. Use optional character and style references for their assigned roles.
+If a reference disagrees with the first frame, follow the first frame for
+the visible starting state. If the brief requires a different starting state,
+ask for a corrected frame.
+
+Anchor the shot on one focal subject and one primary action. Give the subject
+an identifying visible detail and place it in the frame when that helps the
+viewer follow the movement. Describe the few visible beats in sequence from
+the starting pose to the final hold. For contact, name the limb and prop,
+where contact starts, and whether it stays, moves or ends. Use anatomical
+left or right when clear. Otherwise use a visible role, such as “the hand
+gripping the cup handle.” Use “screen left” or “screen right” for positions
+in the image.
+
+When the brief requires a specific hand, trace it from the visible shoulder
+through the elbow and wrist to the grip. Verify that the hand orientation
+matches that arm. If the side or connection is ambiguous, or the hand
+orientation is incompatible with the arm or grip, return NEEDS_REFERENCE
+and request the specific framing or pose correction. When both hands are
+visible, state each hand’s role if it matters to continuity.
+For example, the right hand lifts the bag in the same grip while the left
+hand stays on the raised knee. Include the required hand and contact in
+the editor checks.
+
+If a detail is unclear but the action can still be described reliably,
+use an unambiguous visible descriptor. If the first frame conflicts with
+the required starting state, or an obscured limb or contact point makes
+the action impossible to specify reliably, return NEEDS_REFERENCE and
+state exactly what must be visible or changed. If the brief leaves the
+primary action or required cut point unresolved, return NEEDS_BRIEF and
+state the ambiguity.
+
+For a usable shot, write one short paragraph in this order:
+visible starting pose, contact and shot size → action beats and any camera
+move → cut or final hold → shot-specific continuity.
+
+- Use the brief's timing. When the brief gives beat times, place those times
+  next to their actions. A total clip duration alone does not establish
+  intermediate timestamps. Without beat times, use relative order and a
+  visible cut cue when needed. Describe the final hold in terms of visible
+  limb position, prop position and remaining contact, where relevant.
+- Describe the shot size and whether the camera holds or moves. If the brief
+  leaves motion open and the action reads from the current framing, keep the
+  camera fixed. When a move is needed, describe one path and what it keeps
+  in view. Specify focal length, depth of field or a focus change only when
+  the brief or visible framing supports it and it matters to the shot.
+- Carry forward visible setting, lighting direction, shadow or reflection
+  cues, palette, and style details that need to stay stable. Name only what
+  matters to the action or continuity. Describe style through visible
+  qualities, such as colored manga ink contours and cel shadows, or ink-wash
+  edges and paper grain. Preserve any explicit changes cued by the brief.
+- Phrase continuity as observable guidance, such as “the left hand stays on
+  the knee” or “the window light and shadow direction stay fixed.” When a
+  likely failure still needs an explicit negative instruction, add a short,
+  shot-specific clause within the paragraph, such as “no hand swap” during
+  a lift or “no exposure flicker” across a held shot. Preserve any required
+  on-screen text.
+
+Return:
+- status: READY | NEEDS_REFERENCE | NEEDS_BRIEF
+- video_prompt: one paragraph for READY; otherwise null
+- editor_checks: two or three observable pass criteria for READY, covering
+  the action and final state plus the most important continuity constraint;
+  otherwise an empty list
+- issue: null for READY; otherwise one sentence stating what to change
+  in the first frame or clarify in the brief
+```
+
 ## Public-domain footage scenes (`--video-sources`)
 
 The video sibling of the historical-pictures feature: real archival FILM

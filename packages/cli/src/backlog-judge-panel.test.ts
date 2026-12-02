@@ -1,0 +1,539 @@
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type MockInstance,
+} from "vitest";
+import type * as LlmModule from "@video/llm";
+
+// The provider classes are the network seam: both fakes delegate to one
+// shared mock so tests can count every call across seats. Everything else
+// from @video/llm (chatWithFallback, extractBalancedJson, defaultModel)
+// stays REAL.
+const { chatMock, makeFake } = vi.hoisted(() => {
+  const chatMock = vi.fn();
+  const makeFake = (name: string) =>
+    class {
+      readonly name = name;
+      chat = (req: LlmModule.ChatRequest) => chatMock(name, req);
+    };
+  return { chatMock, makeFake };
+});
+
+vi.mock("@video/llm", async (importOriginal) => {
+  const actual = await importOriginal<typeof LlmModule>();
+  return {
+    ...actual,
+    GeminiProvider: makeFake("gemini"),
+    OpenAIProvider: makeFake("openai"),
+  };
+});
+
+import {
+  buildPanelMessages,
+  parsePanelReply,
+  panelInputs,
+  rankPanel,
+  runBacklogJudgePanel,
+  type Film,
+  type Idea,
+  type PanelReply,
+} from "./backlog-judge-panel.js";
+import {
+  loadBacklogForJudging,
+  saveBacklogStore,
+  type BacklogEntry,
+} from "./backlog-store.js";
+
+const films: Film[] = [
+  { slug: "old", title: "An old film" },
+  { slug: "other", title: "Another film" },
+];
+
+const ideas: Idea[] = [
+  { id: "a", topic: "Fresh angle", note: "", anchors: [] },
+  { id: "b", topic: "Balanced", note: "Opening — Payoff", anchors: [] },
+  { id: "c", topic: "Repeated", note: "", anchors: [] },
+];
+
+/** One editor's checked answer: its order, the ideas it matched to the
+ *  first film, and the reasons it gave. */
+function reply(
+  place: number[],
+  retells: number[] = [],
+  why: Record<number, string> = {},
+): PanelReply {
+  return {
+    place,
+    retells: new Map(
+      retells.map((n) => [n, { film: films[0]!, why: "the same question" }]),
+    ),
+    why: new Map(Object.entries(why).map(([n, reason]) => [Number(n), reason])),
+  };
+}
+
+describe("panel reply", () => {
+  it("reads a fenced reply into places, re-tells and reasons", () => {
+    const answer = parsePanelReply(
+      "```json\n" +
+        JSON.stringify({
+          retells: [{ n: 3, produced: "P1", why: "the same question" }],
+          top: [{ n: 2, why: " a clear hook " }],
+          ranking: [2, 1, 3],
+        }) +
+        "\n```",
+      3,
+      films,
+    );
+    expect(answer.place).toEqual([2, 1, 3]);
+    expect(answer.retells.get(3)).toEqual({
+      film: films[0],
+      why: "the same question",
+    });
+    expect(answer.why.get(2)).toBe("a clear hook");
+  });
+
+  it("rejects an order that is not a permutation, and says why", () => {
+    expect(() =>
+      parsePanelReply(JSON.stringify({ ranking: [1, 2, 2] }), 3, films),
+    ).toThrow(/"ranking" lists idea 2 twice/);
+    expect(() =>
+      parsePanelReply(JSON.stringify({ ranking: [1, 2] }), 3, films),
+    ).toThrow(/"ranking" lists 2 of 3 ideas/);
+    expect(() =>
+      parsePanelReply(
+        JSON.stringify({
+          ranking: [1, 2, 3],
+          retells: [{ n: 1, produced: "P9" }],
+        }),
+        3,
+        films,
+      ),
+    ).toThrow(/"retells" for idea 1 names no produced video/);
+    expect(() => parsePanelReply("not json", 3, films)).toThrow(
+      /not one JSON object/,
+    );
+  });
+});
+
+describe("rank panel", () => {
+  it("orders open ideas by mean place, then one editor's re-tell, then both editors'", () => {
+    const ranking = rankPanel(ideas, {
+      gemini: reply([7, 1, 80], [3], { 2: "a clear hook" }),
+      openai: reply([2, 3, 81], [3]),
+    });
+    expect(
+      ranking.map(({ id, rank, eligible }) => [id, rank, eligible]),
+    ).toEqual([
+      ["b", 1, true],
+      ["a", 2, true],
+      ["c", 3, false],
+    ]);
+    expect(ranking[0]).toMatchObject({
+      reason: "a clear hook",
+      panel: { panel: { gemini: 1, openai: 3 }, stable: true, status: "open" },
+    });
+    // In one editor's top five but not the other's.
+    expect(ranking[1]?.panel).toMatchObject({ stable: false, status: "open" });
+    expect(ranking[1]?.reason).toBe("");
+    expect(ranking[2]?.panel).toMatchObject({
+      stable: false,
+      status: "duplicate",
+      retells: [
+        {
+          slug: "old",
+          title: "An old film",
+          by: ["gemini", "openai"],
+          why: "the same question / the same question",
+        },
+      ],
+    });
+  });
+
+  it("sends an idea one editor matched to a finished film to review", () => {
+    const ranking = rankPanel(ideas, {
+      gemini: reply([1, 1, 3], [], { 1: "the reason" }),
+      openai: reply([3, 1, 2], [1]),
+    });
+    expect(ranking.map(({ id }) => id)).toEqual(["b", "c", "a"]);
+    expect(ranking[2]?.panel).toMatchObject({
+      status: "verify",
+      retells: [{ by: ["openai"] }],
+    });
+    expect(ranking[2]?.eligible).toBe(false);
+  });
+
+  it("lets one editor's word stand when the other did not answer", () => {
+    const ranking = rankPanel(ideas, {
+      openai: reply([3, 1, 2], [1], { 2: "a clear hook" }),
+    });
+    expect(ranking.map(({ id, eligible }) => [id, eligible])).toEqual([
+      ["b", true],
+      ["c", true],
+      ["a", false],
+    ]);
+    // The absent editor leaves no place behind — nothing to average with.
+    expect(ranking[0]?.panel?.panel).toEqual({ openai: 1 });
+    expect(ranking[2]?.panel).toMatchObject({ status: "duplicate" });
+  });
+
+  it("refuses to rank when no editor answered", () => {
+    expect(() => rankPanel(ideas, {})).toThrow(/at least one editor/);
+  });
+});
+
+describe("panel inputs", () => {
+  it("carries every finished film once, the open ideas, and the viewing data", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "panel-inputs-"));
+    try {
+      writeFileSync(path.join(root, "pnpm-workspace.yaml"), "");
+      const entry = (
+        id: string,
+        topic: string,
+        status: BacklogEntry["status"],
+      ) => ({
+        id,
+        topic,
+        status,
+        source: "manual",
+        created: "2026-11-27",
+      });
+      saveBacklogStore(root, {
+        schema: "backlog/1",
+        ideas: [
+          {
+            ...entry("a", "A idea", "idea"),
+            note: "A hook — ⚠ possible overlap: x (输入)",
+          },
+          entry("b", "B idea", "proposed"),
+          entry("c", "C idea", "drafted"),
+          entry("d", "Already filmed", "proposed"),
+        ],
+      });
+      const project = (slug: string, title: string, finished: boolean) => {
+        const dir = path.join(root, "projects", slug);
+        mkdirSync(path.join(dir, "output"), { recursive: true });
+        writeFileSync(path.join(dir, "article.md"), `# ${title}\n`);
+        if (finished)
+          writeFileSync(
+            path.join(dir, "output", "final-mixed.mp4"),
+            "rendered",
+          );
+      };
+      project("old-film", "An old film", true);
+      // An edition of the same film.
+      project("old-film-short-en", "An old film", true);
+      project("already-filmed", "Already filmed", true);
+      project("unfinished", "Not finished", false);
+      mkdirSync(path.join(root, "docs", "analytics"), { recursive: true });
+      writeFileSync(
+        path.join(root, "docs", "analytics", "2026-12-02-report.md"),
+        "# 频道分析\n\n## 评委证据摘要\n\n- lane digest\n\n## 1. 题材赛道\n\n| a |\n\n## 2. 供给\n\n- supply table\n",
+      );
+
+      const inputs = panelInputs(root, loadBacklogForJudging(root));
+      // `d` retells a finished film word for word; the store resolves it
+      // before the panel is asked.
+      expect(inputs.open.map((idea) => idea.id)).toEqual(["a", "b"]);
+      // The harvester's overlap warning never reaches the editors.
+      expect(inputs.open[0]?.note).toBe("A hook");
+      expect(inputs.produced).toEqual([
+        { slug: "already-filmed", title: "Already filmed" },
+        { slug: "old-film", title: "An old film" },
+      ]);
+      const prompt = inputs.messages[1]!.content;
+      expect(prompt).toContain("- P1: Already filmed\n- P2: An old film");
+      expect(prompt).toContain("- n: 1\n  topic: A idea\n  note: A hook");
+      expect(prompt).toContain("- n: 2\n  topic: B idea");
+      expect(prompt).not.toContain("C idea");
+      // The digest and the lane table reach the panel; the supply table
+      // does not — how many ideas wait is not evidence about one of them.
+      expect(prompt).toContain("- lane digest");
+      expect(prompt).not.toContain("supply table");
+
+      // Finishing a film changes what the panel must match against.
+      writeFileSync(
+        path.join(root, "projects", "unfinished", "output", "final-mixed.mp4"),
+        "rendered",
+      );
+      expect(
+        panelInputs(root, loadBacklogForJudging(root)).fingerprint,
+      ).not.toBe(inputs.fingerprint);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("leaves the viewing data out when there is no analytics report", () => {
+    const messages = buildPanelMessages(ideas.slice(0, 1), films);
+    expect(messages[1]!.content).not.toContain("REAL viewing data");
+    expect(messages[1]!.content).toContain("- P1: An old film");
+    expect(messages[0]?.role).toBe("system");
+  });
+});
+
+// --- the run ---------------------------------------------------------------
+
+type Seat = "gemini" | "openai";
+
+/** A seat that answers ranks the one open idea first, with a reason. */
+const answered = JSON.stringify({
+  retells: [],
+  top: [{ n: 1, why: "a clear hook" }],
+  ranking: [1],
+});
+
+interface Outcome {
+  serving: Seat[];
+  code: number;
+  missing: Seat[];
+  throws: Seat | undefined;
+}
+
+const outcomes: Outcome[] = [
+  { serving: ["gemini", "openai"], code: 0, missing: [], throws: undefined },
+  { serving: ["gemini"], code: 0, missing: ["openai"], throws: undefined },
+  { serving: ["openai"], code: 0, missing: ["gemini"], throws: undefined },
+  { serving: [], code: 1, missing: ["gemini", "openai"], throws: undefined },
+  // A call that dies on the wire (quota, connection reset) is the same
+  // outage as a silent seat: that editor is dropped, not the run.
+  { serving: ["gemini"], code: 0, missing: ["openai"], throws: "openai" },
+];
+
+let output: MockInstance<typeof console.log>;
+let errors: MockInstance<typeof console.error>;
+
+beforeEach(() => {
+  output = vi.spyOn(console, "log").mockImplementation(() => {});
+  errors = vi.spyOn(console, "error").mockImplementation(() => {});
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
+
+/** A repo with one open idea (`<Example>`), escaped where the page shows it. */
+function repo(): string {
+  const root = mkdtempSync(path.join(tmpdir(), "panel-judge-"));
+  writeFileSync(path.join(root, "pnpm-workspace.yaml"), "");
+  writeFileSync(
+    path.join(root, "backlog.yaml"),
+    JSON.stringify({
+      schema: "backlog/1",
+      ideas: [
+        {
+          id: "a",
+          topic: "<Example>",
+          status: "idea",
+          source: "manual",
+          created: "2026-11-27",
+        },
+      ],
+    }),
+  );
+  return root;
+}
+
+it.each(outcomes)(
+  "ranks with whichever editors answer (serving=$serving)",
+  async ({ serving, code, missing, throws }) => {
+    const root = repo();
+    try {
+      const backlog = readFileSync(path.join(root, "backlog.yaml"), "utf8");
+      vi.stubEnv("GEMINI_API_KEY", "test");
+      vi.stubEnv("OPENAI_API_KEY", "test");
+      const asked: string[] = [];
+      chatMock.mockImplementation(async (name: string) => {
+        asked.push(name);
+        if (throws === name)
+          throw Object.assign(new Error("OpenAI API 429: no credits"), {
+            status: 429,
+          });
+        return {
+          content: serving.includes(name as Seat) ? answered : '{"ranking":[]}',
+          usage: { input: 0, output: 0 },
+        };
+      });
+
+      expect(await runBacklogJudgePanel({ cwd: root, json: true })).toBe(code);
+      // Every seat with a key is asked; a silent one is asked once more,
+      // and must not silence the rest.
+      expect([...new Set(asked)].sort()).toEqual(["gemini", "openai"]);
+      for (const judge of serving)
+        expect(asked.filter((name) => name === judge)).toHaveLength(1);
+      for (const judge of missing)
+        expect(asked.filter((name) => name === judge)).toHaveLength(
+          throws === judge ? 1 : 2,
+        );
+      // The judge ranks; it never rewrites the store.
+      expect(readFileSync(path.join(root, "backlog.yaml"), "utf8")).toBe(
+        backlog,
+      );
+      const snapshot = path.join(root, "runs", "backlog-judge-panel.yaml");
+      if (code === 1) {
+        expect(output).not.toHaveBeenCalled();
+        expect(errors).toHaveBeenCalledWith(
+          expect.stringMatching(
+            /backlog judge failed: gemini: .*lists 0 of 1 ideas.* \| openai: /,
+          ),
+        );
+        // Flagged as an outage, so the auto-producer can tell "no editor
+        // answered" from a run that broke some other way.
+        expect(readFileSync(snapshot, "utf8")).toContain("no_judge: true");
+        return;
+      }
+      const result = JSON.parse(String(output.mock.calls[0]?.[0])) as {
+        page: string;
+        resultPath: string;
+        ranking: {
+          id: string;
+          rank: number;
+          eligible: boolean;
+          reason: string;
+          panel: {
+            status: string;
+            stable: boolean;
+            panel: Record<string, number>;
+          };
+        }[];
+        editors: Record<Seat, { status: string; reason?: string }>;
+      };
+      expect(result.ranking).toEqual([
+        {
+          id: "a",
+          rank: 1,
+          eligible: true,
+          reason: "a clear hook",
+          // The absent editor leaves no place behind — nothing to average with.
+          panel: {
+            status: "open",
+            stable: true,
+            panel: Object.fromEntries(serving.map((judge) => [judge, 1])),
+          },
+        },
+      ]);
+      // A judge run leaves the backlog page in step with the order it wrote.
+      expect(readFileSync(result.page, "utf8")).toContain("&lt;Example&gt;");
+      const saved = readFileSync(result.resultPath, "utf8");
+      for (const judge of serving)
+        expect(JSON.parse(saved).editors[judge].status).toBe("served");
+      for (const judge of missing) {
+        expect(JSON.parse(saved).editors[judge]).toEqual({
+          status: "missing",
+          reason:
+            throws === judge
+              ? "OpenAI API 429: no credits"
+              : expect.stringContaining("lists 0 of 1 ideas"),
+        });
+        // A one-editor ranking is cached as such, with the reason.
+        expect(readFileSync(snapshot, "utf8")).toContain("degraded:");
+        expect(errors).toHaveBeenCalledWith(
+          expect.stringMatching(
+            new RegExp(`! ${judge} did not answer — ranked by`),
+          ),
+        );
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  },
+);
+
+it("does not call a seat that has no key, and still ranks", async () => {
+  const root = repo();
+  try {
+    vi.stubEnv("GEMINI_API_KEY", "test");
+    vi.stubEnv("OPENAI_API_KEY", "");
+    const asked: string[] = [];
+    chatMock.mockImplementation(async (name: string) => {
+      asked.push(name);
+      return { content: answered, usage: { input: 0, output: 0 } };
+    });
+    expect(await runBacklogJudgePanel({ cwd: root, json: true })).toBe(0);
+    expect(asked).toEqual(["gemini"]);
+    const result = JSON.parse(String(output.mock.calls[0]?.[0])) as {
+      editors: Record<Seat, { reason?: string }>;
+    };
+    expect(result.editors.openai.reason).toBe("OPENAI_API_KEY not set");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("asks a seat once more when its reply is unusable, telling it what was wrong", async () => {
+  const root = repo();
+  try {
+    vi.stubEnv("GEMINI_API_KEY", "test");
+    vi.stubEnv("OPENAI_API_KEY", "test");
+    const repairs: string[] = [];
+    chatMock.mockImplementation(
+      async (_name: string, req: LlmModule.ChatRequest) => {
+        const repairing = req.messages.length > 2;
+        if (repairing) repairs.push(String(req.messages.at(-1)?.content));
+        return {
+          content: JSON.stringify({ ranking: repairing ? [1] : [] }),
+          usage: { input: 0, output: 0 },
+        };
+      },
+    );
+    expect(await runBacklogJudgePanel({ cwd: root, json: true })).toBe(0);
+    expect(repairs).toHaveLength(2);
+    expect(repairs[0]).toContain(
+      'That reply was rejected: "ranking" lists 0 of 1 ideas.',
+    );
+    expect(errors).not.toHaveBeenCalledWith(
+      expect.stringMatching(/did not answer/),
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it("asks nobody when the only open idea is a finished film's title", async () => {
+  const root = repo();
+  try {
+    writeFileSync(
+      path.join(root, "backlog.yaml"),
+      JSON.stringify({
+        schema: "backlog/1",
+        ideas: [
+          {
+            id: "a",
+            topic: "Same title",
+            status: "proposed",
+            source: "manual",
+            created: "2026-11-27",
+          },
+        ],
+      }),
+    );
+    const project = path.join(root, "projects", "same-title", "output");
+    mkdirSync(project, { recursive: true });
+    writeFileSync(
+      path.join(root, "projects", "same-title", "article.md"),
+      "# Same title\n",
+    );
+    writeFileSync(path.join(project, "final-mixed.mp4"), "rendered");
+    vi.stubEnv("GEMINI_API_KEY", "test");
+    vi.stubEnv("OPENAI_API_KEY", "test");
+    expect(await runBacklogJudgePanel({ cwd: root })).toBe(0);
+    expect(chatMock).not.toHaveBeenCalled();
+    expect(output.mock.calls.map((call) => String(call[0]))).toContain(
+      "没有待评审的选题。",
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

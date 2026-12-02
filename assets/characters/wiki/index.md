@@ -12,7 +12,7 @@
 - 黑色晚礼服礼服外套、白浆硬领、灰白马甲、丝质领结
 - 一根乌木手杖
 - 白手套
-- [manga/v1](../gentleman_01/refs/manga/v1.jpg) · candidate
+- [manga/v1](../gentleman_01/refs/manga/v1.jpg) · approved
 
 ## 李世民
 
@@ -32,6 +32,19 @@
 - [gongbi/v3](../li_shimin/refs/gongbi/v3.jpg) · superseded
 - [gongbi/v4](../li_shimin/refs/gongbi/v4.jpg) · approved
 
+## 跑腿男孩 01（灰扑扑的脸）
+
+`messenger_boy_01` · 20 世纪初的纽约 · [角色档案](../messenger_boy_01/character.yaml)
+
+- 圆脸，鼻梁短，眼神机灵明亮，脸上带一层薄灰
+- 十二三岁的男孩个头，肩窄手小，身形轻快
+- 深棕色短发，压在旧格纹便帽之下
+- 褐橄榄色短呢外套，粗布衬衣，补过补丁的旧长裤，磨旧的皮鞋，脸颊有浅灰尘
+- 一顶戴在后脑的旧格纹自行车便帽
+- 一只磨旧的棕色皮箱
+- 手心里的半美元硬币
+- [photoreal/v1](../messenger_boy_01/refs/photoreal/v1.jpg) · candidate
+
 ## 老年男性 01（灰白长须）
 
 `older_man_01` · 20 世纪初的纽约格林威治村 · [角色档案](../older_man_01/character.yaml)
@@ -41,8 +54,8 @@
 - 发际线后退，银灰色波浪短发，银灰长须下端分岔
 - 棕色灯芯绒工作外套、褪色赭黄马甲、炭灰长裤、旧棕色系带靴
 - 外观变体 `older_man_01__magnate` · 煤铁富商
-- [manga/v1](../older_man_01/refs/manga/v1.png) · candidate
-- [manga/v2](../older_man_01/refs/manga/v2.jpg) · candidate
+- [manga/v1](../older_man_01/refs/manga/v1.png) · superseded
+- [manga/v2](../older_man_01/refs/manga/v2.jpg) · approved
 
 ## 中年女性 01（干练）
 
@@ -54,7 +67,7 @@
 - 墨黑丝绒高领长裙、暗红丝质围巾、胸前一枚椭圆黄铜胸针
 - 一把黑檀木手杖
 - 珠串手包
-- [manga/v1](../older_woman_01/refs/manga/v1.jpg) · candidate
+- [manga/v1](../older_woman_01/refs/manga/v1.jpg) · approved
 
 ## 舞台工人 01（红手）
 
@@ -66,7 +79,7 @@
 - 深褐粗呢外套、皱领白衬衫、蓝色圆点领带、卷边袖口
 - 一顶软呢帽
 - 沾满油墨与铁锈的双手
-- [manga/v1](../stagehand_01/refs/manga/v1.jpg) · candidate
+- [manga/v1](../stagehand_01/refs/manga/v1.jpg) · approved
 
 ## 青年男性 01（细高个）
 
@@ -78,7 +91,20 @@
 - 浅灰三件套西装、同色马甲、浆硬白衬衫领、深色领带
 - 一根乌木手杖
 - 塞在内袋的旧怀表
-- [manga/v1](../young_man_01/refs/manga/v1.jpg) · candidate
+- [manga/v1](../young_man_01/refs/manga/v1.jpg) · approved
+
+## 青年男性 02（高瘦侧分）
+
+`young_man_02` · 20 世纪初的纽约 · [角色档案](../young_man_02/character.yaml)
+
+- 窄长脸，颧骨高而明显，下颌线收紧，眼神专注带戒备
+- 高个青年，身形瘦挺，肩线平直
+- 深棕色侧分短发，额前自然分开，鬓角收紧
+- 炭灰羊毛三件套西装，马甲与长裤同色，白浆硬领衬衫，深色领带，马甲口袋一条细金表链
+- 一方手帕
+- 上衣内袋里的几封素色信
+- 半美元硬币与一枚银元
+- [photoreal/v1](../young_man_02/refs/photoreal/v1.jpg) · candidate
 
 ## 青年女性 01（低辫）
 
@@ -89,9 +115,9 @@
 - 深栗色中分，后背垂一条低辫
 - 米白长袖长睡裙、灰蓝色针织披肩、灰褐色软拖鞋
 - 外观变体 `young_woman_01__church_dress` · 门第人家的教堂裙装
-- [manga/v1](../young_woman_01/refs/manga/v1.png) · candidate
-- [manga/v2](../young_woman_01/refs/manga/v2.jpg) · candidate
-- [manga/v3](../young_woman_01/refs/manga/v3.jpg) · candidate
+- [manga/v1](../young_woman_01/refs/manga/v1.png) · superseded
+- [manga/v2](../young_woman_01/refs/manga/v2.jpg) · superseded
+- [manga/v3](../young_woman_01/refs/manga/v3.jpg) · approved
 
 ## 青年女性 02（高髻）
 
@@ -102,3 +128,14 @@
 - 深红棕色头发偏分，盘成高发髻
 - 砖红高领长袖上衣、椭圆黄铜胸针、墨绿灰长裙、黑色系带靴
 - [manga/v1](../young_woman_02/refs/manga/v1.png) · candidate
+
+## 青年女性 03（梅紫小帽）
+
+`young_woman_03` · 20 世纪初的纽约 · [角色档案](../young_woman_03/character.yaml)
+
+- 年轻而细腻的面部轮廓，眉眼清亮，嘴角一线克制的弧度
+- 身形纤细，肩线窄，坐姿端正
+- 深栗色头发在脑后盘起，鬓边留几缕碎发
+- 暗梅紫高领厚呢外套，同色小檐帽，帽上别一朵同色花，浅色皮手套
+- 一封米色素封信
+- [photoreal/v1](../young_woman_03/refs/photoreal/v1.jpg) · candidate

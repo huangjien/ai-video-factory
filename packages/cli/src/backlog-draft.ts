@@ -9,7 +9,7 @@ import { audienceForLane, isLane } from "./channel-analytics-analysis.js";
 import {
   assertTransition,
   isStaleDrafting,
-  loadBacklogEntry,
+  loadBacklogForJudging,
   loadBacklogStore,
   saveBacklogStore,
   type BacklogEntry,
@@ -88,7 +88,9 @@ export async function runDraftFromBacklog(
   // empty --cwd must fall through, not resolve to "".
   const draftCwd = opts.cwd || opts.draft.cwd || process.cwd();
   const repoRoot = findRepoRoot(draftCwd);
-  const entry = loadBacklogEntry(repoRoot, opts.id);
+  const entry = loadBacklogForJudging(repoRoot).ideas.find(
+    (row) => row.id === opts.id,
+  );
   if (entry === undefined) {
     console.error(`✗ no backlog entry "${opts.id}"`);
     return 1;

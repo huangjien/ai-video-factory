@@ -1,0 +1,40 @@
+schema: character-profile/1
+id: young_man_02
+name: 青年男性 02（高瘦侧分）
+identity:
+  era_region: 20 世纪初的纽约
+anchors:
+  face_shape:
+    value: 窄长脸，颧骨高而明显，下颌线收紧，眼神专注带戒备
+    basis: inferred
+    note: 五官为《信使》试装设定，取自 production/design/cast-reference.png 左栏与分镜提案的人物形象表
+  silhouette:
+    value: 高个青年，身形瘦挺，肩线平直
+    basis: inferred
+    note: 原文以 "A tall young man" 记其高个；具体比例与姿态为美术设定
+  hair:
+    value: 深棕色侧分短发，额前自然分开，鬓角收紧
+    basis: inferred
+    note: 发型为试装设定
+  costume:
+    value: 炭灰羊毛三件套西装，马甲与长裤同色，白浆硬领衬衫，深色领带，马甲口袋一条细金表链
+    basis: inferred
+    note: 服装为试装设定，见 production/design/storyboard-plan.md 人物形象表
+  props:
+    value:
+      - 一方手帕
+      - 上衣内袋里的几封素色信
+      - 半美元硬币与一枚银元
+    basis: sourced
+    source: 欧·亨利《By Courier》原文（Wikisource, The Four Million）："The young man took out
+      his handkerchief and wiped his brow. It was a good handkerchief."；"His
+      hand flew to the inside pocket of his coat, and drew out a handful of
+      letters."；"The young man dropped a half-dollar into the boy's
+      hand."；"following it with a silver dollar from his vest-pocket."
+    note: 物件为原文所记，手帕与信件的料色属美术设定
+variants: []
+references:
+  - style: photoreal
+    version: v1
+    status: candidate
+    file: refs/photoreal/v1.jpg

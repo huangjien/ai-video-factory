@@ -139,18 +139,18 @@ describe("runBacklogStatus", () => {
     expect(text).not.toMatch(/nothing to continue/);
   });
 
-  it("names the weighted judge's own failure reason", async () => {
+  it("names the panel judge's own failure reason", async () => {
     seed({});
     const runs = path.join(repoRoot, "runs");
     mkdirSync(runs, { recursive: true });
     writeFileSync(
-      path.join(runs, "backlog-judge-weighted.yaml"),
+      path.join(runs, "backlog-judge-panel.yaml"),
       "schema: backlog-judge/2\n" +
         "fingerprint: abc\n" +
-        "provider: google+openai\n" +
+        "provider: gemini+openai\n" +
         "created: 2026-11-19T00:00:00Z\n" +
         "failure:\n" +
-        '  message: "openai click_1: OpenAI Decisions API 429: no credits"\n',
+        '  message: "openai: OpenAI API 429: no credits | gemini: 429"\n',
     );
     await runBacklogStatus({
       cwd: repoRoot,
@@ -158,24 +158,24 @@ describe("runBacklogStatus", () => {
       runLaunchctl: async () => 0,
     });
     expect(out.join("\n")).toMatch(
-      /latest weighted judge failure: .*OpenAI Decisions API 429/,
+      /latest panel judge failure: .*OpenAI API 429/,
     );
   });
 
-  it("names a weighted ranking that ran without one judge", async () => {
+  it("names a panel ranking that ran without one editor", async () => {
     seed({});
     const runs = path.join(repoRoot, "runs");
     mkdirSync(runs, { recursive: true });
     writeFileSync(
-      path.join(runs, "backlog-judge-weighted.yaml"),
+      path.join(runs, "backlog-judge-panel.yaml"),
       "schema: backlog-judge/2\n" +
         "fingerprint: abc\n" +
-        "provider: google\n" +
+        "provider: gemini\n" +
         "created: 2026-11-19T00:00:00Z\n" +
         "ranking: []\n" +
         "degraded:\n" +
         "  - judge: openai\n" +
-        '    reason: "openai click_1: OpenAI Decisions API 429: no credits"\n',
+        '    reason: "openai: OpenAI API 429: no credits"\n',
     );
     await runBacklogStatus({
       cwd: repoRoot,
@@ -183,7 +183,7 @@ describe("runBacklogStatus", () => {
       runLaunchctl: async () => 0,
     });
     expect(out.join("\n")).toMatch(
-      /weighted ranking ran without openai: .*OpenAI Decisions API 429/,
+      /panel ranking ran without openai: .*OpenAI API 429/,
     );
   });
 

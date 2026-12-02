@@ -6,7 +6,7 @@ import http from "node:http";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
 import { isHeadless } from "./headless.js";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import {
   modelLabel,
   GLMProvider,
@@ -95,8 +95,30 @@ export function defaultClientSecretPath(): string {
   );
 }
 
+/** The refresh token `video youtube --auth` asked the operator to store:
+ *  the `YOUTUBE_REFRESH_TOKEN=` line in ~/.config/secrets/ai.env, or
+ *  undefined when the file or the line is absent. The store is the
+ *  source of truth for a re-minted token — a launchd plist or a shell
+ *  snapshot bakes the token that was current when it was written, so a
+ *  token revoked and re-minted later is only visible here (the nightly
+ *  plist baked a revoked token on 2026-11-23 and every auto-run's upload
+ *  failed with invalid_grant until the plist was re-installed). */
+export function storedYouTubeRefreshToken(
+  file: string = path.join(process.env["HOME"] ?? "~", ".config", "secrets", "ai.env"),
+): string | undefined {
+  if (!existsSync(file)) return undefined;
+  const line = readFileSync(file, "utf8")
+    .split("\n")
+    .find((entry) => entry.startsWith("YOUTUBE_REFRESH_TOKEN="));
+  return line === undefined
+    ? undefined
+    : line.slice("YOUTUBE_REFRESH_TOKEN=".length).trim();
+}
+
 /** Load OAuth credentials for upload. Every failure message says what to
- *  do next — the one-time `video youtube --auth` is the usual fix. */
+ *  do next — the one-time `video youtube --auth` is the usual fix. The
+ *  stored token wins over the environment for the reason on
+ *  `storedYouTubeRefreshToken`. */
 export async function resolveYouTubeCredentials(
   clientSecretPath?: string,
 ): Promise<YouTubeCredentials> {
@@ -113,10 +135,11 @@ export async function resolveYouTubeCredentials(
   const { clientId, clientSecret } = parseClientSecret(
     await readFile(file, "utf8"),
   );
-  const refreshToken = process.env["YOUTUBE_REFRESH_TOKEN"];
+  const refreshToken =
+    storedYouTubeRefreshToken() ?? process.env["YOUTUBE_REFRESH_TOKEN"];
   if (!refreshToken) {
     throw new YouTubeUploadError(
-      "YOUTUBE_REFRESH_TOKEN not set — run `video youtube --auth` once to mint it",
+      "YOUTUBE_REFRESH_TOKEN not set in ~/.config/secrets/ai.env or the environment — run `video youtube --auth` once to mint it",
     );
   }
   return { clientId, clientSecret, refreshToken };

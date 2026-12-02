@@ -28,7 +28,10 @@ import {
 } from "./channel-analytics-pull.js";
 import { findRepoRoot } from "./learn-command.js";
 import { backlogPath, loadBacklogStore } from "./backlog-store.js";
-import { defaultClientSecretPath } from "./youtube-command.js";
+import {
+  defaultClientSecretPath,
+  storedYouTubeRefreshToken,
+} from "./youtube-command.js";
 
 /**
  * `video analytics` — pull the channel's numbers and write the report the
@@ -236,7 +239,7 @@ function resolveYouTubeCredentials(): YouTubeCredentials {
     readFileSync(file, "utf8"),
   );
   const refreshToken =
-    tokenFromEnvFile(path.join(secretsDir(), "ai.env")) ??
+    storedYouTubeRefreshToken(path.join(secretsDir(), "ai.env")) ??
     process.env["YOUTUBE_REFRESH_TOKEN"];
   if (refreshToken === undefined) {
     throw new ChannelAnalyticsError(
@@ -244,16 +247,6 @@ function resolveYouTubeCredentials(): YouTubeCredentials {
     );
   }
   return { clientId, clientSecret, refreshToken };
-}
-
-function tokenFromEnvFile(file: string): string | undefined {
-  if (!existsSync(file)) return undefined;
-  const line = readFileSync(file, "utf8")
-    .split("\n")
-    .find((entry) => entry.startsWith("YOUTUBE_REFRESH_TOKEN="));
-  return line === undefined
-    ? undefined
-    : line.slice("YOUTUBE_REFRESH_TOKEN=".length).trim();
 }
 
 /** The uploader's cookie file, reduced to the five names Bilibili's web

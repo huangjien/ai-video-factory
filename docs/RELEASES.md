@@ -119,6 +119,22 @@ decides what is possible; the evidence decides the order and the `why`).
 Both passes land as `proposed` — a human still approves every idea, and
 `--no-demand` turns the second pass off.
 
+**The backlog judge is a panel, and it knows what has already been
+filmed.** `video backlog judge` asks Gemini and OpenAI to rank the open
+ideas as two commissioning editors reading the same evidence — the
+analytics digest, every finished film, the ideas — and merges their two
+orders. Each editor names the finished films an idea would re-tell; an
+idea every answering editor matched is a 重复 and sits after the open
+ideas, so `video backlog auto` cannot pick it. This replaces the Decisions
+API experiment: on the 2026-12-02 backlog its per-axis answers carried a
+median confidence near 0.5, its two models agreed on retention at r = 0.30,
+eight of its top ten sat in the lane the channel's data ranks last, and it
+flagged none of twelve ideas that re-tell finished films (0.01–0.56 against
+an 0.80 bar); the same evidence put to two chat models named all twelve on
+both sides. Finished films are read from the project folders, so a film
+made outside the backlog counts. `video backlog html` lists the open ideas
+only.
+
 **A proposal reaches the drafter whole, and in the channel's register.**
 The first demand-harvested episode showed two gaps on its way to the
 screen. `video draft --from-backlog` read an entry's `content`, and a

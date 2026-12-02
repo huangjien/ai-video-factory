@@ -1,3 +1,4 @@
+import { execFile } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Command } from "commander";
@@ -18,7 +19,8 @@ import { sortForList } from "./backlog-score.js";
 import { addHarvestCommand } from "./backlog-harvest.js";
 import { addStatsCommand } from "./backlog-stats.js";
 import { addScheduleCommand } from "./backlog-schedule.js";
-import { addJudgeCommand } from "./backlog-score.js";
+import { addJudgeCommand } from "./backlog-judge-panel.js";
+import { writeBacklogHtml } from "./backlog-html.js";
 import { addAutoCommand } from "./backlog-auto.js";
 import { addStatusCommand } from "./backlog-status.js";
 
@@ -317,6 +319,23 @@ export function registerBacklog(program: Command): void {
         ...(opts.all === true ? { all: true } : {}),
         ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
       });
+    });
+
+  backlog
+    .command("html")
+    .description(
+      "render backlog.html — the open ideas in the judge's order, finished and dropped ones left out",
+    )
+    .option("--cwd <dir>")
+    .option("--no-open", "do not open the page in a browser")
+    .action(async (opts: { cwd?: string; open?: boolean }) => {
+      const root = findRepoRoot(opts.cwd ?? process.cwd());
+      const written = writeBacklogHtml(root);
+      console.log(
+        `✓ ${path.relative(root, written.path)} — ${written.ideas} 条待选，${written.scored} 条已评审`,
+      );
+      if (opts.open !== false && process.platform === "darwin")
+        execFile("open", [written.path], () => {});
     });
 
   const withId = (name: string, description: string) =>

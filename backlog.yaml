@@ -2568,7 +2568,7 @@ ideas:
     drafted_at: 2026-11-26T09:12:59.824Z
   - id: 2026-11-26-真王怎么验出来-禅让-走失的祭马与赫拉克勒斯归乡
     topic: 真王怎么验出来：禅让、走失的祭马与赫拉克勒斯归乡
-    status: proposed
+    status: drafted
     source: demand:神话比较
     created: 2026-11-26
     note: "尧试舜、被追回的祭马、归乡的英雄都是有人物有动作的验王故事，区别于已发布的秩序正当性一集（那集讲德、命运与法的抽象比较），而这一区
@@ -2582,6 +2582,9 @@ ideas:
       - 《尚书·尧典》与《史记·五帝本纪》的禅让与试用
       - 《摩诃婆罗多》（Shanti Parva）中祭马走失事件
       - Pindar, Olympian 10（赫拉克勒斯后裔归乡与奥林匹亚赛会的起源）
+    drafting_at: 2026-12-01T05:00:06.626Z
+    project: 真王怎么验出来-禅让-走失的祭马与赫拉克勒斯归乡
+    drafted_at: 2026-12-01T05:11:06.069Z
   - id: 2026-11-26-ai说有九成把握时-它真的对九成吗
     topic: AI说有九成把握时，它真的对九成吗？
     status: drafted
@@ -2633,9 +2636,10 @@ ideas:
       - Netflix Interleaving
   - id: 2026-11-30-欧-亨利-纪念品-the-memento-牧师锁在盒里的-理想爱人-是她自己踢下
     topic: 欧·亨利《纪念品》The Memento：牧师锁在盒里的"理想爱人"，是她自己踢下台的吊袜带
-    status: idea
+    status: drafted
     source: manual
     created: 2026-11-30
+    project: the-memento
     note: 舞台女星隐姓埋名嫁给牧师，被他的"只远远看过十几次的理想爱人"打动；偷开纪念盒，里面是她自己当年踢向观众的黄丝吊袜带。旅馆房间+倒叙两幕，约
       2400 词。原文
       1908《城市之声》https://en.wikisource.org/wiki/The_Voice_of_the_City_(1908)/The_Memento
@@ -2660,9 +2664,10 @@ ideas:
       - The Four Million 四百万
   - id: 2026-11-30-欧-亨利-信使-by-courier-情侣吵架靠一个街头小孩传话-小孩把情话全译
     topic: 欧·亨利《信使》By Courier：情侣吵架靠一个街头小孩传话，小孩把情话全译成俚语
-    status: idea
+    status: drafted
     source: manual
     created: 2026-11-30
+    project: by-courier
     note: 公园两张长椅，吵架全靠一个跑腿小孩传话，文绉绉的话被他译成街头俚语；一封信揭穿：他抱着的女人是心脏病发作被他接住的病人。几乎全对话，约 1100
       词。原文 1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/By_Courier
     anchors:
@@ -2671,3 +2676,36 @@ ideas:
       - Miss Ashburton 阿什伯顿小姐
       - The Four Million 四百万
 
+  - id: 2026-12-02-欧-亨利-五月是个结婚月
+    topic: 欧·亨利《五月是个结婚月》The Marry Month of May
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 富家女往地下室堆冰，想阻止父亲向女管家求婚，最后自己跟送冰工私奔。适合拍成室内反转喜剧。英文原文
+      https://teachers.americanliterature.com/author/o-henry/short-story/the-marry-month-of-may
+    anchors:
+      - The Marry Month of May
+      - Constantia Coulson
+      - Mrs. Widdup
+  - id: 2026-12-02-欧-亨利-仙人掌
+    topic: 欧·亨利《仙人掌》The Cactus
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 求婚后收到一盆仙人掌，直到她嫁给别人，男主才懂标签就是答复。适合从婚礼散场倒叙，以花盆标签收尾。英文原文
+      https://americanliterature.com/author/o-henry/short-story/the-cactus
+    anchors:
+      - The Cactus
+      - Trysdale
+      - Ventomarme
+  - id: 2026-12-02-欧-亨利-华而不实
+    topic: 欧·亨利《华而不实》Lost on Dress Parade
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 年轻建筑从业者攒钱扮阔，请看似店员的姑娘吃饭。她其实是富家女，偏偏最看不上他装出来的闲散阔少。适合以两人离开餐厅后的去向揭晓身份。英文原文
+      https://americanliterature.com/author/o-henry/short-story/lost-on-dress-parade
+    anchors:
+      - Lost on Dress Parade
+      - Towers Chandler
+      - The Four Million

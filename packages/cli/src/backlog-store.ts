@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import { slugifyProjectName } from "./project-path.js";
@@ -106,6 +106,85 @@ export function loadBacklogStore(repoRoot: string): BacklogStore {
     return { ...(e as BacklogEntry), status: e.status as BacklogStatus };
   });
   return { schema: BACKLOG_SCHEMA, ideas };
+}
+
+function titleKey(title: string): string {
+  return title
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+export interface CompletedProject {
+  slug: string;
+  /** The article's H1; "" when the project has no article.md. */
+  title: string;
+}
+
+/** Every project that is a finished film — a rendered master or a
+ *  publish record — with its article title. Films come in editions
+ *  (landscape, Shorts, languages), so several slugs can share a title. */
+export function completedProjects(repoRoot: string): CompletedProject[] {
+  const projectsDir = path.join(repoRoot, "projects");
+  if (!existsSync(projectsDir)) return [];
+  const out: CompletedProject[] = [];
+  for (const dir of readdirSync(projectsDir, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const project = path.join(projectsDir, dir.name);
+    if (
+      !existsSync(path.join(project, "output", "final-mixed.mp4")) &&
+      !existsSync(path.join(project, "PUBLISHED.md"))
+    )
+      continue;
+    const article = path.join(project, "article.md");
+    out.push({
+      slug: dir.name,
+      title: existsSync(article)
+        ? (readFileSync(article, "utf8").match(/^# ([^\r\n]+)$/m)?.[1] ?? "")
+        : "",
+    });
+  }
+  return out;
+}
+
+/** Resolve stale open entries for candidate selection without rewriting the store. */
+export function loadBacklogForJudging(repoRoot: string): BacklogStore {
+  const store = loadBacklogStore(repoRoot);
+  const completed = new Set<string>();
+  const byTitle = new Map<string, Set<string>>();
+  for (const { slug, title } of completedProjects(repoRoot)) {
+    completed.add(slug);
+    for (const name of [slug, title]) {
+      const key = titleKey(name);
+      if (!key) continue;
+      const matches = byTitle.get(key) ?? new Set<string>();
+      matches.add(slug);
+      byTitle.set(key, matches);
+    }
+  }
+  return {
+    ...store,
+    ideas: store.ideas.map((entry) => {
+      if (entry.status !== "idea" && entry.status !== "proposed") return entry;
+      if (entry.project) {
+        return completed.has(entry.project)
+          ? { ...entry, status: "drafted" }
+          : entry;
+      }
+      const headline = entry.topic.split(/[:：]/u, 1)[0]!;
+      const work = headline.match(
+        /《([^》]+)》\s*([\p{Script=Latin}\p{N} .’'&-]*)$/u,
+      );
+      const aliases = work ? [work[2]!, work[1]!] : [entry.topic, headline];
+      for (const alias of aliases) {
+        const matches = byTitle.get(titleKey(alias));
+        if (matches?.size !== 1) continue;
+        return { ...entry, status: "drafted", project: [...matches][0]! };
+      }
+      return entry;
+    }),
+  };
 }
 
 /** Write the store back. Callers own the read-modify-write cycle

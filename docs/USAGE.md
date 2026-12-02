@@ -918,8 +918,9 @@ human-editable idea store. Everything else (scores, hit rates) is derived at
 read time and never written back.
 
 ```bash
-video backlog add "为什么停火线能冻结几十年" --note "监督机制+利益冻结" --anchor "板门店停战协定"
+video backlog add "为什么停火线能冻结几十年" --note "监督机制+利益冻结" --anchor "板门店停战协议
 video backlog list                  # sorted, dropped hidden
+video backlog html                  # backlog.html — the open ideas in the judge's order
 video backlog harvest               # LLM extracts candidates from docs/plans + learnings → proposed
 video backlog stats                 # which idea sources become published videos
 video backlog schedule --install    # weekly launchd auto-harvest (VIDEO_ASK=off)
@@ -1022,36 +1023,48 @@ skips the stage; `--voice-cast auto` is the default. The stage never fails a
 render: no model, no usable answer, or a rewrite that does not validate all
 leave the film with a single narrator.
 
-### Backlog judge experiment
+### Backlog judge
 
-`video backlog judge` asks Gemini and OpenAI to rate the same open ideas for
-click appeal, retention, and payoff. It averages the two providers by axis and
-weights the axes 40%, 30%, and 30%. The report highlights ideas that place in the
-top five under that weighting, equal weighting, and a payoff-first weighting.
-Run artifacts are saved under `runs/backlog-judge-experiment/`.
-`video backlog auto` uses the highest-ranked eligible idea from the same
-weighted ranking. Each combined axis must reach 1 and every duplicate
-probability must be below 80%. Auto refreshes the ranking when its inputs
-change and skips production when no idea qualifies.
+`video backlog judge` asks two chat models — Gemini and OpenAI, the ids
+under `models.chat` in `config/llm.yaml` — to rank the same open ideas, each
+as a commissioning editor reading the same evidence: the channel's latest
+analytics digest, every finished film, and each idea's topic and note. Each
+editor answers once with the films an idea would re-tell, its best ten with
+a one-line reason, and a full order. `backlog.html` lists the open ideas by
+mean place with each editor's place beside it; an idea in every answering
+editor's top five is a 稳定前五. An idea that every answering editor matched
+to a finished film is a 重复, one that some editors matched is a 核对重复,
+and both are listed after the open ideas. The snapshot is
+`runs/backlog-judge-panel.yaml`; each run's prompt, replies and ranking are
+kept under `runs/backlog-judge/`.
 
-The judge ranks the backlog; it never gates it. A judge that cannot answer —
+Finished films are read from the project folders — a rendered
+`output/final-mixed.mp4` or a `PUBLISHED.md` — so a film made outside the
+backlog is matched as well, and finishing one re-judges the backlog. An open
+idea whose topic is a finished film's title word for word never reaches the
+panel. The judge only flags; `video backlog drop <id>` is still yours to run.
+
+`video backlog auto` picks the highest-ranked idea no editor matched to a
+finished film, refreshes the ranking when its inputs change, and skips
+production when no idea qualifies.
+
+The judge ranks the backlog; it never gates it. An editor that cannot answer —
 no API key, exhausted credits, an unusable reply — is left out, and the other
-judge's scores stand alone. The run output, the report and
-`video backlog status` each name the missing judge and the reason. When
-neither judge answers, auto takes the oldest open idea, unranked, and records
-that in the run record.
+editor's order stands alone. The run output, the page and
+`video backlog status` each name the missing editor and the reason. When
+neither answers, auto takes the oldest open idea, unranked, and records that
+in the run record.
 
-`video backlog judge --legacy` runs the previous analytics-based ranking.
+`video backlog judge --legacy` runs the previous single-model judge.
 
-### The evidence the analytics-based judge ranks by
+### The evidence both judges read
 
-`video backlog judge --legacy` ranks every open idea in one LLM call, and it reads
-the channel's own numbers first. `video analytics` produces them: it pulls
-the public YouTube videos and the hundred most recent Bilibili videos —
-views, likes, comments, and on Bilibili coins, favorites, shares and
-danmaku — and writes `docs/analytics/<date>-report.md`. The report opens
-with a ranked digest that the judge is told to read before the tables:
-which topic lanes lead and lag on each platform, which lengths get
+Both judges read the channel's own numbers first. `video analytics` produces
+them: it pulls the public YouTube videos and the hundred most recent
+Bilibili videos — views, likes, comments, and on Bilibili coins, favorites,
+shares and danmaku — and writes `docs/analytics/<date>-report.md`. The report
+opens with a ranked digest that the judges are told to read before the
+tables: which topic lanes lead and lag on each platform, which lengths get
 watched, Shorts against long-form, Chinese against English, and the videos
 few people saw but the ones who did valued.
 

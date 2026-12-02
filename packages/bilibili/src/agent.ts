@@ -1,3 +1,4 @@
+import { z } from "zod/v3";
 import {
   callStructured,
   extractFencedYaml,
@@ -7,8 +8,32 @@ import {
   type Usage,
 } from "@video/llm";
 import { buildFallbackPackage, type FallbackInput } from "./fallback.js";
-import { BilibiliPackageSchema, type BilibiliPackage } from "./schemas.js";
+import {
+  BILIBILI_TAG_MAX,
+  BILIBILI_TAGS_MAX,
+  BilibiliPackageSchema,
+  type BilibiliPackage,
+} from "./schemas.js";
 import { buildBilibiliMessages, type BilibiliInput } from "./prompt.js";
+
+/** The agent's tag list is a draft, not a form submission. A tag over
+ *  Bilibili's 20-char cap — or an eleventh tag — is a slip the model makes
+ *  often enough that rejecting the whole package over it degraded the
+ *  nightly lane's English edition to the tagless fallback, which the
+ *  uploader then rejects (code 21005). Such tags are dropped and the title
+ *  and description the model wrote survive. A tag that is not a string is
+ *  a confused answer, not a slip: it is left for the schema to reject. */
+const dropUnsubmittableTags = (tags: unknown): unknown => {
+  if (!Array.isArray(tags)) return tags;
+  if (tags.some((tag) => typeof tag !== "string")) return tags;
+  return (tags as string[])
+    .filter((tag) => tag.length > 0 && tag.length <= BILIBILI_TAG_MAX)
+    .slice(0, BILIBILI_TAGS_MAX);
+};
+
+const AgentBilibiliPackageSchema = BilibiliPackageSchema.extend({
+  tags: z.preprocess(dropUnsubmittableTags, BilibiliPackageSchema.shape.tags),
+});
 
 export class BilibiliError extends Error {
   constructor(
@@ -82,7 +107,7 @@ export async function callBilibili(
       provider,
       fallback: fallbackProvider ?? null,
       parse: structuredYamlParser({
-        schema: BilibiliPackageSchema,
+        schema: AgentBilibiliPackageSchema,
         schemaLabel: "Bilibili package schema",
         toError: (message, providerName, cause) =>
           new BilibiliError(message, providerName, cause),

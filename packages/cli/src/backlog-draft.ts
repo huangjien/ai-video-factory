@@ -11,6 +11,7 @@ import {
   isStaleDrafting,
   loadBacklogForJudging,
   loadBacklogStore,
+  noteWithoutOverlap,
   saveBacklogStore,
   type BacklogEntry,
 } from "./backlog-store.js";
@@ -67,9 +68,7 @@ export function draftingContext(entry: BacklogEntry): string | undefined {
  */
 function premiseFromNote(note: string | undefined): string | undefined {
   if (note === undefined) return undefined;
-  let text = note;
-  const overlap = text.indexOf("⚠ possible overlap:");
-  if (overlap >= 0) text = text.slice(0, overlap);
+  let text = noteWithoutOverlap(note);
   text = text.replace(/\s*\[按需采集[^\]]*\]/g, " ");
   text = text.replace(/\s*\(from [^)]*\)\s*$/, "");
   const parts = text
@@ -179,6 +178,9 @@ export async function runDraftFromBacklog(
         topic: entry.topic,
         ...(entry.lang !== undefined && opts.draft.lang === undefined
           ? { lang: entry.lang }
+          : {}),
+        ...(entry.duration !== undefined && opts.draft.duration === undefined
+          ? { duration: entry.duration }
           : {}),
         ...(audience !== null ? { audience } : {}),
       });

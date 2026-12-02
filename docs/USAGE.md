@@ -938,7 +938,11 @@ stamps the entry `drafting` before the paid call and `drafted` (with the
 project backlink) on success; a failure or the ask gate's exit 2 reverts the
 stamp, and `video backlog reset <id>` recovers a crash left mid-draft. An
 entry's optional long `content` (a brainstorm or research dump, no size cap)
-is handed to the drafter as context alongside the topic.
+is handed to the drafter as context alongside the topic. An entry's optional
+`duration` (`video backlog add --duration <seconds>`) is the draft target for
+a work to be adapted whole — a short story — so `video draft --from-backlog`
+and the auto-producer draft it at that length instead of the drafter's
+360-second default; an explicit `--duration` on the command line still wins.
 
 Design: [`docs/plans/2026-11-18-backlog-feature-design.md`](./plans/2026-11-18-backlog-feature-design.md).
 

@@ -135,6 +135,15 @@ both sides. Finished films are read from the project folders, so a film
 made outside the backlog counts. `video backlog html` lists the open ideas
 only.
 
+**A backlog idea can carry its own length.** `video backlog add --duration
+<seconds>` stores a draft target on the entry, and `video draft --from-backlog`
+and the auto-producer draft to it instead of the drafter's 360-second default
+(an explicit `--duration` on the command line still wins). It exists for works
+to be adapted whole: on 2026-11-30 the auto-producer drafted "The Tale of a
+Tainted Tenner" — some 2,200 words — to 835 characters of narration. The
+O. Henry entries now carry the full-adaptation length measured on "The Third
+Ingredient" (172 words a minute, 105 words a scene).
+
 **A proposal reaches the drafter whole, and in the channel's register.**
 The first demand-harvested episode showed two gaps on its way to the
 screen. `video draft --from-backlog` read an entry's `content`, and a

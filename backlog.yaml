@@ -2662,6 +2662,7 @@ ideas:
       - Aileen 艾琳
       - Seeders 塞德斯
       - The Four Million 四百万
+    duration: 760
   - id: 2026-11-30-欧-亨利-信使-by-courier-情侣吵架靠一个街头小孩传话-小孩把情话全译
     topic: 欧·亨利《信使》By Courier：情侣吵架靠一个街头小孩传话，小孩把情话全译成俚语
     status: drafted
@@ -2675,7 +2676,6 @@ ideas:
       - Dr. Arnold 阿诺德医生
       - Miss Ashburton 阿什伯顿小姐
       - The Four Million 四百万
-
   - id: 2026-12-02-欧-亨利-五月是个结婚月
     topic: 欧·亨利《五月是个结婚月》The Marry Month of May
     status: idea
@@ -2687,6 +2687,7 @@ ideas:
       - The Marry Month of May
       - Constantia Coulson
       - Mrs. Widdup
+    duration: 690
   - id: 2026-12-02-欧-亨利-仙人掌
     topic: 欧·亨利《仙人掌》The Cactus
     status: idea
@@ -2698,6 +2699,7 @@ ideas:
       - The Cactus
       - Trysdale
       - Ventomarme
+    duration: 420
   - id: 2026-12-02-欧-亨利-华而不实
     topic: 欧·亨利《华而不实》Lost on Dress Parade
     status: idea
@@ -2709,3 +2711,192 @@ ideas:
       - Lost on Dress Parade
       - Towers Chandler
       - The Four Million
+    duration: 820
+  - id: 2026-12-02-欧-亨利-麦琪的礼物-the-gift-of-the-magi
+    topic: 欧·亨利《麦琪的礼物》The Gift of the Magi
+    status: dropped
+    source: manual
+    created: 2026-12-02
+    note: 圣诞前夜，德拉卖掉长发给吉姆买表链；吉姆回家掏出的是她渴望已久的发梳，祖传金表已被他卖掉。改编：适合，应景圣诞；公寓、街头、收头发的店三处加一段购物蒙太奇，三个说话角色，室内暖光为主；完整改编约
+      12 分钟、20 场（原文约 2060 词）。观众：中文认知度最高的欧·亨利篇目，结局人尽皆知，惊喜弱但共鸣强，圣诞档发布最合适。费用：中英两版约
+      40 张图、40 段配音，文本 LLM 约 $0.4，Token Plan 配额约 5 小时窗口的 33%，制作约 1.5 小时。原文 1905 年
+      12 月发表，收入
+      1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/The_Gift_of_the_Magi
+    anchors:
+      - The Gift of the Magi 麦琪的礼物
+      - Della 德拉
+      - Jim 吉姆
+      - The Four Million 四百万
+    drop_reason: 观众太熟悉（课本篇目/名篇），反转没有惊喜
+  - id: 2026-12-02-欧-亨利-二十年后-after-twenty-years
+    topic: 欧·亨利《二十年后》After Twenty Years
+    status: dropped
+    source: manual
+    created: 2026-12-02
+    note: 纽约夜里，鲍勃按二十年前和吉米的约定回到原地；来赴约的“吉米”在药房橱窗的灯下露出狮子鼻，递给他一张便条：第一个警察就是吉米，他不忍亲手逮捕通缉犯老友，找了个便衣代劳。改编：最适合，一条街加药房灯光一景到底，三个说话角色，对白约占一半，划火柴和看便条是两个分镜高点；完整改编约
+      7 分钟、12 场（原文约 1260 词）。观众：课本篇目，中文认知度高；友情与职责的两难，结尾一张便条收束，反转干净，无敏感内容。费用：中英两版约
+      24 张图、24 段配音，文本 LLM 约 $0.3，Token Plan 配额约 5 小时窗口的 20%，制作约 1 小时。原文收入
+      1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/After_Twenty_Years
+    anchors:
+      - After Twenty Years 二十年后
+      - Bob 鲍勃
+      - Jimmy Wells 吉米·威尔斯
+      - The Four Million 四百万
+    drop_reason: 观众太熟悉（课本篇目/名篇），反转没有惊喜
+  - id: 2026-12-02-欧-亨利-警察与赞美诗-the-cop-and-the-anthem
+    topic: 欧·亨利《警察与赞美诗》The Cop and the Anthem
+    status: dropped
+    source: manual
+    created: 2026-12-02
+    note: 流浪汉苏比想进监狱过冬：砸橱窗、吃霸王餐、调戏女子、装醉闹事、抢伞，六次都没被抓；教堂风琴声让他决心重新做人，警察却在这时以游荡罪带走他，法官判三个月。改编：适合，偏叙述；原文对白不到一成，以旁白和苏比一个主声为主，六次失败是六个街景小段（咖啡馆、橱窗、小饭馆、剧院街、教堂、法庭），作画量大于同长度的室内剧；完整改编约
+      13 分钟、22 场（原文约 2270 词）。观众：课本篇目，认知度高；连环反讽好笑，结尾急转有回味。费用：中英两版约 44 张图、44
+      段配音，文本 LLM 约 $0.4，Token Plan 配额约 5 小时窗口的 37%，制作约 1.5 小时。原文收入
+      1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/The_Cop_and_the_Anthem
+    anchors:
+      - The Cop and the Anthem 警察与赞美诗
+      - Soapy 苏比
+      - The Four Million 四百万
+    drop_reason: 观众太熟悉（课本篇目/名篇），反转没有惊喜
+  - id: 2026-12-02-欧-亨利-爱的牺牲-a-service-of-love
+    topic: 欧·亨利《爱的牺牲》A Service of Love
+    status: dropped
+    source: manual
+    created: 2026-12-02
+    note: 学画的乔和学琴的黛丽亚钱花光了，各自谎称找到活计：她说在教将军的女儿弹琴，他说画卖给了皮奥里亚来的人。周六她手缠绷带回家，他手上是洗不掉的深色漆；两人一直在同一家洗衣店打工，她熨衣，他烧锅炉。改编：适合；一对夫妻的对手戏，对白约四成，公寓、公园、洗衣店，人物就两位主角，揭穿那场是高潮；完整改编约
+      12 分钟、20 场（原文约 2070 词）。观众：课本篇目；和《麦琪的礼物》同是“为对方牺牲”，二选一时本篇更新鲜。费用：中英两版约 40
+      张图、40 段配音，文本 LLM 约 $0.4，Token Plan 配额约 5 小时窗口的 33%，制作约 1.5 小时。原文收入
+      1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/A_Service_of_Love
+    anchors:
+      - A Service of Love 爱的牺牲
+      - Joe Larrabee 乔·拉拉比
+      - Delia 黛丽亚
+      - The Four Million 四百万
+    drop_reason: 观众太熟悉（选本常见），反转没有惊喜
+  - id: 2026-12-02-欧-亨利-忙碌经纪人的罗曼史-the-romance-of-a-busy-bro
+    topic: 欧·亨利《忙碌经纪人的罗曼史》The Romance of a Busy Broker
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 交易所最忙的一天，经纪人麦克斯韦尔冲进办公室向速记员莱斯利小姐求婚；她笑着提醒他：我们昨晚八点已经在教堂结婚了，是你自己忘了。改编：适合，最省；一间办公室从九点半到午间一景到底，三个说话角色，行情风暴的电话和报价可做成音效层；完整改编约
+      8 分钟、13 场，不压缩（原文约 1370 词）。观众：冷幽默，认知度一般，但“忙到忘了自己结婚”一句话就能当预告钩子。费用：中英两版约 26
+      张图、26 段配音，文本 LLM 约 $0.3，Token Plan 配额约 5 小时窗口的 22%，制作约 1 小时。原文收入
+      1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/The_Romance_of_a_Busy_Broker
+    anchors:
+      - The Romance of a Busy Broker 忙碌经纪人的罗曼史
+      - Harvey Maxwell 哈维·麦克斯韦尔
+      - Miss Leslie 莱斯利小姐
+      - The Four Million 四百万
+    duration: 480
+  - id: 2026-12-02-欧-亨利-女巫的面包-witches-loaves
+    topic: 欧·亨利《女巫的面包》Witches' Loaves
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 面包店老板娘看那位每周只买两个隔夜面包的先生像个穷画家，好心在面包里夹进黄油；客人冲进来大骂：他是绘图员，隔夜面包屑是用来擦铅笔线的，三个月的市政厅设计图毁了。改编：适合，单一场景；全程在面包店，三个说话角色，对白少但结尾爆发力强，德语口音在中文版改写成语气而不写方言；完整改编约
+      7 分钟、12 场，不压缩（原文约 1250 词）。观众：认知度低，但反转清楚，“好心的灾难”人人有共鸣。费用：中英两版约 24 张图、24
+      段配音，文本 LLM 约 $0.3，Token Plan 配额约 5 小时窗口的 20%，制作约 1 小时。原文收入 1911《Sixes and
+      Sevens》https://en.wikisource.org/wiki/Sixes_and_Sevens/Witches%27_Loaves
+    anchors:
+      - Witches' Loaves 女巫的面包
+      - Miss Martha Meacham 玛莎·米查姆
+      - Blumberger 布卢姆伯格
+      - Sixes and Sevens
+    duration: 440
+  - id: 2026-12-02-欧-亨利-我们选择的道路-the-roads-we-take
+    topic: 欧·亨利《我们选择的道路》The Roads We Take
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 劫匪多德森在峡谷里对同伴举枪：“玻利瓦尔驮不动两个人。”画面一转，他在华尔街的办公桌前醒来，原来是梦；职员来报老朋友卖空被套，他冷冷说出同一句话。改编：适合；西部劫车加华尔街办公室两段式，三个说话角色，对白约四成，梦境转场是视觉亮点；原文有“四分之一克里克印第安血统”等旧式说法，改编时删去；完整改编约
+      10 分钟、16 场，不压缩（原文约 1720
+      词）。观众：认知度中等；“性格决定命运”的反转是欧·亨利最锋利的一类，开场枪战抓人。敏感点：抢劫与两次枪杀。费用：中英两版约 32 张图、32
+      段配音，文本 LLM 约 $0.3，Token Plan 配额约 5 小时窗口的 27%，制作约 1 小时。原文
+      1910《Whirligigs》https://en.wikisource.org/wiki/Whirligigs/The_Roads_We_Take
+    anchors:
+      - The Roads We Take 我们选择的道路
+      - Shark Dodson 多德森
+      - Bob Tidball 鲍勃·蒂德尔
+      - Whirligigs
+    duration: 600
+  - id: 2026-12-02-欧-亨利-麦迪逊广场的天方夜谭-a-madison-square-arabian
+    topic: 欧·亨利《麦迪逊广场的天方夜谭》A Madison Square Arabian Night
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 收到匿名信怀疑妻子的富商查默斯，学哈里发把面包队里的流浪汉请回家吃饭；那人原是肖像画家，画里能看出人的本性。他照妻子的照片画了一张素描，富商不敢看，请楼上年轻画家来评判：“这是天使的脸。”改编：适合；公寓一景到底，四个说话角色，对白约占六成，最适合分角色配音，餐桌对话是主体；完整改编约
+      14 分钟、22 场，不压缩（原文约 2350 词）。观众：认知度低；“画里见人心”的悬念从头吊到尾，结尾温暖。费用：中英两版约 44 张图、44
+      段配音，文本 LLM 约 $0.4，Token Plan 配额约 5 小时窗口的 37%，制作约 1.5 小时。原文 1907《The
+      Trimmed
+      Lamp》https://en.wikisource.org/wiki/The_Trimmed_Lamp_(1907)/A_Madison_Square_Arabian_Night
+    anchors:
+      - A Madison Square Arabian Night 麦迪逊广场的天方夜谭
+      - Carson Chalmers 查默斯
+      - Sherrard Plumer 普卢默
+      - The Trimmed Lamp
+    duration: 820
+  - id: 2026-12-02-欧-亨利-红毛酋长的赎金-the-ransom-of-red-chief
+    topic: 欧·亨利《红毛酋长的赎金》The Ransom of Red Chief
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 两个绑匪绑走十岁的“红毛酋长”，索价两千；孩子把绑架当成印第安游戏，拿刀要剥头皮、弹弓砸头、骑在人背上跑九十英里，绑匪一路降价，最后倒贴两百五十块把孩子送回家。改编：有条件适合；喜剧性强，但原文约
+      4160 词，完整改编约 24 分钟、40
+      场，不压缩，是常规片的两倍，山洞、小镇、树下多处外景；最大障碍是旧式种族措辞（“红番”“野蛮人”式的扮印第安人游戏，一处源自黑人称谓的岩石名），改编时须整体替换。观众：认知度较高，笑点密集；篇幅长，可拆上下两集。敏感点：儿童被绑架当喜剧。费用：中英两版约
+      80 张图、80 段配音，文本 LLM 约 $0.6 到 $1，Token Plan 配额约 5 小时窗口的 67%，制作约 2.5 到 3
+      小时。原文
+      1910《Whirligigs》https://en.wikisource.org/wiki/Whirligigs/The_Ransom_of_Red_Chief
+    anchors:
+      - The Ransom of Red Chief 红毛酋长的赎金
+      - Bill Driscoll 比尔·德里斯科尔
+      - Johnny Dorset 红毛酋长
+      - Whirligigs
+    duration: 1450
+  - id: 2026-12-02-欧-亨利-公主与美洲狮-the-princess-and-the-puma
+    topic: 欧·亨利《公主与美洲狮》The Princess and the Puma
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 牧场工头盖文斯冲过去挡在姑娘和美洲狮之间，狮子却早被她一枪打死；他谎称那是养了两年的宠物，姑娘感动地握住他的手。当晚她告诉父亲：那头狮子耳朵有缺口，是吃掉五十头小牛的“缺耳魔鬼”，她一眼就认出来了。改编：有条件适合；牧场一景为主，三个说话角色；美洲狮和夜骑要画得可信，动物跨镜头一致性是难点；完整改编约
+      14 分钟、22 场，不压缩（原文约 2320
+      词）。观众：认知度低，西部喜剧，反转讨喜。敏感点：枪支、动物被猎杀、对墨西哥裔母亲的旧式描写。费用：中英两版约 44 张图、44 段配音，文本
+      LLM 约 $0.4，Token Plan 配额约 5 小时窗口的 37%，制作约 1.5 小时。原文 1907《Heart of the
+      West》https://en.wikisource.org/wiki/Heart_of_the_West/The_Princess_and_the_Puma
+    anchors:
+      - The Princess and the Puma 公主与美洲狮
+      - Josefa O'Donnell 何塞法
+      - Ripley Givens 盖文斯
+      - Heart of the West
+    duration: 810
+  - id: 2026-12-02-欧-亨利-马车夫的座位-from-the-cabby-s-seat
+    topic: 欧·亨利《马车夫的座位》From the Cabby's Seat
+    status: idea
+    source: manual
+    created: 2026-12-02
+    note: 婚礼当晚，喝醉的马车夫杰瑞拉到一位只说“随便哪儿”的年轻姑娘，载她去公园里的 Casino
+      餐厅听了一夜音乐；结账时她只掏得出几个铜板，他把她拖进警察局，才认出这是自己今晚刚娶的新娘。改编：有条件适合；马车、公园、警察局三处，两个说话角色；全片建立在醉汉认不出人上，醉态要靠旁白和表演撑；完整改编约
+      10 分钟、16 场，不压缩（原文约 1720
+      词）。观众：认知度低；爱尔兰口音的笑点在中文里要重写，整片以醉酒为核心趣味，受众偏窄。费用：中英两版约 32 张图、32 段配音，文本 LLM 约
+      $0.3，Token Plan 配额约 5 小时窗口的 27%，制作约 1 小时。原文收入
+      1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/From_the_Cabby%27s_Seat
+    anchors:
+      - From the Cabby's Seat 马车夫的座位
+      - Jerry O'Donovan 杰瑞
+      - Norah Walsh 诺拉
+      - The Four Million 四百万
+    duration: 600
+  - id: 2026-12-02-欧-亨利-带家具出租的房间-the-furnished-room
+    topic: 欧·亨利《带家具出租的房间》The Furnished Room
+    status: dropped
+    source: manual
+    created: 2026-12-02
+    note: 男青年找了五个月，在西区一家寄宿房里闻到心上人的木犀草香，翻遍房间一无所获；他把门缝塞严，打开煤气躺下。楼下房东太太对同伴说：一周前有个漂亮姑娘在这间房里开煤气自杀了，“左眉旁有颗痣”。改编：慎拍；氛围极佳的哥特短篇，三个说话角色、一栋房子；但核心情节是自杀，直接呈现有限流风险，改编须改为暗示或留白；完整改编约
+      14 分钟、22 场（原文约 2330 词）。观众：名篇，认知度中等，喜欢悬疑的观众会看完；不适合作为频道主调。费用：中英两版约 44 张图、44
+      段配音，文本 LLM 约 $0.4，Token Plan 配额约 5 小时窗口的 37%，制作约 1.5 小时。原文收入
+      1906《四百万》https://en.wikisource.org/wiki/The_Four_Million/The_Furnished_Room
+    anchors:
+      - The Furnished Room 带家具出租的房间
+      - Mrs. Purdy 珀迪太太
+      - Eloise Vashner 埃洛伊丝·瓦什纳
+      - The Four Million 四百万
+    drop_reason: 观众太熟悉（课本篇目/名篇），反转没有惊喜
+

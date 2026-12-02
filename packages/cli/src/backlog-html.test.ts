@@ -157,6 +157,31 @@ describe("backlog html", () => {
     expect(html).toContain('<option value="open" selected>待选</option>');
   });
 
+  it("shows the note without the harvester's overlap advisory", () => {
+    const html = renderBacklogHtml(
+      store([
+        {
+          ...idea("a", "Harvested idea", "proposed"),
+          note: "45 views a day. — 把三套地下世界当成三套官僚机构来查。 — ⚠ possible overlap: foo (a、b); bar (c) [按需采集·神话比较] 日播跑赢中位。",
+        },
+        {
+          ...idea("b", "Advisory only", "proposed"),
+          note: "⚠ possible overlap: foo (a、b)",
+        },
+        { ...idea("c", "Plain idea"), note: " 写好的备注 " },
+      ]),
+      { source: "none", rows: new Map() },
+    );
+    expect(html).toContain(
+      '<p class="note">45 views a day. — 把三套地下世界当成三套官僚机构来查。</p>',
+    );
+    expect(html).toContain('<p class="note">写好的备注</p>');
+    expect(html).not.toContain("possible overlap");
+    expect(html).not.toContain("按需采集");
+    // A note that was nothing but the advisory leaves no note line at all.
+    expect(rowOf(html, "Advisory only")).not.toContain('class="note"');
+  });
+
   it("escapes markup coming from the store and from the judge", () => {
     const html = renderBacklogHtml(
       store([

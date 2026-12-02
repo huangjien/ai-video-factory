@@ -44,6 +44,7 @@ afterEach(() => {
 interface DraftCall {
   topic: string;
   lang?: string;
+  duration?: number;
   ideaFile?: string;
 }
 
@@ -121,6 +122,28 @@ describe("draftingContext — the drafter's context", () => {
     expect(code).toBe(0);
     expect(seen).toContain("前提：三个人怎么分工。");
     expect(seen).toContain("《左传》阏伯受谗");
+  });
+});
+
+describe("runDraftFromBacklog — duration", () => {
+  it("drafts to the entry's duration; a --duration on the command line still wins", async () => {
+    seed({ duration: 440 });
+    // The first draft fails, so the entry stays open for the second call.
+    runDraft.mockResolvedValueOnce(1);
+    await runDraftFromBacklog({ id: "2026-11-18-停火线", draft: DRAFT() });
+    expect(firstDraftCall().duration).toBe(440);
+    runDraft.mockClear();
+    await runDraftFromBacklog({
+      id: "2026-11-18-停火线",
+      draft: { cwd: repoRoot, duration: 900 },
+    });
+    expect(firstDraftCall().duration).toBe(900);
+  });
+
+  it("leaves the duration to the drafter's default when the entry has none", async () => {
+    seed({});
+    await runDraftFromBacklog({ id: "2026-11-18-停火线", draft: DRAFT() });
+    expect(firstDraftCall().duration).toBeUndefined();
   });
 });
 

@@ -41,6 +41,8 @@ export interface BacklogAddOptions {
   anchors?: string[];
   contentFile?: string;
   lang?: "zh-CN" | "en-US";
+  /** Draft target in seconds; stored on the entry. */
+  duration?: number;
   force?: boolean;
   cwd?: string;
 }
@@ -99,6 +101,13 @@ function mutateEntry(
 
 export async function runBacklogAdd(opts: BacklogAddOptions): Promise<number> {
   const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+  if (
+    opts.duration !== undefined &&
+    (!Number.isInteger(opts.duration) || opts.duration <= 0)
+  ) {
+    console.error("--duration must be a whole number of seconds");
+    return 1;
+  }
   let content: string | undefined;
   if (opts.contentFile !== undefined) {
     const p = path.resolve(opts.contentFile);
@@ -172,6 +181,7 @@ export async function runBacklogAdd(opts: BacklogAddOptions): Promise<number> {
       : {}),
     ...(content !== undefined ? { content } : {}),
     ...(opts.lang !== undefined ? { lang: opts.lang } : {}),
+    ...(opts.duration !== undefined ? { duration: opts.duration } : {}),
   };
   store.ideas.push(entry);
   saveBacklogStore(repoRoot, store);
@@ -280,6 +290,10 @@ export function registerBacklog(program: Command): void {
     )
     .option("--lang <lang>", "preferred narration language: zh-CN|en-US")
     .option(
+      "--duration <seconds>",
+      "draft target in seconds, stored on the entry (default: the drafter's 360)",
+    )
+    .option(
       "--force",
       "add despite overlap warnings from the existing-catalog scan",
     )
@@ -296,6 +310,9 @@ export function registerBacklog(program: Command): void {
           ? { contentFile: opts.contentFile }
           : {}),
         ...(opts.lang !== undefined ? { lang: opts.lang } : {}),
+        ...(opts.duration !== undefined
+          ? { duration: Number(opts.duration) }
+          : {}),
         ...(opts.force === true ? { force: true } : {}),
         ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
       });

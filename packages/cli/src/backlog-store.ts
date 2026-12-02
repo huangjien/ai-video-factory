@@ -34,6 +34,12 @@ export interface BacklogEntry {
   /** Optional long-form context (brainstorm/research dump). Passed to the
    *  drafter as supplementary context via `--from-backlog`; no size cap. */
   content?: string;
+  /** Draft target in seconds. Set it on a work to be adapted whole — a
+   *  short story, a full-length essay — and `video draft --from-backlog`
+   *  and the auto-producer draft to this length instead of the drafter's
+   *  360-second default. An explicit `--duration` on the command line
+   *  still wins. */
+  duration?: number;
   status: BacklogStatus;
   /** Backfilled with the project slug once a draft succeeds. */
   project?: string;
@@ -57,6 +63,25 @@ export interface BacklogStore {
 
 export function backlogPath(repoRoot: string): string {
   return path.join(repoRoot, BACKLOG_FILE);
+}
+
+/** The harvester files a keyword-overlap advisory into a note under this
+ *  marker (backlog-harvest.ts). It is bookkeeping about the catalogue —
+ *  shingle hits, not the idea — so nothing that reads a note as the idea
+ *  (the drafter, the judge, the page) carries it along. */
+export const OVERLAP_ADVISORY = "⚠ possible overlap:";
+
+/** The note in the idea's own words: everything before the harvester's
+ *  overlap advisory, with the " — " that introduced it. "" when the entry
+ *  has no note, or nothing but the advisory. */
+export function noteWithoutOverlap(note: string | undefined): string {
+  if (note === undefined) return "";
+  const advisory = note.indexOf(OVERLAP_ADVISORY);
+  if (advisory < 0) return note.trim();
+  return note
+    .slice(0, advisory)
+    .replace(/\s*—\s*$/, "")
+    .trim();
 }
 
 /**

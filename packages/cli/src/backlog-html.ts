@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   loadBacklogForJudging,
+  noteWithoutOverlap,
   type BacklogEntry,
   type BacklogStatus,
   type BacklogStore,
@@ -178,10 +179,11 @@ function pageRows(store: BacklogStore, judge: BacklogHtmlJudge): HtmlRow[] {
     .filter((idea) => idea.status !== "drafted" && idea.status !== "dropped")
     .map((idea) => {
       const judgeRow = judge.rows.get(idea.id);
+      const note = noteWithoutOverlap(idea.note);
       return {
         id: idea.id,
         topic: idea.topic,
-        ...(idea.note !== undefined ? { note: idea.note } : {}),
+        ...(note !== "" ? { note } : {}),
         ...(idea.anchors !== undefined ? { anchors: idea.anchors } : {}),
         status: idea.status,
         source: idea.source,

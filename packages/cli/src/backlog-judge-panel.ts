@@ -15,6 +15,7 @@ import {
 import {
   completedProjects,
   loadBacklogForJudging,
+  noteWithoutOverlap,
   type BacklogStore,
 } from "./backlog-store.js";
 import {
@@ -332,13 +333,7 @@ export function panelInputs(repoRoot: string, store: BacklogStore) {
     .map((entry) => ({
       id: entry.id,
       topic: entry.topic,
-      // The harvester appends its keyword-overlap warnings after this
-      // marker; they are shingle noise ("输入", "story"), and the panel
-      // matches ideas to finished films itself.
-      note: (entry.note ?? "")
-        .split(" — ⚠ possible overlap:", 1)[0]!
-        .trim()
-        .slice(0, NOTE_CAP),
+      note: noteWithoutOverlap(entry.note).slice(0, NOTE_CAP),
       anchors: entry.anchors ?? [],
     }));
   const seen = new Set<string>();

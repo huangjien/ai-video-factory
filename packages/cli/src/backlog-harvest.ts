@@ -25,6 +25,7 @@ import { backlogToday } from "./backlog-command.js";
 import {
   loadBacklogStore,
   nextBacklogId,
+  OVERLAP_ADVISORY,
   saveBacklogStore,
   type BacklogEntry,
 } from "./backlog-store.js";
@@ -426,7 +427,7 @@ export async function runBacklogHarvest(
       .join(" — ");
     const noteParts = [
       whyText !== "" ? whyText : what.fallback,
-      ...(hits.length > 0 ? [`⚠ possible overlap: ${overlapText}`] : []),
+      ...(hits.length > 0 ? [`${OVERLAP_ADVISORY} ${overlapText}`] : []),
     ];
     const entry: BacklogEntry = {
       id: nextBacklogId(cand.topic, [...store.ideas, ...added], backlogToday()),

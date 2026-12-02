@@ -153,6 +153,24 @@ describe("runBacklogAdd", () => {
     expect(code).toBe(0);
     expect(consoleOutput.join("\n")).not.toMatch(/overlap/);
   });
+
+  it("stores the draft duration and rejects a bad one", async () => {
+    await runBacklogAdd({
+      topic: "欧·亨利《女巫的面包》",
+      duration: 440,
+      cwd: repoRoot,
+    });
+    expect(loadBacklogStore(repoRoot).ideas[0]?.duration).toBe(440);
+    const bad = await runBacklogAdd({
+      topic: "另一篇",
+      duration: 0,
+      cwd: repoRoot,
+    });
+    expect(bad).toBe(1);
+    expect(consoleErrors.join("\n")).toContain(
+      "--duration must be a whole number of seconds",
+    );
+  });
 });
 
 describe("list / approve / drop / reset lifecycle", () => {

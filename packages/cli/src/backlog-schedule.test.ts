@@ -16,6 +16,7 @@ import {
   DEFAULT_AUTO_LABEL,
   DEFAULT_HARVEST_LABEL,
   addScheduleCommand,
+  launchdNode,
   plistContentFor,
   publishEnv,
   readSecretsEnv,
@@ -538,4 +539,16 @@ describe("publishEnv", () => {
     const env = publishEnv({ YOUTUBE_REFRESH_TOKEN: "" }, {});
     expect(env.YOUTUBE_REFRESH_TOKEN).toBeUndefined();
   });
+});
+
+it("prefers an upgrade-stable Homebrew Node for launchd", () => {
+  expect(launchdNode("/opt/homebrew/Cellar/node/26/bin/node", () => true)).toBe(
+    "/opt/homebrew/bin/node",
+  );
+});
+
+it("uses the current Node when the stable paths cannot run the CLI", () => {
+  expect(launchdNode("/opt/local/bin/node", () => false)).toBe(
+    "/opt/local/bin/node",
+  );
 });

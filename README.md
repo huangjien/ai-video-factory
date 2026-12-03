@@ -246,8 +246,8 @@ Pass `project <id>` to sync a folder under `projects/`, or
 
 The uploader defaults to `https://data.huangjien.com/api/v1/`. For a local
 Worker, set `DATA_API_URL=http://localhost:8789/api/v1/` and use a local write
-token. The website uploader skips unchanged files and excludes images and
-videos from project sync. It limits uploads to 25 MiB per file and retains
+token. The website uploader skips unchanged files and excludes images,
+videos, and WAV, MP3, and FLAC files from project sync. It limits uploads to 25 MiB per file and retains
 remote files after local deletion. The website checkout's
 `services/data-api/README.md` covers token creation and local Worker setup.
 

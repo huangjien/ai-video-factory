@@ -29,3 +29,7 @@ references:
     file: refs/manga/v1.jpg
     reviewedBy: owner
     reviewedAt: 2026-11-27T11:07:11.572Z
+  - style: watercolor
+    version: v1
+    status: candidate
+    file: refs/watercolor/v1.jpg

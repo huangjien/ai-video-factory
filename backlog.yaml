@@ -2789,7 +2789,7 @@ ideas:
     duration: 480
   - id: 2026-12-02-欧-亨利-女巫的面包-witches-loaves
     topic: 欧·亨利《女巫的面包》Witches' Loaves
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-02
     note: 面包店老板娘看那位每周只买两个隔夜面包的先生像个穷画家，好心在面包里夹进黄油；客人冲进来大骂：他是绘图员，隔夜面包屑是用来擦铅笔线的，三个月的市政厅设计图毁了。改编：适合，单一场景；全程在面包店，三个说话角色，对白少但结尾爆发力强，德语口音在中文版改写成语气而不写方言；完整改编约
@@ -2801,7 +2801,9 @@ ideas:
       - Miss Martha Meacham 玛莎·米查姆
       - Blumberger 布卢姆伯格
       - Sixes and Sevens
-    duration: 440
+    duration: 427
+    project: 欧-亨利-女巫的面包-witches-loaves
+    drafted_at: 2026-12-02T21:27:21.716Z
   - id: 2026-12-02-欧-亨利-我们选择的道路-the-roads-we-take
     topic: 欧·亨利《我们选择的道路》The Roads We Take
     status: idea

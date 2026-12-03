@@ -142,6 +142,25 @@ export {
   type ExpandedPrompt,
 } from "./image-prompt.js";
 export {
+  CLIP_PROMPT_REVISION,
+  buildClipPromptMessages,
+  expandSceneClipPrompt,
+  fallbackClipPrompt,
+  type ClipPromptOptions,
+  type ClipPromptSceneInput,
+  type ExpandedClipPrompt,
+} from "./clip-prompt.js";
+export {
+  BEATS_PROMPT_REVISION,
+  SECONDS_PER_BEAT,
+  MAX_BEATS_PER_SCENE,
+  beatCountFor,
+  buildBeatsMessages,
+  planSceneBeats,
+  type SceneBeats,
+  type SceneBeatsInput,
+} from "./clip-beats.js";
+export {
   DEFAULT_IMAGE_STYLE,
   IMAGE_STYLES,
   IMAGE_STYLE_PRESETS,

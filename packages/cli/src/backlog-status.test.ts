@@ -139,6 +139,39 @@ describe("runBacklogStatus", () => {
     expect(text).not.toMatch(/nothing to continue/);
   });
 
+  it("recognizes an English master and a localized Chinese release without asking to remake either", async () => {
+    seed({ status: "drafted", project: "the-memento" });
+    const english = path.join(repoRoot, "projects", "the-memento");
+    const chinese = path.join(english, "l10n", "zh-CN");
+    for (const [dir, locale] of [
+      [english, "en"],
+      [chinese, "zh"],
+    ] as const) {
+      mkdirSync(path.join(dir, "output"), { recursive: true });
+      mkdirSync(path.join(dir, "youtube"), { recursive: true });
+      writeFileSync(path.join(dir, "output", "final-mixed.mp4"), "mp4");
+      writeFileSync(
+        path.join(dir, "youtube", "upload.json"),
+        JSON.stringify({
+          locale,
+          videoId: "testVideo01",
+          privacy: "private",
+        }),
+      );
+    }
+    mkdirSync(path.join(chinese, "bilibili"), { recursive: true });
+    writeFileSync(path.join(chinese, "bilibili", "bvid.txt"), "BV1ed1qzbEst\n");
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+    });
+
+    expect(out.join("\n")).toMatch(
+      /draft-en ✓  make-en ✓  translate-zh ✓  make-zh ✓  publish-zh ✓  publish-en ✗[\s\S]*youtube-zh private  youtube-en private[\s\S]*continue: upload the English edition to Bilibili/,
+    );
+  });
+
   it("names the panel judge's own failure reason", async () => {
     seed({});
     const runs = path.join(repoRoot, "runs");

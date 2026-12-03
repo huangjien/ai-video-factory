@@ -77,7 +77,11 @@ interface V2ContentItem {
  *   3) GET  the signed content.url          → the mp4 bytes
  */
 export class MiniMaxH3LiteVideoProvider implements VideoProvider {
-  readonly name = "minimax-h3-lite-video";
+  readonly name: string = "minimax-h3-lite-video";
+  /** Model family label for error messages. `MiniMaxH3VideoProvider`
+   *  (the flagship) subclasses this class and swaps the label, so every
+   *  inherited error path names the right model. */
+  protected readonly label: string = "MiniMax H3-Lite";
   private readonly apiHost: string;
   private readonly model: string;
   private readonly pollIntervalMs: number;
@@ -101,7 +105,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
     const key = process.env["MINIMAX_VIDEO_API_KEY"];
     if (!key) {
       throw new ImageGenerationError(
-        "MINIMAX_VIDEO_API_KEY not set in environment — the pay-as-you-go key that pays for H3-Lite video",
+        `MINIMAX_VIDEO_API_KEY not set in environment — the pay-as-you-go key that pays for ${this.label} video`,
         this.name,
       );
     }
@@ -117,13 +121,22 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
         role: "first_frame",
       });
     }
+    if (req.referenceImageUrl !== undefined) {
+      // H3's character-consistency role: the model keeps the referenced
+      // people/set across the clip (2026-12-03 experiment).
+      content.push({
+        type: "image_url",
+        image_url: { url: req.referenceImageUrl },
+        role: "reference_image",
+      });
+    }
     return content;
   }
 
   private async createTask(req: VideoRequest): Promise<string> {
     if (req.prompt.length > MAX_PROMPT_CHARS) {
       throw new ImageGenerationError(
-        `prompt is ${req.prompt.length} characters; H3-Lite accepts at most ${MAX_PROMPT_CHARS}`,
+        `prompt is ${req.prompt.length} characters; ${this.label} accepts at most ${MAX_PROMPT_CHARS}`,
         this.name,
       );
     }
@@ -135,6 +148,8 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
       duration: clampDuration(req.durationSec),
       // With a first frame the endpoint derives the ratio from the image;
       // without one, "adaptive" is rejected — a concrete ratio is required.
+      // A reference image alone does NOT pin the ratio either (the
+      // 2026-12-03 reference probe used a concrete 16:9).
       ratio: hasFirstFrame ? "adaptive" : pickRatio(req.width, req.height),
     };
     const res = await fetch(`${this.apiHost}/v2/video_generation`, {
@@ -149,7 +164,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
     if (!res.ok) {
       const excerpt = text.slice(0, 200);
       const err = new ImageGenerationError(
-        `MiniMax H3-Lite video API ${res.status}: ${excerpt.slice(0, 120)}`,
+        `MiniMax ${this.label} video API ${res.status}: ${excerpt.slice(0, 120)}`,
         this.name,
       );
       (err as ImageGenerationError & { status: number }).status = res.status;
@@ -160,7 +175,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
     const parsed = JSON.parse(text) as { task_id?: string };
     if (!parsed.task_id) {
       throw new ImageGenerationError(
-        "MiniMax H3-Lite video API did not return task_id",
+        `MiniMax ${this.label} video API did not return task_id`,
         this.name,
       );
     }
@@ -177,7 +192,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
       const text = await res.text();
       if (!res.ok) {
         throw new ImageGenerationError(
-          `MiniMax H3-Lite video query ${res.status}: ${text.slice(0, 120)}`,
+          `MiniMax ${this.label} video query ${res.status}: ${text.slice(0, 120)}`,
           this.name,
         );
       }
@@ -194,7 +209,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
         const url = task?.content?.url;
         if (!url) {
           throw new ImageGenerationError(
-            "MiniMax H3-Lite video task succeeded without a content url",
+            `MiniMax ${this.label} video task succeeded without a content url`,
             this.name,
           );
         }
@@ -203,14 +218,14 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
       if (status === "failed" || status === "cancelled") {
         const reason = task?.error?.message ?? status;
         throw new ImageGenerationError(
-          `MiniMax H3-Lite video generation ${status}: ${reason}`,
+          `MiniMax ${this.label} video generation ${status}: ${reason}`,
           this.name,
         );
       }
       await new Promise((r) => setTimeout(r, this.pollIntervalMs));
     }
     throw new ImageGenerationError(
-      `MiniMax H3-Lite video generation timed out after ${this.timeoutMs}ms`,
+      `MiniMax ${this.label} video generation timed out after ${this.timeoutMs}ms`,
       this.name,
     );
   }
@@ -221,7 +236,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
     const res = await fetch(url);
     if (!res.ok) {
       throw new ImageGenerationError(
-        `MiniMax H3-Lite video download ${res.status}`,
+        `MiniMax ${this.label} video download ${res.status}`,
         this.name,
       );
     }

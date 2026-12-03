@@ -1,5 +1,12 @@
 import { describe, expect, it, beforeAll, afterAll } from "vitest";
-import { mkdtemp, rm, readFile, writeFile, mkdir } from "node:fs/promises";
+import {
+  mkdtemp,
+  rm,
+  readFile,
+  readdir,
+  writeFile,
+  mkdir,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { ChatRequest, ChatResponse, Provider } from "@video/llm";
@@ -126,18 +133,16 @@ describe("expandScenePrompt", () => {
     expect(r.prompt).toContain("blank sheet of paper on a dark wooden desk");
   });
 
-  it("drops everything after an unterminated <think> (budget-truncated response)", async () => {
+  it("refuses a budget-truncated reply whose reasoning is all that came back", async () => {
     const provider = fakeProvider(
       () => "<think>The user wants a brief about tokens and counting and",
     );
-    const r = await expandScenePrompt(
-      { ...SCENE, visual: "open-think" },
-      provider,
-      dir,
-      6,
-    );
-    expect(r.prompt).not.toContain("tokens and counting");
-    expect(r.prompt).toBe("\n" + stylePromptSuffix("flat-vector"));
+    // The reasoning is dropped, and what is left is nothing — which is
+    // not a brief. Serving it would hand the image model the style
+    // contract alone, and it would invent the scene (2026-12-02).
+    await expect(
+      expandScenePrompt({ ...SCENE, visual: "open-think" }, provider, dir, 6),
+    ).rejects.toThrow(/no brief/);
   });
 
   it("unwraps a fenced answer and strips a leading label", async () => {
@@ -197,6 +202,47 @@ describe("expandScenePrompt", () => {
     expect(r.prompt).toBe(
       "recovered prompt" + "\n" + stylePromptSuffix("flat-vector"),
     );
+  });
+
+  it("refuses an expansion that came back empty", async () => {
+    // A truncated reasoning reply leaves nothing but the throwaway: the
+    // brief is empty, and a prompt with no brief hands the image model the
+    // style contract alone (it then invents the scene).
+    const provider = fakeProvider(() => "");
+    await expect(
+      expandSceneBrief(SCENE, provider, { style: "watercolor" }),
+    ).rejects.toThrow(/no brief/);
+  });
+
+  it("a cached prompt with no brief is re-expanded", async () => {
+    const scenesDir = path.join(dir, "assets", "images", ".prompt-cache");
+    const scene = { ...SCENE, visual: "nobrief-visual" };
+    await expandScenePrompt(
+      scene,
+      fakeProvider(() => "first brief"),
+      dir,
+      5,
+      { style: "watercolor" },
+    );
+    // Poison the cache the way a failed expansion would: the style
+    // contract alone, with no brief.
+    for (const f of await readdir(scenesDir)) {
+      await writeFile(
+        path.join(scenesDir, f),
+        JSON.stringify({
+          prompt: stylePromptSuffix("watercolor"),
+          model: "expanded-via-llm",
+        }),
+        "utf8",
+      );
+    }
+    const provider = fakeProvider(() => "second brief");
+    const r = await expandScenePrompt(scene, provider, dir, 5, {
+      style: "watercolor",
+    });
+    expect(r.cacheHit).toBe(false);
+    expect(r.prompt).toContain("second brief");
+    expect(provider.calls).toHaveLength(1);
   });
 });
 

@@ -1,0 +1,2571 @@
+[
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/00739d17497c4c46d7915bce41692492ec96487fffd6444e4a6c475a148d7a76.mp3",
+    "sha256": "1873c0fb81bd4cda19b2b829391265bead23c2587b352be40eb829a0378d3bbb",
+    "size": 23028,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/01f5b719c5404fcdcedb22d97e1c28a501e06b2db993f6f8779f0d16fa912294.mp3",
+    "sha256": "56906b0bec932fd56c09fa97ce34901524bb9f7b7785bd2c60f9e30c242852f6",
+    "size": 36852,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/0756ebd13c9411bf85b37cd4556dd1a605813c268abf41f29d5747357db2c7b7.mp3",
+    "sha256": "a21bf389c84bf391b6f4afa44f870a7ec009387d492e4afa6e44e77d0819584f",
+    "size": 18996,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/09070dae02a5332bd074e97eef218bb3fed1b7c8db542dac408352f6ff8903fc.mp3",
+    "sha256": "5c74a553798fbc7057230b97b39f3fe694a8544feab9036250de4ec4523ae4fd",
+    "size": 302964,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/0db068fa88519fcfd9ccda753c0a5f54c0ace6b8227d09241ba4aa0cad75158a.mp3",
+    "sha256": "75d6b02229e6ee4cbebff5ce02c66ed67c8c38798c4dbbf0704553e5497010bf",
+    "size": 12384,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/10495bf9dd73244362da572f53467d173bfbe9405ac7433cdb737108cb39e4af.mp3",
+    "sha256": "62777e5606f9b12a193aa8b21851b4c5310ee7a24104d35e2f73fc5d0c5ccda9",
+    "size": 16692,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/11d0ba02a0990a8798ffad4254c477b80b142dd163a1e1b3874a78a87e907ee8.mp3",
+    "sha256": "ec8b62d01376be0c9fce40c382b4ed561d3a70a271e0a6347eacf814dd79485c",
+    "size": 15552,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/172a748ec8a189745cad68a670782699b6bf0c8adc6c3da55cdda1454f61c3e9.mp3",
+    "sha256": "a1dfbe24ee29fc51d7e0053d4d3fd4ef80a2ef6f4b2156b826f6b01930631938",
+    "size": 407220,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/18b3691365c97a48790c832a0e36d8e6d38caed4e983a6735a61e5671101125c.mp3",
+    "sha256": "d8a12013d1a0913d9e6c2a134872e8729038d152a07c9fe4243d607f559a0597",
+    "size": 377844,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/19f35bd2aee84f19966014dcc09dc173113742fc37b63e68070b2a97bb63b914.mp3",
+    "sha256": "d3690db4ad1a911ec209b40fa921ad7f0d304ff0edc7c20a06d0f5762fb33b29",
+    "size": 527604,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/1baffb3517a05da845e1fda7c82f550b335f52d044dffa754f9499ec60a95df1.mp3",
+    "sha256": "9f72f0ebff4d92082a72afdc303a8c413311fffaac1eee0facaa1d95c93d6b00",
+    "size": 16116,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/1c30c3847091e8f8ebbbc1c9cbc8e9125bc243e530864b4a747cafd2eff79196.mp3",
+    "sha256": "6ea09e39e03d13155ab936434f99e6b961a9f6192694f6ac7072e43a98ac21de",
+    "size": 24180,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/1d5199f59e3a718732e5b82fb40db3fbcf90484c29433933d5fde4ac0096cae3.mp3",
+    "sha256": "7a6363f0a4cce31e888e2efb3ebd7da50ea65a9a7503949cb90dd7482f4d3e0b",
+    "size": 156096,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/2017f3215261c70af984a6b2151a7032a760a9b4efaa6bdbadf3e830b6cd0ddb.mp3",
+    "sha256": "f998dccba5c5dfa37bb06073f119a8a646687f77008b7ea20eb6a5c669b83476",
+    "size": 12528,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/202146fd26637017552f47542c53f7340eb937381d24b593fcf03409a2b7a2e1.mp3",
+    "sha256": "22656c36cae1e981e30723f4ec520bf58de9d004a066b028256fce4134dd2b5c",
+    "size": 285108,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/20c253af64d790e16183797c8f36e0cda618f6bc6b5e2a2134a74591043aaa53.mp3",
+    "sha256": "baffa9c353c0a89e4cbff9680319fcc5d1a6988299a8871e35d4608a12389d9b",
+    "size": 23604,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/2209df09643da447f0b393952eaa23ea257daeede5ffb7772ce6e23ce521dcce.mp3",
+    "sha256": "4c1e400000148ff6c6ac3a0dcd531431428a93ac2893418f566a7a595e6324a8",
+    "size": 70260,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/256496aad83a7dada9140b60f7e6619a219cbc1e40fef55f9d47627c776b5907.mp3",
+    "sha256": "e9902e7bbd5bad73a99111854d7e91eb3d22ca4c5de703dc86f933c38b01b80f",
+    "size": 12240,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/27bd867ccc159d5be3a332928474a1b78c45b9e365c483316befaa11a3117b4f.mp3",
+    "sha256": "59e1a708bcd41587deb36d823edeaa53f27d18f8b01f8bc3010c50cce9195972",
+    "size": 36276,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/27ecadd15f3d1825b1d54274a71aa0652807d1499d687d4770b0d85c210f2e41.mp3",
+    "sha256": "745c3dbc7eeae7991d3dacdaeb4628c9da826cf0618a5c7d6e2d9e6d25ac6dc7",
+    "size": 18576,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/2b1c8a705b30b8073103351d5925adadec38dc386ac428884fe44bfba9fa59c8.mp3",
+    "sha256": "fac96f8c8e4a7413024bb15c3b3e4b09de7f308911229a0f758963cf04a1c294",
+    "size": 76176,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/2c4b677ad85acb553511e9d4de59912d9f73bc0f89a7d9256239a2665d86a909.mp3",
+    "sha256": "d713ad1bedd2fd7021c34ac49e1190190809f0e950e832c5e9991f770abb326f",
+    "size": 452148,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/2fe37b2ce0666ffc52bb37e731ed346ca352dc6a9f5af5e4a8d591816d4ca549.mp3",
+    "sha256": "a84ed47844f37a0cfce48e6b788245cfcc952404fb83c65fe7c46940d9543059",
+    "size": 12240,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/300052c9fb9f4b36bd28589fe497565fe3dbe11164b7fa9197e5d51cdca829c9.mp3",
+    "sha256": "b2ee995fdae087942203d7bb974dd3e30c1fba86592b78398636f3c25e92c11a",
+    "size": 854196,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/30fae9a8bf8c03fc99e384d4f4750b5da965a751ca2f944c2c2313b642f0d073.mp3",
+    "sha256": "625cd319f14875804bc09baf80ce40525b486c798078b2b9de4bf0319a24b579",
+    "size": 150900,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/32c199c3558e4b2b6a853c2c14b104ee01f2a15355e3d7bfc14efb97adfaeb02.mp3",
+    "sha256": "89439a7a71d298e7c30c86c6959682df8fd640986255fb861d740d93a8360610",
+    "size": 18996,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/33be97a644606c517c72f7ded824f6f02c8c4ee11e682ce00171a59ee6dbff02.mp3",
+    "sha256": "60822238e591be3073be3fe20b087943d05a39c036887bdd07d0c38138b64ded",
+    "size": 32244,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/3812d31280851158ff8a67c3084c4bc7cddcba5425a26497e0e2b7e9f1686180.mp3",
+    "sha256": "a12d46d112a36aababf8cc36613ec1d814daa11bdb553e4f8a94a9430341f5d5",
+    "size": 29520,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/382db5d7bada3ae1109738daa56e39aff43e2935a710c627ac3e1d1b0b3f7f19.mp3",
+    "sha256": "24082738d4ed4788ac840a890e826f3fbf8dcf3b45382c44cd911d9cd2c6b3f8",
+    "size": 22032,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/3b54e1e5519d2ac95de5ecedd59cd22a88c6b5a7f37a837b12aae9f3ca486e3c.mp3",
+    "sha256": "176f3aa03f34bc0129416ec91f2506298d5ea004d51edb9bea41670cced068d3",
+    "size": 56436,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/3eae74644ed7d83a80fabbb33f246b40cc1c259b7c18b25682f20540c47d72b8.mp3",
+    "sha256": "99edbe83b455e6479cdab5b7138572d4b0378a3b33d6684fcb3e43875d8e31cc",
+    "size": 281652,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/40fcb296cba206b20d0032507f2b7426054b0063a0c56f14d8e20f186c5d2de4.mp3",
+    "sha256": "221a8adce34739a2815f9e3efd839098b8c7f98cf88458d19c1bd73effd1810f",
+    "size": 17268,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/442bc7b8315b11cf3f995139b1902006b8e251ec15e1cc62c8c4a481e5640b94.mp3",
+    "sha256": "c4373ada4947a9aa230b252ba155b5347b7019c36b2cf26e88b8caae112ddcce",
+    "size": 438324,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/45f4f3076871c72244050692cc55ba623b41828a704cea9ff7d0414467e8da09.mp3",
+    "sha256": "f60aeeb0aa6265e537ee10c535e1914222d8551eb90e6e7dd2be4f83820ba2f1",
+    "size": 532788,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/470170cd56d5f0c1a906d2117a50a34c1ac41e1ac46a28d01afaae28094d65f0.mp3",
+    "sha256": "94ca6b4e12e348fbffa03420110c980034c04736394243d81aaac0f7f606f235",
+    "size": 21456,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/4a79669bb4543ad47d15e12ffcb0a21fde0f20d1e7f19d13c69cec1b6cc120ed.mp3",
+    "sha256": "0ea6714133459c11f5b4b11f99c52783d59b6e8f0b92be6e78ee1720912942a5",
+    "size": 18720,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/4b993106147e20de8d2f8cbdebf3f5be3c75aa1541240a54bb664072e1bca922.mp3",
+    "sha256": "10363b622b5033afc56b9761053d382061f99488f4b533379183b85dcffe34c7",
+    "size": 98208,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/4d8b2489f9242d3a1cd6e00fd6d5eb3c5daa2929005068700de75679e3834dda.mp3",
+    "sha256": "7698d3c13a4ba396811e4972a0a8a868107eb11bd1bdd0710fb7323727e1f41a",
+    "size": 424500,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/4fd419fbae73527f08ffbd85bd0e088d1af59b9d82306bbac31607e1747592ac.mp3",
+    "sha256": "fa5bb5079cfe2e7e6b77b385952672036d27c430204abdd2f138943766531717",
+    "size": 78048,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/52aa84fba9958fa3a8a3deec9dc5fca341ab80a0e4810de9d7d6b62e1d8e63b7.mp3",
+    "sha256": "a70d6728678707cc064896259710d095e2435d8172752bd89e0f064dfbdb65ba",
+    "size": 63348,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/52d57eef03c8bcd99c061fec41352b27db384b8c4521f58305a003674efb9a95.mp3",
+    "sha256": "0ee6882500fff03f7e7b2ced9c7ae94ad750fb60fe0034007cc806bcc84a6b82",
+    "size": 23604,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/538085475fa2dc04f12afe4fb800092a9aad68f516ca14bbfde2e38f35d33d83.mp3",
+    "sha256": "e2f070fa13e66f7562350a1b6da468dea3cd06090d5c4130b1f55aef4c211fdd",
+    "size": 23472,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/54bec529765bf8066285c4b14108b8c179e8bd4edb1feda78c2623ad4da39da3.mp3",
+    "sha256": "b230dcb53b89467e0d7433e6209d21025d2a40724f31220066276769f5af4822",
+    "size": 248256,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5626be3ab581fb9b743eb7098ea1ec626a0e4882c708995a28d977ae7e8491d1.mp3",
+    "sha256": "e4b283c3e796900c56a51d1262c24244a995fb563e50e208afc854a2f2ff92bf",
+    "size": 138672,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/574246272ee11d53006088672f00ee5d52b56e47bd7c437a17ad8c4e32f30712.mp3",
+    "sha256": "3b06d7355832189ea645228b83f262f0ec414816edb7cc6b2407d1a2a44da406",
+    "size": 14400,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/580115483a4f49db1d640f1d458d8a23a4eb331a9e748c20f5cdcb74e1633cef.mp3",
+    "sha256": "c36186710a1147186af0977c66a684a6275dde183e8b0585eacd61bbcabb078a",
+    "size": 41760,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/59b83250639f375087656ae558b5f8d73182297fe48fc6f4526327108501d6ce.mp3",
+    "sha256": "a65c732618f55f9d713f005d899db25230f9b63695430833d5d00d3a5b839eda",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5ab9a4278d45ef8ecc2ca8a7c62e52bf86b045cb950b0d473e4eddb33a95fd21.mp3",
+    "sha256": "00852657dcddad33116af9b6e4bd57c2e704a3b5a4c61a931bd8d3333ddf360e",
+    "size": 34548,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5c262c518af3732bf2e4d59539a18e2a8640b638cb88db8daf6330d88d674665.mp3",
+    "sha256": "1468007e5e64ba74b4c8fcd05203e12cf095f1dbb4931a33684138b70c132640",
+    "size": 20148,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5c43ce264a61760f12a37d43bff2f4938a38b5b0859a6328bf868920c1ba0a10.mp3",
+    "sha256": "82cf3d55bf6cce62cd3d07c5cbb9d775e83e043081dac84ecb5d944e09600528",
+    "size": 39600,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5d4f2d32fabce77e96893610af80073423180605b490e519d271534b5bf0a587.mp3",
+    "sha256": "5c8596e69da4451aebfc2f009c8abf0631cc92e008db5f15ce5c851cbeb6ee44",
+    "size": 138096,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5d4f68093e2173d9fece644129d9978fdc8cb9d9629a51323959de64ed0e7adf.mp3",
+    "sha256": "d3cadaa5a39db3b18de14f8e8d47554ae12fce3590113a9e5a7fc3c60e4f8001",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5f4753f854469af8b283f136c84519c41b4ee53f766d1b10dd1215f8913bcbc6.mp3",
+    "sha256": "5fdfea14b0c0504a2b270374b4b4ff2feaf4a519de615bc65bcd8441b2b08aaa",
+    "size": 17268,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5febfc7dd9ad8aff576e3be0af5c8a005fa5eddecde9d72ea19f0032e0329d73.mp3",
+    "sha256": "f9f67ace7bddbbb6a1a3999076d13dccc264ebdd7fc508b0b1b3ea87bc04f7a3",
+    "size": 208656,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/5ff2817045ba5833890285e7a5c9f44acbce54b3be35268f88fa98baa1c91f0e.mp3",
+    "sha256": "9c3c939faaf360a9f03f6dacf5fb6a597421631e3c58f8647ce1a8b2a7596b68",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/603d1f950889892d16ea85d7fa8ae7efc6f514cf6170571e07c3b154af946cfc.mp3",
+    "sha256": "63c25779a15bccc189bc5e632844b50870a6958b51d4d3f52d5266b63cc486fa",
+    "size": 17268,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/60900419d81f4527475e17867c1ec56db0f55823b95b52efb40f47533005e6ae.mp3",
+    "sha256": "5ba779b0caf15f5d24f7f22231d801710802b98b148b35e901300073f58adb28",
+    "size": 31092,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/62624bf755cb162fe4b265c368ea38a30d075b41571f8bb6b0cfacc3f33b3c8c.mp3",
+    "sha256": "f4c013495835498125203713fadc7ffb32465b42cc52484a18bf330234bcb811",
+    "size": 392820,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/62baa75c9200080095acea8d1cc6f736517b01331dc05ecc638b9dac3d0261ad.mp3",
+    "sha256": "76c509d7a9ea246290b539175bcf0f5a5bbde70b2d004f2d7c4d1fa768e7e7c8",
+    "size": 77472,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/634dbb00a36012509a0b0858f7c757955cdb232fcba773902aea6774ec9a7677.mp3",
+    "sha256": "df857bc3015ee107e8af7aa64ad5fba0051bae9eb9445c36b5ac34b7afbb69ed",
+    "size": 24180,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/63c78e8320c01f5d149e1c67882b53bb4a792babf8c00d01a4af6877393a6066.mp3",
+    "sha256": "bd80d8a3b478c580d1baf7fe71348707445883cffe70fbfd034c59474422352f",
+    "size": 748212,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/64683b6479ca260bf4d56e95db9f00257b63c5d1245f9f7b1d3d190f1ee78256.mp3",
+    "sha256": "69a35e2ff23ed5164acf1e339e438319d051cfade9efa49434f5678ca155ef71",
+    "size": 125856,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/655897c01629953e552fc0588937ef3b61e101dd284f0d14c20f709cea807169.mp3",
+    "sha256": "0f142b326e920246c3f903394af6c25622b214c37ad325dbb09e62a9faf6eee3",
+    "size": 19296,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/65fd5636470e5778bb08b2a9c590f0d1e3f059d3f52199849ef67895f418cdaa.mp3",
+    "sha256": "fdb4947cc1e7ed85ec93367445be864c90c56531a637d751f9676f1d429eba79",
+    "size": 40032,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/670af8f60f844600109401bfe2333ff50f2cb4a4cbf6348e647721a3c4a9ed38.mp3",
+    "sha256": "fc5c4d5a94bf33691511b9544480caddecff903a6ef981e981f4784d8878b5da",
+    "size": 147744,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/677c244d7a9b54fdf781d569b361faaf25e8a347ccece800a5e065506b32c1bd.mp3",
+    "sha256": "8ed2607c0eddcb65fd2d4a814547034661134f3b437de5dc2c3add910f9af4bd",
+    "size": 41616,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/68ea01f54e14c3b85a06d9552ee167446a5d30503a432cfe82cf21067d4e1db8.mp3",
+    "sha256": "55f08f7353cef4655ab0020cddbd2d9006efa1afddbad2572ced1ad7704d55d0",
+    "size": 18432,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/692b145e7134ccbd6b9ec7e33fa070a250d932e0c9bba6d784ec6a9b62b19b7b.mp3",
+    "sha256": "b109dc53cd0926c6c3a2cd47eb2bb97aec3b389888841c21648c133fa76c04d8",
+    "size": 19440,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/6a028fda0e113545073e175d6a6407a0b71acbbc5caaa28e839eb48c3fc39ab8.mp3",
+    "sha256": "d182dd9486662635dd39d845852436e02a8b803bfd0510069fd3b2cef4253e68",
+    "size": 35568,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/6d85159cab2accd28ed281215407e9f3c6cae2f9d9bec00eaa230f195f39449e.mp3",
+    "sha256": "e1f1a889cc7533eeb3fd73d3e9cbf2f712ac557ca5e1d55e0ef178c9cb8e3c29",
+    "size": 13392,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/6ecfbd291f621fec7f90612af98dd7efa207c069ce59feb5a68d1941b9a98321.mp3",
+    "sha256": "c07d53fb03935161720e8e2e7e4701c89a70aa191a535b2e6b0931836193bd1d",
+    "size": 77472,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/6f251cb0b17e141a51a92a5dd0bd06c3dacc73ed03913cf506950c5679965a33.mp3",
+    "sha256": "48d6ff4ea53d318eb5b2082999ed0369fb137103bf0b7c15ac437085b9bc9947",
+    "size": 52272,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/7172807edab1d18967fce4c82a355be2606aa16fb3dbf6da677ac10a7ef42835.mp3",
+    "sha256": "36db9ad56690239385e2c1459ffb3692fc29ee86fb01cc5ce5cc3b95e80e41af",
+    "size": 324852,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/73285089badc7d564ee82e47d617a70da2a248251c0101119841c8f45d28665b.mp3",
+    "sha256": "f0d9529664d9482494c07b480e0863602e7c1fbe0857969dac7002d58962faf7",
+    "size": 23184,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/743196a3c18c05276ea6abff5b1b377c33f277797117907e5faec846c558311b.mp3",
+    "sha256": "7f6c7fc4f96b501d52aacaafbbd1e6bf4b746a4ff9d6469072d61667af29bc73",
+    "size": 305844,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/74dfe343a6ad93940172025a7fc475da911d6c36a0991b800953ae202efb3fa4.mp3",
+    "sha256": "50a881077bc78ee1a92356480dc25946a73d6c9cbb0f4516bd324547e3c3e96b",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/7650941382a643340640e16db9e5f7858d2716be6ab40e60e93ecb7935ed8f8f.mp3",
+    "sha256": "53ec8f10f5817849f3c878f1fa45a08d2edc4bfa67fb30c6f1db721244c3b71b",
+    "size": 23028,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/79b2415da95ebc8b7850ea2e475715bcbda383383d76e674cb8ddbf2dae9c101.mp3",
+    "sha256": "aaccf46d5200a7a38eb36e579efefbe306acedc402a3c7a903e491246ada7305",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/7aafb1df6ee2161bd0fb7923ace96c637eaaa8fd851553b95950ccaaef643eff.mp3",
+    "sha256": "b145457728f93e912669966f6fffb74cb7b0965fc735ee87ff47a0c119771996",
+    "size": 119220,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/7d7b29671a32a35299e3a41dc250a2959b274f67e69852d838dd73ef09c9cfd9.mp3",
+    "sha256": "82c58d803f11a5731f58cbd6ddbb525dd4cb58231f929fbccc74477f34302fbb",
+    "size": 43632,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/7dcd4ca76263945bc05b503151746d7a03564d1de693d80096b72b64f08b3c46.mp3",
+    "sha256": "a8856f11ab3d0a5a93483fd47bdcec95002e9b8eb2bd1aa0c0300d089f7e3776",
+    "size": 17280,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/7f88659688c3b17d3a2a79b749416310a2ec1caab8070704db21451ef614f58f.mp3",
+    "sha256": "53259173bf294ccfdee750308cedbe26f56b94a9228cc5870f321173550850e6",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/80bfb5ffb3a937ecd4bb95de90517ec0aa18bf2eddb7839c9538f19d5024166f.mp3",
+    "sha256": "f16eec46c74e8dc86398f9e35ef09e87a885aa8ec08610f849b65e7f545f8017",
+    "size": 14112,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/8103646e9eadf728cd8dcc67b6824088eb5ea06e251a6a89730f6e67ee7a1ada.mp3",
+    "sha256": "b515116087466d85d297dd08de3dddc16ee25c80d32d4d125960042a9115ff70",
+    "size": 30516,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/817ad3a9428c854bb1bdf0f39a9170cc0810e309c1ac7e052d53d2a029a629c3.mp3",
+    "sha256": "8fdb4ded4fb9435a2f5634dcbb688b983ffff3045a1cddaec859c1c457b078d9",
+    "size": 35124,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/82c78d84a343500e676df6a6cbbb09a14db9a20dc5716b453985f5c9f9222688.mp3",
+    "sha256": "10031c26b2dc4ea4344e8965f876ed41afd8f18eefaaedc3721b27b72f79c6ff",
+    "size": 16116,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/8361afaedd820cbaa5efa7629144dd6c1ea3d062d6499968a597deff359b180e.mp3",
+    "sha256": "0bf5a66fa2ac89584dcb288e9f6f654a4ea9c443e588f2066c583e6919ac526a",
+    "size": 13824,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/83d5987d3c107c462255290b9fdaa588b872ffd8c5b0f34224a7e329c05aa4da.mp3",
+    "sha256": "aa4389834902344dccb43fdef599e5eda0c3bae2bff8832f76af2541a1a7a97b",
+    "size": 51552,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/84dc53074969534b4c6e9093425f345f67bb3b4ab70b2be5e305b31e6dac6c6e.mp3",
+    "sha256": "1b7d4d217dae1c931b75d3781d6796692f539ab9b90dc0b7e4a4775cb884bf4b",
+    "size": 30516,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/88c6e143b4b6134ab54071a34ff4646477276b3395762b036086a615bd04a1de.mp3",
+    "sha256": "c095060e16ce613e07454bb4704a54ec1a709ee5b82fbd1fcdd157f46d65cedc",
+    "size": 12096,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/892079fe4ed270b46c7be3c52d7796c63bdf7cdcb7abd30469876a9fdb27cb0d.mp3",
+    "sha256": "29caef918e2a493d57e5405ae8753e1a876beb7c5716d0b266c6698e775e1c1e",
+    "size": 16848,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/89baab35451fe72791c58641a9521161442b335fb82d90c2295ad152a8de6bc0.mp3",
+    "sha256": "4face23532b848d2742e20b9dc450bd77b1a927f3dced2b2114ff494cab0a0ab",
+    "size": 88848,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/8a3a46395abfbc6e4b08a97b3a3a5557736d8bed1ebecc3106621d4a001dc0e0.mp3",
+    "sha256": "0234972e6bb690ca4f06c45e45f1f7092b8d9331d0e24e558db1bdbc93d4be0c",
+    "size": 21300,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/8a9652868d2e37a8edb80bce2ff7fec256742e463104ae1c00bb077f8a8fbb8d.mp3",
+    "sha256": "dd0d93dbdb54132183182e0f73127070e684b97ff478a0627e0678bf13431360",
+    "size": 62772,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/8ad3e81bc2eaa64539510aa52545445f00665335ff1f20e8cb28d81d4d5f13a9.mp3",
+    "sha256": "d35c589f94c4fc744ed2ed5fecf959f61a657b80809b1b5d1ae8495262ed63bb",
+    "size": 56592,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/8c7a1cce4ad5f5b6536cdf3053bb2918cb55f6ccf7c0820ac5002d40bf88b602.mp3",
+    "sha256": "e364660b5bee27f0c55df1ef428102792c5b69d8162ddce46b4d19c398238bbc",
+    "size": 123696,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/8d4ad388685db1e117ab11bf2adb19f230839c5b32b622123285eff24be61369.mp3",
+    "sha256": "80f0fa67884dafe71f4e14c3d52e84d28ef784f9bd9fb35c3e9b1bdbc9a09919",
+    "size": 44916,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/8e9d02f0554b562d8ffa2e2c7af07e1abdcb5001f8782999948ae2d2afbc96aa.mp3",
+    "sha256": "bdada7e7d5cc6690e90146e16b3e5cf80206c6fc5281932b0045ba998f6ea09b",
+    "size": 359988,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/9129a7855f9cb1be646497249294e9f61984fff7117f12136d71b403d44bee07.mp3",
+    "sha256": "ab00513cafa3d9bdd1ca684dab8ffb81d34320c0fa180b213173ac8ac0b7eced",
+    "size": 15552,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/92ce0bd02a2704a3f24d6783d08f1088cd6f71fcf2ea362f4d0ac8cc9fee837a.mp3",
+    "sha256": "6e28f4ebb1865d634b48e4f75c00e29d4e3f94595550a5947485ade19ef66aa8",
+    "size": 430260,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/940b1e838089db8b03af5d0ed91f4bf8823b7b790d3607bf8035a16bab979c8d.mp3",
+    "sha256": "7047a70aa71ce4244a03266c796f44dbcbda34fe2156dde145372cc65b58012c",
+    "size": 63348,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/953ea6451c01ecc7601c477f0d408d8a81928f65e3cbb45324d44c9c78d302d4.mp3",
+    "sha256": "983e453c1d63956348c751a3db494737cd80e3a7a9586f2dafca61a772d50fb8",
+    "size": 13104,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/965289afbb954ac11a9327b04e808191c08138760219c5b56cf384ad209dfed4.mp3",
+    "sha256": "4821d117afb76b0c6e9f93c54f0fa09fe7b91496e60d2a47d0637a24476cecec",
+    "size": 33972,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/97e69d8c8b84fd3027296ce505d1f03187adf7108803b14d46c516206dc013fd.mp3",
+    "sha256": "e56658d54afbbd5b381774ac1956d3911b9fc59fb4002d9b6a1cf8099a95f144",
+    "size": 14112,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/9ec88a096ba98215418c12f842323c7d99578f3defb4b87b8fc6200a558823cb.mp3",
+    "sha256": "5ae64b998ba92dd9a7f5d82d882e52c0a79b830475133ec99a3054a76402e62b",
+    "size": 59892,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a10addbe2637653b4bad9496a8cf09db5ee930aa371172382251a733f20d326c.mp3",
+    "sha256": "e52bc153dfedf862b2f7537fd4e865a18c7572335db304f6e27ee6cca8cf0c3a",
+    "size": 224628,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a12fb2f7278c0cd948b6d67341190cea5ec98f7d547ba936d5826694cbd7cf8c.mp3",
+    "sha256": "aa8e0633c5e1e90ec7a5f29f67fbcfa03c638dc30eb3f982d5bff1bc6217d8e2",
+    "size": 25332,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a2b6f0832cf2f151a0c1bfec1584ad3265133a958ff2f3235ad94e17e277db1f.mp3",
+    "sha256": "9240e88ee261b3feac0c66a0afb53949f4292638f1f003a568ebc816c8e6ed98",
+    "size": 438324,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a4385e16eda0a12a63a36b345cc3ba553b7fbc9ee410d0269ebd018ef1f15412.mp3",
+    "sha256": "d85f7fe1296639f0c9bf84ce3a3c4bd9a992565f5c7dadddfca8bce0998f3cee",
+    "size": 78900,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a5b44d7b0cf974d048ff8353eec15183632d54829a5aca22afc3b432c3c6db7a.mp3",
+    "sha256": "a691910fd66b97652b2883bb636bee46303e832469926b1b6aad4f2ebba93fe2",
+    "size": 36144,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a63971f93c3728694ae78b41eb8280e5ec97760c310c55b924b67b9167b2b489.mp3",
+    "sha256": "c843b267436f74d4a03c242d6c9a1ce6f737944f2c4fba3ab11ea066545f7ff4",
+    "size": 36576,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a66ec8ce21e6edb6989b0dbadae0c44407e9eeb0521ca5d706392d8e9921f1de.mp3",
+    "sha256": "7dc21e94f46e73e6c5b3fa3f4e3333a0db7bd25039e4805016c241331eb6a68b",
+    "size": 13680,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a6a000b964c09550ff354c87eec3aa2507498ec22d884dca23256a96412afe1d.mp3",
+    "sha256": "d8df2535ce6a4ebd7e5da441f221eff8f4dbcf007b38d2c7b0f6e716fc111df2",
+    "size": 31668,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a8448b6095fc670b7bfbb829d7b93ef88d2d5c5311bfdca33b668ed235f345cd.mp3",
+    "sha256": "10710e5a2e848f62f26a28e9d55860f7715e975b73d0d55911ab52e13c71e92c",
+    "size": 229236,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a8931455144b5b8f11fab1f8e210515f6512ae5527303c4c9d3bbbfa76f0ce1c.mp3",
+    "sha256": "cb26c592b22c420bde29bbeef8bdb2f442590b1666a01c34e580c436a738bb66",
+    "size": 68112,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a92f0a5ba828c4460d2ff1f9f93166094f367f9ee573b8f3d4c173461f3b0732.mp3",
+    "sha256": "4754ba42bdaecd1d56fa80c907246c96ca870bcd1654c95276e065efbceccc89",
+    "size": 20724,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a9703d1bb65416116f47ea2600823d6965903be0b3fe80f944e46924203fb464.mp3",
+    "sha256": "43bf676f88cd3d44c252774f944b113cade5970cd8e6a54239ba30885b2c69c7",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/a9b6d6d501322e6902c64ab15f42ecf7f21f4bba9396c26c89d24b01a68c248d.mp3",
+    "sha256": "b6fcbc7b45032b8d3a40962c7b93ac1976b407deca616b72df0ae7d70f9fe0c9",
+    "size": 17568,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/aab0461be422365701af81adae34a4d00b6e698ea8eca6891ffc8abb87c5451a.mp3",
+    "sha256": "63e67304ff99f51f167213b2f0cf3937e4ecf596d050fbe608e6e6ffcfebe798",
+    "size": 368628,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/ab2749a7af20c5b002870edfda2a0c5919fc10732b5d67ecf7930fa2661c7349.mp3",
+    "sha256": "e76cb65960f8a19807c0dd14803970fb3558da2a70f5b1e9b6254ecc990a02b6",
+    "size": 54708,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/ac092b37c2e0575f56705ec4ab0fc4936ecf0d453ea623f1790c57429f80dd30.mp3",
+    "sha256": "10112997e144ef1750de27580fcc9f55d52673c1a6fa39848c6255284e25fdee",
+    "size": 27060,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/ad4e4059d5ba53caaa1bbb6d1ca58c90f33b4ed2360174f9bd40bdc43e7d1ad2.mp3",
+    "sha256": "21ecaa7bb0590a2b654a2ecbedbeb60df0165f54fac330cf92a817c16fa18895",
+    "size": 34416,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/ad588480394fec9b965f2b36f24f336c79d12acc29fdf66071536c56b634a516.mp3",
+    "sha256": "67cb2acbf1966108d311938f35d837eadb8f586757dc5c2f3e6d21eb924f1ebc",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/adfdc872f4d8acc2d6ff8b1156c65cdd29baf8245ab4dab5ca8fae2299af75e7.mp3",
+    "sha256": "fd0bf6b32edbc3e6c49f586f5de95562b1165b8cea531f3246fcbe6bf0496244",
+    "size": 17268,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/ae371db9372e3fd7b65816b4a6f86769a78e04322d9d370ba976bf8196762647.mp3",
+    "sha256": "560f0a528761114de7e783076337f9e18313032ef30ac67ce7dd17722db3c8d1",
+    "size": 26484,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/b04cf33b4469ed20761f11a8edd9492036dc888db86ac0dbcf131a6a7787305a.mp3",
+    "sha256": "eda470a4f675ca6e4a699e3add144e98137dc874e0a51595418d7fb7cb162321",
+    "size": 11808,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/b09bb462123e03337c0c36b4beac0c0a12af226354423666a752ad04513c4d8d.mp3",
+    "sha256": "b1443ccd975954decce20f540d99f24f06a35954cf4e53c17ddd5cfd1c10bfe4",
+    "size": 40308,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/b2d317b1d5f505ac0405c46eeb9eceed80c62e95300fb33fc1088af8de483391.mp3",
+    "sha256": "456a9efd51b460e3c55227e9e3a940670436c4d8f6ecf389a25a4f8dec10bea1",
+    "size": 17424,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/b4f7dfed20abc63680087034eebf08bde5de7173b1ddbaae73720378f44a7e98.mp3",
+    "sha256": "e28f92cb243f1cccd53a1a162ae139742f5a16dac03f041da11a20db0a74da7a",
+    "size": 20016,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/b611569eaef0b50f624798c814a459a4f2a3400c5090f4ed689bab812d937f68.mp3",
+    "sha256": "70b742043fe680bce9ce1dbb1e792e4ee5c66b01684abcb3226a61b426e289cf",
+    "size": 25332,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/b65c7b3e6450f604c7334742b5f97149a540e5bd7ab154173a091824987c856f.mp3",
+    "sha256": "3384ecf2dd49716ca03e6ddd33ef9aceb1edbe26f4bb2799a0cb426fe6c1da9a",
+    "size": 566196,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/b9b6b693db59b6e75d397a8f53f39f5b39886e480c5716781a5f616b7ff332a3.mp3",
+    "sha256": "3fc60e6b92336f1ab97e110fded2cc3dc51797216b2a63a767391468b30b5950",
+    "size": 89844,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/ba731e94509cbb4d8b237846f673fc51edf71ec9a4ab0745af9273e4af921a03.mp3",
+    "sha256": "49afb19616782682fef13083e7f9d74a9037b64a6503f2006a8958de116bb918",
+    "size": 44916,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/bc00bfb8a547e7799b013d205e2613b9e9e8bf07d8fb352dff09a63ca3c9edde.mp3",
+    "sha256": "c6dbb8023978acd411d655e8a4913c71bdff86dd975fc4027c9ee383448b2415",
+    "size": 99060,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/bedd5de6f6cc9a285e4521eaaa561fef60f6f92b0c83e658c88b046b147a5854.mp3",
+    "sha256": "8ca658724f05f1b0ea376cabfed575ef1053ec4d927b2e5c91271a0cb1007136",
+    "size": 44340,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/bedf4cc2f81ee87436d826307c6a790debadf09e48970d7605dc881a3b898db6.mp3",
+    "sha256": "3f9dd2ac727b0b503ab3cc88c6dc9034a3121c87bbb7a4f7f2fd2b53e0704bfb",
+    "size": 135360,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/bff8bc72e18208bc0c5954187c32d5453dee0a4d89a5bbcfe5d6ca0af4e84469.mp3",
+    "sha256": "90d77a6b0a2938f8382e46a2988e0403bdb5fba39ca27cb69a1a1d79db48aa67",
+    "size": 86112,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/c0d87a17eaf6b3bdb52f5b2205e618dafbe5b60f467129c9bd084618162d23c1.mp3",
+    "sha256": "f9557c9ef71a59ed00a82c02da90a012d2db4604d4ef75cafd5484c10582c077",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/c3d06b19031e7cc6888cba9ae1258de1472fc7780e9687c89abde27d8311c0d1.mp3",
+    "sha256": "c13a467a785c4d56c2b392e472e625a3047bb5ee0ef08e13307cfa338b5a6054",
+    "size": 78336,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/c3e35f864eef823680dfe4511b918fd63cbfb3d97dda6c7956146e7585c6721e.mp3",
+    "sha256": "4e1a61c903249bc715c7bfb41de3e43488f88f74ec1ddc95889f3000888b69ad",
+    "size": 181008,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/c71e37b7d2fceab9daadecfc4861cd7c7b7af915c30a5aca1f9547fe5b253948.mp3",
+    "sha256": "55aeaf301579ffb8321364471b20bde67ec7c2975d2989fee8c803d6ed0ecb64",
+    "size": 22320,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/c75e665ee43b36ea7c4eefc7845cd4251ff622cccaa0397ba5168c5b7657a374.mp3",
+    "sha256": "6c23055f39fde08c9448534f12f3b36698c5df9ea230e11b81a30bf0011b66ed",
+    "size": 23616,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/c768c9bed670e01e0cd079ce1681e5a1b5fa5ba3838661f90507192447af1214.mp3",
+    "sha256": "a428dad66673bbe1a7c3a5ee657762b4e4c254231cb8c4cab60f773ab7b48568",
+    "size": 40884,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/cb4f4f508680888e4512d1d2e9e231b56899de0f0a4167c5a2307dee9fa1e20c.mp3",
+    "sha256": "89fc75ec3d7fd16c5201c3fea6702c6e1e757be3ec2563192b63580ff095651e",
+    "size": 14112,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/cf412eff84fd6d012f996abe43ceab2468b13a1c9fe273d1b89783fd06c6e601.mp3",
+    "sha256": "d27e02f133e6604a285ac005368128b28ca2ffe1c327248cc102e70f37e2307b",
+    "size": 106272,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/d14079a79a78e6b06064cedcdd1f8a0ec6e7903b7be245098b902a4ac45ca307.mp3",
+    "sha256": "997b05c100330846ce4f9e3b1e028c9ef6df5d5c3c455a5b56eae369f34953af",
+    "size": 31668,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/d5d4fde27584c4f9c5c5572b4f920054ccf60e47fc807b172389b77d6c4103e3.mp3",
+    "sha256": "b7ee73366d01cedecb46a199b484e4f3db7592c77552fd0cbf86a45dfed5c7d0",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/d781327787a9b74b1d6e19b972eeca5dab0ce05ba20359270a883fd5940ac671.mp3",
+    "sha256": "8a3b3d2b55cc7575330094f12584d8be56b120a50b46871353c86c5cb0bca52b",
+    "size": 49524,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/d7d50765c241fc94006dfae1da858548abcbf539692a73a0b8ced0d84ecd2f57.mp3",
+    "sha256": "67a352768dbcf2734f62ae0988413601d5cd316fff2e7bd239853f89999c31fd",
+    "size": 19296,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/d873edfd7309457b8e8dfba1d5dc3f147767529a4155a15e8ad36b34c9a70b1d.mp3",
+    "sha256": "9d9e80c38164aff7c0c55aa9707bf460e4e6739058dddf367a6b1ce2bcb16d67",
+    "size": 82944,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/da2a753bd459fa3952e0d81cbded3cbb124e12af61805fce1eada964e6d7f14c.mp3",
+    "sha256": "767c9d7da7d5bfb980c0ddfeb1baf65089e07ed835875420f4f5b4d263e86ec4",
+    "size": 17268,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/dd4256357ed98e76972b42113d56c3a03c1a901cc5112208bb95e22d6d205999.mp3",
+    "sha256": "18b2d3c3dae49c1ca8c9d51641311505f53ce8d4ea56d9de033e4245536db0e6",
+    "size": 18996,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/de26301d231a10ba7a7935daaefb8516a49e164ebeed86ccce5d53b7458f99d0.mp3",
+    "sha256": "4306ae7a6208e56623e93f5f6a0e54fdcf80447b79977bb5b2082c25ffda5eee",
+    "size": 421044,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/dee6249c65819d704151b92033a33bb9c6bc37098d723f9b842dc20313229c5f.mp3",
+    "sha256": "42f4de202c0b1ad5ceb8ea05e9226b5f4640c34e2e64f963f903169a483ebec7",
+    "size": 16416,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/df48c29a373d75ed46802e7d32da09a4897b8e6a2152db4ccd9b1d500e515ce6.mp3",
+    "sha256": "d379800de00136d44e566a2835e78e19fa8aaf3f7ec6c38fce88434853d413b1",
+    "size": 70848,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/dfad8356d8f5ecc74838966c4cddd22e4bc133e59c1a980c85bdc73422054e96.mp3",
+    "sha256": "60161cf6d0ab7cd26e4c357ba8a65a7595762c01b82cdb36cf011030d7ba9451",
+    "size": 80640,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e128d53a053a2037b082e6424997f2f0665c51c6ed553034cc04cbe5f281403a.mp3",
+    "sha256": "7bce73d7e2e05e36014a4206ac8ac89000109a315223844240904adf9ce7266b",
+    "size": 238452,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e2be9a9dc8e695827dcd4b9a87a645d2a41711210b70f86283751762fdbbfafc.mp3",
+    "sha256": "58304fe508fb2311672265587bd7de4590f452e1e55b491bf2dd212f19c9cb01",
+    "size": 67968,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e33ad0beae2e0c6e88d7bf446842ff65c74e9f29684709449892876df7656c17.mp3",
+    "sha256": "314ee610334c60cfb4fcf00fd6d017dfdaa40da8920088e624e201203e9ee4c9",
+    "size": 36852,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e36fc1ef0088916d386dd600ec8c4bea6f49b5f96b0af805da0beed9cca01304.mp3",
+    "sha256": "8217f8c18d465270474721cc7a52c209eff95bac63a818274a11881ca20aabd9",
+    "size": 487860,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e377790e43f6912fc94eda904dd13906c6cc3b28a7af00b37caefc34b30850c8.mp3",
+    "sha256": "3cf99fc00ec1bc5135d4bc78b0d2ee1ab662b5ac27084e317ad7a1373efa0b68",
+    "size": 29940,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e57068289ea514c544b1dc48ada925d117c5e3a1384331af804d272bfe6b15ce.mp3",
+    "sha256": "f64e2bb92241769cf07e9c6d5151eb4fe74d19ce8dfbe7f55c58bc0d0993e412",
+    "size": 13104,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e5c7ef3eb63c03f5c0da7c2e4ab52eba3968bfccdfaeef3961bdf29e0f0ac0b2.mp3",
+    "sha256": "341c35326b35ac1c55aa70f4333980a1e81d3f20e890bb685a6dc97ea76a15f3",
+    "size": 264948,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e7f16151ea79bffcf24b6cc681cb292022e138f0fb8edea99933e918ffe224ab.mp3",
+    "sha256": "ddd8da1c2c96ba198723969802aaacb4e2ae90f93923d76f404394fd9f26aeb2",
+    "size": 33972,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e8484f19eea9ad2554c6929ad5fbd720a9b5a4bc2bd2ae0980de2c498d708306.mp3",
+    "sha256": "4541ac5d41ca0c8f8c7b8b7cc4aa69aebfac5a35f903c6f87c54157fe4ef5a72",
+    "size": 11952,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e9a1c5741511424ca3cc27354d2a0b6b48d85f947bbe1ec786f572b9f9101930.mp3",
+    "sha256": "54a2b23421e9712b6e80ba3f62a75b7cca59f8ea5a68c7c3376d5097a35440fb",
+    "size": 357684,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/e9a8f98930fae8f626e5e55ec7d6f47d67dae509d56ab31b8e7890274749559a.mp3",
+    "sha256": "8c6eeb34d140da062c00180bd2ee3fe4657e312738d17b5e6d97c48cc53fa466",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/eac1969e3d8cb732ca03d2339a07b02be1c2bc9f4aeccef149d6b1c18d891509.mp3",
+    "sha256": "7067baf1ab255dacca8a288b16242ec123d2c5132996c2017a209947d76b20ce",
+    "size": 154932,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/ef4fe07b2e0adb8e5be5a23154a4bc343df770cc1f3f6aed37b39e1a012314c4.mp3",
+    "sha256": "3d2e4737aa1de4b1c62552cd6ef13d2e61d89b86d380087b942f0ce69dfa4184",
+    "size": 16992,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/f113719d5d66b8c70a4a6b3b300bf3032385c1c992bd71c85341eb874742a28d.mp3",
+    "sha256": "dd73a7817e560f64faf0dd4cf4d97b7cd91e950d7c48b76e9db3eb9a054f6430",
+    "size": 398580,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/f230d1e7f4f12c81d6b2c041f8f8eaf1f92faf2e72636ff9028bc9c6a4c48c67.mp3",
+    "sha256": "e8862f983a42cb0b34253902d1d11b96c9055e2923c5aef7d29947e7b7b92c36",
+    "size": 11520,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/f2ea18c985d588b6136c7a79f43d43c911f5edb789bf3158598255796629d437.mp3",
+    "sha256": "88bad115a336a3c131dbc5d1ad18c103186d52daaf03cbf48182b70248adb0fd",
+    "size": 128436,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/f47bddedab2a77532ce721d64685217e0b6cb0e662a84b241940279d68e514cb.mp3",
+    "sha256": "4f1cfbe7529d2ecb8e5c769540ea691f78aee68389c812322df85a95d8d5d36f",
+    "size": 113904,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/f614fe4e89b88e3fcfb02d60be91cd7f76197c37b1744c1487d90fe7e8dde333.mp3",
+    "sha256": "39d9dd13daf6b104250839e71aedd8fe375998ca075df4bd643c2fe971efded4",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/f6feaa0e7e97a71408362f33db481328e917d66b31aa8d4f0e856afacdc8e30c.mp3",
+    "sha256": "799d8d40c1fa29d2033e6df1111a2424daf7dd7687bb8ccb99126508b42a3a71",
+    "size": 23616,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/f71affc8da8c8045d1d2907c1ff0c68261fd9390845cff1fa3470d541ca6bbab.mp3",
+    "sha256": "1a38780d08c3edf4ff27921fa8d87a87953c3c0f37ea3cc17ab175ea07c8df62",
+    "size": 123252,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/f9ea5ba69db0d80f8e227ef6cc0cc1524d6b35369027c5f37729d1c8693377db.mp3",
+    "sha256": "23adef4cb38881f53839ecc21a15143f9ab0ada666eec06f13dc4e71f2edb5b6",
+    "size": 225204,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/fd03146ccaeb20e00c6c8d62fca75073de7ffc8e62fbb9bb5a4e0cbba2990fd5.mp3",
+    "sha256": "94b22844b675d68926912f642a8dce63d2a6d39ee60d3541f9934b1b69f0be5c",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/fd9a554bd694f23449410837ce4212165760f24b8b3198ea82f48b881a77edb4.mp3",
+    "sha256": "513e09f8070ef3044080b1ff8fdfb299f4a0f94252c36a6021d1c8e425179364",
+    "size": 37428,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "assets/audio/role-cache/zh-CN/fdaf3ca88d17b1081b8a09a84c899ce9489c3c51f8e644b0c01fd6e0a821b5c3.mp3",
+    "sha256": "6bea0e48b17d42c5ccf79e30fe72faa5676b16bf36c01a1d9c6913b8ab3adfec",
+    "size": 37428,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/00144f632dc729ea015940107a5385e7b157666dcccb0bc7a59e24c5da26da6c.mp3",
+    "sha256": "d5668263fdf8f80a5c15eed1befe9ac409a08448f47e57c6b104a16b6d4d018e",
+    "size": 138672,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/010741d5a806f9ecec600f76722a2cd1e6fc025225b556348da0294f0aa2e40d.mp3",
+    "sha256": "eb97608da90589c7267b21ae11e61049511fb8136a6ff4a7c2e261f4235e6106",
+    "size": 239040,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/0361d2aecdb18c01cb988d4f3c4b76a7c3eee2fb72d2f5ba1e28f2627c0054c4.mp3",
+    "sha256": "7c5153ee9a94de389a65098e73ee51aa40a49f6cf42e516cf8313b3485b23d36",
+    "size": 205632,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/08a62539142c3367938bd033cef501fe2a8963e3b001e23879e2967368175d7a.mp3",
+    "sha256": "7c8cfe18ad4ea139f8d17e14ee9bf68c4b5ed650163d18d1f4503b5dd45ec094",
+    "size": 69408,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/0acd2e0791765dc3c63121e64f508137531cc9a3840d81cad1ff0bcb5487e172.mp3",
+    "sha256": "c97757f712dc247d0366988043d91e7c97f1afeacfac8f16728a4ff9dc81a5b5",
+    "size": 122400,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/0af3453ec7286379a3b356b1a1e0d3c1d2f497fa4abdb719cd6b66b9f1375779.mp3",
+    "sha256": "8cc43c5bf2f64883f2df176e5cb6e937d9009d8b4fabd12bc852066ee8668eaf",
+    "size": 14112,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/0d31dae5993916a909f79e143de429375e2858e99b1bf47d7a57ba0ff1757567.mp3",
+    "sha256": "b03134e2b2d4780892f0803657696f0ee78cbf42c8c0af33c40ae26b456fd1af",
+    "size": 19296,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/0e40ba1788bfc106b9880ba824b9f4c4e041bcf57c8d0f9aae1da263381863d5.mp3",
+    "sha256": "99d39fcaaa125bf8cfde723d1237e47c10bab82b5c839a9d3d2bd5652a3184e7",
+    "size": 11808,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/0ffd756ad5e031d819c8c3f11d3919d291bf35503f8bb537bb3c0b6b447e6464.mp3",
+    "sha256": "5f445bab1e98097cc74dae1ac1f70587c176d4d93e0928db8d4776eb7759bbe0",
+    "size": 12384,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/109d237626691ad0a56dd1ebe49e8a7d938f2e38247146dd50b17040f0720079.mp3",
+    "sha256": "15deeb196a742ece02942a176ad53f518162fc1e82ae62caf766d6d54f53425f",
+    "size": 16272,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/114e8e68e4a89c9c67a514948992ccce849f88a313fef1968d427730b8e11dd9.mp3",
+    "sha256": "4a8e8fbd2938c509b706349a0417a5df0ea9c088f99f5f89a55067fed509f674",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/13df56512611236bc6e1f6944273d78e52085ff4e4fc0dedbd663b734d562e4e.mp3",
+    "sha256": "708f09fa22a30596eae9e7ecc7caa98b7b77c2d6dbabb2d1dd5f27f37807a1d4",
+    "size": 12384,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/1a79f9a3e6e1e57c8defbb2bd1aebb4e874c53d9f7e022caa0c971d5451785cb.mp3",
+    "sha256": "d8deca6e72d9b67fe05114455b2411c902d76a0be7082820e399937cb1fe3b37",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/1b16a8cd2351492c9144a1a8c95d54457b6af5a6e76414e5f0cddff22b05b199.mp3",
+    "sha256": "f7129bca745675e0fbacb4398b5f8487fe53d499c86b97c57027022c59d09d5d",
+    "size": 88560,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/1d9faf1c6b3fa9fda9e73f40ac0a9c150cd8800cfcaa0cdb1f77ba81e232ac40.mp3",
+    "sha256": "fce2319a5632fe3a8c991c715fe3e893965997228a776634a10cbc99ae0ddf4d",
+    "size": 20736,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/1ed4b4b708bcbe5f425303dd8b2c8ee3da175ce90f3488af6fde47cb9801c299.mp3",
+    "sha256": "b9725d6a8142c66baccfb67bbe1a2daf2c13eed945b3f0704c92eca5506d45ba",
+    "size": 75888,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/21bb605cfb005f82230033c3483ead8811802e3f6804e6c6f9f4441c7faf2482.mp3",
+    "sha256": "bdf01873916783a51b142e5d9e5468785523d655ea7a92ffcb2225fbfad6da4c",
+    "size": 62784,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/21d4e279604bc3c1f8ddb2b43156c1d2020df5e30363050bbfcb203ff454dd45.mp3",
+    "sha256": "58e5316ccf65cd602d76fb3645600c2b0214bba7a7ce26e4b9ae8b1efa3425c8",
+    "size": 16992,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/22b70bd41869c5272a8d06b8d0ca9adbbc0df5edf9959a25d4c8fba8fe9f44d0.mp3",
+    "sha256": "1aa100373cc2ea18f8d620907149351e71d1351720a0a5cb8a3632436eb5e1e5",
+    "size": 16560,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/24fd6285f882a2ace70f7d71358ca8c461720e21a398a2dd48ef99c91742ee69.mp3",
+    "sha256": "16800efb18c67bdb3b0cd428ddec3eaf564f7bb146a5276bd08be50d61238890",
+    "size": 13104,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/25191f4d66d0ac70142ff4673b9c5e42f4bde8e25c3e59714aef3b22082029fd.mp3",
+    "sha256": "bd9a82154a10d2ecdcd18bc62a03c3b04907fcf974fec2c11ed94c7afd67578f",
+    "size": 15552,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/25b15b7794ec2b5d254523648916c742b09747fce3c3e44b0b163cb97bfb08bf.mp3",
+    "sha256": "75d9fb609ffe0eeec0de702a892982ac6b42723da4184a349f36c0711aed81f7",
+    "size": 97776,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/2738b868e50eca07c7db4979520e073ff49093cf04b83684698ef5d520df9483.mp3",
+    "sha256": "743c3c09e6f24691fb5fb93e0140914b186414bce5b6d76eafebd8ae521c41ee",
+    "size": 27648,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/29e2d82292ec611ec5fb8d03296992eacc582422f06ca7d4a4b92c631051fceb.mp3",
+    "sha256": "0c5950823792a943185b8a32e165d74ef05b766c348a0237ebaf63ff05e7154e",
+    "size": 20880,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/2aa37ab20881ad09497dc41de3f2d57e1dd6ed8656372c46fbb26d5c2cdd77bd.mp3",
+    "sha256": "e2fd2e3c2eb2358c0a0eca296abc66c1b4f18648f200fc8dc2f0ef38959254a1",
+    "size": 72720,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/2ae4af1a0b33972b6684504f4fbc91c5169a2173348ee5f04ec51234268edda2.mp3",
+    "sha256": "5d9b84c15711ed9a33f95cb00f4c52cb677396da46274a7b718c7680d7010b36",
+    "size": 35424,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/2bc2446e587e09a211fc365b7e366283e8ac72798292e3a2abe4b55a030f3941.mp3",
+    "sha256": "6e1e1e5e224a749e712415a42ec6d8bb0a39e122c483da09114c15e3435b1fb0",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/2d5ff056308bfb73111c00a3a82112b2bb27db0d475d941b84c8e4aea9bd4e77.mp3",
+    "sha256": "d300e5a5dd5486fbc16d642242e5024f7a015311ac92032bfb226475dac0f9d2",
+    "size": 49248,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/2de9b2d0a22b5ec5a0a110d1a9040e712786791c46cfcbda1163c9b78dc7645a.mp3",
+    "sha256": "f064d7eb0d6f8801269c63e54c9c80dcaa3f9814ea7d1d6c15392249dd71f8a8",
+    "size": 16992,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/318065c374fbf04c926b3d7ad36d691f2357db8df740df40ab32d403b9a0519b.mp3",
+    "sha256": "67779d948384bb6ce9b38453b312a251a81798fe36a1465042b83cfcfed149eb",
+    "size": 19152,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/325b7d9aa1e3f72fe7340240bba75b9296fccf3c6f768c89ef0e80e860df185f.mp3",
+    "sha256": "c5492206efdc65b92e29d8b990a15193c716e2c81c49287b3e8997c75ee4b25d",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/330bbd49a8d8426f49444a3d9147a88d92468b0f15188ce55d7c0e9e9983c661.mp3",
+    "sha256": "e8bd417e4b47eef3a3b7816acc60e1037a610452b7a54e306b9470f1f997ddba",
+    "size": 13104,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/38a21161687fb1a5307e2d24f9750855775e277b79f37fcb8e36294cb72fcb3f.mp3",
+    "sha256": "d1a5c12401e1a1d531d1aed0ad14e746b00a49fc137de8995edf2ec016a0a4aa",
+    "size": 152208,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/38bd622b0e808fe28855d37753e28bf7f39eabd31c535ec54c1b57dab9fb4189.mp3",
+    "sha256": "c033b8120a158cf5645dda2057699995e49ca6379d57c1ea9b0a0c65f521d93e",
+    "size": 22896,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/3da1ae2e1cf9390d12cffaad20def2e5e90f7de69161c9e0baeafbc0ef0bedf9.mp3",
+    "sha256": "c2cda0b484ec4b0ca02db1449236146108d5947182b3fea6fdee619cf30bcf68",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/3e59b4a5c9572c8235c65d5b7dd63f738271338fce6027c8c8ce0e7494c97d33.mp3",
+    "sha256": "6f6c8274410d17db1181dd22d6cb23cde27b2965dcb08588a93f0f072e1d49dc",
+    "size": 125856,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4045a3b354995dce664fbc137c9789c55f11fa39176f77057b45987805a5e6c7.mp3",
+    "sha256": "62671e7f90f83c726ea5634f211cf4579d0936efdd3e90f6c0fb51651b86b476",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/40727dfcecb8368beb13e8dc0b5750190e278c6f89db16a2514468694cc26547.mp3",
+    "sha256": "ed07ff2c387dc880d1803df57addb0d0dc3063932caf6c36b9e43a97876d351a",
+    "size": 12384,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/40d7f12ffdee67cbc308ed9b2fe85bee69e2d7fcc05a4695d3ca35443def52af.mp3",
+    "sha256": "7e459261bc718604f77d918c1cb1833dff78daf5e4ff579ad3918346dee62c37",
+    "size": 26064,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/424114a562ca0df7f378ba07b54417f4ca42434ab877575e0848806d0bd6424b.mp3",
+    "sha256": "12ba1fbcae2870d2affbed0307e468ffdc33123dcfb2f70b05150d4dc13f1b7b",
+    "size": 109008,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/42965e113a547d296f3627d2ddf41c50b418176295614b664b2525004047a1ae.mp3",
+    "sha256": "faa8e59683171e7b9799f0b43f3aa16f740f1bab74e4548278bfb8aaacf035d1",
+    "size": 120384,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/430a2d610c9e9f5dbb49d993d61e1e21f963aefbc9c4e0bf8e90c5db62540988.mp3",
+    "sha256": "f3a48ceeaacaf108d6085aa84ef9d7267db503f5acf2fc89d5d56839abd724d0",
+    "size": 15696,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4380c3dd08c5a2997afa636112e3180ef019e74983b076a4d1fd3d09e1631c32.mp3",
+    "sha256": "36a76a431f0a7dfcd4de261842cbbac39b7ee5f1814c8ce631b9f95048eb68ff",
+    "size": 29664,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/45ede9f4458df05dee92ecb78de6bb611dc1a8a2ba87419c7474ef7e775be82f.mp3",
+    "sha256": "e97f6151ef6c963c0226e12e9b3fbc9308f8ea0d1ca6c7b025e63a59b81c08ce",
+    "size": 23184,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/47e166070d1351af806707241c08ec6f1e33cacfad3d380bba43123905b302ca.mp3",
+    "sha256": "e8e986a7903e5e5eac4d538803921fd5a5f03d45b9e756fd972f0d8af1771a28",
+    "size": 162576,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/48dc6c24824ccc73dfc1229f913cd575c124e65407c58e5d5f195913627f4d18.mp3",
+    "sha256": "9cb1a1a81cc2a1bde380e3e359e6f6d2fac3a5ca7edbfd8509dd75486ce48459",
+    "size": 29520,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4aae929f2595e9859157c49fbb895de0056836f5a4edbdbc2f52f5bcf4308fa4.mp3",
+    "sha256": "3ea3aa6ce907c6a9bed8d88b415652aa083b591d2b637e692bd2b958c1928b27",
+    "size": 12240,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4ab868d1f30df83356e407afa1b5e81784ec1db30bd1dd8d8636be137d48cef5.mp3",
+    "sha256": "e6d53c1e0cfc3610b93ad1d45a52c773a3db6ff1b665a694b8e73e26cb80b0f7",
+    "size": 28800,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4b54a2248a1cbe04af31def795f3f272cab0e3d6c876c36e9362ec3680a9e764.mp3",
+    "sha256": "425ce9cb3c10d22cc3d335ddb6c18c647cbd2cb8f110ccf3315cf4543ab97a79",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4bde87473aec5619fa25dc0cc97c6b5255114f97474253d94c8fa4c8232f47f0.mp3",
+    "sha256": "6c72a77d247ead286f5eac0a5defea6f447654c35e0c4c06d54dfe2c072d152f",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4d025c0a52d2ac5207a5bf554e10581a0228522cb8984bca8066a0ab3842fa35.mp3",
+    "sha256": "66567edbce42277cc3d2dc32ea2736b952bdd821ac85771047ba76a64ca2caea",
+    "size": 13968,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4d477ef109cb7b9fd8e1b3a4a7df011daf7e3adc06e7fdad6fc7797b5ed69832.mp3",
+    "sha256": "af91806b9467119fefc0cd385e97403dd73e22a764755029a926d28cb0ab7336",
+    "size": 18144,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4d94809acbab88c24f8e1c6d77ce2dc4ffb694c58f0171d57f5ae7d430a635fb.mp3",
+    "sha256": "7ee9d0324ce5435621312bf550b9d2e756c37bbaed21c03d70857bcbf86b02a8",
+    "size": 11664,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4dbc48d4f8d40b809a3bda36f26a33eeaa472b93cc88b54757fe1ddd8aee1d0b.mp3",
+    "sha256": "028af3e56453bb8d97585e527012a9417e1c5579a7d9f832da30b2cea965a980",
+    "size": 16560,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4f1646f5ef7aa09ad912fa916535ab7931be8fa21f0114697d371538c48c383e.mp3",
+    "sha256": "ef9965acb8fab694f5418aa5af29b27596b4f799cf3b24c31b79a4378bab054d",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/4f342549e9bc06cdf3830b67cb83440a8071c009649bcdfc8d58c70cda0846cd.mp3",
+    "sha256": "a9cb205fdefcbcf7804c6586e1fa5912910fc5ebcff3663c0838320975a1c546",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/51ee4d63ab4b14450f80c9ef97ed7e73bd22af860360fdd896c145f1ecf2df18.mp3",
+    "sha256": "05a1114752cc666173c1b6a557c7f13e43a2d7aaa98f3a9d11cc87ea0ac73088",
+    "size": 16128,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/537ff84430634b14336d31800125e712457f3203aae518b353a3f2ea48ebb4ff.mp3",
+    "sha256": "6fb34ce87d2d2657ac06d5511d49fe3010a31609aee987f98c2d28184dc3660f",
+    "size": 11952,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/55f3cc375fd9624fe39a4656282d0d8e766edc3783fef55d8b510d407c5c8ffb.mp3",
+    "sha256": "0fadf8ba6cb450fc1c4673ad335e7369859d07453fe5aff6698819b9bf879915",
+    "size": 12528,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/56ab725e91a75055d6fa41017fa9c1901e1856e3d33bf266f8a015d35475590c.mp3",
+    "sha256": "a8cdfcf4cfd0eb890374d8aa53faf871d9f50ae16ba052003cd605f68bb3a994",
+    "size": 13392,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/580712eb8a70916b5aa8110baeae7e8230a5259276a3e05d223df897bae1353b.mp3",
+    "sha256": "ea651ab1f40e80648f05c9104ae7726dfd25d9b2a504386dfa7b32606be5ab90",
+    "size": 16272,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/5934ae615c4553ddf5534f50bccd682336b9fe86ee7ddf9df32b83f857877341.mp3",
+    "sha256": "1f2d3e4496dec122e33ac4eb0ee4c5613bab40e78d5ec1b6b0605f0ad88eb864",
+    "size": 70704,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/5ac15f00f3a36bfb450c33dea99419190180e98eb169ac5b513adf87b004ae00.mp3",
+    "sha256": "20f35cbd13e45d2bc401d485ed372af6992b3ee9cc95c1427312f5398dc97ce1",
+    "size": 15408,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/5ba75a1445301221bd57174938b1593b952950868576c2f6035fa73d25ff3762.mp3",
+    "sha256": "14468171a8b7da6c381499c8ac1c4b81329e00d67aa523decdad1688dd8eb6b3",
+    "size": 15840,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/5be6c432a7b5312452b7598f2cb140b7bf16880b66cbae6800fd649f1324e99c.mp3",
+    "sha256": "9a51fa249861795ec20b691c647ff2638e395d8e4442a6b17975684d8746e9e2",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/5cf7e2652f8578eba3b58810e285785d1b30309da1767938fbf7d992eace5912.mp3",
+    "sha256": "c14be0d895714eaec2d7ec4bacd1f2ddbbaa990f6c380c7a88c152d18027eae1",
+    "size": 16416,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/5e40bbce5b3e7802a8748b23c5ceb06a94c4bde52d350d095bd2394b72c47c2f.mp3",
+    "sha256": "60ed32a3d629d469734dcd09be15ac0db6e279e675377351d23fd4373b8981b8",
+    "size": 13968,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/5f360dea375bbd2d032fb9e9347574e93f967a6abac8ea01bb9c141a2615dcd8.mp3",
+    "sha256": "98323bd9257897b4bbda0c317f916a3a2c8b6c6c4e94ab1f75279029fc3750db",
+    "size": 137808,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/60d647722f4ef17fe658e580420eddd4edca72581c910880e18e7d0669074f65.mp3",
+    "sha256": "e08d262f3a40551175b1fa9eb97c2b78f283391465c9c1f6af6497db0596962a",
+    "size": 42768,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/619b8c0552fcf0f3d805db090f0f6df546f1f16c451c2ff070f786e2f86d65a0.mp3",
+    "sha256": "435f5962ba05eae1f8ed87a4e0a9d31761592ae8ffdd44f4280672be87ef4830",
+    "size": 24336,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/61e75f1205293e1003835466199698b7ae947c055afad8f86ea1fe5a5bdbaed5.mp3",
+    "sha256": "54e8644e2a08f39a814620a721b8d03572f4fe55a6c0edda7b4dd93df9e30a13",
+    "size": 149760,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6248b74b510062e66263166f8dde3d09241c2117d7797f1053b1421bf13f3d84.mp3",
+    "sha256": "fb7b9e405e70ef9ac6a85abd3450dec80304a094a4c1696a390949eae1625274",
+    "size": 34128,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/650d9220a86b94f90ad3b0a43f2954fcba343c4c81c9e655ebc361a4c9527664.mp3",
+    "sha256": "f57cdc94304500c4ca05fe18ffd59a40c57bb2f1a0f79ec52209ca5b169dc47e",
+    "size": 37728,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/65c5037a3fde5c573e6374469198f0243aaba0f286994d8a6de8308a24bb2b87.mp3",
+    "sha256": "aa78ff3671c3be337cc7fbb6542c2aeca96df413b946bda120a794925e0e9604",
+    "size": 29808,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6600ee6c2efee2c5ab813554bcb098de4d25e14f8ee55e30e3b84cc321334306.mp3",
+    "sha256": "37c63228b5cda808b2494a2c9e63a3341378824a18082b1c691ebe236696c0cf",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/666449ae18f851238bc799a94f571e1f62543e928715f317e54d08484bc42ef2.mp3",
+    "sha256": "31726949104b4a7c9cd1bc136455e80affb95b9da82b251c00cba6414dce5776",
+    "size": 69984,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/66b2d7e85d9efd686259e3322faa8cf3aae88cf89786abcfb565230d432c2bc4.mp3",
+    "sha256": "d6d1b8da1b52c30beff272652e589d0d3240fbf6e8300a101481a2dff7de6411",
+    "size": 12816,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/68bf3611d99e74a49adda8218efec9f4516d31b21b48fb84ba7226ddd0a6d342.mp3",
+    "sha256": "7aee979006848a9f30be2edc909ac1b8cbe1418cd6ff87c69ec5ee05dbf3a288",
+    "size": 11808,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/690fb7a3da479b3c3cb4e98192dc04dda400f42b2b9a8fb3c11d5f7f5798a508.mp3",
+    "sha256": "6960773432f051730a7a42c627870f264889abb7ad4585f7cd055e3c7a1b9f9c",
+    "size": 13824,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6a554dea07ce9b487ef58670eff019f580d54401e44c5a5a5440767db619ff6f.mp3",
+    "sha256": "59881cc0a93722fc0e7517e9ad9e65245fbe13ceee728362b5f1e8ec96a7c7a2",
+    "size": 11664,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6bd01faf87a653dacc45472a2d03c9c0a180a8ff5236926184d6b94afb465976.mp3",
+    "sha256": "f3fd2bb62b54a7e8be29c18b4b991c84584b7f1666537b6ae76c4bd63326fa45",
+    "size": 35136,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6c415f1fbeae4d7b9804cee5db3b242f99edfacc87cff1f0b91359a8a5f81f54.mp3",
+    "sha256": "dc9d63cead6adc860f7fe7417ae3105e795521d5a2b152a48a48e706a9c6f1a2",
+    "size": 50400,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6c6df392e75b3d07a28c9fb34c729671619d421234e5dc564a5566c3c545f605.mp3",
+    "sha256": "786f856390fce32af6d8faa6a6e60aa2c3b10288b9c9d3d45b611d827c374d00",
+    "size": 12816,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6da1d2b80c4e2dd3c574285d664caf31e7730729152a10b4afeef6a0bc124b7f.mp3",
+    "sha256": "4cd1a4bd5603b2aabe74fe41f27374e062f077e910eb052e6d193fa92c1364b6",
+    "size": 24336,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6dd9dd3275e2d4c9fbedeeae5f34291092bf1d7df92d856ea2c07aba12f90887.mp3",
+    "sha256": "9ad160e0e44ec38eaee0e9d4a38a06542850b5d5d3e11ceeaf0ea8f887f9eb91",
+    "size": 18576,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6ebcf51bf2045c7a04e1e677e34f7f69cb4dd359552ba39c477d3656822265e0.mp3",
+    "sha256": "c6eeeb6dfdb158f5ea72dff07614acdcecf50611a2722fdfd0e0efadc5901297",
+    "size": 14976,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6f17c0f35e6887410d95e639e0c813d89aecb0b8b2f7138ad0d563e8288cd706.mp3",
+    "sha256": "f00c0379b414cd341da93ea9076697f0fe3d214bfab44758fba14f3dbaa4e2f5",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/6fa1103dd6f5eb4917680486e74b2bd0367ecc82aee43d991e82625a7e3bc20e.mp3",
+    "sha256": "159dc346c609f159d07ad8eee2e5c99548f5fb377f7e29bb5e9015ae7fa01c3d",
+    "size": 172800,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7016ca324b34a673760f70821b354dde4b3959d4ef636fec5d387edb621a1dc2.mp3",
+    "sha256": "405c7baa254900420884de3c1887ac3b0a0cbde6ec09389a41a4adf084309e13",
+    "size": 122112,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7191be89448fffef791d77a5a46941bd5403088cc9d1530035c81d6d4e7f9fa0.mp3",
+    "sha256": "c1188f5b2ed0fde97e1d5b27d3ee8e59ddf55de34fee95716a1e3d6ce0207503",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7246d544348439df624c6616d4eb1b8aa464e568635ac46223db437f34af82e5.mp3",
+    "sha256": "22d8463bdf74ad2b958b0c8a20d7dc252b071344cbbd76488485b6ac16940947",
+    "size": 187200,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/72a64228953c2f8bb4da35c4c91384be430dfb63cf17367df788b9d3a340da1a.mp3",
+    "sha256": "9ea3c34eee22bace7389f4f41e7cc99dfef57e94ab9a2b26f32d52bffd13e808",
+    "size": 134640,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/79e53b3e48ed84e18083b6121c37d8d0aa15b01210e30e33443b612b5f4625a8.mp3",
+    "sha256": "e1c8394bead1d3133d9d9d2afd296ead3dec8e3090f686a5b3fe196dadc43a05",
+    "size": 79920,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7a8b8f5e7285641a9d9f0b343556ad08b40fcece2ff910156817514640075de0.mp3",
+    "sha256": "ddf07983af2a9af8ba8115fcea358c7227b42d2ce632fd2c044e365da8ce2cbd",
+    "size": 12384,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7ac7ec8a8aa01baee4573b81bf26d4fec64bb1a30e4c4f1476a7fc70b7d1b288.mp3",
+    "sha256": "bfc3d1fdb2e590bbc388cec2957c8fe4dd907e6173a1c8d7cc90d0117f953fcd",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7bad7a412f7080c394448bcaa7d4b0e9b948016233f12ea58bb5fc6c2496fe31.mp3",
+    "sha256": "5c13e104be47236d6452dc03e52a967571c41e836ebeb7f2271b6e5caf2a7c13",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7bf8b2e7b0b131939a96b89378faac5283a3cb1c272920026ea37fe931e0d91d.mp3",
+    "sha256": "4042580e69ad3c89d25876750963ce8fc67cf5dcf2d24ff076c273d4149e410f",
+    "size": 18720,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7c6f5c1280ea8f1ffe32d4b60385eda3fa692e8a88dee3c4834d6c448b1ab826.mp3",
+    "sha256": "63fcad74cad4270db822f226edb7319481763f2b2dd135221d1ef10a181250c6",
+    "size": 186336,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/7d370c9afa9c2aa1086b5f372b5db0d64c83b0bc5c0ec82f3055c9218d013a74.mp3",
+    "sha256": "ff056c047a3c44b832839f5c1e90e5aaee0f14c907f6189e3ba894368c94bf41",
+    "size": 94896,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/8253c67facab56d4afe931bd1913c87e85c7a5fab4d86043a46f888067717941.mp3",
+    "sha256": "f424ab754e5b62648ed16b43abfdd7506e636102dd8dcacf6340c74e713ca7a8",
+    "size": 152784,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/834c748ed8b5b028191be3b2424b12c981290a7c4d5fda5593f19fcbd0988325.mp3",
+    "sha256": "6d97c0853ac8ae3801913cd47cd3b319acb909f0c73384e6b066c41b286cb410",
+    "size": 14112,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/84782a08b2e312bc4cc339047b4b43028f6b64fbfb438632ee6bbebe82918637.mp3",
+    "sha256": "3bf9c066e79a688840a04eccc5cf1fa9ce4dec969b13cd115231454093e1bf9e",
+    "size": 13968,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/84d3818fbe3e797f06245d90e0b1b23947f89f65d0a5e0aa7c8189877e9fa238.mp3",
+    "sha256": "1aa4390bfd46c7f15581dcc3b5ab7b8310b7ecf180261fb5846a9ad14a527e15",
+    "size": 248400,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/85c3e48c98830b82b1198b9af1025432a5a649f5cf6ac19aedbfe4bd31906d6c.mp3",
+    "sha256": "3f9b25d454586764be7cec70a0a20c843cea6fbf745bae8be456fd2a536b1f86",
+    "size": 12816,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/85dac8a1ea8c47c87c9841291adf0c0b021c3b17eb865b6cc87776f516c0278a.mp3",
+    "sha256": "80daefb3c896a9e9780250e7a569a70b325fb3cecd96d7fa78238700e618d95d",
+    "size": 42336,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/85e7918ddb8c73a4a444b0d52ace0de419966e81a8fb1d29c55b74b148ade354.mp3",
+    "sha256": "3f36bcfc40bb4fa4d85d5b76717274f8cf3cf5790528791ef3683420cdcf8759",
+    "size": 12240,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/8683aefca4d40bcbe57ce4fae8c2791028ac113dca8da440f55d308051c31868.mp3",
+    "sha256": "7fe2ffee5f3ff54e3f00c9d80bdfaa37f6a256f592e01a650acf66b5d757c25e",
+    "size": 44496,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/87f7448e0c51d3462905838263ef3b48472d1cbe9201ba3f1a144eed36de9f62.mp3",
+    "sha256": "537fdad1cfe42e7f7b6d81c4260a88879ca8c1b7adb8e23ab28b6ac01ce61675",
+    "size": 34128,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/89e7d8d17e7605d569f15fbed8441bacf2e30f84f77219b4c2a7cae833b8dccb.mp3",
+    "sha256": "65d2dbbad2b235a5eb83474d6b1c2bcffb08789fd7511ef99b72193fdc4708b7",
+    "size": 15120,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/8c7df57b6ecd34a5e205bab5181da79828ded3e9924fbbc5f30a1ff15cb859a4.mp3",
+    "sha256": "6dab9443fedf290c048fb7210246fb6dbb4764fc35f1bd69ca3d03c6192f0f20",
+    "size": 81936,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/8c906985a00cfc8ba587705638520f1314347da745e9484637666d8e754f6950.mp3",
+    "sha256": "f38170c2ba13de84955c11c22ecdd050fa329628025a4f5b4f2aab434da874a7",
+    "size": 65088,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/8ce3fae742ff954f41b99368ac827046d53158504ac54f92994a96d891593f7e.mp3",
+    "sha256": "f78fe7f743d97fefa9cf19327a0b86dad35c5285c998872143286f824ee0b243",
+    "size": 40896,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/919d4a3ec98e4894c36c33861bf44ce58710dbb20f34caa368df4f8d63d6d822.mp3",
+    "sha256": "e58451dbd154c4182529f5cd15e7bcdefbc43b60ddd29355b6a4e6cf317e6ac8",
+    "size": 105696,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/9290f778594103f796848e5ca25f45b7246c18f0a311ea74bf5579c15e1325d8.mp3",
+    "sha256": "84f0ed0a28880f02e981f0e712bb9a730bb49cb0655e21387e70f9ee93a77754",
+    "size": 17424,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/95e3b17466547e98dc9abf8425257d4480f08355f394a2014601ddb8d9a1ee3c.mp3",
+    "sha256": "9b290c0161fa766313ce6017deba333dbde5d56275cef9b1b70b1625d4876b92",
+    "size": 74016,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/977f498e559b34680d05da792d29cb14b5321d3bd0143e80d174c9188f5ab4b6.mp3",
+    "sha256": "65a937eaa4a9b21f0030cfad00eb15d43b6e07201f16099d9aa93875a03cf15c",
+    "size": 153936,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/9b7c8eb8f3286d64f22630309cd1a7a79e2a3338ab8804bbf6cd750543b9f4a1.mp3",
+    "sha256": "38826bea63a28799605856bdca276dfa56fe4cc3d19e5c9a03e59d1afdfdc399",
+    "size": 127296,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/9b99e4b812b0cfadacde6c9d8aac86722ed35839a870da507b9b9e9517a4b75d.mp3",
+    "sha256": "ba2d4941bd6909f9dd61358b2b68b74c605616acabeef9fb6420a9071463f38a",
+    "size": 12672,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/9d3caba94acf8ef990666502bf98ae7d40241bf510ba891f1758cf289e5d5bee.mp3",
+    "sha256": "2a3d338d92b9f1a3b16f9aa33c3b5661c758570d947b89443c910d3f544b63cf",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/9e84e2524faf93290fc9e955c912e0124ef39cc2cb07c9f8d6e8755b69d79ff2.mp3",
+    "sha256": "50d5745b81d09edfdcc8e47efeec3f1b74a44c5764012bab94357000b37181c7",
+    "size": 11808,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/a0fd1d30b07aac85ccb26e4e0461eba30129243fc2a179d8db104926bd99d285.mp3",
+    "sha256": "ab7c0aa346215088669aad4bbbb4aecaccf13c377722984ec97c903b216018e6",
+    "size": 14400,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/a1ceca057d9c450c6edf7732cec9300cbe7c6fb4b935b4233f9877272656b4d5.mp3",
+    "sha256": "d53c96e2a4609a80b644856a5072fab964617eed05545052e6437de698ce6e61",
+    "size": 113616,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/a445fe44eee5351e1f9bfdb0b059f43b356c7deba1077b6f918fe8fb16a249e7.mp3",
+    "sha256": "8ed22032ce86527f9e8d92c32da6749dead1a027bdbd22b8ba6c2850f8364f2c",
+    "size": 65088,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/a479a7c606a2d4b18ff05743a42c24cf9fa19898a6c13545c91fb5ff527bc6b3.mp3",
+    "sha256": "27e3997857e7cb42c715c904fd24c92efeadb64a168a4976ed35d02b67bb99d6",
+    "size": 150624,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/a8f56d79910f3cf75e241c7baaacf74d32c06b359d65ea9c7ff0eb44d6cb7019.mp3",
+    "sha256": "da4b07dc31218d7bd16c2fc877dc3d600b976dfe3e74d0b4a60e0c044d6349f2",
+    "size": 14688,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/aa090581fb493489ce9c35c7ce4f2730d4aafa53ac5b425225e6920879f71503.mp3",
+    "sha256": "8acf24492a92c3609f1a14a451b25f1d108c2210cc963de4bbc018c11951e8a5",
+    "size": 71568,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/aa792a43d83a87819aa247a50056702fcef44e2cd018131582a7f9c41f3027f0.mp3",
+    "sha256": "b233663ff936c231af153f253f3376183fc1d7463564be10f905febc56e9f557",
+    "size": 13824,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/ab72e441a9d8fc02accfe3e375cfb2ad2254e1b69762bf9ef1ed11165f91ee57.mp3",
+    "sha256": "d1f3fde00043026bfecb86e2d9226087972d9ae0b881bafd1e83d8c1c8e9cbaf",
+    "size": 100656,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b083db1d35e70eeae4732fa0292585890a85801c8bd74d28a537cf5d61152f22.mp3",
+    "sha256": "c9eabbde2836db5a8b9267cc6413bbb2eab64a96886b49dea63e40fac31166d4",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b0a54b64feb7196aca2560b65c5107605cafcc604b1b390c99e4303767e70d53.mp3",
+    "sha256": "860e6c3d7cca50a9ee3cc604faeb65c09102dabb2db5c6420d0b12faedc470b1",
+    "size": 146592,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b0a6e4caa5e358c06975be804ad5877ad8d883c3847474811fc4ed70cd551057.mp3",
+    "sha256": "28cd32d872a8567ec685d44cfbcdfbf1e9acf9f570da7c97c39e14738d0b339e",
+    "size": 21312,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b123b194feaca63e9452a6c7c2f7d39fa28849f773291f88c54a7508eff94b18.mp3",
+    "sha256": "e58fd34e61a8413ac256b1cff7366919f0fefd84126c478f3bf1c7a27d92389e",
+    "size": 23184,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b1eba37811e50736fab8a56b66c6f6b2c5a956a81fd82dc5ce19ada7b2f39d5d.mp3",
+    "sha256": "ae57416724e23195402060e9fa482c8416d69a643e5dbf4aad528c33ac56a22f",
+    "size": 17424,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b2d71d0c25e2b5318838d02201521ec1be2c4a4a44249fd83c0f550c954cee1c.mp3",
+    "sha256": "e5a10d7b984fa610c3aef62bc6415a80680b67f1e14a8962c17e8670109e6b31",
+    "size": 20016,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b491fd6d14bb615e2d281d26390568af2a3dbfacdc4acbd2bb17f6a3e8f47945.mp3",
+    "sha256": "c289a72fe0754df991641169cf358cc24cb8ec261057ac008eeb30beae05f98e",
+    "size": 18576,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b6121fe9d71e7788d2c6bb37bea3c997a0ed3b2cb0d8362564949b523981fcb1.mp3",
+    "sha256": "c6f511f250b2096cf22e7aaf03a28a62fb5811def921d07267c5b10d42095650",
+    "size": 15264,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b6665f651bd4073ff9060407c63196f871bb068c871badaa0a33df546b683e8c.mp3",
+    "sha256": "822429a54cafddee6f8c53ab8cb368ba6017dc8e7648f56479b6c2004eda6b97",
+    "size": 82800,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b7080b3e922a294398c6589a8408faa248fbd58277a627effabdf6e314c97438.mp3",
+    "sha256": "e2e17fc10a5ac14c30a93a3cc9a84bce5075c109e447bc103c54ef6ca0f8d963",
+    "size": 15696,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b8fbe53330036c6cf9d301328e1df18f9bea25c3e089356fd6582cbff84744c0.mp3",
+    "sha256": "235f266137bfecc51ceea52b00d018fa6416d8e7805a0c63c9f18c7f371ad931",
+    "size": 19296,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b908aec321b0a11a0dbaaae73dd7fb1e1f40dfccab79d860ffcbb9183d898ff3.mp3",
+    "sha256": "e595b17111d57fe1c15fa042bc2248f7c3a5a58d3cc922aca99315351041eef9",
+    "size": 11376,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b98a980cfa66a40b20c91ae9f1e8d7c0c01b14650a75efa4e9b90cc512b4868c.mp3",
+    "sha256": "7a1079e0beb9da10f631971e08f4727ad731c5682a1061bb9746b19d2f0df51e",
+    "size": 18288,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/b9c3ff2355988e4378f0cc4d34ed592757d68f255616d8c09c689a0d12408b66.mp3",
+    "sha256": "0126c31beadca211541b32db230a312d13f30945e70c6df11b8deffd4c17ec64",
+    "size": 17568,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/bb2f397da824331a399815dd26f70e1d167f8c1c812327b8a5b9ff5e8ff6da8e.mp3",
+    "sha256": "6ba28c52a78ed1dac836ccd90b99018e21497894dcaf39456fab4be2459bfed6",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/bd9fd1db9c321f2488143c9fef49b7a0de4f3eaa17b36b232ec2a38861ebb19f.mp3",
+    "sha256": "8cb00dbfd3402e6000e74e7ce7153c3b1b1b69e347ac3562faa009aaee26aaf7",
+    "size": 20304,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c13556e931674dcc99be1d11ba147ec4f55c9b64f464ec087aebb98d7d086dee.mp3",
+    "sha256": "278feba58b61a8d8c5463fb672e97f8ec6f1e41f9d10abc0f85328c17c2a35d8",
+    "size": 45504,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c225c8ded3616c2bed6a659665335fef55614661fb25dc955fda209e89a27061.mp3",
+    "sha256": "f1c541112823138199ac3003eb8c843ae92a5bcff22e7dda636f2d28001df935",
+    "size": 62208,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c246358c3d77d1ec68bdb79dcc153ff7d859de4d8e2b02b461186e8665202ab2.mp3",
+    "sha256": "555d3dc16aab497eec86057cfa19dbdc235d4e4f951431b72e1024135c215eba",
+    "size": 258192,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c2c3784e7598d0601d808da35de2bdf0637231efc8faa9927291f9579b3ac893.mp3",
+    "sha256": "90440e2ac1dde3461a63b63a4cd545715720fc2efd5662655ef3d2e229f31646",
+    "size": 17280,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c361b6b6f234e301d1bcd16b709297b9956fee2ffe3d94038997e6f9d8f7ca67.mp3",
+    "sha256": "7afa2643acff47d0193326121ec1680d37ef556e572317068f64498803688ebf",
+    "size": 192672,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c513fd9374e38bf52f0bf800bcd03b8af9809f7ef76dd7b8d3728adb6a591bf5.mp3",
+    "sha256": "c0e286d7ec7b735ddc17d1d9d8d19c9e2cd6cf1d86c1101509e5b8fc940bdca0",
+    "size": 12384,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c638dd3642d41ce81bc394f72b1c49f34421d5aa10e1e2e9f318b9ad5f191137.mp3",
+    "sha256": "7443f1f820d28e9f52830cde724ba2c1142c9e7ce2210ab38c3c8f7191a2425d",
+    "size": 45504,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c79c633beabadf78e900a75dfd18fe24a1e83814c8c51442629ffafb888ac09f.mp3",
+    "sha256": "f4fe9e51aa108fc51a3b3d43436f237b725a784a48a752aa5f6394f3f6a18ac3",
+    "size": 19008,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/c8d26b5922b4334b58a142a68dae58ea947c20a4f8aceee7c364fc7a5a922369.mp3",
+    "sha256": "4105ff61287e5f4206629c041d8e4d6416d0bf3785f7040c018681af87a7d407",
+    "size": 12528,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/ca0bdf4d175ad8f30b72130843787e6704c66fda4457a2d92a31f8b92cc31741.mp3",
+    "sha256": "e2f47c9425cce65fd7f5fe1455cf1ef3aba173c266bf647da0c40c782e5d3504",
+    "size": 22176,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/cabe1491f73241549e9fc61579d6b1d7e7e532bc4f8928e2bdad9d9f87acfc7c.mp3",
+    "sha256": "8a5f1334b7dc5c24f8f10d74ff9a0de1789bac297b8efc66c1680d42c6734512",
+    "size": 15120,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/cb4c1884cdcacdead15f4320d9e2c2374e74ac119b165421f734a30d9b64b120.mp3",
+    "sha256": "dd3cb351c3e04f3867494a9343ac0a2086c600179916b4fc74a294e65ccbc6a9",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d0fca41601bb04c1b12907677d9e3666e9e600dfc0885c46cad913356bfe7031.mp3",
+    "sha256": "871c6f2f0de8c4099dcaae7ec04684c418649cd7f96220e85089d712f556e307",
+    "size": 92304,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d15e58d5ffff123cb87347270f20dcf3ec4953b794023669d473dd1580fefa44.mp3",
+    "sha256": "18469823a2d0ac06551b2c8e4cb13e4ccaef9d2ad48b38752d6a36710a1b6d5e",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d1e9e2f4c7a761f758ef13a48f75681694550e7f8d3a8d01763750f9964c6f80.mp3",
+    "sha256": "14328e94ceeb928349295ae781a6bc2f0452f7e2bbb73b47351b1bc38b9105ae",
+    "size": 62208,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d3b30ff15363dc71fae2534b8fb77fba2660fae9a0bb5249c715efd09bbb7ad2.mp3",
+    "sha256": "6e4af5afce86268173ffd84979e7aaf9db585f3e9546857f03d49c4ca78dff63",
+    "size": 22464,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d5844ba3bdf0e86185c43523751f6a20529a87e1c26292b62f8f29a74b97c7dc.mp3",
+    "sha256": "f09f626fcb5f84387b2d14e5438a9c144431d93a2346849f7bd95892f5dad6b9",
+    "size": 241920,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d6e58a6ba959f92312f85509425aed6346ad85dc371d2548ab6ed4ed3b31ed5e.mp3",
+    "sha256": "65368e3a08efb28776ba6a00d57a180cd10b683dce1f0dd7b2f8cd809621e457",
+    "size": 152928,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d7747a9f1a09717fa7530fea4a63e60d7beac371f32bd123184b32ef110ceb1d.mp3",
+    "sha256": "d81a78ede1aa4c95eceff69b0f82cd953ab5129b6f6e26d4393fdc61e37fba05",
+    "size": 14256,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d92d67211df11f26c9776e5533ade80d8ccf29b6aaacf8111f622b0bac7f355b.mp3",
+    "sha256": "60cdacc4014183f199b083ab9d968efb3dc9fe318417acdcaee636f1a0308652",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/d9996f265c8c1d87b1e0be5a4f22bf020bd17678e58ec6deb71043cb14654702.mp3",
+    "sha256": "a009d1e2040a288eb80b3cbb2e3b19c90895c8e592d38edaec8864096ac4f93a",
+    "size": 74592,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/dc40a5185f4cdce37e9fbefab38b4fa299665932822db6349a4b60240a7fd2c7.mp3",
+    "sha256": "fefc97f18aeff6a15c3f8a146778d5c18e0fce174204c71c958e40dfe7cc88cb",
+    "size": 13104,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/de21c0355e571e53b2a30ea45906fc3dd2620483f8fa42c44c5325c696ad7fd8.mp3",
+    "sha256": "6d5520a233bbcd454a54a7abcc8bc034a617a28519bbaa68c89b03a9d6ae468d",
+    "size": 39312,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/df9948573533931b30b782a600e5a3ad5b9283a2db6871b09e26f88851d43c0f.mp3",
+    "sha256": "932d2035da6895d27a02a75657fbe2d7224ed4397e13a3c457eba6a7398d86b4",
+    "size": 104688,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/e428122b1f5f48a595efbdff503475aefd6c6549416b384e88fa25be422cfb03.mp3",
+    "sha256": "97a2081f024cac35926b00a11aec5a744e517ceef16b473a24f313e996fc21b6",
+    "size": 161424,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/e67b6c1da9e6115b290406716781441ae6726ae0c96d7380135454074428b77d.mp3",
+    "sha256": "055ddeb1fe477a0ebffe0499d4dde8c3ec65f7cbd047b6ca7c2cd2030e08ee03",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/e6c94cb222870d3b4246dac0a178bbeeaccfd61f5e4629b1c79b26fb52c78bd7.mp3",
+    "sha256": "11ce4e57d6ddb73b7cc581d383f167e059744108ad6186f3060b3f81a5552b91",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/e962c04c7f3890c7e18c85829b784676289ace22be47bad941f018dd55fb4c29.mp3",
+    "sha256": "921fd737889484d8178b1bc4631a20590712ceea1d1b2ed1313f9af235e0ec7c",
+    "size": 17280,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/eba2ff7f94f22c71e54ccccfce6d942f6d17e4396cf0e1d2e1ff286fe15a9cb8.mp3",
+    "sha256": "34c5c34dbb2643459181cffb050865aa079c445dd6aa04dd2edb29a1571fa018",
+    "size": 139392,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/ece9232b9d3f27755510e8d9e9d36fa7bcb6bf11b50e5a3da167072376c39a2c.mp3",
+    "sha256": "e3a98ed659049e9a69450d312738fe74e94f56712ebfe30e1c4a476fdefd8e70",
+    "size": 21168,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/ee8dfdbf2b5d715d100fa6066fc7bcf0174bad0e9a9e7d5dde2a98baea458da0.mp3",
+    "sha256": "e01b42840ef8c36980ba7670bf21262a2ac4383b6f47d16d283677c14ffd303a",
+    "size": 80784,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f006e4212c402513a741ad8ef7cf787c0fa843226ed973b25244331f6b4062de.mp3",
+    "sha256": "f5e4144a9ee13111816ed48c0333c42bcfe288be638356096d17d106c8864f8d",
+    "size": 78336,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f01c653a2ae470cbfc1ed4558f65c9804ce974a208247962f0a4eb97f1e018b4.mp3",
+    "sha256": "f95ec204fc49dc0b70bcb52d7cf0647f597d1f8029390ba5c1ea6d188f2dd09f",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f2e4e454bf349b87f08a07e747cb7f2c254d399411d6fd8956b093e5aeae32e7.mp3",
+    "sha256": "10ab0455674ff9080b6bf656cef676c474f3623b1a1d29a7f5fa699fd666c563",
+    "size": 56592,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f49874487a6644421448c36fd280ca010f501c4b92fb510ee7face2a073fcb38.mp3",
+    "sha256": "d13fde9f2937cefacd22d12c6f5dcbd891c49ac6948799fdd4961a53a926fc8d",
+    "size": 26352,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f49c76a6a80bdd1c6ac5b629d4187b35431013693f150fcb888d6ec784ab4167.mp3",
+    "sha256": "6139853efdd08bc827b55cbbc8847a63cd302a14074b25c640c87b0270d176f4",
+    "size": 21024,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f78c2ba6b6ff83a2de7eab57402eb663bf497a6e28d22586a80bb121948f187b.mp3",
+    "sha256": "84f68a1df83aa8c12dac5bbd07ce3dc0838cfe3846efe5221a055fb9d459cd7f",
+    "size": 97920,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f870a621f7488aa716811ce5c5e19fc24064790d875566dbc9d96a0d56ebcb3c.mp3",
+    "sha256": "a666cc5a4c11e5a644ace962cf5ac7ce8f79e460d8ca8dcf0ee08c1397ece8ab",
+    "size": 13536,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f8c5f21c7a69a67dda45204c1bc99e5851c690db02ed583e05d3564ea576b254.mp3",
+    "sha256": "2d8f254a7a144b7f38283aefea5b0c127a7386e96af34fa84b74796f9a212895",
+    "size": 13248,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/f9303f86ca03779f1316562d9c3476c440027379a4ed65d0426817a233bf638b.mp3",
+    "sha256": "87d2221c18b2e03d984bed83c1802e4d7be7d320092650b56188ba1ff2d3ac9b",
+    "size": 15984,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/faa857d09d1055a6480495086537c4903b5412145afab438cf39d1400b8ebbfe.mp3",
+    "sha256": "e31ddf9fd35eafb81229b74689afd41d0f5dbc39e94e28ac29c26b7b74ec79ff",
+    "size": 15984,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/fb79909c1f69f83ecd137b451d8a76483db35e81d1f89961eb1ea0a1457d73f1.mp3",
+    "sha256": "02f733095f41669fa3693f4a44e9621bd4342ff4d5403b7ca1526019ad0f9a91",
+    "size": 11232,
+    "media_type": "audio/mpeg"
+  },
+  {
+    "namespace": "projects/the-third-ingredient",
+    "path": "l10n/en-US/assets/audio/role-cache/en-US/fdd7652aad61b249edcb951be4a76d4aed3382a7981be0c06394dd4e4d52cbb2.mp3",
+    "sha256": "cc9ba095b97f39bf3dc0d868f6b979614f16dfb1c84e2a01a6097ee484ccdaaf",
+    "size": 19584,
+    "media_type": "audio/mpeg"
+  }
+]

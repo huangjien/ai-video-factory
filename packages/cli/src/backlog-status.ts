@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { Command } from "commander";
+import { canonicalLanguage } from "@video/draft";
 import { findRepoRoot } from "./learn-command.js";
 import { slugifyProjectName } from "./project-path.js";
 import {
@@ -35,55 +36,90 @@ interface EntryProgress {
   entry: BacklogEntry;
   /** Stage checklist for produced/in-flight ideas. */
   stages: { label: string; done: boolean }[];
+  youtube: string[];
   /** The next command to run to move this entry forward. */
   next: string;
 }
 
+function readYouTubeReceipt(dir: string, ...segments: string[]) {
+  const file = path.join(dir, "youtube", ...segments, "upload.json");
+  try {
+    const receipt = JSON.parse(readFileSync(file, "utf8")) as {
+      videoId?: string;
+      locale?: string;
+      privacy?: string;
+    };
+    return receipt?.videoId ? receipt : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
   const slug = entry.project ?? slugifyProjectName(entry.topic);
-  const zhRoot = path.join(repoRoot, "projects", slug);
-  const zhMp4 = path.join(zhRoot, "output", "final-mixed.mp4");
-  const enRoot = path.join(zhRoot, "l10n", "en-US");
-  const enMp4 = path.join(enRoot, "output", "final-mixed.mp4");
-  const enArticle = path.join(enRoot, "article.md");
-  const bvid = path.join(zhRoot, "bilibili", "bvid.txt");
-  const enBvid = path.join(enRoot, "bilibili", "bvid.txt");
-
-  const draftZh =
-    entry.status === "drafted" || existsSync(path.join(zhRoot, "article.md"));
-  const makeZh = existsSync(zhMp4);
-  const translate = existsSync(enArticle);
-  const makeEn = existsSync(enMp4);
-  const published = existsSync(bvid);
-  const publishedEn = existsSync(enBvid);
-
+  const root = path.join(repoRoot, "projects", slug);
+  const article = path.join(root, "article.md");
+  const sourceLanguage = existsSync(article)
+    ? canonicalLanguage(readFileSync(article, "utf8"))
+    : (readYouTubeReceipt(root)?.locale ?? entry.lang);
+  const source = /^en(?:-|$)/i.test(sourceLanguage ?? "") ? "en" : "zh";
+  const target = source === "en" ? "zh" : "en";
+  const targetLang = target === "en" ? "en-US" : "zh-CN";
+  const localized = path.join(root, "l10n", targetLang);
+  const roots = { [source]: root, [target]: localized };
+  const rendered = (dir: string) =>
+    existsSync(path.join(dir, "output", "final-mixed.mp4"));
+  const makeSource = rendered(root);
+  const makeTarget = rendered(localized);
+  const translate =
+    makeTarget || existsSync(path.join(localized, "article.md"));
+  const published = (dir: string) =>
+    existsSync(path.join(dir, "bilibili", "bvid.txt"));
+  const publishedZh = published(roots["zh"]!);
+  const publishedEn = published(roots["en"]!);
+  const features = {
+    zh: readYouTubeReceipt(roots["zh"]!),
+    en: readYouTubeReceipt(roots["en"]!),
+  };
+  const youtube = (["zh", "en"] as const).flatMap((lang) =>
+    (
+      [
+        ["youtube", features[lang]],
+        ["shorts", readYouTubeReceipt(roots[lang]!, "short")],
+      ] as const
+    ).flatMap(([kind, receipt]) =>
+      receipt ? [`${kind}-${lang} ${receipt.privacy ?? "uploaded"}`] : [],
+    ),
+  );
   const stages = [
-    { label: "draft-zh", done: draftZh },
-    { label: "make-zh", done: makeZh },
-    { label: "translate-en", done: translate },
-    { label: "make-en", done: makeEn },
-    { label: "publish-zh", done: published },
+    {
+      label: `draft-${source}`,
+      done: entry.status === "drafted" || existsSync(article),
+    },
+    { label: `make-${source}`, done: makeSource },
+    { label: `translate-${target}`, done: translate },
+    { label: `make-${target}`, done: makeTarget },
+    { label: "publish-zh", done: publishedZh },
     { label: "publish-en", done: publishedEn },
   ];
 
-  // An episode is one pair of films: a zh publish does not close it
-  // while the English half is missing (2026-11-28: the zh publish short-
-  // circuited the list and the status called a half-built episode done).
-  let next: string;
-  if (published && publishedEn) {
-    next = "done — nothing to continue";
-  } else if (!makeZh) {
+  let next = "done — nothing to continue";
+  if (!makeSource) {
     next = `video make ${slug}`;
   } else if (!translate) {
-    next = `video translate ${slug} en-US`;
-  } else if (!makeEn) {
-    next = `video make ${slug} --lang en-US`;
-  } else if (!published) {
-    next = `upload by hand (bilibili: python3 scripts/bilibili-upload.py ${slug}; zhihu: 创作中心)`;
-  } else {
-    next = `upload the English edition by hand (bilibili --standalone, then YouTube --upload)`;
+    next = `video translate ${slug} ${targetLang}`;
+  } else if (!makeTarget) {
+    next = `video make ${slug} --lang ${targetLang}`;
+  } else if (!publishedZh) {
+    next = features.zh
+      ? "upload the Chinese edition to Bilibili"
+      : `upload by hand (bilibili: python3 scripts/bilibili-upload.py ${slug}; zhihu: 创作中心)`;
+  } else if (!publishedEn) {
+    next = features.en
+      ? "upload the English edition to Bilibili"
+      : "upload the English edition by hand (bilibili --standalone, then YouTube --upload)";
   }
-  return { entry, stages, next };
+  return { entry, stages, youtube, next };
 }
 
 interface AutoRecord {
@@ -208,6 +244,9 @@ export async function runBacklogStatus(
       .map((s) => `${s.label} ${s.done ? "✓" : "✗"}`)
       .join("  ");
     console.log(`⏳ in progress: ${progress.entry.id}  ${marks}`);
+    if (progress.youtube.length > 0) {
+      console.log(`   upload receipts: ${progress.youtube.join("  ")}`);
+    }
     console.log(`   → continue: ${progress.next}`);
     inProgressCount++;
   }

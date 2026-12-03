@@ -95,8 +95,8 @@ export const IMAGE_PROMPT_REVISION = "13";
  *  This is not a cosmetic cleanup: without it the reasoning — not the
  *  scene — occupied the whole character budget, so the image model
  *  received truncated meta-commentary instead of the visual description.
- *  Every brief written by the pre-v2 path was affected. */
-function extractBrief(content: string): string {
+ * Every brief written by the pre-v2 path was affected. */
+export function extractBrief(content: string): string {
   let out = content;
   // Unterminated reasoning first: a budget-truncated response can leave a
   // `<think>` with no closing tag, in which case everything after it is
@@ -278,6 +278,15 @@ export async function expandSceneBrief(
     MAX_PROMPT_CHARS - suffix.length - 1,
   );
   const brief = extractBrief(res.content).slice(0, briefBudget);
+  if (brief.trim() === "") {
+    // The model answered with nothing usable — a truncated reasoning
+    // reply leaves only the throwaway behind. An empty brief is not a
+    // prompt: the image model would invent the scene from the style
+    // contract alone (2026-12-02: four of fifteen O. Henry scenes came
+    // back as invented parks). Refuse it, so the caller falls back to the
+    // raw visual line instead of paying for a picture of nothing.
+    throw new Error("image brief expansion returned no brief");
+  }
   return {
     prompt: `${brief}\n${suffix}`,
     providerName: provider.name,
@@ -358,11 +367,18 @@ export async function expandScenePrompt(
       const raw = await readFile(cachePath, "utf8");
       const parsed = JSON.parse(raw) as { prompt?: string; model?: string };
       if (typeof parsed.prompt === "string" && parsed.prompt.length > 0) {
-        return {
-          prompt: parsed.prompt,
-          model: typeof parsed.model === "string" ? parsed.model : "unknown",
-          cacheHit: true,
-        };
+        // A cached prompt that carries no brief is a failed expansion
+        // that got written down; serving it would hand the image model
+        // the style contract alone. Treat it as a miss and expand again.
+        const hasBrief =
+          parsed.prompt.trim() !== stylePromptSuffix(style).trim();
+        if (hasBrief) {
+          return {
+            prompt: parsed.prompt,
+            model: typeof parsed.model === "string" ? parsed.model : "unknown",
+            cacheHit: true,
+          };
+        }
       }
     } catch {
       // fall through to re-expansion

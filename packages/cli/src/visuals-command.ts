@@ -13,7 +13,10 @@ import {
   type ImageSourcesMode,
 } from "@video/make";
 import { buildContactSheet } from "@video/media-generators";
+import { MiniMaxProvider } from "@video/llm";
+import { MiniMaxH3VideoProvider } from "@video/media-generators";
 import { parseArticleWithRecovery } from "@video/draft";
+import { generateSceneClips } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
 
 /**
@@ -35,6 +38,10 @@ export interface VisualsOptions {
   rejectScene?: number;
   reason?: string;
   cols?: number;
+  /** Generate per-scene AI clips (multi-beat, H3 flagship) after images. */
+  clipBeats?: boolean;
+  /** Restrict clip generation to these 1-based scene numbers. */
+  clipScenes?: number[];
   /** Contact-sheet runner override (tests inject a fail-fast bin). */
   pythonBin?: string;
 }
@@ -95,6 +102,26 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
     for (const o of outputs) console.log(`  · ${o}`);
   } else {
     console.log("▷ generate-visuals skipped (--fake / provider none)");
+  }
+
+  // Multi-beat AI clips (H3 flagship, keyframe as character reference).
+  // Spend-heavy: opt-in via --clip-beats, subset via --clip-scenes.
+  if (opts.clipBeats && provider !== "none") {
+    console.log("▷ generate-scene-clips (minimax-h3-video, multi-beat)");
+    const beatProvider = new MiniMaxProvider();
+    const clipProvider = new MiniMaxH3VideoProvider();
+    const clipLines = await generateSceneClips({
+      projectRoot,
+      article,
+      beatProvider,
+      videoProvider: clipProvider,
+      ...(opts.clipScenes !== undefined ? { onlyScenes: opts.clipScenes } : {}),
+      ...(article.frontmatter.image_style !== undefined
+        ? { imageStyle: article.frontmatter.image_style }
+        : {}),
+      onLog: (line) => console.error(`  ⏳ ${line}`),
+    });
+    for (const line of clipLines) console.log(`  · ${line}`);
   }
 
   // Contact sheet over whatever images exist now.
@@ -181,6 +208,14 @@ export function registerVisuals(program: Command): void {
       "--image-sources <mode>",
       "historical-picture retrieval: on (default) | off",
     )
+    .option(
+      "--clip-beats",
+      "after images, generate per-scene AI clips (multi-beat, MiniMax-H3, spends MINIMAX_VIDEO_API_KEY balance)",
+    )
+    .option(
+      "--clip-scenes <n,n>",
+      "restrict --clip-beats to these scene numbers, 1-based (e.g. 1,12)",
+    )
     .option("--fake", "skip generation (contact sheet over existing images)")
     .option(
       "--reject <scene>",
@@ -208,12 +243,20 @@ export function registerVisuals(program: Command): void {
             "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
           fake?: boolean;
           imageSources?: string;
+          clipBeats?: boolean;
+          clipScenes?: string;
           reject?: number;
           reason?: string;
           cols?: number;
         },
       ) => {
         const sources = parseImageSourcesMode(opts.imageSources);
+        const clipScenes = opts.clipScenes
+          ? opts.clipScenes
+              .split(",")
+              .map((v) => parseInt(v.trim(), 10))
+              .filter((n) => Number.isInteger(n) && n >= 1)
+          : undefined;
         process.exitCode = await runVisualsCli({
           project,
           ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
@@ -222,6 +265,12 @@ export function registerVisuals(program: Command): void {
             : {}),
           ...(opts.fake !== undefined ? { fake: opts.fake } : {}),
           ...(sources !== undefined ? { sources } : {}),
+          ...(opts.clipBeats !== undefined
+            ? { clipBeats: opts.clipBeats }
+            : {}),
+          ...(clipScenes !== undefined && clipScenes.length > 0
+            ? { clipScenes }
+            : {}),
           ...(opts.reject !== undefined ? { rejectScene: opts.reject } : {}),
           ...(opts.reason !== undefined ? { reason: opts.reason } : {}),
           ...(opts.cols !== undefined ? { cols: opts.cols } : {}),

@@ -177,6 +177,29 @@ clips play muted. Project approval gates apply as usual. Local renders accept
 supplied clips without sidecars. Standalone validation still checks footage
 provenance.
 
+#### AI-generated clips: the per-scene clip prompts
+
+Every scene that gets a generated keyframe also gets an image-to-video brief
+at `assets/images/scene_N.clip.prompt.txt` (written by `video visuals`
+alongside the `scene_N.prompt.txt` still sidecar). The brief is an LLM
+expansion (`prompts/draft-clip-prompt.md`) anchored to the finished frame's
+own prompt and the scene's planned length, cached under
+`assets/images/.clip-prompt-cache/` — a regenerated keyframe invalidates the
+clip prompt written against it. Each brief is six labelled lines: subject
+(worded as the frame names it), a timed action timeline that fills the clip
+length, scene & light continuity, one camera move, the film's style, and a
+negative line. The action timeline targets ONE ~5s clip (the usual
+image-to-video tier — a 16-44s scene is covered by several clips of the
+same brief, not one long timeline). Feed the brief plus
+`assets/images/scene_N.jpg` (the first
+frame) to your image-to-video tool, name the result
+`assets/ai-video/scene_N.mp4`, and `video make-footage` picks it up. When the
+expansion provider fails, the sidecar falls back to a deterministic
+assembly (raw visual + hold-the-pose timeline + negative line) and the run
+log says so; scenes with a public-domain clip on disk or a borrowed archive
+frame get no clip prompt.
+
+
 #### Resolving the project argument
 
 Every verb that takes a project argument resolves it the same forgiving way,
@@ -668,7 +691,7 @@ Publishing metadata is not part of `video make`; invoke it separately.
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `video youtube <project>`   | The YouTube package: title, description, chapters VTT, thumbnail prompt, Shorts hook                                                                                      |
 | `video thumbnail <project>` | A 1280×720 thumbnail — mock by default, real AI with `--provider minimax` or `--provider minimax-h3 --reference <img>` (H3 edit mode: re-renders the reference's subject) |
-| `video shorts <project>`    | A vertical 9:16 clip from `final-mixed.mp4`; portrait masters stay intact, landscape masters use a blurred inset so the full frame remains visible; `--upload` publishes the clip to YouTube as a private Short |
+| `video shorts <project>`    | A vertical 9:16 clip from `final-mixed.mp4`; portrait masters stay intact, landscape masters use a blurred inset so the full frame remains visible; `--provider minimax\|minimax-h3\|minimax-h3-lite` generates an AI clip from the thumbnail + shorts hook (H3 flagship is the model that held the film style in the 2026-12-03 probes); `--upload` publishes the clip to YouTube as a private Short |
 | `video bilibili <project>`  | The Bilibili package: title, 简介, tags, suggested 分区, cover brief, and a manual upload checklist                                                                       |
 | `video douyin <project>`    | The 抖音 package: title, 文案, 话题, cover brief, a vertical 9:16 cut of the film, and a manual upload checklist; `--upload` publishes through the official API |
 

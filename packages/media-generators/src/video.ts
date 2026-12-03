@@ -4,11 +4,43 @@ export interface VideoRequest {
   height: number;
   durationSec: number;
   /**
-   * Required by image-to-video providers (e.g. MiniMax Hailuo).
+   * First frame for image-to-video providers (e.g. MiniMax Hailuo).
    * Either a public URL or a `data:image/...;base64,...` Data URL.
    * Providers that don't need a first frame can ignore this field.
+   *
+   * 2026-12-03 EXPERIMENT (projects/欧-亨利-女巫的面包, 15 probes) — the
+   * model decides, and even then the TEXT decides, not the image:
+   *   - /v1/video_generation `MiniMax-Hailuo-2.3`: IGNORES
+   *     `first_frame_image` for data: AND public https URLs (a watercolor
+   *     still came back photoreal; Homer's painting came back photoreal).
+   *   - /v2 `MiniMax-H3-Lite`: weak conditioning AND weak style adherence
+   *     (invented cartoon worlds, 1/6 clips matched).
+   *   - /v2 `MiniMax-H3` (flagship): strong TEXT adherence — the scene
+   *     brief alone (no image) produced a faithful watercolor clip;
+   *     `first_frame_image` added nothing measurable. This is what the
+   *     纪念品/by-courier clips used (scene-ai-video/1 sidecars, provider
+   *     `minimax-h3-video`): their target style was live-action, aligned
+   *     with the model's video prior, which is why they stayed clean.
+   * Working recipe (verified): `MiniMaxH3LiteVideoProvider` with
+   * `defaultModel: "MiniMax-H3"`, prompt = the 6-line scene brief
+   * VERBATIM (its Subject/Style lines are the identity/style contract) +
+   * one beat motion per clip, ≤9s segments (long segments decay toward
+   * photoreal), one keyframe-anchored beat per scene segment for
+   * continuity. Known limit: cross-clip character identity is
+   * text-described, so faces vary somewhat between generations.
    */
   firstFrameImageUrl?: string | undefined;
+  /**
+   * Character/set reference for H3's `reference_image` content role —
+   * the model's designed character-consistency mechanism. 2026-12-03:
+   * with the scene keyframe as reference, the H3 flagship transferred
+   * the keyframe's character designs (faces, costumes, props) into the
+   * clip — which `firstFrameImageUrl` never did on any MiniMax endpoint.
+   * Pair with an identity lock in the prompt ("Keep the exact characters
+   * from the reference image: …"). H3 only; the ratio must be concrete
+   * when there is no first frame.
+   */
+  referenceImageUrl?: string | undefined;
 }
 
 export interface VideoResult {

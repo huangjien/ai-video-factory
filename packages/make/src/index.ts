@@ -17,13 +17,20 @@ import {
   parseArticleWithRecovery,
   articleToStoryboardYaml,
   expandScenePrompt,
+  expandSceneClipPrompt,
+  fallbackClipPrompt,
   resolveImageStyle,
   stylePromptSuffix,
   characterRootFor,
   IMAGE_PROMPT_REVISION,
   type ParsedArticle,
 } from "@video/draft";
-import { MiniMaxProvider, stripReasoning, withRetry, type Provider } from "@video/llm";
+import {
+  MiniMaxProvider,
+  stripReasoning,
+  withRetry,
+  type Provider,
+} from "@video/llm";
 import {
   applyVoiceCast,
   runVoiceCast,
@@ -491,9 +498,12 @@ export async function runMake(
   }
   if (opts.requireFootage) {
     const { inspectFootage } = await import("@video/video-renderer");
-    const coverage = await inspectFootage(opts.projectRoot, article.scenes.map((_, index) => ({
-      id: `scene-${String(index + 1).padStart(2, "0")}`,
-    })));
+    const coverage = await inspectFootage(
+      opts.projectRoot,
+      article.scenes.map((_, index) => ({
+        id: `scene-${String(index + 1).padStart(2, "0")}`,
+      })),
+    );
     report.steps.push({
       name: "footage-coverage",
       status: coverage.errors.length > 0 ? "fail" : "ran",
@@ -586,7 +596,9 @@ export async function runMake(
     // before the dub.
     // --fake / a mock image provider means an offline run: no model call.
     const voiceCastModel =
-      opts.fake === true || opts.imageProvider === "mock" ? null : new MiniMaxProvider();
+      opts.fake === true || opts.imageProvider === "mock"
+        ? null
+        : new MiniMaxProvider();
     let voiceCast: VoiceCastStageResult | undefined;
     await step("voice-cast", async () => {
       voiceCast = await runVoiceCast({
@@ -613,7 +625,11 @@ export async function runMake(
     const narratorProvider = narration.provider;
     const narratorVoice = narration.voice;
     const decided = voiceCast;
-    if (decided?.decision.mode === "multi" && narratorProvider !== undefined && narratorVoice !== undefined) {
+    if (
+      decided?.decision.mode === "multi" &&
+      narratorProvider !== undefined &&
+      narratorVoice !== undefined
+    ) {
       const segmentDir = await mkdtemp(path.join(tmpdir(), "voice-cast-segs-"));
       try {
         await step("voice-cast-dub", () =>
@@ -945,6 +961,13 @@ const IMAGE_PROVIDER_VALUES = [
   "none",
 ] as const;
 
+/** Target length of ONE image-to-video clip, in seconds — the timeline a
+ *  `scene_N.clip.prompt.txt` brief must fill. Image-to-video models
+ *  generate ~5s clips (MiniMax Hailuo: 6s@1080P, 10s@768P); a 16-44s scene
+ *  is covered by several clips of the same brief, not by one long timeline.
+ *  Kept in step with the shorts path's default (`video shorts` → 5s). */
+const CLIP_TARGET_SECONDS = 5;
+
 /** Type guard — `article.md` is human-edited, so a frontmatter
  *  `image_provider:` may hold anything. Narrows without a cast. */
 function isKnownImageProvider(
@@ -1159,6 +1182,49 @@ export async function generateSceneVisuals(
   });
   outputs.push(...video.notes);
   const videoScenes = new Set(video.videoScenes);
+
+  // Image-to-video briefs (scene_N.clip.prompt.txt): the clip prompt is
+  // anchored to the finished frame's own prompt and the scene's planned
+  // length, cached on a content hash. Written for both a cached frame and
+  // a freshly generated one; a failure degrades to a deterministic
+  // assembly and never fails the scene's image.
+  const writeClipPrompt = async (
+    i: number,
+    scene: (typeof article.scenes)[number],
+    framePrompt: string,
+    lines: string[],
+  ): Promise<void> => {
+    if (expansionProvider === null) return;
+    // The brief's timeline targets ONE image-to-video clip, not the whole
+    // scene: models generate ~5s (Hailuo 6s@1080P, 10s@768P) while scenes
+    // run 16-44s. One gesture per clip; a longer scene is covered by
+    // several generations of the same brief.
+    const durationSec = CLIP_TARGET_SECONDS;
+    try {
+      const clip = await expandSceneClipPrompt(
+        scene,
+        expansionProvider,
+        projectRoot,
+        i + 1,
+        { durationSec, framePrompt },
+      );
+      lines.push(
+        `assets/images/scene_${i + 1}.clip.prompt.txt (LLM-expanded${clip.cacheHit ? ", cached" : ""}, style=${imageStyle})`,
+      );
+    } catch (err) {
+      const fallback = fallbackClipPrompt(scene.visual ?? "", durationSec);
+      await writeFile(
+        path.join(imageDir, `scene_${i + 1}.clip.prompt.txt`),
+        fallback,
+        "utf8",
+      );
+      lines.push(
+        `scene_${i + 1}: clip prompt expansion failed — ${(err as Error).message.slice(0, 60)}`,
+      );
+      lines.push(`assets/images/scene_${i + 1}.clip.prompt.txt (raw fallback)`);
+    }
+  };
+
   // Historical pictures: one plan for the whole article, then a retrieval
   // for the scenes the plan marked historical. Both steps are allowed to
   // fail — a picture archive being down must not fail a render.
@@ -1277,6 +1343,15 @@ export async function generateSceneVisuals(
         bakeDigestFor(i + 1, bakeManifest) === "";
       if (sidecar?.cacheKey === cacheKey || adoptable) {
         if (sidecar === null) writeImageCacheSidecar(imagePath, cacheKey);
+        // The frame is final here too — the clip prompt anchors to the
+        // cached sidecar so a fully cached film still gets its footage
+        // briefs (and a first rollout backfills them without re-spending
+        // on images).
+        const promptSidecar = path.join(imageDir, `scene_${i + 1}.prompt.txt`);
+        const framePrompt = existsSync(promptSidecar)
+          ? readFileSync(promptSidecar, "utf8")
+          : `${visual}\n${stylePromptSuffix(imageStyle)}`;
+        await writeClipPrompt(i, scene, framePrompt, lines);
         return { lines, generated: imagePath };
       }
       if (cast === null) await rm(imagePath, { force: true });
@@ -1414,6 +1489,11 @@ export async function generateSceneVisuals(
       lines.push(sourceLogLine(i + 1, borrowed.record));
       return { lines, generated: imagePath };
     }
+
+    // The image prompt is final here (expansion + cast anchors) — write the
+    // clip prompt against it before the image is generated. Direct-borrow
+    // frames returned above: the archive's picture is not ours to animate.
+    await writeClipPrompt(i, scene, promptForImage, lines);
 
     try {
       const referenceImages = isMock
@@ -1853,7 +1933,10 @@ async function runTts(
   projectRoot: string,
   article: ParsedArticle,
   audioConfig: AudioConfigShape,
-  opts: { fake?: boolean; narration?: { provider?: TTSProvider; voice?: string } },
+  opts: {
+    fake?: boolean;
+    narration?: { provider?: TTSProvider; voice?: string };
+  },
   convertMp3: (
     mp3Bytes: Uint8Array,
     minDurationSec: number,
@@ -2527,6 +2610,7 @@ async function collectOutputs(projectRoot: string): Promise<string[]> {
 }
 
 export { MockAudioAssetProvider };
+export { generateSceneClips, type SceneClipsOptions } from "./clip-beats.js";
 
 /** The chat call the voice-cast stage makes, bound to make's own
  *  expansion provider. */
@@ -2534,7 +2618,10 @@ function voiceCastChat(provider: Provider): VoiceCastChat {
   // No hidden reasoning: the answer is a small JSON object, and thinking
   // only adds minutes (the judge measured the same trade-off).
   return async (messages) =>
-    stripReasoning((await provider.chat({ messages, temperature: 0, thinking: "disabled" })).content);
+    stripReasoning(
+      (await provider.chat({ messages, temperature: 0, thinking: "disabled" }))
+        .content,
+    );
 }
 
 /** One segment → one MP3 on disk. The narrator keeps its own provider;
@@ -2549,7 +2636,8 @@ function voiceCastSynthesizer(
   return async (segment, voice) => {
     let provider: TTSProvider = narrator;
     if (voice.rate !== undefined) {
-      provider = edge.get(voice.rate) ?? new EdgeTTSProvider({ rate: voice.rate });
+      provider =
+        edge.get(voice.rate) ?? new EdgeTTSProvider({ rate: voice.rate });
       edge.set(voice.rate, provider);
     }
     // Edge now and then answers a perfectly good request with no audio
@@ -2557,7 +2645,11 @@ function voiceCastSynthesizer(
     let result: TTSResult | undefined;
     for (let attempt = 1; attempt <= 3; attempt += 1) {
       try {
-        result = await provider.synthesize({ text: segment.text, voice: voice.voice, language });
+        result = await provider.synthesize({
+          text: segment.text,
+          voice: voice.voice,
+          language,
+        });
         break;
       } catch (error) {
         if (attempt === 3) throw error;

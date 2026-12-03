@@ -185,13 +185,28 @@ function resolveDistEntry(opts: BacklogScheduleOptions): string | null {
   return existsSync(fallback) ? fallback : null;
 }
 
+/** Prefer package-manager links that survive a Node upgrade. */
+export function launchdNode(
+  executable = process.execPath,
+  supportsCli = (candidate: string): boolean => {
+    const result = spawnSync(candidate, ["--version"], { encoding: "utf8" });
+    const major = /^v(\d+)\./.exec(result.stdout ?? "")?.[1];
+    return result.status === 0 && major !== undefined && Number(major) >= 22;
+  },
+): string {
+  return (
+    ["/opt/homebrew/bin/node", "/usr/local/bin/node"].find(supportsCli) ??
+    executable
+  );
+}
+
 /** The PATH launchd children get: node's own dir plus the usual Homebrew
  *  / system dirs — make spawns ffmpeg and Remotion from those. When a
  *  python with Pillow exists (text-overlay needs PIL+yaml), its directory
  *  joins too — measured 2026-11-19: without it text-overlay silently
  *  skipped and the film lost its key-info banners. */
-function launchdEnvPath(): string {
-  const nodeDir = path.dirname(process.execPath);
+function launchdEnvPath(command: string): string {
+  const nodeDir = path.dirname(command);
   const segments = [
     nodeDir,
     "/opt/homebrew/bin",
@@ -362,11 +377,12 @@ async function doInstall(opts: BacklogScheduleOptions): Promise<number> {
     readSecretsEnv(opts.secretsFile ?? SECRETS_ENV_FILE),
   );
   const embedded = Object.keys(env);
+  const command = opts.command ?? launchdNode();
   const content = plistContentFor(kind, {
-    command: opts.command ?? process.execPath,
+    command,
     args: [dist, "backlog", kind],
     workingDir: findRepoRoot(opts.cwd ?? process.cwd()),
-    envPath: launchdEnvPath(),
+    envPath: launchdEnvPath(command),
     logPath: defaultLogPath(opts),
     env,
   });

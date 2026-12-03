@@ -15,6 +15,7 @@ import { resolveYouTubeCredentials } from "./youtube-command.js";
 import { shortsDescription } from "./shorts-description.js";
 import {
   MiniMaxH3LiteVideoProvider,
+  MiniMaxH3VideoProvider,
   MiniMaxVideoProvider,
   MockVideoProvider,
   type VideoProvider,
@@ -28,7 +29,8 @@ export interface ShortsOptions {
   cwd?: string | undefined;
   durationSec?: number;
   startSec?: number;
-  providerName?: "mock" | "minimax" | "minimax-h3-lite" | undefined;
+  providerName?:
+    "mock" | "minimax" | "minimax-h3" | "minimax-h3-lite" | undefined;
   /** Upload the extracted clip to YouTube as a Short (private). */
   upload?: boolean | undefined;
 }
@@ -267,14 +269,20 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
   //   - minimax        → MINIMAX_API_KEY (the M Plan subscription key)
   //   - minimax-h3-lite→ MINIMAX_VIDEO_API_KEY (the pay-as-you-go key; the
   //                       only credential that may spend the balance)
+  //   - minimax-h3     → MINIMAX_VIDEO_API_KEY too — the flagship /v2
+  //                       model; the only MiniMax model whose clips held
+  //                       the film style (2026-12-03 probe matrix, see
+  //                       VideoRequest).
   //   - youtube/thumbnail.{png|jpg} produced by `video thumbnail`
   //   - youtube/shorts-hook.txt produced by `video youtube`
   const provider: VideoProvider =
     opts.providerName === "minimax"
       ? new MiniMaxVideoProvider()
-      : opts.providerName === "minimax-h3-lite"
-        ? new MiniMaxH3LiteVideoProvider()
-        : new MockVideoProvider();
+      : opts.providerName === "minimax-h3"
+        ? new MiniMaxH3VideoProvider()
+        : opts.providerName === "minimax-h3-lite"
+          ? new MiniMaxH3LiteVideoProvider()
+          : new MockVideoProvider();
 
   let result: VideoResult;
   let runRecord: {
@@ -286,6 +294,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
 
   if (
     provider.name === "minimax-video" ||
+    provider.name === "minimax-h3-video" ||
     provider.name === "minimax-h3-lite-video"
   ) {
     const thumb = readThumbnail(projectRoot);
@@ -329,9 +338,11 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
       provider: provider.name,
       model: defaultModel(
         "video",
-        provider.name === "minimax-h3-lite-video"
-          ? "minimax-h3-lite"
-          : "minimax",
+        provider.name === "minimax-h3-video"
+          ? "minimax-h3"
+          : provider.name === "minimax-h3-lite-video"
+            ? "minimax-h3-lite"
+            : "minimax",
       ),
       input_files: [
         "youtube/thumbnail." + thumb.contentType.split("/")[1],
@@ -470,7 +481,7 @@ export function registerShorts(program: Command): void {
     )
     .option(
       "--provider <name>",
-      "video provider: mock|minimax|minimax-h3-lite (default mock — minimax needs MINIMAX_API_KEY, minimax-h3-lite needs MINIMAX_VIDEO_API_KEY and is the only path that spends the account balance)",
+      "video provider: mock|minimax|minimax-h3|minimax-h3-lite (default mock — minimax needs MINIMAX_API_KEY, minimax-h3/minimax-h3-lite need MINIMAX_VIDEO_API_KEY and are the only paths that spend the account balance; minimax-h3 is the flagship whose clips held the film style in the 2026-12-03 probes)",
     )
     .option(
       "--upload",
@@ -483,7 +494,7 @@ export function registerShorts(program: Command): void {
           cwd?: string;
           duration?: number;
           start?: number;
-          provider?: "mock" | "minimax" | "minimax-h3-lite";
+          provider?: "mock" | "minimax" | "minimax-h3" | "minimax-h3-lite";
           upload?: boolean;
         },
       ) => {

@@ -44,3 +44,38 @@
 
 三张参考图都还是 candidate（待人工批准）✓。
 
+
+## 欧·亨利《女巫的面包》 · 1902 年纽约
+
+本集角色来自 O. Henry 的 [Witches' Loaves](https://en.wikisource.org/wiki/Sixes_and_Sevens/Witches%27_Loaves)（收于遗作集 *Sixes and Sevens*, 1911）。全片一个场景：街角的面包店。
+
+| 试镜角色 | 场景与服装 | 素材 ID · 版本 | 结果 |
+| --- | --- | --- | --- |
+| 玛莎·米查姆 | 面包店老板娘，素白围裙、胸前那件蓝点丝质短上衣 | [older_woman_01 · manga/v1](../older_woman_01/refs/manga/v1.jpg) | 复用库里的中年女性 01（干练）✓ 四十岁、有同情心的店主身份靠围裙和盘起的头发读出来 ✓ |
+| 布卢姆伯格 | 建筑制图员，深灰衬衫、褪色马甲、袖口磨破的旧西装 | [bearded_man_01 · manga/v1](../bearded_man_01/refs/manga/v1.jpg) | 新建：圆框眼镜、棕色尖胡须 ✓ 原文 "a brown beard trimmed to a careful point" ✓ v2、v3 的胡须更蓬，v1 最贴原文 ✓ |
+| 年轻同事 | 制图员同事，卷袖衬衫、马甲，叼着烟斗 | [young_man_01 · manga/v1](../young_man_01/refs/manga/v1.jpg) | 复用库里的青年男性 01（细高个）✓ 换装成卷袖衬衫与马甲 ✓ |
+
+三张参考图都还是 candidate（待人工批准）✓。新建的三张图角落都带画师落款印章 —— 与库里已批准的图一致（如 [older_man_01 · manga/v2](../older_man_01/refs/manga/v2.jpg)）✓ 人工核对时不必为此重出。
+
+### 画风对比（同一人，16 种画风各出 1 张 v1，全部 candidate）
+
+2026-12-02 为同一个人物档案（圆框眼镜、棕色尖胡须、旧西装、图纸）出了 16 种画风的 v1，供选本集画风时对比：`refs/<style>/v1.jpg`，对比页在会话产物里（`/tmp/bearded-man-styles-2026-12-02.html`）。
+
+- 人物特征各画风一致（眼镜、尖胡须、旧西装、卷起的图纸），差别在笔法与色调。
+- **whiteboard** 画的是示意图而非人像，顶部还有手写字 → 按规矩不批；**terminal** 画面里有界面文字 → 不批；**medieval / gongbi / isometric** 与 1902 年纽约制图员的时代不符 → 不批。
+- 可选：manga（本集在用）、editorial、watercolor、ink-wash、ghibli、paper-cut、flat-vector、photoreal、woodcut、sketch、genki-anime。
+- 换画风时注意：本集另外两个角色（玛莎、年轻同事）的参考图目前只有 manga 版（年轻同事另有 photoreal），改画风要一并重出。
+
+### 本集画风改为 watercolor（2026-12-02）
+
+用户选定 watercolor：这一集讲的是温和的讽刺喜剧，水彩的暖调与纸感比漫画更贴"面包店的误会"；代价是与同系列前几部（《最后一片叶子》《第三样配料》《财神与爱神》）的漫画观感不同。
+
+三个角色的 watercolor 版参考图（都还是 candidate，待人工批准）：
+
+| 角色 | 素材 ID · 版本 | 说明 |
+| --- | --- | --- |
+| 玛莎·米查姆 | [older_woman_01 · watercolor/v1](../older_woman_01/refs/watercolor/v1.jpg) | 本轮新出：墨黑丝绒长裙、红围巾、黄铜胸针、黑檀手杖、珠串手包 —— 本集靠 cast 里的 wardrobe 换成围裙与蓝点丝质短上衣 ✓ |
+| 布卢姆伯格 | [bearded_man_01 · watercolor/v1](../bearded_man_01/refs/watercolor/v1.jpg) | 画风对比那轮已出 ✓ |
+| 年轻同事 | [young_man_01 · watercolor/v1](../young_man_01/refs/watercolor/v1.jpg) | 本轮新出：浅灰三件套 —— 本集靠 cast 里的 wardrobe 换成卷袖衬衫、马甲与烟斗 ✓ |
+
+脚本 `projects/欧-亨利-女巫的面包-witches-loaves/article.md` 的 `image_style` 与三处 `cast.reference` 已改为 watercolor/v1，逐场画面提示里的"旧纽约漫画墨线淡彩"也改成"旧纽约水彩淡描"；项目主题从 dark-tech 换成 paper-light（配水彩的纸感）。

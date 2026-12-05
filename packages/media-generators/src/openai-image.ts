@@ -93,6 +93,54 @@ function supportsCustomSize(model: string): boolean {
   return /gpt-image-2\.6/.test(model);
 }
 
+/** Where the organization fixes its image-API balance. Surfaced in errors:
+ * an exhausted balance is not a rate limit a retry can clear. */
+export const OPENAI_IMAGE_BILLING_URL =
+  "https://platform.openai.com/settings/organization/billing/";
+
+/**
+ * The message for an OUT-OF-CREDITS response, or null for an ordinary
+ * error. OpenAI answers the Images API with 429 + insufficient_quota /
+ * credit_balance_exhausted when the organization has no credits left —
+ * the same status a momentary rate limit uses, but the fix is a top-up,
+ * not a retry. The raw body used to be truncated to 80 characters, which
+ * cut the billing URL out of the operator's failure message.
+ *
+ * Reference-image scenes cannot fall back to another provider (only
+ * OpenAI takes references; cast identity would drift), so the message
+ * says the fix is a top-up and a re-run — cached scenes stay cached.
+ */
+export function openaiBillingErrorMessage(
+  status: number,
+  body: string,
+): string | null {
+  if (status !== 429) return null;
+  let code = "";
+  let type = "";
+  let message = "";
+  try {
+    const parsed = JSON.parse(body) as {
+      error?: { code?: string; type?: string; message?: string };
+    };
+    code = parsed.error?.code ?? "";
+    type = parsed.error?.type ?? "";
+    message = parsed.error?.message ?? "";
+  } catch {
+    return null; // non-JSON body: gateway page or proxy, ordinary error
+  }
+  const exhausted =
+    code === "credit_balance_exhausted" ||
+    type === "insufficient_quota" ||
+    /no credits remaining/i.test(message);
+  if (!exhausted) return null;
+  return (
+    `OpenAI image API ${status} ${code || type || "insufficient_quota"} — ` +
+    `no credits left. Fix: add credits at ${OPENAI_IMAGE_BILLING_URL}, ` +
+    `then re-run make (cached scenes stay cached). Reference-image ` +
+    `scenes cannot fall back to another provider: cast identity would drift.`
+  );
+}
+
 /**
  * OpenAI image generation (developers.openai.com/api/docs/guides/image-generation).
  *
@@ -175,8 +223,10 @@ export class OpenAIImageProvider implements ImageProvider {
         const text = await res.text();
         if (!res.ok) {
           const excerpt = text.slice(0, 200);
+          const billing = openaiBillingErrorMessage(res.status, text);
           const err = new ImageGenerationError(
-            `OpenAI image API ${res.status}: ${excerpt.slice(0, 80)}`,
+            billing ??
+              `OpenAI image API ${res.status}: ${excerpt.slice(0, 80)}`,
             this.name,
           );
           (err as ImageGenerationError & { status: number }).status =
@@ -184,6 +234,11 @@ export class OpenAIImageProvider implements ImageProvider {
           (
             err as ImageGenerationError & { body_excerpt: string }
           ).body_excerpt = excerpt;
+          if (billing !== null) {
+            (
+              err as ImageGenerationError & { billing_url: string }
+            ).billing_url = OPENAI_IMAGE_BILLING_URL;
+          }
           throw err;
         }
         return JSON.parse(text) as {

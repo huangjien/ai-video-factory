@@ -171,6 +171,67 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
     statusToSend = 200;
   });
 
+  it("points at the billing fix when the organization is out of credits", async () => {
+    process.env["OPENAI_API_KEY"] = "test-key";
+    statusToSend = 429;
+    responseBody = {
+      error: {
+        message:
+          "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+        type: "insufficient_quota",
+        code: "credit_balance_exhausted",
+      },
+    };
+    let calls = 0;
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = (async (...args: Parameters<typeof fetch>) => {
+      calls++;
+      return origFetch(...args);
+    }) as typeof fetch;
+    try {
+      const p = new OpenAIImageProvider({
+        apiBaseUrl: baseUrl,
+        retrySleeps: [1, 1, 1],
+      });
+      const err = await p
+        .generate({ prompt: "x", width: 1024, height: 1024 })
+        .catch((e) => e);
+      // The billing URL is the fix — it must survive in the message.
+      expect(err.message).toContain(
+        "https://platform.openai.com/settings/organization/billing/",
+      );
+      expect(err.message).toContain("credit_balance_exhausted");
+      expect(err).toMatchObject({ provider: "openai-image", status: 429 });
+      // The balance does not recover by retrying: exactly one request.
+      expect(calls).toBe(1);
+    } finally {
+      globalThis.fetch = origFetch;
+      statusToSend = 200;
+    }
+  });
+
+  it("keeps a plain rate-limit 429 generic (no billing advice)", async () => {
+    process.env["OPENAI_API_KEY"] = "test-key";
+    statusToSend = 429;
+    responseBody = {
+      error: {
+        message: "Rate limit reached for gpt-image-2.6-flare",
+        type: "requests",
+        code: "rate_limit_exceeded",
+      },
+    };
+    const p = new OpenAIImageProvider({
+      apiBaseUrl: baseUrl,
+      retrySleeps: [1, 1, 1],
+    });
+    const err = await p
+      .generate({ prompt: "x", width: 1024, height: 1024 })
+      .catch((e) => e);
+    expect(err.message).toContain("Rate limit reached");
+    expect(err.message).not.toContain("organization/billing");
+    statusToSend = 200;
+  });
+
   it("does not retry a 4xx (401 makes exactly one request)", async () => {
     process.env["OPENAI_API_KEY"] = "test-key";
     statusToSend = 400;

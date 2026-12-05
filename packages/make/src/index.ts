@@ -1032,6 +1032,21 @@ export function resolveImageProvider(
  * on disk so re-runs are free; the `.prompt.txt` sidecar next to each
  * JPG is auditable.
  */
+
+/**
+ * The billing fix a failed image run should surface, or null when the
+ * failure is not an exhausted balance (a plain rate limit, a bad request,
+ * a network drop). Extracted from the scene loop so a test can pin which
+ * provider messages count as "out of credits".
+ */
+export function billingHintFor(reason: string): string | null {
+  return /credit_balance_exhausted|insufficient_quota|no credits (?:left|remaining)/i.test(
+    reason,
+  )
+    ? reason
+    : null;
+}
+
 /**
  * Try each provider in the chain in order; the first success wins.
  * Each entry gets ONE generate call (its own internal retry policy
@@ -1286,6 +1301,10 @@ export async function generateSceneVisuals(
   /** One scene's image: cache check → prompt expansion → generation.
    *  Returns the scene's own log lines and the image path it produced. */
   const failedScenes: number[] = [];
+  /** An out-of-credits 429 is the one failure whose fix is neither a
+   *  retry nor a provider swap — its message carries the billing fix and
+   *  is surfaced verbatim in the step's thrown error. */
+  let billingHint: string | null = null;
   const sceneJob = async (
     i: number,
   ): Promise<{ lines: string[]; generated: string | null }> => {
@@ -1576,17 +1595,18 @@ export async function generateSceneVisuals(
       }
       // Real runs: the post-pool guard below fails the step — no silent
       // fallback art. Mock runs: non-fatal by contract.
+      const reason = (err as Error).message;
+      const hint = billingHintFor(reason);
+      if (hint !== null) billingHint = hint;
       failedScenes.push(i + 1);
       emit({
         kind: "fail",
         label: itemLabel,
         ...itemAt,
         elapsedSec: elapsedSinceSec(itemT0),
-        message: (err as Error).message,
+        message: reason,
       });
-      lines.push(
-        `scene_${i + 1}: image gen failed — ${(err as Error).message.slice(0, 60)}`,
-      );
+      lines.push(`scene_${i + 1}: image gen failed — ${reason.slice(0, 60)}`);
     }
     return { lines, generated: null };
   };
@@ -1666,8 +1686,12 @@ export async function generateSceneVisuals(
     throw new Error(
       `image generation failed for scene(s) ${failedScenes.join(", ")} ` +
         `(tried: ${chain.map((c) => c.name).join(" → ")}) — refusing to ` +
-        `render a self-drawn fallback component. Fix the provider or ` +
-        `rate limit and re-run; cached scenes are free.`,
+        `render a self-drawn fallback component. ` +
+        // The billing hint already ends with "then re-run make (cached
+        // scenes stay cached)" — appending the generic tail would repeat it.
+        (billingHint !== null
+          ? billingHint
+          : `Fix the provider or rate limit and re-run; cached scenes are free.`),
     );
   }
 

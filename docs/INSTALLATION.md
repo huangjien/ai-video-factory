@@ -18,7 +18,7 @@ Current version: **v0.11.2** (see `package.json`).
 Required:
 
 - Node.js 22 or newer (`engines.node: ">=22"`)
-- pnpm 12 (`packageManager: "pnpm@12.15.0"`) — this is a pnpm workspace,
+- pnpm 12 (`packageManager: "pnpm@12.26.0"`) — this is a pnpm workspace,
   not an npm project
 - FFmpeg, including `ffprobe`
 - macOS, Linux, or Windows with a POSIX-compatible shell for `bin/video`

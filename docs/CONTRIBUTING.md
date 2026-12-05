@@ -5,20 +5,20 @@ with a focused workflow; the steps below should get you productive quickly.
 
 ## Local setup
 
-Requires **Node 22+** (tested on Node 26), **pnpm 12.5+** (the project uses pnpm for workspace dependency management), and **ffmpeg** (tested on ffmpeg 9.x).
+Requires **Node 22+** (tested on Node 26), **pnpm 12.26+** (the project uses pnpm for workspace dependency management), and **ffmpeg** (tested on ffmpeg 9.x).
 
 ```bash
 # macOS
 brew install ffmpeg
-brew install pnpm@12.11.2
+brew install pnpm@12
 
 # Debian/Ubuntu
 sudo apt install ffmpeg nodejs
-npm install -g pnpm@12.11.2
+npm install -g pnpm@12.26.0
 
 # Verify
 node --version   # v22+
-pnpm --version    # v12.5+
+pnpm --version    # v12.26+
 ffmpeg -version  # 9.x
 ```
 

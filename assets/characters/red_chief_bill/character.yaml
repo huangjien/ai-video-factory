@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: red_chief_bill
+name: 比尔·德里斯科尔
+identity:
+  era_region: Small-town Alabama, United States, circa 1900
+  role: 比尔·德里斯科尔
+anchors:
+  face_shape:
+    value: 宽方脸，圆鼻头，粗眉，短而厚的棕色上唇须，下巴刮净
+    basis: inferred
+    note: 本片原创角色造型。
+  silhouette:
+    value: 四十岁左右，比山姆略矮，肩背宽厚，前臂粗，行动重心偏低
+    basis: inferred
+    note: 本片原创角色造型。
+  hair:
+    value: 棕色短发，茶褐色宽檐软毡帽
+    basis: inferred
+    note: 本片原创角色造型。
+  costume:
+    value: 栗褐色粗布马甲，米白卷袖衬衫，深棕裤，厚底旧皮靴
+    basis: inferred
+    note: 本片原创角色造型。
+variants: []
+references:
+  - style: flat-vector
+    version: v1
+    status: approved
+    file: refs/flat-vector/v1.jpg
+    reviewedBy: Codex
+    reviewedAt: 2026-12-05T06:27:01.885Z

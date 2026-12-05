@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: red_chief_sam
+name: 山姆
+identity:
+  era_region: Small-town Alabama, United States, circa 1900
+  role: 山姆
+anchors:
+  face_shape:
+    value: 瘦长脸，窄颧骨，直鼻，细而整齐的深棕八字胡
+    basis: inferred
+    note: 本片原创角色造型。
+  silhouette:
+    value: 三十多岁，瘦高，窄肩，身形直，动作克制
+    basis: inferred
+    note: 本片原创角色造型。
+  hair:
+    value: 深棕整齐侧分，短发，灰色窄檐软毡帽
+    basis: inferred
+    note: 本片原创角色造型。
+  costume:
+    value: 灰蓝背心，无花色米白衬衫，炭灰裤，褐色旧靴；户外按分镜可加烟灰色短外套
+    basis: inferred
+    note: 本片原创角色造型。
+variants: []
+references:
+  - style: flat-vector
+    version: v1
+    status: approved
+    file: refs/flat-vector/v1.jpg
+    reviewedBy: Codex
+    reviewedAt: 2026-12-05T06:27:01.680Z

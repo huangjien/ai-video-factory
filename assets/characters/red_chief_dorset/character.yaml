@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: red_chief_dorset
+name: 埃比尼泽·多塞特
+identity:
+  era_region: Small-town Alabama, United States, circa 1900
+  role: 埃比尼泽·多塞特
+anchors:
+  face_shape:
+    value: 长方脸，颧骨高，目光平静，灰白上唇须及沿下巴修短的灰白胡须
+    basis: inferred
+    note: 本片原创角色造型。
+  silhouette:
+    value: 五十多岁，中等身高，肩线平直，站姿端正
+    basis: inferred
+    note: 本片原创角色造型。
+  hair:
+    value: 灰白短发向后梳，额角略高，不戴帽
+    basis: inferred
+    note: 本片原创角色造型。
+  costume:
+    value: 深炭蓝双排扣长外套，里面是白硬领，领口露出一小段白衬衣，深灰长裤，黑鞋
+    basis: inferred
+    note: 本片原创角色造型。
+variants: []
+references:
+  - style: flat-vector
+    version: v1
+    status: approved
+    file: refs/flat-vector/v1.jpg
+    reviewedBy: Codex
+    reviewedAt: 2026-12-05T06:27:02.296Z

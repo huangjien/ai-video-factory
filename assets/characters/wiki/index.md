@@ -101,6 +101,46 @@
 - [manga/v1](../older_woman_01/refs/manga/v1.jpg) · approved
 - [watercolor/v1](../older_woman_01/refs/watercolor/v1.jpg) · candidate
 
+## 比尔·德里斯科尔
+
+`red_chief_bill` · Small-town Alabama, United States, circa 1900 · [角色档案](../red_chief_bill/character.yaml)
+
+- 宽方脸，圆鼻头，粗眉，短而厚的棕色上唇须，下巴刮净
+- 四十岁左右，比山姆略矮，肩背宽厚，前臂粗，行动重心偏低
+- 棕色短发，茶褐色宽檐软毡帽
+- 栗褐色粗布马甲，米白卷袖衬衫，深棕裤，厚底旧皮靴
+- [flat-vector/v1](../red_chief_bill/refs/flat-vector/v1.jpg) · approved
+
+## 埃比尼泽·多塞特
+
+`red_chief_dorset` · Small-town Alabama, United States, circa 1900 · [角色档案](../red_chief_dorset/character.yaml)
+
+- 长方脸，颧骨高，目光平静，灰白上唇须及沿下巴修短的灰白胡须
+- 五十多岁，中等身高，肩线平直，站姿端正
+- 灰白短发向后梳，额角略高，不戴帽
+- 深炭蓝双排扣长外套，里面是白硬领，领口露出一小段白衬衣，深灰长裤，黑鞋
+- [flat-vector/v1](../red_chief_dorset/refs/flat-vector/v1.jpg) · approved
+
+## 约翰尼
+
+`red_chief_johnny` · Small-town Alabama, United States, circa 1900 · [角色档案](../red_chief_johnny/character.yaml)
+
+- 十岁男孩，圆脸，圆鼻，鼻梁和两颊有明显雀斑
+- 个子矮小，瘦但有精神，腿短，孩子体态
+- 明亮的铜红色乱短发，前额有一束上翘，不戴帽
+- 米白粗布卷袖衬衫，深蓝灰背带，磨旧的蓝灰长裤，棕色短靴，无饰物
+- [flat-vector/v1](../red_chief_johnny/refs/flat-vector/v1.jpg) · approved
+
+## 山姆
+
+`red_chief_sam` · Small-town Alabama, United States, circa 1900 · [角色档案](../red_chief_sam/character.yaml)
+
+- 瘦长脸，窄颧骨，直鼻，细而整齐的深棕八字胡
+- 三十多岁，瘦高，窄肩，身形直，动作克制
+- 深棕整齐侧分，短发，灰色窄檐软毡帽
+- 灰蓝背心，无花色米白衬衫，炭灰裤，褐色旧靴；户外按分镜可加烟灰色短外套
+- [flat-vector/v1](../red_chief_sam/refs/flat-vector/v1.jpg) · approved
+
 ## 舞台工人 01（红手）
 
 `stagehand_01` · 20 世纪初的纽约 · [角色档案](../stagehand_01/character.yaml)

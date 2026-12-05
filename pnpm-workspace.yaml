@@ -43,3 +43,14 @@ minimumReleaseAgeExclude:
   - "@remotion/web-renderer@4.0.546"
   - "@remotion/zod-types@4.0.546"
   - remotion@4.0.546
+  # undici 8.14.1 fixes 13 CVEs (GHSA-fgj4-8x8v-fqhm and others); the
+  # release is younger than pnpm's release-age gate, so name it here.
+  - undici@8.14.1
+
+# @remotion/renderer pins ws to exactly 8.21.0, which is affected by
+# GHSA-37g9-w4hg-h9qr (remote memory-exhaustion DoS via unbounded
+# automatic pong responses; fixed in 8.23.0). The pin leaves no room to
+# upgrade, so override it — ws 8.23.x is API-compatible for the studio
+# server that uses it.
+overrides:
+  ws: 8.23.1

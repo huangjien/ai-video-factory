@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: red_chief_johnny
+name: 约翰尼
+identity:
+  era_region: Small-town Alabama, United States, circa 1900
+  role: 约翰尼
+anchors:
+  face_shape:
+    value: 十岁男孩，圆脸，圆鼻，鼻梁和两颊有明显雀斑
+    basis: inferred
+    note: 本片原创角色造型。
+  silhouette:
+    value: 个子矮小，瘦但有精神，腿短，孩子体态
+    basis: inferred
+    note: 本片原创角色造型。
+  hair:
+    value: 明亮的铜红色乱短发，前额有一束上翘，不戴帽
+    basis: inferred
+    note: 本片原创角色造型。
+  costume:
+    value: 米白粗布卷袖衬衫，深蓝灰背带，磨旧的蓝灰长裤，棕色短靴，无饰物
+    basis: inferred
+    note: 本片原创角色造型。
+variants: []
+references:
+  - style: flat-vector
+    version: v1
+    status: approved
+    file: refs/flat-vector/v1.jpg
+    reviewedBy: Codex
+    reviewedAt: 2026-12-05T06:27:02.091Z

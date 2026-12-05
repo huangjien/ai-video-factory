@@ -3,9 +3,12 @@ import { access, readFile, realpath, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { parseEnv } from "node:util";
-import type { Command } from "commander";
+import { Option, type Command } from "commander";
 import { defaultModel } from "@video/llm";
-import { MiniMaxH3VideoProvider } from "@video/media-generators";
+import {
+  CloudflareH3LiteVideoProvider,
+  MiniMaxH3VideoProvider,
+} from "@video/media-generators";
 import { object, projectFile } from "./edit-plan.js";
 import {
   compileShots,
@@ -38,6 +41,7 @@ interface Options {
   shots?: string;
   import?: string;
   generate?: boolean;
+  videoProvider?: "minimax-h3" | "cloudflare-h3-lite";
   variant?: string;
   approve?: string;
   reject?: string;
@@ -52,6 +56,7 @@ const isMissing = (error: unknown) =>
 type TaskReceipt = {
   status: "preflight" | "submitted" | "failed" | "downloaded";
   taskId?: string;
+  downloadUrl?: string;
   error?: string;
 };
 async function generateTakes(
@@ -60,9 +65,13 @@ async function generateTakes(
   index: TakeIndex,
   shots: Shot[],
   variant?: string,
+  providerName: NonNullable<Options["videoProvider"]> = "minimax-h3",
 ) {
-  const model = defaultModel("video", "minimax-h3");
-  const provider = new MiniMaxH3VideoProvider({ defaultModel: model });
+  const cloudflare = providerName === "cloudflare-h3-lite";
+  const model = defaultModel("video", providerName);
+  const provider = cloudflare
+    ? new CloudflareH3LiteVideoProvider(model)
+    : new MiniMaxH3VideoProvider({ defaultModel: model });
   const jobs = [];
   for (const shot of shots) {
     if (!shot.generation) continue;
@@ -87,6 +96,7 @@ async function generateTakes(
       exit: shot.exit,
       framing: shot.framing,
       model,
+      ...(cloudflare ? { provider: providerName } : {}),
       prompt: action
         ? [`Action: ${action}`, `End state: ${endState}`, prompt]
             .filter(Boolean)
@@ -129,7 +139,7 @@ async function generateTakes(
     `New generation requests: ${jobs.filter((job) => !job.receipt.taskId).reduce((sum, job) => sum + job.recipe.seconds, 0)}s`,
   );
   if (!jobs.length) return;
-  if (!process.env["MINIMAX_VIDEO_API_KEY"]) {
+  if (!cloudflare && !process.env["MINIMAX_VIDEO_API_KEY"]) {
     const file = path.join(homedir(), ".config/secrets/ai.env");
     const env = await readFile(file, "utf8").then(parseEnv, (error) => {
       if (!isMissing(error)) throw error;
@@ -151,8 +161,15 @@ async function generateTakes(
 
   for (const { shot, takeId, receiptPath, recipe, receipt } of jobs) {
     let taskId = receipt.taskId;
+    let downloadUrl = receipt.downloadUrl;
     const save = (status: TaskReceipt["status"], error?: string) =>
-      writeJson(root, receiptPath, { ...recipe, status, taskId, error });
+      writeJson(root, receiptPath, {
+        ...recipe,
+        status,
+        taskId,
+        downloadUrl,
+        error,
+      });
     const raw = receiptPath.replace(".request.json", ".download.mp4");
     const downloaded =
       receipt.status === "downloaded" &&
@@ -186,8 +203,10 @@ async function generateTakes(
           },
           {
             ...(taskId ? { id: taskId } : {}),
-            onSubmitted: async (accepted) => {
+            ...(downloadUrl ? { downloadUrl } : {}),
+            onSubmitted: async (accepted: string, url?: string) => {
               taskId = accepted;
+              downloadUrl = url;
               await save("submitted");
               console.log(`Submitted ${shot.id}: ${accepted}`);
             },
@@ -238,6 +257,8 @@ async function runClips(project: string, options: Options) {
     options.compile,
   ].filter(Boolean);
   if (actions.length > 1) throw new Error("choose one action per invocation");
+  if (options.videoProvider && !options.generate)
+    throw new Error("--video-provider requires --generate");
   if (options.variant && !options.generate)
     throw new Error("--variant requires --generate");
   if ((options.range || options.keep) && !options.approve)
@@ -273,7 +294,14 @@ async function runClips(project: string, options: Options) {
     if (options.import)
       return await importTakes(root, plan, index, options.import);
     if (options.generate)
-      return await generateTakes(root, plan, index, shots, options.variant);
+      return await generateTakes(
+        root,
+        plan,
+        index,
+        shots,
+        options.variant,
+        options.videoProvider,
+      );
     if (options.approve || options.reject) {
       const pathId = options.approve ?? options.reject;
       const previous = index.takes.find(
@@ -354,7 +382,13 @@ export function registerClips(program: Command) {
     .option("--import <file>", "register a project-relative take manifest")
     .option(
       "--generate",
-      "submit missing configured shots to MiniMax H3 or resume their tasks",
+      "generate missing configured shots or resume their tasks",
+    )
+    .addOption(
+      new Option(
+        "--video-provider <name>",
+        "generation provider (default minimax-h3)",
+      ).choices(["minimax-h3", "cloudflare-h3-lite"]),
     )
     .option(
       "--variant <id>",

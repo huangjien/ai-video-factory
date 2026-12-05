@@ -85,7 +85,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
   private readonly apiHost: string;
   private readonly model: string;
   private readonly pollIntervalMs: number;
-  private readonly timeoutMs: number;
+  protected readonly timeoutMs: number;
 
   get supportsLastFrame(): boolean {
     // Models documented for first/last-frame input on /v2/video_generation.
@@ -147,7 +147,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
     return content;
   }
 
-  private async createTask(req: VideoRequest): Promise<string> {
+  protected buildInput(req: VideoRequest) {
     if (req.prompt.length > MAX_PROMPT_CHARS) {
       throw new ImageGenerationError(
         `prompt is ${req.prompt.length} characters; ${this.label} accepts at most ${MAX_PROMPT_CHARS}`,
@@ -158,8 +158,7 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
     const hasEndpoint = content.some(
       ({ role }) => role === "first_frame" || role === "last_frame",
     );
-    const body = {
-      model: this.model,
+    return {
       content,
       resolution: pickResolution(req.height),
       duration: clampDuration(req.durationSec),
@@ -169,6 +168,10 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
       // 2026-12-03 reference probe used a concrete 16:9).
       ratio: hasEndpoint ? "adaptive" : pickRatio(req.width, req.height),
     };
+  }
+
+  private async createTask(req: VideoRequest): Promise<string> {
+    const body = { model: this.model, ...this.buildInput(req) };
     const res = await fetch(`${this.apiHost}/v2/video_generation`, {
       method: "POST",
       headers: {
@@ -247,13 +250,13 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
     );
   }
 
-  private async download(url: string): Promise<Uint8Array> {
+  protected async download(url: string): Promise<Uint8Array> {
     // content.url is a signed CDN link — no Authorization header, and it
     // expires, so it is fetched immediately after the task succeeds.
     const res = await fetch(url);
     if (!res.ok) {
       throw new ImageGenerationError(
-        `MiniMax ${this.label} video download ${res.status}`,
+        `${this.label} video download ${res.status}`,
         this.name,
       );
     }

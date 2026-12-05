@@ -1,4 +1,4 @@
-import type { Command } from "commander";
+import { Option, type Command } from "commander";
 import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
@@ -13,8 +13,11 @@ import {
   type ImageSourcesMode,
 } from "@video/make";
 import { buildContactSheet } from "@video/media-generators";
-import { MiniMaxProvider } from "@video/llm";
-import { MiniMaxH3VideoProvider } from "@video/media-generators";
+import { defaultModel, MiniMaxProvider } from "@video/llm";
+import {
+  CloudflareH3LiteVideoProvider,
+  MiniMaxH3VideoProvider,
+} from "@video/media-generators";
 import { parseArticleWithRecovery } from "@video/draft";
 import { generateSceneClips } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
@@ -40,6 +43,7 @@ export interface VisualsOptions {
   cols?: number;
   /** Generate per-scene AI clips (multi-beat, H3 flagship) after images. */
   clipBeats?: boolean;
+  videoProvider?: "minimax-h3" | "cloudflare-h3-lite";
   /** Restrict clip generation to these 1-based scene numbers. */
   clipScenes?: number[];
   /** Contact-sheet runner override (tests inject a fail-fast bin). */
@@ -47,6 +51,10 @@ export interface VisualsOptions {
 }
 
 export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
+  if (opts.videoProvider && !opts.clipBeats) {
+    console.error("--video-provider requires --clip-beats");
+    return 1;
+  }
   const resolved = resolveProjectDir(opts.project, opts.cwd);
   if (!resolved.ok) {
     console.error(resolved.message);
@@ -107,14 +115,18 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
   // Multi-beat AI clips (H3 flagship, keyframe as character reference).
   // Spend-heavy: opt-in via --clip-beats, subset via --clip-scenes.
   if (opts.clipBeats && provider !== "none") {
-    console.log("▷ generate-scene-clips (minimax-h3-video, multi-beat)");
     const beatProvider = new MiniMaxProvider();
-    const clipProvider = new MiniMaxH3VideoProvider();
+    const clipProvider =
+      opts.videoProvider === "cloudflare-h3-lite"
+        ? new CloudflareH3LiteVideoProvider()
+        : new MiniMaxH3VideoProvider();
+    console.log(`▷ generate-scene-clips (${clipProvider.name}, multi-beat)`);
     const clipLines = await generateSceneClips({
       projectRoot,
       article,
       beatProvider,
       videoProvider: clipProvider,
+      videoModel: defaultModel("video", opts.videoProvider ?? "minimax-h3"),
       ...(opts.clipScenes !== undefined ? { onlyScenes: opts.clipScenes } : {}),
       ...(article.frontmatter.image_style !== undefined
         ? { imageStyle: article.frontmatter.image_style }
@@ -210,7 +222,13 @@ export function registerVisuals(program: Command): void {
     )
     .option(
       "--clip-beats",
-      "after images, generate per-scene AI clips (multi-beat, MiniMax-H3, spends MINIMAX_VIDEO_API_KEY balance)",
+      "after images, generate per-scene AI clips (multi-beat)",
+    )
+    .addOption(
+      new Option(
+        "--video-provider <name>",
+        "clip generation provider (default minimax-h3)",
+      ).choices(["minimax-h3", "cloudflare-h3-lite"]),
     )
     .option(
       "--clip-scenes <n,n>",
@@ -244,6 +262,7 @@ export function registerVisuals(program: Command): void {
           fake?: boolean;
           imageSources?: string;
           clipBeats?: boolean;
+          videoProvider?: VisualsOptions["videoProvider"];
           clipScenes?: string;
           reject?: number;
           reason?: string;
@@ -268,6 +287,7 @@ export function registerVisuals(program: Command): void {
           ...(opts.clipBeats !== undefined
             ? { clipBeats: opts.clipBeats }
             : {}),
+          ...(opts.videoProvider ? { videoProvider: opts.videoProvider } : {}),
           ...(clipScenes !== undefined && clipScenes.length > 0
             ? { clipScenes }
             : {}),

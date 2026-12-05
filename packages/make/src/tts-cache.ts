@@ -57,6 +57,8 @@ export function effectiveTtsVoice(
  * Both the render and the dry-run table call this with their provider
  * name, so the two cannot disagree about which tier they mean. */
 export function ttsCacheModelFor(providerName: string): string | undefined {
+  if (providerName === "cloudflare-minimax-tts")
+    return defaultModel("tts", "cloudflare-minimax");
   if (providerName === "minimax-tts") return defaultModel("tts", "minimax");
   return undefined;
 }
@@ -70,6 +72,8 @@ export function ttsCacheProviderName(
   frontmatterTtsProvider: string | undefined,
 ): string {
   if (frontmatterTtsProvider === "voicebox") return "voicebox";
+  if (frontmatterTtsProvider === "cloudflare-minimax")
+    return "cloudflare-minimax-tts";
   if (frontmatterTtsProvider === "minimax") return "minimax-tts";
   return "edge";
 }

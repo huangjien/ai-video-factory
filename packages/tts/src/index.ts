@@ -1,3 +1,4 @@
+export { CloudflareMinimaxTTSProvider } from "./cloudflare-minimax-tts.js";
 export {
   TTSError,
   type TTSProvider,

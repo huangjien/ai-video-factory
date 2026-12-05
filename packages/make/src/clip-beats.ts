@@ -47,6 +47,7 @@ const CLIP_HEIGHT = 1080;
 const CLIP_SEGMENT_SEC = 6;
 
 export interface SceneClipsOptions {
+  videoModel?: string;
   projectRoot: string;
   article: ParsedArticle;
   /** Text LLM that plans the beats (the chat role). */
@@ -109,7 +110,7 @@ export async function generateSceneClips(
   const imageDir = path.join(opts.projectRoot, "assets", "images");
   const only = opts.onlyScenes ? new Set(opts.onlyScenes) : null;
   mkdirSync(aiDir, { recursive: true });
-  const model = defaultModel("video", "minimax-h3");
+  const model = opts.videoModel ?? defaultModel("video", "minimax-h3");
 
   for (let i = 0; i < opts.article.scenes.length; i++) {
     const n = i + 1;

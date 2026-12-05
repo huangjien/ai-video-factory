@@ -1,4 +1,4 @@
-import type { Command } from "commander";
+import { Option, type Command } from "commander";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createHash } from "node:crypto";
@@ -14,6 +14,7 @@ import { uploadVideo } from "@video/youtube";
 import { resolveYouTubeCredentials } from "./youtube-command.js";
 import { shortsDescription } from "./shorts-description.js";
 import {
+  CloudflareH3LiteVideoProvider,
   MiniMaxH3LiteVideoProvider,
   MiniMaxH3VideoProvider,
   MiniMaxVideoProvider,
@@ -30,7 +31,12 @@ export interface ShortsOptions {
   durationSec?: number;
   startSec?: number;
   providerName?:
-    "mock" | "minimax" | "minimax-h3" | "minimax-h3-lite" | undefined;
+    | "mock"
+    | "minimax"
+    | "minimax-h3"
+    | "minimax-h3-lite"
+    | "cloudflare-h3-lite"
+    | undefined;
   /** Upload the extracted clip to YouTube as a Short (private). */
   upload?: boolean | undefined;
 }
@@ -282,7 +288,9 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
         ? new MiniMaxH3VideoProvider()
         : opts.providerName === "minimax-h3-lite"
           ? new MiniMaxH3LiteVideoProvider()
-          : new MockVideoProvider();
+          : opts.providerName === "cloudflare-h3-lite"
+            ? new CloudflareH3LiteVideoProvider()
+            : new MockVideoProvider();
 
   let result: VideoResult;
   let runRecord: {
@@ -292,15 +300,11 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     prompt_hash: string;
   };
 
-  if (
-    provider.name === "minimax-video" ||
-    provider.name === "minimax-h3-video" ||
-    provider.name === "minimax-h3-lite-video"
-  ) {
+  if (provider.name !== "mock") {
     const thumb = readThumbnail(projectRoot);
     if (!thumb) {
       console.error(
-        `\u2717 missing thumbnail for minimax provider: youtube/thumbnail.{png,jpg}`,
+        `\u2717 missing thumbnail for ${provider.name}: youtube/thumbnail.{png,jpg}`,
       );
       console.error(`  run \`video thumbnail <project>\` first`);
       return 1;
@@ -314,9 +318,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     const hookText = readFileSync(hookPath, "utf8").trim();
     const dataUrl = `data:${thumb.contentType};base64,${Buffer.from(thumb.bytes).toString("base64")}`;
     const duration = opts.durationSec ?? 5;
-    console.log(
-      `  requesting MiniMax video (model ${provider.name}, ${duration}s, polling...)`,
-    );
+    console.log(`  requesting ${provider.name} (${duration}s)`);
     try {
       result = await provider.generate({
         prompt: hookText,
@@ -336,14 +338,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     await writeFile(shortsPath, result.bytes);
     runRecord = {
       provider: provider.name,
-      model: defaultModel(
-        "video",
-        provider.name === "minimax-h3-video"
-          ? "minimax-h3"
-          : provider.name === "minimax-h3-lite-video"
-            ? "minimax-h3-lite"
-            : "minimax",
-      ),
+      model: defaultModel("video", opts.providerName ?? "minimax"),
       input_files: [
         "youtube/thumbnail." + thumb.contentType.split("/")[1],
         "youtube/shorts-hook.txt",
@@ -479,9 +474,14 @@ export function registerShorts(program: Command): void {
       "start offset into the master (mock provider only; default 0 — keep the scene-01 hook)",
       (v) => parseInt(v, 10),
     )
-    .option(
-      "--provider <name>",
-      "video provider: mock|minimax|minimax-h3|minimax-h3-lite (default mock — minimax needs MINIMAX_API_KEY, minimax-h3/minimax-h3-lite need MINIMAX_VIDEO_API_KEY and are the only paths that spend the account balance; minimax-h3 is the flagship whose clips held the film style in the 2026-12-03 probes)",
+    .addOption(
+      new Option("--provider <name>", "video provider (default mock)").choices([
+        "mock",
+        "minimax",
+        "minimax-h3",
+        "minimax-h3-lite",
+        "cloudflare-h3-lite",
+      ]),
     )
     .option(
       "--upload",
@@ -494,7 +494,7 @@ export function registerShorts(program: Command): void {
           cwd?: string;
           duration?: number;
           start?: number;
-          provider?: "mock" | "minimax" | "minimax-h3" | "minimax-h3-lite";
+          provider?: ShortsOptions["providerName"];
           upload?: boolean;
         },
       ) => {

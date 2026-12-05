@@ -411,7 +411,7 @@ export function resolveNarrationConfig(input: {
         ? draft
         : edgeSystemVoice(input.language);
     }
-    if (provider === "minimax") {
+    if (provider === "minimax" || provider === "cloudflare-minimax") {
       return draft !== undefined && !isEdgeVoiceId(draft)
         ? draft
         : minimaxSystemVoice(input.language);
@@ -1386,7 +1386,7 @@ export function registerDraft(program: Command): void {
     .option("--lang <lang>", "language: zh-CN|en-US (default zh-CN)")
     .option(
       "--tts <choice>",
-      "narration backend stamped into article.md: minimax-system (default, speech-2.8-hd) | voicebox:<profile> | f5tts | edge (voice-ask knob; offered automatically when the local voicebox server is up)",
+      "narration backend stamped into article.md: minimax-system (default, speech-2.8-hd) | cloudflare-minimax | voicebox:<profile> | f5tts | edge (voice-ask knob; offered automatically when the local voicebox server is up)",
     )
     .option(
       "--duration <seconds>",

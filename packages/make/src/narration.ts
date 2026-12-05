@@ -1,4 +1,5 @@
 import {
+  CloudflareMinimaxTTSProvider,
   EdgeTTSProvider,
   FakeTTSProvider,
   F5TTSProvider,
@@ -103,6 +104,14 @@ export function resolveNarration(input: {
     }
     warnings.push("MINIMAX_API_KEY not set either — falling back to Edge TTS");
     return { provider: new EdgeTTSProvider(), voice: edgeDefault, warnings };
+  }
+
+  if (input.ttsProvider === "cloudflare-minimax") {
+    return {
+      provider: new CloudflareMinimaxTTSProvider(input.ttsSpeed),
+      voice: input.voice,
+      warnings,
+    };
   }
 
   if (input.ttsProvider === "minimax") {

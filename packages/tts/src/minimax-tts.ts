@@ -27,6 +27,21 @@ export interface MinimaxTTSProviderOptions {
   fetchImpl?: typeof fetch;
 }
 
+export function minimaxNarrationText(req: TTSRequest): string {
+  const pause = req.pauseBetweenSentencesSec ?? 0;
+  // Insert a `<#x#>` pause marker after each sentence-ending punctuation
+  // run that still has text after it (skip the final one). splitSentences
+  // from edge-tts.ts DROPS the punctuation — unusable here, since the
+  // markers must keep it for prosody. An ASCII "." between digits is left
+  // alone so "3.5" survives.
+  return pause > 0
+    ? req.text.replace(
+        /([。！？!?]+|\.(?!\d))(\s*)(?=\S)/g,
+        `$1$2<#${pause.toFixed(2)}#>`,
+      )
+    : req.text;
+}
+
 interface T2aV2Response {
   data?: { audio?: string | null; status?: number } | null;
   extra_info?: { audio_length?: number | null } | null;
@@ -78,19 +93,7 @@ export class MinimaxTTSProvider implements TTSProvider {
       throw new TTSError("MINIMAX_API_KEY not set in environment", this.name);
     }
 
-    const pause = req.pauseBetweenSentencesSec ?? 0;
-    // Insert a `<#x#>` pause marker after each sentence-ending punctuation
-    // run that still has text after it (skip the final one). splitSentences
-    // from edge-tts.ts DROPS the punctuation — unusable here, since the
-    // markers must keep it for prosody. An ASCII "." between digits is left
-    // alone so "3.5" survives.
-    const text =
-      pause > 0
-        ? req.text.replace(
-            /([。！？!?]+|\.(?!\d))(\s*)(?=\S)/g,
-            `$1$2<#${pause.toFixed(2)}#>`,
-          )
-        : req.text;
+    const text = minimaxNarrationText(req);
 
     const voiceSetting: Record<string, number | string> = {
       voice_id: req.voice,

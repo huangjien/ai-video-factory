@@ -70,10 +70,38 @@ test("clips generates from structured shot inputs and retains unsent endpoint im
     ]);
     const bytes = new Uint8Array(await readFile(clip));
     const bodies: { content: unknown[] }[] = [];
+    const gatewayBodies: Array<{
+      model: string;
+      input: { content: unknown[] };
+    }> = [];
+    let cloudflareDownloads = 0;
+    vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "test-account");
+    vi.stubEnv("CLOUDFLARE_API_TOKEN", "test-token");
     vi.stubEnv("MINIMAX_VIDEO_API_KEY", "fake-video-key");
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.endsWith("/ai/run")) {
+          gatewayBodies.push(JSON.parse(String(init?.body)));
+          return Response.json({
+            result: {
+              result: {
+                task: {
+                  id: "cloudflare-task",
+                  status: "succeeded",
+                  content: {
+                    url: "https://video-product.cdn.minimax.io/clip.mp4",
+                  },
+                },
+              },
+            },
+          });
+        }
+        if (url === "https://video-product.cdn.minimax.io/clip.mp4") {
+          cloudflareDownloads++;
+          if (cloudflareDownloads === 1)
+            return new Response(null, { status: 503 });
+        }
         if (init?.method === "POST") {
           bodies.push(JSON.parse(String(init.body)));
           return Response.json({ task_id: "task-1" });
@@ -136,8 +164,37 @@ test("clips generates from structured shot inputs and retains unsent endpoint im
         }),
       ]),
     );
+    const generateCloudflare = async () => {
+      const program = new Command();
+      registerClips(program);
+      await program.parseAsync(
+        ["clips", root, "--generate", "--video-provider", "cloudflare-h3-lite"],
+        { from: "user" },
+      );
+    };
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await generateCloudflare();
+    expect(process.exitCode).toBe(1);
+    process.exitCode = exitCode;
+    await generateCloudflare();
+    await generateCloudflare();
+    expect(process.exitCode).toBe(exitCode);
+    expect(gatewayBodies).toEqual([
+      {
+        model: "minimax/h3-lite",
+        input: {
+          content: bodies[0]?.content,
+          resolution: "480P",
+          ratio: "adaptive",
+          duration: 5,
+        },
+      },
+    ]);
+    expect(cloudflareDownloads).toBe(2);
+    expect((await readTakeIndex(root)).takes).toHaveLength(3);
   } finally {
     process.exitCode = exitCode;
+    vi.restoreAllMocks();
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
     await rm(root, { recursive: true, force: true });

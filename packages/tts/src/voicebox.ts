@@ -1,3 +1,4 @@
+import { probeAudioDuration } from "./audio-duration.js";
 import type { TTSProvider, TTSRequest, TTSResult } from "./provider.js";
 import { TTSError } from "./provider.js";
 
@@ -131,7 +132,7 @@ export function defaultVoiceForProvider(
 
 /** Parse a `--tts` / video-ask `tts` answer into frontmatter values.
  * Shapes: "voicebox:<profile>", "minimax-system", "minimax-hd", "f5tts",
- * "edge". */
+ * "cloudflare-minimax", "edge". */
 export function parseTtsChoice(
   choice: string,
   language: string,
@@ -145,6 +146,9 @@ export function parseTtsChoice(
     // reference clip; a frontmatter `voice:` pointing at another wav
     // (with its .txt transcript) overrides it at make time.
     return { ttsProvider: "f5tts" };
+  }
+  if (choice === "cloudflare-minimax") {
+    return { ttsProvider: choice, voice: minimaxSystemVoice(language) };
   }
   if (choice === "minimax-system" || choice === "minimax-hd") {
     return { ttsProvider: "minimax", voice: minimaxSystemVoice(language) };
@@ -274,7 +278,7 @@ export class VoiceboxTTSProvider implements TTSProvider {
       // effective factor on a short clip is not exactly 1/tempo (silence
       // and the clip's own shape shift it), and a reported duration that
       // disagrees with the bytes is worse than no number.
-      const probed = await probeWavDuration(out);
+      const probed = await probeAudioDuration(out);
       return {
         ...result,
         audio,
@@ -519,29 +523,6 @@ export function splitSentences(text: string): string[] {
 /** Concat pre-synthesized sentence WAVs into one stream, padding each with
  *  `pauseSec` of silence (the last segment is NOT padded). All pieces come
  *  from the same voicebox backend so they share format/encoding. */
-/** The duration of a WAV file in ms, measured with ffprobe. Returns null
- *  when ffprobe is unavailable or the file is unreadable. */
-async function probeWavDuration(file: string): Promise<number | null> {
-  const { execFile } = await import("node:child_process");
-  const { promisify } = await import("node:util");
-  try {
-    const execFileAsync = promisify(execFile);
-    const out = await execFileAsync("ffprobe", [
-      "-v",
-      "error",
-      "-show_entries",
-      "format=duration",
-      "-of",
-      "default=noprint_wrappers=1:nokey=1",
-      file,
-    ]);
-    const sec = Number.parseFloat(out.stdout.trim());
-    return Number.isFinite(sec) ? Math.round(sec * 1000) : null;
-  } catch {
-    return null;
-  }
-}
-
 async function stitchWithPauses(
   pieces: Array<{ audio: Uint8Array; durationMs: number }>,
   pauseSec: number,

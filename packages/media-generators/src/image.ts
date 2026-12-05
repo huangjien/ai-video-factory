@@ -29,6 +29,8 @@ export interface ImageProvider {
    *  edit-capable endpoint). Providers that cannot ignore the field, so
    *  callers that NEED a reference must check this and skip the others. */
   readonly supportsReferences?: boolean;
+  /** Maximum number of references accepted in one request, when limited. */
+  readonly maxReferenceImages?: number;
   generate(req: ImageRequest): Promise<ImageResult>;
 }
 

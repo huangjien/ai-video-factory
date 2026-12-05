@@ -79,6 +79,8 @@ function closestAspectRatio(width: number, height: number): string {
  * (no 4xx retry). Credentials never persisted or logged. */
 export class MiniMaxImageProvider implements ImageProvider {
   readonly name = "minimax-image";
+  readonly supportsReferences = true;
+  readonly maxReferenceImages = 1;
   private readonly apiHost: string;
   private readonly defaultModel: string;
   private readonly retrySleeps: number[];
@@ -113,6 +115,14 @@ export class MiniMaxImageProvider implements ImageProvider {
         this.name,
       );
     }
+    const references = req.referenceImages ?? [];
+    if (references.length > this.maxReferenceImages) {
+      throw new ImageGenerationError(
+        "MiniMax image-01 accepts only one character reference",
+        this.name,
+      );
+    }
+    const reference = references[0];
     const data = await withRetry(
       async () => {
         // The remote API times out at the network's whim, and `fetch`
@@ -143,6 +153,16 @@ export class MiniMaxImageProvider implements ImageProvider {
               // false today, but a brief this carefully composed must not
               // be silently rewritten because a server default moved.
               prompt_optimizer: this.promptOptimizer,
+              ...(reference === undefined
+                ? {}
+                : {
+                    subject_reference: [
+                      {
+                        type: "character",
+                        image_file: `data:${reference.contentType};base64,${reference.base64}`,
+                      },
+                    ],
+                  }),
             }),
             signal: controller.signal,
           });

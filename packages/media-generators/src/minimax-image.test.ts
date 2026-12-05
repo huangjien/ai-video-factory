@@ -68,6 +68,24 @@ describe("MiniMaxImageProvider (v0.3 phase 1) — platform.minimax.io docs", () 
     expect(body.model).toBe("image-01");
     expect(body.response_format).toBe("base64");
     expect(body.aspect_ratio).toBe("16:9");
+    expect(body).not.toHaveProperty("subject_reference");
+  });
+
+  it("sends a character reference intact and refuses to drop additional references", async () => {
+    const p = new MiniMaxImageProvider({ apiHost: baseUrl });
+    const reference = { base64: TINY_JPEG_B64, contentType: "image/jpeg" };
+    const req = { prompt: "Johnny by a fence", width: 1280, height: 720 };
+    expect(p.supportsReferences).toBe(true);
+    await p.generate({ ...req, referenceImages: [reference] });
+    expect(JSON.parse(lastBody ?? "{}").subject_reference).toEqual([
+      {
+        type: "character",
+        image_file: `data:image/jpeg;base64,${TINY_JPEG_B64}`,
+      },
+    ]);
+    await expect(
+      p.generate({ ...req, referenceImages: [reference, reference] }),
+    ).rejects.toThrow("accepts only one character reference");
   });
 
   it("maps width/height to the closest supported aspect_ratio", async () => {

@@ -2,7 +2,8 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArticle } from "@video/draft";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import { generateWithChain } from "./index.js";
 import { resolveSceneCast } from "./scene-cast.js";
 
 it("resolves story-local names to the same pinned image and hashes changes", () => {
@@ -69,4 +70,51 @@ it("resolves story-local names to the same pinned image and hashes changes", () 
   } finally {
     rmSync(workspace, { recursive: true, force: true });
   }
+});
+
+it("routes one or multiple cast references without dropping any", async () => {
+  const picture = {
+    bytes: new Uint8Array([1]),
+    contentType: "image/jpeg" as const,
+  };
+  const plain = vi.fn().mockResolvedValue(picture);
+  const single = vi.fn().mockResolvedValue(picture);
+  const multiple = vi.fn().mockResolvedValue(picture);
+  const chain = [
+    { name: "plain", provider: { name: "plain", generate: plain } },
+    {
+      name: "minimax",
+      provider: {
+        name: "minimax",
+        supportsReferences: true,
+        maxReferenceImages: 1,
+        generate: single,
+      },
+    },
+    {
+      name: "minimax-h3",
+      provider: {
+        name: "minimax-h3",
+        supportsReferences: true,
+        generate: multiple,
+      },
+    },
+  ];
+  const refs = ["YQ==", "Yg=="].map((base64) => ({
+    base64,
+    contentType: "image/jpeg",
+  }));
+  const input = { prompt: "Cast scene", width: 1920, height: 1080 };
+  const solo = { ...input, referenceImages: refs.slice(0, 1) };
+  const group = { ...input, referenceImages: refs };
+
+  await expect(generateWithChain(chain, solo)).resolves.toMatchObject({
+    servedBy: "minimax",
+  });
+  await expect(generateWithChain(chain, group)).resolves.toMatchObject({
+    servedBy: "minimax-h3",
+  });
+  expect(single).toHaveBeenCalledExactlyOnceWith(solo);
+  expect(multiple).toHaveBeenCalledExactlyOnceWith(group);
+  expect(plain).not.toHaveBeenCalled();
 });

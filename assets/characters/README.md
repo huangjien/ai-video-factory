@@ -149,9 +149,9 @@ const profile = loadCharacterProfile("assets/characters/li_shimin/character.yaml
 const lines = anchorPromptLines(profile, "li_shimin__young_prince");
 ```
 
-## 不做什么
+## 出图时使用定稿参考图
 
-- **不作为图像模型的参考图输入。** MiniMax `image-01` 没有 `subject_reference` 字段，
-  无法接收参考图条件。一致性靠**文字锚点**维持——这是能力限制，不是待补的功能。
+- 项目的 `cast` 锁定角色档案和参考图版本。镜头通过 `characters` 指定出场角色。
+- 默认使用 MiniMax。单人镜头由 `image-01` 接收一张定稿参考图，多人镜头由 MiniMax H3 按出场角色顺序接收各自的定稿参考图。选用 MiniMax 时，回退也只在 MiniMax 模型之间进行。
 - **路人不建档。** 只有跨场景/跨片复用的角色进这里。
 - **单集专属角色不进共享库。** （如《玄武门》之外的配角）留在该片的 article 里。

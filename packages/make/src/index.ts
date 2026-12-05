@@ -1061,12 +1061,17 @@ export async function generateWithChain(
     referenceImages?: { base64: string; contentType: string }[];
   },
 ): Promise<{ bytes: Uint8Array; servedBy: string }> {
-  const wantsReferences = (req.referenceImages ?? []).length > 0;
+  const referenceCount = req.referenceImages?.length ?? 0;
+  const wantsReferences = referenceCount > 0;
   // A provider with no reference endpoint IGNORES `referenceImages` — it
   // would draw the scene from the text alone and the borrowed picture
   // would vanish without a word. Such providers are skipped, not tried.
   const usable = wantsReferences
-    ? chain.filter((c) => c.provider.supportsReferences === true)
+    ? chain.filter(
+        ({ provider }) =>
+          provider.supportsReferences === true &&
+          referenceCount <= (provider.maxReferenceImages ?? Infinity),
+      )
     : chain;
   const errors: string[] = [];
   for (const { name, provider } of usable) {
@@ -1130,9 +1135,9 @@ export async function generateSceneVisuals(
     return new MockImageProvider();
   };
   const provider = constructImageProvider(opts.provider);
-  // Fallback chain: chosen provider first, then the other real providers
-  // in fixed order — MiniMax-H3 deliberately LAST. Entries whose API key
-  // is absent are dropped (a guaranteed-failure attempt is pure latency).
+  const miniMaxOnly = opts.provider.startsWith("minimax");
+  // Keep the MiniMax route within MiniMax. Other selections retain their
+  // existing fallback order. Skip fallback entries without credentials.
   const PROVIDER_ENV_KEYS: Record<string, string> = {
     minimax: "MINIMAX_API_KEY",
     "minimax-h3": "MINIMAX_API_KEY",
@@ -1148,6 +1153,7 @@ export async function generateSceneVisuals(
             n !== opts.provider &&
             n !== "mock" &&
             n !== "none" &&
+            (!miniMaxOnly || n.startsWith("minimax")) &&
             process.env[PROVIDER_ENV_KEYS[n] ?? ""] !== undefined,
         ).map((n) => ({ name: n, provider: constructImageProvider(n) })),
       ];
@@ -1255,9 +1261,10 @@ export async function generateSceneVisuals(
     mode: sourceMode,
     // Whether a reference picture can reach a provider at all. When it
     // cannot, the picture becomes the frame instead of being dropped.
-    // Keep archive routing as it was before OpenAI edits were enabled for cast.
+    // Keep the archive's existing direct-frame behavior. The MiniMax
+    // reference routes here are for character likenesses.
     referenceCapable: chain.some(
-      (c) => c.name !== "openai" && c.provider.supportsReferences === true,
+      (c) => c.name === "gemini" && c.provider.supportsReferences === true,
     ),
     ...(opts.sourcePlan !== undefined ? { plan: opts.sourcePlan } : {}),
     ...(opts.pictureSources !== undefined

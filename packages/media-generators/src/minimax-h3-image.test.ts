@@ -90,19 +90,24 @@ describe("MiniMaxH3ImageProvider — /v1/images/generations + /v1/images/edits",
     expect(result.bytes.length).toBeGreaterThan(0);
   });
 
-  it("uses the edits endpoint when reference images are present", async () => {
+  it("uses the edits endpoint and keeps multiple references in scene order", async () => {
     const p = new MiniMaxH3ImageProvider({ apiHost: baseUrl });
+    expect(p.supportsReferences).toBe(true);
     await p.generate({
       prompt: "the same apple, but green",
       width: 1280,
       height: 720,
-      referenceImages: [{ base64: TINY_JPEG_B64, contentType: "image/jpeg" }],
+      referenceImages: [
+        { base64: TINY_JPEG_B64, contentType: "image/jpeg" },
+        { base64: "c2Vjb25k", contentType: "image/png" },
+      ],
     });
     expect(lastPath).toBe("/v1/images/edits");
     const body = JSON.parse(lastBody ?? "{}");
-    expect(body.images[0].image_url).toBe(
-      `data:image/jpeg;base64,${TINY_JPEG_B64}`,
-    );
+    expect(body.images).toEqual([
+      { image_url: `data:image/jpeg;base64,${TINY_JPEG_B64}` },
+      { image_url: "data:image/png;base64,c2Vjb25k" },
+    ]);
   });
 
   it("sends the Highspeed model when configured", async () => {
@@ -294,16 +299,6 @@ describe("MiniMaxH3ImageProvider — /v1/images/generations + /v1/images/edits",
       });
       expect(result.bytes.length).toBeGreaterThan(0);
       expect(bodies).toHaveLength(1);
-    });
-
-    it("does NOT claim reference support — the image API 400s on one", () => {
-      // Verified live 2026-11-20: plain generation works (a 1920x1080 ink
-      // painting came back in one call), but a request carrying a
-      // reference picture answers 400 bad_request. A provider that claims
-      // a capability it cannot deliver makes the CALLER route the scene
-      // to it and the scene fail.
-      const p = new MiniMaxH3ImageProvider();
-      expect(p.supportsReferences).toBe(false);
     });
 
     it("passes constraintGuard: [] to disable the guard", async () => {

@@ -30,6 +30,8 @@ export interface VideoRequest {
    * text-described, so faces vary somewhat between generations.
    */
   firstFrameImageUrl?: string | undefined;
+  /** Optional endpoint image for providers with native last-frame control. */
+  lastFrameImageUrl?: string | undefined;
   /**
    * Character/set reference for H3's `reference_image` content role —
    * the model's designed character-consistency mechanism. 2026-12-03:

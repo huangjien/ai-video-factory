@@ -4,68 +4,36 @@
 
 画人物时默认先看姿势在缩略图里能否一眼读懂。动作、情绪或重量感需要强调时，可以把动势线、手势、表情或重心偏移推过写实幅度。交代哪只手、哪条腿或哪件家具在承重，给主要手势留出空隙，让手和脸完整入镜。安静的场景用较小但清楚的重心变化或视线，幅度由剧情决定。保留角色设定和剧本已经指定的动作。
 
-### Visual components (registry — 24 components)
+### Scene art direction and component selection
 
-`video make` re-derives `storyboard.yaml` from article.md on every run: each scene's `visual:` field is keyword-matched by a deterministic classifier (`packages/draft/src/visual-classifier.ts`), which picks a component and a prop builder fills structured props from caption/narration/prose. First scene is always Title — the opening card: it draws the scene's generated picture full-bleed and writes the title over it in an artistic face (`kai` = horizontal brush 楷, `brush` = vertical running-brush column; both vendored in `assets/fonts/`, SIL OFL), with the ink picked against the picture's brightness. Pick the treatment per film with `video draft --title-style kai|brush` (stamped into article.md frontmatter as `title_style:`). When editing article.md, steer visuals by putting trigger keywords in `visual:`:
+Write each scene's `visual:` in `article.md` as a description of the
+shot. Give it a visible subject, an action or state, and a setting or
+composition detail. For example, “Close-up of a hand setting a blue cup
+onto a worn wooden counter, with window light catching the handle.”
 
-| Trigger keywords in `visual:` (en / zh) | Component | Look |
-|---|---|---|
-| quote, 引用/名言/金句 | `QuoteBlock` | quote card + `——author` attribution |
-| %, percent, 增长/百分比/统计 | `StatGrid` | big numbers with count-up |
-| chart, distribution, 柱状图/分布 | `BarChart` | animated horizontal bars from `label: 40%` pairs |
-| ranking, top-5, 排名/榜单/冠军 | `Leaderboard` | ranked rows, #1 lands last |
-| checklist, 注意事项/避坑 | `Checklist` | check marks stroke on per item |
-| key insight, takeaway, 核心观点/一句话 | `BigIdea` | full-screen statement, token reveal |
-| pyramid, hierarchy, 金字塔/层级 | `PyramidDiagram` | layers drawn bottom-up |
-| venn, overlap, 交集/重叠 | `VennDiagram` | 2-3 translucent circles |
-| cycle, loop, 循环/闭环/飞轮 | `CycleDiagram` | stages on rotating ring |
-| network, pipeline, flow, node, 流程/步骤/节点 | `FlowChart` | boxes and arrows |
-| code, terminal, 代码/命令行 | `Terminal` | typewriter listing |
-| timeline, history, 历史/年表 | `Timeline` | events on a line |
-| formula, 公式 / database, 数据库 | `Callout` | info/warning/success card |
-| list, bullet, 列表/要点 | `Checklist` | item rows with stroke-on check marks (DoodleScene never auto-selected) |
-| (no match) | `AnimatedIllustration` | generic shapes, or the generated image once one exists |
+The old keyword router was retired. Words such as “timeline,” “quote,” and
+“流程” are ordinary description text. They no longer select a diagram,
+card, or other component. The default article-to-storyboard path picks
+`Title` for the opening scene and `ImageBackground` for subsequent scenes.
+With `channel_profile` set, the opening defaults to `ImageBackground` too.
+Use an explicit scene `component: Title` or `component: ImageBackground`
+when the scene needs a specific treatment.
 
-Only the last row reaches the image model. Every row above it is a
-self-rendered component, and `selfRenderedSceneNumbers()`
-(`packages/make/src/visual-cache.ts:47`) **skips image generation for those
-scenes entirely** — so a trigger keyword silently costs that scene its
-picture. There is no `Comparison` or `SvgScene` component any more; `对比`
-and `流程` route to nothing and `FlowChart` respectively.
+`Title` overlays type on the generated image. Set the title treatment with
+`video draft --title-style kai|brush`, saved as `title_style` in
+`article.md`. `kai` is horizontal brush 楷 and `brush` is a vertical
+running-brush column.
 
-**The drafter writes these trigger words on purpose — and they eat the
-picture.** The article prompt asks the drafter to name the intended
-component, so it emits lines like `…; stat keyword, close overhead view.`
-or `…; takeaway keyword, centered close-up.` The classifier matches the
-bare word anywhere in the line, so EVERY scene routes to a component and
-the whole film renders as geometry — the requested `image_style` never
-appears once. Always verify before you spend on images:
-
-```bash
-node -e 'const {pickVisualComponent}=require("./packages/draft/dist/visual-classifier.js");
-const YAML=require("yaml"),fs=require("fs");
-const md=fs.readFileSync(process.argv[1],"utf8");
-YAML.parse(md.match(/```yaml\n([\s\S]*?)\n```/)[1]).scenes.forEach((s,i)=>
-  console.log(`scene_${i+1}`, pickVisualComponent(s.visual,i===0).component));' \
-  projects/<id>/article.md
-```
-
-Every scene except the first must report `AnimatedIllustration` for the
-image model to be reached. Two traps when you clean the lines up: the
-`Callout` rules have **no trailing word boundary**, so ordinary words
-match — `tableau` hits `table`, `climbs` hits `cli`; and `Terminal`'s
-`cli` is unanchored at the end too. Rewrite the word, don't just delete
-the keyword — "a wide panorama" for "a wide tableau", "the bar rises
-toward" for "the bar climbs toward".
-
-Renderers: `remotion` covers every registered component; `canvas` → DoodleScene. New scenes need no YAML hand-editing — the storyboard regenerates, but hand edits to `storyboard.yaml` are overwritten by the next `video make` (article.md is the source of truth). One-off visual check of all components: `node scripts/render-visual-smoke.mjs` → stills in `.omo/tmp/visual-smoke/`. Branding smoke: `node scripts/render-brand-smoke.mjs` → `.omo/tmp/brand-smoke/`.
+The Remotion registry also supports `Paragraph`, `CodeBlock`, `Image`,
+`EndCard`, `Character`, `VideoBackground`, and `DoodleScene` for VDSL.
+`video make` regenerates the article-derived storyboard, so edit
+`article.md` to change the shot.
 
 ### How a `visual:` line becomes an image prompt
 
-Only `AnimatedIllustration` / `ImageBackground` scenes reach the image model.
-Everything else is a deterministic Remotion component. For those image
-scenes, a cheap LLM call expands the `visual:` line into one paragraph
-following a fixed six-part structure — **subject → scene → composition →
+`Title` and `ImageBackground` use scene images. When the pipeline needs
+to generate one, it expands the `visual:` description with the selected
+image style into one paragraph following a fixed six-part structure — **subject → scene → composition →
 lighting → style → constraints** — which is the whole prompt contract:
 
 | Part | What it must carry | Weak | Strong |
@@ -86,11 +54,10 @@ Two things decide image quality, in this order:
    single prompt. Each preset in `image-styles.yaml` names its exact colors
    and the expander is told to reuse them.
 
-The `visual:` line is only a **category hint** — often two Chinese words, and
-sometimes a raw narration sentence that was never hand-edited. The expander
-is instructed to invent the concrete subject, setting and action from the
-narration. If a scene's art keeps coming out generic, the fix is usually a
-richer `visual:` line in `article.md`, not a prompt edit.
+The expander uses `visual:` as the scene's art direction. When an image is
+too generic, revise that field with the specific subject, visible action,
+and framing you want. The field also informs archive sourcing and clip
+prompts, and changes to it invalidate the scene image cache.
 
 Edit the contract in `packages/prompts/prompts/draft-image-prompt.md` and
 `image-styles.yaml`; `video prompts show draft-image-prompt` prints it.
@@ -295,13 +262,8 @@ renderer instead.
 | Owner | Content |
 |---|---|
 | Image model | subject, environment, lighting, palette — **never text** |
-| Remotion components | geometry, layout, diagrams, counters, captions |
+| Remotion components | scene layout, title overlays, captions, and media playback |
 | Pillow, or YouTube Studio | any legible text that must exist |
-
-`visual:` lines steer the deterministic component classifier too: any
-trigger keyword in the table above turns the scene into a self-rendered
-component and it loses its generated image. `对比` steers nothing. See the
-trigger table above.
 
 > **Pillow caveat (v0.12):** the Pillow text-overlay pass is BACK, as a
 > step separate from image generation. `video make` runs
@@ -375,6 +337,15 @@ emperor with the same temple name. The matcher reads both the subject and
 the returned titles, and may answer "none": a missing picture is better
 than a wrong one.
 
+If the matcher call itself fails (provider down, rate limit), no planned
+scene gets an archive picture: each one is generated without it, and a
+frame borrowed on an earlier run is regenerated the same way. The search
+order never stands in — for the query "red ochre" its first hit was a
+museum figurine, and with no reference-capable provider that picture became
+the whole frame. Footage follows the same rule: a failed
+`video-source-match` call leaves every planned scene with its generated
+image instead of the first clip.
+
 **License rule (strict).** Only public-domain / CC0 / PDM pictures enter
 the pipeline. CC-BY and CC-BY-SA are rejected — a credit line nobody
 maintains is a rights problem waiting to happen. Every borrowed picture is
@@ -389,22 +360,36 @@ which scenes are historical (a modern film plans nothing and pays nothing).
 
 ## Write image-to-video footage prompts
 
-Give a vision-capable model the approved first frame and the shot brief.
-When the shot starts from a newly generated image, check its pose and contact
-points before using it. Attach character or style references if the production
-has them, and label their roles. Send `video_prompt` to the footage provider
-for a `READY` result, and use `editor_checks` when reviewing the clip. For
-`NEEDS_REFERENCE` or `NEEDS_BRIEF`, resolve the issue before submitting the shot.
+Prepare these inputs for each shot and give them to a vision-capable model.
+
+| Input | Requirement | What to provide |
+| --- | --- | --- |
+| `first_frame` | Required | Attach the approved image showing the starting pose, framing, and visible contact points. Check those details before using a newly generated frame. |
+| `action` | Required | Describe the action the viewer must see, in order, including when key contacts begin, change, or end. |
+| `end_state` | Required | Write one sentence describing what the viewer should see just before the cut. Add a hold instruction when the edit needs extra usable frames. |
+| `last_frame` | Optional | Prepare an approved endpoint image when exact visual continuity matters, such as a match into a close-up. |
+
+Label any accompanying character or style references by role. For `READY`,
+send `video_prompt` and the approved `first_frame` to the footage provider.
+Send `last_frame` as a native endpoint input only when the shot needs exact
+endpoint control and the selected model and integration support that input.
+Otherwise keep the image as a review reference. Use `editor_checks` to review
+the clip in either case. For `NEEDS_REFERENCE` or `NEEDS_BRIEF`, resolve the
+issue before submitting the shot.
 
 ```text
 You write concise, shot-specific image-to-video prompts for an editor.
-Use the approved first frame to establish the visible starting state,
-including pose, object placement, framing, light and style. Use the shot brief
-to determine the primary action, any intended changes, and the required end
-state. Use optional character and style references for their assigned roles.
+Use first_frame to establish the visible starting state, including pose,
+object placement, framing, contact, light and style. Use action to determine
+what happens and in what order. Use end_state to determine what must be
+visible before the cut and whether to hold it. When last_frame is supplied,
+use it to check the intended endpoint and describe any essential visible
+details in the prompt so it works with first_frame alone. Use optional
+character and style references for their assigned roles.
 If a reference disagrees with the first frame, follow the first frame for
-the visible starting state. If the brief requires a different starting state,
-ask for a corrected frame.
+the visible starting state. If first_frame is missing, action requires a
+different starting state, or last_frame conflicts with end_state, return
+NEEDS_REFERENCE and ask for the specific frame or correction.
 
 Anchor the shot on one focal subject and one primary action. Give the subject
 an identifying visible detail and place it in the frame when that helps the
@@ -429,15 +414,15 @@ If a detail is unclear but the action can still be described reliably,
 use an unambiguous visible descriptor. If the first frame conflicts with
 the required starting state, or an obscured limb or contact point makes
 the action impossible to specify reliably, return NEEDS_REFERENCE and
-state exactly what must be visible or changed. If the brief leaves the
-primary action or required cut point unresolved, return NEEDS_BRIEF and
-state the ambiguity.
+state exactly what must be visible or changed. If action or end_state is
+missing or leaves the primary action or required cut point unresolved,
+return NEEDS_BRIEF and state the ambiguity.
 
 For a usable shot, write one short paragraph in this order:
 visible starting pose, contact and shot size → action beats and any camera
 move → cut or final hold → shot-specific continuity.
 
-- Use the brief's timing. When the brief gives beat times, place those times
+- Use the supplied timing. When action gives beat times, place those times
   next to their actions. A total clip duration alone does not establish
   intermediate timestamps. Without beat times, use relative order and a
   visible cut cue when needed. Describe the final hold in terms of visible
@@ -463,11 +448,21 @@ Return:
 - status: READY | NEEDS_REFERENCE | NEEDS_BRIEF
 - video_prompt: one paragraph for READY; otherwise null
 - editor_checks: two or three observable pass criteria for READY, covering
-  the action and final state plus the most important continuity constraint;
-  otherwise an empty list
+  the order of key contacts, the final state and any required hold, and the
+  most important continuity constraint; otherwise an empty list
 - issue: null for READY; otherwise one sentence stating what to change
-  in the first frame or clarify in the brief
+  in first_frame or last_frame, or clarify in action or end_state
 ```
+
+For a standalone cup placement, attach a `first_frame` showing the hand
+gripping the handle with the cup bottom visibly above the table. Set
+`action` to “Lower the cup until its base rests on the table, then release
+the handle and move the hand slightly away.” Set `end_state` to “The cup
+rests on the table and the hand is clear of the handle, holding until the
+cut.” Omit `last_frame` for this shot. If the next shot cuts to a close-up of
+the same cup, prepare a `last_frame` fixing its position and handle
+orientation to match. For either setup, review the action in playback and
+confirm that the base makes contact before the fingers release.
 
 ## Public-domain footage scenes (`--video-sources`)
 

@@ -73,6 +73,8 @@ export const ADVANCED_VERBS: readonly string[] = [
   "audio",
   "audio-asset",
   "mix",
+  "edit",
+  "clips",
   "thumbnail",
   "shorts",
   "youtube",

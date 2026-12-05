@@ -13,6 +13,8 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { Command } from "commander";
 import { formatRunId, writeRun, approveCheckpoint } from "@video/workflow";
+import type { Storyboard } from "@video/vdsl";
+import { inspectFootage } from "@video/video-renderer";
 import { findRepoRoot } from "./learn-command.js";
 import { slugifyProjectName } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
@@ -792,7 +794,34 @@ export async function runBacklogAuto(
   if (!approveZh.ok) return fail("approve-storyboard-zh", 1);
   record("approve-storyboard-zh", 0);
 
-  const makeZhCode = await runMakeCli({ project: slug, cwd: repoRoot });
+  const chooseRender = async (root: string, lang: string): Promise<boolean> => {
+    let reason: string;
+    let requireFootage = false;
+    try {
+      const storyboard = parseYaml(
+        readFileSync(path.join(root, "storyboard", "storyboard.yaml"), "utf8"),
+      ) as Storyboard;
+      if (storyboard.scenes.length === 0) {
+        reason = "storyboard has no scenes";
+      } else {
+        const coverage = await inspectFootage(root, storyboard.scenes);
+        requireFootage = coverage.errors.length === 0;
+        reason = coverage.errors[0] ?? "footage covers every planned scene";
+      }
+    } catch (error) {
+      reason = `footage check failed: ${(error as Error).message}`;
+    }
+    const decision = `render ${lang}: ${requireFootage ? "make-footage" : "make"} (${reason})`;
+    conditions.push(decision);
+    console.log(`▷ ${decision}`);
+    return requireFootage;
+  };
+
+  const makeZhCode = await runMakeCli({
+    project: slug,
+    cwd: repoRoot,
+    requireFootage: await chooseRender(zhRoot, "zh"),
+  });
   if (makeZhCode !== 0) return fail("make-zh", makeZhCode);
   record("make-zh", 0);
 
@@ -813,6 +842,7 @@ export async function runBacklogAuto(
     project: slug,
     lang: "en-US",
     cwd: repoRoot,
+    requireFootage: await chooseRender(enRoot, "en-US"),
   });
   if (makeEnCode !== 0) return fail("make-en", makeEnCode);
   record("make-en", 0);

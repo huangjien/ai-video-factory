@@ -37,6 +37,23 @@ Constraints:
   WRONG:   `description: "第一行… 把"书名"换成…"` — the inner quotes break it.
 - VISUAL STYLE — prefer people over screens in both thumbnail and shorts.
 
+FICTION — when the video adapts a story, novel, folk tale or any other work
+of fiction, the package is bound by the work, not by the click:
+- `title` is the work's OWN title, in the video's language, with the author
+  after it (for example 《忙碌经纪人的罗曼史》｜欧·亨利). A subtitle may name
+  the form (短篇小说 / 有声连环画) or the collection it came from. It may NOT
+  restate the plot, name the ending, or promise the twist — no "反转解读",
+  no "结局", no "他其实…".
+- Nothing a reader sees before the ending may give it away: not the title,
+  not the opening lines of `description`, not a chapter title, not
+  `shorts_hook`, not `thumbnail_prompt`. Open the description with the
+  premise exactly as the original opens it. Discussion of the ending comes
+  after a line that says the video discusses it — never in the opening.
+- `shorts_hook` is written for a viewer who has not read the story: it sets
+  the scene and the tension and stops. It does not narrate the last page.
+- `thumbnail_prompt` shows a scene the original shows BEFORE its reveal.
+- The SEO and curiosity advice in this prompt applies to non-fiction only.
+
 HARD RULES for thumbnail_prompt and shorts_hook:
 - NEVER include text, subtitles, watermarks, logos, captions, titles, or brand names in the image.
 - NEVER describe posters, infographics, dashboards, terminals, code blocks, or abstract UI.

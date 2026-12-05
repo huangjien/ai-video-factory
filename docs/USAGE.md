@@ -200,6 +200,118 @@ log says so; scenes with a public-domain clip on disk or a borrowed archive
 frame get no clip prompt.
 
 
+#### Edit existing footage
+
+For shot-based productions, use `video clips <project> --scenes 8,9` to
+scaffold `production/shots.json` from the storyboard and article, then
+refine the shot coverage and references. Use stable shot IDs. A shot's
+`duration` is its planned edit length, while `generation.seconds` is the
+requested provider clip length.
+
+For a new image-to-video shot, set its `generation` object as follows:
+
+```json
+{
+  "seconds": 5,
+  "first_frame": "assets/frames/cup-start.png",
+  "action": "Lower the cup until its base rests on the table, then release the handle and move the hand slightly away.",
+  "end_state": "The cup is steady and the hand is clear of the handle, holding until the cut.",
+  "last_frame": "assets/frames/cup-end.png"
+}
+```
+
+Omit `last_frame` unless the ending needs exact framing or continuity.
+Frame paths are project-relative. The command combines the action and end
+state with any optional `generation.prompt` for camera, lighting, and style.
+It sends the last frame to supported MiniMax H3 models and records its
+path and use in the take's request receipt. For other model IDs the image
+stays available for review and is left out of the model request.
+Review the action in playback as well as the final frame. In this example,
+the cup base must contact the table before the fingers release.
+Existing `prompt` with `firstFrame` or `reference` recipes remain readable.
+
+```bash
+video clips <project> --import production/take-import.json
+video clips <project> --shots butter --generate
+video clips <project> --approve butter/<take-id> --range 0.5:5.5 --keep 1.0:3.4
+video clips <project> --compile
+video edit <project>
+```
+
+The import manifest is a version 1 object with a `takes` array. Each entry
+specifies `shot`, `id`, a project-relative `file`, `kind`
+(`generated`, `provided`, or `still`), and `status` (`candidate`,
+`approved`, `animatic`, or `rejected`). Optional `range` and `keep`
+are source seconds expressed as `{start, end}`. The command retains
+individual media files and indexes them under `assets/footage/`.
+
+`--generate` explicitly requests configured MiniMax H3 shots and records
+their task IDs. Rerunning the same recipe resumes a submitted task or reuses
+a downloaded candidate. Use `--variant <id>` to request a distinct take.
+Review a candidate before approving it. `--compile --animatic` can include
+registered placeholders and marks the result as preview-only.
+
+The shot plan can supply `soundtrack: {file, subtitles}`, with subtitles
+timed to that soundtrack and the start of the output. The compiler locks the
+picture cut durations against that timeline. Music remains a separate mix
+input. See the [shot-based workflow design](footage-editing-design.md) for
+the handoff and review criteria.
+
+`video edit <project>` produces a cut from existing clips and records each
+revision under `edit/runs/`. It reads `edit/plan.json` when present. Without
+that file, it uses the storyboard order and durations with the standard
+scene-clip paths above. Use `--plan <project-relative-file>` for alternate
+takes, a different cut order, or an excerpt from the project.
+
+```json
+{
+  "version": 1,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "cuts": [
+    {
+      "id": "pickup",
+      "brief": "Lift the bag in place with the right hand and hold it steady.",
+      "takes": [
+        { "file": "assets/ai-video/scene_1.mp4", "keep": { "start": 0.5, "end": 4.5 } },
+        "assets/ai-video/pickup-alt.mp4"
+      ],
+      "take": 0,
+      "start": 0,
+      "end": 5
+    }
+  ]
+}
+```
+
+In and out points are source seconds. A take's `keep` range protects a
+required action or hold during revisions. Set `locked: true` to hold the
+entire cut. A cut can include `broll: {file, at, start, duration}` (in
+seconds, with `at` relative to the cut) and
+`color: {brightness, saturation}`. B-roll replaces the picture over the
+given interval while the primary audio continues. Top-level
+`music: {file, gain}` mixes a looping track. A take given as an object can
+also name a source SRT in `subtitles`. The output contains remapped captions
+as both an SRT and a selectable MP4 track.
+
+- `--index-only` records clip geometry, shot-change candidates and stills.
+  `--find <text>` searches the listed shot briefs and timed captions.
+  `--whisper-model <file>` uses an installed `whisper-cli` to transcribe
+  audio takes that lack subtitles.
+- Local review writes preview MP4s, stills, and technical QA. Supply a
+  `--feedback <file>` JSON object keyed by cut ID to apply reviewed revisions.
+  Each entry has `status`, `at` (seconds into the rendered cut),
+  `observation`, and for `revise` a `change: {take, start, end}`.
+- `--review gemini` sends the rendered motion excerpts, alternate takes,
+  and excerpts of the project context to Gemini. It supports cuts and
+  takes up to 24 seconds. The loop can trim or choose another take, with
+  up to two revisions by default. Local review remains available for
+  footage that needs a longer review window.
+- Use `video edit <project> --final edit/runs/run-…/rN` after reviewing the
+  chosen preview. The command checks the recorded EDL and source hashes
+  before exporting a separate final MP4.
+
 #### Resolving the project argument
 
 Every verb that takes a project argument resolves it the same forgiving way,

@@ -207,16 +207,9 @@ describe("resolveVideoSourcesForScenes", () => {
     expect(out.resolutions.get(1)?.note).toContain("matcher rejected");
   });
 
-  it("falls back to the search order when the matcher fails", async () => {
-    const root = projectRoot();
-    downloadClip.mockResolvedValue({
-      rawPath: path.join(root, "raw"),
-      sha256: "abc123",
-    });
-    preprocessClip.mockImplementation(async (opts: { output: string }) => {
-      await mkdir(path.dirname(opts.output), { recursive: true });
-      await writeFile(opts.output, "clip", "utf8");
-    });
+  it("gives every planned scene no footage when the matcher fails", async () => {
+    // Earlier tests in this file download on purpose — count from here.
+    downloadClip.mockClear();
     const provider: Provider = {
       name: "fake",
       async chat(_req: ChatRequest): Promise<ChatResponse> {
@@ -224,7 +217,7 @@ describe("resolveVideoSourcesForScenes", () => {
       },
     };
     const out = await resolveVideoSourcesForScenes({
-      projectRoot: root,
+      projectRoot: projectRoot(),
       article: articleWith(["a gate"]),
       provider,
       mode: "on",
@@ -232,8 +225,10 @@ describe("resolveVideoSourcesForScenes", () => {
       sources: [source],
     });
     expect(out.notes.join("\n")).toContain("matching failed");
-    // The search order stands in, so the clip still reaches the screen.
-    expect(out.videoScenes).toEqual([1]);
+    // The first search hit is NOT shown: no clip is even downloaded.
+    expect(out.videoScenes).toEqual([]);
+    expect(downloadClip).not.toHaveBeenCalled();
+    expect(out.planned).toBe(true);
   });
 
   it("drops a clip that is too short to cover the scene", async () => {

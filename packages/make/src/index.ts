@@ -1591,6 +1591,10 @@ export async function generateSceneVisuals(
     return { lines, generated: null };
   };
 
+  // Which pictures are on screen when the run starts. The credit file is
+  // rewritten when that set changes — including when a run takes the last
+  // borrowed picture away.
+  const creditedBefore = JSON.stringify(readAllSceneSources(imageDir));
   // Run the jobs in a pool, then flatten the results in SCENE order so
   // the log reads the same as a serial run.
   const results = new Array<{ lines: string[]; generated: string | null }>(
@@ -1642,14 +1646,15 @@ export async function generateSceneVisuals(
 
   // The attribution file is written from the SIDECARS on disk, not from
   // this run's records: a scene whose image was cached still borrowed a
-  // picture, and the file has to keep saying so.
-  if (sourceRecords.length > 0) {
-    const attribution = writeAttributionFile(
-      imageDir,
-      readAllSceneSources(imageDir),
-    );
+  // picture, and the file has to keep saying so. A run that credited
+  // nothing but cleared a sidecar (a scene regenerated without its
+  // picture) rewrites it too — left alone, the file goes on claiming a
+  // picture that is no longer on screen.
+  const creditedNow = readAllSceneSources(imageDir);
+  if (JSON.stringify(creditedNow) !== creditedBefore) {
+    const attribution = writeAttributionFile(imageDir, creditedNow);
     outputs.push(
-      `assets/images/${path.basename(attribution)} (${sourceRecords.length} borrowed picture(s) credited)`,
+      `assets/images/${path.basename(attribution)} (${creditedNow.length} borrowed picture(s) credited)`,
     );
   }
 

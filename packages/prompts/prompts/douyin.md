@@ -30,6 +30,16 @@ YAML syntax — get this wrong and the whole block is discarded:
   block with a strict schema that does not accept them here.
 - Topics go inline: `topics: ["面部重建", "考古"]`.
 
+FICTION — when the video adapts a story, novel, folk tale or any other work
+of fiction, the post is bound by the work, not by the scroll:
+- `title` is the work's OWN title, in the video's language, with the author
+  after it. It may NOT restate the plot, name the ending, or promise the
+  twist.
+- The `description` opens with the premise exactly as the original opens
+  it and stops before the ending.
+- `cover_prompt` shows a scene the original shows before its reveal.
+- The hook/claim advice below applies to non-fiction only.
+
 A Douyin post is read on a phone, in a feed, while scrolling. That changes
 what the copy has to do:
 - `title` is the hook, not a summary. It has to work as ONE line next to

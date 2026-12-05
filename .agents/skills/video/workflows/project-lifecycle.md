@@ -8,6 +8,13 @@
 
 发布时直接上传中文完整版、英文完整版、中文 Short 和英文 Short，四支默认设为私有。中文完整版同步投稿 B 站时，也照常上传 YouTube，无需再次确认。
 
+### 有素材的故事片先按镜头准备，再剪辑
+
+用 `video clips` 从定稿 storyboard 和文章建立镜头清单，补齐每镜的范围、
+参考帧和验收条件。关键动作生成独立 take；静态信息可用水彩插镜或缓推。
+登记或验收素材后，用 `video clips --compile` 交给 `video edit` 试剪。
+有动作占位的版本用 `--compile --animatic` 供看片。见[镜头生成与剪辑设计](../../../../docs/footage-editing-design.md)。
+
 ## 2. Major commands
 
 Minimal API (v0.3.9+ recommended) — two commands do the whole pipeline:
@@ -93,6 +100,7 @@ Full command set:
 | `video research <topic>` | Facts + sources + claims package (feeds draft) |
 | `video motion <project>` | Per-scene animation timelines (agent + heuristics) |
 | `video mix <project>` | ffmpeg mix only (BGM + narration + SFX) |
+| `video edit <project>` | Cut existing clips with FFmpeg using the storyboard or an edit decision list. Review rendered previews locally or with opt-in Gemini motion review, then export a chosen revision. See [Edit existing footage](../../../../docs/USAGE.md#edit-existing-footage). |
 | `video qa <project>` | Render report + contact sheet |
 | `video scene <project> list/restore/approve` | Per-scene version store |
 | `video excalidraw <project>` | `.excalidraw` asset → animated SVG |

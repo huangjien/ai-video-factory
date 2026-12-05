@@ -123,6 +123,26 @@ describe("MiniMaxH3VideoProvider — /v2/video_generation (H3 flagship)", () => 
     expect(lastPollAuth).toBe("Bearer video-key");
   });
 
+  it("resumes a recorded task without submitting another request", async () => {
+    const provider = new MiniMaxH3VideoProvider({
+      apiHost: baseUrl,
+      pollIntervalMs: 1,
+      timeoutMs: 1000,
+    });
+    const result = await provider.generate(
+      {
+        prompt: "existing take",
+        width: 1920,
+        height: 1080,
+        durationSec: 6,
+      },
+      { id: "task-123" },
+    );
+    expect(result.bytes.byteLength).toBeGreaterThan(0);
+    expect(lastCreateAuth).toBeUndefined();
+    expect(lastPollAuth).toBe("Bearer video-key");
+  });
+
   it("sends the first frame as a first_frame content item with adaptive ratio", async () => {
     const p = new MiniMaxH3VideoProvider({
       apiHost: baseUrl,

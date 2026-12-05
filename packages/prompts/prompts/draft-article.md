@@ -275,6 +275,7 @@ Avoid:
 For English, use natural American English phrasing.
 
 For Chinese, use natural Simplified Chinese spoken style rather than formal written-language constructions.
+Preserve the original spelling and casing of computing commands, product names, and technical acronyms in both narration and captions. Write ls, Docker, Ansible, Kubernetes, IP, and DNS as written here. Explain an unfamiliar term in Chinese when it first appears.
 
 Do not make the narration sound like a textbook.
 
@@ -555,6 +556,12 @@ Meet the runtime by selecting and abridging passages. Use the original opening
 or an early scene as the hook when a generic hook would spoil the story or
 change its tone. Carry the same choices into the spoken scene narration, and
 identify the source edition or link when supplied.
+
+The article's `title` is then the work's OWN title, in the target language
+(the author may follow it). Nothing the viewer sees or hears before the
+original's own reveal may state or hint at the ending: not the `hook`, not
+a section heading, not a caption, not the narration. A heading that
+announces a twist ("反转…") is itself a spoiler.
 
 When the topic involves people, history, events, technology, companies, discoveries, or transformations, prefer concrete storytelling over abstract exposition.
 

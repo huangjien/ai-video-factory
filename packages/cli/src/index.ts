@@ -13,6 +13,8 @@ import { registerResearch } from "./research-command.js";
 import { registerDraft } from "./draft-command.js";
 import { registerAudioPlan } from "./audio-plan-command.js";
 import { registerMake } from "./make-command.js";
+import { registerEdit } from "./edit-command.js";
+import { registerClips } from "./clips-command.js";
 import { registerScript } from "./script-command.js";
 import { registerStoryboard } from "./storyboard-command.js";
 import { registerMotion } from "./motion-command.js";
@@ -70,6 +72,8 @@ for (const register of [
   registerDraft,
   registerAudioPlan,
   registerMake,
+  registerEdit,
+  registerClips,
   registerScript,
   registerStoryboard,
   registerMotion,

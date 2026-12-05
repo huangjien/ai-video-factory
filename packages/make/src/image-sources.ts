@@ -196,10 +196,12 @@ export async function resolveHistoricalSources(opts: {
 
   // The matcher: an archive matches STRINGS, so a query for 李治 can
   // return a Song-dynasty portrait. One LLM call for the whole video
-  // decides which picture is really the subject. Without it, the
-  // token-scored pick stands in — and it is wrong across languages.
+  // decides which picture is really the subject. Only a run without a
+  // provider (mock) falls back to the token-scored pick — a FAILED call
+  // gives the scenes no picture at all (see below).
   const provider = opts.provider;
   let picks: Map<number, number> = new Map();
+  let matchError: string | null = null;
   if (provider !== null && candidates.size > 0) {
     const scenes = [...candidates.entries()]
       .map(([scene, list]) => {
@@ -219,10 +221,18 @@ export async function resolveHistoricalSources(opts: {
     try {
       picks = await matchSceneSources(scenes, provider);
     } catch (err) {
+      matchError = (err as Error).message.slice(0, 60);
+    }
+    if (matchError !== null) {
+      // The search order never stands in for the matcher. An archive
+      // matches strings: for "red ochre" its first hit was a museum
+      // figurine, and with no reference-capable provider that picture
+      // became the whole frame. A missing picture beats a wrong one, so
+      // every planned scene is generated without one.
       notes.push(
-        `historical pictures: matching failed (${(err as Error).message.slice(0, 60)}) — falling back to the search order`,
+        `historical pictures: matching failed (${matchError}) — generating without them`,
       );
-      picks = new Map();
+      return { resolutions: new Map(), plan, notes, planned: true };
     }
   }
 

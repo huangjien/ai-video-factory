@@ -185,9 +185,11 @@ export async function resolveVideoSourcesForScenes(opts: {
   const sources = opts.sources ?? [new CommonsVideoSource()];
   const candidates = await collectVideoCandidates(plan, { sources });
 
-  // The matcher picks the real subject among the candidates; without it
-  // the token-scored pick stands in.
+  // The matcher picks the real subject among the candidates; only a run
+  // without a provider falls back to the token-scored pick — a FAILED
+  // call gives the scenes no footage at all (see below).
   let picks: Map<number, number> = new Map();
+  let matchError: string | null = null;
   if (opts.provider !== null && candidates.size > 0) {
     const matchScenes = [...candidates.entries()]
       .map(([scene, list]) => {
@@ -207,10 +209,15 @@ export async function resolveVideoSourcesForScenes(opts: {
     try {
       picks = await matchSceneVideos(matchScenes, opts.provider);
     } catch (err) {
+      matchError = (err as Error).message.slice(0, 60);
+    }
+    if (matchError !== null) {
+      // Same rule as the historical pictures: the search order never
+      // stands in for the matcher, so no unvetted clip reaches a frame.
       notes.push(
-        `video sources: matching failed (${(err as Error).message.slice(0, 60)}) — falling back to the search order`,
+        `video sources: matching failed (${matchError}) — generating without footage`,
       );
-      picks = new Map();
+      return { ...EMPTY, plan, notes, planned: true };
     }
   }
 

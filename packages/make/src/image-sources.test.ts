@@ -319,7 +319,7 @@ describe("resolveHistoricalSources", () => {
     expect(out.resolutions.get(1)?.mode).toBe("reference");
   });
 
-  it("falls back to the search order when the matcher fails", async () => {
+  it("gives every planned scene no picture when the matcher fails", async () => {
     const provider: Provider = {
       name: "fake",
       async chat(_req: ChatRequest): Promise<ChatResponse> {
@@ -336,8 +336,11 @@ describe("resolveHistoricalSources", () => {
       sources: [sourceWith("Yama.jpg")],
     });
     expect(out.notes.join("\n")).toContain("matching failed");
-    // The picture still reaches the screen — the search order stands in.
-    expect(out.resolutions.get(1)?.mode).toBe("direct");
+    // The first search hit is NOT shown: the scene is generated without
+    // an archive picture. (The hit for "red ochre" was a museum
+    // figurine, and it became the whole frame.)
+    expect(out.resolutions.size).toBe(0);
+    expect(out.planned).toBe(true);
   });
 
   it("gives a scene no picture when the matcher answers none", async () => {

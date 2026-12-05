@@ -25,6 +25,16 @@ LANGUAGE — write in the video's own language:
 - `cover_prompt` is always written in English — the image model reads
   English prompts best.
 
+FICTION — when the video adapts a story, novel, folk tale or any other work
+of fiction:
+- `title` is the work's OWN title, in the video's language, with the author
+  after it. A subtitle may name the form or the collection. It may NOT
+  restate the plot, name the ending, or promise the twist.
+- The `description` opens with the premise exactly as the original opens
+  it. The ending is not stated before a line that says the video discusses
+  it.
+- `cover_prompt` shows a scene the original shows before its reveal.
+
 YAML syntax — get this wrong and the whole block is discarded:
 - Wrap EVERY string value in double quotes. A bare string containing ":",
   "#", or a leading special character breaks the parser, and multi-line

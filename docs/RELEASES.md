@@ -208,6 +208,52 @@ ten scripts with no caller — one-off per-film visual rewrites, the old
 manual Shorts upload path that `video shorts --upload` replaced — and
 the candidate machinery that fed the corpus.
 
+**A failed picture matcher no longer shows the first search hit.** The
+historical-picture matcher (one LLM call per video) used to fall back to
+the archive's search order when the call failed. An archive matches
+strings: with the MiniMax plan exhausted (`429`, code 2056) the English
+edition of 中国画颜色的来源 drew "red ochre" as a museum figurine with
+visible genitalia, "ochre specimen" as a slime mold, and "Smithsonian
+pigment analysis" as a scallop-shell plate — each one the whole frame.
+Now a failed call gives every planned scene no archive picture: the
+scene is generated without one, a frame borrowed on an earlier run is
+regenerated the same way, and the run log says
+`matching failed (…) — generating without them`. Footage follows the
+same rule (`generating without footage`). A mock run, which has no
+provider, still uses the token-scored pick. The matcher's answer is not
+cached, so re-running `make` on a film while the provider is down
+replaces its borrowed pictures with generated ones.
+
+**The credit file follows the pictures on screen.**
+`assets/images/ATTRIBUTION.md` was rewritten only by a run that borrowed
+at least one picture, so a run that took the last picture away (the
+feature turned off, or the scenes regenerated without it) left the old
+table in place: the English edition above went on crediting twelve
+archive pictures, none of them in the film. The file is now rewritten
+whenever the set of sidecars on disk changes, and its log line counts the
+pictures on disk rather than the ones borrowed in that run.
+
+**Fiction keeps its title and its ending.** The draft prompt's storytelling
+section said to follow the original's order of revelations; it said nothing
+about the title, and the three packaging prompts (YouTube, Bilibili, Douyin)
+asked for hooks and claims with no fiction carve-out. The result: the
+packaging for O. Henry's "The Romance of a Busy Broker" led with the ending
+— "忙到忘了自己结婚？" as a title, "proposed to his own wife" as the English
+one, and the whole twist in the first line of the Bilibili description. All
+four prompts now carry a FICTION block: the title is the work's own title
+with the author after it, nothing a reader sees before the ending may state
+or hint at it (title, opening lines, chapter titles, Shorts hook, cover and
+thumbnail prompt), and the hook/claim advice applies to non-fiction only.
+The backlog judge's reasons follow the same rule.
+
+**`video thumbnail` brands the cover once.** The verb branded the
+generated image inside `generateThumbnailImage` and then a second time
+in `runThumbnail`. The second pass took the already-branded jpg as its
+base, so the canvas grew by two borders and the mascot badge was stamped
+twice (1376×816 for a 1280×720 cover). With the second call gone the
+cover is 1328×768 with one badge, the same as `video youtube --upload`
+produces.
+
 ## v0.12 (2026-11-16) — the decision layer, the 2.6 image provider, and two films
 
 Three things shipped together:

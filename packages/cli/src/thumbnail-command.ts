@@ -282,7 +282,6 @@ export async function runThumbnail(opts: ThumbnailOptions): Promise<number> {
     baseName,
   });
   if (thumbPath === null) return 1;
-  brandProjectThumbnail(resolvedProject.root, baseName);
   const branded = path.join(resolvedProject.root, "youtube", `${baseName}.jpg`);
   const finalPath = existsSync(branded) ? branded : thumbPath;
   console.log(`  next: upload ${path.basename(finalPath)} to YouTube Studio`);

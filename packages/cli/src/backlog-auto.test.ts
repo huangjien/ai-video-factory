@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -370,6 +371,34 @@ describe("runBacklogAuto — trigger gates", () => {
 
 describe("runBacklogAuto — the pipeline", () => {
   it("fires all four stages in order and auto-approves the idea", async () => {
+    approveMock.mockImplementation(async (root: string) => {
+      mkdirSync(path.join(root, "storyboard"), { recursive: true });
+      writeFileSync(
+        path.join(root, "storyboard", "storyboard.yaml"),
+        "scenes:\n  - id: scene-01\n    duration: 1\n",
+      );
+      return { ok: true };
+    });
+    const footage = path.join(
+      repoRoot,
+      "projects",
+      "为什么停火线能冻结几十年",
+      "assets",
+      "video",
+    );
+    mkdirSync(footage, { recursive: true });
+    execFileSync("ffmpeg", [
+      "-v",
+      "error",
+      "-f",
+      "lavfi",
+      "-i",
+      "testsrc2=s=64x64:d=1",
+      "-c:v",
+      "libx264",
+      path.join(footage, "scene_1.mp4"),
+    ]);
+
     const code = await runBacklogAuto(readyToFire());
     expect(code).toBe(0);
     expect(draftMock).toHaveBeenCalledTimes(1);
@@ -381,10 +410,12 @@ describe("runBacklogAuto — the pipeline", () => {
     expect(makeMock.mock.calls[0]?.[0]).toMatchObject({
       project: "为什么停火线能冻结几十年",
       cwd: repoRoot,
+      requireFootage: true,
     });
     expect(makeMock.mock.calls[1]?.[0]).toMatchObject({
       project: "为什么停火线能冻结几十年",
       lang: "en-US",
+      requireFootage: false,
     });
     expect(translateMock).toHaveBeenCalledTimes(1);
     expect(translateMock.mock.calls[0]?.[0]).toMatchObject({

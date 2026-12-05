@@ -877,7 +877,7 @@ ideas:
       - 单田芳 Shan Tianfang
   - id: 2026-11-19-中国画颜色的来源-where-chinese-painting-colors-c
     topic: 中国画颜色的来源 Where Chinese painting colors come from
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "Pigments are minerals, trade routes, and chemistry; a material-history
@@ -891,6 +891,9 @@ ideas:
       - 朱砂 cinnabar
       - 石青 azurite
       - 敦煌壁画 Dunhuang murals
+    drafting_at: 2026-12-04T05:01:00.241Z
+    project: 中国画颜色的来源-where-chinese-painting-colors-c
+    drafted_at: 2026-12-04T05:03:49.124Z
   - id: 2026-11-19-唐朝人穿什么-what-tang-dynasty-people-really-w
     topic: 唐朝人穿什么 What Tang dynasty people really wore
     status: proposed
@@ -2774,7 +2777,7 @@ ideas:
     drop_reason: 观众太熟悉（选本常见），反转没有惊喜
   - id: 2026-12-02-欧-亨利-忙碌经纪人的罗曼史-the-romance-of-a-busy-bro
     topic: 欧·亨利《忙碌经纪人的罗曼史》The Romance of a Busy Broker
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-02
     note: 交易所最忙的一天，经纪人麦克斯韦尔冲进办公室向速记员莱斯利小姐求婚；她笑着提醒他：我们昨晚八点已经在教堂结婚了，是你自己忘了。改编：适合，最省；一间办公室从九点半到午间一景到底，三个说话角色，行情风暴的电话和报价可做成音效层；完整改编约
@@ -2787,6 +2790,9 @@ ideas:
       - Miss Leslie 莱斯利小姐
       - The Four Million 四百万
     duration: 480
+    drafting_at: 2026-12-04T01:01:09.201Z
+    project: 欧-亨利-忙碌经纪人的罗曼史-the-romance-of-a-busy-bro
+    drafted_at: 2026-12-04T01:17:39.393Z
   - id: 2026-12-02-欧-亨利-女巫的面包-witches-loaves
     topic: 欧·亨利《女巫的面包》Witches' Loaves
     status: drafted
@@ -2838,7 +2844,7 @@ ideas:
     duration: 820
   - id: 2026-12-02-欧-亨利-红毛酋长的赎金-the-ransom-of-red-chief
     topic: 欧·亨利《红毛酋长的赎金》The Ransom of Red Chief
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-02
     note: 两个绑匪绑走十岁的“红毛酋长”，索价两千；孩子把绑架当成印第安游戏，拿刀要剥头皮、弹弓砸头、骑在人背上跑九十英里，绑匪一路降价，最后倒贴两百五十块把孩子送回家。改编：有条件适合；喜剧性强，但原文约
@@ -2853,6 +2859,9 @@ ideas:
       - Johnny Dorset 红毛酋长
       - Whirligigs
     duration: 1450
+    drafting_at: 2026-12-05T01:01:04.420Z
+    project: 欧-亨利-红毛酋长的赎金-the-ransom-of-red-chief
+    drafted_at: 2026-12-05T03:09:45.585Z
   - id: 2026-12-02-欧-亨利-公主与美洲狮-the-princess-and-the-puma
     topic: 欧·亨利《公主与美洲狮》The Princess and the Puma
     status: idea
@@ -2901,4 +2910,26 @@ ideas:
       - Eloise Vashner 埃洛伊丝·瓦什纳
       - The Four Million 四百万
     drop_reason: 观众太熟悉（课本篇目/名篇），反转没有惊喜
+  - id: 2026-12-04-雨钱-蒲松龄
+    topic: 《雨钱》｜蒲松龄
+    status: idea
+    source: manual
+    created: 2026-12-04
+    note: 《聊斋志异》footage
+      短片，首选试拍。秀才在书斋结识胡翁，后来求他以术济贫。保留原作揭晓顺序，先试拍胡翁挥手、铜钱随即止落。原文（识典古籍）：https://www.shidianguji.com/book/XYXLZZY/chapter/1l6395kwnz603
+    anchors:
+      - 雨钱 胡养真
+    lang: zh-CN
+    duration: 70
+  - id: 2026-12-04-毛大福-蒲松龄
+    topic: 《毛大福》｜蒲松龄
+    status: idea
+    source: manual
+    created: 2026-12-04
+    note: 《聊斋志异》footage
+      短片。行医人归途中遇狼，狼放下布包，又牵住他的衣袍。以布包里的金饰串起命案悬念，保留原作揭晓顺序。验收时检查衣袍接触和狼的跨镜辨识度。原文（维基文库，第十二卷）：https://zh.wikisource.org/zh-hans/聊齋志異/第12卷#毛大福
+    anchors:
+      - 毛大福 甯泰
+    lang: zh-CN
+    duration: 120
 

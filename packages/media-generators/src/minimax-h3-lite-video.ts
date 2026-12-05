@@ -87,6 +87,13 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
   private readonly pollIntervalMs: number;
   private readonly timeoutMs: number;
 
+  get supportsLastFrame(): boolean {
+    // Models documented for first/last-frame input on /v2/video_generation.
+    return /^MiniMax-H3(?:-(?:Highspeed|Lite|Max|Max-Turbo|MG|NC))?$/.test(
+      this.model,
+    );
+  }
+
   constructor(opts: MiniMaxH3LiteVideoProviderOptions = {}) {
     this.apiHost =
       opts.apiHost ??
@@ -121,6 +128,13 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
         role: "first_frame",
       });
     }
+    if (this.supportsLastFrame && req.lastFrameImageUrl !== undefined) {
+      content.push({
+        type: "image_url",
+        image_url: { url: req.lastFrameImageUrl },
+        role: "last_frame",
+      });
+    }
     if (req.referenceImageUrl !== undefined) {
       // H3's character-consistency role: the model keeps the referenced
       // people/set across the clip (2026-12-03 experiment).
@@ -140,17 +154,20 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
         this.name,
       );
     }
-    const hasFirstFrame = req.firstFrameImageUrl !== undefined;
+    const content = this.buildContent(req);
+    const hasEndpoint = content.some(
+      ({ role }) => role === "first_frame" || role === "last_frame",
+    );
     const body = {
       model: this.model,
-      content: this.buildContent(req),
+      content,
       resolution: pickResolution(req.height),
       duration: clampDuration(req.durationSec),
-      // With a first frame the endpoint derives the ratio from the image;
-      // without one, "adaptive" is rejected — a concrete ratio is required.
+      // With an endpoint frame the API derives the ratio from the image.
+      // Text-to-video requires a concrete ratio.
       // A reference image alone does NOT pin the ratio either (the
       // 2026-12-03 reference probe used a concrete 16:9).
-      ratio: hasFirstFrame ? "adaptive" : pickRatio(req.width, req.height),
+      ratio: hasEndpoint ? "adaptive" : pickRatio(req.width, req.height),
     };
     const res = await fetch(`${this.apiHost}/v2/video_generation`, {
       method: "POST",
@@ -243,8 +260,12 @@ export class MiniMaxH3LiteVideoProvider implements VideoProvider {
     return new Uint8Array(await res.arrayBuffer());
   }
 
-  async generate(req: VideoRequest): Promise<VideoResult> {
-    const taskId = await this.createTask(req);
+  async generate(
+    req: VideoRequest,
+    task: { id?: string; onSubmitted?: (id: string) => Promise<void> } = {},
+  ): Promise<VideoResult> {
+    const taskId = task.id ?? (await this.createTask(req));
+    if (!task.id) await task.onSubmitted?.(taskId);
     const url = await this.pollUntilDone(taskId);
     const bytes = await this.download(url);
     return { bytes, contentType: "video/mp4" };

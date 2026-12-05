@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: wolf_02
+name: 病狼
+identity:
+  era_region: 清代早期，太行山区（蒲松龄《聊斋志异·毛大福》背景）
+  role: 头顶生巨疮、被引路狼带来求医的狼
+anchors:
+  face_shape:
+    value: 深灰毛色的狼，吻部略钝，神态疲惫，两耳耳尖完整无缺口
+    basis: sourced
+    source: 本片改编设定：「耳尖完整」与引路狼（wolf_01）的左耳缺口相对。
+  silhouette:
+    value: 伏卧时身体贴地、起身迟缓，比引路狼略显粗壮
+    basis: inferred
+    note: 本片造型设定。
+  markings:
+    value: 头顶有一处圆形巨疮，疮面溃腐；治愈后留浅色疮痕，仍是辨识标记
+    basis: sourced
+    source: 原文「视顶上有巨疮，溃腐生蛆」「其一疮痕犹在」。
+  coat:
+    value: 深灰粗毛，毛色比引路狼更深更暗，因患病略显干涩
+    basis: sourced
+    source: 本片改编设定：深灰与引路狼的灰褐区分。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-05T19:58:46.353Z

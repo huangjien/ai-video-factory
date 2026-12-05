@@ -18,6 +18,7 @@ import { loadPrompt } from "@video/prompts";
 export const CHANNEL_PROFILES = [
   "chinese-storybook",
   "software-architecture-series",
+  "retention",
 ] as const;
 
 export type ChannelProfile = (typeof CHANNEL_PROFILES)[number];
@@ -37,6 +38,7 @@ const DRAFT_BLOCKS: Record<ChannelProfile, string> = {
   "software-architecture-series": loadPrompt(
     "draft-channel-software-architecture-series",
   ),
+  retention: loadPrompt("draft-channel-retention"),
 };
 
 const REVIEW_BLOCKS: Record<ChannelProfile, string> = {
@@ -44,6 +46,7 @@ const REVIEW_BLOCKS: Record<ChannelProfile, string> = {
   "software-architecture-series": loadPrompt(
     "review-channel-software-architecture-series",
   ),
+  retention: loadPrompt("review-channel-retention"),
 };
 
 /** Extra rules for the drafter's system prompt. Undefined when off. */

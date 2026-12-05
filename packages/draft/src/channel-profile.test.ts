@@ -178,6 +178,45 @@ describe("software-architecture-series profile", () => {
   });
 });
 
+describe("retention profile", () => {
+  it("resolves the registered profile", () => {
+    expect(resolveChannelProfile("retention")).toBe("retention");
+  });
+
+  it("pins the pay-first hook rule in the drafter block", () => {
+    const draft = channelDraftBlock("retention") ?? "";
+    expect(draft).toMatch(/前 5 秒即奖励/);
+    expect(draft).toMatch(/first five seconds/i);
+    expect(draft).toContain("今天我们来聊聊休息这个话题。");
+    expect(draft).toMatch(/deliver\w*\s+it/i);
+  });
+
+  it("pins the open-loop rule in the drafter block", () => {
+    const draft = channelDraftBlock("retention") ?? "";
+    expect(draft).toMatch(/open loop/i);
+    expect(draft).toContain("更多内容，敬请期待。");
+    expect(draft).toMatch(/下支拆开讲|下一支回答它/);
+    expect(draft).toMatch(/never cite an earlier episode/i);
+  });
+
+  it("keeps the film finite in the drafter block", () => {
+    const draft = channelDraftBlock("retention") ?? "";
+    expect(draft).toContain("有限性");
+    expect(draft).toMatch(/closes its own arc/i);
+  });
+
+  it("gives the judge the hook and loop checks", () => {
+    const review = channelReviewBlock("retention") ?? "";
+    expect(review).toMatch(/abstract opening/i);
+    expect(review).toMatch(/bridge scene/i);
+    expect(review).toContain("vague loop");
+    expect(review).toContain("missing loop");
+    expect(review).toContain("unresolved arc");
+    expect(review).toMatch(/forced elevation/i);
+    expect(review).toMatch(/cross-episode dependency/i);
+  });
+});
+
 describe("withChannelBlock", () => {
   it("returns the base byte-identical when the profile is off", () => {
     for (const kind of ["draft", "review"] as const) {

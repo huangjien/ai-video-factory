@@ -2923,7 +2923,7 @@ ideas:
     duration: 70
   - id: 2026-12-04-毛大福-蒲松龄
     topic: 《毛大福》｜蒲松龄
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-04
     note: 《聊斋志异》footage
@@ -2932,4 +2932,7 @@ ideas:
       - 毛大福 甯泰
     lang: zh-CN
     duration: 120
+    drafting_at: 2026-12-05T19:52:08.857Z
+    project: 毛大福-蒲松龄
+    drafted_at: 2026-12-05T19:53:08.790Z
 

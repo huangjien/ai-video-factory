@@ -5,7 +5,7 @@ metadata:
   author: local
   source: internal://~/workspace/ai-video-factory
   version: "0.11.2"  # mirrors packages/cli/src/version.ts — the doc reflects the BINARY version, the git/release tag is in docs/RELEASES.md
-  last_reviewed: 2026-11-25
+  last_reviewed: 2026-12-05
   local_only: true
   shipped_versions: [v0.4, v0.5, v0.5.1, v0.5.2, v0.5.3, v0.6, v0.6.0, v0.7, v0.7.1, v0.8, v0.8.1, v0.9, v0.9.1, v0.10, v0.11, v0.11.1, v0.11.2]  # mirrors docs/RELEASES.md tag table
 ---
@@ -21,6 +21,10 @@ A pnpm TypeScript monorepo. Two human-edit files (`article.md`, `audio-config.ya
 - `article.md` and `audio-config.yaml` are the human-editable sources. Treat storyboards and render outputs as derived; edit the source and regenerate derived files.
 - 文学作品先核对底本。同语种使用原著，跨语种优先使用经核实且可使用的目标语译著。找不到合适的译著时，直接依据原著自译，并标注自译。保留原著或所选译著的对白、叙述语气和揭晓顺序。篇幅有限时优先删节，保留人物口吻和关键段落。在 `article.md` 记录作者、书名、版本、译者（如有）和出处。
 - 小说、故事、民间传说等虚构作品：标题用原著标题（目标语译名，作者可跟在后面），不重述情节，不承诺反转。标题、开头 hook、小节标题、字幕、旁白、章节名、YouTube/B 站/抖音的标题与简介开头、封面、Shorts hook，都不得在原著揭晓之前说出或暗示结局（2026-12-04 用户明确要求：欧·亨利《忙碌经纪人的罗曼史》的发布文案把结局写进了标题和简介开头，惊喜消失）。介绍原著时按原著的开场介绍。
+- 文学改编的 article 草成后、任何付费素材生产（角色参考、关键帧、H3 take、配音）之前，必须逐节拍对照原文，产出「原文节拍 → 改编处理 → 保留/弱化/缺失」对照表与好坏评价（起伏结构、揭晓顺序、关键台词与道具），交用户裁决接受或重写；对照一致时可在答复中说明一致并省略表格（2026-12-05 用户明确要求：《毛大福》初版 article 删掉了原文后半段的危机、受械、扑空、狼救主、衔履破案，等素材生成完才发现，重出代价 125s H3 + 全套关键帧 + 配音）。
+- 首帧即真相：图生视频 take 从关键帧继承一切——画面里不该出现的人/物必须先从关键帧里去掉，只改生成提示词拦不住参考帧；修 take 前先目检首帧，首帧有错就先重出关键帧、再重出 take（2026-12-05《毛大福》scene-14b：清朝官服只改提示词重出一次无效，重出首帧后才修掉）。
+- 生产日志：每步记录模型、耗时、费用。CLI 步骤由 `runs/*.yaml` 自动记录（duration_ms / tokens / estimated_cost_usd）；agent 侧步骤（自定义图像/视频/TTS 脚本、字幕烧录、原文对照）在项目 `production/production-log.md` 逐表补记，发布时随 PUBLISHED.md 归档。余额/按字计费而单价未披露的（H3 视频、TTS、未标价的图像档位）只记用量（生成秒数、张数、段数）并标「未披露」，不估算不编造；有管线估值的（LLM 文本步骤）直接引 estimated_cost_usd（2026-12-05 用户要求：《毛大福》全流程补记 production/production-log.md）。
+- 图像生成首选 minimax（image-01 / H3-Image）：每次生成都先向 minimax 发真实请求，只有请求实际失败（配额超限、余额不足、接口报错）才按备选链回退，不凭「额度可能不够」的假设预判性跳过 minimax（2026-12-05 用户明确要求：当日 MiniMax 充值后，《毛大福》关键帧与角色图仍直走 OpenAI，未先确认 minimax 可用性）。备选链按场景区分：带角色/风格参考图的场景只能落到同样支持参考图的 openai（gemini 无参考图能力，会造成身份漂移）；无参考图的场景 minimax image-01 → openai → gemini。
 - For end-to-end creation, follow [the project lifecycle](workflows/project-lifecycle.md). Load it when operating commands or handling draft/review/revise.
 - If a user asks about visuals, image generation, captions, or rendering behavior, load [rendering and visuals](references/rendering-and-visuals.md).
 - For provider selection, package boundaries, or runtime pitfalls, load [CLI and runtime reference](references/cli-and-runtime.md).

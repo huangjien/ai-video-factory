@@ -63,6 +63,17 @@
 - [gongbi/v3](../li_shimin/refs/gongbi/v3.jpg) · superseded
 - [gongbi/v4](../li_shimin/refs/gongbi/v4.jpg) · approved
 
+## 毛大福
+
+`mao_dafu` · 清代早期，太行山区（蒲松龄《聊斋志异·毛大福》背景） · [角色档案](../mao_dafu/character.yaml)
+
+- 四十上下中年男子，面容清瘦，颧骨略高，下颌短须
+- 身形精瘦，微驼背，行走时左肩背药箱、步子稳而不快
+- 灰黑发在脑后挽小髻，头裹灰布巾
+- 靛青粗布长袍，袖口可挽起，腰束深灰布带，脚穿黑布鞋；袍摆宽大，狼能衔住
+- 磨旧的木药箱，深褐木色，皮质背带磨出浅痕，箱内药瓶与纱布
+- [gongbi/v1](../mao_dafu/refs/gongbi/v1.jpg) · approved
+
 ## 跑腿男孩 01（灰扑扑的脸）
 
 `messenger_boy_01` · 20 世纪初的纽约 · [角色档案](../messenger_boy_01/character.yaml)
@@ -152,6 +163,28 @@
 - 一顶软呢帽
 - 沾满油墨与铁锈的双手
 - [manga/v1](../stagehand_01/refs/manga/v1.jpg) · approved
+
+## 引路狼
+
+`wolf_01` · 清代早期，太行山区（蒲松龄《聊斋志异·毛大福》背景） · [角色档案](../wolf_01/character.yaml)
+
+- 灰褐毛色的山地狼，吻部尖长，眼色黄，鼻梁上一道浅灰窄纹自额延伸到吻端
+- 瘦而腿长的山地狼，肩高约及人腰，站立时头常偏向一侧
+- 左耳尖有一个明显缺口（notch），远镜也依稀可辨
+- 灰褐粗毛，背脊毛色深，腹侧与腿内侧浅；体表无伤疤
+- [gongbi/v1](../wolf_01/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../wolf_01/refs/gongbi/v2.jpg) · approved
+
+## 病狼
+
+`wolf_02` · 清代早期，太行山区（蒲松龄《聊斋志异·毛大福》背景） · [角色档案](../wolf_02/character.yaml)
+
+- 深灰毛色的狼，吻部略钝，神态疲惫，两耳耳尖完整无缺口
+- 伏卧时身体贴地、起身迟缓，比引路狼略显粗壮
+- 头顶有一处圆形巨疮，疮面溃腐；治愈后留浅色疮痕，仍是辨识标记
+- 深灰粗毛，毛色比引路狼更深更暗，因患病略显干涩
+- [gongbi/v1](../wolf_02/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../wolf_02/refs/gongbi/v2.jpg) · approved
 
 ## 青年男性 01（细高个）
 

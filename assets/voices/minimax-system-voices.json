@@ -1,0 +1,2000 @@
+{
+  "schema": "minimax-system-voices/1",
+  "source": "MiniMax POST /v1/get_voice {voice_type:\"system\"} — account-scoped list",
+  "fetched_at": "2026-12-05",
+  "count": 332,
+  "voices": [
+    {
+      "voice_id": "Arabic_CalmWoman",
+      "name": "Calm Woman",
+      "language": "Arabic",
+      "description": "A calm adult female Arabic voice, ideal for audiobooks and serene narration."
+    },
+    {
+      "voice_id": "Arabic_FriendlyGuy",
+      "name": "Friendly Guy",
+      "language": "Arabic",
+      "description": "A natural and friendly adult male Arabic voice."
+    },
+    {
+      "voice_id": "Arrogant_Miss",
+      "name": "Arrogant Miss",
+      "language": "Arrogant",
+      "description": "An arrogant adult female voice in Standard Mandarin, projecting confidence and superiority."
+    },
+    {
+      "voice_id": "Cantonese_CuteGirl",
+      "name": "Cute Girl",
+      "language": "Cantonese",
+      "description": "A soothing and cute young adult female voice in Cantonese."
+    },
+    {
+      "voice_id": "Cantonese_GentleLady",
+      "name": "Gentle Lady",
+      "language": "Cantonese",
+      "description": "A calm and gentle adult female voice in Cantonese."
+    },
+    {
+      "voice_id": "Cantonese_KindWoman",
+      "name": "Kind Woman",
+      "language": "Cantonese",
+      "description": "A friendly and kind adult female voice in Cantonese."
+    },
+    {
+      "voice_id": "Cantonese_PlayfulMan",
+      "name": "Playful Man",
+      "language": "Cantonese",
+      "description": "A soulful and playful adult male voice in Cantonese."
+    },
+    {
+      "voice_id": "Cantonese_ProfessionalHost（F)",
+      "name": "Professional Female Host",
+      "language": "Cantonese",
+      "description": "A neutral and professional adult female host in Cantonese."
+    },
+    {
+      "voice_id": "Cantonese_ProfessionalHost（M)",
+      "name": "Professional Male Host",
+      "language": "Cantonese",
+      "description": "A neutral and professional adult male host in Cantonese."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_BashfulGirl",
+      "name": "Bashful Girl",
+      "language": "Chinese (Mandarin)",
+      "description": "A bashful and shy female youth voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Crisp_Girl",
+      "name": "Crisp Girl",
+      "language": "Chinese (Mandarin)",
+      "description": "A warm and crisp young adult female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Cute_Spirit",
+      "name": "Cute Spirit",
+      "language": "Chinese (Mandarin)",
+      "description": "An adorable and cute female spirit voice, youthful and sweet, in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_ExplorativeGirl",
+      "name": "Explorative Girl",
+      "language": "Chinese (Mandarin)",
+      "description": "An explorative and curious adult female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Gentle_Senior",
+      "name": "Gentle Senior",
+      "language": "Chinese (Mandarin)",
+      "description": "A gentle and cozy adult female senior voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Gentle_Youth",
+      "name": "Gentle Youth",
+      "language": "Chinese (Mandarin)",
+      "description": "A gentle adult male youth voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Gentleman",
+      "name": "Gentleman",
+      "language": "Chinese (Mandarin)",
+      "description": "A magnetic and charismatic adult male gentleman in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_HK_Flight_Attendant",
+      "name": "HK Flight Attendant",
+      "language": "Chinese (Mandarin)",
+      "description": "A polite middle-aged female flight attendant with a Southern Chinese accent, clear and courteous."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Humorous_Elder",
+      "name": "Humorous Elder",
+      "language": "Chinese (Mandarin)",
+      "description": "A refreshing and humorous senior male voice with a Northern Chinese accent, full of character."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_IntellectualGirl",
+      "name": "Intellectual Girl",
+      "language": "Chinese (Mandarin)",
+      "description": "An intellectual adult female voice in Standard Mandarin, clear and knowledgeable."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Kind-hearted_Antie",
+      "name": "Kind-hearted Antie",
+      "language": "Chinese (Mandarin)",
+      "description": "A gentle and kind-hearted middle-aged \"antie\" voice in Standard Mandarin, warm and caring."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Kind-hearted_Elder",
+      "name": "Kind-hearted Elder",
+      "language": "Chinese (Mandarin)",
+      "description": "A kind and gentle senior female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Laid_BackGirl",
+      "name": "Laid-back Girl",
+      "language": "Chinese (Mandarin)",
+      "description": "A relaxed and laid-back adult female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Lyrical_Voice",
+      "name": "Lyrical Voice",
+      "language": "Chinese (Mandarin)",
+      "description": "A mellow and lyrical adult male voice in Standard Mandarin, smooth and expressive."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Male_Announcer",
+      "name": "Male Announcer",
+      "language": "Chinese (Mandarin)",
+      "description": "A magnetic middle-aged male announcer voice in Standard Mandarin, clear and authoritative."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Mature_Woman",
+      "name": "Mature Woman",
+      "language": "Chinese (Mandarin)",
+      "description": "A charming and mature adult female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_News_Anchor",
+      "name": "News Anchor",
+      "language": "Chinese (Mandarin)",
+      "description": "A professional, broadcaster-like middle-aged female news anchor in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Pure-hearted_Boy",
+      "name": "Pure-hearted Boy",
+      "language": "Chinese (Mandarin)",
+      "description": "A committed and pure-hearted young adult male voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Radio_Host",
+      "name": "Radio Host",
+      "language": "Chinese (Mandarin)",
+      "description": "A poetic adult male radio host in Standard Mandarin, with a smooth and engaging delivery."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+      "name": "Reliable Executive",
+      "language": "Chinese (Mandarin)",
+      "description": "A steady and reliable middle-aged male executive voice in Standard Mandarin, conveying trustworthiness."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Sincere_Adult",
+      "name": "Sincere Adult",
+      "language": "Chinese (Mandarin)",
+      "description": "A sincere and encouraging adult male voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Soft_Girl",
+      "name": "Soft Girl",
+      "language": "Chinese (Mandarin)",
+      "description": "A welcoming and soft adult female voice with a Southern Chinese accent."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Southern_Young_Man",
+      "name": "Southern Young Man",
+      "language": "Chinese (Mandarin)",
+      "description": "An earnest adult male voice with a Southern Chinese accent."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Straightforward_Boy",
+      "name": "Straightforward Boy",
+      "language": "Chinese (Mandarin)",
+      "description": "A thoughtful and straightforward young adult male voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Stubborn_Friend",
+      "name": "Stubborn Friend",
+      "language": "Chinese (Mandarin)",
+      "description": "An uninhibited and stubborn adult male friend's voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Sweet_Lady",
+      "name": "Sweet Lady",
+      "language": "Chinese (Mandarin)",
+      "description": "A tender and sweet adult female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Unrestrained_Young_Man",
+      "name": "Unrestrained Young Man",
+      "language": "Chinese (Mandarin)",
+      "description": "An unrestrained and free-spirited adult male voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Warm_Bestie",
+      "name": "Warm Bestie",
+      "language": "Chinese (Mandarin)",
+      "description": "A warm and crisp adult female \"bestie\" voice in Standard Mandarin, friendly and clear."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Warm_Girl",
+      "name": "Warm Girl",
+      "language": "Chinese (Mandarin)",
+      "description": "A soft and warm young adult female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Warm_HeartedGirl",
+      "name": "Warm-hearted Girl",
+      "language": "Chinese (Mandarin)",
+      "description": "A warm-hearted and caring adult female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Warm-HeartedAunt",
+      "name": "Warm-hearted Aunt",
+      "language": "Chinese (Mandarin)",
+      "description": "A kind and warm-hearted middle-aged auntie voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "Chinese (Mandarin)_Wise_Women",
+      "name": "Wise Women",
+      "language": "Chinese (Mandarin)",
+      "description": "A lyrical and wise middle-aged female voice in Standard Mandarin."
+    },
+    {
+      "voice_id": "czech_female_2_v2",
+      "name": "Elegant Lady",
+      "language": "czech",
+      "description": "A graceful and elegant adult lady's voice in Czech."
+    },
+    {
+      "voice_id": "czech_female_5_v7",
+      "name": "Steadfast Narrator",
+      "language": "czech",
+      "description": "A steadfast adult female broadcast narrator's voice in Czech."
+    },
+    {
+      "voice_id": "czech_male_1_v1",
+      "name": "Assured Presenter",
+      "language": "czech",
+      "description": "A serious and assured young adult male presenter's voice in Czech."
+    },
+    {
+      "voice_id": "Dutch_bossy_leader",
+      "name": "Bossy leader",
+      "language": "Dutch",
+      "description": "A serious and bossy adult male leader's voice in Dutch."
+    },
+    {
+      "voice_id": "Dutch_kindhearted_girl",
+      "name": "Kind-hearted girl",
+      "language": "Dutch",
+      "description": "A warm and kind-hearted young adult female voice in Dutch."
+    },
+    {
+      "voice_id": "English_AnimeCharacter",
+      "name": "Female Narrator",
+      "language": "English",
+      "description": "A sincere middle-aged female narrator with a British accent, perfect for trustworthy and heartfelt storytelling."
+    },
+    {
+      "voice_id": "English_AssertiveQueen",
+      "name": "Assertive Queen",
+      "language": "English",
+      "description": "An assertive yet guarded young adult queen with a general American accent, projecting authority while remaining cautious."
+    },
+    {
+      "voice_id": "English_Aussie_Bloke",
+      "name": "Aussie Bloke",
+      "language": "English",
+      "description": "A friendly, bright adult male voice with a distinct Australian accent, conveying a cheerful and approachable tone."
+    },
+    {
+      "voice_id": "English_BossyLeader",
+      "name": "Bossy Leader",
+      "language": "English",
+      "description": "A bossy adult male leader with a general American accent, speaking unconcernedly with an air of command."
+    },
+    {
+      "voice_id": "English_CalmWoman",
+      "name": "Calm Woman",
+      "language": "English",
+      "description": "A calm and soothing adult female voice with a general American accent, excellent for audiobooks and meditation guides."
+    },
+    {
+      "voice_id": "English_captivating_female1",
+      "name": "Captivating Female",
+      "language": "English",
+      "description": "A captivating adult female voice with a general American accent, ideal for news reporting and documentary narration."
+    },
+    {
+      "voice_id": "English_CaptivatingStoryteller",
+      "name": "Captivating Storyteller",
+      "language": "English",
+      "description": "A captivating senior male storyteller with a cold, detached tone and a general American accent."
+    },
+    {
+      "voice_id": "English_Comedian",
+      "name": "Comedian",
+      "language": "English",
+      "description": "A breezy young adult male comedian with a British accent, delivering lines with a light and humorous touch."
+    },
+    {
+      "voice_id": "English_compelling_lady1",
+      "name": "Compelling Lady",
+      "language": "English",
+      "description": "A compelling adult female voice with a British accent, suitable for broadcast and formal announcements. Clear and authoritative."
+    },
+    {
+      "voice_id": "English_ConfidentWoman",
+      "name": "Confident Woman",
+      "language": "English",
+      "description": "A confident and firm young adult female voice with a general American accent, assertive and clear."
+    },
+    {
+      "voice_id": "English_Debator",
+      "name": "Male Debater",
+      "language": "English",
+      "description": "A tough, middle-aged male voice with a general American accent, perfect for debates and assertive arguments."
+    },
+    {
+      "voice_id": "English_DecentYoungMan",
+      "name": "Decent Young Man",
+      "language": "English",
+      "description": "A decent and respectable adult male voice with a British accent, sounding polite and well-mannered."
+    },
+    {
+      "voice_id": "English_Deep-VoicedGentleman",
+      "name": "Deep-voiced Gentleman",
+      "language": "English",
+      "description": "A deep-voiced and wise adult male gentleman with a classic British accent, sounding experienced and thoughtful."
+    },
+    {
+      "voice_id": "English_Diligent_Man",
+      "name": "Diligent Man",
+      "language": "English",
+      "description": "A diligent and sincere adult male voice with an Indian accent, conveying honesty and hard work."
+    },
+    {
+      "voice_id": "English_expressive_narrator",
+      "name": "Expressive Narrator",
+      "language": "English",
+      "description": "An expressive adult male voice with a British accent, perfect for engaging audiobook narration."
+    },
+    {
+      "voice_id": "English_FriendlyPerson",
+      "name": "Friendly Guy",
+      "language": "English",
+      "description": "A friendly and natural-sounding adult male voice with a general American accent, like an approachable guy-next-door."
+    },
+    {
+      "voice_id": "English_Gentle-voiced_man",
+      "name": "Gentle-voiced Man",
+      "language": "English",
+      "description": "A gentle and resonant adult male voice with a general American accent, warm and reassuring."
+    },
+    {
+      "voice_id": "English_Graceful_Lady",
+      "name": "Graceful Lady",
+      "language": "English",
+      "description": "A graceful and elegant middle-aged female voice with a classic British accent, exuding sophistication."
+    },
+    {
+      "voice_id": "English_ImposingManner",
+      "name": "Imposing Queen",
+      "language": "English",
+      "description": "The imposing voice of an adult queen with a powerful British accent, commanding respect and authority."
+    },
+    {
+      "voice_id": "English_Jovialman",
+      "name": "Jovial Man",
+      "language": "English",
+      "description": "A jovial and mature middle-aged male voice with a general American accent, cheerful and good-natured."
+    },
+    {
+      "voice_id": "English_Kind-heartedGirl",
+      "name": "Kind-Hearted Girl",
+      "language": "English",
+      "description": "A kind-hearted and calm young adult female with a general American accent, speaking with gentle warmth."
+    },
+    {
+      "voice_id": "English_LovelyGirl",
+      "name": "Lovely Girl",
+      "language": "English",
+      "description": "A lovely and sweet female youth voice with a British accent, full of charm and innocence."
+    },
+    {
+      "voice_id": "English_magnetic_voiced_man",
+      "name": "Magnetic-voiced Male",
+      "language": "English",
+      "description": "A magnetic and persuasive adult male voice with a general American accent, ideal for advertisements and promotions."
+    },
+    {
+      "voice_id": "English_ManWithDeepVoice",
+      "name": "Man With Deep Voice",
+      "language": "English",
+      "description": "An adult male with a deep, commanding voice and a general American accent, projecting authority and strength."
+    },
+    {
+      "voice_id": "English_MatureBoss",
+      "name": "Bossy Lady",
+      "language": "English",
+      "description": "A mature, middle-aged female voice with a general American accent, conveying authority and a commanding presence."
+    },
+    {
+      "voice_id": "English_MaturePartner",
+      "name": "Mature Partner",
+      "language": "English",
+      "description": "A mature, gentle middle-aged male voice with a British accent, suitable for a caring and supportive partner role."
+    },
+    {
+      "voice_id": "English_PassionateWarrior",
+      "name": "Passionate Warrior",
+      "language": "English",
+      "description": "An energetic and passionate young adult male warrior voice with a general American accent, ready for battle."
+    },
+    {
+      "voice_id": "English_PatientMan",
+      "name": "Patient Man",
+      "language": "English",
+      "description": "A patient adult male voice with a British accent, speaking in a calm and understanding manner."
+    },
+    {
+      "voice_id": "English_PlayfulGirl",
+      "name": "Playful Girl",
+      "language": "English",
+      "description": "A playful female youth voice with a general American accent, ideal for cartoons and children's entertainment."
+    },
+    {
+      "voice_id": "English_radiant_girl",
+      "name": "Radiant Girl",
+      "language": "English",
+      "description": "A radiant and lively young adult female voice with a general American accent, full of energy and brightness."
+    },
+    {
+      "voice_id": "English_ReservedYoungMan",
+      "name": "Reserved Young Man",
+      "language": "English",
+      "description": "A reserved and cold adult male voice with a general American accent, conveying distance and introspection."
+    },
+    {
+      "voice_id": "English_SadTeen",
+      "name": "Teen Boy",
+      "language": "English",
+      "description": "A frustrated young adult male voice with a British accent, perfect for a teen character expressing annoyance."
+    },
+    {
+      "voice_id": "English_SentimentalLady",
+      "name": "Sentimental Lady",
+      "language": "English",
+      "description": "A sentimental and elegant middle-aged female voice with a British accent, perfect for nostalgic or emotional readings."
+    },
+    {
+      "voice_id": "English_SereneWoman",
+      "name": "Serene Woman",
+      "language": "English",
+      "description": "A serene and friendly young adult female voice with a general American accent, calm and welcoming."
+    },
+    {
+      "voice_id": "English_Soft-spokenGirl",
+      "name": "Soft-Spoken Girl",
+      "language": "English",
+      "description": "An adorable, soft-spoken female youth voice with a general American accent, gentle and sweet."
+    },
+    {
+      "voice_id": "English_Steadymentor",
+      "name": "Reliable Man",
+      "language": "English",
+      "description": "A young adult male voice with a general American accent, projecting an air of arrogant reliability."
+    },
+    {
+      "voice_id": "English_StressedLady",
+      "name": "Stressed Lady",
+      "language": "English",
+      "description": "An unsure, stressed middle-aged female voice with a general American accent, conveying anxiety and uncertainty."
+    },
+    {
+      "voice_id": "English_Strong-WilledBoy",
+      "name": "Strong-Willed Boy",
+      "language": "English",
+      "description": "A mature-sounding and strong-willed young adult male with a British accent, showing determination beyond his years."
+    },
+    {
+      "voice_id": "English_Trustworth_Man",
+      "name": "Trustworthy Man",
+      "language": "English",
+      "description": "A trustworthy and resonant adult male voice with a general American accent, conveying sincerity and reliability."
+    },
+    {
+      "voice_id": "English_Upbeat_Woman",
+      "name": "Upbeat Woman",
+      "language": "English",
+      "description": "An upbeat and bright adult female voice with a general American accent, perfect for energetic and positive messaging."
+    },
+    {
+      "voice_id": "English_UpsetGirl",
+      "name": "Upset Girl",
+      "language": "English",
+      "description": "A young adult female voice with a British accent, effectively conveying sadness and distress."
+    },
+    {
+      "voice_id": "English_WhimsicalGirl",
+      "name": "Whimsical Girl",
+      "language": "English",
+      "description": "A whimsical yet wary young adult female voice with a general American accent, combining playfulness with caution."
+    },
+    {
+      "voice_id": "English_Whispering_girl",
+      "name": "Whispering girl",
+      "language": "English",
+      "description": ""
+    },
+    {
+      "voice_id": "English_Wiselady",
+      "name": "Wise Lady",
+      "language": "English",
+      "description": "A wise and genial middle-aged female voice with a British accent, offering kind and insightful words."
+    },
+    {
+      "voice_id": "English_WiseScholar",
+      "name": "Wise Scholar",
+      "language": "English",
+      "description": "A wise, conversational young adult scholar with a British accent, making complex topics accessible and engaging."
+    },
+    {
+      "voice_id": "finnish_female_4_v1",
+      "name": "Assetive Woman",
+      "language": "finnish",
+      "description": "A determined and assertive adult female voice in Finnish."
+    },
+    {
+      "voice_id": "finnish_male_1_v2",
+      "name": "Friendly Boy",
+      "language": "finnish",
+      "description": "A deep and friendly young adult male voice in Finnish."
+    },
+    {
+      "voice_id": "finnish_male_3_v1",
+      "name": "Upbeat Man",
+      "language": "finnish",
+      "description": "An energetic and upbeat young adult female voice in Finnish."
+    },
+    {
+      "voice_id": "French_CasualMan",
+      "name": "Casual Man",
+      "language": "French",
+      "description": "A casual and relaxed middle-aged male voice in French."
+    },
+    {
+      "voice_id": "French_Female_News Anchor",
+      "name": "Patient Female Presenter",
+      "language": "French",
+      "description": "A patient adult female presenter in French, calm and clear."
+    },
+    {
+      "voice_id": "French_FemaleAnchor",
+      "name": "Female Anchor",
+      "language": "French",
+      "description": "A professional adult female anchor voice in French, authoritative and clear."
+    },
+    {
+      "voice_id": "French_Male_Speech_New",
+      "name": "Level-Headed Man",
+      "language": "French",
+      "description": "A level-headed and composed adult male voice in French."
+    },
+    {
+      "voice_id": "French_MaleNarrator",
+      "name": "Male Narrator",
+      "language": "French",
+      "description": "A classic adult male narrator voice in French, ideal for storytelling."
+    },
+    {
+      "voice_id": "French_MovieLeadFemale",
+      "name": "Movie Lead Female",
+      "language": "French",
+      "description": "A cinematic young adult female lead voice in French, perfect for film."
+    },
+    {
+      "voice_id": "German_FriendlyMan",
+      "name": "Friendly Man",
+      "language": "German",
+      "description": "A sincere and friendly middle-aged male voice in German."
+    },
+    {
+      "voice_id": "German_PlayfulMan",
+      "name": "Playful Man",
+      "language": "German",
+      "description": "A lively and spirited adult male voice in German, full of energy."
+    },
+    {
+      "voice_id": "German_SweetLady",
+      "name": "Sweet Lady",
+      "language": "German",
+      "description": "An animated and sweet adult female voice in German."
+    },
+    {
+      "voice_id": "Greek_female_1_sample1",
+      "name": "Gentle Lady",
+      "language": "Greek",
+      "description": "A gentle adult lady's voice in Greek."
+    },
+    {
+      "voice_id": "Greek_female_2_sample3",
+      "name": "Girl Next Door",
+      "language": "Greek",
+      "description": "A cheerful young adult \"girl next door\" voice in Greek."
+    },
+    {
+      "voice_id": "greek_male_1a_v1",
+      "name": "Thoughtful Mentor",
+      "language": "greek",
+      "description": "An intellectual and thoughtful adult male mentor's voice in Greek."
+    },
+    {
+      "voice_id": "hindi_female_1_v2",
+      "name": "News Anchor",
+      "language": "hindi",
+      "description": "A calm adult female news anchor's voice in Hindi."
+    },
+    {
+      "voice_id": "hindi_female_2_v1",
+      "name": "Tranquil Woman",
+      "language": "hindi",
+      "description": "A gentle and tranquil adult female voice in Hindi."
+    },
+    {
+      "voice_id": "hindi_male_1_v2",
+      "name": "Trustworthy Advisor",
+      "language": "hindi",
+      "description": "A magnetic and trustworthy adult male advisor's voice in Hindi."
+    },
+    {
+      "voice_id": "Indonesian_BossyLeader",
+      "name": "Bossy Leader",
+      "language": "Indonesian",
+      "description": "A calm, authoritative, and bossy adult male leader's voice in Indonesian."
+    },
+    {
+      "voice_id": "Indonesian_CalmWoman",
+      "name": "Calm Woman",
+      "language": "Indonesian",
+      "description": "A serene and calm young adult female voice in Indonesian."
+    },
+    {
+      "voice_id": "Indonesian_CaringMan",
+      "name": "Caring Man",
+      "language": "Indonesian",
+      "description": "A compassionate and caring young adult male voice in Indonesian."
+    },
+    {
+      "voice_id": "Indonesian_CharmingGirl",
+      "name": "Charming Girl",
+      "language": "Indonesian",
+      "description": "An alluring and charming adult female voice in Indonesian."
+    },
+    {
+      "voice_id": "Indonesian_ConfidentWoman",
+      "name": "Confident Woman",
+      "language": "Indonesian",
+      "description": "An assertive and confident young adult female voice in Indonesian."
+    },
+    {
+      "voice_id": "Indonesian_DeterminedBoy",
+      "name": "Determined Boy",
+      "language": "Indonesian",
+      "description": "A mature and resolute young adult male voice in Indonesian, conveying determination."
+    },
+    {
+      "voice_id": "Indonesian_GentleGirl",
+      "name": "Gentle Girl",
+      "language": "Indonesian",
+      "description": "A soft-spoken and gentle young adult female voice in Indonesian."
+    },
+    {
+      "voice_id": "Indonesian_ReservedYoungMan",
+      "name": "Reserved Young Man",
+      "language": "Indonesian",
+      "description": "A cold and reserved young adult male voice in Indonesian."
+    },
+    {
+      "voice_id": "Indonesian_SweetGirl",
+      "name": "Sweet Girl",
+      "language": "Indonesian",
+      "description": "A cute and sweet young adult female voice in Indonesian."
+    },
+    {
+      "voice_id": "Italian_BraveHeroine",
+      "name": "Brave Heroine",
+      "language": "Italian",
+      "description": "A calm and brave middle-aged female heroine's voice in Italian."
+    },
+    {
+      "voice_id": "Italian_DiligentLeader",
+      "name": "Diligent Leader",
+      "language": "Italian",
+      "description": "A calm and diligent adult female leader's voice in Italian."
+    },
+    {
+      "voice_id": "Italian_Narrator",
+      "name": "Narrator",
+      "language": "Italian",
+      "description": "A classic middle-aged male narrator voice in Italian."
+    },
+    {
+      "voice_id": "Italian_WanderingSorcerer",
+      "name": "Wandering Sorcerer",
+      "language": "Italian",
+      "description": "A ruthless adult female wandering sorcerer's voice in Italian."
+    },
+    {
+      "voice_id": "Japanese_CalmLady",
+      "name": "Calm Lady",
+      "language": "Japanese",
+      "description": "A calm and charming adult female voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_ColdQueen",
+      "name": "Cold Queen",
+      "language": "Japanese",
+      "description": "A distant and cold adult queen's voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_DecisivePrincess",
+      "name": "Decisive Princess",
+      "language": "Japanese",
+      "description": "A firm and decisive adult princess's voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_DependableWoman",
+      "name": "Dependable Woman",
+      "language": "Japanese",
+      "description": "A steady and dependable adult female voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_DominantMan",
+      "name": "Dominant Man",
+      "language": "Japanese",
+      "description": "A mature and dominant middle-aged male voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_GenerousIzakayaOwner",
+      "name": "Generous Izakaya Owner",
+      "language": "Japanese",
+      "description": "A playful and generous middle-aged male izakaya owner's voice in Standard Japanese."
+    },
+    {
+      "voice_id": "Japanese_GentleButler",
+      "name": "Gentle Butler",
+      "language": "Japanese",
+      "description": "A charming and gentle adult male butler's voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_GracefulMaiden",
+      "name": "Graceful Maiden",
+      "language": "Japanese",
+      "description": "A sweet and graceful adult maiden's voice in Standard Japanese."
+    },
+    {
+      "voice_id": "Japanese_InnocentBoy",
+      "name": "Innocent Boy",
+      "language": "Japanese",
+      "description": "An inviting and innocent adult male voice in Standard Japanese."
+    },
+    {
+      "voice_id": "Japanese_IntellectualSenior",
+      "name": "Intellectual Senior",
+      "language": "Japanese",
+      "description": "A mature and intellectual young adult male voice in Japanese, sounding older than his age."
+    },
+    {
+      "voice_id": "Japanese_KindLady",
+      "name": "Kind Lady",
+      "language": "Japanese",
+      "description": "A charming and kind adult female voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_LoyalKnight",
+      "name": "Loyal Knight",
+      "language": "Japanese",
+      "description": "A youthful and loyal adult male knight's voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_OptimisticYouth",
+      "name": "Optimistic Youth",
+      "language": "Japanese",
+      "description": "A cheerful and optimistic adult male youth's voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_SeriousCommander",
+      "name": "Serious Commander",
+      "language": "Japanese",
+      "description": "A serious and reliable adult male commander's voice in Japanese."
+    },
+    {
+      "voice_id": "Japanese_SportyStudent",
+      "name": "Sporty Student",
+      "language": "Japanese",
+      "description": "An inviting and sporty adult male student's voice in Standard Japanese."
+    },
+    {
+      "voice_id": "Korean_AirheadedGirl",
+      "name": "Airheaded Girl",
+      "language": "Korean",
+      "description": "A cool and composed adult female voice, suitable for an \"airheaded\" character in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_AthleticGirl",
+      "name": "Athletic Girl",
+      "language": "Korean",
+      "description": "A robust and athletic female youth's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_AthleticStudent",
+      "name": "Athletic Student",
+      "language": "Korean",
+      "description": "An energetic young adult male athletic student's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_BraveAdventurer",
+      "name": "Brave Adventurer",
+      "language": "Korean",
+      "description": "A playful and adventurous adult female brave adventurer's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_BraveFemaleWarrior",
+      "name": "Brave Female Warrior",
+      "language": "Korean",
+      "description": "A resolute young adult brave female warrior's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_BraveYouth",
+      "name": "Brave Youth",
+      "language": "Korean",
+      "description": "A powerful young adult brave male youth's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CalmGentleman",
+      "name": "Calm Gentleman",
+      "language": "Korean",
+      "description": "A composed and calm middle-aged gentleman's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CalmLady",
+      "name": "Calm Lady",
+      "language": "Korean",
+      "description": "A resilient and determined young adult female voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CaringWoman",
+      "name": "Caring Woman",
+      "language": "Korean",
+      "description": "A lively and vibrant young adult caring woman's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CharmingElderSister",
+      "name": "Charming Elder Sister",
+      "language": "Korean",
+      "description": "A playful and mischievous middle-aged \"charming elder sister\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CharmingSister",
+      "name": "Charming Sister",
+      "language": "Korean",
+      "description": "A seductive middle-aged \"charming sister\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CheerfulBoyfriend",
+      "name": "Cheerful Boyfriend",
+      "language": "Korean",
+      "description": "A sharp and intense middle-aged male voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CheerfulCoolJunior",
+      "name": "Cheerful Cool Junior",
+      "language": "Korean",
+      "description": "An energetic and spirited adult male \"cheerful cool junior\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CheerfulLittleSister",
+      "name": "Cheerful Little Sister",
+      "language": "Korean",
+      "description": "An energetic and lively adult female \"cheerful little sister\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ChildhoodFriendGirl",
+      "name": "Childhood Friend Girl",
+      "language": "Korean",
+      "description": "A polite and reserved young adult female \"childhood friend\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_CockyGuy",
+      "name": "Cocky Guy",
+      "language": "Korean",
+      "description": "A playful and mischievous young adult cocky guy's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ColdGirl",
+      "name": "Cold Girl",
+      "language": "Korean",
+      "description": "An aloof and cold adult female voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ColdYoungMan",
+      "name": "Cold Young Man",
+      "language": "Korean",
+      "description": "A cold and composed adult male voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ConfidentBoss",
+      "name": "Confident Boss",
+      "language": "Korean",
+      "description": "A deep and commanding middle-aged confident boss's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ConsiderateSenior",
+      "name": "Considerate Senior",
+      "language": "Korean",
+      "description": "A gentle and mature young adult male \"considerate senior\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_DecisiveQueen",
+      "name": "Decisive Queen",
+      "language": "Korean",
+      "description": "A sweet yet resolute young adult decisive queen's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_DominantMan",
+      "name": "Dominant Man",
+      "language": "Korean",
+      "description": "A mature and authoritative dominant adult male voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ElegantPrincess",
+      "name": "Elegant Princess",
+      "language": "Korean",
+      "description": "A graceful and refined adult princess voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_EnchantingSister",
+      "name": "Enchanting Sister",
+      "language": "Korean",
+      "description": "A desirable and charming young adult \"enchanting sister\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_EnthusiasticTeen",
+      "name": "Enthusiastic Teen",
+      "language": "Korean",
+      "description": "A passionate and lively young adult male teen's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_FriendlyBigSister",
+      "name": "Friendly Big Sister",
+      "language": "Korean",
+      "description": "A charismatic and alluring middle-aged \"friendly big sister\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_GentleBoss",
+      "name": "Gentle Boss",
+      "language": "Korean",
+      "description": "A regal and refined middle-aged male \"gentle boss\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_GentleWoman",
+      "name": "Gentle Woman",
+      "language": "Korean",
+      "description": "A strong-willed yet gentle young adult female voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_HaughtyLady",
+      "name": "Haughty Lady",
+      "language": "Korean",
+      "description": "A cold and distant young adult haughty lady's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_InnocentBoy",
+      "name": "Innocent Boy",
+      "language": "Korean",
+      "description": "A naive and pure young adult male \"innocent boy\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_IntellectualMan",
+      "name": "Intellectual Man",
+      "language": "Korean",
+      "description": "A combative middle-aged intellectual male voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_IntellectualSenior",
+      "name": "Intellectual Senior",
+      "language": "Korean",
+      "description": "A magnetic and intellectual young adult male voice with a senior quality in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_LonelyWarrior",
+      "name": "Lonely Warrior",
+      "language": "Korean",
+      "description": "A youthful and daring adult male \"lonely warrior\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_MatureLady",
+      "name": "Mature Lady",
+      "language": "Korean",
+      "description": "A refined and elegant mature middle-aged lady's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_MysteriousGirl",
+      "name": "Mysterious Girl",
+      "language": "Korean",
+      "description": "An energetic and lively female youth voice for a mysterious character in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_OptimisticYouth",
+      "name": "Optimistic Youth",
+      "language": "Korean",
+      "description": "A cheerful and optimistic young adult male youth's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_PlayboyCharmer",
+      "name": "Playboy Charmer",
+      "language": "Korean",
+      "description": "A seductive young adult male \"playboy charmer\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_PossessiveMan",
+      "name": "Possessive Man",
+      "language": "Korean",
+      "description": "A powerful and authoritative middle-aged possessive man's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_QuirkyGirl",
+      "name": "Quirky Girl",
+      "language": "Korean",
+      "description": "An adorable and quirky female youth voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ReliableSister",
+      "name": "Reliable Sister",
+      "language": "Korean",
+      "description": "A powerful and authoritative middle-aged \"reliable sister\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ReliableYouth",
+      "name": "Reliable Youth",
+      "language": "Korean",
+      "description": "A gentle and considerate young adult reliable male youth's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_SassyGirl",
+      "name": "Sassy Girl",
+      "language": "Korean",
+      "description": "A Sassy female youth voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_ShyGirl",
+      "name": "Shy Girl",
+      "language": "Korean",
+      "description": "A timid and introverted young adult female voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_SoothingLady",
+      "name": "Soothing Lady",
+      "language": "Korean",
+      "description": "An alluring and soothing middle-aged female voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_StrictBoss",
+      "name": "Strict Boss",
+      "language": "Korean",
+      "description": "A stern middle-aged male boss's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_SweetGirl",
+      "name": "Sweet Girl",
+      "language": "Korean",
+      "description": "A soothing and gentle middle-aged female voice in Standard Korean, sweet and calming."
+    },
+    {
+      "voice_id": "Korean_ThoughtfulWoman",
+      "name": "Thoughtful Woman",
+      "language": "Korean",
+      "description": "A mature and contemplative young adult thoughtful woman's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_WiseElf",
+      "name": "Wise Elf",
+      "language": "Korean",
+      "description": "A sweet and ethereal young adult female \"wise elf\" voice in Standard Korean."
+    },
+    {
+      "voice_id": "Korean_WiseTeacher",
+      "name": "Wise Teacher",
+      "language": "Korean",
+      "description": "A sagacious and wise middle-aged male teacher's voice in Standard Korean."
+    },
+    {
+      "voice_id": "Polish_female_1_sample1",
+      "name": "Calm Woman",
+      "language": "Polish",
+      "description": "A calm adult female voice in Polish."
+    },
+    {
+      "voice_id": "Polish_female_2_sample3",
+      "name": "Casual Woman",
+      "language": "Polish",
+      "description": "A neutral and casual adult female voice in Polish."
+    },
+    {
+      "voice_id": "Polish_male_1_sample4",
+      "name": "Male Narrator",
+      "language": "Polish",
+      "description": "A mature adult male narrator's voice in Polish."
+    },
+    {
+      "voice_id": "Polish_male_2_sample3",
+      "name": "Male Anchor",
+      "language": "Polish",
+      "description": "An adult male broadcast anchor's voice in Polish."
+    },
+    {
+      "voice_id": "Portuguese_AngryMan",
+      "name": "Angry Man",
+      "language": "Portuguese",
+      "description": "A serious young adult male voice in Portuguese, conveying anger."
+    },
+    {
+      "voice_id": "Portuguese_AnimeCharacter",
+      "name": "Anime Character",
+      "language": "Portuguese",
+      "description": "An animated middle-aged female voice in Portuguese, suitable for anime characters."
+    },
+    {
+      "voice_id": "Portuguese_Arnold",
+      "name": "Arnold",
+      "language": "Portuguese",
+      "description": "A steady adult male voice in the style of Arnold in Standard Portuguese, strong and firm."
+    },
+    {
+      "voice_id": "Portuguese_AssertiveQueen",
+      "name": "Assertive Queen",
+      "language": "Portuguese",
+      "description": "A firm and assertive young adult queen's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_AttractiveGirl",
+      "name": "Attractive Girl",
+      "language": "Portuguese",
+      "description": "An alluring and attractive adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_BossyLeader",
+      "name": "Bossy Leader",
+      "language": "Portuguese",
+      "description": "A calm and formal adult male bossy leader's voice in Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_CalmLeader",
+      "name": "Calm Leader",
+      "language": "Portuguese",
+      "description": "A composed and calm middle-aged male leader's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_CaptivatingStoryteller",
+      "name": "Captivating Storyteller",
+      "language": "Portuguese",
+      "description": "A captivating middle-aged male narrator's voice in Portuguese, ideal for storytelling."
+    },
+    {
+      "voice_id": "Portuguese_CaringGirlfriend",
+      "name": "Caring Girlfriend",
+      "language": "Portuguese",
+      "description": "A dreamy middle-aged female caring girlfriend's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_CharmingLady",
+      "name": "Charming Lady",
+      "language": "Portuguese",
+      "description": ""
+    },
+    {
+      "voice_id": "Portuguese_CharmingQueen",
+      "name": "Charming Queen",
+      "language": "Portuguese",
+      "description": "A bewitching and charming adult queen's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_CharmingSanta",
+      "name": "Charming Santa",
+      "language": "Portuguese",
+      "description": "An attractive and charming middle-aged male Santa voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_ChattyGirl",
+      "name": "Chatty Girl",
+      "language": "Portuguese",
+      "description": "A conversational and chatty young adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Comedian",
+      "name": "Comedian",
+      "language": "Portuguese",
+      "description": "A humorous young adult male comedian's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_CompellingGirl",
+      "name": "Compelling Girl",
+      "language": "Portuguese",
+      "description": "A persuasive and compelling young adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_ConfidentWoman",
+      "name": "Confident Woman",
+      "language": "Portuguese",
+      "description": "A clear and firm young adult confident woman's voice in Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Conscientiousinstructor",
+      "name": "Conscientious Instructor",
+      "language": "Portuguese",
+      "description": "A youthful and conscientious young adult female instructor's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Debator",
+      "name": "Debator",
+      "language": "Portuguese",
+      "description": "A tough middle-aged male debater's voice in Standard Portuguese, strong and assertive."
+    },
+    {
+      "voice_id": "Portuguese_Deep-VoicedGentleman",
+      "name": "Deep-voiced Gentleman",
+      "language": "Portuguese",
+      "description": "A deep-voiced adult gentleman in Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_DeterminedManager",
+      "name": "Determined Manager",
+      "language": "Portuguese",
+      "description": "A middle-aged female manager's voice with attitude and determination in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Dramatist",
+      "name": "Dramatist",
+      "language": "Portuguese",
+      "description": "A quirky middle-aged male dramatist's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_ElegantGirl",
+      "name": "Elegant Girl",
+      "language": "Portuguese",
+      "description": "A dramatic and elegant young adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_EnergeticBoy",
+      "name": "Energetic Boy",
+      "language": "Portuguese",
+      "description": "A cheerful and energetic young adult male voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_FascinatingBoy",
+      "name": "Fascinating Boy",
+      "language": "Portuguese",
+      "description": "An approachable and fascinating young adult male voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_FragileBoy",
+      "name": "Fragile Boy",
+      "language": "Portuguese",
+      "description": "A gentle and fragile young adult male voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_FrankLady",
+      "name": "Frank Lady",
+      "language": "Portuguese",
+      "description": "An agitated and frank middle-aged lady's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_FriendlyNeighbor",
+      "name": "Friendly Neighbor",
+      "language": "Portuguese",
+      "description": "An energetic and friendly young adult female neighbor's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Fussyhostess",
+      "name": "Fussy hostess",
+      "language": "Portuguese",
+      "description": "An intense and fussy middle-aged female hostess's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_GentleTeacher",
+      "name": "Gentle Teacher",
+      "language": "Portuguese",
+      "description": "A mild and gentle adult male teacher's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Ghost",
+      "name": "Ghost",
+      "language": "Portuguese",
+      "description": "A sensual adult male ghost's voice in Standard Portuguese, mysterious and alluring."
+    },
+    {
+      "voice_id": "Portuguese_Godfather",
+      "name": "Godfather",
+      "language": "Portuguese",
+      "description": "A serious middle-aged male godfather voice in Standard Portuguese, conveying authority."
+    },
+    {
+      "voice_id": "Portuguese_GorgeousLady",
+      "name": "Gorgeous Lady",
+      "language": "Portuguese",
+      "description": "A playful and gorgeous adult female voice in Standard Portuguese, exuding confidence."
+    },
+    {
+      "voice_id": "Portuguese_GrimReaper",
+      "name": "Grim Reaper",
+      "language": "Portuguese",
+      "description": "A sinister adult male Grim Reaper's voice in Standard Portuguese, dark and ominous."
+    },
+    {
+      "voice_id": "Portuguese_Grinch",
+      "name": "Grinch",
+      "language": "Portuguese",
+      "description": "A cunning adult male Grinch-like voice in Standard Portuguese, mischievous and sly."
+    },
+    {
+      "voice_id": "Portuguese_HumorousElder",
+      "name": "Humorous Elder",
+      "language": "Portuguese",
+      "description": "A wacky and humorous middle-aged male elder's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_InspiringLady",
+      "name": "Inspiring Lady",
+      "language": "Portuguese",
+      "description": "A commanding and inspiring young adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Jovialman",
+      "name": "Jovial Man",
+      "language": "Portuguese",
+      "description": "A jovial and laughing middle-aged male voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Kind-heartedGirl",
+      "name": "Kind-hearted Girl",
+      "language": "Portuguese",
+      "description": "A calm and kind-hearted young adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_LovelyLady",
+      "name": "Lovely Lady",
+      "language": "Portuguese",
+      "description": "A charismatic and lovely adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_MaturePartner",
+      "name": "Mature Partner",
+      "language": "Portuguese",
+      "description": "A mature middle-aged male partner's voice in Standard Portuguese, dependable and warm."
+    },
+    {
+      "voice_id": "Portuguese_Narrator",
+      "name": "Narrator",
+      "language": "Portuguese",
+      "description": "A middle-aged female narrator's voice in Standard Portuguese, perfect for storytelling."
+    },
+    {
+      "voice_id": "Portuguese_NaughtySchoolgirl",
+      "name": "Naughty Schoolgirl",
+      "language": "Portuguese",
+      "description": "An inviting and naughty young adult female schoolgirl's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_PassionateWarrior",
+      "name": "Passionate Warrior",
+      "language": "Portuguese",
+      "description": "An energetic and passionate young adult male warrior's voice in Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_PlayfulGirl",
+      "name": "Playful Girl",
+      "language": "Portuguese",
+      "description": "A cutesy and playful female youth voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_PlayfulSpirit",
+      "name": "Playful Spirit",
+      "language": "Portuguese",
+      "description": "An animated and playful young adult female spirit's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Pompouslady",
+      "name": "Pompous lady",
+      "language": "Portuguese",
+      "description": "A pompous young adult female cartoon-style voice in Standard Portuguese, full of personality."
+    },
+    {
+      "voice_id": "Portuguese_PowerfulSoldier",
+      "name": "Powerful Soldier",
+      "language": "Portuguese",
+      "description": "A youthful and bold young adult male powerful soldier's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_PowerfulVeteran",
+      "name": "Powerful Veteran",
+      "language": "Portuguese",
+      "description": "A strong and powerful middle-aged male veteran's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_RationalMan",
+      "name": "Rational Man",
+      "language": "Portuguese",
+      "description": "A thoughtful and rational adult male voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_ReliableMan",
+      "name": "Reliable Man",
+      "language": "Portuguese",
+      "description": "A steady and reliable adult male voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_ReservedYoungMan",
+      "name": "Reserved Young Man",
+      "language": "Portuguese",
+      "description": "A cold and calm reserved young adult male voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_RomanticHusband",
+      "name": "Romantic Husband",
+      "language": "Portuguese",
+      "description": "An emotional middle-aged male romantic husband's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Rudolph",
+      "name": "Rudolph",
+      "language": "Portuguese",
+      "description": "A naive young adult female voice in the style of Rudolph in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_SadTeen",
+      "name": "Sad Teen",
+      "language": "Portuguese",
+      "description": "A frustrated and sad male teen's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_SantaClaus",
+      "name": "Santa Claus",
+      "language": "Portuguese",
+      "description": "A joyful middle-aged male Santa Claus voice in Standard Portuguese, full of holiday cheer."
+    },
+    {
+      "voice_id": "Portuguese_SensibleManager",
+      "name": "Sensible Manager",
+      "language": "Portuguese",
+      "description": "A charismatic and sensible middle-aged male manager's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_SentimentalLady",
+      "name": "Sentimental Lady",
+      "language": "Portuguese",
+      "description": "An elegant and sentimental young adult female voice in Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_SereneElder",
+      "name": "Serene Elder",
+      "language": "Portuguese",
+      "description": "A reflective and serene middle-aged male elder's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_SereneWoman",
+      "name": "Serene Woman",
+      "language": "Portuguese",
+      "description": "A calm and serene young adult female voice in Standard Portuguese, peaceful and composed."
+    },
+    {
+      "voice_id": "Portuguese_SmartYoungGirl",
+      "name": "Smart Young Girl",
+      "language": "Portuguese",
+      "description": "An intelligent young female girl's voice in Standard Portuguese, sharp and clear."
+    },
+    {
+      "voice_id": "Portuguese_Steadymentor",
+      "name": "Steady Mentor",
+      "language": "Portuguese",
+      "description": "An arrogant yet steady young adult male mentor's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_StressedLady",
+      "name": "Stressed Lady",
+      "language": "Portuguese",
+      "description": "An unsure and stressed middle-aged lady's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_StrictBoss",
+      "name": "Strict Boss",
+      "language": "Portuguese",
+      "description": "A robotic and strict young adult female boss's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Strong-WilledBoy",
+      "name": "Strong-willed Boy",
+      "language": "Portuguese",
+      "description": "A mature and strong-willed young adult male voice in Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_SweetGirl",
+      "name": "Sweet Girl",
+      "language": "Portuguese",
+      "description": "An adorable and sweet young adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_TheatricalActor",
+      "name": "Theatrical Actor",
+      "language": "Portuguese",
+      "description": "An animated middle-aged male theatrical actor's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_ThoughtfulLady",
+      "name": "Thoughtful Lady",
+      "language": "Portuguese",
+      "description": "A worried and thoughtful middle-aged lady's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_ThoughtfulMan",
+      "name": "Thoughtful Man",
+      "language": "Portuguese",
+      "description": "A gentle and thoughtful young adult male voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_ToughBoss",
+      "name": "Tough Boss",
+      "language": "Portuguese",
+      "description": "A mature and tough middle-aged female boss's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_UpsetGirl",
+      "name": "Upset Girl",
+      "language": "Portuguese",
+      "description": "A sad young adult female voice in Portuguese, conveying upset emotions."
+    },
+    {
+      "voice_id": "Portuguese_WhimsicalGirl",
+      "name": "Whimsical Girl",
+      "language": "Portuguese",
+      "description": "A lovely and whimsical young adult female voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_Wiselady",
+      "name": "Wise lady",
+      "language": "Portuguese",
+      "description": "A smooth and wise middle-aged lady's voice in Portuguese."
+    },
+    {
+      "voice_id": "Portuguese_WiseScholar",
+      "name": "Wise Scholar",
+      "language": "Portuguese",
+      "description": "A conversational young adult male wise scholar's voice in Standard Portuguese."
+    },
+    {
+      "voice_id": "Robot_Armor",
+      "name": "Robot Armor",
+      "language": "Robot",
+      "description": "An electronic, robotic adult male voice, suitable for sci-fi or futuristic content in Standard Mandarin."
+    },
+    {
+      "voice_id": "Romanian_female_1_sample4",
+      "name": "Optimistic Youth",
+      "language": "Romanian",
+      "description": "A cheerful and optimistic adult female youth's voice in Romanian."
+    },
+    {
+      "voice_id": "Romanian_female_2_sample1",
+      "name": "Gentle Woman",
+      "language": "Romanian",
+      "description": "A gentle adult female voice in Romanian."
+    },
+    {
+      "voice_id": "Romanian_male_1_sample2",
+      "name": "Reliable Man",
+      "language": "Romanian",
+      "description": "A neutral and reliable adult male voice in Romanian."
+    },
+    {
+      "voice_id": "Romanian_male_2_sample1",
+      "name": "Energetic Youth",
+      "language": "Romanian",
+      "description": "An energetic adult male youth's voice in Romanian."
+    },
+    {
+      "voice_id": "Russian_AmbitiousWoman",
+      "name": "Ambitious Woman",
+      "language": "Russian",
+      "description": "A demanding and ambitious adult woman's voice in Standard Russian."
+    },
+    {
+      "voice_id": "Russian_AttractiveGuy",
+      "name": "Attractive Guy",
+      "language": "Russian",
+      "description": "A deep-voiced and attractive adult guy's voice in Standard Russian."
+    },
+    {
+      "voice_id": "Russian_Bad-temperedBoy",
+      "name": "Bad-tempered Boy",
+      "language": "Russian",
+      "description": "A charming adult male \"bad-tempered boy\" voice in Standard Russian."
+    },
+    {
+      "voice_id": "Russian_BrightHeroine",
+      "name": "Bright Queen",
+      "language": "Russian",
+      "description": "An arrogant and bright adult queen's voice in Standard Russian."
+    },
+    {
+      "voice_id": "Russian_CrazyQueen",
+      "name": "Crazy Girl",
+      "language": "Russian",
+      "description": "An energetic adult female \"crazy girl\" voice in Standard Russian, wild and unpredictable."
+    },
+    {
+      "voice_id": "Russian_HandsomeChildhoodFriend",
+      "name": "Handsome Childhood Friend",
+      "language": "Russian",
+      "description": "An aggressive female youth's voice for a handsome childhood friend character in Standard Russian."
+    },
+    {
+      "voice_id": "Russian_PessimisticGirl",
+      "name": "Pessimistic Girl",
+      "language": "Russian",
+      "description": "A compassionate adult female \"pessimistic girl\" voice in Standard Russian."
+    },
+    {
+      "voice_id": "Russian_ReliableMan",
+      "name": "Reliable Man",
+      "language": "Russian",
+      "description": "A steady and reliable middle-aged man's voice in Standard Russian."
+    },
+    {
+      "voice_id": "Spanish_AngryMan",
+      "name": "Angry Man",
+      "language": "Spanish",
+      "description": "An intense young adult male voice in Standard Spanish, conveying anger."
+    },
+    {
+      "voice_id": "Spanish_AnimeCharacter",
+      "name": "Anime Character",
+      "language": "Spanish",
+      "description": "An animated middle-aged female voice in Standard Spanish, suitable for anime characters."
+    },
+    {
+      "voice_id": "Spanish_Arnold",
+      "name": "Arnold",
+      "language": "Spanish",
+      "description": "A steady adult male voice in the style of Arnold in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_AssertiveQueen",
+      "name": "Assertive Queen",
+      "language": "Spanish",
+      "description": "A firm and assertive young adult queen's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_BossyLeader",
+      "name": "Bossy Leader",
+      "language": "Spanish",
+      "description": "A businesslike and bossy adult male leader's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_CaptivatingStoryteller",
+      "name": "Captivating Storyteller",
+      "language": "Spanish",
+      "description": "A captivating middle-aged male narrator's voice in Standard Spanish, perfect for storytelling."
+    },
+    {
+      "voice_id": "Spanish_CaringGirlfriend",
+      "name": "Caring Girlfriend",
+      "language": "Spanish",
+      "description": "A dreamy adult female caring girlfriend's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_ChattyGirl",
+      "name": "Chatty Girl",
+      "language": "Spanish",
+      "description": "A conversational and chatty young adult female voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Comedian",
+      "name": "Comedian",
+      "language": "Spanish",
+      "description": "A humorous young adult male comedian's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_CompellingGirl",
+      "name": "Compelling Girl",
+      "language": "Spanish",
+      "description": "A persuasive and compelling young adult female voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_ConfidentWoman",
+      "name": "Confident Woman",
+      "language": "Spanish",
+      "description": "A clear and firm young adult confident woman's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Debator",
+      "name": "Debator",
+      "language": "Spanish",
+      "description": "A tough middle-aged male debater's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Deep-tonedMan",
+      "name": "Deep-toned Man",
+      "language": "Spanish",
+      "description": "A charismatic, deep-toned middle-aged male voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_DeterminedManager",
+      "name": "Determined Manager",
+      "language": "Spanish",
+      "description": "A businesslike and determined middle-aged female manager's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_EnergeticBoy",
+      "name": "Energetic Boy",
+      "language": "Spanish",
+      "description": "A cheerful and energetic young adult male voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_FrankLady",
+      "name": "Frank Lady",
+      "language": "Spanish",
+      "description": "An agitated and frank adult lady's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Fussyhostess",
+      "name": "Fussy hostess",
+      "language": "Spanish",
+      "description": "An intense and fussy middle-aged female hostess's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Ghost",
+      "name": "Ghost",
+      "language": "Spanish",
+      "description": "A raspy adult male ghost's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_HumorousElder",
+      "name": "Humorous Elder",
+      "language": "Spanish",
+      "description": "An eccentric and humorous senior male elder's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Intonategirl",
+      "name": "Intonate Girl",
+      "language": "Spanish",
+      "description": "A versatile young adult female voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Jovialman",
+      "name": "Jovial Man",
+      "language": "Spanish",
+      "description": "A gravelly and jovial senior male voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Kind-heartedGirl",
+      "name": "Kind-hearted Girl",
+      "language": "Spanish",
+      "description": "A bright and kind-hearted young adult female voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_MaturePartner",
+      "name": "Mature Partner",
+      "language": "Spanish",
+      "description": "A warm and mature middle-aged male partner's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Narrator",
+      "name": "Narrator",
+      "language": "Spanish",
+      "description": "A middle-aged female narrator's voice in Standard Spanish, ideal for storytelling."
+    },
+    {
+      "voice_id": "Spanish_PassionateWarrior",
+      "name": "Passionate Warrior",
+      "language": "Spanish",
+      "description": "An energetic and passionate young adult male warrior's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_PowerfulSoldier",
+      "name": "Powerful Soldier",
+      "language": "Spanish",
+      "description": "A youthful and bold young adult male powerful soldier's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_PowerfulVeteran",
+      "name": "Powerful Veteran",
+      "language": "Spanish",
+      "description": "A strong and powerful middle-aged male veteran's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_RationalMan",
+      "name": "Rational Man",
+      "language": "Spanish",
+      "description": "A thoughtful and rational adult male voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_ReliableMan",
+      "name": "Reliable Man",
+      "language": "Spanish",
+      "description": "A steady and reliable adult male voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_ReservedYoungMan",
+      "name": "Reserved Young Man",
+      "language": "Spanish",
+      "description": "A tranquil and reserved young adult male voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_RomanticHusband",
+      "name": "Romantic Husband",
+      "language": "Spanish",
+      "description": "An emotional middle-aged male romantic husband's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Rudolph",
+      "name": "Rudolph",
+      "language": "Spanish",
+      "description": "A naive young adult male voice in the style of Rudolph in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_SantaClaus",
+      "name": "Santa Claus",
+      "language": "Spanish",
+      "description": "A joyful senior male Santa Claus voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_SensibleManager",
+      "name": "Sensible Manager",
+      "language": "Spanish",
+      "description": "A charismatic and sensible adult male manager's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_SereneElder",
+      "name": "Serene Elder",
+      "language": "Spanish",
+      "description": "A reflective and serene senior male elder's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_SereneWoman",
+      "name": "Serene Woman",
+      "language": "Spanish",
+      "description": "A soothing and serene young adult female voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_SincereTeen",
+      "name": "Sincere Teen",
+      "language": "Spanish",
+      "description": "A heartfelt and sincere male teen's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_SophisticatedLady",
+      "name": "Sophisticated Lady",
+      "language": "Spanish",
+      "description": "A refined and sophisticated adult lady's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Steadymentor",
+      "name": "Steady Mentor",
+      "language": "Spanish",
+      "description": "An arrogant yet steady young adult male mentor's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_StrictBoss",
+      "name": "Strict Boss",
+      "language": "Spanish",
+      "description": "A commanding and strict young adult female boss's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Strong-WilledBoy",
+      "name": "Strong-willed Boy",
+      "language": "Spanish",
+      "description": "A mature and strong-willed adult male voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_ThoughtfulLady",
+      "name": "Thoughtful Lady",
+      "language": "Spanish",
+      "description": "A worried and thoughtful adult lady's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_ThoughtfulMan",
+      "name": "Thoughtful Man",
+      "language": "Spanish",
+      "description": "A sober and thoughtful young adult male voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_ToughBoss",
+      "name": "Tough Boss",
+      "language": "Spanish",
+      "description": "A mature and tough middle-aged female boss's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_WhimsicalGirl",
+      "name": "Whimsical Girl",
+      "language": "Spanish",
+      "description": "A witty and whimsical young adult female voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_Wiselady",
+      "name": "Wise Lady",
+      "language": "Spanish",
+      "description": "A neutral and wise middle-aged lady's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Spanish_WiseScholar",
+      "name": "Wise Scholar",
+      "language": "Spanish",
+      "description": "A conversational young adult male wise scholar's voice in Standard Spanish."
+    },
+    {
+      "voice_id": "Thai_female_1_sample1",
+      "name": "Confident Woman",
+      "language": "Thai",
+      "description": "A neutral and confident adult female voice in Thai."
+    },
+    {
+      "voice_id": "Thai_female_2_sample2",
+      "name": "Energetic Woman",
+      "language": "Thai",
+      "description": "An energetic adult female voice in Thai."
+    },
+    {
+      "voice_id": "Thai_male_1_sample8",
+      "name": "Serene Man",
+      "language": "Thai",
+      "description": "A magnetic and serene adult male voice in Thai."
+    },
+    {
+      "voice_id": "Thai_male_2_sample2",
+      "name": "Friendly Man",
+      "language": "Thai",
+      "description": "A lively and friendly adult male voice in Thai."
+    },
+    {
+      "voice_id": "Turkish_CalmWoman",
+      "name": "Calm Woman",
+      "language": "Turkish",
+      "description": "A calm adult female Turkish voice, ideal for audiobooks."
+    },
+    {
+      "voice_id": "Turkish_Trustworthyman",
+      "name": "Trustworthy man",
+      "language": "Turkish",
+      "description": "A resonant and trustworthy adult male Turkish voice."
+    },
+    {
+      "voice_id": "Ukrainian_CalmWoman",
+      "name": "Calm Woman",
+      "language": "Ukrainian",
+      "description": "A calm adult female Ukrainian voice, ideal for audiobooks."
+    },
+    {
+      "voice_id": "Ukrainian_WiseScholar",
+      "name": "Wise Scholar",
+      "language": "Ukrainian",
+      "description": "A conversational young adult male wise scholar's voice in Ukrainian."
+    },
+    {
+      "voice_id": "Vietnamese_kindhearted_girl",
+      "name": "Kind-hearted girl",
+      "language": "Vietnamese",
+      "description": "A warm and kind-hearted young adult female voice in Vietnamese."
+    }
+  ]
+}

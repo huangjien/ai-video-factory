@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: wolf_01
+name: 引路狼
+identity:
+  era_region: 清代早期，太行山区（蒲松龄《聊斋志异·毛大福》背景）
+  role: 衔布包、曳袍服引郎中进山的狼
+anchors:
+  face_shape:
+    value: 灰褐毛色的山地狼，吻部尖长，眼色黄，鼻梁上一道浅灰窄纹自额延伸到吻端
+    basis: sourced
+    source: 本片改编设定：鼻梁浅灰纹是跨镜辨识标记。
+  silhouette:
+    value: 瘦而腿长的山地狼，肩高约及人腰，站立时头常偏向一侧
+    basis: inferred
+    note: 本片造型设定。
+  markings:
+    value: 左耳尖有一个明显缺口（notch），远镜也依稀可辨
+    basis: sourced
+    source: 本片改编设定：左耳缺口是跨镜辨识标记。
+  coat:
+    value: 灰褐粗毛，背脊毛色深，腹侧与腿内侧浅；体表无伤疤
+    basis: inferred
+    note: 与病狼（wolf_02）区分：本狼无疮无疤。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-05T19:58:46.055Z

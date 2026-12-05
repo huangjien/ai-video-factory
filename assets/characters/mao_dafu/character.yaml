@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: mao_dafu
+name: 毛大福
+identity:
+  era_region: 清代早期，太行山区（蒲松龄《聊斋志异·毛大福》背景）
+  role: 走方疡医（治疮郎中），本片主人公
+anchors:
+  face_shape:
+    value: 四十上下中年男子，面容清瘦，颧骨略高，下颌短须
+    basis: inferred
+    note: 原文只记姓名与职业，面相为本片造型设定。
+  silhouette:
+    value: 身形精瘦，微驼背，行走时左肩背药箱、步子稳而不快
+    basis: inferred
+    note: 本片造型设定；药箱为跨镜辨识核心。
+  hair:
+    value: 灰黑发在脑后挽小髻，头裹灰布巾
+    basis: inferred
+    note: 清代山区行医人装束，无史料记载。
+  costume:
+    value: 靛青粗布长袍，袖口可挽起，腰束深灰布带，脚穿黑布鞋；袍摆宽大，狼能衔住
+    basis: sourced
+    source: 原文「狼前欢跃，略曳袍服」——袍服是剧情接触点
+  props:
+    value: 磨旧的木药箱，深褐木色，皮质背带磨出浅痕，箱内药瓶与纱布
+    basis: sourced
+    source: 本片改编设定（原文只言「行术归」），药箱在多场出现
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-05T19:58:45.780Z

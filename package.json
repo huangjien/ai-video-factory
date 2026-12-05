@@ -11,6 +11,7 @@
   },
   "scripts": {
     "data:sync": "node ../website/services/data-api/sync.mjs .",
+    "data:restore": "node ../website/services/data-api/restore.mjs .",
     "build": "tsc -b",
     "lint": "eslint .",
     "format": "prettier --write .",

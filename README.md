@@ -251,6 +251,24 @@ videos, and WAV, MP3, and FLAC files from project sync. It limits uploads to 25 
 remote files after local deletion. The website checkout's
 `services/data-api/README.md` covers token creation and local Worker setup.
 
+### Restore on another computer
+
+Pull everything back down from the Data API. A `read` token suffices; load it
+into `DATA_API_TOKEN` and run from the AI Video Factory root:
+
+```sh
+pnpm data:restore asset                     # the entire assets directory
+pnpm data:restore asset brand/icon.png      # one file
+pnpm data:restore project the-last-leaf     # one project
+pnpm data:restore all                       # assets + every project
+```
+
+Downloads land under `assets/` and `projects/<id>/` (project audio and video
+were never uploaded, so `all` restores text sources plus the shared assets).
+Each file is verified against the index's SHA-256, files that already match
+are skipped, and reruns are idempotent. Point `DATA_API_URL` at a local
+Worker to restore from a local index.
+
 ## Documentation
 
 | Document                                       | What it covers                                                                 |

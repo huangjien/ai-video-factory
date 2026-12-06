@@ -59,3 +59,4 @@ export {
   type NormalizeOptions,
   type NormalizedImage,
 } from "./image-io.js";
+export { CloudflareFluxSchnellImageProvider } from "./cloudflare-flux-schnell-image.js";

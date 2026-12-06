@@ -124,6 +124,8 @@ export function defaultVoiceForProvider(
   language: string,
 ): string {
   if (provider === "edge") return edgeSystemVoice(language);
+  if (provider === "cloudflare-melotts") return language.split("-")[0]!;
+  if (provider === "cloudflare-aura") return "angus";
   // voicebox takes a PROFILE NAME, not a voice id; there is no sensible
   // default, so the caller must supply one.
   if (provider === "voicebox") return "";

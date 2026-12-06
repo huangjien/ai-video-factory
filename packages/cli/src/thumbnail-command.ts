@@ -6,7 +6,11 @@ import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
 import { existsSync } from "node:fs";
 import { mediaRouting, providerChain } from "@video/llm";
-import { createImageChain, generateWithChain } from "@video/make";
+import {
+  createImageChain,
+  generateWithChain,
+  type ImageProviderName,
+} from "@video/make";
 import { formatRunId } from "@video/workflow";
 import {
   parseArticleWithRecovery,
@@ -23,8 +27,7 @@ export interface ThumbnailOptions {
    *  youtube/thumbnail-vertical.jpg; landscape (default) keeps
    *  youtube/thumbnail.jpg. */
   format?: "landscape" | "vertical";
-  providerName?:
-    "mock" | "minimax" | "minimax-h3" | "openai" | "gemini" | undefined;
+  providerName?: Exclude<ImageProviderName, "none"> | undefined;
   /** Reference image for edit-capable providers (minimax-h3). Read from
    *  disk, Base64-encoded, and sent as the edit's reference. */
   referencePath?: string | undefined;
@@ -86,8 +89,7 @@ function safeGitHead(cwd: string): string {
  */
 export async function generateThumbnailImage(opts: {
   projectRoot: string;
-  providerName?:
-    "mock" | "minimax" | "minimax-h3" | "openai" | "gemini" | undefined;
+  providerName?: Exclude<ImageProviderName, "none"> | undefined;
   width?: number | undefined;
   height?: number | undefined;
   /** Output base name (default "thumbnail" → thumbnail.jpg|png). The
@@ -144,10 +146,10 @@ export async function generateThumbnailImage(opts: {
   const width = opts.width ?? 1280;
   const height = opts.height ?? 720;
 
-  const names = providerChain(mediaRouting("thumbnail"), opts.providerName);
-  const chain = createImageChain(names, { width, height });
+  const route = mediaRouting("thumbnail");
+  const primary = opts.providerName ?? route.default;
   let referenceImages: { base64: string; contentType: string }[] | undefined;
-  if (names[0] === "minimax-h3" && opts.referencePath !== undefined) {
+  if (primary === "minimax-h3" && opts.referencePath !== undefined) {
     referenceImages = [
       {
         base64: (await readFile(opts.referencePath)).toString("base64"),
@@ -160,6 +162,10 @@ export async function generateThumbnailImage(opts: {
       `  reference: ${path.basename(opts.referencePath)} (H3 edit mode)`,
     );
   }
+  const chain = createImageChain(
+    providerChain(route, primary, referenceImages !== undefined),
+    { width, height },
+  );
   let result;
   try {
     result = await generateWithChain(chain, {
@@ -340,7 +346,7 @@ export function registerThumbnail(program: Command): void {
     )
     .option(
       "--provider <name>",
-      "image provider: mock|minimax|minimax-h3|openai|gemini (default and fallbacks in llm.yaml routing.thumbnail)",
+      "image provider: mock|minimax|minimax-h3|cloudflare-flux-schnell|openai|gemini (default and fallbacks in llm.yaml routing.thumbnail)",
     )
     .option(
       "--reference <path>",
@@ -354,7 +360,7 @@ export function registerThumbnail(program: Command): void {
           width?: number;
           height?: number;
           format?: "landscape" | "vertical";
-          provider?: "mock" | "minimax" | "minimax-h3" | "openai" | "gemini";
+          provider?: Exclude<ImageProviderName, "none">;
           reference?: string;
         },
       ) => {

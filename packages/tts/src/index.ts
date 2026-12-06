@@ -1,3 +1,4 @@
+export { CloudflareSpeechProvider } from "./cloudflare-speech.js";
 export { CloudflareMinimaxTTSProvider } from "./cloudflare-minimax-tts.js";
 export {
   TTSError,

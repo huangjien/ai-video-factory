@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   existsSync,
   mkdtempSync,
@@ -269,18 +269,26 @@ describe("video character — argument and environment guards", () => {
   });
 
   it("reports a failed sheet generation instead of writing a file", async () => {
-    const root = bibleWith("");
-    const savedKey = process.env["MINIMAX_API_KEY"];
-    delete process.env["MINIMAX_API_KEY"];
+    const root = bibleWith("", { withImage: false });
+    for (const key of [
+      "MINIMAX_API_KEY",
+      "CLOUDFLARE_ACCOUNT_ID",
+      "CLOUDFLARE_API_TOKEN",
+      "OPENAI_API_KEY",
+    ]) {
+      vi.stubEnv(key, undefined);
+    }
     try {
-      // The default provider needs an API key — without one the
-      // generation fails and the command must say so.
+      // Without credentials for any provider, the command must fail.
       const code = await runCharacter(["sheet", "testchar", "gongbi"], {
         root,
       });
       expect(code).toBe(1);
+      expect(
+        existsSync(path.join(root, "testchar", "refs", "gongbi", "v1.jpg")),
+      ).toBe(false);
     } finally {
-      if (savedKey !== undefined) process.env["MINIMAX_API_KEY"] = savedKey;
+      vi.unstubAllEnvs();
     }
   });
 

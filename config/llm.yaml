@@ -33,6 +33,12 @@ routing:
   scene_image:
     default: minimax
     fallback:
+      minimax: [cloudflare-flux-schnell, openai]
+      minimax-h3: [cloudflare-flux-schnell, openai]
+      cloudflare-flux-schnell: [openai]
+      openai: [minimax, minimax-h3, gemini]
+      gemini: [minimax, minimax-h3, openai]
+    reference_fallback:
       minimax: [minimax-h3]
       minimax-h3: [minimax]
       openai: [minimax, minimax-h3, gemini]
@@ -40,10 +46,15 @@ routing:
   thumbnail:
     default: minimax
     fallback:
-      minimax: [minimax-h3]
+      minimax: [cloudflare-flux-schnell, openai]
+      minimax-h3: [cloudflare-flux-schnell, openai]
+      cloudflare-flux-schnell: [openai]
+    reference_fallback:
+      minimax-h3: []
   character_sheet:
     default: minimax
-    fallback: {}
+    fallback:
+      minimax: [cloudflare-flux-schnell, openai]
   clips:
     default: minimax-h3
     fallback: {}
@@ -53,16 +64,17 @@ routing:
   shorts:
     default: mock
     fallback: {}
-  audio:
-    default: edge
-    fallback: {}
-  draft_narration: minimax
-  narration:
-    default: edge
+  audio: &speech_routing
+    default: minimax
     fallback:
-      f5tts: [voicebox, minimax, edge]
-      voicebox: [minimax, edge]
-      minimax: [edge]
+      f5tts: [voicebox, minimax, cloudflare-minimax, cloudflare-melotts, cloudflare-aura, edge]
+      voicebox: [minimax, cloudflare-minimax, cloudflare-melotts, cloudflare-aura, edge]
+      minimax: [cloudflare-minimax, cloudflare-melotts, cloudflare-aura, edge]
+      cloudflare-minimax: [cloudflare-melotts, cloudflare-aura, edge]
+      cloudflare-melotts: [cloudflare-aura, edge]
+      cloudflare-aura: [edge]
+  draft_narration: minimax
+  narration: *speech_routing
 
 models:
   # Conversation models: the draft generator pool (openai / gemini / glm),
@@ -81,6 +93,7 @@ models:
   image:
     minimax: image-01
     minimax-h3: MiniMax-H3-Image
+    cloudflare-flux-schnell: "@cf/black-forest-labs/flux-1-schnell"
     openai: gpt-image-2.6-flare
     gemini: gemini-3.1-flash-image
   video:
@@ -96,3 +109,5 @@ models:
   tts:
     minimax: speech-2.8-hd
     cloudflare-minimax: minimax/speech-2.8-hd
+    cloudflare-melotts: "@cf/myshell-ai/melotts"
+    cloudflare-aura: "@cf/deepgram/aura-1"

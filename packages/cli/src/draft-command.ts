@@ -1454,11 +1454,12 @@ export function registerDraft(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "scene-image provider stamped into article.md: minimax | minimax-h3 | openai | gemini | mock | none (default in llm.yaml routing.scene_image)",
+      "scene-image provider stamped into article.md: minimax | minimax-h3 | cloudflare-flux-schnell | openai | gemini | mock | none (default in llm.yaml routing.scene_image)",
       (v) => {
         const allowed = [
           "minimax",
           "minimax-h3",
+          "cloudflare-flux-schnell",
           "openai",
           "gemini",
           "mock",

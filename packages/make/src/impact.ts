@@ -1,3 +1,4 @@
+import type { ImageProviderName } from "./index.js";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { bakeDigestFor, loadBakeManifestSync } from "@video/media-generators";
@@ -52,8 +53,7 @@ import { resolveSceneCast } from "./scene-cast.js";
  */
 
 export interface ImpactOptions {
-  imageProvider?:
-    "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
+  imageProvider?: ImageProviderName;
   fake?: boolean;
 }
 

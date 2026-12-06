@@ -206,7 +206,7 @@ prices:
     verified: "2026-12-06"
     plan: cloudflare-workers-ai
     note: "input $0.95/M、output $4.00/M；需 Workers Paid 或 AI Gateway 预付"
-  # ── tts ──
+  # ── tts（条目顺序即网站展示链顺序）──
   - provider: minimax
     model: speech-2.8-hd
     capability: tts
@@ -217,17 +217,15 @@ prices:
     verified: "2026-12-06"
     note: "中文旁白/角色配音主力；走 Token Plan，单价待人工核实"
     pending: true
-  - provider: edge
-    model: zh-CN-YunjianNeural
+  - provider: cloudflare-minimax
+    model: minimax/speech-2.8-hd
     capability: tts
     unit: per-minute
-    price: 0
-    currency: usd
     tier: 2
     source: official
-    source_url: "https://learn.microsoft.com/azure/ai-services/speech-service/"
     verified: "2026-12-06"
-    note: "免费；英文版全程在用；quality 不分档"
+    note: "经 Cloudflare AI Gateway 的 MiniMax TTS；单价待人工核实"
+    pending: true
   # ── tts：Cloudflare Workers AI（同类能力）──
   - provider: cloudflare-workers-ai
     model: "@cf/myshell-ai/melotts"
@@ -253,6 +251,17 @@ prices:
     verified: "2026-12-06"
     plan: cloudflare-workers-ai
     note: "$0.015/1k 字符输入；英文 TTS"
+  - provider: edge
+    model: zh-CN-YunjianNeural
+    capability: tts
+    unit: per-minute
+    price: 0
+    currency: usd
+    tier: 2
+    source: official
+    source_url: "https://learn.microsoft.com/azure/ai-services/speech-service/"
+    verified: "2026-12-06"
+    note: "免费；英文版全程在用；quality 不分档"
 
   # ── 待核实的其余在用模型（llm.yaml / 链路引用）──
   - provider: openai
@@ -326,15 +335,6 @@ prices:
     source: official
     verified: "2026-12-06"
     note: "llm.yaml 的 video.cloudflare-h3-lite；单价待人工核实"
-    pending: true
-  - provider: cloudflare-minimax
-    model: minimax/speech-2.8-hd
-    capability: tts
-    unit: per-minute
-    tier: 2
-    source: official
-    verified: "2026-12-06"
-    note: "经 Cloudflare AI Gateway 的 MiniMax TTS；单价待人工核实"
     pending: true
 
 budget:

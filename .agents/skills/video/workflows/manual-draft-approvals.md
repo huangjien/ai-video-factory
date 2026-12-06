@@ -24,6 +24,37 @@
 
 ## 文件与审批记录
 
+- 用下方生成命令套用现成人物页和分镜页模板。分镜页直接读 `production/shots.json`，人物页读取送审角色清单。
 - 两份 HTML 都是可单独打开的文件。使用内联样式和 `data:image/…;base64,…` 图像数据，离线打开时图片仍须可见。HTML 内嵌图可以压缩，原图继续留在项目资产目录。交付前打开文件检查全图能显示，并核对角色卡数或镜数。
 - 每次重新提交时递增文件名和页首版本号，保留用户已看过的版本。制作日志记录审批日期、获批 HTML、角色参考版本或分镜版本。生成 footage 时从获批镜头清单读取该版首尾帧，避免误用旧帧。
 - 若第二阶段的反馈改变了已获批的角色造型，先重审受影响的角色，再更新涉及该角色的分镜送审。只改分镜、旁白或画面时，复审受影响的镜头即可。
+
+## 生成命令
+
+从仓库根目录运行，替换项目路径、片名和版本号。生成器使用 Python 3 标准库，遇到缺图或同名输出会报错。
+
+```bash
+python3 .agents/skills/video/scripts/approval_html.py characters projects/<项目> --title '片名' --version 1
+python3 .agents/skills/video/scripts/approval_html.py storyboard projects/<项目> --title '片名' --version 1
+```
+
+人物页默认读取项目的 `production/character-review.json`。从角色档案摘录该轮要审批的造型和音色，图片路径相对于项目目录。一个角色有多套造型时，按造型分别列项并注明使用范围。 `usage`、`voice_zh`、`voice_en` 可以省略。
+
+```json
+{
+  "characters": [
+    {
+      "name": "胡养真",
+      "image": "assets/characters/yuqian_hu/refs/period-cinema/v2.jpg",
+      "appearance": "白须、深褐旧布袍、无檐深炭灰软布便帽",
+      "usage": "书斋、密室及离场",
+      "voice_zh": "MiniMax · Chinese (Mandarin)_Male_Announcer",
+      "voice_en": "Edge · en-US-GuyNeural"
+    }
+  ]
+}
+```
+
+分镜页使用镜头清单的 `brief` 作为剧情标题，`beat` 作为旁白及对白，`framing`、`entry`、`exit` 和 `generation.action` 作为描述。同镜的多句台词可在 `beat` 中用「／」分开。每镜必填 `generation.first_frame` 和 `generation.last_frame`。
+
+两个页面的布局分别在 [人物模板](../assets/approval/characters.html)和[分镜模板](../assets/approval/storyboard.html)。`--input` 和 `--output` 可传入自定义路径。

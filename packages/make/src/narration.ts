@@ -1,6 +1,9 @@
 import { mediaRouting, providerChain } from "@video/llm";
 import {
   CloudflareMinimaxTTSProvider,
+  CloudflareSpeechProvider,
+  TTSError,
+  defaultVoiceForProvider,
   EdgeTTSProvider,
   FakeTTSProvider,
   F5TTSProvider,
@@ -10,6 +13,8 @@ import {
   f5ttsStatus,
   voiceboxStatus,
   type TTSProvider,
+  type TTSRequest,
+  type TTSResult,
 } from "@video/tts";
 import { effectiveTtsVoice, EN_VOICE, ZH_VOICE } from "./tts-cache.js";
 
@@ -31,6 +36,8 @@ function narrationChain(
   switch (preferred) {
     case "minimax":
     case "cloudflare-minimax":
+    case "cloudflare-melotts":
+    case "cloudflare-aura":
     case "voicebox":
     case "f5tts":
     case "edge":
@@ -52,6 +59,7 @@ export function resolveNarration(
     /** F5-TTS (MLX) install probe — interpreter + package + reference clip. */
     f5ttsAvailable?: boolean;
     minimaxKey: boolean;
+    cloudflareAvailable?: boolean;
     /** The project's `tts_speed`. Passed to whichever provider is chosen —
      *  Voicebox and MiniMax both honour it, Edge does not. */
     ttsSpeed?: number | undefined;
@@ -109,7 +117,7 @@ export function resolveNarration(
         if (input.minimaxKey) {
           return {
             provider: new MinimaxTTSProvider(
-              primary === "minimax" && input.ttsSpeed !== undefined
+              input.ttsSpeed !== undefined
                 ? { speed: input.ttsSpeed }
                 : {},
             ),
@@ -121,9 +129,8 @@ export function resolveNarration(
         break;
       case "cloudflare-minimax":
         if (
-          chain.length === 1 ||
-          (process.env["CLOUDFLARE_ACCOUNT_ID"] &&
-            process.env["CLOUDFLARE_API_TOKEN"])
+          input.cloudflareAvailable
+          ?? Boolean(process.env["CLOUDFLARE_ACCOUNT_ID"] && process.env["CLOUDFLARE_API_TOKEN"])
         ) {
           return {
             provider: new CloudflareMinimaxTTSProvider(input.ttsSpeed),
@@ -135,6 +142,25 @@ export function resolveNarration(
           'tts_provider "cloudflare-minimax" needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN',
         );
         break;
+      case "cloudflare-melotts":
+      case "cloudflare-aura": {
+        const supported = name === "cloudflare-aura"
+          ? input.language.startsWith("en")
+          : /^(zh|en)(-|$)/.test(input.language);
+        if (!supported) {
+          warnings.push(`${name} does not support ${input.language}`);
+          break;
+        }
+        if (input.cloudflareAvailable ?? Boolean(process.env["CLOUDFLARE_ACCOUNT_ID"] && process.env["CLOUDFLARE_API_TOKEN"])) {
+          return {
+            provider: new CloudflareSpeechProvider(name),
+            voice: defaultVoiceForProvider(name, input.language),
+            warnings,
+          };
+        }
+        warnings.push(`${name} needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN`);
+        break;
+      }
       case "edge":
         return {
           provider: new EdgeTTSProvider(),
@@ -167,16 +193,76 @@ export async function resolveAvailableNarration(
     input.language,
     chain[0] ?? input.ttsProvider,
   );
-  return resolveNarration(
-    {
-      ...input,
-      voice,
-      voiceboxHealthy:
-        chain.includes("voicebox") && (await voiceboxStatus()).healthy,
-      f5ttsAvailable:
-        chain.includes("f5tts") && (await f5ttsStatus()).available,
-      minimaxKey: Boolean(process.env["MINIMAX_API_KEY"]),
-    },
-    chain,
-  );
+  const availability = {
+    ...input,
+    voice,
+    voiceboxHealthy:
+      chain.includes("voicebox") && (await voiceboxStatus()).healthy,
+    f5ttsAvailable:
+      chain.includes("f5tts") && (await f5ttsStatus()).available,
+    minimaxKey: Boolean(process.env["MINIMAX_API_KEY"]),
+    cloudflareAvailable: Boolean(process.env["CLOUDFLARE_ACCOUNT_ID"] && process.env["CLOUDFLARE_API_TOKEN"]),
+  };
+  const chosen = resolveNarration(availability, chain);
+  const remaining = chain.slice(chain.indexOf(routeName(chosen.provider)) + 1);
+  const alternatives: NarrationDecision[] = [];
+  while (remaining.length) {
+    let candidate: NarrationDecision;
+    try {
+      candidate = resolveNarration({
+        ...availability,
+        ttsProvider: remaining[0],
+        voice: defaultVoiceForProvider(remaining[0]!, input.language),
+      }, remaining);
+    } catch {
+      break;
+    }
+    alternatives.push(candidate);
+    remaining.splice(0, remaining.indexOf(routeName(candidate.provider)) + 1);
+  }
+  return alternatives.length
+    ? { ...chosen, provider: new FallbackNarrationProvider(chosen, alternatives) }
+    : chosen;
+}
+
+function routeName(provider: TTSProvider) {
+  return provider.name.replace(/-tts$/, "");
+}
+
+/** Retain the requested pair for cache lookups; report the pair that supplied the bytes. */
+export class FallbackNarrationProvider implements TTSProvider {
+  readonly name: string;
+  private readonly quotaExhausted = new Set<string>();
+
+  constructor(
+    private readonly primary: NarrationDecision,
+    private readonly alternatives: NarrationDecision[],
+  ) {
+    this.name = primary.provider.name;
+  }
+
+  async synthesize(req: TTSRequest): Promise<TTSResult> {
+    let failure: unknown;
+    for (const candidate of [this.primary, ...this.alternatives]) {
+      const { provider } = candidate;
+      if (this.quotaExhausted.has(provider.name)) continue;
+      const voice = candidate === this.primary ||
+        (routeName(this.primary.provider).includes("minimax") && routeName(provider).includes("minimax"))
+        ? req.voice
+        : candidate.voice;
+      try {
+        const result = await provider.synthesize({ ...req, voice });
+        if (candidate === this.primary) return result;
+        return { ...result, servedBy: { provider: provider.name, voice } };
+      } catch (error) {
+        failure = error;
+        if (error instanceof TTSError && (error.status === 2056 || /quota exhausted|usage limit reached/i.test(error.message))) {
+          this.quotaExhausted.add(provider.name);
+        }
+        if (candidate === this.alternatives.at(-1)) throw error;
+        console.warn(`warning: ${provider.name} synthesis failed, trying the next available TTS backend`);
+      }
+    }
+    throw failure ?? new TTSError("No available fallback TTS backend", this.name);
+  }
 }

@@ -7,6 +7,7 @@ import {
   parseVideoSourcesMode,
   runMake,
   type ImageSourcesMode,
+  type ImageProviderName,
   type VideoSourcesMode,
 } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
@@ -33,8 +34,7 @@ export interface MakeOptions {
   lang?: string;
   /** Image provider for scene visuals: minimax (real AI), openai, gemini,
    *  mock, or none. */
-  imageProvider?:
-    "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
+  imageProvider?: ImageProviderName;
   /** Historical-picture retrieval: on (default) | off. */
   sources?: ImageSourcesMode;
   /** Public-domain footage for scene backgrounds: off (default) | on. */
@@ -186,7 +186,7 @@ export function registerMake(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "scene-image provider: minimax, minimax-h3, openai, gemini, mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
+      "scene-image provider: minimax, minimax-h3, cloudflare-flux-schnell, openai, gemini, mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
     )
     .option(
       "--image-sources <mode>",
@@ -219,8 +219,7 @@ export function registerMake(program: Command): void {
         opts: {
           cwd?: string;
           fake?: boolean;
-          imageProvider?:
-            "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
+          imageProvider?: ImageProviderName;
           imageSources?: string;
           videoSources?: string;
           voiceCast?: string;

@@ -76,6 +76,26 @@ describe("config/llm.yaml — the single source of model ids", () => {
     expect(loadProviderConfig()).toEqual(roles);
   });
 
+  it("orders the plain-image fallbacks and retains the reference routes", () => {
+    for (const role of [
+      "scene_image",
+      "thumbnail",
+      "character_sheet",
+    ] as const) {
+      expect(providerChain(mediaRouting(role))).toEqual([
+        "minimax",
+        "cloudflare-flux-schnell",
+        "openai",
+      ]);
+    }
+    expect(providerChain(mediaRouting("scene_image"), undefined, true)).toEqual(
+      ["minimax", "minimax-h3"],
+    );
+    expect(
+      providerChain(mediaRouting("thumbnail"), "minimax-h3", true),
+    ).toEqual(["minimax-h3"]);
+  });
+
   it("reads ordered media fallbacks and lets a routing-only override replace one route", () => {
     const model = defaultModel("image", "minimax");
     expect(providerChain(mediaRouting("scene_image"), "openai")).toEqual([

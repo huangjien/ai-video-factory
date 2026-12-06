@@ -76,6 +76,7 @@ import {
   type AudioAssetProvider,
 } from "@video/audio-assets";
 import {
+  CloudflareFluxSchnellImageProvider,
   GeminiImageProvider,
   MiniMaxH3ImageProvider,
   MiniMaxImageProvider,
@@ -397,8 +398,7 @@ export interface MakeOptions {
    * (hosted AI image APIs), "mock" (deterministic placeholder), or
    * "none" (skip image generation; scenes without cached images use the
    * theme background). */
-  imageProvider?:
-    "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
+  imageProvider?: ImageProviderName;
   /** Historical-picture retrieval for the scene images: "on" (default —
    *  look for a freely-licensed historical picture for the scenes that
    *  show one) or "off". */
@@ -951,11 +951,13 @@ export async function syncStoryboardFromArticle(
 const IMAGE_PROVIDER_VALUES = [
   "minimax",
   "minimax-h3",
+  "cloudflare-flux-schnell",
   "openai",
   "gemini",
   "mock",
   "none",
 ] as const;
+export type ImageProviderName = (typeof IMAGE_PROVIDER_VALUES)[number];
 
 /** Target length of ONE image-to-video clip, in seconds — the timeline a
  *  `scene_N.clip.prompt.txt` brief must fill. Image-to-video models
@@ -968,7 +970,7 @@ const CLIP_TARGET_SECONDS = 5;
  *  `image_provider:` may hold anything. Narrows without a cast. */
 function isKnownImageProvider(
   value: string | undefined,
-): value is "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none" {
+): value is ImageProviderName {
   return (
     value !== undefined &&
     (IMAGE_PROVIDER_VALUES as readonly string[]).includes(value)
@@ -989,16 +991,9 @@ function isKnownImageProvider(
  */
 export function resolveImageProvider(
   fake: boolean | undefined,
-  explicit:
-    | "minimax"
-    | "minimax-h3"
-    | "openai"
-    | "gemini"
-    | "mock"
-    | "none"
-    | undefined,
+  explicit: ImageProviderName | undefined,
   articleDefault?: string,
-): "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none" {
+): ImageProviderName {
   if (explicit !== undefined) return explicit;
   if (fake) return "none";
   // `article.md` is the source of truth for durable project config: a
@@ -1041,7 +1036,7 @@ export function billingHintFor(reason: string): string | null {
 }
 
 export function createImageChain(
-  providers: readonly (typeof IMAGE_PROVIDER_VALUES)[number][],
+  providers: readonly ImageProviderName[],
   mockSize?: { width: number; height: number },
 ): { name: string; provider: ImageProvider }[] {
   const keys = {
@@ -1049,18 +1044,26 @@ export function createImageChain(
     "minimax-h3": "MINIMAX_API_KEY",
     openai: "OPENAI_API_KEY",
     gemini: "GEMINI_API_KEY",
+    "cloudflare-flux-schnell": "CLOUDFLARE_API_TOKEN",
   };
   return providers.flatMap<{ name: string; provider: ImageProvider }>(
     (name, index) => {
       if (name === "none") return [];
       if (name === "mock")
         return [{ name, provider: new MockImageProvider(mockSize) }];
-      if (index > 0 && process.env[keys[name]] === undefined) return [];
+      if (index > 0 && !process.env[keys[name]]) return [];
+      if (
+        index > 0 &&
+        name === "cloudflare-flux-schnell" &&
+        !process.env["CLOUDFLARE_ACCOUNT_ID"]
+      )
+        return [];
       const constructors = {
         minimax: MiniMaxImageProvider,
         "minimax-h3": MiniMaxH3ImageProvider,
         openai: OpenAIImageProvider,
         gemini: GeminiImageProvider,
+        "cloudflare-flux-schnell": CloudflareFluxSchnellImageProvider,
       };
       return [{ name, provider: new constructors[name]() }];
     },
@@ -1178,7 +1181,7 @@ export async function generateSceneVisuals(
   projectRoot: string,
   article: ParsedArticle,
   opts: {
-    provider: "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
+    provider: ImageProviderName;
     onEvent?: ProgressEmit | undefined;
     /** Historical-picture retrieval: "on" (default) or "off". */
     sources?: ImageSourcesMode | undefined;
@@ -1209,8 +1212,10 @@ export async function generateSceneVisuals(
   const bakeManifest = await loadBakeManifest(imageDir);
 
   const isMock = opts.provider === "mock";
-  const chain = createImageChain(
-    providerChain(mediaRouting("scene_image"), opts.provider),
+  const route = mediaRouting("scene_image");
+  const chain = createImageChain(providerChain(route, opts.provider));
+  const referenceChain = createImageChain(
+    providerChain(route, opts.provider, true),
   );
   const reqSize = requestedImageSize(opts.provider, article.frontmatter.format);
   const reqWidth = reqSize.width;
@@ -1616,7 +1621,7 @@ export async function generateSceneVisuals(
       const { bytes, servedBy } = await heartbeat(
         itemLabel,
         () =>
-          generateWithChain(chain, {
+          generateWithChain(referenceImages?.length ? referenceChain : chain, {
             prompt: promptForImage,
             width: reqWidth,
             height: reqHeight,

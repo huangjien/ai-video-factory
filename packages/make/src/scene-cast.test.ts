@@ -2,8 +2,9 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArticle } from "@video/draft";
+import { mediaRouting, providerChain } from "@video/llm";
 import { expect, it, vi } from "vitest";
-import { generateWithChain } from "./index.js";
+import { createImageChain, generateWithChain } from "./index.js";
 import { resolveSceneCast } from "./scene-cast.js";
 
 it("resolves story-local names to the same pinned image and hashes changes", () => {
@@ -117,4 +118,63 @@ it("routes one or multiple cast references without dropping any", async () => {
   expect(single).toHaveBeenCalledExactlyOnceWith(solo);
   expect(multiple).toHaveBeenCalledExactlyOnceWith(group);
   expect(plain).not.toHaveBeenCalled();
+});
+
+it("falls back through Cloudflare before OpenAI for a text-only request", async () => {
+  vi.stubEnv("MINIMAX_API_KEY", "minimax");
+  vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "cloudflare-account");
+  vi.stubEnv("CLOUDFLARE_API_TOKEN", "cloudflare");
+  vi.stubEnv("OPENAI_API_KEY", "openai");
+  vi.stubEnv("MINIMAX_API_HOST", "https://api.minimax.io");
+  vi.stubEnv("OPENAI_API_BASE_URL", "https://api.openai.com/v1");
+  const calls: string[] = [];
+  let cloudflareAvailable = true;
+  const jpeg = Buffer.from([255, 216, 255, 217]);
+  const image = jpeg.toString("base64");
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    if (url.includes("cloudflare.com")) {
+      calls.push("cloudflare-flux-schnell");
+      expect(url).toContain("/ai/run/@cf/black-forest-labs/flux-1-schnell");
+      expect(JSON.parse(String(init?.body))).toEqual({
+        prompt: "Park in May",
+        steps: 4,
+      });
+      return cloudflareAvailable
+        ? Response.json({ success: true, result: { image } })
+        : new Response("quota", { status: 429 });
+    }
+    if (url.includes("openai.com")) {
+      calls.push("openai");
+      return Response.json({ data: [{ b64_json: image }] });
+    }
+    calls.push("minimax");
+    return new Response("quota", { status: 429 });
+  });
+  const request = { prompt: "Park in May", width: 1920, height: 1080 };
+  try {
+    const chain = createImageChain(providerChain(mediaRouting("scene_image")));
+    await expect(generateWithChain(chain, request)).resolves.toMatchObject({
+      servedBy: "cloudflare-flux-schnell",
+      bytes: jpeg,
+    });
+    expect(calls.splice(0)).toEqual(["minimax", "cloudflare-flux-schnell"]);
+    cloudflareAvailable = false;
+    await expect(generateWithChain(chain, request)).resolves.toMatchObject({
+      servedBy: "openai",
+    });
+    expect(calls.splice(0)).toEqual([
+      "minimax",
+      "cloudflare-flux-schnell",
+      "openai",
+    ]);
+    vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", undefined);
+    expect(
+      createImageChain(providerChain(mediaRouting("scene_image"))).map(
+        ({ name }) => name,
+      ),
+    ).toEqual(["minimax", "openai"]);
+  } finally {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  }
 });

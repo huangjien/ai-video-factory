@@ -53,6 +53,7 @@ const ROLE_NAMES = [
 const imageProvider = z.enum([
   "minimax",
   "minimax-h3",
+  "cloudflare-flux-schnell",
   "openai",
   "gemini",
   "mock",
@@ -69,6 +70,8 @@ const shortsProvider = z.enum([
 const ttsProvider = z.enum([
   "minimax",
   "cloudflare-minimax",
+  "cloudflare-melotts",
+  "cloudflare-aura",
   "voicebox",
   "f5tts",
   "edge",
@@ -83,10 +86,16 @@ function route<T extends string>(provider: z.ZodType<T>) {
     .strict();
 }
 
+function imageRoute<T extends string>(provider: z.ZodType<T>) {
+  return route(provider).extend({
+    reference_fallback: z.record(provider, z.array(provider)).optional(),
+  });
+}
+
 const routingSchema = z
   .object({
-    scene_image: route(imageProvider),
-    thumbnail: route(imageProvider.exclude(["none"])),
+    scene_image: imageRoute(imageProvider),
+    thumbnail: imageRoute(imageProvider.exclude(["none"])),
     character_sheet: route(imageProvider.exclude(["none"])),
     clips: route(clipProvider),
     clip_beats: route(clipProvider),
@@ -241,11 +250,19 @@ export function mediaRouting(
 }
 
 export function providerChain<T extends string>(
-  route: { default: T; fallback?: Partial<Record<T, T[]>> | undefined },
+  route: {
+    default: T;
+    fallback?: Partial<Record<T, T[]>> | undefined;
+    reference_fallback?: Partial<Record<T, T[]>> | undefined;
+  },
   preferred?: NoInfer<T>,
+  withReferences = false,
 ): T[] {
   const first = preferred ?? route.default;
-  return [...new Set([first, ...(route.fallback?.[first] ?? [])])];
+  const fallback = withReferences
+    ? (route.reference_fallback?.[first] ?? route.fallback?.[first])
+    : route.fallback?.[first];
+  return [...new Set([first, ...(fallback ?? [])])];
 }
 
 export function loadProviderConfig(configPath?: string): ProviderConfig {

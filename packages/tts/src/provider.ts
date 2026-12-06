@@ -20,6 +20,8 @@ export interface TTSResult {
   durationMs: number;
   /** Word-level timestamps when available. Empty array otherwise. */
   words: TTSWord[];
+  /** Actual backend and voice when synthesis fell back from the requested pair. */
+  servedBy?: { provider: string; voice: string };
 }
 
 export interface TTSProvider {

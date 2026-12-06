@@ -12,6 +12,7 @@ import {
   imageSceneNumbers,
   resolveImageProvider,
   type ImageSourcesMode,
+  type ImageProviderName,
 } from "@video/make";
 import { buildContactSheet } from "@video/media-generators";
 import {
@@ -39,8 +40,7 @@ import { resolveProjectDir } from "./project-path.js";
 export interface VisualsOptions {
   project: string;
   cwd?: string;
-  imageProvider?:
-    "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
+  imageProvider?: ImageProviderName;
   fake?: boolean;
   /** Historical-picture retrieval: auto (default) | off. */
   sources?: ImageSourcesMode;
@@ -223,7 +223,7 @@ export function registerVisuals(program: Command): void {
     .option("--cwd <dir>", "base directory for the project")
     .option(
       "--image-provider <provider>",
-      "image provider: minimax (default) | minimax-h3 | openai | gemini | mock | none",
+      "image provider: minimax (default) | minimax-h3 | cloudflare-flux-schnell | openai | gemini | mock | none",
     )
     .option(
       "--image-sources <mode>",
@@ -266,8 +266,7 @@ export function registerVisuals(program: Command): void {
         project: string,
         opts: {
           cwd?: string;
-          imageProvider?:
-            "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none";
+          imageProvider?: ImageProviderName;
           fake?: boolean;
           imageSources?: string;
           clipBeats?: boolean;

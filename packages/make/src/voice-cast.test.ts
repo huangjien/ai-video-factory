@@ -108,6 +108,53 @@ describe("assignVoices", () => {
 });
 
 describe("decideVoiceCast — the bible's casting wins", () => {
+  it("an exact id match wins over an earlier entry's loose name match", () => {
+    // tidball is declared first under the loose name 鲍勃; the role whose
+    // name is 鲍勃·蒂德尔 CONTAINS it. The exact id pass must win, or
+    // 多德森's role reads with tidball's voice.
+    const declared = [
+      {
+        id: "tidball",
+        name: "鲍勃",
+        voice: {
+          voice: "Chinese (Mandarin)_Unrestrained_Young_Man",
+          rate: "+2%",
+          provider: "minimax",
+        },
+      },
+      {
+        id: "dodson",
+        name: "鲍勃·蒂德尔",
+        voice: {
+          voice: "Chinese (Mandarin)_Stubborn_Friend",
+          rate: "+0%",
+          provider: "minimax",
+        },
+      },
+    ];
+    const analysis: VoiceCastAnalysis = {
+      roles: [
+        { id: "dodson", name: "鲍勃·蒂德尔", gender: "male", tone: "steady" },
+        { id: "tidball", name: "鲍勃", gender: "male", tone: "bright" },
+      ],
+      quotes: [
+        { scene: "scene_4", index: 0, role: "dodson" },
+        { scene: "scene_9", index: 0, role: "tidball" },
+      ],
+      reported: [],
+    };
+    const d = decideVoiceCast({
+      scenes,
+      analysis,
+      language: "zh-CN",
+      narrator,
+      declared,
+    });
+    expect(d.mode).toBe("multi");
+    expect(d.cast.dodson?.voice).toBe("Chinese (Mandarin)_Stubborn_Friend");
+    expect(d.cast.tidball?.voice).toBe("Chinese (Mandarin)_Unrestrained_Young_Man");
+  });
+
   // Roads-we-take shape: the article's cast binds Dodson to a bible
   // profile whose voice block pins a MiniMax zh voice.
   const declared = [

@@ -74,6 +74,7 @@ vi.mock("@video/workflow", () => ({
 }));
 
 import {
+  pickTopOpenId,
   runBacklogAuto,
   stageTook,
   minimaxIdleMinutes,
@@ -1078,5 +1079,61 @@ describe("shortsDescription", () => {
 
   it("falls back to the topic when neither file exists", () => {
     expect(shortsDescription(dir, "TOPIC")).toBe("TOPIC");
+  });
+});
+
+describe("pickTopOpenId — the judge just scored the last unjudged ideas", () => {
+  it("picks the top eligible score instead of failing on the pre-scoring cache", async () => {
+    // F1 regression: the store holds one scored entry and one unjudged
+    // entry; the on-disk cache is keyed to the PRE-scoring inputs. The
+    // judge stamps the unjudged entry, which empties the judgeable set —
+    // the old code then re-validated the cache against those emptied
+    // inputs and answered "cannot pick" instead of reading the scores.
+    const store = {
+      schema: "backlog/1" as const,
+      ideas: [
+        {
+          id: "2026-12-01-a",
+          topic: "已评分的真点子",
+          status: "idea" as const,
+          source: "manual" as const,
+          created: "2026-12-01",
+          judge: {
+            score: 90,
+            rank: 2,
+            eligible: true,
+            judged_at: "2026-12-05T00:00:00Z",
+          },
+        },
+        { id: "2026-12-02-b", topic: "还没评分", status: "idea" as const, source: "manual" as const, created: "2026-12-02" },
+      ],
+    };
+    saveBacklogStore(repoRoot, store as never);
+    writeJudgeCache(
+      repoRoot,
+      makeJudgeCacheRecord({
+        fingerprint: "b".repeat(64),
+        created: "2026-12-06T00:00:00Z",
+        provider: "test",
+        ranking: [
+          { id: "2026-12-01-a", rank: 2, eligible: true },
+          { id: "2026-12-02-b", rank: 1, eligible: true },
+        ],
+      }),
+      PANEL_JUDGE_CACHE,
+    );
+    // The judge stamps the unjudged entry and exits 0.
+    judgeMock.mockImplementation(() => {
+      const fresh = loadBacklogStore(repoRoot);
+      const b = fresh.ideas.find((candidate) => candidate.id === "2026-12-02-b");
+      b!.judge = { score: 95, rank: 1, eligible: true, judged_at: "2026-12-06T12:00:00Z" };
+      saveBacklogStore(repoRoot, fresh);
+      return 0;
+    });
+
+    const pick = await pickTopOpenId(repoRoot);
+
+    expect(pick.id).toBe("2026-12-02-b");
+    expect(pick.message).toContain("judge score 95/100");
   });
 });

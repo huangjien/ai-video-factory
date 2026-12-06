@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import type { BacklogStore } from "./backlog-store.js";
 import {
   assertTransition,
   canTransition,
@@ -20,6 +21,8 @@ import {
   loadBacklogStore,
   nextBacklogId,
   recordProgress,
+  topEligibleScored,
+  hasScoredEntries,
   saveBacklogStore,
   topJudgeScored,
   type BacklogEntry,
@@ -303,5 +306,39 @@ describe("judge scores live in the store", () => {
     expect(judgeableEntries(store).map((e) => e.id)).toEqual([
       "2026-11-18-fresh",
     ]);
+  });
+});
+
+describe("topEligibleScored / hasScoredEntries", () => {
+  const scored = (
+    id: string,
+    score: number,
+    eligible: boolean,
+  ): Partial<BacklogEntry> => ({
+    id,
+    judge: { score, rank: 1, eligible, judged_at: "2026-12-06T00:00:00Z" },
+  });
+
+  it("skips an ineligible top score and picks the lower-scoring eligible entry", () => {
+    const store: BacklogStore = {
+      schema: "backlog/1",
+      ideas: [
+        entry({ ...scored("dup", 95, false) }),
+        entry({ ...scored("real", 60, true) }),
+      ],
+    };
+    expect(topEligibleScored(store)?.id).toBe("real");
+    // The unfiltered read still sees the duplicate — the caller's
+    // "every scored idea is a retell" message is only for the all-dup case.
+    expect(hasScoredEntries(store)).toBe(true);
+  });
+
+  it("hasScoredEntries is false when nothing open carries a score", () => {
+    const store: BacklogStore = {
+      schema: "backlog/1",
+      ideas: [entry({ status: "idea" })],
+    };
+    expect(hasScoredEntries(store)).toBe(false);
+    expect(topEligibleScored(store)).toBeUndefined();
   });
 });

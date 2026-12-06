@@ -153,14 +153,32 @@ export async function resolveVideoSourcesForScenes(opts: {
       reusedPlan = true;
     } else {
       try {
-        plan = await planSceneVideos(
-          {
-            title,
-            ...(setting !== undefined ? { setting } : {}),
-            scenes: searchable,
-          },
-          provider,
-        );
+        // A deadline for the WHOLE plan, retries included — same shape as
+        // the historical-pictures plan (packages/make/src/image-sources.ts):
+        // the feature switches itself off on failure, so a slow plan must
+        // not hold the render hostage, and the timer must not hold the
+        // process open after the render is done.
+        let deadline: NodeJS.Timeout | undefined;
+        try {
+          plan = await Promise.race([
+            planSceneVideos(
+              {
+                title,
+                ...(setting !== undefined ? { setting } : {}),
+                scenes: searchable,
+              },
+              provider,
+            ),
+            new Promise<never>((_, reject) => {
+              deadline = setTimeout(
+                () => reject(new Error("video source plan timed out after 180s")),
+                180_000,
+              );
+            }),
+          ]);
+        } finally {
+          clearTimeout(deadline);
+        }
         writeVideoPlanCache(opts.projectRoot, cacheKey, plan);
       } catch (err) {
         return {

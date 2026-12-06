@@ -163,6 +163,10 @@ export async function expandSceneClipPrompt(
     // that reasoning is minutes per call that nobody reads.
     thinking: "disabled",
     maxTokens: 2_000,
+    // Same bound as the image brief: the shared LLM timeout is 40 minutes,
+    // and an unanswered expansion would stall the scene for all of it. The
+    // caller falls back to the deterministic assembly on failure.
+    timeoutMs: 120_000,
   });
   const prompt = extractBrief(res.content).slice(0, MAX_CLIP_PROMPT_CHARS);
   if (prompt.trim() === "") {

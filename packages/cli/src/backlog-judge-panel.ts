@@ -596,8 +596,11 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
   // The scores live in the store (2026-12-06 operator mandate): one
   // verdict per judged entry, so the next run — and the auto-producer's
   // pick — reads backlog.yaml instead of asking the editors again. Score
-  // 1–100 inverts the mean panel place within this run's population, so
-  // scores from different runs are comparable.
+  // 1–100 inverts the mean panel place within THIS RUN's population:
+  // comparable inside a run, only roughly across runs (a batch of one
+  // idea scores 100 by construction). The pick always reads the store's
+  // top ELIGIBLE score, which keeps a stale high score from gating a
+  // newer real idea, but cross-run ordering stays approximate.
   const scored = loadBacklogStore(root);
   for (const row of ranking) {
     const entry = scored.ideas.find((candidate) => candidate.id === row.id);

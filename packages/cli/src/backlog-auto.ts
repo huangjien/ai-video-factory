@@ -37,7 +37,8 @@ import {
   recordLinks,
   recordProgress,
   saveBacklogStore,
-  topJudgeScored,
+  topEligibleScored,
+  hasScoredEntries,
   type BacklogEntry,
   type BacklogStore,
 } from "./backlog-store.js";
@@ -334,35 +335,50 @@ export function oldestOpenId(store: BacklogStore): string | undefined {
     .sort((a, b) => a.id.localeCompare(b.id))[0]?.id;
 }
 
+/** The records-first pick: the highest-scored ELIGIBLE open entry. A
+ *  retell/duplicate verdict parks an entry but must not block a
+ *  lower-scoring real idea — the score is a within-run rank, not an
+ *  absolute judgement, so a duplicate can out-rank every real idea.
+ *  Returns null when nothing open carries a score. */
+function pickScored(
+  store: BacklogStore,
+): { id?: string; message: string } | null {
+  const top = topEligibleScored(store);
+  if (top !== undefined && top.judge !== undefined) {
+    return {
+      id: top.id,
+      message: `judge score ${top.judge.score}/100 (rank ${top.judge.rank}, judged ${top.judge.judged_at.slice(0, 10)})`,
+    };
+  }
+  if (hasScoredEntries(store)) {
+    return {
+      message:
+        "every scored idea was judged a retell or duplicate — the backlog needs new ideas (harvest or add)",
+    };
+  }
+  return null;
+}
+
 /** Reuse a complete panel ranking only while its inputs match. Since the
  *  2026-12-06 records-first mandate, an idea the judge already scored is
  *  never re-computed: the pick is the highest stored score among open
  *  entries, and the panel only runs when unjudged ideas remain (it ranks
  *  those, stamps their scores into the store, and the same top-score
  *  read then covers the whole backlog). */
-async function pickTopOpenId(
+export async function pickTopOpenId(
   repoRoot: string,
 ): Promise<{ id?: string; message: string; unranked?: boolean }> {
   removeLegacyJudgeCaches(repoRoot);
   let store = loadBacklogForJudging(repoRoot);
   if (expectedJudgeIds(store).length === 0) {
-    const top = topJudgeScored(store);
-    if (top === undefined || top.judge === undefined) {
+    const picked = pickScored(store);
+    if (picked === null) {
       return {
         message:
           "no open entries — the backlog needs new ideas (harvest or add)",
       };
     }
-    if (top.judge.eligible === false) {
-      return {
-        message:
-          "every scored idea was judged a retell or duplicate — the backlog needs new ideas (harvest or add)",
-      };
-    }
-    return {
-      id: top.id,
-      message: `judge score ${top.judge.score}/100 (rank ${top.judge.rank}, judged ${top.judge.judged_at.slice(0, 10)})`,
-    };
+    return picked;
   }
   let ranking = readPanelRanking(repoRoot, store);
   if (ranking === null) {
@@ -403,29 +419,26 @@ async function pickTopOpenId(
       };
     }
     store = loadBacklogForJudging(repoRoot);
-    ranking = readPanelRanking(repoRoot, store);
-    if (ranking === null) {
-      return {
-        message:
-          "panel judge wrote no valid ranking for current inputs — cannot pick",
-      };
+    if (expectedJudgeIds(store).length === 0) {
+      // The judge scored the last unjudged ideas: the same top-score read
+      // as the early exit above now covers the whole backlog. The snapshot
+      // it just wrote is keyed to the PRE-scoring inputs, so validating it
+      // here would always fail (the mixed-backlog "cannot pick").
+      ranking = null;
+    } else {
+      ranking = readPanelRanking(repoRoot, store);
+      if (ranking === null) {
+        return {
+          message:
+            "panel judge wrote no valid ranking for current inputs — cannot pick",
+        };
+      }
     }
   }
   // The judge stamped scores for the entries it ranked; the pick reads
   // the store so already-scored entries compete on the same 1–100 scale.
-  const top = topJudgeScored(store);
-  if (top !== undefined && top.judge !== undefined) {
-    if (top.judge.eligible === false) {
-      return {
-        message:
-          "judge scored every open idea a retell or duplicate — the backlog needs new ideas (harvest or add)",
-      };
-    }
-    return {
-      id: top.id,
-      message: `judge score ${top.judge.score}/100 (rank ${top.judge.rank})`,
-    };
-  }
+  const scoredPick = pickScored(store);
+  if (scoredPick !== null) return scoredPick;
   // A judge that wrote only the ranking cache — an older snapshot, or a
   // run that does not stamp the store — still decides: its top eligible
   // row.
@@ -774,7 +787,7 @@ export async function runBacklogAuto(
    *  one, and the ranking's top row otherwise. */
   const pickStillCurrent = (): boolean => {
     if (pick.unranked === true) return oldestOpenId(store) === pick.id;
-    const top = topJudgeScored(store);
+    const top = topEligibleScored(store);
     if (top !== undefined && top.judge !== undefined) {
       return top.id === pick.id;
     }

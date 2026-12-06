@@ -149,6 +149,11 @@ export interface ScenePromptContext {
    *  one way to say who is in the scene, so the anchors cannot be dropped
    *  on one path and kept on another. */
   identities?: readonly SceneIdentity[] | undefined;
+  /** Characters the caller will APPEND to the assembled prompt after the
+   *  brief (the reference-image cast block). The brief is trimmed to leave
+   *  exactly this much room, so brief + style suffix + block stays inside
+   *  the provider's ceiling. Budget input, never rendered into messages. */
+  trailingBlockReserve?: number | undefined;
   /** A borrowed historical picture that is being sent to the image model
    *  as a reference. The brief names it, so the model borrows the
    *  likeness and the period detail while keeping the film's style. */
@@ -293,9 +298,12 @@ export async function expandSceneBrief(
   // fits the provider's ceiling: a long style suffix must not push the total
   // past what the API accepts.
   const suffix = stylePromptSuffix(style);
-  const briefBudget = Math.min(
-    MAX_BRIEF_CHARS,
-    MAX_PROMPT_CHARS - suffix.length - 1,
+  const briefBudget = Math.max(
+    0,
+    Math.min(
+      MAX_BRIEF_CHARS,
+      MAX_PROMPT_CHARS - suffix.length - 1 - (context.trailingBlockReserve ?? 0),
+    ),
   );
   const brief = extractBrief(res.content).slice(0, briefBudget);
   if (brief.trim() === "") {

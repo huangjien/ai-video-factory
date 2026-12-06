@@ -159,23 +159,32 @@ export async function resolveHistoricalSources(opts: {
         // retries a transient failure four times and each attempt can burn
         // its own request timeout — a plan that is merely slow must not
         // hold the render hostage. A failed plan is a good outcome here:
-        // the film generates without historical pictures.
-        plan = await Promise.race([
-          planSceneSources(
-            {
-              title,
-              ...(setting !== undefined ? { setting } : {}),
-              scenes: searchable,
-            },
-            provider,
-          ),
-          new Promise<never>((_, reject) =>
-            setTimeout(
-              () => reject(new Error("image source plan timed out after 180s")),
-              180_000,
+        // the film generates without historical pictures. The timer is
+        // cleared when the plan settles — the CLI exits by draining the
+        // event loop, and a live timer would hold every make open for the
+        // full 180s after its last real step.
+        let deadline: NodeJS.Timeout | undefined;
+        try {
+          plan = await Promise.race([
+            planSceneSources(
+              {
+                title,
+                ...(setting !== undefined ? { setting } : {}),
+                scenes: searchable,
+              },
+              provider,
             ),
-          ),
-        ]);
+            new Promise<never>((_, reject) => {
+              deadline = setTimeout(
+                () =>
+                  reject(new Error("image source plan timed out after 180s")),
+                180_000,
+              );
+            }),
+          ]);
+        } finally {
+          clearTimeout(deadline);
+        }
         writeSourcePlanCache(opts.projectRoot, cacheKey, plan);
       } catch (err) {
         // A failed plan is not a failed run — the feature switches itself off.

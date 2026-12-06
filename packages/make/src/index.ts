@@ -1106,9 +1106,13 @@ export const IMAGE_PROMPT_BUDGET = 1450;
  * reference image N to a role, and the rule that a role is one person.
  *
  * A clipped anchor digest follows as a redundancy net (the expander is
- * a model and may paraphrase), but only while it fits the budget: a
- * three-character scene would otherwise overflow MiniMax's 1500-char
- * cap and lose the cheapest provider in the chain.
+ * a model and may paraphrase; `figure` — the "this is a man, not a
+ * literal name" anchor — sorts first and survives the tightest budget).
+ * The caller reserves this block's size in the expander's brief budget
+ * (`trailingBlockReserve`), so brief + suffix + block stays inside the
+ * MiniMax 1500-char cap and the cheapest provider stays reachable; when
+ * the budget cannot hold the digest, the heads are still returned whole —
+ * they alone decide whether the scene fits minimax or falls through.
  */
 export function buildCastBlock(
   identities: readonly SceneIdentity[],
@@ -1124,8 +1128,11 @@ export function buildCastBlock(
   if (left <= 0) return block;
   for (const [index, identity] of identities.entries()) {
     if (left <= 0) break;
+    const order = (line: string): number =>
+      /^(figure):/.test(line) ? 0 : /^(face_shape|silhouette):/.test(line) ? 1 : 2;
     const digest = identity.anchorLines
-      .filter((line) => /^(face_shape|silhouette):/.test(line))
+      .filter((line) => /^(figure|face_shape|silhouette):/.test(line))
+      .sort((a, b) => order(a) - order(b))
       .slice(0, 2)
       .map((line) => (line.length > 60 ? `${line.slice(0, 60)}…` : line))
       .join("; ");
@@ -1511,6 +1518,18 @@ export async function generateSceneVisuals(
               : {}),
             characterRoot,
             ...(cast === null ? {} : { identities: cast.identities }),
+            // Reserve room for the cast block this caller appends after the
+            // brief (buildCastBlock below). Without the reservation the
+            // assembled prompt overflowed MiniMax's 1500 characters and the
+            // scene silently lost its cheapest provider.
+            ...(cast === null
+              ? {}
+              : {
+                  trailingBlockReserve: buildCastBlock(
+                    cast.identities,
+                    IMAGE_PROMPT_BUDGET,
+                  ).length,
+                }),
             // The borrowed picture is attached to the request; the brief
             // says what it is for.
             ...(borrowed !== null && resolution?.mode === "reference"
@@ -2206,6 +2225,13 @@ export async function synthesizeSceneAudio(
         { isRetriable: ttsCallWasRateLimited },
       );
     } catch (err) {
+      // A pending job's on-disk WAV is stale by definition (its cache key
+      // did not match, or it was seeded from another project). Synthesis
+      // failed, so delete it: `video mix` picks WAVs by scene number
+      // without re-checking keys, and a leftover would put the wrong
+      // narration under this scene's subtitles.
+      await rm(wavPath, { force: true });
+      await rm(`${wavPath}.json`, { force: true });
       onEvent({
         kind: "fail",
         label: itemLabel,
@@ -2753,21 +2779,36 @@ function voiceCastSynthesizer(
   const edge = new Map<string, TTSProvider>();
   const minimax = new Map<string, TTSProvider>();
   let n = 0;
+  // The narrator already carries whatever endpoint the article resolved
+  // to (direct api.minimax.io, or the Cloudflare gateway) — a MiniMax-cast
+  // role reads through it instead of a bare provider that would bypass
+  // that resolution. Per-role rate nudges are dropped on this path: the
+  // narrator's own synthesis settings apply.
+  const narratorIsMinimax = /minimax/.test(narrator.name);
   return async (segment, voice) => {
-    let provider: TTSProvider = narrator;
+    let provider: TTSProvider;
     if (voice.provider === "minimax") {
-      // MiniMax has no rate knob — it takes a speed multiplier, so the
-      // Edge-style rate string maps onto it here ("-6%" → 0.94).
-      const speed = rateToSpeed(voice.rate);
-      const key = String(speed ?? "");
-      provider =
-        minimax.get(key) ??
-        new MinimaxTTSProvider(speed === undefined ? {} : { speed });
-      minimax.set(key, provider);
-    } else if (voice.rate !== undefined) {
-      provider =
-        edge.get(voice.rate) ?? new EdgeTTSProvider({ rate: voice.rate });
-      edge.set(voice.rate, provider);
+      if (!narratorIsMinimax) {
+        throw new Error(
+          `voice-cast: ${voice.voice} is cast for minimax but narration runs on ${narrator.name} — set the article's tts_provider to match the bible's cast`,
+        );
+      }
+      provider = narrator;
+    } else if (voice.provider === "edge") {
+      // Edge takes a rate knob — the Edge-style rate string maps straight
+      // onto it ("+4%" → rate). One provider instance per rate.
+      if (voice.rate !== undefined) {
+        provider =
+          edge.get(voice.rate) ?? new EdgeTTSProvider({ rate: voice.rate });
+        edge.set(voice.rate, provider);
+      } else {
+        provider = edge.get("") ?? new EdgeTTSProvider();
+        edge.set("", provider);
+      }
+    } else {
+      throw new Error(
+        `voice-cast: no dub branch for provider "${voice.provider}" (${voice.voice})`,
+      );
     }
     // Edge now and then answers a perfectly good request with no audio
     // at all; the same text goes through on a retry.

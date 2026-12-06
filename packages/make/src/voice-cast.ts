@@ -231,9 +231,12 @@ export function decideVoiceCast(opts: {
   const auto = assignVoices(opts.language, roles);
   const cast: Record<string, CastVoice> = {};
   for (const role of roles) {
-    const declared = opts.declared?.find(
-      (d) => d.id === role.id || nameMatches(d.name, role.name),
-    );
+    // Two stages: an exact id match must not be preempted by an earlier
+    // declared entry whose NAME loosely contains this role's name — a
+    // declared `tidball: 鲍勃` would otherwise capture 鲍勃·蒂德尔.
+    const declared =
+      opts.declared?.find((d) => d.id === role.id) ??
+      opts.declared?.find((d) => nameMatches(d.name, role.name));
     cast[role.id] =
       declared?.voice ??
       auto[role.id]!;

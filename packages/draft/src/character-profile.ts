@@ -113,7 +113,12 @@ export type CharacterVariant = z.infer<typeof VariantSchema>;
  * uses the profile. `note` records WHY this voice, which is the part a
  * later reader cannot re-derive from the id.
  */
-export const VoiceProvider = ["minimax", "edge", "voicebox"] as const;
+// Only the backends the dub can actually drive (packages/make/src/index.ts
+// voiceCastSynthesizer): MiniMax direct or through the Cloudflare gateway,
+// and Edge. `voicebox` was accepted here while no dub branch existed, and a
+// profile carrying it silently degraded to Edge with a voicebox voice id.
+// Add a provider here only together with its voiceCastSynthesizer branch.
+export const VoiceProvider = ["minimax", "edge"] as const;
 
 const VoiceSelectionSchema = z
   .object({

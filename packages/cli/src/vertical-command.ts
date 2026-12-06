@@ -187,23 +187,6 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     mkdirSync(path.join(verticalRoot, dir), { recursive: true });
   }
 
-  // Carry the finished narration over: the vertical edition is the same
-  // film with the same words, so re-synthesizing it would only re-spend
-  // the TTS budget to produce different voices. Seeding the cache makes
-  // the vertical make hit every scene, and voice-cast stays off below
-  // for the same reason.
-  const sourceAudioDir = path.join(projectRoot, "assets", "audio");
-  const verticalAudioDir = path.join(verticalRoot, "assets", "audio");
-  if (existsSync(sourceAudioDir)) {
-    for (const entry of readdirSync(sourceAudioDir)) {
-      if (!entry.endsWith(".wav") && !entry.endsWith(".wav.json")) continue;
-      copyFileSync(
-        path.join(sourceAudioDir, entry),
-        path.join(verticalAudioDir, entry),
-      );
-    }
-  }
-
   let derived = verticalArticleMd(sourceMd);
   if (
     Math.max(
@@ -240,6 +223,31 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     return 1;
   }
   writeFileSync(verticalArticlePath, derived, "utf8");
+
+  // Carry over the scenes whose narration survived the adaptation
+  // unchanged: for those the parent's WAV is a TTS cache hit, so the
+  // vertical make spends nothing and keeps the exact voices. A condensed
+  // vertical script (a >180s film) shares no text with the parent, which
+  // is why this copies per scene instead of wholesale — wholesale copies
+  // re-key nothing and leave dead WAVs behind. Copying is only ever an
+  // optimisation: a mismatched key simply re-synthesizes.
+  const sourceAudioDir = path.join(projectRoot, "assets", "audio");
+  const verticalAudioDir = path.join(verticalRoot, "assets", "audio");
+  const parentScenes = new Map(
+    parseArticleWithRecovery(sourceMd).article.scenes.map((scene) => [
+      scene.id,
+      scene.narration,
+    ]),
+  );
+  for (const scene of vertical.scenes) {
+    if (parentScenes.get(scene.id) !== scene.narration) continue;
+    for (const suffix of [".wav", ".wav.json"] as const) {
+      const source = path.join(sourceAudioDir, `${scene.id}${suffix}`);
+      if (existsSync(source)) {
+        copyFileSync(source, path.join(verticalAudioDir, `${scene.id}${suffix}`));
+      }
+    }
+  }
 
   // The audio plan travels with the film (same voice, BGM, SFX).
   const audioConfig = path.join(projectRoot, "audio-config.yaml");

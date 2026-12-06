@@ -305,6 +305,35 @@ export function topJudgeScored(store: BacklogStore): BacklogEntry | undefined {
     )[0];
 }
 
+/** The pick among entries the panel marked eligible — a retell/duplicate
+ *  verdict parks an idea, but a lower-scoring eligible idea must still be
+ *  picked over it (a duplicate can out-rank every real idea, because the
+ *  score is a within-run rank, not an absolute judgement). */
+export function topEligibleScored(
+  store: BacklogStore,
+): BacklogEntry | undefined {
+  return store.ideas
+    .filter(
+      (entry) =>
+        (entry.status === "idea" || entry.status === "proposed") &&
+        entry.judge !== undefined &&
+        entry.judge.eligible !== false,
+    )
+    .sort(
+      (a, b) => b.judge!.score - a.judge!.score || a.id.localeCompare(b.id),
+    )[0];
+}
+
+/** True when open, scored entries exist but every one of them was judged
+ *  a retell or duplicate — the backlog is empty of producible ideas. */
+export function hasScoredEntries(store: BacklogStore): boolean {
+  return store.ideas.some(
+    (entry) =>
+      (entry.status === "idea" || entry.status === "proposed") &&
+      entry.judge !== undefined,
+  );
+}
+
 /** The entries a judge run may still score: open ideas (idea/proposed)
  *  that carry no judge score yet. An entry with a score is never
  *  re-computed — `video backlog judge` ranks only these, and the

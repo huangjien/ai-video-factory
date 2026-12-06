@@ -222,6 +222,53 @@ describe("runVertical", () => {
     },
   );
 
+  it("carries only unchanged-narration audio into the vertical and dubs nothing", async () => {
+    // F3: the copy is per scene and text-gated — wholesale copies re-key
+    // nothing on a condensed script and leave dead WAVs behind.
+    const proj = path.join(repoRoot, "projects", "demo-film");
+    writeFileSync(path.join(proj, "article.md"), CAST_ARTICLE);
+    const audioDir = path.join(proj, "assets", "audio");
+    mkdirSync(audioDir, { recursive: true });
+    for (const id of ["scene_1", "scene_2", "scene_7"]) {
+      writeFileSync(path.join(audioDir, `${id}.wav`), "wav");
+      writeFileSync(path.join(audioDir, `${id}.wav.json`), "{}");
+    }
+    const source = parseArticle(CAST_ARTICLE);
+    // The adaptation keeps scene_1's narration word-for-word and rewrites
+    // scene_2; scene_7 has no vertical counterpart at all.
+    draftChat.mockResolvedValue({
+      content: JSON.stringify({
+        scenes: [
+          { ...source.scenes[0], duration: 25 },
+          {
+            ...source.scenes[1],
+            duration: 25,
+            narration: "改写过的旁白，和横版完全不同。\n",
+          },
+        ],
+      }),
+      usage: { input: 1, output: 1 },
+    });
+
+    const code = await runVertical({ project: "demo-film", cwd: repoRoot });
+
+    expect(code).toBe(0);
+    const vAudio = path.join(
+      verticalRootFor(proj),
+      "assets",
+      "audio",
+    );
+    expect(existsSync(path.join(vAudio, "scene_1.wav"))).toBe(true);
+    expect(existsSync(path.join(vAudio, "scene_1.wav.json"))).toBe(true);
+    expect(existsSync(path.join(vAudio, "scene_2.wav"))).toBe(false);
+    expect(existsSync(path.join(vAudio, "scene_7.wav"))).toBe(false);
+    // The carried audio is already cast — make must not re-voice it.
+    expect(makeMock.mock.calls[0]?.[0]).toMatchObject({
+      project: verticalRootFor(proj),
+      voiceCast: "off",
+    });
+  });
+
   it("builds the vertical workdir and renders it", async () => {
     const code = await runVertical({ project: "demo-film", cwd: repoRoot });
     expect(code).toBe(0);

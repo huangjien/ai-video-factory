@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, rm, writeFile, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -6,6 +6,8 @@ import path from "node:path";
 import { generateSceneVisuals } from "./index.js";
 import { imageCacheKey } from "./visual-cache.js";
 import { parseArticleWithRecovery } from "@video/draft";
+import { GLMProvider, MiniMaxProvider } from "@video/llm";
+import { MiniMaxImageProvider } from "@video/media-generators";
 
 /**
  * v0.8 visual-guardrails regression tests (plan G1).
@@ -55,6 +57,77 @@ async function mkProject(): Promise<string> {
 const OPTS = {
   provider: "mock" as const,
 };
+
+it("routes image brief expansion through roles.visual with its configured fallback", async () => {
+  const dir = await mkProject();
+  try {
+    const config = path.join(dir, "llm.yaml");
+    await writeFile(
+      config,
+      "roles: { visual: { primary: glm, fallback: minimax } }\n",
+    );
+    vi.stubEnv("LL_CONFIG", config);
+    const requests: string[] = [];
+    vi.spyOn(GLMProvider.prototype, "chat").mockImplementation(
+      async ({ messages }) => {
+        if (
+          messages.some(({ content }) => content.includes("Scene ID: scene_2"))
+        ) {
+          requests.push("scene_2:glm");
+          throw Object.assign(new Error("quota exhausted"), { status: 402 });
+        }
+        requests.push("scene_1:glm");
+        return {
+          content: "Subject: GLM brief",
+          usage: { input: 1, output: 1 },
+        };
+      },
+    );
+    vi.spyOn(MiniMaxProvider.prototype, "chat").mockImplementation(
+      async ({ messages }) => {
+        if (
+          messages[0]?.content.startsWith(
+            "You turn one line of visual direction",
+          )
+        ) {
+          requests.push("scene_2:minimax");
+        }
+        return {
+          content: "Subject: MiniMax brief",
+          usage: { input: 1, output: 1 },
+        };
+      },
+    );
+    const image = vi
+      .spyOn(MiniMaxImageProvider.prototype, "generate")
+      .mockResolvedValue({
+        bytes: new Uint8Array([0xff, 0xd8]),
+        contentType: "image/jpeg",
+      });
+    await generateSceneVisuals(
+      dir,
+      parseArticleWithRecovery(articleMd("对比要点乙")).article,
+      { provider: "minimax", sources: "off", videoSources: "off" },
+    );
+    expect(requests).toEqual(
+      expect.arrayContaining(["scene_1:glm", "scene_2:glm", "scene_2:minimax"]),
+    );
+    expect(requests).toHaveLength(3);
+    expect(requests.indexOf("scene_2:glm")).toBeLessThan(
+      requests.indexOf("scene_2:minimax"),
+    );
+    expect(image.mock.calls.map(([request]) => request.prompt)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("GLM brief"),
+        expect.stringContaining("MiniMax brief"),
+      ]),
+    );
+  } finally {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
 
 /** Labels of generations that actually STARTED (progress events are the
  * strongest regeneration signal — mock output is prompt-deterministic, so

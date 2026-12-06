@@ -27,7 +27,11 @@ import {
   type SceneIdentity,
 } from "@video/draft";
 import {
+  GeminiProvider,
+  GLMProvider,
+  loadProviderConfig,
   MiniMaxProvider,
+  OpenAIProvider,
   mediaRouting,
   providerChain,
   stripReasoning,
@@ -1162,6 +1166,14 @@ export function buildCastBlock(
   return block;
 }
 
+function visualChatProvider(name: string): Provider {
+  if (name === "minimax") return new MiniMaxProvider();
+  if (name === "glm") return new GLMProvider();
+  if (name === "openai") return new OpenAIProvider();
+  if (name === "gemini") return new GeminiProvider();
+  throw new Error(`Unsupported provider in roles.visual: ${name}`);
+}
+
 export async function generateSceneVisuals(
   projectRoot: string,
   article: ParsedArticle,
@@ -1208,9 +1220,16 @@ export async function generateSceneVisuals(
   // defaulting to flat-vector. Shapes prompt expansion + the fallback line.
   const imageStyle = resolveImageStyle(article.frontmatter.image_style);
 
-  // v0.4 (T3): MiniMax image path needs an LLM to rewrite the prompt.
-  // Mock path passes null and skips expansion entirely.
+  // Clip briefs and source planning have separate prompt contracts.
   const expansionProvider = isMock ? null : new MiniMaxProvider();
+  const visualRoute = isMock ? null : loadProviderConfig().visual;
+  const imagePromptProvider = visualRoute
+    ? visualChatProvider(visualRoute.primary)
+    : null;
+  const imagePromptFallback =
+    visualRoute?.fallback && visualRoute.fallback !== visualRoute.primary
+      ? visualChatProvider(visualRoute.fallback)
+      : undefined;
 
   const outputs: string[] = [];
   const generatedImages: string[] = [];
@@ -1479,9 +1498,9 @@ export async function generateSceneVisuals(
     }
 
     let promptForImage = visual;
-    if (expansionProvider) {
+    if (imagePromptProvider) {
       try {
-        const { prompt } = await expandScenePrompt(
+        const { prompt, providerName } = await expandScenePrompt(
           {
             id: scene.id,
             visual,
@@ -1494,11 +1513,12 @@ export async function generateSceneVisuals(
               ? { characters: scene.characters }
               : {}),
           },
-          expansionProvider,
+          imagePromptProvider,
           projectRoot,
           i + 1,
           {
             style: imageStyle,
+            fallbackProvider: imagePromptFallback,
             learned: learnedImageRules,
             // v0.10: the declared era/region/culture. Absent in older
             // articles, in which case the expander behaves exactly as before.
@@ -1531,7 +1551,7 @@ export async function generateSceneVisuals(
         );
         promptForImage = prompt;
         lines.push(
-          `assets/images/scene_${i + 1}.prompt.txt (LLM-expanded, style=${imageStyle})`,
+          `assets/images/scene_${i + 1}.prompt.txt (LLM-expanded${providerName ? ` via ${providerName}` : ""}, style=${imageStyle})`,
         );
       } catch (err) {
         // Fall back to the raw visual line so a provider hiccup doesn't

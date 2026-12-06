@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import type { ChatMessage, Provider } from "@video/llm";
+import { chatWithFallback, type ChatMessage, type Provider } from "@video/llm";
 import { loadPrompt } from "@video/prompts";
 import {
   DEFAULT_IMAGE_STYLE,
@@ -164,6 +164,7 @@ export interface ScenePromptContext {
  *  角色圣经 lives. It resolves the identities itself and hands them to the
  *  brief, so the cache key and the brief body come from one resolution. */
 export interface ExpandSceneOptions extends ScenePromptContext {
+  fallbackProvider?: Provider | undefined;
   /** CS-12: the character bible root. Null when the project is not under
    *  a workspace `projects/` dir, or no bible exists. */
   characterRoot?: string | null | undefined;
@@ -254,6 +255,7 @@ export interface ExpandedPrompt {
   prompt: string;
   model: string;
   cacheHit: boolean;
+  providerName?: string;
 }
 
 /**
@@ -266,6 +268,7 @@ export async function expandSceneBrief(
   scene: ScenePromptInput,
   provider: Provider,
   context: ScenePromptContext = {},
+  fallbackProvider?: Provider,
 ): Promise<{ prompt: string; providerName: string }> {
   const style =
     context.style !== undefined
@@ -279,10 +282,10 @@ export async function expandSceneBrief(
   // (packages/draft/src/article-review.ts) turned 161 s into 9.5 s with
   // the same verdict. The DRAFT keeps its reasoning because it has to
   // plan a scene budget — this one does not.
-  const res = await provider.chat({
+  const request = {
     messages,
     temperature: 0.4,
-    thinking: "disabled",
+    thinking: "disabled" as const,
     // The brief is 500-1000 characters; the cap keeps a runaway answer
     // from burning minutes of generation before the brief is sliced to
     // its budget anyway.
@@ -292,7 +295,10 @@ export async function expandSceneBrief(
     // scene pool for that long. The caller falls back to the raw visual
     // line when the expansion fails.
     timeoutMs: 120_000,
-  });
+  };
+  const { response, provider: providerName } = fallbackProvider
+    ? await chatWithFallback(provider, fallbackProvider, request)
+    : { response: await provider.chat(request), provider: provider.name };
   // The verbatim style contract rides along even if the LLM drifts —
   // the image model always sees it. Trim the brief so the ASSEMBLED prompt
   // fits the provider's ceiling: a long style suffix must not push the total
@@ -302,10 +308,13 @@ export async function expandSceneBrief(
     0,
     Math.min(
       MAX_BRIEF_CHARS,
-      MAX_PROMPT_CHARS - suffix.length - 1 - (context.trailingBlockReserve ?? 0),
+      MAX_PROMPT_CHARS -
+        suffix.length -
+        1 -
+        (context.trailingBlockReserve ?? 0),
     ),
   );
-  const brief = extractBrief(res.content).slice(0, briefBudget);
+  const brief = extractBrief(response.content).slice(0, briefBudget);
   if (brief.trim() === "") {
     // The model answered with nothing usable — a truncated reasoning
     // reply leaves only the throwaway behind. An empty brief is not a
@@ -317,7 +326,7 @@ export async function expandSceneBrief(
   }
   return {
     prompt: `${brief}\n${suffix}`,
-    providerName: provider.name,
+    providerName,
   };
 }
 
@@ -393,7 +402,11 @@ export async function expandScenePrompt(
   if (existsSync(cachePath)) {
     try {
       const raw = await readFile(cachePath, "utf8");
-      const parsed = JSON.parse(raw) as { prompt?: string; model?: string };
+      const parsed = JSON.parse(raw) as {
+        prompt?: string;
+        model?: string;
+        providerName?: string;
+      };
       if (typeof parsed.prompt === "string" && parsed.prompt.length > 0) {
         // A cached prompt that carries no brief is a failed expansion
         // that got written down; serving it would hand the image model
@@ -404,6 +417,9 @@ export async function expandScenePrompt(
           return {
             prompt: parsed.prompt,
             model: typeof parsed.model === "string" ? parsed.model : "unknown",
+            ...(typeof parsed.providerName === "string"
+              ? { providerName: parsed.providerName }
+              : {}),
             cacheHit: true,
           };
         }
@@ -413,19 +429,29 @@ export async function expandScenePrompt(
     }
   }
 
-  const { prompt } = await expandSceneBrief(scene, provider, {
-    style,
-    learned,
-    setting: opts.setting,
-    identities,
-    ...(opts.identities !== undefined ? { format: opts.format } : {}),
-  });
+  const { prompt, providerName } = await expandSceneBrief(
+    scene,
+    provider,
+    {
+      style,
+      learned,
+      setting: opts.setting,
+      identities,
+      ...(opts.identities !== undefined ? { format: opts.format } : {}),
+    },
+    opts.fallbackProvider,
+  );
   const model = "expanded-via-llm";
 
   await mkdir(path.dirname(cachePath), { recursive: true });
   await writeFile(
     cachePath,
-    JSON.stringify({ prompt, model, generatedAt: new Date().toISOString() }),
+    JSON.stringify({
+      prompt,
+      model,
+      providerName,
+      generatedAt: new Date().toISOString(),
+    }),
     "utf8",
   );
   await writeFile(
@@ -438,5 +464,5 @@ export async function expandScenePrompt(
     prompt,
     "utf8",
   );
-  return { prompt, model, cacheHit: false };
+  return { prompt, model, providerName, cacheHit: false };
 }

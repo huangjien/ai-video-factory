@@ -1,0 +1,42 @@
+schema: character-profile/1
+id: yuqian_scholar
+name: 秀才
+identity:
+  era_region: 清初滨州（改编设定）
+  role: 滨州秀才
+anchors:
+  face_shape:
+    value: 成年瘦长脸，细直眉，黑色短八字髭，颏尖短须
+    basis: inferred
+    note: 以 period-cinema/v1 定妆为准。露出正脸或侧脸时保留同一张脸和两处胡须。
+  silhouette:
+    value: 瘦削，坐姿略前倾
+    basis: inferred
+    note: 本片调度设定。
+  hair:
+    value: 黑发藏在素黑便帽下
+    basis: inferred
+    note: 胡翁白发依据手稿本对老翁的描写。
+  costume:
+    value: 灰青粗布袍，素黑便帽
+    basis: inferred
+    note: 两种色系保持视觉区别。
+  props:
+    value: 线装书、旧方孔铜钱
+    basis: sourced
+    source: 《聊斋志异》卷四《雨钱》手稿本
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Unrestrained_Young_Man
+    provider: minimax
+    note: 清晰爽利的成年男声，能从坦然自然收紧到失望与诘问。
+  en-US:
+    voice_id: en-US-RogerNeural
+    provider: edge
+    note: 清晰爽利的成年男声，能从坦然自然收紧到失望与诘问。 英语试音待剪辑确认。
+variants: []
+references:
+- style: period-cinema
+  version: v1
+  status: candidate
+  file: refs/period-cinema/v1.jpg

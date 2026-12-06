@@ -23,7 +23,7 @@ export interface CloudSyncResult {
 }
 
 const DEFAULT_ENDPOINT = "https://data.huangjien.com/api/v1/";
-const REMOTE_PATH = "assets/backlog.yaml";
+const REMOTE_PATH = "backlog";
 const TIMEOUT_MS = 30_000;
 
 function sha256(bytes: Uint8Array): string {

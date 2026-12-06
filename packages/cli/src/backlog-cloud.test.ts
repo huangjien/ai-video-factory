@@ -5,7 +5,6 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
-  CLOUD_BACKLOG_PATH,
   syncBacklogToCloudflare,
 } from "./backlog-cloud.js";
 import { initBacklogStore } from "./backlog-store.js";
@@ -59,7 +58,7 @@ describe("syncBacklogToCloudflare", () => {
     expect(result.status).toBe("synced");
     expect(puts).toHaveLength(1);
     expect(puts[0]?.url).toBe(
-      `https://data.example.com/api/v1/${CLOUD_BACKLOG_PATH}`,
+      "https://data.example.com/api/v1/backlog",
     );
     const headers = new Headers(puts[0]?.init?.headers);
     expect(headers.get("Content-Type")).toBe("application/yaml");

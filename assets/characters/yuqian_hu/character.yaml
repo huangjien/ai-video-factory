@@ -1,0 +1,46 @@
+schema: character-profile/1
+id: yuqian_hu
+name: 胡养真
+identity:
+  era_region: 清初滨州（改编设定）
+  role: 以白发老翁形貌来访的狐仙
+anchors:
+  face_shape:
+    value: 宽额方脸，银白眉，长直白须
+    basis: inferred
+    note: 具体五官由本片定妆。
+  silhouette:
+    value: 身型挺直，举止从容
+    basis: inferred
+    note: 本片调度设定。
+  hair:
+    value: 白发鬓角露出深炭灰软布便帽
+    basis: inferred
+    note: 胡翁白发依据手稿本对老翁的描写。
+  costume:
+    value: 深褐旧布袍，深炭灰软布便帽，低圆贴头，帽口一道窄布边，无帽檐、无饰物
+    basis: inferred
+    note: 胡翁在书斋、密室与离场各镜始终佩戴同一顶便帽。
+  props:
+    value: 空手踏禹步，以袖势止钱
+    basis: sourced
+    source: 《聊斋志异》卷四《雨钱》手稿本
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Male_Announcer
+    provider: minimax
+    note: 较低稳的成年男声，以沉着停顿和收紧语速表现年长书生的克制。
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: 较低稳的成年男声，以沉着停顿和收紧语速表现年长书生的克制。 英语试音待剪辑确认。
+variants: []
+references:
+- style: period-cinema
+  version: v1
+  status: candidate
+  file: refs/period-cinema/v1.jpg
+- style: period-cinema
+  version: v2
+  status: candidate
+  file: refs/period-cinema/v2.jpg

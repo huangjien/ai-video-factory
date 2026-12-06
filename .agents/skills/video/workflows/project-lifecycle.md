@@ -10,6 +10,8 @@
 
 ### 有素材的故事片先按镜头准备，再剪辑
 
+用户要求手动起草时，按[手动起草的两次 HTML 审批](manual-draft-approvals.md)先审人物定妆，再审分镜首尾帧。两次审批均通过后，才提交 footage 生成并开始粗剪。
+
 用 `video clips` 从定稿 storyboard 和文章建立镜头清单，补齐每镜的范围、
 参考帧和验收条件。关键动作生成独立 take；静态信息可用水彩插镜或缓推。
 登记或验收素材后，用 `video clips --compile` 交给 `video edit` 试剪。

@@ -3500,7 +3500,7 @@ ideas:
     drop_reason: 观众太熟悉（课本篇目/名篇），反转没有惊喜
   - id: 2026-12-04-雨钱-蒲松龄
     topic: 《雨钱》｜蒲松龄
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-04
     note: 《聊斋志异》footage
@@ -3509,11 +3509,16 @@ ideas:
       - 雨钱 胡养真
     lang: zh-CN
     duration: 70
-    judge:
-      score: 91
-      rank: 6
-      eligible: true
-      judged_at: 2026-12-06T11:43:55.198Z
+    project: 雨钱-蒲松龄
+    drafted_at: 2026-12-06T20:22:33.305Z
+    progress:
+      make-zh: 2026-12-06T21:27:40.101Z
+      make-en: 2026-12-06T21:31:41.115Z
+    links:
+      yt-zh: https://youtu.be/Xv--GAFc0no
+      bili-zh: https://www.bilibili.com/video/BV1SNC5z7EDL
+      yt-en: https://youtu.be/bXKZQaUgATA
+      bili-en: https://www.bilibili.com/video/BV1DAC5zUEN7
   - id: 2026-12-04-毛大福-蒲松龄
     topic: 《毛大福》｜蒲松龄
     status: dropped

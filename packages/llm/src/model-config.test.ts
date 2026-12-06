@@ -9,9 +9,11 @@ import {
   GLMProvider,
   loadModelConfig,
   loadProviderConfig,
+  mediaRouting,
   modelLabel,
   MiniMaxProvider,
   OpenAIProvider,
+  providerChain,
   repoConfigPath,
 } from "./index.js";
 
@@ -72,6 +74,47 @@ describe("config/llm.yaml — the single source of model ids", () => {
       availableGenerators({ GEMINI_API_KEY: "key", OPENAI_API_KEY: "key" }),
     ).toEqual(["openai"]);
     expect(loadProviderConfig()).toEqual(roles);
+  });
+
+  it("reads ordered media fallbacks and lets a routing-only override replace one route", () => {
+    const model = defaultModel("image", "minimax");
+    expect(providerChain(mediaRouting("scene_image"), "openai")).toEqual([
+      "openai",
+      "minimax",
+      "minimax-h3",
+      "gemini",
+    ]);
+    override(`routing:
+  scene_image:
+    default: openai
+    fallback:
+      openai: [gemini, minimax]
+  clips:
+    default: minimax-h3
+    fallback:
+      minimax-h3: [cloudflare-h3-lite]
+`);
+    expect(providerChain(mediaRouting("scene_image"))).toEqual([
+      "openai",
+      "gemini",
+      "minimax",
+    ]);
+    expect(providerChain(mediaRouting("clips"))).toEqual([
+      "minimax-h3",
+      "cloudflare-h3-lite",
+    ]);
+    expect(providerChain(mediaRouting("narration"), "f5tts")).toEqual([
+      "f5tts",
+      "voicebox",
+      "minimax",
+      "edge",
+    ]);
+    expect(defaultModel("image", "minimax")).toBe(model);
+  });
+
+  it("rejects providers unsupported by an entry point", () => {
+    override("routing: { clips: { default: minimax } }");
+    expect(() => mediaRouting("clips")).toThrow(/routing\.clips\.default/);
   });
 
   it.each(["[]", "[openai, openai]", "[minimax]"])(

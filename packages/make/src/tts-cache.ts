@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { ParsedArticle } from "@video/draft";
-import { defaultModel } from "@video/llm";
+import { defaultModel, mediaRouting } from "@video/llm";
 import { defaultVoiceForProvider, edgeSystemVoice } from "@video/tts";
 
 /**
@@ -42,8 +42,10 @@ export function effectiveTtsVoice(
   ttsProvider?: string | undefined,
 ): string {
   if (frontmatterVoice) return frontmatterVoice;
-  if (ttsProvider === undefined) return edgeSystemVoice(language);
-  return defaultVoiceForProvider(ttsProvider, language);
+  return defaultVoiceForProvider(
+    ttsProvider ?? mediaRouting("narration").default,
+    language,
+  );
 }
 
 /** The model a provider serves, for the cache key.
@@ -71,7 +73,12 @@ export function ttsCacheModelFor(providerName: string): string | undefined {
 export function ttsCacheProviderName(
   frontmatterTtsProvider: string | undefined,
 ): string {
-  if (frontmatterTtsProvider === "voicebox") return "voicebox";
+  frontmatterTtsProvider ??= mediaRouting("narration").default;
+  if (
+    frontmatterTtsProvider === "voicebox" ||
+    frontmatterTtsProvider === "f5tts"
+  )
+    return frontmatterTtsProvider;
   if (frontmatterTtsProvider === "cloudflare-minimax")
     return "cloudflare-minimax-tts";
   if (frontmatterTtsProvider === "minimax") return "minimax-tts";

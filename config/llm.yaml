@@ -4,6 +4,7 @@
 # so retiring or renaming a model is an edit here, not in the provider source.
 #   roles  — which provider each pipeline role calls
 #   draft  — which providers participate in automatic draft rotation
+#   routing — default media providers and ordered fallbacks
 #   models — which model id that provider serves by default
 #
 # Precedence, highest first:
@@ -24,6 +25,44 @@ roles:
 draft:
   # Randomly select among these providers that have API keys.
   generator_pool: [openai, gemini, glm]
+
+# Lists are tried left to right after the selected provider.
+# Image fallbacks run after generation errors. Video and narration fallbacks
+# select an available backend before submission or synthesis.
+routing:
+  scene_image:
+    default: minimax
+    fallback:
+      minimax: [minimax-h3]
+      minimax-h3: [minimax]
+      openai: [minimax, minimax-h3, gemini]
+      gemini: [minimax, minimax-h3, openai]
+  thumbnail:
+    default: minimax
+    fallback:
+      minimax: [minimax-h3]
+  character_sheet:
+    default: minimax
+    fallback: {}
+  clips:
+    default: minimax-h3
+    fallback: {}
+  clip_beats:
+    default: minimax-h3
+    fallback: {}
+  shorts:
+    default: mock
+    fallback: {}
+  audio:
+    default: edge
+    fallback: {}
+  draft_narration: minimax
+  narration:
+    default: edge
+    fallback:
+      f5tts: [voicebox, minimax, edge]
+      voicebox: [minimax, edge]
+      minimax: [edge]
 
 models:
   # Conversation models: the draft generator pool (openai / gemini / glm),

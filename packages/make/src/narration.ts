@@ -1,3 +1,4 @@
+import { mediaRouting, providerChain } from "@video/llm";
 import {
   CloudflareMinimaxTTSProvider,
   EdgeTTSProvider,
@@ -6,9 +7,11 @@ import {
   MinimaxTTSProvider,
   VoiceboxTTSProvider,
   minimaxSystemVoice,
+  f5ttsStatus,
+  voiceboxStatus,
   type TTSProvider,
 } from "@video/tts";
-import { EN_VOICE, ZH_VOICE } from "./tts-cache.js";
+import { effectiveTtsVoice, EN_VOICE, ZH_VOICE } from "./tts-cache.js";
 
 export interface NarrationDecision {
   provider: TTSProvider;
@@ -18,37 +21,45 @@ export interface NarrationDecision {
   warnings: string[];
 }
 
-/**
- * Decide the narration backend for `video make` (pure — no network here;
- * the caller probes Voicebox and passes the boolean).
- *
- * Policy (2026-10-18, f5tts added 2026-10-25): the user's declared backend
- * wins when its dependencies are up; otherwise degrade loudly, never
- * silently:
- *
- *   f5tts + install/ref missing → voicebox (the previous local clone)
- *   voicebox + server down  → MiniMax system voice (needs MINIMAX_API_KEY)
- *   voicebox + down + no key → Edge TTS default voice
- *   minimax + no key        → Edge TTS default voice
- *   unknown value           → warning + Edge (article.md is hand-edited)
- *
- * `--fake` short-circuits everything (tests must not probe localhost).
- */
-export function resolveNarration(input: {
-  fake: boolean;
-  ttsProvider: string | undefined;
-  voice: string;
-  language: string;
-  voiceboxHealthy: boolean;
-  /** F5-TTS (MLX) install probe — interpreter + package + reference clip. */
-  f5ttsAvailable?: boolean;
-  minimaxKey: boolean;
-  /** The project's `tts_speed`. Passed to whichever provider is chosen —
-   *  Voicebox and MiniMax both honour it, Edge does not. */
-  ttsSpeed?: number | undefined;
-  voiceboxSpeed?: number | undefined;
-  voiceboxSentencePauseSec?: number | undefined;
-}): NarrationDecision {
+type NarrationRoute = "narration" | "audio";
+
+function narrationChain(
+  preferred?: string,
+  routeKey: NarrationRoute = "narration",
+) {
+  const route = mediaRouting(routeKey);
+  switch (preferred) {
+    case "minimax":
+    case "cloudflare-minimax":
+    case "voicebox":
+    case "f5tts":
+    case "edge":
+      return providerChain(route, preferred);
+    default:
+      return providerChain(route);
+  }
+}
+
+/** Select the narration backend before synthesis, using availability probes
+ * supplied by the caller and the chain in llm.yaml. */
+export function resolveNarration(
+  input: {
+    fake: boolean;
+    ttsProvider: string | undefined;
+    voice: string;
+    language: string;
+    voiceboxHealthy: boolean;
+    /** F5-TTS (MLX) install probe — interpreter + package + reference clip. */
+    f5ttsAvailable?: boolean;
+    minimaxKey: boolean;
+    /** The project's `tts_speed`. Passed to whichever provider is chosen —
+     *  Voicebox and MiniMax both honour it, Edge does not. */
+    ttsSpeed?: number | undefined;
+    voiceboxSpeed?: number | undefined;
+    voiceboxSentencePauseSec?: number | undefined;
+  },
+  chain = input.fake ? [] : narrationChain(input.ttsProvider),
+): NarrationDecision {
   const warnings: string[] = [];
   if (input.fake) {
     return {
@@ -58,86 +69,114 @@ export function resolveNarration(input: {
     };
   }
 
-  const edgeDefault = input.language === "en-US" ? EN_VOICE : ZH_VOICE;
-
-  if (input.ttsProvider === "f5tts") {
-    if (input.f5ttsAvailable) {
-      return {
-        provider: new F5TTSProvider(),
-        voice: input.voice,
-        warnings,
-      };
-    }
+  const primary = chain[0];
+  if (input.ttsProvider !== undefined && primary !== input.ttsProvider) {
     warnings.push(
-      `f5tts install/reference unavailable — falling back to voicebox clone`,
-    );
-    // Fall through: the voicebox chain below IS the backup the operator
-    // asked to keep (voicebox → minimax → edge). Rebind the selector so
-    // the voicebox branch matches.
-    input = { ...input, ttsProvider: "voicebox" };
-  }
-
-  if (input.ttsProvider === "voicebox") {
-    if (input.voiceboxHealthy) {
-      return {
-        provider: new VoiceboxTTSProvider({
-          ...(input.voiceboxSpeed !== undefined
-            ? { speed: input.voiceboxSpeed }
-            : {}),
-          ...(input.voiceboxSentencePauseSec !== undefined
-            ? { sentencePauseSec: input.voiceboxSentencePauseSec }
-            : {}),
-        }),
-        voice: input.voice,
-        warnings,
-      };
-    }
-    warnings.push(
-      `voicebox-server unreachable (VOICEBOX_URL) — falling back to MiniMax system voice`,
-    );
-    if (input.minimaxKey) {
-      return {
-        provider: new MinimaxTTSProvider(),
-        voice: minimaxSystemVoice(input.language),
-        warnings,
-      };
-    }
-    warnings.push("MINIMAX_API_KEY not set either — falling back to Edge TTS");
-    return { provider: new EdgeTTSProvider(), voice: edgeDefault, warnings };
-  }
-
-  if (input.ttsProvider === "cloudflare-minimax") {
-    return {
-      provider: new CloudflareMinimaxTTSProvider(input.ttsSpeed),
-      voice: input.voice,
-      warnings,
-    };
-  }
-
-  if (input.ttsProvider === "minimax") {
-    if (input.minimaxKey) {
-      // MiniMax accepts speed on the request (voice_setting.speed),
-      // so honour the project's `tts_speed` here. It used to be passed
-      // only to Voicebox, which meant switching a slowed project from
-      // voicebox to minimax silently snapped it back to 1.0.
-      return {
-        provider: new MinimaxTTSProvider(
-          input.ttsSpeed !== undefined ? { speed: input.ttsSpeed } : {},
-        ),
-        voice: input.voice,
-        warnings,
-      };
-    }
-    warnings.push(
-      `tts_provider "minimax" needs MINIMAX_API_KEY — falling back to Edge TTS`,
-    );
-    return { provider: new EdgeTTSProvider(), voice: edgeDefault, warnings };
-  }
-
-  if (input.ttsProvider !== undefined && input.ttsProvider !== "edge") {
-    warnings.push(
-      `unknown tts_provider "${input.ttsProvider}" — falling back to Edge TTS`,
+      `unknown tts_provider "${input.ttsProvider}" — falling back to ${primary === "edge" ? "Edge TTS" : primary}`,
     );
   }
-  return { provider: new EdgeTTSProvider(), voice: input.voice, warnings };
+  for (const [index, name] of chain.entries()) {
+    const fallback = name !== primary;
+    switch (name) {
+      case "f5tts":
+        if (input.f5ttsAvailable) {
+          return {
+            provider: new F5TTSProvider(),
+            voice: fallback ? "" : input.voice,
+            warnings,
+          };
+        }
+        warnings.push("f5tts install/reference unavailable");
+        break;
+      case "voicebox":
+        if (input.voiceboxHealthy) {
+          return {
+            provider: new VoiceboxTTSProvider({
+              ...(input.voiceboxSpeed !== undefined
+                ? { speed: input.voiceboxSpeed }
+                : {}),
+              ...(input.voiceboxSentencePauseSec !== undefined
+                ? { sentencePauseSec: input.voiceboxSentencePauseSec }
+                : {}),
+            }),
+            voice: input.voice,
+            warnings,
+          };
+        }
+        warnings.push("voicebox-server unreachable (VOICEBOX_URL)");
+        break;
+      case "minimax":
+        if (input.minimaxKey) {
+          return {
+            provider: new MinimaxTTSProvider(
+              primary === "minimax" && input.ttsSpeed !== undefined
+                ? { speed: input.ttsSpeed }
+                : {},
+            ),
+            voice: fallback ? minimaxSystemVoice(input.language) : input.voice,
+            warnings,
+          };
+        }
+        warnings.push('tts_provider "minimax" needs MINIMAX_API_KEY');
+        break;
+      case "cloudflare-minimax":
+        if (
+          chain.length === 1 ||
+          (process.env["CLOUDFLARE_ACCOUNT_ID"] &&
+            process.env["CLOUDFLARE_API_TOKEN"])
+        ) {
+          return {
+            provider: new CloudflareMinimaxTTSProvider(input.ttsSpeed),
+            voice: fallback ? minimaxSystemVoice(input.language) : input.voice,
+            warnings,
+          };
+        }
+        warnings.push(
+          'tts_provider "cloudflare-minimax" needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN',
+        );
+        break;
+      case "edge":
+        return {
+          provider: new EdgeTTSProvider(),
+          voice: fallback
+            ? input.language === "en-US"
+              ? EN_VOICE
+              : ZH_VOICE
+            : input.voice,
+          warnings,
+        };
+    }
+    const next = chain[index + 1];
+    if (next !== undefined)
+      warnings[warnings.length - 1] += ` — falling back to ${next}`;
+  }
+  throw new Error(`No available narration provider: ${warnings.join(" | ")}`);
+}
+
+/** Resolve the same way for both the standalone audio command and video make. */
+export async function resolveAvailableNarration(
+  input: Omit<
+    Parameters<typeof resolveNarration>[0],
+    "voice" | "voiceboxHealthy" | "f5ttsAvailable" | "minimaxKey"
+  > & { voice?: string | undefined },
+  route: NarrationRoute = "narration",
+): Promise<NarrationDecision> {
+  const chain = input.fake ? [] : narrationChain(input.ttsProvider, route);
+  const voice = effectiveTtsVoice(
+    input.voice,
+    input.language,
+    chain[0] ?? input.ttsProvider,
+  );
+  return resolveNarration(
+    {
+      ...input,
+      voice,
+      voiceboxHealthy:
+        chain.includes("voicebox") && (await voiceboxStatus()).healthy,
+      f5ttsAvailable:
+        chain.includes("f5tts") && (await f5ttsStatus()).available,
+      minimaxKey: Boolean(process.env["MINIMAX_API_KEY"]),
+    },
+    chain,
+  );
 }

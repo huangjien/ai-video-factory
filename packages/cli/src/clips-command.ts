@@ -4,7 +4,8 @@ import { homedir } from "node:os";
 import path from "node:path";
 import { parseEnv } from "node:util";
 import { Option, type Command } from "commander";
-import { defaultModel } from "@video/llm";
+import { defaultModel, mediaRouting, providerChain } from "@video/llm";
+import { videoProviderAvailable } from "./video-routing.js";
 import {
   CloudflareH3LiteVideoProvider,
   MiniMaxH3VideoProvider,
@@ -64,17 +65,18 @@ async function generateTakes(
   plan: ShotPlan,
   index: TakeIndex,
   shots: Shot[],
-  variant?: string,
-  providerName: NonNullable<Options["videoProvider"]> = "minimax-h3",
+  variant: string | undefined,
+  providers: NonNullable<Options["videoProvider"]>[],
 ) {
-  const cloudflare = providerName === "cloudflare-h3-lite";
-  const model = defaultModel("video", providerName);
-  const provider = cloudflare
-    ? new CloudflareH3LiteVideoProvider(model)
-    : new MiniMaxH3VideoProvider({ defaultModel: model });
-  const jobs = [];
-  for (const shot of shots) {
-    if (!shot.generation) continue;
+  const prepare = async (
+    shot: Shot,
+    providerName: NonNullable<Options["videoProvider"]>,
+  ) => {
+    const cloudflare = providerName === "cloudflare-h3-lite";
+    const model = defaultModel("video", providerName);
+    const provider = cloudflare
+      ? new CloudflareH3LiteVideoProvider(model)
+      : new MiniMaxH3VideoProvider({ defaultModel: model });
     const {
       firstFrame,
       lastFrame,
@@ -83,7 +85,7 @@ async function generateTakes(
       endState,
       prompt,
       seconds,
-    } = shot.generation;
+    } = shot.generation!;
     const lastFrameMode = provider.supportsLastFrame ? "input" : "review";
     const hashes = [];
     for (const file of [firstFrame, reference])
@@ -116,40 +118,86 @@ async function generateTakes(
       .digest("hex")
       .slice(0, 20);
     const takeId = "h3-" + key;
-    if (
-      index.takes.some((take) => take.shot === shot.id && take.id === takeId)
-    ) {
-      console.log(`Reuse ${shot.id}/${takeId}`);
-      continue;
-    }
+    const reused = index.takes.some(
+      (take) => take.shot === shot.id && take.id === takeId,
+    );
     const receiptPath = `assets/footage/${shot.id}/${takeId}.request.json`;
-    const receipt: TaskReceipt = await readJson(root, receiptPath).then(
-      (value) => object(value) as TaskReceipt,
-      (error) => {
-        if (!isMissing(error)) throw error;
-        return { status: "preflight" } as const;
-      },
+    const savedReceipt: TaskReceipt | undefined = reused
+      ? undefined
+      : await readJson(root, receiptPath).then(
+          (value) => object(value) as TaskReceipt,
+          (error) => {
+            if (!isMissing(error)) throw error;
+            return undefined;
+          },
+        );
+    const receipt = savedReceipt ?? { status: "preflight" as const };
+    return {
+      shot,
+      providerName,
+      provider,
+      takeId,
+      receiptPath,
+      recipe,
+      receipt,
+      savedReceipt,
+      reused,
+    };
+  };
+
+  const jobs: Awaited<ReturnType<typeof prepare>>[] = [];
+  for (const shot of shots) {
+    if (!shot.generation) continue;
+    const candidates = await Promise.all(
+      providers.map((name) => prepare(shot, name)),
     );
-    jobs.push({ shot, takeId, receiptPath, recipe, receipt });
-    console.log(
-      `${shot.id}: ${receipt.taskId ? "resume" : "request"} ${seconds}s (${model})`,
+    const primary = candidates[0];
+    if (!primary) throw new Error("Clips route is empty");
+    const existing = candidates.find(
+      ({ reused, savedReceipt }) => reused || savedReceipt,
     );
+    if (existing?.reused) {
+      console.log(`Reuse ${shot.id}/${existing.takeId}`);
+    } else {
+      jobs.push(existing ?? primary);
+    }
   }
-  console.log(
-    `New generation requests: ${jobs.filter((job) => !job.receipt.taskId).reduce((sum, job) => sum + job.recipe.seconds, 0)}s`,
-  );
-  if (!jobs.length) return;
-  if (!cloudflare && !process.env["MINIMAX_VIDEO_API_KEY"]) {
+  if (
+    jobs.length &&
+    providers.includes("minimax-h3") &&
+    !process.env["MINIMAX_VIDEO_API_KEY"]
+  ) {
     const file = path.join(homedir(), ".config/secrets/ai.env");
     const env = await readFile(file, "utf8").then(parseEnv, (error) => {
       if (!isMissing(error)) throw error;
       return {};
     });
     const key = (env as Record<string, string>)["MINIMAX_VIDEO_API_KEY"];
-    if (!key)
-      throw new Error("MINIMAX_VIDEO_API_KEY is required for --generate");
-    process.env["MINIMAX_VIDEO_API_KEY"] = key;
+    if (key) process.env["MINIMAX_VIDEO_API_KEY"] = key;
   }
+  for (const [position, job] of jobs.entries()) {
+    if (job.savedReceipt || videoProviderAvailable(job.providerName)) continue;
+    const next = providers.find(videoProviderAvailable);
+    if (next === undefined) continue;
+    console.warn(
+      `Video provider ${job.providerName} has missing credentials — using ${next}`,
+    );
+    jobs[position] = await prepare(job.shot, next);
+  }
+  for (const { shot, recipe, receipt, providerName } of jobs) {
+    if (
+      providerName === "minimax-h3" &&
+      !videoProviderAvailable(providerName)
+    ) {
+      throw new Error("MINIMAX_VIDEO_API_KEY is required for --generate");
+    }
+    console.log(
+      `${shot.id}: ${receipt.taskId ? "resume" : "request"} ${recipe.seconds}s (${recipe.model})`,
+    );
+  }
+  console.log(
+    `New generation requests: ${jobs.filter((job) => !job.receipt.taskId).reduce((sum, job) => sum + job.recipe.seconds, 0)}s`,
+  );
   const image = async (relative: string) => {
     const file = await projectFile(root, relative);
     const extension = path.extname(relative).toLowerCase();
@@ -159,7 +207,7 @@ async function generateTakes(
     return `data:image/${subtype};base64,${(await readFile(file)).toString("base64")}`;
   };
 
-  for (const { shot, takeId, receiptPath, recipe, receipt } of jobs) {
+  for (const { shot, provider, takeId, receiptPath, recipe, receipt } of jobs) {
     let taskId = receipt.taskId;
     let downloadUrl = receipt.downloadUrl;
     const save = (status: TaskReceipt["status"], error?: string) =>
@@ -300,7 +348,7 @@ async function runClips(project: string, options: Options) {
         index,
         shots,
         options.variant,
-        options.videoProvider,
+        providerChain(mediaRouting("clips"), options.videoProvider),
       );
     if (options.approve || options.reject) {
       const pathId = options.approve ?? options.reject;

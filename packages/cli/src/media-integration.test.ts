@@ -119,7 +119,11 @@ describe("CLI media integration — runAudioAsset / runThumbnail / runShorts", (
       path.join(projectDir, "youtube", "thumbnail-prompt.txt"),
       "dark tech background\n",
     );
-    const code = await runThumbnail({ project: "demo", cwd });
+    const code = await runThumbnail({
+      project: "demo",
+      cwd,
+      providerName: "mock",
+    });
     expect(code).toBe(0);
     const png = readFileSync(path.join(projectDir, "youtube", "thumbnail.png"));
     expect(png[0]).toBe(0x89);

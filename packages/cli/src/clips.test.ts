@@ -192,6 +192,33 @@ test("clips generates from structured shot inputs and retains unsent endpoint im
     ]);
     expect(cloudflareDownloads).toBe(2);
     expect((await readTakeIndex(root)).takes).toHaveLength(3);
+
+    await writeFile(
+      config,
+      `routing:
+  clips:
+    default: cloudflare-h3-lite
+    fallback:
+      cloudflare-h3-lite: [minimax-h3]
+`,
+    );
+    const generateFromRoute = async () => {
+      const program = new Command();
+      registerClips(program);
+      await program.parseAsync(
+        ["clips", root, "--generate", "--variant", "configured-fallback"],
+        { from: "user" },
+      );
+    };
+    vi.stubEnv("CLOUDFLARE_API_TOKEN", undefined);
+    await generateFromRoute();
+    expect(bodies).toHaveLength(3);
+    expect(gatewayBodies).toHaveLength(1);
+    vi.stubEnv("CLOUDFLARE_API_TOKEN", "test-token");
+    await generateFromRoute();
+    expect(bodies).toHaveLength(3);
+    expect(gatewayBodies).toHaveLength(1);
+    expect((await readTakeIndex(root)).takes).toHaveLength(4);
   } finally {
     process.exitCode = exitCode;
     vi.restoreAllMocks();

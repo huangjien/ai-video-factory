@@ -38,6 +38,7 @@ export interface LlmConfig {
   roles: Partial<ProviderConfig>;
   models: Partial<Record<ModelKind, Record<string, string>>>;
   draft?: { generator_pool: GeneratorName[] } | undefined;
+  routing?: z.infer<typeof partialRoutingSchema> | undefined;
 }
 
 const ROLE_NAMES = [
@@ -49,10 +50,60 @@ const ROLE_NAMES = [
   "review",
 ] as const satisfies readonly Role[];
 
+const imageProvider = z.enum([
+  "minimax",
+  "minimax-h3",
+  "openai",
+  "gemini",
+  "mock",
+  "none",
+]);
+const clipProvider = z.enum(["minimax-h3", "cloudflare-h3-lite"]);
+const shortsProvider = z.enum([
+  "mock",
+  "minimax",
+  "minimax-h3",
+  "minimax-h3-lite",
+  "cloudflare-h3-lite",
+]);
+const ttsProvider = z.enum([
+  "minimax",
+  "cloudflare-minimax",
+  "voicebox",
+  "f5tts",
+  "edge",
+]);
+
+function route<T extends string>(provider: z.ZodType<T>) {
+  return z
+    .object({
+      default: provider,
+      fallback: z.record(provider, z.array(provider)).optional(),
+    })
+    .strict();
+}
+
+const routingSchema = z
+  .object({
+    scene_image: route(imageProvider),
+    thumbnail: route(imageProvider.exclude(["none"])),
+    character_sheet: route(imageProvider.exclude(["none"])),
+    clips: route(clipProvider),
+    clip_beats: route(clipProvider),
+    shorts: route(shortsProvider),
+    narration: route(ttsProvider),
+    audio: route(ttsProvider),
+    draft_narration: ttsProvider,
+  })
+  .strict();
+type MediaRouting = z.infer<typeof routingSchema>;
+const partialRoutingSchema = routingSchema.partial();
+
 /** `config/llm.yaml`, validated once at the boundary. An unknown kind, a
  *  role without a primary, or a blank model id is a parse failure — the
  *  file is hand-edited, and a half-trusted config is worse than a stop. */
 const configFileSchema = z.object({
+  routing: partialRoutingSchema.optional(),
   roles: z
     .record(
       z.enum(ROLE_NAMES),
@@ -88,7 +139,8 @@ const configSchema = z.preprocess((value) => {
     !Array.isArray(value) &&
     !("roles" in value) &&
     !("models" in value) &&
-    !("draft" in value)
+    !("draft" in value) &&
+    !("routing" in value)
   ) {
     return { roles: value };
   }
@@ -149,6 +201,7 @@ function readConfig(file: string): LlmConfig | null {
     roles: parsed.data.roles ?? {},
     models: parsed.data.models ?? {},
     draft: parsed.data.draft,
+    routing: parsed.data.routing,
   };
 }
 
@@ -171,7 +224,28 @@ function mergedConfig(explicit: string | undefined): LlmConfig {
     roles: { ...(baseParsed?.roles ?? {}), ...(overrideParsed?.roles ?? {}) },
     models,
     draft: overrideParsed?.draft ?? baseParsed?.draft,
+    routing: { ...baseParsed?.routing, ...overrideParsed?.routing },
   };
+}
+
+export function mediaRouting<K extends keyof MediaRouting>(
+  key: K,
+): MediaRouting[K];
+export function mediaRouting(
+  key: keyof MediaRouting,
+): MediaRouting[keyof MediaRouting] {
+  const route = mergedConfig(undefined).routing?.[key];
+  if (route === undefined)
+    throw new Error(`Missing routing.${key} in llm.yaml`);
+  return route;
+}
+
+export function providerChain<T extends string>(
+  route: { default: T; fallback?: Partial<Record<T, T[]>> | undefined },
+  preferred?: NoInfer<T>,
+): T[] {
+  const first = preferred ?? route.default;
+  return [...new Set([first, ...(route.fallback?.[first] ?? [])])];
 }
 
 export function loadProviderConfig(configPath?: string): ProviderConfig {

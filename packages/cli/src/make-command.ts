@@ -91,9 +91,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     ...(opts.videoSources !== undefined
       ? { videoSources: opts.videoSources }
       : {}),
-    ...(opts.voiceCast !== undefined
-      ? { voiceCast: opts.voiceCast }
-      : {}),
+    ...(opts.voiceCast !== undefined ? { voiceCast: opts.voiceCast } : {}),
     ...(opts.bgmDir !== undefined ? { bgmDir: opts.bgmDir } : {}),
     ...(opts.sfxDir !== undefined ? { sfxDir: opts.sfxDir } : {}),
   });
@@ -188,7 +186,7 @@ export function registerMake(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "image provider for scene visuals: minimax (image-01, default since v0.8.1; needs MINIMAX_API_KEY), minimax-h3 (MiniMax-H3-Image; LAST-resort fallback, never default; needs MINIMAX_API_KEY), openai (gpt-image-2.6-flare; needs OPENAI_API_KEY), gemini (gemini-3.1-flash-image; needs GEMINI_API_KEY), mock, none (--fake implies none). On a per-scene failure the other configured providers are tried in order minimax → openai → gemini → minimax-h3",
+      "scene-image provider: minimax, minimax-h3, openai, gemini, mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
     )
     .option(
       "--image-sources <mode>",

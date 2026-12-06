@@ -28,6 +28,8 @@ import {
 } from "@video/draft";
 import {
   MiniMaxProvider,
+  mediaRouting,
+  providerChain,
   stripReasoning,
   withRetry,
   type Provider,
@@ -45,13 +47,12 @@ import {
   EdgeTTSProvider,
   VoiceboxTTSProvider,
   MinimaxTTSProvider,
-  f5ttsStatus,
-  voiceboxStatus,
   TTSError,
   type TTSProvider,
   type TTSResult,
 } from "@video/tts";
-import { resolveNarration } from "./narration.js";
+import { resolveAvailableNarration } from "./narration.js";
+export { resolveAvailableNarration } from "./narration.js";
 import { resolveSceneCast } from "./scene-cast.js";
 import {
   buildCaptionCues,
@@ -77,6 +78,7 @@ import {
   MockImageProvider,
   OpenAIImageProvider,
   type ImageProvider,
+  type ImageResult,
   loadBakeManifest,
   bakeDigestFor,
   runBakeText,
@@ -121,7 +123,6 @@ import {
   ttsCacheKey,
   ttsCacheInputsFor,
   ttsScenesFromArticle,
-  effectiveTtsVoice,
   ttsCacheModelFor,
   type TtsScene,
 } from "./tts-cache.js";
@@ -943,16 +944,6 @@ export async function syncStoryboardFromArticle(
   return sync.notes;
 }
 
-/**
- * Default `--image-provider` when the flag is omitted — `minimax`
- * (image-01). The local 4B diffusion path was the default from v0.5.3
- * until v0.8.1, when it was replaced here and later removed: it cost
- * ~1–3 min/scene on Apple Silicon while every hosted provider returns
- * in seconds.
- */
-const DEFAULT_IMAGE_PROVIDER:
-  "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none" = "minimax";
-
 const IMAGE_PROVIDER_VALUES = [
   "minimax",
   "minimax-h3",
@@ -1010,7 +1001,7 @@ export function resolveImageProvider(
   // `video draft --image-provider` answer is stamped into the frontmatter
   // and read back here. Unknown values fall through to the default.
   if (isKnownImageProvider(articleDefault)) return articleDefault;
-  return DEFAULT_IMAGE_PROVIDER;
+  return mediaRouting("scene_image").default;
 }
 
 /**
@@ -1019,10 +1010,7 @@ export function resolveImageProvider(
  * already exists. When the provider is "none" or a scene has no visual
  * description, it is skipped and the renderer uses a quiet theme background.
  *
- * 2026-11 policy (two halves):
- * - Provider chain: the chosen provider is tried first; on failure the
- *   other real providers take the scene, with MiniMax-H3 ALWAYS last —
- *   H3 is the fallback of last resort, never a default.
+ * The chosen provider is tried first, then its configured fallback providers.
  * - No silent fallback art: a real-provider run (minimax/minimax-h3/openai/
  *   gemini) FAILS when any visual-bearing scene still lacks an image
  *   after the chain. Offline runs keep only the theme background.
@@ -1048,6 +1036,33 @@ export function billingHintFor(reason: string): string | null {
     : null;
 }
 
+export function createImageChain(
+  providers: readonly (typeof IMAGE_PROVIDER_VALUES)[number][],
+  mockSize?: { width: number; height: number },
+): { name: string; provider: ImageProvider }[] {
+  const keys = {
+    minimax: "MINIMAX_API_KEY",
+    "minimax-h3": "MINIMAX_API_KEY",
+    openai: "OPENAI_API_KEY",
+    gemini: "GEMINI_API_KEY",
+  };
+  return providers.flatMap<{ name: string; provider: ImageProvider }>(
+    (name, index) => {
+      if (name === "none") return [];
+      if (name === "mock")
+        return [{ name, provider: new MockImageProvider(mockSize) }];
+      if (index > 0 && process.env[keys[name]] === undefined) return [];
+      const constructors = {
+        minimax: MiniMaxImageProvider,
+        "minimax-h3": MiniMaxH3ImageProvider,
+        openai: OpenAIImageProvider,
+        gemini: GeminiImageProvider,
+      };
+      return [{ name, provider: new constructors[name]() }];
+    },
+  );
+}
+
 /**
  * Try each provider in the chain in order; the first success wins.
  * Each entry gets ONE generate call (its own internal retry policy
@@ -1061,7 +1076,7 @@ export async function generateWithChain(
     height: number;
     referenceImages?: { base64: string; contentType: string }[];
   },
-): Promise<{ bytes: Uint8Array; servedBy: string }> {
+): Promise<ImageResult & { servedBy: string }> {
   const referenceCount = req.referenceImages?.length ?? 0;
   const wantsReferences = referenceCount > 0;
   // A provider with no reference endpoint IGNORES `referenceImages` — it
@@ -1078,7 +1093,7 @@ export async function generateWithChain(
   for (const { name, provider } of usable) {
     try {
       const result = await provider.generate(req);
-      return { bytes: result.bytes, servedBy: name };
+      return { ...result, servedBy: name };
     } catch (err) {
       errors.push(`${name}: ${(err as Error).message}`);
     }
@@ -1129,7 +1144,11 @@ export function buildCastBlock(
   for (const [index, identity] of identities.entries()) {
     if (left <= 0) break;
     const order = (line: string): number =>
-      /^(figure):/.test(line) ? 0 : /^(face_shape|silhouette):/.test(line) ? 1 : 2;
+      /^(figure):/.test(line)
+        ? 0
+        : /^(face_shape|silhouette):/.test(line)
+          ? 1
+          : 2;
     const digest = identity.anchorLines
       .filter((line) => /^(figure|face_shape|silhouette):/.test(line))
       .sort((a, b) => order(a) - order(b))
@@ -1178,38 +1197,9 @@ export async function generateSceneVisuals(
   const bakeManifest = await loadBakeManifest(imageDir);
 
   const isMock = opts.provider === "mock";
-  const constructImageProvider = (
-    name: "minimax" | "minimax-h3" | "openai" | "gemini" | "mock" | "none",
-  ): ImageProvider => {
-    if (name === "minimax") return new MiniMaxImageProvider();
-    if (name === "minimax-h3") return new MiniMaxH3ImageProvider();
-    if (name === "openai") return new OpenAIImageProvider();
-    if (name === "gemini") return new GeminiImageProvider();
-    return new MockImageProvider();
-  };
-  const provider = constructImageProvider(opts.provider);
-  const miniMaxOnly = opts.provider.startsWith("minimax");
-  // Keep the MiniMax route within MiniMax. Other selections retain their
-  // existing fallback order. Skip fallback entries without credentials.
-  const PROVIDER_ENV_KEYS: Record<string, string> = {
-    minimax: "MINIMAX_API_KEY",
-    "minimax-h3": "MINIMAX_API_KEY",
-    openai: "OPENAI_API_KEY",
-    gemini: "GEMINI_API_KEY",
-  };
-  const chain: { name: string; provider: ImageProvider }[] = isMock
-    ? [{ name: "mock", provider }]
-    : [
-        { name: opts.provider, provider },
-        ...IMAGE_PROVIDER_VALUES.filter(
-          (n) =>
-            n !== opts.provider &&
-            n !== "mock" &&
-            n !== "none" &&
-            (!miniMaxOnly || n.startsWith("minimax")) &&
-            process.env[PROVIDER_ENV_KEYS[n] ?? ""] !== undefined,
-        ).map((n) => ({ name: n, provider: constructImageProvider(n) })),
-      ];
+  const chain = createImageChain(
+    providerChain(mediaRouting("scene_image"), opts.provider),
+  );
   const reqSize = requestedImageSize(opts.provider, article.frontmatter.format);
   const reqWidth = reqSize.width;
   const reqHeight = reqSize.height;
@@ -1563,7 +1553,11 @@ export async function generateSceneVisuals(
       // reference image is which person. The anchor digest is a short
       // redundancy net, added only while it fits the budget.
       promptForImage +=
-        "\n" + buildCastBlock(cast.identities, IMAGE_PROMPT_BUDGET - promptForImage.length);
+        "\n" +
+        buildCastBlock(
+          cast.identities,
+          IMAGE_PROMPT_BUDGET - promptForImage.length,
+        );
     }
     // `direct` mode: the borrowed picture IS the frame. No image model, no
     // spend — the archive's own picture becomes the scene.
@@ -2046,25 +2040,6 @@ async function runTts(
   onEvent: ProgressEmit = noopEmit,
 ): Promise<string[]> {
   const ttsProvider = article.frontmatter.tts_provider;
-  const frontmatterVoice = effectiveTtsVoice(
-    article.frontmatter.voice,
-    article.frontmatter.language,
-    ttsProvider,
-  );
-  // Pre-flight (2026-10-18 policy): a voicebox article degrades loudly to
-  // the MiniMax system voice when the local server is down, and to Edge
-  // when the MiniMax key is missing too. --fake never probes localhost.
-  let voiceboxHealthy = false;
-  // f5tts keeps voicebox as its backup, so probe BOTH when f5tts is
-  // selected — the narration chain needs voicebox health to degrade
-  // correctly (f5tts → voicebox → minimax → edge).
-  if (!opts.fake && (ttsProvider === "voicebox" || ttsProvider === "f5tts")) {
-    voiceboxHealthy = (await voiceboxStatus()).healthy;
-  }
-  let f5ttsAvailable = false;
-  if (!opts.fake && ttsProvider === "f5tts") {
-    f5ttsAvailable = (await f5ttsStatus()).available;
-  }
   const voiceboxSpeed =
     typeof article.frontmatter.tts_speed === "number"
       ? article.frontmatter.tts_speed
@@ -2073,14 +2048,11 @@ async function runTts(
     typeof article.frontmatter.tts_sentence_pause_sec === "number"
       ? article.frontmatter.tts_sentence_pause_sec
       : undefined;
-  const decision = resolveNarration({
+  const decision = await resolveAvailableNarration({
     fake: opts.fake === true,
     ttsProvider,
-    voice: frontmatterVoice,
+    voice: article.frontmatter.voice,
     language: article.frontmatter.language,
-    voiceboxHealthy,
-    ...(ttsProvider === "f5tts" ? { f5ttsAvailable } : {}),
-    minimaxKey: Boolean(process.env["MINIMAX_API_KEY"]),
     voiceboxSpeed,
     ttsSpeed: voiceboxSpeed,
     voiceboxSentencePauseSec,

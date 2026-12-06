@@ -5,14 +5,8 @@ import { execFileSync, execSync } from "node:child_process";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
 import { existsSync } from "node:fs";
-import {
-  GeminiImageProvider,
-  MiniMaxH3ImageProvider,
-  MiniMaxImageProvider,
-  MockImageProvider,
-  OpenAIImageProvider,
-  type ImageProvider,
-} from "@video/media-generators";
+import { mediaRouting, providerChain } from "@video/llm";
+import { createImageChain, generateWithChain } from "@video/make";
 import { formatRunId } from "@video/workflow";
 import {
   parseArticleWithRecovery,
@@ -150,53 +144,36 @@ export async function generateThumbnailImage(opts: {
   const width = opts.width ?? 1280;
   const height = opts.height ?? 720;
 
-  // `minimax` (image-01) / `openai` / `gemini` call the hosted image APIs
-  // (each needs its own API key); `mock` (default) keeps the offline
-  // deterministic path.
-  let provider: ImageProvider;
-  let referenceImages: { base64: string; contentType: string }[] = [];
-  if (opts.providerName === "minimax") {
-    provider = new MiniMaxImageProvider();
-  } else if (opts.providerName === "minimax-h3") {
-    if (opts.referencePath !== undefined) {
-      // The H3 edit endpoint takes reference images as data URIs; the
-      // format in the URI must be lowercase (the API's documented shape).
-      const { readFile } = await import("node:fs/promises");
-      referenceImages = [
-        {
-          base64: (await readFile(opts.referencePath)).toString("base64"),
-          contentType: opts.referencePath.toLowerCase().endsWith(".png")
-            ? "image/png"
-            : "image/jpeg",
-        },
-      ];
-      console.log(
-        `  reference: ${path.basename(opts.referencePath)} (H3 edit mode)`,
-      );
-    }
-    provider = new MiniMaxH3ImageProvider();
-  } else if (opts.providerName === "openai") {
-    provider = new OpenAIImageProvider();
-  } else if (opts.providerName === "gemini") {
-    provider = new GeminiImageProvider();
-  } else {
-    provider = new MockImageProvider({ width, height });
+  const names = providerChain(mediaRouting("thumbnail"), opts.providerName);
+  const chain = createImageChain(names, { width, height });
+  let referenceImages: { base64: string; contentType: string }[] | undefined;
+  if (names[0] === "minimax-h3" && opts.referencePath !== undefined) {
+    referenceImages = [
+      {
+        base64: (await readFile(opts.referencePath)).toString("base64"),
+        contentType: opts.referencePath.toLowerCase().endsWith(".png")
+          ? "image/png"
+          : "image/jpeg",
+      },
+    ];
+    console.log(
+      `  reference: ${path.basename(opts.referencePath)} (H3 edit mode)`,
+    );
   }
   let result;
   try {
-    result = await provider.generate({
+    result = await generateWithChain(chain, {
       prompt,
       width,
       height,
-      ...(referenceImages.length > 0 ? { referenceImages } : {}),
+      ...(referenceImages ? { referenceImages } : {}),
     });
   } catch (err) {
-    console.error(
-      `\u2717 ${provider.name} thumbnail generation failed:`,
-      (err as Error).message,
-    );
+    console.error(`✗ thumbnail generation failed: ${(err as Error).message}`);
     return null;
   }
+  const providerName = chain.find(({ name }) => name === result.servedBy)!
+    .provider.name;
 
   await mkdir(path.join(projectRoot, "youtube"), { recursive: true });
   const baseName = opts.baseName ?? "thumbnail";
@@ -216,7 +193,7 @@ export async function generateThumbnailImage(opts: {
     stage: "thumbnail",
     status: "succeeded" as const,
     actor: "tool" as const,
-    tool: provider.name,
+    tool: providerName,
     input_commit: safeGitHead(projectRoot),
     input_files: ["youtube/thumbnail-prompt.txt"],
     output_files: [
@@ -226,7 +203,7 @@ export async function generateThumbnailImage(opts: {
     ],
     created_at: new Date().toISOString(),
     duration_ms: Date.now() - startedAt,
-    provider: provider.name,
+    provider: providerName,
     model: `${width}x${height}`,
     prompt_hash: promptHash,
     tokens: { input: 0, output: 0 },
@@ -239,7 +216,7 @@ export async function generateThumbnailImage(opts: {
     `\u2713 generated ${opts.projectLabel}/youtube/${path.basename(thumbPath)}`,
   );
   console.log(
-    `  provider=${provider.name}  size=${width}x${height}  prompt_hash=${promptHash.slice(0, 16)}…`,
+    `  provider=${providerName}  size=${width}x${height}  prompt_hash=${promptHash.slice(0, 16)}…`,
   );
   brandProjectThumbnail(projectRoot, baseName);
   // Branding writes <baseName>.jpg (expanded canvas) — prefer it over a raw
@@ -363,7 +340,7 @@ export function registerThumbnail(program: Command): void {
     )
     .option(
       "--provider <name>",
-      "image provider: mock|minimax|minimax-h3|openai|gemini (default mock — minimax-h3 is MiniMax-H3-Image: generation + reference-image edit, needs MINIMAX_API_KEY)",
+      "image provider: mock|minimax|minimax-h3|openai|gemini (default and fallbacks in llm.yaml routing.thumbnail)",
     )
     .option(
       "--reference <path>",

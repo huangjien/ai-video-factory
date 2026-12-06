@@ -15,10 +15,8 @@ import {
   type ApprovalOutcome,
   type CharacterProfile,
 } from "@video/draft";
-import {
-  MiniMaxImageProvider,
-  MockImageProvider,
-} from "@video/media-generators";
+import { mediaRouting, providerChain } from "@video/llm";
+import { createImageChain, generateWithChain } from "@video/make";
 import { brandBannerLine } from "./ui.js";
 
 /**
@@ -231,15 +229,21 @@ export async function runCharacter(
     // The next free version — sheets are never overwritten.
     const version = opts.version ?? nextVersionLabel(profile, style);
 
-    const provider =
-      (opts.provider ?? "minimax") === "mock"
-        ? new MockImageProvider()
-        : new MiniMaxImageProvider();
+    const chain = createImageChain(
+      providerChain(
+        mediaRouting("character_sheet"),
+        opts.provider === undefined
+          ? undefined
+          : opts.provider === "mock"
+            ? "mock"
+            : "minimax",
+      ),
+    );
     const prompt = buildSheetPrompt(profile, resolvedStyle, opts.variant);
     let bytes: Uint8Array;
     let contentType: "image/jpeg" | "image/png" = "image/jpeg";
     try {
-      const result = await provider.generate({
+      const result = await generateWithChain(chain, {
         prompt,
         width: 1024,
         height: 1024,
@@ -297,7 +301,7 @@ export function registerCharacter(program: Command): void {
     )
     .option(
       "--provider <p>",
-      "image provider for a generated sheet: minimax (default) | mock",
+      "image provider for a generated sheet: minimax | mock (default in llm.yaml routing.character_sheet)",
     )
     .action(
       async (

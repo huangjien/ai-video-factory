@@ -2,13 +2,11 @@ import type { Command } from "commander";
 import { execSync } from "node:child_process";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { FakeTTSProvider, type TTSProvider } from "@video/tts";
 import { syncSceneDurations } from "@video/media";
 import {
-  EN_VOICE,
+  resolveAvailableNarration,
   synthesizeSceneAudio,
   writeCaptionsSrt,
-  ZH_VOICE,
 } from "@video/make";
 import { formatRunId } from "@video/workflow";
 import { resolveProjectDir } from "./project-path.js";
@@ -86,10 +84,11 @@ export async function runAudio(opts: AudioOptions): Promise<number> {
       };
     });
 
-  const provider: TTSProvider = opts.fake
-    ? new FakeTTSProvider({ sampleBytes: 256 })
-    : new (await import("@video/tts")).EdgeTTSProvider();
-  const voice = language === "en-US" ? EN_VOICE : ZH_VOICE;
+  const { provider, voice, warnings } = await resolveAvailableNarration(
+    { fake: opts.fake === true, ttsProvider: undefined, language },
+    "audio",
+  );
+  for (const warning of warnings) console.warn(`warning: ${warning}`);
 
   // Same synthesis loop, WAV handling, content-keyed cache, and hold
   // padding as `video make`'s tts step (@video/make) — one implementation,

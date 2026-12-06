@@ -1,3 +1,4 @@
+import { selectVideoProvider } from "./video-routing.js";
 import { Option, type Command } from "commander";
 import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
@@ -13,7 +14,12 @@ import {
   type ImageSourcesMode,
 } from "@video/make";
 import { buildContactSheet } from "@video/media-generators";
-import { defaultModel, MiniMaxProvider } from "@video/llm";
+import {
+  defaultModel,
+  mediaRouting,
+  providerChain,
+  MiniMaxProvider,
+} from "@video/llm";
 import {
   CloudflareH3LiteVideoProvider,
   MiniMaxH3VideoProvider,
@@ -116,8 +122,11 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
   // Spend-heavy: opt-in via --clip-beats, subset via --clip-scenes.
   if (opts.clipBeats && provider !== "none") {
     const beatProvider = new MiniMaxProvider();
+    const videoProvider = selectVideoProvider(
+      providerChain(mediaRouting("clip_beats"), opts.videoProvider),
+    );
     const clipProvider =
-      opts.videoProvider === "cloudflare-h3-lite"
+      videoProvider === "cloudflare-h3-lite"
         ? new CloudflareH3LiteVideoProvider()
         : new MiniMaxH3VideoProvider();
     console.log(`▷ generate-scene-clips (${clipProvider.name}, multi-beat)`);
@@ -126,7 +135,7 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
       article,
       beatProvider,
       videoProvider: clipProvider,
-      videoModel: defaultModel("video", opts.videoProvider ?? "minimax-h3"),
+      videoModel: defaultModel("video", videoProvider),
       ...(opts.clipScenes !== undefined ? { onlyScenes: opts.clipScenes } : {}),
       ...(article.frontmatter.image_style !== undefined
         ? { imageStyle: article.frontmatter.image_style }

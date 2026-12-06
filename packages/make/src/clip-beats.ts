@@ -8,7 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { defaultModel, type Provider } from "@video/llm";
+import { mediaRouting, defaultModel, type Provider } from "@video/llm";
 import {
   beatCountFor,
   planSceneBeats,
@@ -110,7 +110,9 @@ export async function generateSceneClips(
   const imageDir = path.join(opts.projectRoot, "assets", "images");
   const only = opts.onlyScenes ? new Set(opts.onlyScenes) : null;
   mkdirSync(aiDir, { recursive: true });
-  const model = opts.videoModel ?? defaultModel("video", "minimax-h3");
+  const model =
+    opts.videoModel ??
+    defaultModel("video", mediaRouting("clip_beats").default);
 
   for (let i = 0; i < opts.article.scenes.length; i++) {
     const n = i + 1;

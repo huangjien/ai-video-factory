@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { resolveNarration } from "./narration.js";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it, vi } from "vitest";
+import { resolveAvailableNarration, resolveNarration } from "./narration.js";
 
 const base = {
   fake: false,
@@ -75,6 +78,35 @@ describe("resolveNarration — backend policy", () => {
     });
     expect(d.provider.name).toBe("edge");
     expect(d.warnings).toEqual([]);
+  });
+
+  it("uses the standalone audio route and the fallback voice's namespace", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "video-tts-routing-"));
+    try {
+      const file = path.join(root, "llm.yaml");
+      writeFileSync(
+        file,
+        `routing:
+  audio:
+    default: minimax
+    fallback:
+      minimax: [edge]
+`,
+      );
+      vi.stubEnv("LL_CONFIG", file);
+      vi.stubEnv("MINIMAX_API_KEY", undefined);
+      const input = { fake: false, language: "en-US", ttsProvider: undefined };
+      const fallback = await resolveAvailableNarration(input, "audio");
+      expect(fallback.provider.name).toBe("edge");
+      expect(fallback.voice).toBe("en-US-ChristopherNeural");
+      vi.stubEnv("MINIMAX_API_KEY", "mock-key");
+      const primary = await resolveAvailableNarration(input, "audio");
+      expect(primary.provider.name).toBe("minimax-tts");
+      expect(primary.voice).toBe("English_expressive_narrator");
+    } finally {
+      vi.unstubAllEnvs();
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("--fake never constructs a network provider", () => {

@@ -10,6 +10,7 @@ import {
   OpenAIProvider,
   availableGenerators,
   modelLabel,
+  mediaRouting,
   judgePickForName,
   loadProviderConfig,
   pickGenerator,
@@ -62,7 +63,6 @@ import {
   voiceboxStatus,
   parseTtsChoice,
   isEdgeVoiceId,
-  defaultVoiceForProvider,
   edgeSystemVoice,
   minimaxSystemVoice,
 } from "@video/tts";
@@ -370,17 +370,6 @@ export function preserveFrontmatterKeys(
   return `${nextHead}\n${carried.join("\n")}${next.slice(nextEnd)}`;
 }
 
-/** The narration backend a new draft gets when nothing else decides it.
- *
- * MiniMax `speech-2.8-hd` with the language's system narrator. Chosen
- * over the local F5-TTS clone on 2026-10-28 after an A/B of seven
- * backends on the same Chinese script: F5-TTS cannot carry sentence
- * intonation from a 10-15 s reference clip, and the cloud tiers are
- * both faster and better. `video make` still degrades loudly to Edge
- * when MINIMAX_API_KEY is missing.
- */
-export const DEFAULT_TTS_PROVIDER = "minimax";
-
 /** The voice id that goes with a narration backend.
  *
  * The backend and the voice are ONE decision: a voice id only means
@@ -440,10 +429,12 @@ export function resolveNarrationConfig(input: {
   if (input.draftVoice !== undefined && isEdgeVoiceId(input.draftVoice)) {
     return { provider: "edge", voice: input.draftVoice };
   }
-  return {
-    provider: DEFAULT_TTS_PROVIDER,
-    voice: defaultVoiceForProvider(DEFAULT_TTS_PROVIDER, input.language),
-  };
+  const provider = mediaRouting("draft_narration");
+  const voice =
+    provider === "minimax"
+      ? minimaxSystemVoice(input.language)
+      : voiceFor(provider);
+  return { provider, voice };
 }
 
 export type AudioPlanStep =
@@ -1142,7 +1133,8 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
     opts.fromReview !== undefined
       ? {
           provider:
-            frontmatterValue(stamped, "tts_provider") ?? DEFAULT_TTS_PROVIDER,
+            frontmatterValue(stamped, "tts_provider") ??
+            mediaRouting("draft_narration"),
           voice: frontmatterValue(stamped, "voice") ?? "",
         }
       : resolveNarrationConfig({
@@ -1386,7 +1378,7 @@ export function registerDraft(program: Command): void {
     .option("--lang <lang>", "language: zh-CN|en-US (default zh-CN)")
     .option(
       "--tts <choice>",
-      "narration backend stamped into article.md: minimax-system (default, speech-2.8-hd) | cloudflare-minimax | voicebox:<profile> | f5tts | edge (voice-ask knob; offered automatically when the local voicebox server is up)",
+      "narration backend stamped into article.md (default in llm.yaml routing.draft_narration): minimax-system | cloudflare-minimax | voicebox:<profile> | f5tts | edge (voice-ask knob; offered automatically when the local voicebox server is up)",
     )
     .option(
       "--duration <seconds>",
@@ -1462,7 +1454,7 @@ export function registerDraft(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "scene-image provider stamped into article.md frontmatter: minimax (default; needs MINIMAX_API_KEY) | minimax-h3 (MiniMax-H3-Image, native 1080p; LAST-resort fallback, never default; needs MINIMAX_API_KEY) | openai | gemini | mock | none (v0.7: also an agent-ask knob, video-ask/1)",
+      "scene-image provider stamped into article.md: minimax | minimax-h3 | openai | gemini | mock | none (default in llm.yaml routing.scene_image)",
       (v) => {
         const allowed = [
           "minimax",

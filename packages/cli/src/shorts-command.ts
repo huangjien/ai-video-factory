@@ -1,3 +1,4 @@
+import { selectVideoProvider } from "./video-routing.js";
 import { Option, type Command } from "commander";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -9,7 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { formatRunId } from "@video/workflow";
 import { readSceneTimings } from "@video/media";
 import { verticalFilter } from "@video/douyin";
-import { defaultModel } from "@video/llm";
+import { defaultModel, mediaRouting, providerChain } from "@video/llm";
 import { uploadVideo } from "@video/youtube";
 import { resolveYouTubeCredentials } from "./youtube-command.js";
 import { shortsDescription } from "./shorts-description.js";
@@ -281,14 +282,17 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
   //                       VideoRequest).
   //   - youtube/thumbnail.{png|jpg} produced by `video thumbnail`
   //   - youtube/shorts-hook.txt produced by `video youtube`
+  const providerName = selectVideoProvider(
+    providerChain(mediaRouting("shorts"), opts.providerName),
+  );
   const provider: VideoProvider =
-    opts.providerName === "minimax"
+    providerName === "minimax"
       ? new MiniMaxVideoProvider()
-      : opts.providerName === "minimax-h3"
+      : providerName === "minimax-h3"
         ? new MiniMaxH3VideoProvider()
-        : opts.providerName === "minimax-h3-lite"
+        : providerName === "minimax-h3-lite"
           ? new MiniMaxH3LiteVideoProvider()
-          : opts.providerName === "cloudflare-h3-lite"
+          : providerName === "cloudflare-h3-lite"
             ? new CloudflareH3LiteVideoProvider()
             : new MockVideoProvider();
 
@@ -338,7 +342,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     await writeFile(shortsPath, result.bytes);
     runRecord = {
       provider: provider.name,
-      model: defaultModel("video", opts.providerName ?? "minimax"),
+      model: defaultModel("video", providerName),
       input_files: [
         "youtube/thumbnail." + thumb.contentType.split("/")[1],
         "youtube/shorts-hook.txt",
@@ -475,7 +479,10 @@ export function registerShorts(program: Command): void {
       (v) => parseInt(v, 10),
     )
     .addOption(
-      new Option("--provider <name>", "video provider (default mock)").choices([
+      new Option(
+        "--provider <name>",
+        "video provider (default and fallbacks in llm.yaml routing.shorts)",
+      ).choices([
         "mock",
         "minimax",
         "minimax-h3",

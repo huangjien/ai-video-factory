@@ -16,6 +16,21 @@ export {
   type Role,
 } from "./config.js";
 export {
+  ModelPricesSchema,
+  PriceEntrySchema,
+  estimatePrice,
+  loadModelPrices,
+  lookupPrice,
+  planFor,
+  priceKey,
+  pricesPath,
+  staleness,
+  type ModelPrices,
+  type PriceCapability,
+  type PriceEntry,
+  type Staleness,
+} from "./prices.js";
+export {
   addTelemetry,
   emptyTelemetry,
   type ChatError,

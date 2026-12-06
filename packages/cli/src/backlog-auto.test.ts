@@ -1116,8 +1116,8 @@ describe("pickTopOpenId — the judge just scored the last unjudged ideas", () =
         created: "2026-12-06T00:00:00Z",
         provider: "test",
         ranking: [
-          { id: "2026-12-01-a", rank: 2, eligible: true },
-          { id: "2026-12-02-b", rank: 1, eligible: true },
+          { id: "2026-12-01-a", rank: 2, eligible: true, reason: "" },
+          { id: "2026-12-02-b", rank: 1, eligible: true, reason: "" },
         ],
       }),
       PANEL_JUDGE_CACHE,

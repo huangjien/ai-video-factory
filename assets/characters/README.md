@@ -102,6 +102,31 @@ references:
     file: refs/gongbi/v1.jpg
 ```
 
+# 音色（voice）——形象与音色同定
+
+角色档案不只记脸。`voice` 段与形象锚点同文件：为角色定形象的那一轮，就把中英文音色各自定下（2026-12-06 起的固定做法）。
+
+```yaml
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Stubborn_Friend
+    provider: minimax
+    note: 桀骜固执男声——对应角色的性格依据
+  en-US:
+    voice_id: en-US-EricNeural
+    provider: edge
+    note: rational 男声——英文版旁白的同源后端
+```
+
+规则：
+
+1. **`zh-CN` 与 `en-US` 都必须写。** 缺一即校验失败——一个角色在中文版和英文版里换了声部，等于换了人。
+2. **每条写明 `provider`。** MiniMax 音色 id 以[音色库](../voices/README.md)为准；Edge 音色 id 以 `edge-tts --list-voices` 为准。同一语种的角色音色与该语种旁白用同一家后端（项目 `article.md` 的 `tts_provider`）。
+3. **该语种没有台词的角色不写 `voice`。** 哑角、只出现在画面里的动物，没有可定的音色。
+4. **`note` 记选声依据**——为什么是这个音色，读档案的人无法从 id 反推。
+
+管道侧：`video make` 的 voice-cast 阶段把 `cast:` 绑定的角色解析到档案，命中的声部用档案里的音色（含 provider 路由：minimax/edge），档案未配音色的角色才落到自动分配表。
+
 ## 三条硬规则
 
 1. **`basis` 必填。** `sourced` 必须写 `source`；写不出来就填 `inferred` + `note`。

@@ -1059,6 +1059,7 @@ video backlog html                  # backlog.html — the open ideas in the jud
 video backlog harvest               # LLM extracts candidates from docs/plans + learnings → proposed
 video backlog stats                 # which idea sources become published videos
 video backlog schedule --install    # weekly launchd auto-harvest (VIDEO_ASK=off)
+video backlog sync                  # push backlog.yaml to the Cloudflare data API
 video draft --from-backlog <id>     # pick: draft the idea, stamp it drafted, link the project
 ```
 
@@ -1078,6 +1079,15 @@ is handed to the drafter as context alongside the topic. An entry's optional
 a work to be adapted whole — a short story — so `video draft --from-backlog`
 and the auto-producer draft it at that length instead of the drafter's
 360-second default; an explicit `--duration` on the command line still wins.
+
+The store is the source of truth for `backlog status`: every pipeline
+operation (`make`, `translate`, the bilibili publish, the judge) stamps a
+stage receipt into `backlog.yaml` and pushes the file to the Cloudflare data
+API (`DATA_API_TOKEN`, same endpoint as `pnpm data:sync`). A deleted
+`projects/<id>/` directory is not re-derived from disk — the record stands,
+and `backlog status` names the recovery instead of advising a make that
+cannot run. `video backlog sync` pushes the store by hand; without
+`DATA_API_TOKEN` the push is skipped, never a failure.
 
 Design: [`docs/plans/2026-11-18-backlog-feature-design.md`](./plans/2026-11-18-backlog-feature-design.md).
 
@@ -1179,13 +1189,27 @@ kept under `runs/backlog-judge/`.
 
 Finished films are read from the project folders — a rendered
 `output/final-mixed.mp4` or a `PUBLISHED.md` — so a film made outside the
-backlog is matched as well, and finishing one re-judges the backlog. An open
-idea whose topic is a finished film's title word for word never reaches the
-panel. The judge only flags; `video backlog drop <id>` is still yours to run.
+backlog is matched as well; finishing one re-judges the ideas that are not
+scored yet. An open idea whose topic is a finished film's title word for
+word never reaches the panel. The judge only flags; `video backlog drop <id>` is still yours to run.
 
 `video backlog auto` picks the highest-ranked idea no editor matched to a
 finished film, refreshes the ranking when its inputs change, and skips
 production when no idea qualifies.
+
+Each judge verdict is stamped into `backlog.yaml` — one `judge:` block per
+entry (`score` 1–100, `rank`, `eligible`, `judged_at`) — and the store is
+pushed to Cloudflare. An entry with a score is never re-computed: the next
+`video backlog judge` ranks only the unjudged ideas, and `video backlog
+auto` picks straight from the stored scores without calling the editors at
+all. `video backlog judge --refresh` clears the stored scores first, so the
+panel sees the whole backlog again.
+
+Publishing is recorded the same way: each lane that uploads stamps its
+public link into the entry's `links:` block (`bili-zh: https://www.bilibili.com/video/BV…`,
+`yt-en: https://youtu.be/…`, douyin share URL), read from the upload
+receipt the lane wrote, and the store is pushed to Cloudflare. `backlog
+status` lists the links on the entry line.
 
 The judge ranks the backlog; it never gates it. An editor that cannot answer —
 no API key, exhausted credits, an unusable reply — is left out, and the other

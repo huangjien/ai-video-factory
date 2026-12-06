@@ -91,3 +91,19 @@
 | 病狼 | 岩脚伏卧受治 | [wolf_02 · gongbi/v2](../wolf_02/refs/gongbi/v2.jpg) | 新建：深灰、耳尖完整、头顶圆形疮 ✓ 与引路狼同框可辨 ✓ 疮为原文锚点（「顶上有巨疮」「疮痕犹在」） |
 
 三张参考图已由 huangjien 批准（2026-12-05）。本片分镜关键帧（22 首 + 3 尾）以这三份档案的文字锚点 + 参考图生成，逐帧核对结论：人物与双狼跨镜辨识成立；引路狼耳缺口在远镜下偏弱。
+
+## 欧·亨利《我们选择的道路》 · 1880 年代亚利桑那 / 1900 年代纽约华尔街
+
+本集角色来自 O. Henry 的 [The Roads We Take](https://en.wikisource.org/wiki/Whirligigs/The_Roads_We_Take)（收于 *Whirligigs*, 1910）。本片重制（2026-12-06），第一次把形象与音色同档同定：每个角色的中英文音色写进各自 `character.yaml` 的 `voice` 段（见[角色圣经 README](../README.md)），项目 `article.md` 的 `cast:` 绑定后 voice-cast 阶段自动采用。
+
+| 试镜角色 | 场景与服装 | 素材 ID · 版本 | 结果 |
+| --- | --- | --- | --- |
+| 多德森（Shark Dodson） | 峡谷劫匪：深色宽檐毡帽（深帽）、灰白衬衫、深灰马甲、.45 左轮；华尔街造型走 `roads_dodson__wall_street` 变体锚点（三件套、不戴帽） | [roads_dodson · flat-vector/v1](../roads_dodson/refs/flat-vector/v1.jpg) | 新建：深帽/灰白衬衫/深灰马甲/左轮 ✓ 长瘦脸高颧骨 ✓。胡须比锚点「短须」略满，已记录。v2（华尔街套）出现第三方水印落款，按规矩未批准（已标 superseded）——办公室场景若帽子残留，以 v1 为 subject_reference 重出西装版并显式绑定 |
+| 鲍勃·蒂德尔（Bob Tidball） | 峡谷搭档：褪色浅帽（浅帽）、卷袖粗布衬衫、浅褐马甲、帆布钱袋 | [roads_tidball · flat-vector/v1](../roads_tidball/refs/flat-vector/v1.jpg) | 新建：浅帽（与多德森深帽成对）✓ 圆脸短髭 ✓ 枪套 ✓ |
+| 大狗（John Big Dog） | 水塔外守马：土黄粗布长衫、深色短褂、无帽、左轮朝下 | [roads_big_dog · flat-vector/v2](../roads_big_dog/refs/flat-vector/v2.png) | 新建：宽方脸/深褐肤色/高颧骨 ✓ 无帽（区别于两位同伙的帽）✓ 枪口朝下 ✓。v1 弃用（发式改为脑后收拢）。本片他无台词（改编稿对白只给多德森/鲍勃/职员），故未配音色；原文那句话若在重制中恢复，再补 cast |
+| 职员（Peabody） | 华尔街办公室：炭灰粗呢外套、白衬衫领带、抱纸夹 | [roads_peabody · flat-vector/v2](../roads_peabody/refs/flat-vector/v2.png) | 新建：窄脸/眉峰低/眼神迟疑、闭唇不笑 ✓ 抱纸夹 ✓。v1 弃用（笑容与「hesitating」相悖） |
+| 玻利瓦尔（Bolivar） | 峡谷坐骑：栗色马、白鼻梁斑、深棕鞍+土黄粗羊毛鞍垫 | [roads_bolivar · flat-vector/v1](../roads_bolivar/refs/flat-vector/v1.jpg) | 新建：栗色 ✓ 白鼻梁斑 ✓ 鞍具 ✓ 鬃尾近黑 ✓（马无台词，不配音色） |
+
+五张参考图由 omp 审核批准（2026-12-06）：逐张对照档案锚点核验。OpenAI 备选产出为 PNG（`writeCandidateReference` 现按真实字节记扩展名）。本片华尔街段（scene_36 起）的多德森靠变体锚点 + `cast.wardrobe` 承载，参考图仍为 canyon/v1——与《女巫的面包》玛莎同法；若渲染中帽子残留，按上表注记重出。
+
+改编剧删除了原文对大狗的旧式族裔血统表述（「a quarter-bred Creek Indian」），本档案不复述该措辞；视觉锚点按西南部劳作青年设定。

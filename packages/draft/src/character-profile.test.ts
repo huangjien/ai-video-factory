@@ -4,6 +4,7 @@ import {
   anchorPromptLines,
   anchorsForVariant,
   approvedReferenceFor,
+  voiceFor,
 } from "./character-profile.js";
 import { loadCharacterProfile, listCharacterIds } from "./character-bible.js";
 
@@ -166,6 +167,81 @@ describe("variants share the identity, override only what differs", () => {
     const lines = anchorPromptLines(profile(), "li_shimin__young_prince");
     expect(lines).toContain("hair: 高髻束发");
     expect(lines).toContain("costume: 暗色圆领袍");
+  });
+});
+
+describe("CharacterProfileSchema — the voice is cast with the face", () => {
+  it("accepts a profile cast in both languages", () => {
+    const parsed = CharacterProfileSchema.parse({
+      ...PROFILE,
+      voice: {
+        "zh-CN": {
+          voice_id: "Chinese (Mandarin)_Stubborn_Friend",
+          provider: "minimax",
+        },
+        "en-US": { voice_id: "en-US-GuyNeural", provider: "edge" },
+      },
+    });
+    expect(parsed.voice?.["zh-CN"]?.voice_id).toBe(
+      "Chinese (Mandarin)_Stubborn_Friend",
+    );
+    expect(parsed.voice?.["en-US"]?.provider).toBe("edge");
+  });
+
+  it("rejects a cast that covers only one language", () => {
+    // A character cast for the Chinese cut and left uncast for the
+    // English cut changes voice between releases — so the schema
+    // refuses the half-cast rather than letting it slip through.
+    expect(() =>
+      CharacterProfileSchema.parse({
+        ...PROFILE,
+        voice: {
+          "zh-CN": {
+            voice_id: "Chinese (Mandarin)_Radio_Host",
+            provider: "minimax",
+          },
+        },
+      }),
+    ).toThrow();
+  });
+
+  it("rejects an unknown provider", () => {
+    expect(() =>
+      CharacterProfileSchema.parse({
+        ...PROFILE,
+        voice: {
+          "zh-CN": { voice_id: "x", provider: "elevenlabs" },
+          "en-US": { voice_id: "y", provider: "edge" },
+        },
+      }),
+    ).toThrow();
+  });
+
+  it("accepts a character with no voice at all", () => {
+    // A horse and a silent extra have no lines, so they carry no cast.
+    const parsed = CharacterProfileSchema.parse(PROFILE);
+    expect(parsed.voice).toBeUndefined();
+  });
+});
+
+describe("voiceFor — the voice that reads a character in one language", () => {
+  const cast = CharacterProfileSchema.parse({
+    ...structuredClone(PROFILE),
+    voice: {
+      "zh-CN": { voice_id: "Chinese (Mandarin)_Radio_Host", provider: "minimax" },
+      "en-US": { voice_id: "en-US-ChristopherNeural", provider: "edge" },
+    },
+  });
+
+  it("resolves the casting for the article's language tag", () => {
+    expect(voiceFor(cast, "zh-CN")?.voice_id).toBe(
+      "Chinese (Mandarin)_Radio_Host",
+    );
+    expect(voiceFor(cast, "en-US")?.voice_id).toBe("en-US-ChristopherNeural");
+  });
+
+  it("returns undefined for a language the character is not cast in", () => {
+    expect(voiceFor(cast, "ja-JP")).toBeUndefined();
   });
 });
 

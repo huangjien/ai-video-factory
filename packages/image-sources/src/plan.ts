@@ -98,6 +98,15 @@ export async function planSceneSources(
     fallback: fallback ?? null,
     schema: PlanSchema,
     schemaLabel: "Image source plan schema",
+    // The plan is an OPTIONAL step — the caller turns a failed plan into
+    // "generate without historical pictures". It must therefore fail
+    // fast: the shared 40-minute LLM timeout would turn one unanswered
+    // request into a 40-minute stall.
+    // No hidden reasoning: the answer is a small JSON object, and
+    // MiniMax-M3 spends its reasoning tokens BEFORE it writes anything
+    // (the judge measured the same trade-off). With reasoning on, the
+    // plan ran past five minutes; with it off it answers in seconds.
+    request: { timeoutMs: 180_000, thinking: "disabled" },
     toError: (message, providerName, cause) =>
       new ImageSourcePlanError(message, providerName, cause),
   });

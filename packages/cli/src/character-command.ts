@@ -237,6 +237,7 @@ export async function runCharacter(
         : new MiniMaxImageProvider();
     const prompt = buildSheetPrompt(profile, resolvedStyle, opts.variant);
     let bytes: Uint8Array;
+    let contentType: "image/jpeg" | "image/png" = "image/jpeg";
     try {
       const result = await provider.generate({
         prompt,
@@ -244,6 +245,7 @@ export async function runCharacter(
         height: 1024,
       });
       bytes = result.bytes;
+      contentType = result.contentType;
     } catch (err) {
       console.error(`✗ sheet generation failed: ${(err as Error).message}`);
       return 1;
@@ -256,6 +258,7 @@ export async function runCharacter(
       style,
       version,
       bytes,
+      contentType,
     );
     console.log(`✓ ${id}: ${style}/${version} candidate written to ${out}`);
     console.log(

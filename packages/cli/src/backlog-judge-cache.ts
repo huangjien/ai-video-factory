@@ -10,7 +10,11 @@ import {
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
-import type { BacklogEntry, BacklogStore } from "./backlog-store.js";
+import {
+  judgeableEntries,
+  type BacklogEntry,
+  type BacklogStore,
+} from "./backlog-store.js";
 
 export const JUDGE_CACHE_SCHEMA = "backlog-judge/2";
 export const JUDGE_CACHE_FILENAME = "backlog-judge.yaml";
@@ -104,8 +108,7 @@ export function judgeFingerprint(
   store: BacklogStore,
   route: { primary: string; fallback?: string },
 ): string {
-  const open = store.ideas
-    .filter((entry) => entry.status === "idea" || entry.status === "proposed")
+  const open = judgeableEntries(store)
     .map((entry) => ({
       id: entry.id,
       topic: entry.topic,
@@ -254,10 +257,5 @@ export function makeJudgeCacheRecord(args: {
 }
 
 export function expectedJudgeIds(store: BacklogStore): string[] {
-  return store.ideas
-    .filter(
-      (entry: BacklogEntry) =>
-        entry.status === "idea" || entry.status === "proposed",
-    )
-    .map((entry) => entry.id);
+  return judgeableEntries(store).map((entry) => entry.id);
 }

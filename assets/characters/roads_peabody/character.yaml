@@ -1,0 +1,48 @@
+schema: character-profile/1
+id: roads_peabody
+name: 皮博迪（Peabody）
+identity:
+  era_region: 1900 年代纽约华尔街
+  role: 经纪人行 Dodson & Decker 的机要书记员，向多德森报行情的老朋友托话
+anchors:
+  face_shape:
+    value: 二十七八岁的窄脸，眉峰略低，眼下略有青影，眼神迟疑不定；嘴唇闭合不笑，鼻梁细直，上唇薄，颧骨不高
+    basis: inferred
+    note: 原文只记他「hesitating to speak」「rather nervously」，不记五官；面相为本片造型设定。欧裔白人面孔特征明写。
+  silhouette:
+    value: 中等身高，偏瘦，肩窄背略含；站着时两手抱着文件夹，指尖反复压纸角
+    basis: inferred
+    note: 原文「the confidential clerk」「hesitating to speak」；体态与动作改编稿 scene_38/42 给出。
+  hair:
+    value: 深栗色短发，三七分，梳得服帖
+    basis: inferred
+    note: 原文未记发式。
+  costume:
+    value: 炭灰色粗呢外套、马甲、白衬衫扣到最上一颗，深色领带，袖口略短露出一截白衬衣
+    basis: sourced
+    source: 改编稿 scene_43「整齐的粗呢袖口在胸前轻折」、scene_46「职员袖口下方」
+  props:
+    value: 腋下夹着的几张纸，一角卷起
+    basis: sourced
+    source: 改编稿 scene_38「职员抱着夹页停在右侧台灯外」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Straightforward_Boy
+    provider: minimax
+    note: 思路清晰、语气端正的青年男声——报数字与转述托话正需要这种清楚而略显拘谨的读法
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    note: warm、honest 的成年男声——原文写他「rather nervously」却把坏消息说得诚实，语气诚实在前、迟疑在后
+variants: []
+references:
+  - style: flat-vector
+    version: v1
+    status: superseded
+    file: refs/flat-vector/v1.jpg
+  - style: flat-vector
+    version: v2
+    status: approved
+    file: refs/flat-vector/v2.png
+    reviewedBy: omp
+    reviewedAt: 2026-12-06T08:06:10.076Z

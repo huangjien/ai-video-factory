@@ -26,14 +26,18 @@ export {
   ANCHOR_BASIS,
   REFERENCE_STATUS,
   CharacterProfileSchema,
+  VoiceProvider,
   approveReference,
   anchorPromptLines,
   anchorsForVariant,
   approvedReferenceFor,
+  voiceFor,
   type AnchoredValue,
   type CharacterProfile,
   type CharacterReference,
   type CharacterVariant,
+  type VoiceCast,
+  type VoiceSelection,
 } from "./character-profile.js";
 export {
   approveCharacterReference,

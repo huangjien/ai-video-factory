@@ -152,6 +152,63 @@
 - 灰蓝背心，无花色米白衬衫，炭灰裤，褐色旧靴；户外按分镜可加烟灰色短外套
 - [flat-vector/v1](../red_chief_sam/refs/flat-vector/v1.jpg) · approved
 
+## 大狗（John Big Dog）
+
+`roads_big_dog` · 1880 年代美国西南部亚利桑那 Territory · [角色档案](../roads_big_dog/character.yaml)
+
+- 宽而方的一张脸，颧骨高，眼窝深，肤色晒成深褐；鼻梁宽而直，下颌宽厚，颏下无须
+- 三十出头，身形壮实，肩厚腰粗；站姿微微前倾，重心落在前脚掌上
+- 黑发在脑后收拢成一小束，两鬓剃短；不戴帽
+- 深土黄色粗布长衫，袖口卷起两折，腰间系皮带；外罩一件没扣的深色短褂
+- 手里一支双发的旧左轮，枪口朝下
+- [flat-vector/v1](../roads_big_dog/refs/flat-vector/v1.jpg) · superseded
+- [flat-vector/v2](../roads_big_dog/refs/flat-vector/v2.png) · approved
+
+## 玻利瓦尔（Bolivar）
+
+`roads_bolivar` · 1880 年代美国西南部亚利桑那 Territory · [角色档案](../roads_bolivar/character.yaml)
+
+- 长脸，眼睛大而黑，鼻梁有一道浅白斑；头部略小，颈短而厚
+- 中等身量的栗色马，肩胛略突出，肋骨在跑动时看得见；不肥，肌肉结实
+- 深栗色短毛，鬃与尾近黑，鬃毛剪短贴在颈侧
+- 磨旧的深棕皮鞍，鞍垫是褪成土黄的粗羊毛；缰绳磨得发白，断头处歪斜地缝过两针
+- [flat-vector/v1](../roads_bolivar/refs/flat-vector/v1.jpg) · approved
+
+## 多德森（Shark Dodson）
+
+`roads_dodson` · 1880 年代美国西南部亚利桑那 Territory；梦中醒后又在 1900 年代纽约华尔街 · [角色档案](../roads_dodson/character.yaml)
+
+- 长而瘦削的脸，颧骨高耸，眼窝深，眼神冷硬；鼻梁高挺，唇线薄，下颌留短须
+- 中等身高，肩背宽而腰窄，站姿稳、动作干脆
+- 深棕色短发向后梳，鬓角修短
+- 外观变体 `roads_dodson__canyon` · 峡谷劫匪
+- 外观变体 `roads_dodson__wall_street` · 华尔街经纪人
+- [flat-vector/v1](../roads_dodson/refs/flat-vector/v1.jpg) · approved
+- [flat-vector/v2](../roads_dodson/refs/flat-vector/v2.jpg) · superseded
+
+## 皮博迪（Peabody）
+
+`roads_peabody` · 1900 年代纽约华尔街 · [角色档案](../roads_peabody/character.yaml)
+
+- 二十七八岁的窄脸，眉峰略低，眼下略有青影，眼神迟疑不定；嘴唇闭合不笑，鼻梁细直，上唇薄，颧骨不高
+- 中等身高，偏瘦，肩窄背略含；站着时两手抱着文件夹，指尖反复压纸角
+- 深栗色短发，三七分，梳得服帖
+- 炭灰色粗呢外套、马甲、白衬衫扣到最上一颗，深色领带，袖口略短露出一截白衬衣
+- 腋下夹着的几张纸，一角卷起
+- [flat-vector/v1](../roads_peabody/refs/flat-vector/v1.jpg) · superseded
+- [flat-vector/v2](../roads_peabody/refs/flat-vector/v2.png) · approved
+
+## 鲍勃·蒂德尔（Bob Tidball）
+
+`roads_tidball` · 1880 年代美国西南部亚利桑那 Territory · [角色档案](../roads_tidball/character.yaml)
+
+- 圆脸，颧骨不显，笑纹深，嘴角常带一点笑；鼻梁挺直，唇上留短髭
+- 比多德森矮半头，肩厚腰粗，站姿放松，爱把手插在腰带里
+- 栗棕色短发，发梢略长，贴在额角
+- 褪色的浅色旧毡帽（浅帽，帽檐软塌）、卷起袖口的粗布衬衫、浅褐马甲、洗得发白的牛仔裤
+- 肩上的帆布钱袋，袋口用麻绳扎紧
+- [flat-vector/v1](../roads_tidball/refs/flat-vector/v1.jpg) · approved
+
 ## 舞台工人 01（红手）
 
 `stagehand_01` · 20 世纪初的纽约 · [角色档案](../stagehand_01/character.yaml)

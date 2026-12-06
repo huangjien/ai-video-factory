@@ -7,6 +7,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { parse as parseYaml } from "yaml";
 import {
   afterEach,
   beforeEach,
@@ -377,12 +378,25 @@ it.each(outcomes)(
         expect(asked.filter((name) => name === judge)).toHaveLength(
           throws === judge ? 1 : 2,
         );
-      // The judge ranks; it never rewrites the store.
-      expect(readFileSync(path.join(root, "backlog.yaml"), "utf8")).toBe(
-        backlog,
-      );
+      const stamped = parseYaml(
+        readFileSync(path.join(root, "backlog.yaml"), "utf8"),
+      ) as {
+        ideas: {
+          id: string;
+          topic: string;
+          status: string;
+          judge?: {
+            score: number;
+            rank: number;
+            eligible: boolean;
+            judged_at: string;
+          };
+        }[];
+      };
       const snapshot = path.join(root, "runs", "backlog-judge-panel.yaml");
       if (code === 1) {
+        // A total outage ranks nothing — and stamps nothing: the store
+        // must not grow a verdict the panel never gave.
         expect(output).not.toHaveBeenCalled();
         expect(errors).toHaveBeenCalledWith(
           expect.stringMatching(
@@ -392,8 +406,18 @@ it.each(outcomes)(
         // Flagged as an outage, so the auto-producer can tell "no editor
         // answered" from a run that broke some other way.
         expect(readFileSync(snapshot, "utf8")).toContain("no_judge: true");
+        expect(stamped.ideas[0]?.judge).toBeUndefined();
         return;
       }
+      // The judge stamps its verdict into the store (2026-12-06: scores
+      // live in backlog.yaml, so a scored entry is never re-computed) —
+      // and nothing else on the entry moves.
+      expect(stamped.ideas[0]).toMatchObject({
+        id: "a",
+        topic: "<Example>",
+        status: "idea",
+        judge: { score: 100, rank: 1, eligible: true },
+      });
       const result = JSON.parse(String(output.mock.calls[0]?.[0])) as {
         page: string;
         resultPath: string;

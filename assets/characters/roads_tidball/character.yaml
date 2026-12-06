@@ -1,0 +1,46 @@
+schema: character-profile/1
+id: roads_tidball
+name: 鲍勃·蒂德尔（Bob Tidball）
+identity:
+  era_region: 1880 年代美国西南部亚利桑那 Territory
+  role: 劫车三人组的搭档；话多、爱说俏皮话，自称「快活的家伙」
+anchors:
+  face_shape:
+    value: 圆脸，颧骨不显，笑纹深，嘴角常带一点笑；鼻梁挺直，唇上留短髭
+    basis: inferred
+    note: 原文写他「sanguine」（快活），不记五官；面相为本片造型设定。欧裔白人面孔特征明写。
+  silhouette:
+    value: 比多德森矮半头，肩厚腰粗，站姿放松，爱把手插在腰带里
+    basis: inferred
+    note: 原文「chubby」「sanguine」；具体体态为本片设定。
+  hair:
+    value: 栗棕色短发，发梢略长，贴在额角
+    basis: inferred
+    note: 原文未记发式。
+  costume:
+    value: 褪色的浅色旧毡帽（浅帽，帽檐软塌）、卷起袖口的粗布衬衫、浅褐马甲、洗得发白的牛仔裤
+    basis: sourced
+    source: 改编稿 scene_2「浅帽底下是鲍勃·蒂德尔」——浅帽与多德森的深帽成对出现
+  props:
+    value: 肩上的帆布钱袋，袋口用麻绳扎紧
+    basis: sourced
+    source: 原文「with their booty in a stout canvas bag」「tied the mouth of it tightly
+      with a cord」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Unrestrained_Young_Man
+    provider: minimax
+    note: 洒脱不羁的成年男声——话密、爱开玩笑，正对得上原文那句「it ain't the roads we take; it's what's inside
+      of us」
+  en-US:
+    voice_id: en-US-RogerNeural
+    provider: edge
+    note: lively、外向的成年男声；与多德森的理性低沉拉开距离
+variants: []
+references:
+  - style: flat-vector
+    version: v1
+    status: approved
+    file: refs/flat-vector/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-06T08:06:09.109Z

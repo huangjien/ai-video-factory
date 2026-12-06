@@ -105,6 +105,49 @@ const VariantSchema = z
 
 export type CharacterVariant = z.infer<typeof VariantSchema>;
 
+/**
+ * One language's casting for a character: WHICH voice reads this person.
+ *
+ * A character is cast once, so the voice belongs with the identity — the
+ * same face and the same timbre travel together into every film that
+ * uses the profile. `note` records WHY this voice, which is the part a
+ * later reader cannot re-derive from the id.
+ */
+export const VoiceProvider = ["minimax", "edge", "voicebox"] as const;
+
+const VoiceSelectionSchema = z
+  .object({
+    /** The provider's own voice id — MiniMax `voice_id`, Edge voice id. */
+    voice_id: z.string().min(1),
+    /** Which backend reads it. */
+    provider: z.enum(VoiceProvider),
+    /** Speech-rate nudge, e.g. "-6%". Edge honours it. */
+    rate: z.string().min(1).optional(),
+    /** Why this voice reads as this character. */
+    note: z.string().min(1).optional(),
+  })
+  .strict();
+
+export type VoiceSelection = z.infer<typeof VoiceSelectionSchema>;
+
+/**
+ * The character's casting in every language the film ships.
+ *
+ * Both languages are decided together: a character cast for the Chinese
+ * cut and left uncast for the English cut is a character who changes
+ * voice between releases. `zh-CN` and `en-US` are the languages the
+ * pipeline produces (see ArticleFrontmatterSchema.language), so those
+ * are the keys — not "Chinese"/"English".
+ */
+const VoiceCastSchema = z
+  .object({
+    "zh-CN": VoiceSelectionSchema,
+    "en-US": VoiceSelectionSchema,
+  })
+  .strict();
+
+export type VoiceCast = z.infer<typeof VoiceCastSchema>;
+
 export const CharacterProfileSchema = z
   .object({
     schema: z.literal("character-profile/1"),
@@ -123,6 +166,17 @@ export const CharacterProfileSchema = z
      * signature props.
      */
     anchors: z.record(AnchoredValueSchema),
+    /**
+     * The casting: which voice reads this character, in every language
+     * the film ships. Decided WITH the face, not after it — a face and
+     * a timbre are one decision about one person.
+     *
+     * Optional, because a character with no lines (a horse, a silent
+     * extra) has no voice to cast. When present, both languages are
+     * required: a character cast for the Chinese cut and left uncast for
+     * the English cut changes voice between releases.
+     */
+    voice: VoiceCastSchema.optional(),
     variants: z.array(VariantSchema).default([]),
     references: z.array(ReferenceSchema).default([]),
   })
@@ -158,6 +212,21 @@ export const CharacterProfileSchema = z
   });
 
 export type CharacterProfile = z.infer<typeof CharacterProfileSchema>;
+
+/**
+ * The voice that reads a character in one language, or undefined when
+ * the character has no lines in that cut.
+ *
+ * The language key is the pipeline's own tag ("zh-CN" / "en-US"), so a
+ * caller passes the article's `language` straight through — no
+ * translation layer between the profile and the TTS call.
+ */
+export function voiceFor(
+  profile: CharacterProfile,
+  language: string,
+): VoiceSelection | undefined {
+  return profile.voice?.[language as keyof VoiceCast];
+}
 
 /**
  * The official reference for one art style, or undefined when the style

@@ -89,6 +89,20 @@ describe("splitSentences", () => {
   it("preserves mixed CJK + ASCII punctuation", () => {
     expect(splitSentences("Yes. 当然!")).toEqual(["Yes", "当然"]);
   });
+  it("never leaves a punctuation-only fragment — a provider asked to speak one answers with NO audio", () => {
+    // The closing quote after a question mark was its own fragment, and
+    // Edge answered it with an empty audio stream, failing the scene.
+    const parts = splitSentences(
+      "The clerk waits. Once Dodson is settled, he asks, \u201cWhat is it?\u201d",
+    );
+    expect(parts).toEqual([
+      "The clerk waits",
+      "Once Dodson is settled, he asks, \u201cWhat is it?\u201d",
+    ]);
+    for (const part of parts) {
+      expect(/[\p{L}\p{N}]/u.test(part)).toBe(true);
+    }
+  });
   it("returns single-element array when no split point exists", () => {
     expect(splitSentences("single sentence, no period here")).toEqual([
       "single sentence, no period here",

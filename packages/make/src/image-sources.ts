@@ -155,14 +155,27 @@ export async function resolveHistoricalSources(opts: {
       reusedPlan = true;
     } else {
       try {
-        plan = await planSceneSources(
-          {
-            title,
-            ...(setting !== undefined ? { setting } : {}),
-            scenes: searchable,
-          },
-          provider,
-        );
+        // A deadline for the WHOLE plan, retries included: the chat layer
+        // retries a transient failure four times and each attempt can burn
+        // its own request timeout — a plan that is merely slow must not
+        // hold the render hostage. A failed plan is a good outcome here:
+        // the film generates without historical pictures.
+        plan = await Promise.race([
+          planSceneSources(
+            {
+              title,
+              ...(setting !== undefined ? { setting } : {}),
+              scenes: searchable,
+            },
+            provider,
+          ),
+          new Promise<never>((_, reject) =>
+            setTimeout(
+              () => reject(new Error("image source plan timed out after 180s")),
+              180_000,
+            ),
+          ),
+        ]);
         writeSourcePlanCache(opts.projectRoot, cacheKey, plan);
       } catch (err) {
         // A failed plan is not a failed run — the feature switches itself off.

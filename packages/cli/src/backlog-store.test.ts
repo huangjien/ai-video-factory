@@ -14,11 +14,14 @@ import {
   canTransition,
   initBacklogStore,
   isStaleDrafting,
+  judgeableEntries,
   loadBacklogEntry,
   loadBacklogForJudging,
   loadBacklogStore,
   nextBacklogId,
+  recordProgress,
   saveBacklogStore,
+  topJudgeScored,
   type BacklogEntry,
 } from "./backlog-store.js";
 
@@ -208,4 +211,97 @@ it("matches completed projects by explicit link or exact title and leaves nearby
     ["unfinished", "idea", undefined],
     ["same-title", "idea", undefined],
   ]);
+});
+
+describe("recordProgress — stage receipts in the store", () => {
+  it("stamps the entry whose project matches, first completion wins", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(entry({ project: "demo-film" }));
+    saveBacklogStore(repoRoot, store);
+    expect(
+      recordProgress(
+        repoRoot,
+        "demo-film",
+        ["make-zh"],
+        "2026-12-06T08:00:00Z",
+      ),
+    ).toBe(true);
+    // A second receipt for the same stage must not move the timestamp —
+    // the first completion is the record.
+    expect(
+      recordProgress(
+        repoRoot,
+        "demo-film",
+        ["make-zh"],
+        "2026-12-07T08:00:00Z",
+      ),
+    ).toBe(false);
+    const stamped = loadBacklogEntry(repoRoot, "2026-11-18-demo");
+    expect(stamped?.progress?.["make-zh"]).toBe("2026-12-06T08:00:00Z");
+  });
+
+  it("stamps several stages in one call and leaves other entries alone", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(
+      entry({ id: "2026-11-18-other", project: "other-film" }),
+      entry({ project: "demo-film" }),
+    );
+    saveBacklogStore(repoRoot, store);
+    expect(
+      recordProgress(repoRoot, "demo-film", ["translate-en", "make-en"]),
+    ).toBe(true);
+    const other = loadBacklogEntry(repoRoot, "2026-11-18-other");
+    expect(other?.progress).toBeUndefined();
+    const stamped = loadBacklogEntry(repoRoot, "2026-11-18-demo");
+    expect(stamped?.progress?.["translate-en"]).toBeDefined();
+    expect(stamped?.progress?.["make-en"]).toBeDefined();
+  });
+
+  it("returns false when no entry carries the project", () => {
+    initBacklogStore(repoRoot);
+    expect(recordProgress(repoRoot, "not-in-the-store", ["make-zh"])).toBe(
+      false,
+    );
+  });
+});
+
+describe("judge scores live in the store", () => {
+  it("topJudgeScored picks the highest-scored open entry", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(
+      entry({
+        id: "2026-11-18-low",
+        judge: { score: 40, rank: 3, eligible: true, judged_at: "2026-12-01" },
+      }),
+      entry({
+        id: "2026-11-18-high",
+        judge: { score: 91, rank: 1, eligible: true, judged_at: "2026-12-01" },
+      }),
+      // A scored DROPPED entry never competes.
+      entry({
+        id: "2026-11-18-dropped",
+        status: "dropped",
+        judge: { score: 99, rank: 1, eligible: true, judged_at: "2026-12-01" },
+      }),
+    );
+    saveBacklogStore(repoRoot, store);
+    expect(topJudgeScored(loadBacklogStore(repoRoot))?.id).toBe(
+      "2026-11-18-high",
+    );
+  });
+
+  it("judgeableEntries leaves out entries a judge already scored", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(
+      entry({
+        id: "2026-11-18-scored",
+        judge: { score: 91, rank: 1, eligible: true, judged_at: "2026-12-01" },
+      }),
+      entry({ id: "2026-11-18-fresh" }),
+      entry({ id: "2026-11-18-draft", status: "drafted" }),
+    );
+    expect(judgeableEntries(store).map((e) => e.id)).toEqual([
+      "2026-11-18-fresh",
+    ]);
+  });
 });

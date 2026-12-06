@@ -103,6 +103,15 @@ export async function planSceneVideos(
     fallback: null,
     schema: PlanSchema,
     schemaLabel: "Video source plan schema",
+    // The plan is OPTIONAL — the feature switches itself off when it
+    // fails — so it must fail fast: the shared 40-minute LLM timeout
+    // would turn one unanswered request into a 40-minute stall in the
+    // middle of a render.
+    // No hidden reasoning: the answer is a small JSON object, and
+    // MiniMax-M3 spends its reasoning tokens BEFORE it writes anything
+    // (the judge measured the same trade-off). With reasoning on, the
+    // plan ran past five minutes; with it off it answers in seconds.
+    request: { timeoutMs: 180_000, thinking: "disabled" },
     toError: (message, providerName, cause) =>
       new VideoSourcePlanError(message, providerName, cause),
   });

@@ -14,6 +14,9 @@ import {
 } from "@video/draft";
 import { resolveProjectDir } from "./project-path.js";
 import { MARK_OK, brandBannerLine } from "./ui.js";
+import { findRepoRoot } from "./learn-command.js";
+import { recordProgress } from "./backlog-store.js";
+import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { formatRunId, writeRun } from "@video/workflow";
 import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -98,9 +101,7 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
   // ignores `thinking: "disabled"` shows up here first.
   const onProgress = (event: TranslateProgress): void => {
     if (event.phase === "start") {
-      console.log(
-        `  ▷ [${event.call}] ${STAGE_LABEL[event.stage]} …`,
-      );
+      console.log(`  ▷ [${event.call}] ${STAGE_LABEL[event.stage]} …`);
       return;
     }
     const secs = ((event.elapsedMs ?? 0) / 1000).toFixed(1);
@@ -158,6 +159,17 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
         ` && video make ${opts.project} --lang ${opts.lang}` +
         (captions ? "  (captions_source: caption auto-set)" : ""),
     );
+    // The store is the source of truth for `backlog status` — record the
+    // translation and push it to Cloudflare (best-effort: an entry made
+    // outside the backlog has nothing to stamp).
+    const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+    if (
+      recordProgress(repoRoot, path.basename(projectRoot), [
+        `translate-${opts.lang === "zh-CN" ? "zh" : "en"}`,
+      ])
+    ) {
+      syncBacklogQuietly(repoRoot);
+    }
     return 0;
   } catch (err) {
     if (err instanceof TranslateArticleError) {

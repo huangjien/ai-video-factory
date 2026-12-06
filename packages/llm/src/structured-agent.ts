@@ -101,6 +101,13 @@ export interface StructuredCallOptions<T> {
     temperature?: number;
     response_format?: { type: "json_object" | "text" };
     thinking?: "enabled" | "disabled";
+    /**
+     * Per-request timeout in milliseconds. The shared default is 40
+     * minutes (a full `video draft` needs it), which is far too long for
+     * a small optional call: a request that never answers would stall
+     * the caller for that whole time instead of failing over.
+     */
+    timeoutMs?: number;
   };
 }
 
@@ -154,6 +161,9 @@ export async function callStructured<T>(
       ...(opts.request?.thinking !== undefined
         ? { thinking: opts.request.thinking }
         : {}),
+      ...(opts.request?.timeoutMs !== undefined
+        ? { timeoutMs: opts.request.timeoutMs }
+        : {}),
     });
     made = attempt + 1;
     providerName = out.provider;
@@ -205,6 +215,13 @@ export async function callStructuredAgent<T>(opts: {
     model?: string;
     temperature?: number;
     response_format?: { type: "json_object" | "text" };
+    /**
+     * Per-request timeout in milliseconds — see the same field on
+     * `callStructuredAgent`.
+     */
+    timeoutMs?: number;
+    /** Reasoning on or off — see the same field on `callStructuredAgent`. */
+    thinking?: "enabled" | "disabled";
   };
 }): Promise<StructuredAgentResult<T>> {
   const r = await callStructured<T>({

@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: roads_bolivar
+name: 玻利瓦尔（Bolivar）
+identity:
+  era_region: 1880 年代美国西南部亚利桑那 Territory
+  role: 多德森的马（无台词，故不定音色）；故事的转折点——「玻利瓦尔驮不动两个人」
+anchors:
+  face_shape:
+    value: 长脸，眼睛大而黑，鼻梁有一道浅白斑；头部略小，颈短而厚
+    basis: inferred
+    note: 原文只写「Old Bolivar's mighty nigh played out」与「a sorrel」，不记花色细节；白鼻梁斑为本片辨识设定。
+  silhouette:
+    value: 中等身量的栗色马，肩胛略突出，肋骨在跑动时看得见；不肥，肌肉结实
+    basis: sourced
+    source: 原文「Bolivar's mighty nigh played out」「Old Bolivar」——老、疲惫，是这匹马唯一的剧情属性
+  hair:
+    value: 深栗色短毛，鬃与尾近黑，鬃毛剪短贴在颈侧
+    basis: inferred
+    note: 原文不记毛色深浅。
+  costume:
+    value: 磨旧的深棕皮鞍，鞍垫是褪成土黄的粗羊毛；缰绳磨得发白，断头处歪斜地缝过两针
+    basis: sourced
+    source: 改编稿 scene_27「缰绳上两针歪斜的旧缝线」、scene_34「鞍尾在画面中央只留一小截空皮面」
+variants: []
+references:
+  - style: flat-vector
+    version: v1
+    status: approved
+    file: refs/flat-vector/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-06T08:06:10.585Z

@@ -23,6 +23,7 @@ import { addJudgeCommand } from "./backlog-judge-panel.js";
 import { writeBacklogHtml } from "./backlog-html.js";
 import { addAutoCommand } from "./backlog-auto.js";
 import { addStatusCommand } from "./backlog-status.js";
+import { registerBacklogSync } from "./backlog-cloud.js";
 
 /**
  * `video backlog` — the idea store (design:
@@ -399,4 +400,5 @@ export function registerBacklog(program: Command): void {
   addJudgeCommand(backlog);
   addAutoCommand(backlog);
   addStatusCommand(backlog);
+  registerBacklogSync(backlog);
 }

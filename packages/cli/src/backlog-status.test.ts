@@ -90,6 +90,53 @@ describe("runBacklogStatus", () => {
     expect(out.join("\n")).toMatch(/RUNNING \(pid/);
   });
 
+  it("reads the stage checklist from the store's progress receipts first", async () => {
+    // Records-first (2026-12-06): the receipts decide, and a recorded
+    // stage stays done even when the artifact later vanishes from disk.
+    seed({
+      status: "drafted",
+      project: "demo-film",
+      progress: {
+        "make-zh": "2026-11-19T08:00:00Z",
+        "translate-en": "2026-11-19T09:00:00Z",
+        "make-en": "2026-11-19T10:00:00Z",
+        "publish-zh": "2026-11-19T11:00:00Z",
+      },
+    });
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).toMatch(/make-zh ✓/);
+    expect(text).toMatch(/translate-en ✓/);
+    expect(text).toMatch(/make-en ✓/);
+    expect(text).toMatch(/publish-zh ✓/);
+    expect(text).toMatch(/publish-en ✗/);
+  });
+
+  it("does not probe a deleted project directory — the record stands", async () => {
+    seed({ status: "drafted", project: " vanished-film ".trim() });
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).toMatch(/draft-zh ✓/);
+    expect(text).toMatch(/make-zh ✗/);
+    // No "video make" advice for a project that cannot run — the record
+    // is the truth, and the next step names the recovery.
+    expect(text).not.toMatch(/→ continue: video make/);
+    expect(text).toMatch(/以 backlog 记录为准/);
+    expect(text).toMatch(/video draft --from-backlog 2026-11-19-top/);
+  });
+
   it("derives the stage checklist and continue command for a half-produced idea", async () => {
     const drafted = seed({
       status: "drafted",

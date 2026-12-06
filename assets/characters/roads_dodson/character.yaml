@@ -1,0 +1,64 @@
+schema: character-profile/1
+id: roads_dodson
+name: 多德森（Shark Dodson）
+identity:
+  era_region: 1880 年代美国西南部亚利桑那 Territory；梦中醒后又在 1900 年代纽约华尔街
+  role: 劫车三人组的头目；梦中与醒后同一人（经纪人行 Dodson & Decker 的多德森）
+anchors:
+  face_shape:
+    value: 长而瘦削的脸，颧骨高耸，眼窝深，眼神冷硬；鼻梁高挺，唇线薄，下颌留短须
+    basis: inferred
+    note: 原文只写「表情在一瞬间变得冷硬凶残」，不记五官；面相为本片造型设定。欧裔白人面孔特征明写，避免图像模型默认成东亚面孔。
+  silhouette:
+    value: 中等身高，肩背宽而腰窄，站姿稳、动作干脆
+    basis: inferred
+    note: 原文「leader of the attacking force」；具体体态为本片设定。
+  hair:
+    value: 深棕色短发向后梳，鬓角修短
+    basis: inferred
+    note: 原文未记发式。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Stubborn_Friend
+    provider: minimax
+    note: 桀骜固执的成年男声——冷硬、不可商量，正对得上原文「cold ferocity mingled with inexorable cupidity」
+  en-US:
+    voice_id: en-US-EricNeural
+    provider: edge
+    note: rational、低沉的成年男声；英文版旁白同为 Edge，语种内只有一家后端
+variants:
+  - id: roads_dodson__canyon
+    label: 峡谷劫匪
+    period: 1880 年代亚利桑那
+    anchors:
+      costume:
+        value: 深色粗呢宽檐毡帽（深帽，帽檐压低）、灰白衬衫扣到顶、深灰马甲、粗布长裤、厚底旧皮靴
+        basis: sourced
+        source: 改编稿 scene_2「深帽底下是多德森，浅帽底下是鲍勃·蒂德尔」——深帽/浅帽是本片区分两人的首要视觉锚点
+      props:
+        value: 腰侧别着的 .45 左轮手枪
+        basis: sourced
+        source: 原文「Shark Dodson's .45 held upon him without a waver」
+  - id: roads_dodson__wall_street
+    label: 华尔街经纪人
+    period: 1900 年代纽约
+    anchors:
+      costume:
+        value: 深炭色三件套西装、白硬领、立领领带，深灰马甲，笔挺黑长裤，擦亮的黑皮鞋
+        basis: inferred
+        note: 改编稿 scene_38「深色便装替代了粗布骑装」；具体剪裁为本片设定。
+      props:
+        value: 手里摊开的行情单据，纸面无字
+        basis: inferred
+        note: 改编稿 scene_44/46 的递纸动作；无可读文字。
+references:
+  - style: flat-vector
+    version: v1
+    status: approved
+    file: refs/flat-vector/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-06T08:06:08.634Z
+  - style: flat-vector
+    version: v2
+    status: superseded
+    file: refs/flat-vector/v2.jpg

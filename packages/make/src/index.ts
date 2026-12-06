@@ -24,6 +24,7 @@ import {
   characterRootFor,
   IMAGE_PROMPT_REVISION,
   type ParsedArticle,
+  type SceneIdentity,
 } from "@video/draft";
 import {
   MiniMaxProvider,
@@ -1090,6 +1091,51 @@ export async function generateWithChain(
   );
 }
 
+/** MiniMax's image API caps the prompt at 1500 characters (see
+ *  packages/media-generators/src/minimax-image.ts). The budget here is
+ *  that ceiling minus a margin, and it bounds the CAST block only — the
+ *  brief the expander wrote is the scene's own text. */
+export const IMAGE_PROMPT_BUDGET = 1450;
+
+/**
+ * The cast block: which reference image is which person.
+ *
+ * The expander already wrote the anchors into the brief, and
+ * `image-prompt.ts` is explicit that anchors must not be duplicated — so
+ * this block carries only what nothing else carries: the binding from
+ * reference image N to a role, and the rule that a role is one person.
+ *
+ * A clipped anchor digest follows as a redundancy net (the expander is
+ * a model and may paraphrase), but only while it fits the budget: a
+ * three-character scene would otherwise overflow MiniMax's 1500-char
+ * cap and lose the cheapest provider in the chain.
+ */
+export function buildCastBlock(
+  identities: readonly SceneIdentity[],
+  budget: number,
+): string {
+  const heads = identities.map(
+    (identity, index) =>
+      `Reference image ${index + 1} is ${identity.name} (${identity.id}). Use only that person's likeness and proportions. Draw one person per role in the scene, never the turnaround layout.`,
+  );
+  let block = heads.join("\n");
+  const used = block.length + 1;
+  let left = budget - used;
+  if (left <= 0) return block;
+  for (const [index, identity] of identities.entries()) {
+    if (left <= 0) break;
+    const digest = identity.anchorLines
+      .filter((line) => /^(face_shape|silhouette):/.test(line))
+      .slice(0, 2)
+      .map((line) => (line.length > 60 ? `${line.slice(0, 60)}…` : line))
+      .join("; ");
+    if (digest === "" || digest.length + 1 > left) continue;
+    block = block.replace(heads[index]!, `${heads[index]!} ${digest}`);
+    left -= digest.length + 1;
+  }
+  return block;
+}
+
 export async function generateSceneVisuals(
   projectRoot: string,
   article: ParsedArticle,
@@ -1490,14 +1536,15 @@ export async function generateSceneVisuals(
     }
 
     if (cast !== null) {
+      // MiniMax's image API caps the prompt at 1500 characters, and a
+      // scene with three characters overflows it when the full anchors are
+      // repeated here — the expander already wrote them into the brief
+      // (and image-prompt.ts is explicit that anchors must not be
+      // duplicated). So this block carries what only it can carry: WHICH
+      // reference image is which person. The anchor digest is a short
+      // redundancy net, added only while it fits the budget.
       promptForImage +=
-        "\n" +
-        cast.identities
-          .map(
-            (identity, index) =>
-              `Reference image ${index + 1} is ${identity.name} (${identity.id}). Use only that person's likeness and proportions. Draw one person per role in the scene, never the turnaround layout. ${identity.anchorLines.join("; ")}`,
-          )
-          .join("\n");
+        "\n" + buildCastBlock(cast.identities, IMAGE_PROMPT_BUDGET - promptForImage.length);
     }
     // `direct` mode: the borrowed picture IS the frame. No image model, no
     // spend — the archive's own picture becomes the scene.
@@ -2264,9 +2311,16 @@ function ttsPoolWidth(providerName: string): number {
 
 /** MiniMax reports a rate limit as HTTP 429, or inside a 200 as
  *  `base_resp.status_code` 1002 (minimax-tts.ts surfaces both as the
- *  error's `status`). Nothing else about a TTS call is worth retrying. */
-function ttsCallWasRateLimited(err: unknown): boolean {
-  return err instanceof TTSError && (err.status === 429 || err.status === 1002);
+ *  error's `status`). Edge answers a throttled request with an EMPTY
+ *  audio stream instead of a status — "No audio was received" — which
+ *  is the same transient condition under another name: the text
+ *  synthesizes fine a second later (measured: three scenes that failed
+ *  in the pool synthesized without error when sent one at a time).
+ *  Nothing else about a TTS call is worth retrying. */
+export function ttsCallWasRateLimited(err: unknown): boolean {
+  if (!(err instanceof TTSError)) return false;
+  if (err.status === 429 || err.status === 1002) return true;
+  return /No audio was received/i.test(err.message);
 }
 
 /** Sidecar shape for the TTS cache (`scene_N.wav.json`). */
@@ -2653,25 +2707,64 @@ export { generateSceneClips, type SceneClipsOptions } from "./clip-beats.js";
 function voiceCastChat(provider: Provider): VoiceCastChat {
   // No hidden reasoning: the answer is a small JSON object, and thinking
   // only adds minutes (the judge measured the same trade-off).
+  //
+  // And it retries: the provider's API answers a valid request with a
+  // transient 400 now and then ("invalid params, missing required
+  // parameter"), and the analysis catches every error — so one flaky
+  // answer silently demoted the whole film to a single narrator, with
+  // the characters' own voices never heard.
   return async (messages) =>
     stripReasoning(
-      (await provider.chat({ messages, temperature: 0, thinking: "disabled" }))
-        .content,
+      (
+        await withRetry(() =>
+          provider.chat({
+            messages,
+            temperature: 0,
+            thinking: "disabled",
+            // A bounded request: the shared LLM timeout is 40 minutes
+            // (a full draft needs it), which would turn one unanswered
+            // request into a 40-minute stall in the middle of a render.
+            timeoutMs: 120_000,
+          }),
+        )
+      ).content,
     );
 }
 
+/** Edge-style rate string ("-6%", "+4%") → MiniMax speed multiplier
+ *  (0.94, 1.04). Absent or "+0%" → undefined (the provider's default 1). */
+function rateToSpeed(rate: string | undefined): number | undefined {
+  if (rate === undefined || rate === "+0%") return undefined;
+  const m = /^([+-]\d+)%$/.exec(rate);
+  if (m === null) return undefined;
+  return Math.min(2, Math.max(0.5, 1 + Number(m[1]) / 100));
+}
+
 /** One segment → one MP3 on disk. The narrator keeps its own provider;
- *  every character goes through Edge at the cast's speaking rate. */
+ *  a cast segment reads through the provider its character's profile
+ *  declares — MiniMax for the zh voices the bible casts, Edge otherwise
+ *  — so a bible casting reaches the dub rather than being silently
+ *  re-routed. */
 function voiceCastSynthesizer(
   narrator: TTSProvider,
   language: string,
   dir: string,
 ): SynthesizeSegment {
   const edge = new Map<string, TTSProvider>();
+  const minimax = new Map<string, TTSProvider>();
   let n = 0;
   return async (segment, voice) => {
     let provider: TTSProvider = narrator;
-    if (voice.rate !== undefined) {
+    if (voice.provider === "minimax") {
+      // MiniMax has no rate knob — it takes a speed multiplier, so the
+      // Edge-style rate string maps onto it here ("-6%" → 0.94).
+      const speed = rateToSpeed(voice.rate);
+      const key = String(speed ?? "");
+      provider =
+        minimax.get(key) ??
+        new MinimaxTTSProvider(speed === undefined ? {} : { speed });
+      minimax.set(key, provider);
+    } else if (voice.rate !== undefined) {
       provider =
         edge.get(voice.rate) ?? new EdgeTTSProvider({ rate: voice.rate });
       edge.set(voice.rate, provider);

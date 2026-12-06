@@ -1,0 +1,151 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import type { Command } from "commander";
+import { backlogPath } from "./backlog-store.js";
+import { findRepoRoot } from "./learn-command.js";
+
+/**
+ * `backlog.yaml` → the Cloudflare data API (the same service
+ * `pnpm data:sync` fills with projects/ and assets/). The store is the
+ * source of truth for `backlog status` and the judge, so every pipeline
+ * operation that mutates it pushes the file up right after — the remote
+ * copy is the disaster-recovery record, not a derived view.
+ *
+ * Endpoint/token: `DATA_API_URL` (default
+ * https://data.huangjien.com/api/v1/) and `DATA_API_TOKEN` (write scope —
+ * the same credential `pnpm data:sync` uses). No token → the sync is
+ * skipped, never a failure: an offline run must still be able to record.
+ */
+
+export interface CloudSyncResult {
+  status: "synced" | "unchanged" | "skipped" | "failed";
+  detail: string;
+}
+
+const DEFAULT_ENDPOINT = "https://data.huangjien.com/api/v1/";
+const REMOTE_PATH = "assets/backlog.yaml";
+const TIMEOUT_MS = 30_000;
+
+function sha256(bytes: Uint8Array): string {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+/** Push backlog.yaml to the data API when its content differs from the
+ *  remote copy. Never throws — every outcome is a result, so callers can
+ *  record first and sync second without a network failure eating the
+ *  record. */
+export async function syncBacklogToCloudflare(
+  repoRoot: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<CloudSyncResult> {
+  const token = (process.env["DATA_API_TOKEN"] ?? "").trim();
+  if (token === "") {
+    return { status: "skipped", detail: "DATA_API_TOKEN not set" };
+  }
+  const endpoint = new URL(process.env["DATA_API_URL"] ?? DEFAULT_ENDPOINT);
+  if (!endpoint.pathname.endsWith("/")) endpoint.pathname += "/";
+  const bytes = new Uint8Array(readFileSync(backlogPath(repoRoot)));
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  const headers = { Authorization: `Bearer ${token}` };
+
+  let remoteSha: string | null = null;
+  try {
+    const res = await fetchImpl(new URL(REMOTE_PATH, endpoint), {
+      headers,
+      redirect: "error",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (res.status === 404) {
+      remoteSha = null;
+    } else if (res.ok) {
+      remoteSha = res.headers.get("X-Content-SHA256");
+      // Drain the body — the comparison is header-only.
+      await res.arrayBuffer();
+      if (remoteSha === digest) {
+        return {
+          status: "unchanged",
+          detail: `sha256 ${digest.slice(0, 12)}…`,
+        };
+      }
+    } else {
+      return {
+        status: "failed",
+        detail: `GET ${REMOTE_PATH}: HTTP ${res.status}`,
+      };
+    }
+  } catch (err) {
+    return {
+      status: "failed",
+      detail: `GET ${REMOTE_PATH}: ${(err as Error).message}`,
+    };
+  }
+
+  try {
+    const res = await fetchImpl(new URL(REMOTE_PATH, endpoint), {
+      method: "PUT",
+      headers: {
+        ...headers,
+        "Content-Type": "application/yaml",
+        "X-Content-SHA256": digest,
+      },
+      body: bytes,
+      redirect: "error",
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      return {
+        status: "failed",
+        detail: `PUT ${REMOTE_PATH}: HTTP ${res.status} ${(await res.text()).slice(0, 160)}`,
+      };
+    }
+    void remoteSha;
+    return {
+      status: "synced",
+      detail: remoteSha === null ? "created" : `sha256 ${digest.slice(0, 12)}…`,
+    };
+  } catch (err) {
+    return {
+      status: "failed",
+      detail: `PUT ${REMOTE_PATH}: ${(err as Error).message}`,
+    };
+  }
+}
+
+/** Fire-and-forget sync for pipeline call sites: a failed push is one
+ *  error line, never a failed operation — the record is already local.
+ *  Under vitest the push is skipped entirely: tests seed throwaway
+ *  stores, and a live token in the environment must never write one to
+ *  the production data API. */
+export function syncBacklogQuietly(repoRoot: string): void {
+  if (process.env["VITEST"] === "true") return;
+  void syncBacklogToCloudflare(repoRoot)
+    .then((result) => {
+      if (result.status === "failed") {
+        console.error(`  ! backlog → cloudflare failed: ${result.detail}`);
+      }
+    })
+    .catch(() => {});
+}
+
+/** File name the sync pushes, exported for tests. */
+export const CLOUD_BACKLOG_PATH = REMOTE_PATH;
+
+export function registerBacklogSync(backlog: Command): void {
+  backlog
+    .command("sync")
+    .description(
+      "push backlog.yaml to the Cloudflare data API (the store is the source of truth — status and the judge read it, not the projects/ tree)",
+    )
+    .option(
+      "--cwd <dir>",
+      "repo root (default: walk up to pnpm-workspace.yaml)",
+    )
+    .action(async (opts: { cwd?: string }) => {
+      const root = findRepoRoot(opts.cwd ?? process.cwd());
+      const result = await syncBacklogToCloudflare(root);
+      console.log(
+        `${result.status === "synced" ? "✓" : result.status === "failed" ? "✗" : "·"} backlog → cloudflare: ${result.status}${result.detail === "" ? "" : ` — ${result.detail}`}`,
+      );
+      process.exitCode = result.status === "failed" ? 1 : 0;
+    });
+}

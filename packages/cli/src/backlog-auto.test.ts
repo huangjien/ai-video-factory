@@ -505,6 +505,66 @@ describe("runBacklogAuto — the pipeline", () => {
     });
   });
 
+  it("picks the highest stored judge score without running the judge again", async () => {
+    // Records-first (2026-12-06): a scored entry is never re-computed —
+    // with every open idea scored, the judge is not called at all.
+    seed({
+      id: "2026-11-19-top-idea",
+      topic: "第一个点子",
+      status: "idea",
+      judge: {
+        score: 91,
+        rank: 1,
+        eligible: true,
+        judged_at: "2026-11-18T00:00:00Z",
+      },
+    });
+    seed({
+      id: "2026-11-19-second",
+      topic: "第二个点子",
+      status: "idea",
+      judge: {
+        score: 55,
+        rank: 2,
+        eligible: true,
+        judged_at: "2026-11-18T00:00:00Z",
+      },
+    });
+
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async () => 0,
+    });
+    expect(code).toBe(0);
+    expect(judgeMock).not.toHaveBeenCalled();
+    expect(draftMock.mock.calls[0]?.[0]).toMatchObject({
+      id: "2026-11-19-top-idea",
+    });
+  });
+
+  it("an ineligible top score refuses with a re-stock hint, not a judge run", async () => {
+    seed({
+      id: "2026-11-19-top-idea",
+      status: "idea",
+      judge: {
+        score: 91,
+        rank: 1,
+        eligible: false,
+        judged_at: "2026-11-18T00:00:00Z",
+      },
+    });
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async () => 0,
+    });
+    expect(code).toBe(0);
+    expect(judgeMock).not.toHaveBeenCalled();
+    expect(draftMock).not.toHaveBeenCalled();
+    expect(consoleOutput.join("\n")).toMatch(/judged a retell or duplicate/);
+  });
+
   it("a failed stage aborts, keeps the lock released, and leaves the idea approved-but-unstamped", async () => {
     makeMock.mockResolvedValueOnce(1); // make-zh fails
     const code = await runBacklogAuto(readyToFire());
@@ -766,6 +826,58 @@ describe("runBacklogAuto — the pipeline", () => {
     expect(consoleErrors.join("\n")).toMatch(
       /publish-yt-zh failed .* non-fatal/,
     );
+  });
+
+  it("records the publish links into the store after a successful publish", async () => {
+    // Links live on the entry (2026-12-06 operator mandate): after a lane
+    // uploads, its public URL is read from the receipt it wrote and
+    // stamped into backlog.yaml next to the publish receipt.
+    seed({
+      id: "2026-11-19-link-idea",
+      topic: "链接点子",
+      status: "idea",
+      project: "链接点子",
+    });
+    seedJudgeCache("2026-11-19-link-idea");
+    const zh = path.join(repoRoot, "projects", "链接点子");
+    const en = path.join(zh, "l10n", "en-US");
+    mkdirSync(path.join(zh, "bilibili"), { recursive: true });
+    writeFileSync(path.join(zh, "bilibili", "bvid.txt"), "BV1ZhLink\n");
+    mkdirSync(path.join(zh, "youtube"), { recursive: true });
+    writeFileSync(
+      path.join(zh, "youtube", "upload.json"),
+      JSON.stringify({
+        videoId: "ZhVid123",
+        watchUrl: "https://youtu.be/ZhVid123",
+        privacy: "private",
+      }),
+    );
+    mkdirSync(path.join(en, "bilibili"), { recursive: true });
+    writeFileSync(path.join(en, "bilibili", "bvid.txt"), "BV1EnLink\n");
+    mkdirSync(path.join(zh, "douyin"), { recursive: true });
+    writeFileSync(
+      path.join(zh, "douyin", "share_url.txt"),
+      "https://v.douyin.com/zh1\n",
+    );
+
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async () => 0,
+    });
+    expect(code).toBe(0);
+    const entry = loadBacklogStore(repoRoot).ideas.find(
+      (e) => e.id === "2026-11-19-link-idea",
+    );
+    expect(entry?.links).toMatchObject({
+      "bili-zh": "https://www.bilibili.com/video/BV1ZhLink",
+      "yt-zh": "https://youtu.be/ZhVid123",
+      "douyin-zh": "https://v.douyin.com/zh1",
+      "bili-en": "https://www.bilibili.com/video/BV1EnLink",
+    });
+    // The public lanes also stamp the publish receipts.
+    expect(entry?.progress?.["publish-zh"]).toBeDefined();
+    expect(entry?.progress?.["publish-en"]).toBeDefined();
   });
 
   it("runs the shorts derivative + uploads to YouTube Shorts + writes the TikTok lane", async () => {

@@ -267,7 +267,27 @@ export async function expandSceneBrief(
       ? resolveImageStyle(context.style)
       : DEFAULT_IMAGE_STYLE;
   const messages = buildScenePromptMessages(scene, context);
-  const res = await provider.chat({ messages, temperature: 0.4 });
+  // No hidden reasoning here — the facts are all in the prompt, and the
+  // answer is a 500-1000 character brief, not a plan. MiniMax-M3 spends
+  // its reasoning tokens before it writes anything: with thinking on,
+  // one expansion ran past four minutes; the judge's identical switch
+  // (packages/draft/src/article-review.ts) turned 161 s into 9.5 s with
+  // the same verdict. The DRAFT keeps its reasoning because it has to
+  // plan a scene budget — this one does not.
+  const res = await provider.chat({
+    messages,
+    temperature: 0.4,
+    thinking: "disabled",
+    // The brief is 500-1000 characters; the cap keeps a runaway answer
+    // from burning minutes of generation before the brief is sliced to
+    // its budget anyway.
+    maxTokens: 2_000,
+    // A bounded request: the shared LLM timeout is 40 minutes (a full
+    // draft needs it), and an unanswered expansion would stall the whole
+    // scene pool for that long. The caller falls back to the raw visual
+    // line when the expansion fails.
+    timeoutMs: 120_000,
+  });
   // The verbatim style contract rides along even if the LLM drifts —
   // the image model always sees it. Trim the brief so the ASSEMBLED prompt
   // fits the provider's ceiling: a long style suffix must not push the total

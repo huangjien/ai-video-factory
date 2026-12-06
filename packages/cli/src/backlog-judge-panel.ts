@@ -14,10 +14,14 @@ import {
 } from "@video/llm";
 import {
   completedProjects,
+  judgeableEntries,
   loadBacklogForJudging,
+  loadBacklogStore,
   noteWithoutOverlap,
+  saveBacklogStore,
   type BacklogStore,
 } from "./backlog-store.js";
+import { syncBacklogQuietly } from "./backlog-cloud.js";
 import {
   latestAnalyticsReport,
   makeJudgeCacheRecord,
@@ -326,10 +330,12 @@ export function rankPanel(
 
 /** Every input the prompt carries, hashed: a change in any of them is a
  *  cache miss. `produced` comes from the project folders, so finishing a
- *  film re-judges the backlog that might re-tell it. */
+ *  film re-judges the backlog that might re-tell it. Only JUDGEABLE
+ *  entries go in — an idea the judge already scored is never re-ranked
+ *  (2026-12-06 operator mandate), so a scored backlog judges to an empty
+ *  panel instead of paying for the same order twice. */
 export function panelInputs(repoRoot: string, store: BacklogStore) {
-  const open: Idea[] = store.ideas
-    .filter((entry) => entry.status === "idea" || entry.status === "proposed")
+  const open: Idea[] = judgeableEntries(store)
     .sort((a, b) => a.id.localeCompare(b.id))
     .map((entry) => ({
       id: entry.id,
@@ -440,6 +446,10 @@ export interface BacklogPanelOptions {
   cwd?: string;
   json?: boolean;
   background?: boolean;
+  /** Re-judge every open idea: stored judge scores are cleared first, so
+   *  the panel sees the whole backlog again (default: an entry with a
+   *  score is never re-judged). */
+  refresh?: boolean;
 }
 
 export async function runBacklogJudgePanel(
@@ -479,6 +489,26 @@ export async function runBacklogJudgePanel(
 
 async function judge(opts: BacklogPanelOptions): Promise<number> {
   const root = findRepoRoot(opts.cwd ?? process.cwd());
+  if (opts.refresh === true) {
+    // Re-judging starts from a clean slate: the stored scores are what
+    // kept these entries out of the panel, so they go first.
+    const store = loadBacklogStore(root);
+    let cleared = 0;
+    for (const entry of store.ideas) {
+      if (
+        (entry.status === "idea" || entry.status === "proposed") &&
+        entry.judge !== undefined
+      ) {
+        delete entry.judge;
+        cleared += 1;
+      }
+    }
+    if (cleared > 0) {
+      saveBacklogStore(root, store);
+      syncBacklogQuietly(root);
+      console.log(`  cleared ${cleared} stored judge score(s) — re-judging`);
+    }
+  }
   const { open, produced, messages, fingerprint } = panelInputs(
     root,
     loadBacklogForJudging(root),
@@ -563,6 +593,35 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
   ) {
     throw new Error("backlog changed while judging — rerun the judge");
   }
+  // The scores live in the store (2026-12-06 operator mandate): one
+  // verdict per judged entry, so the next run — and the auto-producer's
+  // pick — reads backlog.yaml instead of asking the editors again. Score
+  // 1–100 inverts the mean panel place within this run's population, so
+  // scores from different runs are comparable.
+  const scored = loadBacklogStore(root);
+  for (const row of ranking) {
+    const entry = scored.ideas.find((candidate) => candidate.id === row.id);
+    if (entry === undefined) continue;
+    const places = Object.values(row.panel?.panel ?? {});
+    const mean =
+      places.length > 0
+        ? places.reduce((sum, place) => sum + place, 0) / places.length
+        : row.rank;
+    entry.judge = {
+      score: Math.max(
+        1,
+        Math.min(
+          100,
+          Math.round((100 * (ranking.length + 1 - mean)) / ranking.length),
+        ),
+      ),
+      rank: row.rank,
+      eligible: row.eligible ?? true,
+      judged_at: created,
+    };
+  }
+  saveBacklogStore(root, scored);
+  syncBacklogQuietly(root);
   // Publish the snapshot only after every answering seat's reply is
   // validated.
   writeJudgeCache(
@@ -621,6 +680,10 @@ export function addJudgeCommand(backlog: Command): void {
       "rank the open ideas with a two-model panel and flag the ones that re-tell a finished film",
     )
     .option("--json", "machine-readable output (the full ranked object)")
+    .option(
+      "--refresh",
+      "re-judge every open idea: stored judge scores are cleared first (default: an entry with a score is never re-computed)",
+    )
     .option("--legacy", "use the previous single-model, analytics-based judge")
     .option(
       "--model <provider>",
@@ -633,6 +696,7 @@ export function addJudgeCommand(backlog: Command): void {
     .action(
       async (opts: {
         json?: boolean;
+        refresh?: boolean;
         legacy?: boolean;
         model?: string;
         cwd?: string;

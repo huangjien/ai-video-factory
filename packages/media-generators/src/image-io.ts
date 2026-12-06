@@ -76,23 +76,77 @@ export function detectImageExtension(bytes: Uint8Array): string {
   return "";
 }
 
+/** Read a JPEG's pixel dimensions from its SOF marker (walks segments
+ *  until SOS; null when there is no SOF before the scan data starts, or
+ *  the segment is truncated). Enough for the size cap in normalizeToJpeg —
+ *  no decode, no python start. */
+export function jpegDimensions(bytes: Uint8Array): {
+  width: number;
+  height: number;
+} | null {
+  let i = 2; // SOI
+  while (i + 1 < bytes.length) {
+    if (bytes[i] !== 0xff) {
+      i += 1;
+      continue;
+    }
+    const marker = bytes[i + 1]!;
+    // Standalone markers carry no length field; SOS starts the scan data.
+    if (
+      marker === 0xff ||
+      marker === 0x01 ||
+      (marker >= 0xd0 && marker <= 0xd7)
+    ) {
+      i += 2;
+      continue;
+    }
+    if (marker === 0xda) return null;
+    const len = ((bytes[i + 2] ?? 0) << 8) | (bytes[i + 3] ?? 0);
+    const isSof =
+      marker >= 0xc0 &&
+      marker <= 0xcf &&
+      marker !== 0xc4 && // DHT
+      marker !== 0xc8 && // JPG
+      marker !== 0xcc; // DAC
+    if (isSof) {
+      if (i + 9 > bytes.length) return null;
+      return {
+        height: ((bytes[i + 5] ?? 0) << 8) | (bytes[i + 6] ?? 0),
+        width: ((bytes[i + 7] ?? 0) << 8) | (bytes[i + 8] ?? 0),
+      };
+    }
+    if (len < 2) return null;
+    i += 2 + len;
+  }
+  return null;
+}
+
 /**
  * Convert bytes to a scene-sized JPEG. Null when the bytes are not a
  * picture, or when Pillow is unavailable — the caller then falls back to
  * plain generation.
  *
- * JPEG in, JPEG out: the bytes are returned untouched. The archive
- * thumbnails are already JPEG, and re-encoding them costs a python start
- * for nothing.
+ * JPEG in, JPEG out — but only when the picture already fits the frame.
+ * The archives also hand out FULL-RESOLUTION files, and an oversized frame
+ * breaks the render: the Remotion page load for that scene died on the
+ * decode (2026-12-06, a 2982×4676 portrait made `make` fail at exactly
+ * that scene, twice). So a JPEG larger than `maxEdge` goes through the
+ * converter like any other format; one within the cap is passed through
+ * untouched, since re-encoding a thumbnail costs a python start for
+ * nothing.
  */
 export async function normalizeToJpeg(
   bytes: Uint8Array,
   opts: NormalizeOptions = {},
 ): Promise<NormalizedImage | null> {
+  const maxEdge = opts.maxEdge ?? 1920;
   const ext = detectImageExtension(bytes);
   if (ext === "") return null;
   if (ext === ".jpg") {
-    return { bytes, contentType: "image/jpeg" };
+    const dims = jpegDimensions(bytes);
+    if (dims === null || Math.max(dims.width, dims.height) <= maxEdge) {
+      return { bytes, contentType: "image/jpeg" };
+    }
   }
   const workDir = await mkdtemp(path.join(tmpdir(), "normalize-image-"));
   const src = path.join(workDir, `in${ext}`);

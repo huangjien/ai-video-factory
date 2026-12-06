@@ -154,7 +154,16 @@ export async function expandSceneClipPrompt(
     ...opts,
     durationSec: seconds,
   });
-  const res = await provider.chat({ messages, temperature: 0.4 });
+  const res = await provider.chat({
+    messages,
+    temperature: 0.4,
+    // Same switch as the image brief (packages/draft/src/image-prompt.ts):
+    // the motion brief is written from given facts, it is not a plan the
+    // model has to think out. MiniMax-M3 reasons before it writes, and
+    // that reasoning is minutes per call that nobody reads.
+    thinking: "disabled",
+    maxTokens: 2_000,
+  });
   const prompt = extractBrief(res.content).slice(0, MAX_CLIP_PROMPT_CHARS);
   if (prompt.trim() === "") {
     // Same contract as the image brief: a truncated reasoning reply leaves

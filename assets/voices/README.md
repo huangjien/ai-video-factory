@@ -61,10 +61,16 @@ TTS 调用见 `packages/tts/src/minimax-tts.ts`：`voice` 即 `voice_setting.voi
 
 ## 配音选角记录
 
+从 2026-12-06 起，选角（音色）的权威记录在[角色圣经](../characters/README.md)的 `character.yaml` `voice` 段——形象与音色同档同定。本表保留为按片检索的索引。
+
 | 片 | 角色 | voice_id | 理由 |
 | --- | --- | --- | --- |
 | 《毛大福》(2026-12) | 旁白（11 场） | `Chinese (Mandarin)_Radio_Host` | 志怪说书感，替换默认的新闻腔 Male_Announcer |
 | 《毛大福》(2026-12) | 毛大福（scene_9 公堂自白） | `Chinese (Mandarin)_Sincere_Adult` | 老实人陈说；与说书旁白声部区分明显 |
+| 《我们选择的道路》(2026-12) | 多德森 roads_dodson | zh `Chinese (Mandarin)_Stubborn_Friend` / en `en-US-EricNeural` | 桀骜固执＝「cold ferocity」；en Rational＝冷算的经纪人 |
+| 《我们选择的道路》(2026-12) | 鲍勃·蒂德尔 roads_tidball | zh `Chinese (Mandarin)_Unrestrained_Young_Man` / en `en-US-RogerNeural` | 洒脱话多的西部搭档；en Lively＝「sanguine Bob」 |
+| 《我们选择的道路》(2026-12) | 职员 roads_peabody | zh `Chinese (Mandarin)_Straightforward_Boy` / en `en-US-AndrewNeural` | 年轻拘谨、报行情条理清楚；en Warm/Honest＝诚实带迟疑 |
+| 《我们选择的道路》(2026-12) | 旁白（中/英） | zh 沿用 `Chinese (Mandarin)_Male_Announcer` / en 沿用 `en-US-ChristopherNeural` | 不变；旁白不属于角色档案 |
 
 ## 分角色配音的做法
 

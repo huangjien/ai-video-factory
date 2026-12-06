@@ -10,7 +10,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "data:sync": "node ../website/services/data-api/sync.mjs .",
+    "assets:wiki": "node scripts/assets-wiki.mjs",
+    "data:sync": "node scripts/assets-wiki.mjs",
     "data:restore": "node ../website/services/data-api/restore.mjs .",
     "build": "tsc -b",
     "lint": "eslint .",

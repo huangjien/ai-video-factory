@@ -11,6 +11,9 @@ import {
 } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
+import { findRepoRoot } from "./learn-command.js";
+import { recordProgress } from "./backlog-store.js";
+import { syncBacklogQuietly } from "./backlog-cloud.js";
 import {
   MARK_FAIL,
   MARK_OK,
@@ -130,6 +133,21 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     }
   }
   console.log(`\n${command}: done`);
+  // The store is the source of truth for `backlog status`: a successful
+  // make is recorded immediately and pushed to Cloudflare, so a deleted
+  // projects/ dir cannot un-know a finished film. Recording is best-effort
+  // — a film made outside the backlog has no entry to stamp, and a
+  // --dry-run executed nothing to record.
+  if (opts.dryRun !== true) {
+    const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+    if (
+      recordProgress(repoRoot, path.basename(resolvedProject.root), [
+        `make-${opts.lang === "en-US" ? "en" : "zh"}`,
+      ])
+    ) {
+      syncBacklogQuietly(repoRoot);
+    }
+  }
   return 0;
 }
 
@@ -145,7 +163,11 @@ export function registerMake(program: Command): void {
     .option("--sfx-dir <dir>", "local SFX library directory")
     .option("--lang <lang>", "render the translated variant from l10n/<lang>")
     .action(async (project: string, opts: Omit<MakeOptions, "project">) => {
-      process.exitCode = await runMakeCli({ ...opts, project, requireFootage: true });
+      process.exitCode = await runMakeCli({
+        ...opts,
+        project,
+        requireFootage: true,
+      });
     });
 
   program
@@ -229,7 +251,9 @@ export function registerMake(program: Command): void {
 
 /** Parse `--voice-cast`. An unknown value is ignored with a warning — the
  *  stage keeps its default rather than failing a render over a typo. */
-function parseVoiceCastMode(value: string | undefined): "auto" | "on" | "off" | undefined {
+function parseVoiceCastMode(
+  value: string | undefined,
+): "auto" | "on" | "off" | undefined {
   if (value === undefined) return undefined;
   if (value === "auto" || value === "on" || value === "off") return value;
   console.warn(`warning: unknown --voice-cast "${value}" — using auto`);

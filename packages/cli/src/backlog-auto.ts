@@ -34,10 +34,14 @@ import {
   isStaleDrafting,
   loadBacklogForJudging,
   loadBacklogStore,
+  recordLinks,
+  recordProgress,
   saveBacklogStore,
+  topJudgeScored,
   type BacklogEntry,
   type BacklogStore,
 } from "./backlog-store.js";
+import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { runDraftFromBacklog } from "./backlog-draft.js";
 import { runMakeCli } from "./make-command.js";
 import { runTranslate } from "./translate-command.js";
@@ -330,15 +334,34 @@ export function oldestOpenId(store: BacklogStore): string | undefined {
     .sort((a, b) => a.id.localeCompare(b.id))[0]?.id;
 }
 
-/** Reuse a complete panel ranking only while its inputs match. */
+/** Reuse a complete panel ranking only while its inputs match. Since the
+ *  2026-12-06 records-first mandate, an idea the judge already scored is
+ *  never re-computed: the pick is the highest stored score among open
+ *  entries, and the panel only runs when unjudged ideas remain (it ranks
+ *  those, stamps their scores into the store, and the same top-score
+ *  read then covers the whole backlog). */
 async function pickTopOpenId(
   repoRoot: string,
 ): Promise<{ id?: string; message: string; unranked?: boolean }> {
-  const store = loadBacklogForJudging(repoRoot);
   removeLegacyJudgeCaches(repoRoot);
+  let store = loadBacklogForJudging(repoRoot);
   if (expectedJudgeIds(store).length === 0) {
+    const top = topJudgeScored(store);
+    if (top === undefined || top.judge === undefined) {
+      return {
+        message:
+          "no open entries — the backlog needs new ideas (harvest or add)",
+      };
+    }
+    if (top.judge.eligible === false) {
+      return {
+        message:
+          "every scored idea was judged a retell or duplicate — the backlog needs new ideas (harvest or add)",
+      };
+    }
     return {
-      message: "no open entries — the backlog needs new ideas (harvest or add)",
+      id: top.id,
+      message: `judge score ${top.judge.score}/100 (rank ${top.judge.rank}, judged ${top.judge.judged_at.slice(0, 10)})`,
     };
   }
   let ranking = readPanelRanking(repoRoot, store);
@@ -379,7 +402,8 @@ async function pickTopOpenId(
         message: `unranked — no judge answered (${reason}), took the oldest open idea`,
       };
     }
-    ranking = readPanelRanking(repoRoot, loadBacklogForJudging(repoRoot));
+    store = loadBacklogForJudging(repoRoot);
+    ranking = readPanelRanking(repoRoot, store);
     if (ranking === null) {
       return {
         message:
@@ -387,16 +411,81 @@ async function pickTopOpenId(
       };
     }
   }
-  const top = topEligible(ranking);
-  return top === undefined
+  // The judge stamped scores for the entries it ranked; the pick reads
+  // the store so already-scored entries compete on the same 1–100 scale.
+  const top = topJudgeScored(store);
+  if (top !== undefined && top.judge !== undefined) {
+    if (top.judge.eligible === false) {
+      return {
+        message:
+          "judge scored every open idea a retell or duplicate — the backlog needs new ideas (harvest or add)",
+      };
+    }
+    return {
+      id: top.id,
+      message: `judge score ${top.judge.score}/100 (rank ${top.judge.rank})`,
+    };
+  }
+  // A judge that wrote only the ranking cache — an older snapshot, or a
+  // run that does not stamp the store — still decides: its top eligible
+  // row.
+  const ranked = topEligible(ranking);
+  return ranked === undefined
     ? { message: "panel judge found no eligible ideas" }
     : {
-        id: top.id,
-        message: `panel judge rank ${top.rank}${top.reason === "" ? "" : `, ${top.reason}`}`,
+        id: ranked.id,
+        message: `panel judge rank ${ranked.rank}${ranked.reason === "" ? "" : `, ${ranked.reason}`}`,
       };
 }
 
 // --- publishing ---------------------------------------------------------
+
+/** The public link a finished publish leaves behind, per lane — read
+ *  from the upload receipts the lanes write: bilibili's `bvid.txt`,
+ *  YouTube's `upload.json` (watchUrl), douyin's `share_url.txt` falling
+ *  back to `item_id.txt`. Null when the lane left no readable receipt. */
+export function publishLink(
+  repoRoot: string,
+  slug: string,
+  kind: PublishStepKind,
+): string | null {
+  const root = kind.endsWith("-en")
+    ? path.join(repoRoot, "projects", slug, "l10n", "en-US")
+    : path.join(repoRoot, "projects", slug);
+  try {
+    if (kind.startsWith("bili")) {
+      const bvid = readFileSync(
+        path.join(root, "bilibili", "bvid.txt"),
+        "utf8",
+      ).trim();
+      return bvid === "" ? null : `https://www.bilibili.com/video/${bvid}`;
+    }
+    if (kind.startsWith("yt")) {
+      const receipt = JSON.parse(
+        readFileSync(path.join(root, "youtube", "upload.json"), "utf8"),
+      ) as { watchUrl?: string; videoId?: string };
+      if (receipt.watchUrl !== undefined && receipt.watchUrl !== "") {
+        return receipt.watchUrl;
+      }
+      return receipt.videoId !== undefined
+        ? `https://youtu.be/${receipt.videoId}`
+        : null;
+    }
+    // douyin: the share URL when the lane recorded one, else the item id.
+    const sharePath = path.join(root, "douyin", "share_url.txt");
+    if (existsSync(sharePath)) {
+      const url = readFileSync(sharePath, "utf8").trim();
+      if (url !== "") return url;
+    }
+    const itemId = readFileSync(
+      path.join(root, "douyin", "item_id.txt"),
+      "utf8",
+    ).trim();
+    return itemId === "" ? null : `https://www.douyin.com/video/${itemId}`;
+  } catch {
+    return null;
+  }
+}
 
 export type PublishStepKind =
   "bili-zh" | "yt-zh" | "yt-en" | "bili-en" | "douyin-zh" | "douyin-en";
@@ -680,11 +769,17 @@ export async function runBacklogAuto(
     return refuse(pick.message);
   }
   /** The pick must be what the CURRENT backlog still yields: a judged
-   *  pick from a matching ranking, an unranked one from the store itself. */
-  const pickStillCurrent = (): boolean =>
-    pick.unranked === true
-      ? oldestOpenId(store) === pick.id
-      : topEligible(readPanelRanking(repoRoot, store))?.id === pick.id;
+   *  pick from a matching ranking, an unranked one from the store itself.
+   *  Ranked picks check the store's top judge score when the run stamped
+   *  one, and the ranking's top row otherwise. */
+  const pickStillCurrent = (): boolean => {
+    if (pick.unranked === true) return oldestOpenId(store) === pick.id;
+    const top = topJudgeScored(store);
+    if (top !== undefined && top.judge !== undefined) {
+      return top.id === pick.id;
+    }
+    return topEligible(readPanelRanking(repoRoot, store))?.id === pick.id;
+  };
   try {
     store = loadBacklogForJudging(repoRoot);
   } catch (err) {
@@ -872,6 +967,21 @@ export async function runBacklogAuto(
       console.error(
         `  ! publish-${kind} failed (exit ${code}) — non-fatal: the MP4s are produced, retry the upload by hand`,
       );
+    } else {
+      // Record the outcome in the store (then push to Cloudflare) so a
+      // deleted projects/ dir cannot un-know it: the public lane is what
+      // `backlog status` counts as published, and every lane's link is
+      // kept on the entry.
+      const stages: string[] = [];
+      if (kind === "bili-zh" || kind === "bili-en") {
+        stages.push(kind === "bili-zh" ? "publish-zh" : "publish-en");
+      }
+      let changed = stages.length > 0 && recordProgress(repoRoot, slug, stages);
+      const link = publishLink(repoRoot, slug, kind);
+      if (link !== null && recordLinks(repoRoot, slug, { [kind]: link })) {
+        changed = true;
+      }
+      if (changed) syncBacklogQuietly(repoRoot);
     }
   }
   if (publishFailures.length === 0) {

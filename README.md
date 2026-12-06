@@ -11,12 +11,12 @@ three minutes. [Landscape and vertical workflow](docs/USAGE.md#landscape-master-
 
 ## Published videos
 
-Watch *Why AI Maps Get Place Names Wrong* as a full-length explainer or a vertical Short.
+Watch _Why AI Maps Get Place Names Wrong_ as a full-length explainer or a vertical Short.
 
-| Language | Full video | Short |
-| --- | --- | --- |
-| 中文 | [YouTube](https://www.youtube.com/watch?v=dMElCa6FDU0) · [哔哩哔哩](https://www.bilibili.com/video/BV15VyQzhE3w) | [YouTube Shorts](https://www.youtube.com/shorts/mXvoS7YUvzs) |
-| English | [YouTube](https://www.youtube.com/watch?v=9MIqtJ7yjtk) · [Bilibili](https://www.bilibili.com/video/BV1VVyQzhEyG) | [YouTube Shorts](https://www.youtube.com/shorts/mdrRQ7GjlrQ) |
+| Language | Full video                                                                                                       | Short                                                        |
+| -------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 中文     | [YouTube](https://www.youtube.com/watch?v=dMElCa6FDU0) · [哔哩哔哩](https://www.bilibili.com/video/BV15VyQzhE3w) | [YouTube Shorts](https://www.youtube.com/shorts/mXvoS7YUvzs) |
+| English  | [YouTube](https://www.youtube.com/watch?v=9MIqtJ7yjtk) · [Bilibili](https://www.bilibili.com/video/BV1VVyQzhEyG) | [YouTube Shorts](https://www.youtube.com/shorts/mdrRQ7GjlrQ) |
 
 ## Principles
 
@@ -232,23 +232,31 @@ values fall back to `paper-light` (the v0.4.3 default) at render time and
 
 ### Sync to the website Data API
 
-Keep the `website` checkout next to this repository. From the AI Video Factory
-root, load a Data API token with write access into `DATA_API_TOKEN` and run:
+The [assets wiki](assets/wiki/index.md) tracks each file by path and SHA-256.
+After editing assets, run `pnpm assets:wiki` and commit the updated index with
+the files. CI checks the index against the checkout. Update the linked catalog
+notes when a change affects usage, licensing, or casting guidance.
+
+Load a Data API token with write access into `DATA_API_TOKEN` to sync:
 
 ```sh
-pnpm data:sync project the-last-leaf
+pnpm data:sync asset
 pnpm data:sync asset brand/icon.png
+pnpm data:sync project the-last-leaf
 ```
 
-Pass `project <id>` to sync a folder under `projects/`, or
-`asset <relative-path>` to sync a file or directory under `assets/`. Run
-`pnpm data:sync asset` to sync the entire assets directory.
+Full asset sync refreshes the local wiki, fetches the remote checksum list
+once (with pagination), and uploads only changed files. It publishes the
+wiki index after every listed asset matches. A targeted sync refreshes the
+local index and uploads only the selected file or directory. Local deletions
+disappear from the wiki on the next full sync, while the API retains the old
+remote objects. For low-frequency sync, schedule the full command once a day.
 
 The uploader defaults to `https://data.huangjien.com/api/v1/`. For a local
 Worker, set `DATA_API_URL=http://localhost:8789/api/v1/` and use a local write
-token. The website uploader skips unchanged files and excludes images,
-videos, and WAV, MP3, and FLAC files from project sync. It limits uploads to 25 MiB per file and retains
-remote files after local deletion. The website checkout's
+token. The API limits uploads to 25 MiB per file. Project sync requires the
+`website` checkout next to this repository and excludes images, videos, and
+WAV, MP3, and FLAC files. The website checkout's
 `services/data-api/README.md` covers token creation and local Worker setup.
 
 ### Restore on another computer

@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 
-import type { ParsedArticle } from "@video/draft";
+import { characterRootFor, loadCharacterById, type ParsedArticle } from "@video/draft";
 
 import {
   analyzeVoiceCast,
@@ -21,6 +21,7 @@ import {
   decideVoiceCast,
   rewriteReportedSpeech,
   segmentsFor,
+  type DeclaredVoice,
   type NarratorVoice,
   type VoiceCastChat,
   type VoiceCastDecision,
@@ -37,7 +38,11 @@ const PAUSE_SPEAKER_CHANGE_SEC = 0.22;
  *  provider and to Edge for the cast. */
 export type SynthesizeSegment = (
   segment: VoiceSegment,
-  voice: { voice: string; rate?: string | undefined },
+  voice: {
+    voice: string;
+    rate?: string | undefined;
+    provider?: string | undefined;
+  },
 ) => Promise<{ file: string; durationSec: number }>;
 
 export interface VoiceCastStageResult {
@@ -51,6 +56,50 @@ export interface VoiceCastStageResult {
 
 function singleDecision(narrator: NarratorVoice, reason: string): VoiceCastDecision {
   return { mode: "single", reason, narrator, cast: {}, dialogue: {}, roles: [] };
+}
+
+/** The film's `cast:` bindings, resolved against the workspace 角色圣经:
+ *  each role id, its narration-language name, and the timbre the
+ *  character's profile declares for this language — if any.
+ *
+ *  This is what makes "形象与音色一起定，写进角色档案" hold at render
+ *  time: the profile is where face and timbre were decided together, so
+ *  a film that binds through `cast:` reads its voices from there, and
+ *  the auto-assign list only fills the roles the bible left uncast.
+ *
+ *  No bindings, no bible, or a binding to a character the bible does not
+ *  know all degrade to an empty list — the film then casts from the
+ *  auto-assign list exactly as it would have. */
+export function declaredVoices(opts: {
+  article: ParsedArticle;
+  projectRoot: string;
+  language: string;
+}): DeclaredVoice[] {
+  const cast = opts.article.frontmatter.cast;
+  if (cast === undefined) return [];
+  const root = characterRootFor(opts.projectRoot);
+  if (root === null) return [];
+  const out: DeclaredVoice[] = [];
+  for (const [id, binding] of Object.entries(cast)) {
+    const profile = loadCharacterById(root, binding.asset);
+    const voice =
+      profile === undefined
+        ? undefined
+        : profile.voice?.[opts.language as "zh-CN" | "en-US"];
+    out.push({
+      id,
+      name: binding.name,
+      voice:
+        voice === undefined
+          ? undefined
+          : {
+              voice: voice.voice_id,
+              rate: voice.rate ?? "+0%",
+              provider: voice.provider,
+            },
+    });
+  }
+  return out;
 }
 
 async function ffmpeg(args: string[]): Promise<void> {
@@ -148,10 +197,25 @@ export async function runVoiceCast(opts: {
   }
 
   let article = opts.article;
+  const lines: string[] = [];
+  // The `cast:` frontmatter binds roles to 角色圣经 entries whose profiles
+  // carry the casting decided together with the face. Empty without
+  // bindings — the film then casts from the auto-assign list as before.
+  const declared = declaredVoices({
+    article: opts.article,
+    projectRoot: opts.projectRoot,
+    language: opts.language,
+  });
+  if (declared.length > 0) {
+    lines.push(
+      `voice-cast: bible cast — ${declared.map((d) => d.id).join(", ")}`,
+    );
+  }
   const analysis = await analyzeVoiceCast({
     scenes: scenesOf(article),
     language: opts.language,
     chat: opts.chat,
+    declared,
   });
   if (analysis === null) {
     return keep(singleDecision(opts.narrator, "no usable advice"), [
@@ -163,8 +227,8 @@ export async function runVoiceCast(opts: {
     analysis,
     language: opts.language,
     narrator: opts.narrator,
+    declared,
   });
-  const lines: string[] = [];
   let rewritten = false;
 
   // Reported speech is the only thing a quote-less script lacks. Rewrite
@@ -194,6 +258,7 @@ export async function runVoiceCast(opts: {
         },
         language: opts.language,
         narrator: opts.narrator,
+        declared,
       });
       rewritten = true;
       lines.push(

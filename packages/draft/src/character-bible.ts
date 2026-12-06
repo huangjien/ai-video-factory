@@ -177,6 +177,8 @@ export interface CandidateWrite {
  *
  * A fresh sheet is always a candidate: it becomes official only through
  * `approveCharacterReference`, after a human has checked the anchors.
+ * The extension follows the actual bytes — MiniMax sheets are JPEG,
+ * OpenAI sheets are PNG (young_woman_01's manga/v1 was already a PNG).
  */
 export function writeCandidateReference(
   root: string,
@@ -184,10 +186,12 @@ export function writeCandidateReference(
   style: string,
   version: string,
   bytes: Uint8Array,
+  contentType: "image/jpeg" | "image/png" = "image/jpeg",
 ): CandidateWrite {
   const file = characterFilePath(root, id);
   const profile = loadCharacterProfile(file);
-  const out = referenceFilePath(root, id, style, version);
+  const extension = contentType === "image/png" ? "png" : "jpg";
+  const out = path.join(root, id, "refs", style, `${version}.${extension}`);
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out, bytes);
   const references = profile.references.filter(
@@ -197,7 +201,7 @@ export function writeCandidateReference(
     style,
     version,
     status: "candidate" as const,
-    file: path.posix.join("refs", style, `${version}.jpg`),
+    file: path.posix.join("refs", style, `${version}.${extension}`),
   });
   const updated = CharacterProfileSchema.parse({ ...profile, references });
   writeFileSync(file, yamlStringify(updated), "utf8");

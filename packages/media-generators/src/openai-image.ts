@@ -18,6 +18,11 @@ export interface OpenAIImageProviderOptions {
   quality?: string | undefined;
   /** Override the default retry sleeps (default: [1000, 2000, 4000]). Tests use [1,1,1]. */
   retrySleeps?: number[] | undefined;
+  /**
+   * Per-request timeout in milliseconds. Default 300 000 (5 minutes) —
+   * a bulk scene render must not wait on one hung request forever.
+   */
+  timeoutMs?: number | undefined;
 }
 
 /* `flare` is the fast everyday model; `sunburst` is the editing-precision
@@ -159,6 +164,7 @@ export class OpenAIImageProvider implements ImageProvider {
   private readonly defaultModel: string;
   private readonly quality: string;
   private readonly retrySleeps: number[];
+  private readonly timeoutMs: number;
 
   constructor(opts: OpenAIImageProviderOptions = {}) {
     this.apiBaseUrl =
@@ -168,6 +174,7 @@ export class OpenAIImageProvider implements ImageProvider {
     this.defaultModel = opts.defaultModel ?? defaultModel("image", "openai");
     this.quality = opts.quality ?? "low";
     this.retrySleeps = opts.retrySleeps ?? [1000, 2000, 4000];
+    this.timeoutMs = opts.timeoutMs ?? 300_000;
   }
 
   async generate(req: ImageRequest): Promise<ImageResult> {
@@ -218,6 +225,13 @@ export class OpenAIImageProvider implements ImageProvider {
               Authorization: `Bearer ${key}`,
             },
             body: form ?? JSON.stringify(payload),
+            // A request timeout, because a hung request is invisible:
+            // the connection stays open, the promise never settles, and
+            // the scene pool waits on it forever (measured: one image
+            // request ran past 9 minutes without answering). A timeout
+            // turns that hang into a failed attempt the chain can route
+            // around.
+            signal: AbortSignal.timeout(this.timeoutMs),
           },
         );
         const text = await res.text();

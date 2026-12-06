@@ -54,6 +54,27 @@ export interface BacklogEntry {
   /** When the draft succeeded. */
   drafted_at?: string;
   lang?: "zh-CN" | "en-US";
+  /** Publish links, keyed by lane (`bili-zh`, `yt-en`, `douyin-zh`, …).
+   *  Stamped by the auto-producer's publish loop from the upload
+   *  receipts; an existing link is never overwritten. */
+  links?: Record<string, string>;
+  /** Stage receipts the pipeline records on success — `make-zh`,
+   *  `translate-en`, `publish-zh`, … → ISO timestamp. `backlog status`
+   *  reads these instead of probing the projects/ tree, so a deleted
+   *  project directory cannot change what the store says (2026-12-06:
+   *  the operator mandate — the store is the source of truth). */
+  progress?: Record<string, string>;
+  /** The panel judge's verdict, stamped by `video backlog judge`. An
+   *  entry with a score is never re-judged — the panel only ranks the
+   *  unjudged ones (`video backlog judge --refresh` clears the scores
+   *  first). Score 1–100, higher is better (mean panel place inverted);
+   *  `rank` is the place in that judge run's own ordering. */
+  judge?: {
+    score: number;
+    rank: number;
+    eligible: boolean;
+    judged_at: string;
+  };
 }
 
 export interface BacklogStore {
@@ -216,6 +237,85 @@ export function loadBacklogForJudging(repoRoot: string): BacklogStore {
  *  (single-user convention, last writer wins — same as state.yaml). */
 export function saveBacklogStore(repoRoot: string, store: BacklogStore): void {
   writeFileSync(backlogPath(repoRoot), yamlStringify(store) + "\n", "utf8");
+}
+
+/** Stamp publish links on the entry whose project slug matches. Only
+ *  keys not recorded yet are written — a re-upload never moves the live
+ *  URL. No entry carries that project → false, nothing written.
+ *  The caller syncs to Cloudflare afterwards, same as recordProgress. */
+export function recordLinks(
+  repoRoot: string,
+  project: string,
+  links: Record<string, string>,
+): boolean {
+  const store = loadBacklogStore(repoRoot);
+  const entry = store.ideas.find((candidate) => candidate.project === project);
+  if (entry === undefined) return false;
+  entry.links ??= {};
+  let changed = false;
+  for (const [key, url] of Object.entries(links)) {
+    if (url === "" || entry.links[key] !== undefined) continue;
+    entry.links[key] = url;
+    changed = true;
+  }
+  if (changed) saveBacklogStore(repoRoot, store);
+  return changed;
+}
+
+/** Stamp stage receipts on the entry whose project slug matches. Only
+ *  stages not recorded yet are written — the FIRST completion keeps its
+ *  timestamp. No entry carries that project (a film made outside the
+ *  backlog, `video draft <topic>`) → false, nothing written.
+ *
+ *  The caller syncs the store to Cloudflare afterwards (backlog-cloud);
+ *  recording and syncing are deliberately separate so tests and offline
+ *  runs can record without a network. */
+export function recordProgress(
+  repoRoot: string,
+  project: string,
+  stages: string[],
+  now = new Date().toISOString(),
+): boolean {
+  const store = loadBacklogStore(repoRoot);
+  const entry = store.ideas.find((candidate) => candidate.project === project);
+  if (entry === undefined) return false;
+  entry.progress ??= {};
+  let changed = false;
+  for (const stage of stages) {
+    if (entry.progress[stage] !== undefined) continue;
+    entry.progress[stage] = now;
+    changed = true;
+  }
+  if (changed) saveBacklogStore(repoRoot, store);
+  return changed;
+}
+
+/** The open entry with the highest judge score — the pick the
+ *  auto-producer makes straight from the store, without asking the panel
+ *  again (an entry with a score is never re-judged). */
+export function topJudgeScored(store: BacklogStore): BacklogEntry | undefined {
+  return store.ideas
+    .filter(
+      (entry) =>
+        (entry.status === "idea" || entry.status === "proposed") &&
+        entry.judge !== undefined,
+    )
+    .sort(
+      (a, b) => b.judge!.score - a.judge!.score || a.id.localeCompare(b.id),
+    )[0];
+}
+
+/** The entries a judge run may still score: open ideas (idea/proposed)
+ *  that carry no judge score yet. An entry with a score is never
+ *  re-computed — `video backlog judge` ranks only these, and the
+ *  fingerprints and cache validity of every judge reader follow the same
+ *  set (2026-12-06 operator mandate). */
+export function judgeableEntries(store: BacklogStore): BacklogEntry[] {
+  return store.ideas.filter(
+    (entry) =>
+      (entry.status === "idea" || entry.status === "proposed") &&
+      entry.judge === undefined,
+  );
 }
 
 /** Guarantee the file exists before a write verb mutates it. */

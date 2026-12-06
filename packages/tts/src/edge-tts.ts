@@ -60,9 +60,17 @@ export class EdgeTTSProvider implements TTSProvider {
     }
     // Slow path: post-process — synthesize each sentence, concatenate with
     // literal silence gaps via ffmpeg.
-    const parts = await Promise.all(
-      sentences.map((s) => this.synthesizeOne(s, req.voice)),
-    );
+    //
+    // Sequentially, not in parallel: Edge's endpoint answers a burst of
+    // concurrent requests with an EMPTY audio stream ("No audio was
+    // received"), and the TTS pool runs several scenes at once — so the
+    // parallel version asked for 8-12 simultaneous calls and lost whole
+    // scenes to the throttle. The pool is the only concurrency that
+    // belongs here.
+    const parts: TTSResult[] = [];
+    for (const sentence of sentences) {
+      parts.push(await this.synthesizeOne(sentence, req.voice));
+    }
     return await concatenateWithSilence(parts, pauseSec);
   }
 
@@ -162,8 +170,23 @@ export function splitSentences(text: string): string[] {
   const parts = text.split(/([。！？.!?]+\s*)/);
   const out: string[] = [];
   for (let i = 0; i < parts.length; i += 2) {
-    const s = (parts[i] ?? "").trim();
-    if (s.length > 0) out.push(s);
+    const body = (parts[i] ?? "").trim();
+    const delimiter = (parts[i + 1] ?? "").trim();
+    if (body.length === 0 || !/[\p{L}\p{N}]/u.test(body)) {
+      // Punctuation the split left behind — a closing quote that
+      // followed a question mark. It belongs to the sentence before it,
+      // and a provider asked to speak it ALONE answers with NO audio
+      // ("No audio was received"), which failed whole scenes.
+      if (out.length > 0) {
+        out[out.length - 1] = `${out[out.length - 1]!}${body}${delimiter}`;
+      }
+      continue;
+    }
+    // A sentence that opened a quote keeps its terminator: the closing
+    // mark arrives with the next fragment and is merged back there.
+    const openers = (body.match(/[“"‘]/g) ?? []).length;
+    const closers = (body.match(/[”"’]/g) ?? []).length;
+    out.push(openers > closers ? `${body}${delimiter}` : body);
   }
   return out;
 }

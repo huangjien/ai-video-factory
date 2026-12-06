@@ -50,6 +50,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Verify the assets wiki matches the checkout
+        run: node scripts/assets-wiki.mjs --check
+
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with: {}

@@ -107,6 +107,101 @@ describe("assignVoices", () => {
   });
 });
 
+describe("decideVoiceCast — the bible's casting wins", () => {
+  // Roads-we-take shape: the article's cast binds Dodson to a bible
+  // profile whose voice block pins a MiniMax zh voice.
+  const declared = [
+    {
+      id: "dodson",
+      name: "多德森",
+      voice: {
+        voice: "Chinese (Mandarin)_Stubborn_Friend",
+        rate: "+0%",
+        provider: "minimax",
+      },
+    },
+    {
+      id: "tidball",
+      name: "鲍勃·蒂德尔",
+      voice: {
+        voice: "Chinese (Mandarin)_Unrestrained_Young_Man",
+        rate: "+2%",
+        provider: "minimax",
+      },
+    },
+  ];
+
+  it("replaces a matched role's auto voice with the bible's casting", () => {
+    const analysis: VoiceCastAnalysis = {
+      roles: [
+        { id: "dodson", name: "多德森", gender: "male", tone: "steady" },
+        { id: "mike", name: "迈克", gender: "male", tone: "gruff" },
+      ],
+      quotes: [
+        { scene: "scene_4", index: 0, role: "dodson" },
+        { scene: "scene_9", index: 0, role: "mike" },
+      ],
+      reported: [],
+    };
+    const d = decideVoiceCast({
+      scenes,
+      analysis,
+      language: "zh-CN",
+      narrator,
+      declared,
+    });
+
+    expect(d.cast.dodson).toEqual({
+      voice: "Chinese (Mandarin)_Stubborn_Friend",
+      rate: "+0%",
+      provider: "minimax",
+    });
+    // A role the bible left uncast still draws from the auto list.
+    expect(d.cast.mike?.voice).toBe("zh-CN-YunyangNeural");
+  });
+
+  it("matches by name when the analyzer invents its own role id", () => {
+    const analysis: VoiceCastAnalysis = {
+      roles: [
+        { id: "shark", name: "多德森", gender: "male", tone: "steady" },
+        { id: "partner", name: "鲍勃", gender: "male", tone: "bright" },
+      ],
+      quotes: [
+        { scene: "scene_4", index: 0, role: "shark" },
+        { scene: "scene_9", index: 0, role: "partner" },
+      ],
+      reported: [],
+    };
+    const d = decideVoiceCast({
+      scenes,
+      analysis,
+      language: "zh-CN",
+      narrator,
+      declared,
+    });
+
+    // "shark" matches the declared id; "partner" only matches 鲍勃·蒂德尔
+    // loosely — the middle dot and the surname must not break the join.
+    expect(d.cast.shark?.voice).toBe("Chinese (Mandarin)_Stubborn_Friend");
+    expect(d.cast.partner?.voice).toBe(
+      "Chinese (Mandarin)_Unrestrained_Young_Man",
+    );
+  });
+
+  it("keeps the auto list untouched when nothing matches", () => {
+    const d = decideVoiceCast({
+      scenes,
+      analysis: twoRoles,
+      language: "zh-CN",
+      narrator,
+      declared,
+    });
+
+    expect(d.cast.twenty?.voice).toBe("zh-CN-YunjianNeural");
+    expect(d.cast.mike?.voice).toBe("zh-CN-YunyangNeural");
+  });
+});
+
 describe("segmentsFor", () => {
   it("splits a narration into narrator and role segments, quote marks stripped", () => {
     const segs = segmentsFor("头顶那张说：“老杰克要大闹一场。”脏钱，是流行词。", { 0: "twenty" });
@@ -146,6 +241,29 @@ describe("analyzeVoiceCast", () => {
     expect(asked[0]).toContain("scene_4");
     expect(asked[0]).toContain("quote[0]");
     expect(asked[0]).toContain("zh-CN");
+    expect(asked[0]).toContain("invent short ascii ids");
+  });
+
+  it("hands the film's declared cast to the model so quotes attribute to those ids", async () => {
+    const asked: string[] = [];
+    const chat = async (messages: { content: string }[]) => {
+      asked.push(messages.map((m) => m.content).join("\n"));
+      return "```json\n" + reply + "\n```";
+    };
+
+    await analyzeVoiceCast({
+      scenes,
+      language: "zh-CN",
+      chat,
+      declared: [
+        { id: "dodson", name: "多德森", voice: undefined },
+        { id: "tidball", name: "鲍勃·蒂德尔", voice: undefined },
+      ],
+    });
+
+    expect(asked[0]).toContain("dodson — 多德森");
+    expect(asked[0]).toContain("tidball — 鲍勃·蒂德尔");
+    expect(asked[0]).not.toContain("invent short ascii ids");
   });
 
   it("returns null when the reply is not the expected JSON, so the film stays single-voiced", async () => {

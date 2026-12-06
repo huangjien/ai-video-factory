@@ -125,6 +125,8 @@ ideas:
     drafting_at: 2026-11-23T20:26:29.330Z
     project: 中印欧神话对比-1-创世与秩序类型学-chinese-indian-europe
     drafted_at: 2026-11-23T20:40:22.804Z
+    links:
+      yt-en: https://youtu.be/PU6vSrkdyEQ
   - id: 2026-11-23-中印欧神话对比-2-人神边界与行动伦理-chinese-indian-europ
     topic: "中印欧神话对比 2：人神边界与行动伦理 Chinese-Indian-European myth 2: the human-divine
       boundary and action ethics"
@@ -262,6 +264,10 @@ ideas:
     drafting_at: 2026-11-24T07:10:55.753Z
     project: 中印欧神话对比-2-人神边界与行动伦理-chinese-indian-europ
     drafted_at: 2026-11-24T07:16:07.455Z
+    links:
+      yt-zh: https://youtu.be/YhwlcOEEFrA
+      yt-en: https://youtu.be/uFcDpzTzpwY
+      bili-zh: https://www.bilibili.com/video/BV1mJyfzzEpN
   - id: 2026-11-23-中印欧神话对比-3-秩序的正当性-德-命运-法-chinese-indian-e
     topic: "中印欧神话对比 3：秩序的正当性——德、命运、法 Chinese-Indian-European myth 3: legitimacy of
       order — virtue, fate, dharma"
@@ -426,6 +432,10 @@ ideas:
     drafting_at: 2026-11-24T14:42:06.356Z
     project: 中印欧神话对比-3-秩序的正当性-德-命运-法-chinese-indian-e
     drafted_at: 2026-11-24T14:47:23.099Z
+    links:
+      yt-zh: https://youtu.be/ZI6euqHQYQc
+      yt-en: https://youtu.be/Aw6rr0CXE5g
+      bili-zh: https://www.bilibili.com/video/BV15h1wzfEYE
   - id: 2026-11-23-中印欧神话对比-4-国民性-三种对人的想象-chinese-indian-eur
     topic: "中印欧神话对比 4：国民性——三种对人的想象 Chinese-Indian-European myth 4: national
       character and three images of the human"
@@ -606,6 +616,10 @@ ideas:
     drafting_at: 2026-11-24T20:02:00.257Z
     project: 中印欧神话对比-4-国民性-三种对人的想象-chinese-indian-eur
     drafted_at: 2026-11-24T20:04:33.288Z
+    links:
+      yt-zh: https://youtu.be/hh6jMal-EMc
+      yt-en: https://youtu.be/DeWraSDZotU
+      bili-zh: https://www.bilibili.com/video/BV12kyqz5Ede
   - id: 2026-11-23-中印欧神话对比-5-时间与灾难-循环还是线性-chinese-indian-eu
     topic: "中印欧神话对比 5：时间与灾难——循环还是线性 Chinese-Indian-European myth 5: time and
       catastrophe — cyclic or linear"
@@ -773,6 +787,10 @@ ideas:
     drafting_at: 2026-11-25T05:36:02.469Z
     project: 中印欧神话对比-5-时间与灾难-循环还是线性-chinese-indian-eu
     drafted_at: 2026-11-25T05:52:02.450Z
+    links:
+      yt-zh: https://youtu.be/ezgOcXI5l6Y
+      yt-en: https://youtu.be/D005tVU26AM
+      bili-zh: https://www.bilibili.com/video/BV1BNy6zTETc
   - id: 2026-11-19-玄武门之变-the-xuanwu-gate-incident
     topic: 玄武门之变 The Xuanwu Gate Incident
     status: drafted
@@ -792,6 +810,10 @@ ideas:
     drafting_at: 2026-11-19T17:54:30.324Z
     project: 玄武门之变-the-xuanwu-gate-incident
     drafted_at: 2026-11-19T18:23:34.821Z
+    links:
+      yt-zh: https://youtu.be/TO-ltes6okk
+      yt-en: https://youtu.be/WezYzWOYfc8
+      bili-zh: https://www.bilibili.com/video/BV1Wmse6vERR
   - id: 2026-11-19-李世民的双面人生-li-shimin-from-young-war-prince
     topic: 李世民的双面人生 Li Shimin from young war prince to emperor
     status: proposed
@@ -827,6 +849,9 @@ ideas:
     drafting_at: 2026-11-20T14:35:07.376Z
     project: 古人长什么样-reconstructing-what-historical-fi
     drafted_at: 2026-11-20T14:52:19.563Z
+    links:
+      yt-zh: https://youtu.be/S1KwgFXZjA0
+      bili-zh: https://www.bilibili.com/video/BV1oZyWzdEVY
   - id: 2026-11-19-工笔画-gongbi-painting-the-engineering-of-l
     topic: 工笔画 Gongbi painting, the engineering of line and layered color
     status: proposed
@@ -894,9 +919,14 @@ ideas:
     drafting_at: 2026-12-04T05:01:00.241Z
     project: 中国画颜色的来源-where-chinese-painting-colors-c
     drafted_at: 2026-12-04T05:03:49.124Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1BokpzDEAJ
+      bili-en: https://www.bilibili.com/video/BV19skpzkEFc
+      yt-zh: https://youtu.be/-1v_KnHL2dc
+      yt-en: https://youtu.be/v-3y0T-ZVBw
   - id: 2026-11-19-唐朝人穿什么-what-tang-dynasty-people-really-w
     topic: 唐朝人穿什么 What Tang dynasty people really wore
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "Everyday-life history plus the popular did-the-TV-drama-get-it-wrong
@@ -910,6 +940,9 @@ ideas:
       - 《簪花仕女图》Tang scroll of court ladies
       - 唐三彩 Tang tri-color figurines
       - 唐代圆领袍 round-collar robe
+    drafting_at: 2026-12-06T05:00:57.487Z
+    project: 唐朝人穿什么-what-tang-dynasty-people-really-w
+    drafted_at: 2026-12-06T05:03:26.459Z
   - id: 2026-11-19-留白-the-power-of-blank-space-in-chinese-p
     topic: 留白 The power of blank space in Chinese painting
     status: proposed
@@ -1091,6 +1124,9 @@ ideas:
     drafting_at: 2026-11-23T16:08:31.189Z
     project: 为什么ai画的地图上不能有地名
     drafted_at: 2026-11-23T16:16:05.284Z
+    links:
+      yt-zh: https://youtu.be/dMElCa6FDU0
+      bili-zh: https://www.bilibili.com/video/BV15VyQzhE3w
   - id: 2026-11-19-when-ai-grades-its-own-homework
     topic: When AI Grades Its Own Homework
     status: drafted
@@ -1111,6 +1147,10 @@ ideas:
     drafting_at: 2026-11-21T05:00:07.351Z
     project: when-ai-grades-its-own-homework
     drafted_at: 2026-11-21T05:34:51.211Z
+    links:
+      yt-zh: https://youtu.be/eyFZmryEXRk
+      yt-en: https://youtu.be/WTMpWA0mM-s
+      bili-zh: https://www.bilibili.com/video/BV18wy8zbELv
   - id: 2026-11-19-the-pairing-rule-two-lines-of-code-that-
     topic: "The Pairing Rule: Two Lines of Code That Guarantee a Fair Judge"
     status: proposed
@@ -1146,6 +1186,10 @@ ideas:
     drafting_at: 2026-11-23T05:03:18.642Z
     project: the-pigeonhole-principle-breaks-a-config
     drafted_at: 2026-11-23T05:10:28.930Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1b8yHzMEYY
+      bili-en: https://www.bilibili.com/video/BV1Sb1TzvEmf
+      yt-en: https://youtu.be/PiiUG-RpCj0
   - id: 2026-11-19-the-bug-that-only-appears-when-you-chang
     topic: The Bug That Only Appears When You Change a Setting
     status: proposed
@@ -1303,6 +1347,8 @@ ideas:
     drafting_at: 2026-11-22T15:36:36.701Z
     project: 朝鲜战争从未正式结束
     drafted_at: 2026-11-22T15:51:01.984Z
+    links:
+      yt-zh: https://youtu.be/3MJY0F3yyX4
   - id: 2026-11-19-克什米尔实际控制线-一条停火线如何变成事实国界
     topic: 克什米尔实际控制线：一条停火线如何变成事实国界
     status: proposed
@@ -1330,6 +1376,11 @@ ideas:
     drafting_at: 2026-11-30T08:57:09.137Z
     project: 为什么-冻结的冲突-对双方都有利
     drafted_at: 2026-11-30T09:01:41.896Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV15P19zuEJo
+      bili-en: https://www.bilibili.com/video/BV15P19zuEE5
+      yt-zh: https://youtu.be/ZwA4t6NfFUI
+      yt-en: https://youtu.be/FWRIEtkC-Mg
   - id: 2026-11-19-the-duplicate-filter-that-ate-every-new-
     topic: The duplicate filter that ate every new idea
     status: drafted
@@ -1350,6 +1401,11 @@ ideas:
     drafting_at: 2026-11-29T05:00:04.119Z
     project: the-duplicate-filter-that-ate-every-new
     drafted_at: 2026-11-29T05:02:23.214Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1o41VzcEBa
+      bili-en: https://www.bilibili.com/video/BV1MC1VznEQs
+      yt-zh: https://youtu.be/GxarWGQuO1Q
+      yt-en: https://youtu.be/euimTYv85XM
   - id: 2026-11-19-finding-duplicate-text-in-a-language-wit
     topic: Finding duplicate text in a language with no spaces
     status: proposed
@@ -1474,6 +1530,9 @@ ideas:
     drafting_at: 2026-11-20T20:12:26.856Z
     project: 为什么演习要专门养一支-假想敌部队
     drafted_at: 2026-11-20T20:57:40.145Z
+    links:
+      yt-zh: https://youtu.be/PpirpjwMQ1Q
+      bili-zh: https://www.bilibili.com/video/BV1wQyxzzEWW
   - id: 2026-11-19-为什么军官要定期轮岗
     topic: 为什么军官要定期轮岗
     status: drafted
@@ -1491,6 +1550,11 @@ ideas:
     drafting_at: 2026-11-21T19:20:54.140Z
     project: 为什么军官要定期轮岗
     drafted_at: 2026-11-21T20:16:40.562Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1kCygzfEu7
+      bili-en: https://www.bilibili.com/video/BV1Db1TzvEj3
+      yt-zh: https://youtu.be/aHKrd5vX52c
+      yt-en: https://youtu.be/wsCACnh7ZWo
   - id: 2026-11-19-为什么航母拦阻着舰是最危险的常规作业
     topic: 为什么航母拦阻着舰是最危险的常规作业
     status: drafted
@@ -1507,6 +1571,9 @@ ideas:
     drafting_at: 2026-11-21T01:00:02.700Z
     project: 为什么航母拦阻着舰是最危险的常规作业
     drafted_at: 2026-11-21T01:36:58.969Z
+    links:
+      yt-zh: https://youtu.be/YY9vsSefUfI
+      bili-zh: https://www.bilibili.com/video/BV1vbytzAEjy
   - id: 2026-11-19-为什么ai会一本正经地胡说
     topic: 为什么AI会一本正经地胡说
     status: drafted
@@ -1523,6 +1590,9 @@ ideas:
     drafting_at: 2026-11-20T01:00:03.929Z
     project: 为什么ai会一本正经地胡说
     drafted_at: 2026-11-20T01:28:57.598Z
+    links:
+      yt-zh: https://youtu.be/qWaisavWp3E
+      bili-zh: https://www.bilibili.com/video/BV1Dosv67EaV
   - id: 2026-11-19-为什么预备役存在
     topic: 为什么预备役存在
     status: drafted
@@ -1538,6 +1608,9 @@ ideas:
     drafting_at: 2026-11-22T17:38:11.777Z
     project: 为什么预备役存在
     drafted_at: 2026-11-22T17:50:22.226Z
+    links:
+      yt-zh: https://youtu.be/XEFo2noxpqQ
+      bili-zh: https://www.bilibili.com/video/BV1SoyLzsEDU
   - id: 2026-11-19-为什么会有总参谋部
     topic: 为什么会有总参谋部
     status: drafted
@@ -1553,6 +1626,9 @@ ideas:
     drafting_at: 2026-11-20T11:04:38.564Z
     project: 为什么会有总参谋部
     drafted_at: 2026-11-20T11:38:01.884Z
+    links:
+      yt-zh: https://youtu.be/bMgyAbptoDA
+      bili-zh: https://www.bilibili.com/video/BV1nVyxzvEeV
   - id: 2026-11-19-shadow-mode-ai-decision-surfaces
     topic: Shadow-mode AI decision surfaces
     status: dropped
@@ -1678,6 +1754,9 @@ ideas:
     drafting_at: 2026-11-25T10:12:06.811Z
     project: shadow-mode-how-ai-earns-the-right-to-ac
     drafted_at: 2026-11-25T10:26:29.506Z
+    links:
+      yt-zh: https://youtu.be/ZWFHdFKiA-c
+      bili-zh: https://www.bilibili.com/video/BV1L9ykzGEvf
   - id: 2026-11-19-the-ai-that-never-crashes-the-pipeline
     topic: The AI that never crashes the pipeline
     status: proposed
@@ -1729,6 +1808,9 @@ ideas:
     drafting_at: 2026-11-25T19:53:05.161Z
     project: the-brier-score-judging-whether-ai-knows
     drafted_at: 2026-11-25T19:56:05.456Z
+    links:
+      yt-zh: https://youtu.be/DWD2QWZjRhY
+      bili-zh: https://www.bilibili.com/video/BV1URy1zMEns
   - id: 2026-11-19-why-your-test-data-might-be-lying-to-you
     topic: Why your test data might be lying to you
     status: proposed
@@ -1898,6 +1980,10 @@ ideas:
     drafting_at: 2026-11-26T01:07:46.632Z
     project: the-warning-that-cried-wolf
     drafted_at: 2026-11-26T01:17:24.362Z
+    links:
+      yt-zh: https://youtu.be/AxMBl8a-wGI
+      yt-en: https://youtu.be/q6i2DJtVVK8
+      bili-zh: https://www.bilibili.com/video/BV1GMymzEEqm
   - id: 2026-11-19-when-the-preview-lies
     topic: When the preview lies
     status: proposed
@@ -1957,6 +2043,9 @@ ideas:
     drafting_at: 2026-11-23T01:03:49.612Z
     project: 军队的实弹对抗演习怎么打-实弹打向哪里-如何判定胜负
     drafted_at: 2026-11-23T01:23:34.017Z
+    links:
+      yt-zh: https://youtu.be/AA9tEk82Nc4
+      bili-zh: https://www.bilibili.com/video/BV1NYyJztE9s
   - id: 2026-11-20-ai-代理-有三种使用模式-1-管道式-做完一步移交给下一步-2-编排式-通过编
     topic: AI 代理，有三种使用模式：（1）管道式（做完一步移交给下一步），（2）编排式（通过编排器来指挥），（3）白板式（每个 AI
       自己阅读白板信息，自由行动）。
@@ -1966,6 +2055,11 @@ ideas:
     drafting_at: 2026-11-25T18:02:27.839Z
     project: ai-代理-有三种使用模式-1-管道式-做完一步移交给下一步-2-编排式-通过编
     drafted_at: 2026-11-25T18:12:17.462Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1RiyCzkEmz
+      bili-en: https://www.bilibili.com/video/BV12q1TzFEgN
+      yt-zh: https://youtu.be/gCnpPGaTfMU
+      yt-en: https://youtu.be/ACWMMWvO7X4
   - id: 2026-11-20-why-coups-kept-happening-at-the-same-pal
     topic: Why coups kept happening at the same palace gate
     status: proposed
@@ -2413,6 +2507,11 @@ ideas:
     drafting_at: 2026-11-30T05:00:09.716Z
     project: why-a-cache-can-ship-the-wrong-video
     drafted_at: 2026-11-30T05:03:16.662Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1DS16zcEVq
+      bili-en: https://www.bilibili.com/video/BV1941CzkEgW
+      yt-zh: https://youtu.be/qbAhL-H8Wgs
+      yt-en: https://youtu.be/-mGtu94AcRk
   - id: 2026-11-20-how-machines-detect-scene-cuts-and-why-y
     topic: How machines detect scene cuts (and why yours saw none)
     status: dropped
@@ -2534,6 +2633,9 @@ ideas:
     drafting_at: 2026-11-21T21:59:57.043Z
     project: 军队招募制度的历史沿革-从府兵-募兵到义务兵与志愿兵
     drafted_at: 2026-11-21T22:55:54.951Z
+    links:
+      yt-zh: https://youtu.be/H3jegVHA3bQ
+      bili-zh: https://www.bilibili.com/video/BV1cWyuz9E5J
   - id: 2026-11-26-火神干什么活-祝融-阿耆尼与赫淮斯托斯的三份差事
     topic: 火神干什么活：祝融、阿耆尼与赫淮斯托斯的三份差事
     status: drafted
@@ -2550,6 +2652,9 @@ ideas:
     drafting_at: 2026-11-27T00:00:41.323Z
     project: 火神干什么活-祝融-阿耆尼与赫淮斯托斯的三份差事
     drafted_at: 2026-11-27T00:26:01.039Z
+    links:
+      yt-zh: https://youtu.be/fOsZv8YyWBA
+      bili-zh: https://www.bilibili.com/video/BV1Dv1pz2EQc
   - id: 2026-11-26-谁被允许下阴间-阎罗-阎摩与赫尔墨斯的三套规则
     topic: 谁被允许下阴间：阎罗、阎摩与赫尔墨斯的三套规则
     status: drafted
@@ -2569,6 +2674,9 @@ ideas:
     drafting_at: 2026-11-26T08:59:28.672Z
     project: 谁被允许下阴间-阎罗-阎摩与赫尔墨斯的三套规则
     drafted_at: 2026-11-26T09:12:59.824Z
+    links:
+      yt-zh: https://youtu.be/dbU0njIEmeo
+      bili-zh: https://www.bilibili.com/video/BV1dB17zuEWZ
   - id: 2026-11-26-真王怎么验出来-禅让-走失的祭马与赫拉克勒斯归乡
     topic: 真王怎么验出来：禅让、走失的祭马与赫拉克勒斯归乡
     status: drafted
@@ -2588,6 +2696,11 @@ ideas:
     drafting_at: 2026-12-01T05:00:06.626Z
     project: 真王怎么验出来-禅让-走失的祭马与赫拉克勒斯归乡
     drafted_at: 2026-12-01T05:11:06.069Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1ab1azkERa
+      bili-en: https://www.bilibili.com/video/BV1D71vz2Eeg
+      yt-zh: https://youtu.be/ks_LpcImNek
+      yt-en: https://youtu.be/ka0BsxbrlYM
   - id: 2026-11-26-ai说有九成把握时-它真的对九成吗
     topic: AI说有九成把握时，它真的对九成吗？
     status: drafted
@@ -2605,6 +2718,11 @@ ideas:
     drafting_at: 2026-11-30T01:00:05.369Z
     project: ai说有九成把握时-它真的对九成吗
     drafted_at: 2026-11-30T01:02:37.808Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1Qy1SzsEPx
+      bili-en: https://www.bilibili.com/video/BV1iokpzDEdu
+      yt-zh: https://youtu.be/O64LikYRHa8
+      yt-en: https://youtu.be/oSdFXgNFciI
   - id: 2026-11-26-换个顺序-ai裁判就会改判吗
     topic: 换个顺序，AI裁判就会改判吗？
     status: drafted
@@ -2623,6 +2741,9 @@ ideas:
     drafting_at: 2026-11-27T05:00:03.057Z
     project: 换个顺序-ai裁判就会改判吗
     drafted_at: 2026-11-27T05:03:02.416Z
+    links:
+      yt-zh: https://youtu.be/GYKHvxE7uy4
+      bili-zh: https://www.bilibili.com/video/BV1gc1szUEwK
   - id: 2026-11-26-ai能不能先在暗处试错
     topic: AI能不能先在暗处试错？
     status: proposed
@@ -2651,6 +2772,9 @@ ideas:
       - Rosalie Ray 罗莎莉·雷
       - Arthur Lyle 牧师
       - The Voice of the City 城市之声
+    links:
+      bili-en: https://www.bilibili.com/video/BV1Y6kkzPEUY
+      yt-en: https://youtu.be/1eAam9vKkXY
   - id: 2026-11-30-欧-亨利-蒂尔迪的短暂登场-the-brief-d-but-of-tildy-醉
     topic: 欧·亨利《蒂尔迪的短暂登场》The Brief Début of Tildy：醉汉的一吻让她以为自己被爱，三天后他来道歉
     status: idea
@@ -2679,6 +2803,11 @@ ideas:
       - Dr. Arnold 阿诺德医生
       - Miss Ashburton 阿什伯顿小姐
       - The Four Million 四百万
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1m71hzcERt
+      bili-en: https://www.bilibili.com/video/BV1T71hzwEDa
+      yt-zh: https://youtu.be/j2xeHA5O5H4
+      yt-en: https://youtu.be/ztG0zOfhGOE
   - id: 2026-12-02-欧-亨利-五月是个结婚月
     topic: 欧·亨利《五月是个结婚月》The Marry Month of May
     status: idea
@@ -2793,6 +2922,11 @@ ideas:
     drafting_at: 2026-12-04T01:01:09.201Z
     project: 欧-亨利-忙碌经纪人的罗曼史-the-romance-of-a-busy-bro
     drafted_at: 2026-12-04T01:17:39.393Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1U3kHzYEKd
+      bili-en: https://www.bilibili.com/video/BV11qknzdEDM
+      yt-zh: https://youtu.be/SSMenDSlLso
+      yt-en: https://youtu.be/FHWr41dxPyA
   - id: 2026-12-02-欧-亨利-女巫的面包-witches-loaves
     topic: 欧·亨利《女巫的面包》Witches' Loaves
     status: drafted
@@ -2810,9 +2944,14 @@ ideas:
     duration: 427
     project: 欧-亨利-女巫的面包-witches-loaves
     drafted_at: 2026-12-02T21:27:21.716Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1SVk2zMEmg
+      bili-en: https://www.bilibili.com/video/BV1DVk2zMERu
+      yt-zh: https://youtu.be/julcUHD0_Hk
+      yt-en: https://youtu.be/T3rCW7UJsyQ
   - id: 2026-12-02-欧-亨利-我们选择的道路-the-roads-we-take
     topic: 欧·亨利《我们选择的道路》The Roads We Take
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-02
     note: 劫匪多德森在峡谷里对同伴举枪：“玻利瓦尔驮不动两个人。”画面一转，他在华尔街的办公桌前醒来，原来是梦；职员来报老朋友卖空被套，他冷冷说出同一句话。改编：适合；西部劫车加华尔街办公室两段式，三个说话角色，对白约四成，梦境转场是视觉亮点；原文有“四分之一克里克印第安血统”等旧式说法，改编时删去；完整改编约
@@ -2826,6 +2965,12 @@ ideas:
       - Bob Tidball 鲍勃·蒂德尔
       - Whirligigs
     duration: 600
+    drafting_at: 2026-12-06T01:00:49.203Z
+    project: 欧-亨利-我们选择的道路-the-roads-we-take
+    drafted_at: 2026-12-06T01:17:12.310Z
+    progress:
+      make-zh: 2026-12-06T10:32:54.660Z
+      make-en: 2026-12-06T11:18:37.096Z
   - id: 2026-12-02-欧-亨利-麦迪逊广场的天方夜谭-a-madison-square-arabian
     topic: 欧·亨利《麦迪逊广场的天方夜谭》A Madison Square Arabian Night
     status: idea
@@ -2862,6 +3007,8 @@ ideas:
     drafting_at: 2026-12-05T01:01:04.420Z
     project: 欧-亨利-红毛酋长的赎金-the-ransom-of-red-chief
     drafted_at: 2026-12-05T03:09:45.585Z
+    links:
+      yt-zh: https://youtu.be/TwOMsdBHuJ8
   - id: 2026-12-02-欧-亨利-公主与美洲狮-the-princess-and-the-puma
     topic: 欧·亨利《公主与美洲狮》The Princess and the Puma
     status: idea
@@ -2935,4 +3082,9 @@ ideas:
     drafting_at: 2026-12-05T19:52:08.857Z
     project: 毛大福-蒲松龄
     drafted_at: 2026-12-05T19:53:08.790Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV11fCNzJEsz
+      bili-en: https://www.bilibili.com/video/BV1NfCNznEm3
+      yt-zh: https://youtu.be/wmLKd-NdGqc
+      yt-en: https://youtu.be/nCyblXtszwc
 

@@ -14,6 +14,7 @@ Rules:
 - Declare every speaking character once in `roles`: a short ascii `id`, a
   `name` in the narration language, `gender` (`male` / `female`), and a `tone`
   from bright / steady / gruff / weary / neutral.
+{{characters}}
 - `quotes` maps each character line to its scene id and the listed index.
 - `reported` lists lines the narration only REPORTS as speech ("he said it was
   tainted", "she asked whether…") where the speaker is clearly a character.

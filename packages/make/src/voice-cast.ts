@@ -59,6 +59,25 @@ export interface NarratorVoice {
 export interface CastVoice {
   voice: string;
   rate: string;
+  /** Backend this line reads through. Absent = the stage default (Edge). */
+  provider?: string | undefined;
+}
+
+/** A character the film's `cast:` frontmatter has already bound to a
+ *  角色圣经 entry, with the timbre that entry declares — if any.
+ *
+ *  The bible is where a character's face and voice are decided together
+ *  (character-profile's `voice` block), so when a film binds its roles
+ *  through `cast:`, the bible's casting is authoritative: the analyzer
+ *  is told these ids so quotes attribute to them, and the auto-assign
+ *  list only fills the roles the bible left uncast. */
+export interface DeclaredVoice {
+  /** The `cast:` key — the role id the analyzer must use. */
+  id: string;
+  /** The `cast:` name, in the narration language. */
+  name: string;
+  /** The bible's casting for this film's language, when it declares one. */
+  voice?: CastVoice | undefined;
 }
 
 export interface VoiceCastDecision {
@@ -132,6 +151,22 @@ export function assignVoices(
   return cast;
 }
 
+/** Names compare loosely: whitespace and punctuation vary between what the
+ *  article's `cast:` declares (鲍勃·蒂德尔) and what the analyzer returns
+ *  (鲍勃). Latin names also case-fold. Either side may contain the other. */
+function normalizeName(name: string): string {
+  return name
+    .replace(/[\s·・.。,，、()（）\-—_]/g, "")
+    .toLowerCase();
+}
+
+function nameMatches(a: string, b: string): boolean {
+  const na = normalizeName(a);
+  const nb = normalizeName(b);
+  if (na === "" || nb === "") return false;
+  return na === nb || na.includes(nb) || nb.includes(na);
+}
+
 /** The rule, in code: a film goes multi-voice only when at least
  *  MIN_ROLES distinct characters each own a quoted line and at least
  *  MIN_QUOTES quoted lines are attributed in total. Everything the model
@@ -146,6 +181,11 @@ export function decideVoiceCast(opts: {
   analysis: VoiceCastAnalysis;
   language: string;
   narrator: NarratorVoice;
+  /** Characters the film's `cast:` frontmatter binds to the 角色圣经.
+   *  A bible casting wins over the auto-assigned list: the face and the
+   *  timbre were decided together in the character profile, and a film
+   *  that quietly swapped the voice would undo that decision. */
+  declared?: DeclaredVoice[] | undefined;
 }): VoiceCastDecision {
   const counts = new Map(opts.scenes.map((s) => [s.id, quoteCount(s.narration)]));
   const roleIds = new Set(opts.analysis.roles.map((r) => r.id));
@@ -184,11 +224,25 @@ export function decideVoiceCast(opts: {
     }
   }
   const roles = order.map((id) => opts.analysis.roles.find((r) => r.id === id)!);
+  // The bible's casting is authoritative where it exists: a role that
+  // matches a declared character (by id, else by name) reads with the
+  // timbre that character's profile declares — provider included — and
+  // only the roles the bible left uncast draw from the auto list.
+  const auto = assignVoices(opts.language, roles);
+  const cast: Record<string, CastVoice> = {};
+  for (const role of roles) {
+    const declared = opts.declared?.find(
+      (d) => d.id === role.id || nameMatches(d.name, role.name),
+    );
+    cast[role.id] =
+      declared?.voice ??
+      auto[role.id]!;
+  }
   return {
     mode: "multi",
     reason: `${used.size} roles, ${attributed} quoted lines`,
     narrator: opts.narrator,
-    cast: assignVoices(opts.language, roles),
+    cast,
     dialogue,
     roles,
   };
@@ -312,6 +366,10 @@ export async function analyzeVoiceCast(opts: {
   scenes: VoiceCastScene[];
   language: string;
   chat: VoiceCastChat;
+  /** Characters the film's `cast:` frontmatter declares. Listed in the
+   *  prompt so the model attributes quotes to THESE ids — that is what
+   *  makes the 角色圣经's casting reach the dub. */
+  declared?: DeclaredVoice[] | undefined;
 }): Promise<VoiceCastAnalysis | null> {
   const listing = opts.scenes
     .map((s) => {
@@ -321,9 +379,18 @@ export async function analyzeVoiceCast(opts: {
       return `${s.id}: ${s.narration.trim()}\n${spans.join("\n")}`;
     })
     .join("\n\n");
+  const declaredList = opts.declared ?? [];
+  const declared = declaredList.length
+    ? [
+        "The film has already cast these characters (id — name). When a",
+        "speaker is one of these, use EXACTLY that id as the role id:",
+        ...declaredList.map((d) => `  - ${d.id} — ${d.name}`),
+      ].join("\n")
+    : "(The film declares no pre-cast characters — invent short ascii ids.)";
   const user = fillPrompt(VOICE_CAST_ANALYZE_PROMPT, {
     language: opts.language,
     scenes: listing,
+    characters: declared,
   });
   try {
     const raw = await opts.chat([

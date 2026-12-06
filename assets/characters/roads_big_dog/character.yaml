@@ -1,0 +1,43 @@
+schema: character-profile/1
+id: roads_big_dog
+name: 约翰·大狗（John Big Dog）
+identity:
+  era_region: 1880 年代美国西南部亚利桑那 Territory
+  role: 劫车三人组的第三人，原文称他为克里克族青年；改编稿删去过时的血统措辞，本片不再提族裔。本片他没有台词（对白只交给多德森、鲍勃和职员），故不定音色；守马时被水塔边的枪声击倒。
+anchors:
+  figure:
+    value: 一名人类成年男子；「大狗」是他的绰号（外号 John Big Dog），不是狗，画面里只有人
+    basis: inferred
+    note: 提示词里的「大狗」会被图像模型照字面画成一条狗——名字与锚点都写成「人」，本片才画得出人。
+  face_shape:
+    value: 宽而方的一张脸，颧骨高，眼窝深，肤色晒成深褐；鼻梁宽而直，下颌宽厚，颏下无须
+    basis: inferred
+    note: 原文只记名字与身份，不记五官；面相为本片造型设定。面部骨相（高颧骨、深眼窝、宽鼻梁、深褐肤色）明写，避免图像模型把 1880 年代美国西南部人物默认成东亚面孔。
+  silhouette:
+    value: 三十出头，身形壮实，肩厚腰粗；站姿微微前倾，重心落在前脚掌上
+    basis: inferred
+    note: 原文「perched upon the coal」「sportively held two guns」；体态为本片设定。
+  hair:
+    value: 黑发在脑后收拢成一小束，两鬓剃短；不戴帽
+    basis: inferred
+    note: 原文不记发式。无帽是他在画面里的辨识标记——两位同伙都戴宽檐帽，他不戴。
+  costume:
+    value: 深土黄色粗布长衫，袖口卷起两折，腰间系皮带；外罩一件没扣的深色短褂
+    basis: inferred
+    note: 原文不记服饰；西南部劳作装束为本片设定。
+  props:
+    value: 手里一支双发的旧左轮，枪口朝下
+    basis: sourced
+    source: 原文「sportively held two guns upon the engine driver and the fireman」
+variants: []
+references:
+  - style: flat-vector
+    version: v1
+    status: superseded
+    file: refs/flat-vector/v1.jpg
+  - style: flat-vector
+    version: v2
+    status: approved
+    file: refs/flat-vector/v2.png
+    reviewedBy: omp
+    reviewedAt: 2026-12-06T08:06:09.627Z

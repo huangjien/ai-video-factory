@@ -15,6 +15,7 @@ import {
   type BacklogScheduleOptions,
 } from "./backlog-schedule.js";
 import { PANEL_JUDGE_CACHE, readJudgeCache } from "./backlog-judge-cache.js";
+import { publishLink } from "./backlog-auto.js";
 
 /**
  * `video backlog status` — one screen answering: is anything running, did
@@ -37,6 +38,10 @@ interface EntryProgress {
   /** Stage checklist for produced/in-flight ideas. */
   stages: { label: string; done: boolean }[];
   youtube: string[];
+  /** Publish links: lane → URL. From the store's receipts first; for a
+   *  legacy entry with the project still on disk, the upload receipts
+   *  the lanes wrote count too. */
+  links: { lane: string; url: string }[];
   /** The next command to run to move this entry forward. */
   next: string;
 }
@@ -58,6 +63,19 @@ function readYouTubeReceipt(dir: string, ...segments: string[]) {
 function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
   const slug = entry.project ?? slugifyProjectName(entry.topic);
   const root = path.join(repoRoot, "projects", slug);
+  // Records first (2026-12-06 operator mandate): every pipeline
+  // operation stamps its stage into backlog.yaml and pushes it to
+  // Cloudflare, so the store — not the projects/ tree — is the source of
+  // truth. A deleted directory is never re-derived from disk: its record
+  // stands, and what the record never saw stays undone.
+  const record = entry.progress ?? {};
+  const recorded = (stage: string) => typeof record[stage] === "string";
+  const dirMissing = !existsSync(root);
+  /** A stage is done when the store says so; for entries whose project
+   *  still exists, a pre-records artifact on disk counts too (legacy
+   *  films rendered before receipts existed). */
+  const done = (stage: string, onDisk: boolean): boolean =>
+    dirMissing ? recorded(stage) : recorded(stage) || onDisk;
   const article = path.join(root, "article.md");
   const sourceLanguage = existsSync(article)
     ? canonicalLanguage(readFileSync(article, "utf8"))
@@ -69,32 +87,54 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
   const roots = { [source]: root, [target]: localized };
   const rendered = (dir: string) =>
     existsSync(path.join(dir, "output", "final-mixed.mp4"));
-  const makeSource = rendered(root);
-  const makeTarget = rendered(localized);
-  const translate =
-    makeTarget || existsSync(path.join(localized, "article.md"));
+  const makeSource = done(`make-${source}`, rendered(root));
+  const makeTarget = done(`make-${target}`, rendered(localized));
+  const translate = done(
+    `translate-${target}`,
+    makeTarget || existsSync(path.join(localized, "article.md")),
+  );
   const published = (dir: string) =>
     existsSync(path.join(dir, "bilibili", "bvid.txt"));
-  const publishedZh = published(roots["zh"]!);
-  const publishedEn = published(roots["en"]!);
+  const publishedZh = done("publish-zh", published(roots["zh"]!));
+  const publishedEn = done("publish-en", published(roots["en"]!));
   const features = {
-    zh: readYouTubeReceipt(roots["zh"]!),
-    en: readYouTubeReceipt(roots["en"]!),
+    zh: dirMissing ? undefined : readYouTubeReceipt(roots["zh"]!),
+    en: dirMissing ? undefined : readYouTubeReceipt(roots["en"]!),
   };
   const youtube = (["zh", "en"] as const).flatMap((lang) =>
     (
       [
         ["youtube", features[lang]],
-        ["shorts", readYouTubeReceipt(roots[lang]!, "short")],
+        [
+          "shorts",
+          dirMissing ? undefined : readYouTubeReceipt(roots[lang]!, "short"),
+        ],
       ] as const
     ).flatMap(([kind, receipt]) =>
       receipt ? [`${kind}-${lang} ${receipt.privacy ?? "uploaded"}`] : [],
     ),
   );
+  // Publish links: the store's records win; a legacy entry with the tree
+  // still on disk also shows what its lanes wrote. A deleted directory
+  // contributes nothing — the record stands.
+  const links: { lane: string; url: string }[] = [];
+  const merged: Record<string, string> = {};
+  if (!dirMissing) {
+    for (const kind of ["bili-zh", "yt-zh", "douyin-zh"] as const) {
+      const url = publishLink(repoRoot, slug, kind);
+      if (url !== null) merged[kind] = url;
+    }
+  }
+  for (const [lane, url] of Object.entries(entry.links ?? {})) {
+    merged[lane] = url;
+  }
+  for (const [lane, url] of Object.entries(merged)) {
+    links.push({ lane, url });
+  }
   const stages = [
     {
       label: `draft-${source}`,
-      done: entry.status === "drafted" || existsSync(article),
+      done: entry.status === "drafted" || (!dirMissing && existsSync(article)),
     },
     { label: `make-${source}`, done: makeSource },
     { label: `translate-${target}`, done: translate },
@@ -104,7 +144,13 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
   ];
 
   let next = "done — nothing to continue";
-  if (!makeSource) {
+  if (dirMissing && entry.status === "drafted") {
+    // The record stands; there is no tree to continue against. Say so
+    // instead of advising a make that would fail on a missing project.
+    next =
+      `projects/${slug} 已删除 — 以 backlog 记录为准：重制请把 status 改回 idea 后 ` +
+      `video draft --from-backlog ${entry.id}；放弃请 video backlog drop ${entry.id}`;
+  } else if (!makeSource) {
     next = `video make ${slug}`;
   } else if (!translate) {
     next = `video translate ${slug} ${targetLang}`;
@@ -119,7 +165,7 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
       ? "upload the English edition to Bilibili"
       : "upload the English edition by hand (bilibili --standalone, then YouTube --upload)";
   }
-  return { entry, stages, youtube, next };
+  return { entry, stages, youtube, links, next };
 }
 
 interface AutoRecord {
@@ -246,6 +292,11 @@ export async function runBacklogStatus(
     console.log(`⏳ in progress: ${progress.entry.id}  ${marks}`);
     if (progress.youtube.length > 0) {
       console.log(`   upload receipts: ${progress.youtube.join("  ")}`);
+    }
+    if (progress.links.length > 0) {
+      console.log(
+        `   links: ${progress.links.map((l) => `${l.lane} ${l.url}`).join("  ")}`,
+      );
     }
     console.log(`   → continue: ${progress.next}`);
     inProgressCount++;

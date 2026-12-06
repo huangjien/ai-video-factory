@@ -43,6 +43,8 @@ export interface MakeOptions {
   bgmDir?: string;
   /** Local SFX library dir — same lookup rule as bgmDir. */
   sfxDir?: string;
+  /** Voice cast: auto (default) | on | off — forwarded to `video make`. */
+  voiceCast?: "auto" | "on" | "off";
   /** BGM generation: auto (MiniMax when key present) | minimax | mock. */
 }
 
@@ -88,6 +90,9 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     ...(opts.sources !== undefined ? { sources: opts.sources } : {}),
     ...(opts.videoSources !== undefined
       ? { videoSources: opts.videoSources }
+      : {}),
+    ...(opts.voiceCast !== undefined
+      ? { voiceCast: opts.voiceCast }
       : {}),
     ...(opts.bgmDir !== undefined ? { bgmDir: opts.bgmDir } : {}),
     ...(opts.sfxDir !== undefined ? { sfxDir: opts.sfxDir } : {}),

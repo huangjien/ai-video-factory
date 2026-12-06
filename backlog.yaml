@@ -830,6 +830,11 @@ ideas:
       - 李世民 Li Shimin
       - 虎牢关之战 Battle of Hulao Pass
       - 贞观之治 Zhenguan era
+    judge:
+      score: 75
+      rank: 21
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-古人长什么样-reconstructing-what-historical-fi
     topic: 古人长什么样 Reconstructing what historical figures looked like
     status: drafted
@@ -868,6 +873,11 @@ ideas:
       - 工笔 gongbi technique
       - 《簪花仕女图》Zanhua Shinü Tu
       - 宋代院体画 Song academy painting
+    judge:
+      score: 95
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-为什么静止画面更能讲故事-why-stillness-tells-better-
     topic: 为什么静止画面更能讲故事 Why stillness tells better stories
     status: proposed
@@ -884,6 +894,11 @@ ideas:
       - Ken Burns effect
       - slow cinema
       - 静观美学 contemplative aesthetics
+    judge:
+      score: 57
+      rank: 37
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-说书人传统-the-chinese-oral-storyteller-tradi
     topic: 说书人传统 The Chinese oral storyteller tradition
     status: proposed
@@ -900,6 +915,11 @@ ideas:
       - 评书 pingshu
       - 说书人 street storytellers
       - 单田芳 Shan Tianfang
+    judge:
+      score: 70
+      rank: 25
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-中国画颜色的来源-where-chinese-painting-colors-c
     topic: 中国画颜色的来源 Where Chinese painting colors come from
     status: drafted
@@ -945,7 +965,7 @@ ideas:
     drafted_at: 2026-12-06T05:03:26.459Z
   - id: 2026-11-19-留白-the-power-of-blank-space-in-chinese-p
     topic: 留白 The power of blank space in Chinese painting
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "An aesthetic principle visible at a glance yet widely misunderstood,
@@ -959,6 +979,11 @@ ideas:
       - 马远 Ma Yuan
       - 《寒江独钓图》Solitary Fisherman on Cold River
       - 南宋院体画 Southern Song academy
+    judge:
+      score: 96
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-李世民的征战路线图-li-shimin-s-campaigns-that-won
     topic: 李世民的征战路线图 Li Shimin's campaigns that won the empire
     status: proposed
@@ -975,6 +1000,11 @@ ideas:
       - 浅水原之战 Battle of Qianshuiyuan
       - 虎牢关 Hulao Pass
       - 洛阳 Luoyang
+    judge:
+      score: 59
+      rank: 35
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-玄武门之变-一场改变唐朝走向的宫门伏杀
     topic: 玄武门之变：一场改变唐朝走向的宫门伏杀
     status: dropped
@@ -1049,6 +1079,11 @@ ideas:
       - 评书/说书
       - 章回小说
       - in medias res 叙事法
+    judge:
+      score: 45
+      rank: 49
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-近乎静止的镜头-慢推为什么让人入静
     topic: 近乎静止的镜头：慢推为什么让人入静
     status: proposed
@@ -1063,6 +1098,11 @@ ideas:
       - Ken Burns 效应
       - 纪录片《The Civil War》
       - 静帧动画化
+    judge:
+      score: 39
+      rank: 58
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-旁白语速与两行字幕-阅读与聆听的认知极限
     topic: 旁白语速与两行字幕：阅读与聆听的认知极限
     status: proposed
@@ -1078,6 +1118,11 @@ ideas:
       - 字幕阅读速度研究
       - BBC 字幕规范
       - 中文播音语速标准
+    judge:
+      score: 25
+      rank: 71
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-李世民长什么样-跨场景保持同一张脸有多难
     topic: 李世民长什么样：跨场景保持同一张脸有多难
     status: proposed
@@ -1093,6 +1138,11 @@ ideas:
       - 李世民
       - 青年秦王与贞观天子形象
       - 角色联系表
+    judge:
+      score: 66
+      rank: 28
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-史料还是想象-历史人物形象是怎么被-画-出来的
     topic: 史料还是想象：历史人物形象是怎么被'画'出来的
     status: proposed
@@ -1107,6 +1157,11 @@ ideas:
       - 《旧唐书》
       - 阎立本《步辇图》
       - 唐代服饰考古
+    judge:
+      score: 92
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-为什么ai画的地图上不能有地名
     topic: 为什么AI画的地图上不能有地名
     status: drafted
@@ -1167,6 +1222,11 @@ ideas:
       - pickJudgeProvider helper
       - "@video/llm"
       - collision-flip rule
+    judge:
+      score: 18
+      rank: 75
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-the-pigeonhole-principle-breaks-a-config
     topic: The Pigeonhole Principle Breaks a Config Table
     status: drafted
@@ -1207,6 +1267,11 @@ ideas:
       - review-command.ts config-key bug
       - llm.config.yaml defaults
       - coincidental correctness
+    judge:
+      score: 63
+      rank: 32
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-make-it-an-invariant-not-a-coincidence
     topic: Make It an Invariant, Not a Coincidence
     status: proposed
@@ -1224,6 +1289,11 @@ ideas:
       - Option A vs. Option B design trade-off
       - config drift risk
       - code invariants
+    judge:
+      score: 22
+      rank: 74
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-who-judges-the-judges-measuring-ai-with-
     topic: Who Judges the Judges? Measuring AI With AI
     status: proposed
@@ -1240,6 +1310,11 @@ ideas:
       - prompt-evals rubric judge
       - --gen / --judge split
       - baseline compatibility
+    judge:
+      score: 61
+      rank: 34
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-why-some-quality-checks-skip-the-ai-enti
     topic: Why Some Quality Checks Skip the AI Entirely
     status: proposed
@@ -1257,6 +1332,11 @@ ideas:
       - packages/qa deterministic checks
       - video qa stage
       - hybrid verification
+    judge:
+      score: 24
+      rank: 73
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-designing-loud-graceful-failure
     topic: Designing Loud, Graceful Failure
     status: proposed
@@ -1274,6 +1354,11 @@ ideas:
       - double-collision warning path
       - stderr warnings
       - flipped-judge stderr notice
+    judge:
+      score: 26
+      rank: 69
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-provenance-recording-who-wrote-it-and-wh
     topic: "Provenance: Recording Who Wrote It and Who Graded It"
     status: proposed
@@ -1290,6 +1375,11 @@ ideas:
       - judge_model field in article-review.yaml
       - dropped judge usage accounting
       - run records
+    judge:
+      score: 47
+      rank: 47
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-a-stable-of-models-why-pipelines-assign-
     topic: "A Stable of Models: Why Pipelines Assign Different Brains to Different
       Jobs"
@@ -1308,9 +1398,14 @@ ideas:
       - glm research role
       - minimax storyboard role
       - review role defaults
+    judge:
+      score: 65
+      rank: 30
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-为什么停火线能冻结几十年
     topic: 为什么停火线能冻结几十年
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-design.md
     created: 2026-11-19
     note: '文档中的原生选题；反直觉机制（临时安排的极端耐久性）+ 两个著名现实案例，天然适合纪录片式讲解 —
@@ -1320,6 +1415,12 @@ ideas:
     anchors:
       - 板门店停战协定
       - 克什米尔 LoC
+    judge:
+      score: 5
+      rank: 84
+      eligible: false
+      judged_at: 2026-12-06T11:43:55.198Z
+    drop_reason: 评审判定重复：为什么对手都愿意冻结冲突
   - id: 2026-11-19-没有和平条约的战争如何被-监督
     topic: 没有和平条约的战争如何被"监督"
     status: proposed
@@ -1332,6 +1433,11 @@ ideas:
     anchors:
       - 军事停战委员会
       - 板门店共同警备区
+    judge:
+      score: 65
+      rank: 29
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-朝鲜战争从未正式结束
     topic: 朝鲜战争从未正式结束
     status: drafted
@@ -1361,6 +1467,11 @@ ideas:
     anchors:
       - 克什米尔 LoC
       - 1972年西姆拉协定
+    judge:
+      score: 71
+      rank: 23
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-为什么-冻结的冲突-对双方都有利
     topic: 为什么"冻结的冲突"对双方都有利
     status: drafted
@@ -1421,6 +1532,11 @@ ideas:
     anchors:
       - CJK tokenization
       - n-gram shingling
+    judge:
+      score: 52
+      rank: 43
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-deterministic-core-ai-at-the-edges
     topic: Deterministic core, AI at the edges
     status: proposed
@@ -1436,6 +1552,11 @@ ideas:
     anchors:
       - finite-state machines
       - LLM-as-judge
+    judge:
+      score: 58
+      rank: 36
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-every-idea-needs-a-status
     topic: Every idea needs a status
     status: proposed
@@ -1452,6 +1573,11 @@ ideas:
     anchors:
       - Kanban
       - finite-state machine
+    judge:
+      score: 45
+      rank: 51
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-database-transactions-for-creative-work
     topic: Database transactions for creative work
     status: proposed
@@ -1467,6 +1593,11 @@ ideas:
     anchors:
       - database transactions
       - rollback
+    judge:
+      score: 49
+      rank: 45
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-why-software-should-refuse-to-fix-your-b
     topic: Why software should refuse to fix your broken files
     status: proposed
@@ -1482,6 +1613,11 @@ ideas:
     anchors:
       - fail-fast design
       - YAML schema validation
+    judge:
+      score: 54
+      rank: 38
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-ai-archaeology-of-your-own-notes
     topic: AI archaeology of your own notes
     status: proposed
@@ -1497,6 +1633,11 @@ ideas:
     anchors:
       - LLM information extraction
       - human-in-the-loop
+    judge:
+      score: 66
+      rank: 27
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-which-idea-sources-actually-finish
     topic: Which idea sources actually finish
     status: proposed
@@ -1513,6 +1654,11 @@ ideas:
     anchors:
       - funnel analytics
       - entity resolution
+    judge:
+      score: 30
+      rank: 65
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-为什么演习要专门养一支-假想敌部队
     topic: 为什么演习要专门养一支「假想敌部队」
     status: drafted
@@ -1660,6 +1806,11 @@ ideas:
     anchors:
       - motion-prescreen surface
       - caption-overlap surface
+    judge:
+      score: 70
+      rank: 26
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-cancelled-before-it-was-built-the-measur
     topic: Cancelled before it was built — the measurement with no corpus
     status: proposed
@@ -1674,6 +1825,11 @@ ideas:
     anchors:
       - image-brief expansion skip
       - evaluation corpus
+    judge:
+      score: 25
+      rank: 72
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-the-difference-between-done-and-shipped
     topic: The difference between "done" and "shipped"
     status: proposed
@@ -1690,6 +1846,11 @@ ideas:
       - git tags
       - GitHub Releases
       - sync_version.sh
+    judge:
+      score: 43
+      rank: 53
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-choice-score-noul-three-shapes-of-an-ai-
     topic: Choice, score, noul — three shapes of an AI decision
     status: proposed
@@ -1704,6 +1865,11 @@ ideas:
     anchors:
       - OpenAI Decisions API
       - decision contract
+    judge:
+      score: 26
+      rank: 67
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-judging-the-judge-scoring-an-ai-rubric-j
     topic: Judging the judge — scoring an AI rubric judge
     status: dropped
@@ -1734,6 +1900,11 @@ ideas:
     anchors:
       - article-judge
       - dimension score
+    judge:
+      score: 17
+      rank: 77
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-shadow-mode-how-ai-earns-the-right-to-ac
     topic: "Shadow mode: how AI earns the right to act"
     status: drafted
@@ -1773,9 +1944,14 @@ ideas:
     anchors:
       - OpenAI Decisions API decide() contract
       - graceful degradation in distributed systems
+    judge:
+      score: 38
+      rank: 60
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-teaching-a-model-to-say-i-don-t-know
     topic: Teaching a model to say 'I don't know'
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-19
     note: "Reframes AI output from confident answers to quantified belief, which is
@@ -1789,6 +1965,12 @@ ideas:
       - OpenAI Decisions API DecisionValue types
       - noul probability
       - calibration in ML
+    judge:
+      score: 13
+      rank: 82
+      eligible: false
+      judged_at: 2026-12-06T11:43:55.198Z
+    drop_reason: 疑似重复，经确认移出：AI说有九成把握，真能对九成吗？
   - id: 2026-11-19-the-brier-score-judging-whether-ai-knows
     topic: "The Brier score: judging whether AI knows when it's wrong"
     status: drafted
@@ -1828,6 +2010,11 @@ ideas:
       - benchmark contamination in machine learning
       - corpus provenance rules
       - zh-CN/en-US corpus spanning
+    judge:
+      score: 34
+      rank: 62
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-retiring-an-ai-feature-that-performed-at
     topic: Retiring an AI feature that performed at chance
     status: dropped
@@ -1876,6 +2063,11 @@ ideas:
       - deterministic replay-verified state machine
       - advisory-only safety rule
       - human QA gates
+    judge:
+      score: 44
+      rank: 52
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-how-to-rank-ai-providers-accuracy-then-p
     topic: "How to rank AI providers: accuracy, then price, then speed"
     status: proposed
@@ -1892,6 +2084,11 @@ ideas:
       - decision-bench ranking rule
       - prices.yaml null values
       - gpt-6-luna vs MiniMax-M3.1-Flash
+    judge:
+      score: 45
+      rank: 50
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-the-black-box-recorder-for-ai-decisions
     topic: The black box recorder for AI decisions
     status: proposed
@@ -1908,9 +2105,14 @@ ideas:
       - decision-log.jsonl
       - state_sha256 hashing
       - aircraft flight recorder analogy
+    judge:
+      score: 85
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-the-cache-that-shipped-a-patchwork-of-er
     topic: The cache that shipped a patchwork of eras
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-19
     note: "A silent, invisible failure that produced visibly wrong art on screen —
@@ -1925,6 +2127,12 @@ ideas:
       - scene-mp4 cache (scene-cache.ts)
       - ai-era-software-engineering-11-shifts-en project
       - Remotion render pipeline
+    judge:
+      score: 3
+      rank: 85
+      eligible: false
+      judged_at: 2026-12-06T11:43:55.198Z
+    drop_reason: 评审判定重复：为什么渲染缓存会交付错片
   - id: 2026-11-19-how-a-computer-knows-when-a-file-changed
     topic: "How a computer knows when a file changed: content hashing"
     status: proposed
@@ -1942,6 +2150,11 @@ ideas:
       - sha256
       - sceneImageDigest helper
       - bake-text.ts hash convention
+    judge:
+      score: 36
+      rank: 61
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-why-the-scene-cut-detector-missed-every-
     topic: Why the scene-cut detector missed every single cut
     status: dropped
@@ -2001,6 +2214,11 @@ ideas:
       - impact.ts dry-run
       - 2026-10-17 caption-change incident (59 stale mp4s)
       - shared sceneImageDigest helper
+    judge:
+      score: 48
+      rank: 46
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-the-failure-that-made-no-sound
     topic: The failure that made no sound
     status: proposed
@@ -2016,6 +2234,11 @@ ideas:
     anchors:
       - draft loop judge (article-review)
       - retry-less loop design
+    judge:
+      score: 53
+      rank: 41
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-how-to-migrate-a-cache-without-nuking-it
     topic: How to migrate a cache without nuking it
     status: proposed
@@ -2031,6 +2254,11 @@ ideas:
     anchors:
       - scene-cache sidecar metadata
       - projectHash / captionsHash / rendererRevision precedents
+    judge:
+      score: 26
+      rank: 68
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-19-军队的实弹对抗演习怎么打-实弹打向哪里-如何判定胜负
     topic: 军队的实弹对抗演习怎么打？实弹打向哪里？如何判定胜负？
     status: drafted
@@ -2076,6 +2304,11 @@ ideas:
       - 太极宫玄武门
       - 唐代北门禁军
       - 唐隆政变
+    judge:
+      score: 82
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-how-a-22-year-old-prince-won-the-wars-th
     topic: How a 22-year-old prince won the wars that built the Tang
     status: proposed
@@ -2092,6 +2325,11 @@ ideas:
       - 虎牢关之战
       - 王世充
       - 窦建德
+    judge:
+      score: 81
+      rank: 14
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-why-the-winning-brother-couldn-t-inherit
     topic: "Why the winning brother couldn't inherit: birthright vs merit"
     status: proposed
@@ -2108,6 +2346,11 @@ ideas:
       - 嫡长子继承制
       - 李建成
       - 天策上将
+    judge:
+      score: 80
+      rank: 15
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-what-gongbi-painting-is-fine-lines-thin-
     topic: "What gongbi painting is: fine lines, thin color, chosen detail"
     status: proposed
@@ -2124,9 +2367,14 @@ ideas:
       - 工笔画
       - 阎立本《步辇图》
       - 宋代画院
+    judge:
+      score: 78
+      rank: 17
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-the-mineral-palette-behind-old-chinese-p
     topic: The mineral palette behind old Chinese paintings
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-20
     note: "Materials science meets art history: why these specific colors, and why
@@ -2140,6 +2388,12 @@ ideas:
       - 朱砂
       - 石青
       - 敦煌壁画
+    judge:
+      score: 3
+      rank: 87
+      eligible: false
+      judged_at: 2026-12-06T11:43:55.198Z
+    drop_reason: 评审判定重复：中国画的颜色，从石头里来
   - id: 2026-11-20-blank-paper-as-picture-the-logic-of-nega
     topic: "Blank paper as picture: the logic of negative space"
     status: proposed
@@ -2156,6 +2410,11 @@ ideas:
       - 留白
       - 马远《寒江独钓图》
       - 计白当黑
+    judge:
+      score: 76
+      rank: 18
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-what-did-li-shimin-actually-look-like
     topic: What did Li Shimin actually look like
     status: proposed
@@ -2172,6 +2431,11 @@ ideas:
       - 凌烟阁功臣图
       - 阎立本
       - 唐代服饰考古
+    judge:
+      score: 82
+      rank: 13
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-why-slow-narration-holds-attention-the-c
     topic: "Why slow narration holds attention: the craft of the pause"
     status: proposed
@@ -2188,6 +2452,11 @@ ideas:
       - 挪威NRK慢电视
       - 中国说书
       - 静观式叙事
+    judge:
+      score: 40
+      rank: 57
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-why-you-recognize-a-character-in-any-art
     topic: Why you recognize a character in any art style
     status: proposed
@@ -2205,6 +2474,11 @@ ideas:
       - 迪士尼角色模型图
       - 角色圣经
       - IP视觉识别系统
+    judge:
+      score: 75
+      rank: 22
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-李世民的两个身份-青年秦王与后期皇帝
     topic: 李世民的两个身份：青年秦王与后期皇帝
     status: proposed
@@ -2219,6 +2493,11 @@ ideas:
       - 李世民
       - 秦王
       - 唐太宗
+    judge:
+      score: 54
+      rank: 40
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-说书的悬念弧线-悬念-背景-局势-转折-回扣开场
     topic: 说书的悬念弧线：悬念—背景—局势—转折—回扣开场
     status: proposed
@@ -2233,6 +2512,11 @@ ideas:
       - 评书
       - 说书人
       - 中国叙事传统
+    judge:
+      score: 38
+      rank: 59
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-ai生成画面里的角色为什么会前后-变脸
     topic: AI生成画面里的角色为什么会前后"变脸"
     status: proposed
@@ -2247,6 +2531,11 @@ ideas:
       - 角色圣经
       - 联系表
       - 李世民档案
+    judge:
+      score: 82
+      rank: 12
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-静观运动-为什么镜头越少动越有味道
     topic: 静观运动：为什么镜头越少动越有味道
     status: proposed
@@ -2260,6 +2549,11 @@ ideas:
     anchors:
       - Ken Burns慢推
       - 纪录片静态构图
+    judge:
+      score: 43
+      rank: 54
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-为什么不能相信ai画的地图
     topic: 为什么不能相信AI画的地图
     status: proposed
@@ -2273,6 +2567,11 @@ ideas:
     anchors:
       - 战役路线图
       - 矢量地图数据
+    judge:
+      score: 75
+      rank: 19
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-让画里的雨动起来-为什么整幅画会变形
     topic: 让画里的雨动起来，为什么整幅画会变形
     status: proposed
@@ -2285,6 +2584,11 @@ ideas:
     anchors:
       - 遮罩与图层
       - 雨丝灯笼微动
+    judge:
+      score: 84
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-没有词级时间戳时-字幕是如何与语音同步的
     topic: 没有词级时间戳时，字幕是如何与语音同步的
     status: proposed
@@ -2299,6 +2603,11 @@ ideas:
       - SRT字幕
       - TTS旁白
       - 句读切分
+    judge:
+      score: 63
+      rank: 33
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-llm-as-a-judge-who-scores-the-machines
     topic: "LLM-as-a-judge: who scores the machines"
     status: proposed
@@ -2314,6 +2623,11 @@ ideas:
       - Chatbot Arena
       - LMSYS leaderboard
       - MT-Bench
+    judge:
+      score: 64
+      rank: 31
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-the-bug-that-hid-because-two-settings-ha
     topic: The bug that hid because two settings happened to match
     status: proposed
@@ -2328,6 +2642,11 @@ ideas:
     anchors:
       - Hyrum's Law
       - latent software defects
+    judge:
+      score: 41
+      rank: 55
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-when-the-referee-changes-the-scores-stop
     topic: When the referee changes, the scores stop comparing
     status: proposed
@@ -2344,6 +2663,11 @@ ideas:
       - 1995 SAT recentering
       - Flynn effect
       - benchmark comparability
+    judge:
+      score: 31
+      rank: 64
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-the-paper-trail-inside-every-file
     topic: The paper trail inside every file
     status: proposed
@@ -2359,6 +2683,11 @@ ideas:
       - W3C PROV standard
       - chain of custody
       - software bill of materials (SBOM)
+    judge:
+      score: 18
+      rank: 76
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-checklists-vs-judgment-calls
     topic: Checklists vs judgment calls
     status: proposed
@@ -2373,6 +2702,11 @@ ideas:
     anchors:
       - Atul Gawande's Checklist Manifesto
       - linters vs human code review
+    judge:
+      score: 25
+      rank: 70
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-why-two-different-minds-beat-one-smarter
     topic: Why two different minds beat one smarter mind
     status: proposed
@@ -2388,9 +2722,14 @@ ideas:
     anchors:
       - Condorcet jury theorem
       - ensemble methods
+    judge:
+      score: 40
+      rank: 56
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-why-ceasefire-lines-can-stay-frozen-for-
     topic: Why ceasefire lines can stay frozen for decades
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-design.md
     created: 2026-11-20
     note: "A counterintuitive stability story — armed truces outlasting actual wars
@@ -2403,6 +2742,12 @@ ideas:
     anchors:
       - Panmunjom Armistice Agreement (Korean DMZ)
       - Kashmir Line of Control (LoC)
+    judge:
+      score: 3
+      rank: 86
+      eligible: false
+      judged_at: 2026-12-06T11:43:55.198Z
+    drop_reason: 评审判定重复：为什么对手都愿意冻结冲突
   - id: 2026-11-20-judgment-apis-models-that-return-decisio
     topic: "Judgment APIs: models that return decisions, not prose"
     status: proposed
@@ -2420,6 +2765,11 @@ ideas:
       - OpenAI Decisions API
       - provider chain pattern
       - structured/typed model outputs
+    judge:
+      score: 49
+      rank: 44
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-the-null-contract-engineering-ai-you-can
     topic: "The null contract: engineering AI you can safely ignore"
     status: proposed
@@ -2437,6 +2787,11 @@ ideas:
       - graceful degradation
       - circuit breaker pattern
       - fail-safe defaults
+    judge:
+      score: 12
+      rank: 80
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-why-test-cases-must-come-from-real-artif
     topic: Why test cases must come from real artifacts
     status: proposed
@@ -2454,6 +2809,11 @@ ideas:
       - data provenance
       - benchmark contamination
       - label drift
+    judge:
+      score: 11
+      rank: 81
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-ai-advises-deterministic-code-decides
     topic: AI advises, deterministic code decides
     status: proposed
@@ -2471,6 +2831,11 @@ ideas:
       - replay-verified state machines
       - human-in-the-loop gates
       - separation of judgment and control
+    judge:
+      score: 54
+      rank: 39
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-the-map-of-where-ai-doesn-t-belong
     topic: The map of where AI doesn't belong
     status: proposed
@@ -2487,6 +2852,11 @@ ideas:
       - automation boundary design
       - deterministic selection rules
       - human-gated review
+    judge:
+      score: 47
+      rank: 48
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-why-a-cache-can-ship-the-wrong-video
     topic: Why a cache can ship the wrong video
     status: drafted
@@ -2547,6 +2917,11 @@ ideas:
       - article-review draft loop
       - judge retry policy
       - draft/run records
+    judge:
+      score: 28
+      rank: 66
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-invalidating-a-cache-exactly-once
     topic: Invalidating a cache exactly once
     status: proposed
@@ -2564,9 +2939,14 @@ ideas:
       - SceneCacheMeta legacy sidecars
       - rendererRevision precedent
       - RENDERER_REVISION
+    judge:
+      score: 16
+      rank: 79
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-same-prompt-different-picture
     topic: Same prompt, different picture
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-20
     note: "Non-determinism of generative models is broadly relatable and explains
@@ -2581,6 +2961,12 @@ ideas:
       - visuals --reject re-roll
       - generative image non-determinism
       - imageHash cache term
+    judge:
+      score: 7
+      rank: 83
+      eligible: false
+      judged_at: 2026-12-06T11:43:55.198Z
+    drop_reason: 疑似重复，经确认移出：为什么渲染缓存会交付错片
   - id: 2026-11-20-how-to-decide-what-to-fix-first
     topic: How to decide what to fix first
     status: proposed
@@ -2597,6 +2983,11 @@ ideas:
       - ranking metric
       - lessons.yaml recurrence counts
       - 17 QA render reports
+    judge:
+      score: 33
+      rank: 63
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-20-canonical-forms-the-same-bytes-two-spell
     topic: "Canonical forms: the same bytes, two spellings"
     status: proposed
@@ -2614,6 +3005,11 @@ ideas:
       - Remotion bundling data URIs
       - sceneImageDigest helper
       - sha256 digest convention
+    judge:
+      score: 17
+      rank: 78
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-21-军队招募制度的历史沿革-从府兵-募兵到义务兵与志愿兵
     topic: 军队招募制度的历史沿革：从府兵、募兵到义务兵与志愿兵
     status: drafted
@@ -2758,6 +3154,11 @@ ideas:
       - Shadow deployment
       - Traffic mirroring
       - Netflix Interleaving
+    judge:
+      score: 91
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-30-欧-亨利-纪念品-the-memento-牧师锁在盒里的-理想爱人-是她自己踢下
     topic: 欧·亨利《纪念品》The Memento：牧师锁在盒里的"理想爱人"，是她自己踢下台的吊袜带
     status: drafted
@@ -2790,6 +3191,11 @@ ideas:
       - Seeders 塞德斯
       - The Four Million 四百万
     duration: 760
+    judge:
+      score: 93
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-11-30-欧-亨利-信使-by-courier-情侣吵架靠一个街头小孩传话-小孩把情话全译
     topic: 欧·亨利《信使》By Courier：情侣吵架靠一个街头小孩传话，小孩把情话全译成俚语
     status: drafted
@@ -2820,6 +3226,11 @@ ideas:
       - Constantia Coulson
       - Mrs. Widdup
     duration: 690
+    judge:
+      score: 84
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-12-02-欧-亨利-仙人掌
     topic: 欧·亨利《仙人掌》The Cactus
     status: idea
@@ -2832,6 +3243,11 @@ ideas:
       - Trysdale
       - Ventomarme
     duration: 420
+    judge:
+      score: 75
+      rank: 20
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-12-02-欧-亨利-华而不实
     topic: 欧·亨利《华而不实》Lost on Dress Parade
     status: idea
@@ -2844,6 +3260,11 @@ ideas:
       - Towers Chandler
       - The Four Million
     duration: 820
+    judge:
+      score: 83
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-12-02-欧-亨利-麦琪的礼物-the-gift-of-the-magi
     topic: 欧·亨利《麦琪的礼物》The Gift of the Magi
     status: dropped
@@ -2987,6 +3408,11 @@ ideas:
       - Sherrard Plumer 普卢默
       - The Trimmed Lamp
     duration: 820
+    judge:
+      score: 79
+      rank: 16
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-12-02-欧-亨利-红毛酋长的赎金-the-ransom-of-red-chief
     topic: 欧·亨利《红毛酋长的赎金》The Ransom of Red Chief
     status: drafted
@@ -3025,6 +3451,11 @@ ideas:
       - Ripley Givens 盖文斯
       - Heart of the West
     duration: 810
+    judge:
+      score: 71
+      rank: 24
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-12-02-欧-亨利-马车夫的座位-from-the-cabby-s-seat
     topic: 欧·亨利《马车夫的座位》From the Cabby's Seat
     status: idea
@@ -3042,6 +3473,11 @@ ideas:
       - Norah Walsh 诺拉
       - The Four Million 四百万
     duration: 600
+    judge:
+      score: 52
+      rank: 42
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-12-02-欧-亨利-带家具出租的房间-the-furnished-room
     topic: 欧·亨利《带家具出租的房间》The Furnished Room
     status: dropped
@@ -3068,9 +3504,15 @@ ideas:
       - 雨钱 胡养真
     lang: zh-CN
     duration: 70
+    judge:
+      score: 91
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-06T11:43:55.198Z
   - id: 2026-12-04-毛大福-蒲松龄
     topic: 《毛大福》｜蒲松龄
-    status: drafted
+    status: dropped
+    drop_reason: 已发布
     source: manual
     created: 2026-12-04
     note: 《聊斋志异》footage

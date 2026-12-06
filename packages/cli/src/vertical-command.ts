@@ -1,7 +1,9 @@
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
+  readdirSync,
   renameSync,
   writeFileSync,
 } from "node:fs";
@@ -185,6 +187,23 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     mkdirSync(path.join(verticalRoot, dir), { recursive: true });
   }
 
+  // Carry the finished narration over: the vertical edition is the same
+  // film with the same words, so re-synthesizing it would only re-spend
+  // the TTS budget to produce different voices. Seeding the cache makes
+  // the vertical make hit every scene, and voice-cast stays off below
+  // for the same reason.
+  const sourceAudioDir = path.join(projectRoot, "assets", "audio");
+  const verticalAudioDir = path.join(verticalRoot, "assets", "audio");
+  if (existsSync(sourceAudioDir)) {
+    for (const entry of readdirSync(sourceAudioDir)) {
+      if (!entry.endsWith(".wav") && !entry.endsWith(".wav.json")) continue;
+      copyFileSync(
+        path.join(sourceAudioDir, entry),
+        path.join(verticalAudioDir, entry),
+      );
+    }
+  }
+
   let derived = verticalArticleMd(sourceMd);
   if (
     Math.max(
@@ -265,6 +284,10 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
   const code = await runMakeCli({
     project: verticalRoot,
     cwd: repoRoot,
+    // The narration arrives pre-cast in the seeded audio (the dub is
+    // baked into the parent's scene WAVs) — re-deciding would only
+    // re-synthesize the character segments.
+    voiceCast: "off",
     ...(opts.imageProvider !== undefined
       ? {
           imageProvider: opts.imageProvider as

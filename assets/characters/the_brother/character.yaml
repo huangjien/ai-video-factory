@@ -1,0 +1,49 @@
+schema: character-profile/1
+id: the_brother
+name: 哥哥
+identity:
+  era_region: Manhattan, New York, circa 1902（本人常驻南美庞塔雷东达一带）
+  role: 新娘的兄长；把妹妹嫁出去的「帮凶」，最后念出纸签上名字的人
+anchors:
+  face_shape:
+    value: 四十上下，圆方脸，红润，浓眉，上唇一撮浓密短髭，下巴留短胡茬，笑起来眼角堆出细纹
+    basis: inferred
+    note: 服化定妆（editorial/v2 定妆照为准），据原文「another accessory」「my guilt rests
+      lightly」的轻佻口吻定神态。
+  silhouette:
+    value: 壮实，站姿松垮、肩膀略前倾；一只手常搭在餐具柜边
+    basis: inferred
+    note: 服化定妆，全片同一身形。
+  hair:
+    value: 深棕短发略乱，鬓角被南美的湿热打湿，贴住额头
+    basis: inferred
+    note: 服化定妆。
+  costume:
+    value: 1902 年黑色晚礼服但略皱起，衬衫领口敞开两粒扣，袖口卷起
+    basis: inferred
+    note: 原文写他从香蕉船赶来，衣着的疲态对应这一段旅程。
+  props:
+    value: 矮脚玻璃杯装的琥珀色白兰地；手里捏着一枚素色空白纸签——纸签上不出现任何文字，标签上的西文由后期叠加
+    basis: sourced
+    source: O. Henry, "The Cactus" (Everybody's Magazine, 1902-10)
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Unrestrained_Young_Man
+    provider: minimax
+    note: 爽直带笑的中年男声；他说话又快又长，是全片唯一的外放声音。
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    note: 同上，Edge 档案音色；英语试音待剪辑确认。
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: superseded
+    file: refs/editorial/v1.jpg
+  - style: editorial
+    version: v2
+    status: approved
+    file: refs/editorial/v2.jpg
+    reviewedBy: 用户
+    reviewedAt: 2026-12-07T10:45:39.514Z

@@ -1,0 +1,44 @@
+schema: character-profile/1
+id: trysdale
+name: 特里斯代尔
+identity:
+  era_region: Manhattan, New York, circa 1902
+  role: 故事限知视角的求婚者；爱德华时代纽约单身绅士
+anchors:
+  face_shape:
+    value: 三十五岁上下，长脸偏窄，颧骨平，灰蓝色眼睛，眉骨略高、眉压得偏低；上唇一撮修剪整齐的深栗色短髭，其余面部干净；唇线薄，嘴角习惯性收着，神态是自以为是的克制
+    basis: inferred
+    note: 服化定妆（editorial/v1 定妆照为准）：短髭按图统一，1902 年纽约绅士常见。
+  silhouette:
+    value: 身形修长挺括，肩线平直，站立时下巴微抬；解手套时肩膀略略前倾
+    basis: inferred
+    note: 服化定妆，全片同一身形。
+  hair:
+    value: 深栗色短发，向后梳贴，鬓角修剪利落，无鬓须、无胡须
+    basis: inferred
+    note: 1902 年纽约绅士发型。
+  costume:
+    value: 黑色呢料晚礼服上衣配白领结；公寓段为深炭灰三件套与同色马甲；婚礼回忆段为黑色礼服，衣襟别一朵白色小饰花
+    basis: inferred
+    note: 原文写明婚礼上「White favors like stars upon their coats」，白色小饰花为原文道具。
+  props:
+    value: 白色羊皮手套——开场逐颗解扣，末镜握在桌边；黑礼帽搁在椅背
+    basis: sourced
+    source: O. Henry, "The Cactus" (Everybody's Magazine, 1902-10)
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Lyrical_Voice
+    provider: minimax
+    note: 低沉抒情的成年男声，撑住他自怜又自矜的叙述语气；与旁白（Male_Announcer）分开。
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: 同上，Edge 档案音色；英语试音待剪辑确认。
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: approved
+    file: refs/editorial/v1.jpg
+    reviewedBy: 用户
+    reviewedAt: 2026-12-07T10:45:39.047Z

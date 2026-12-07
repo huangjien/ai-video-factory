@@ -1,0 +1,72 @@
+schema: character-profile/1
+id: the_sister
+name: 新娘
+identity:
+  era_region: Manhattan, New York, circa 1902
+  role: 求婚的对象、新娘；原文始终未给她名字（哥哥是「only little sister」）
+anchors:
+  face_shape:
+    value: 二十七八岁，鹅蛋脸，浅褐色眼睛，眉淡唇薄，鼻梁窄而直；神情安静，心里有主意但不外露
+    basis: inferred
+    note: 原文写她「convincing beauty」「tremulous and virginal charm」，据此定妆；不给她安名字是忠实于原文。
+  silhouette:
+    value: 纤细，肩窄，坐姿端正，双手自然并在膝上；走路时背挺直
+    basis: inferred
+    note: 服化定妆，全片同一身形。
+  hair:
+    value: 栗褐色头发，1902 年式松松盘起，鬓边留一缕散发
+    basis: inferred
+    note: 服化定妆。
+  costume:
+    value: 浅色（象牙白转浅灰绿）缎面晚装，浅色高领，袖口一枚小珠扣
+    basis: inferred
+    note: 会客室与求婚两段的日常造型（第 23、27、34–35 镜）。
+  props:
+    value: 素色丝袜手套；无珠花、无手提物
+    basis: inferred
+    note: 服化定妆。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Sweet_Lady
+    provider: minimax
+    note: 温柔年轻的女声；她只有两句台词（「明天我把答复送给你」），语气怯而笃定。
+  en-US:
+    voice_id: en-US-JennyNeural
+    provider: edge
+    note: 同上，Edge 档案音色；英语试音待剪辑确认。
+variants:
+  - id: the_sister__bride
+    label: 新娘造型（婚礼）
+    period: "1902"
+    anchors:
+      face_shape:
+        value: 与基础造型同一张脸：二十七八岁，鹅蛋脸，浅褐色眼睛，眉淡唇薄，鼻梁窄而直；神情安静，心里有主意但不外露
+        basis: inferred
+        note: 婚纱造型只换衣服与发型，脸必须是基础造型（editorial/v1）的那一张，不得换人。
+      costume:
+        value: 象牙色缎面婚纱长裙，配薄雾白头纱；礼服无镶钻、无花边繁饰
+        basis: inferred
+        note: 婚礼段（第 15–18 镜）。原文只写「white favors」属新郎一方，未写她的礼服，此造型为改编设定。
+      hair:
+        value: 栗褐色头发在婚礼当日梳起高髻，薄纱下只露出苍白的侧脸
+        basis: inferred
+        note: 婚礼段造型，需与基础造型保持同一张脸。
+      props:
+        value: 薄雾白头纱，长及肩背，纱边有细毛丝
+        basis: inferred
+        note: 婚礼段道具。
+references:
+  - style: editorial
+    version: v1
+    status: approved
+    file: refs/editorial/v1.jpg
+    reviewedBy: 用户
+    reviewedAt: 2026-12-07T10:45:39.283Z
+  - style: editorial
+    version: v2
+    status: superseded
+    file: refs/editorial/v2.jpg
+  - style: editorial
+    version: v3
+    status: superseded
+    file: refs/editorial/v3.jpg

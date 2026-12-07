@@ -120,13 +120,11 @@ it("routes one or multiple cast references without dropping any", async () => {
   expect(plain).not.toHaveBeenCalled();
 });
 
-it("falls back through Cloudflare H3-Image before OpenAI for a text-only request", async () => {
+it("serves via Cloudflare H3-Image and fails loudly when every rung is exhausted", async () => {
   vi.stubEnv("MINIMAX_API_KEY", "minimax");
   vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "cloudflare-account");
   vi.stubEnv("CLOUDFLARE_API_TOKEN", "cloudflare");
-  vi.stubEnv("OPENAI_API_KEY", "openai");
   vi.stubEnv("MINIMAX_API_HOST", "https://api.minimax.io");
-  vi.stubEnv("OPENAI_API_BASE_URL", "https://api.openai.com/v1");
   const calls: string[] = [];
   let cloudflareAvailable = true;
   const jpeg = Buffer.from([255, 216, 255, 217]);
@@ -157,10 +155,6 @@ it("falls back through Cloudflare H3-Image before OpenAI for a text-only request
         headers: { "Content-Type": "image/jpeg" },
       });
     }
-    if (url.includes("openai.com")) {
-      calls.push("openai");
-      return Response.json({ data: [{ b64_json: jpeg.toString("base64") }] });
-    }
     calls.push("minimax");
     return new Response("quota", { status: 429 });
   });
@@ -171,20 +165,19 @@ it("falls back through Cloudflare H3-Image before OpenAI for a text-only request
     expect(cfServed.servedBy).toBe("cloudflare-minimax-h3");
     expect(cfServed.bytes).toEqual(jpegBytes);
     expect(calls.splice(0)).toEqual(["minimax", "cloudflare-minimax-h3"]);
+    // The chain has no OpenAI rung (2026-12-07): when MiniMax and its
+    // Cloudflare fallback are both exhausted, the request FAILS — it
+    // never drifts to another house style.
     cloudflareAvailable = false;
-    const openaiServed = await generateWithChain(chain, request);
-    expect(openaiServed.servedBy).toBe("openai");
-    expect(calls.splice(0)).toEqual([
-      "minimax",
-      "cloudflare-minimax-h3",
-      "openai",
-    ]);
+    await expect(generateWithChain(chain, request)).rejects.toThrow(
+      /minimax: .*cloudflare-minimax-h3:/,
+    );
     vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", undefined);
     expect(
       createImageChain(providerChain(mediaRouting("scene_image"))).map(
         ({ name }) => name,
       ),
-    ).toEqual(["minimax", "openai"]);
+    ).toEqual(["minimax"]);
   } finally {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();

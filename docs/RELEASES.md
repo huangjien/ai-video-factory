@@ -42,6 +42,14 @@ frame, `--no-auto-reference` forces text-only, and an explicit
 actually reaches the provider — the flag was silently dropped by
 `runThumbnail` before.
 
+**Image routes drop OpenAI (2026-12-07).** Automatic image fallback
+chains (scene_image, thumbnail, character_sheet — plain and reference)
+no longer contain OpenAI: MiniMax → Cloudflare H3-Image is the whole
+chain, and an exhausted chain fails the scene loudly instead of drifting
+to another house style. OpenAI stays selectable through an explicit
+`--image-provider openai` (its routing key serves that run's own
+fallbacks); chat/roles routing is untouched.
+
 **Novel adaptations stop at two human gates (2026-12-07).** After 毛大福's
 script drift surfaced only once paid footage existed, fiction adaptations
 marked `kind: novel` on the backlog entry now stop twice for human approval

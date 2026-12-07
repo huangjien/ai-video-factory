@@ -31,32 +31,36 @@ draft:
 # select an available backend before submission or synthesis.
 routing:
   scene_image:
+    # 2026-12-07: automatic image chains never include OpenAI — it stays
+    # available only as an explicit --image-provider choice (its key below
+    # serves that run's own fallbacks). An exhausted chain fails the scene
+    # loudly instead of drifting to another house style.
     default: minimax
     fallback:
-      minimax: [cloudflare-minimax-h3, openai]
-      minimax-h3: [cloudflare-minimax-h3, openai]
-      cloudflare-minimax-h3: [openai]
+      minimax: [cloudflare-minimax-h3]
+      minimax-h3: [cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax-h3]
       openai: [minimax, minimax-h3, gemini]
-      gemini: [minimax, minimax-h3, openai]
+      gemini: [minimax, minimax-h3]
     reference_fallback:
       minimax: [minimax-h3, cloudflare-minimax-h3]
       minimax-h3: [minimax, cloudflare-minimax-h3]
       cloudflare-minimax-h3: [minimax, minimax-h3]
       openai: [minimax, minimax-h3, gemini]
-      gemini: [minimax, minimax-h3, openai]
+      gemini: [minimax, minimax-h3]
   thumbnail:
     default: minimax
     fallback:
-      minimax: [cloudflare-minimax-h3, openai]
-      minimax-h3: [cloudflare-minimax-h3, openai]
-      cloudflare-minimax-h3: [openai]
+      minimax: [cloudflare-minimax-h3]
+      minimax-h3: [cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax-h3]
     reference_fallback:
       minimax-h3: [cloudflare-minimax-h3]
       cloudflare-minimax-h3: [minimax-h3]
   character_sheet:
     default: minimax
     fallback:
-      minimax: [cloudflare-minimax-h3, openai]
+      minimax: [cloudflare-minimax-h3]
   clips:
     default: minimax-h3
     fallback: {}

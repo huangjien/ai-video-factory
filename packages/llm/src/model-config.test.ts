@@ -85,7 +85,6 @@ describe("config/llm.yaml — the single source of model ids", () => {
       expect(providerChain(mediaRouting(role))).toEqual([
         "minimax",
         "cloudflare-minimax-h3",
-        "openai",
       ]);
     }
     expect(providerChain(mediaRouting("scene_image"), undefined, true)).toEqual(

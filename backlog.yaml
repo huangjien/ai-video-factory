@@ -859,7 +859,7 @@ ideas:
       bili-zh: https://www.bilibili.com/video/BV1oZyWzdEVY
   - id: 2026-11-19-工笔画-gongbi-painting-the-engineering-of-l
     topic: 工笔画 Gongbi painting, the engineering of line and layered color
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "A thousand-year-old visual technology that is easy to show on camera and
@@ -878,6 +878,12 @@ ideas:
       rank: 2
       eligible: true
       judged_at: 2026-12-06T11:43:55.198Z
+    drafting_at: 2026-12-07T01:00:05.870Z
+    project: 工笔画-gongbi-painting-the-engineering-of-l
+    drafted_at: 2026-12-07T01:02:04.587Z
+    progress:
+      make-zh: 2026-12-07T01:07:41.601Z
+      translate-en: 2026-12-07T01:09:03.904Z
   - id: 2026-11-19-为什么静止画面更能讲故事-why-stillness-tells-better-
     topic: 为什么静止画面更能讲故事 Why stillness tells better stories
     status: proposed
@@ -3178,7 +3184,7 @@ ideas:
       yt-en: https://youtu.be/1eAam9vKkXY
   - id: 2026-11-30-欧-亨利-蒂尔迪的短暂登场-the-brief-d-but-of-tildy-醉
     topic: 欧·亨利《蒂尔迪的短暂登场》The Brief Début of Tildy：醉汉的一吻让她以为自己被爱，三天后他来道歉
-    status: idea
+    status: drafted
     source: manual
     created: 2026-11-30
     note: 小餐馆两个女侍：美丽的艾琳人人捧，平凡的蒂尔迪无人问津；醉汉塞德斯亲了蒂尔迪一口，她两天里以为自己被爱；第三天他来道歉"醉了才会那样"，她扯下红发带。艾琳："真绅士根本不会来道歉"。单一场景三个人物，约
@@ -3196,6 +3202,18 @@ ideas:
       rank: 3
       eligible: true
       judged_at: 2026-12-06T11:43:55.198Z
+    drafting_at: 2026-12-07T05:00:06.820Z
+    project: 欧-亨利-蒂尔迪的短暂登场-the-brief-d-but-of-tildy-醉
+    drafted_at: 2026-12-07T05:06:06.178Z
+    progress:
+      make-zh: 2026-12-07T05:17:13.080Z
+      translate-en: 2026-12-07T05:20:19.464Z
+      make-en: 2026-12-07T05:33:38.406Z
+      publish-zh: 2026-12-07T05:34:35.661Z
+      publish-en: 2026-12-07T05:42:55.270Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1AekDz3EmS
+      bili-en: https://www.bilibili.com/video/BV1pqkDzuEy6
   - id: 2026-11-30-欧-亨利-信使-by-courier-情侣吵架靠一个街头小孩传话-小孩把情话全译
     topic: 欧·亨利《信使》By Courier：情侣吵架靠一个街头小孩传话，小孩把情话全译成俚语
     status: drafted

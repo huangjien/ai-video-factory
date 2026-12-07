@@ -157,6 +157,11 @@
 | [characters/young_woman_02/refs/manga/v1.png](../characters/young_woman_02/refs/manga/v1.png) | `ed6bd041b86e5f69ac715074aa9e2964fc7dd0c0ee2e6681102c4509305ad1d3` |
 | [characters/young_woman_03/character.yaml](../characters/young_woman_03/character.yaml) | `5bf50a8f07377a233419202a6243fa31c43e6e9d9a946fcf69b966df8e786833` |
 | [characters/young_woman_03/refs/photoreal/v1.jpg](../characters/young_woman_03/refs/photoreal/v1.jpg) | `971631c204aa5fcd9ed64582b506bbfd4eae581c90d5af24628ec2af5e251191` |
+| [characters/yuqian_hu/character.yaml](../characters/yuqian_hu/character.yaml) | `c3e8a57479a136921436d531da9b2c87bbd111d4c5cf88475820b3f4efc63e72` |
+| [characters/yuqian_hu/refs/period-cinema/v1.jpg](../characters/yuqian_hu/refs/period-cinema/v1.jpg) | `ae80cd329f80fbed9b743e43499d0a984ba1aad96f462b0a9e4a1015b6762d88` |
+| [characters/yuqian_hu/refs/period-cinema/v2.jpg](../characters/yuqian_hu/refs/period-cinema/v2.jpg) | `9d1a9cddc15a8ae112b9b7a9553e143e5713afd7f4fdf23f83204d6f657b0410` |
+| [characters/yuqian_scholar/character.yaml](../characters/yuqian_scholar/character.yaml) | `1e5a4342eb208ef6863f45e4b413628c3086f698f5fca5fcfeb04722b51c1cc7` |
+| [characters/yuqian_scholar/refs/period-cinema/v1.jpg](../characters/yuqian_scholar/refs/period-cinema/v1.jpg) | `163658ad724e55c432886fa0f416e37ffdcb05142d79dfdf23cef46885003b69` |
 | [fonts/LXGWWenKai-Regular.ttf](../fonts/LXGWWenKai-Regular.ttf) | `9d5fb31b282e4ac16b6b9aaa0d40c21e947ac6bd2a7f32c814d43f7f5f396bf9` |
 | [fonts/LXGWWenKai.OFL.txt](../fonts/LXGWWenKai.OFL.txt) | `c7baa4a26b1723314991e3ff7925dccbaa62a49da13aec4785ef73089301b218` |
 | [fonts/MaShanZheng-Regular.ttf](../fonts/MaShanZheng-Regular.ttf) | `6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb` |

@@ -104,14 +104,15 @@ const promptFallback =
     : undefined;
 const route = mediaRouting("scene_image");
 const plainChain = createImageChain(providerChain(route));
-// Reference shots prefer H3-Image (multi-reference); image-01 sits right
-// behind it for single-reference shots — the two draw from separate
-// MiniMax allowances, so an H3 429 does not have to be the end of the
-// chain. Flux follows for the shots that need no identity anchor.
+// Reference shots follow the config's own reference_fallback chain
+// (h3 → image-01 → the Cloudflare-hosted H3 gateway, whose neurons
+// budget is separate from the drained Token Plan), with OpenAI kept as
+// the last resort for the shots that outlive every plan.
 const referenceChain = createImageChain([
-  "minimax-h3",
-  "minimax",
-  ...providerChain(route, "minimax-h3").filter((n) => n !== "minimax-h3"),
+  ...new Set([
+    ...providerChain(route, "minimax-h3", true),
+    "openai",
+  ]),
 ]);
 const framesDir = path.join(projectRoot, "assets/frames");
 mkdirSync(framesDir, { recursive: true });

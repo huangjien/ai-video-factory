@@ -288,6 +288,12 @@ export interface BacklogRecordOptions {
   stages: string[];
   /** Adaptation kind — "novel" marks the entry for the two-gate flow. */
   kind?: string;
+  /** Project slug to link the entry to. The directory must exist — a
+   *  typed slug that names nothing would make the board lie. */
+  project?: string;
+  /** Status to set. Only "drafted" — the reconciliation path for a film
+   *  produced outside the backlog. */
+  status?: string;
   cwd?: string;
 }
 
@@ -303,6 +309,12 @@ export async function runBacklogRecord(
   if (opts.kind !== undefined && opts.kind !== "novel") {
     console.error(
       `✗ --kind: unknown kind "${opts.kind}" — only "novel" is defined`,
+    );
+    return 1;
+  }
+  if (opts.status !== undefined && opts.status !== "drafted") {
+    console.error(
+      `✗ --status: only "drafted" can be set here — the other transitions belong to the pipeline`,
     );
     return 1;
   }
@@ -326,6 +338,41 @@ export async function runBacklogRecord(
     return 1;
   }
   let changed = false;
+  // --project: the backlink. The directory must exist — a slug that
+  // names nothing would make the board point at a film that isn't there.
+  if (opts.project !== undefined) {
+    const dir = path.join(repoRoot, "projects", opts.project);
+    if (!existsSync(dir)) {
+      console.error(
+        `✗ --project: projects/${opts.project} does not exist — link the slug of a real project`,
+      );
+      return 1;
+    }
+    if (entry.project !== opts.project) {
+      entry.project = opts.project;
+      changed = true;
+    }
+  }
+  // --status drafted: reconcile a film produced outside the backlog
+  // (an ad-hoc session that never went through --from-backlog). Only an
+  // OPEN entry may be reconciled, and only once it points at a project.
+  if (opts.status !== undefined) {
+    if (entry.status !== "idea" && entry.status !== "proposed") {
+      console.error(
+        `✗ --status: ${entry.id} is ${entry.status} — only an open entry (idea/proposed) can be reconciled`,
+      );
+      return 1;
+    }
+    if (entry.project === undefined) {
+      console.error(
+        `✗ --status: ${entry.id} has no project — pass --project <slug> so the record points at the film`,
+      );
+      return 1;
+    }
+    entry.status = "drafted";
+    entry.drafted_at = new Date().toISOString();
+    changed = true;
+  }
   if (opts.kind !== undefined && entry.kind !== opts.kind) {
     entry.kind = opts.kind;
     changed = true;
@@ -355,6 +402,8 @@ export async function runBacklogRecord(
   saveBacklogStore(repoRoot, store);
   console.log(`✓ ${entry.id}${entry.project ? ` → ${entry.project}` : ""}`);
   if (opts.kind !== undefined) console.log(`  kind: ${entry.kind}`);
+  if (opts.project !== undefined) console.log(`  project: ${entry.project}`);
+  if (opts.status !== undefined) console.log(`  status: ${entry.status}`);
   for (const stage of opts.stages) {
     if (typeof entry.progress[stage] === "string") {
       console.log(`  ${stage}: ${entry.progress[stage]}`);
@@ -503,12 +552,22 @@ export function registerBacklog(program: Command): void {
       "stage receipts to stamp, e.g. script-review characters",
     )
     .option("--kind <kind>", 'adaptation kind — only "novel" is defined')
+    .option(
+      "--project <slug>",
+      "link the entry to a produced project (projects/<slug> must exist)",
+    )
+    .option(
+      "--status <status>",
+      'set the status — only "drafted" (reconcile a film produced outside the backlog)',
+    )
     .option("--cwd <dir>")
     .action(async (target: string, stages: string[], opts) => {
       process.exitCode = await runBacklogRecord({
         target,
         stages,
         ...(opts.kind !== undefined ? { kind: opts.kind } : {}),
+        ...(opts.project !== undefined ? { project: opts.project } : {}),
+        ...(opts.status !== undefined ? { status: opts.status } : {}),
         ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
       });
     });

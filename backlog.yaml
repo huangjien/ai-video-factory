@@ -884,6 +884,7 @@ ideas:
     progress:
       make-zh: 2026-12-07T01:07:41.601Z
       translate-en: 2026-12-07T01:09:03.904Z
+      make-en: 2026-12-07T10:00:36.705Z
   - id: 2026-11-19-为什么静止画面更能讲故事-why-stillness-tells-better-
     topic: 为什么静止画面更能讲故事 Why stillness tells better stories
     status: proposed
@@ -3234,7 +3235,7 @@ ideas:
       yt-en: https://youtu.be/ztG0zOfhGOE
   - id: 2026-12-02-欧-亨利-五月是个结婚月
     topic: 欧·亨利《五月是个结婚月》The Marry Month of May
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-02
     note: 富家女往地下室堆冰，想阻止父亲向女管家求婚，最后自己跟送冰工私奔。适合拍成室内反转喜剧。英文原文
@@ -3249,6 +3250,12 @@ ideas:
       rank: 9
       eligible: true
       judged_at: 2026-12-06T11:43:55.198Z
+    project: the-marry-month-of-may
+    drafted_at: 2026-12-07T10:02:37.736Z
+    progress:
+      make-zh: 2026-12-07T10:02:37.737Z
+      make-en: 2026-12-07T10:02:37.737Z
+      publish-zh: 2026-12-07T10:02:37.737Z
   - id: 2026-12-02-欧-亨利-仙人掌
     topic: 欧·亨利《仙人掌》The Cactus
     status: idea
@@ -3266,6 +3273,8 @@ ideas:
       rank: 20
       eligible: true
       judged_at: 2026-12-06T11:43:55.198Z
+    kind: novel
+    progress: {}
   - id: 2026-12-02-欧-亨利-华而不实
     topic: 欧·亨利《华而不实》Lost on Dress Parade
     status: idea
@@ -3283,6 +3292,8 @@ ideas:
       rank: 10
       eligible: true
       judged_at: 2026-12-06T11:43:55.198Z
+    kind: novel
+    progress: {}
   - id: 2026-12-02-欧-亨利-麦琪的礼物-the-gift-of-the-magi
     topic: 欧·亨利《麦琪的礼物》The Gift of the Magi
     status: dropped
@@ -3436,6 +3447,8 @@ ideas:
       rank: 16
       eligible: true
       judged_at: 2026-12-06T11:43:55.198Z
+    kind: novel
+    progress: {}
   - id: 2026-12-02-欧-亨利-红毛酋长的赎金-the-ransom-of-red-chief
     topic: 欧·亨利《红毛酋长的赎金》The Ransom of Red Chief
     status: drafted
@@ -3479,6 +3492,8 @@ ideas:
       rank: 24
       eligible: true
       judged_at: 2026-12-06T11:43:55.198Z
+    kind: novel
+    progress: {}
   - id: 2026-12-02-欧-亨利-马车夫的座位-from-the-cabby-s-seat
     topic: 欧·亨利《马车夫的座位》From the Cabby's Seat
     status: idea
@@ -3501,6 +3516,8 @@ ideas:
       rank: 42
       eligible: true
       judged_at: 2026-12-06T11:43:55.198Z
+    kind: novel
+    progress: {}
   - id: 2026-12-02-欧-亨利-带家具出租的房间-the-furnished-room
     topic: 欧·亨利《带家具出租的房间》The Furnished Room
     status: dropped

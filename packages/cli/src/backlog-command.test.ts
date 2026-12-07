@@ -317,6 +317,70 @@ describe("runBacklogRecord — novel gate receipts", () => {
     ).toBeUndefined();
   });
 
+  it("refuses a project slug that names no directory", async () => {
+    const seeded = seedEntry({ status: "idea" });
+    consoleErrors = [];
+    expect(
+      await runBacklogRecord({
+        target: seeded.id,
+        stages: [],
+        project: "no-such-film",
+        cwd: repoRoot,
+      }),
+    ).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(
+      /projects\/no-such-film does not exist/,
+    );
+  });
+
+  it("refuses to set a status other than drafted", async () => {
+    const seeded = seedEntry({ status: "idea" });
+    consoleErrors = [];
+    expect(
+      await runBacklogRecord({
+        target: seeded.id,
+        stages: [],
+        status: "dropped",
+        cwd: repoRoot,
+      }),
+    ).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(/only "drafted" can be set/);
+  });
+
+  it("reconciles a film produced outside the backlog", async () => {
+    mkdirSync(path.join(repoRoot, "projects", "ad-hoc-film"), {
+      recursive: true,
+    });
+    const seeded = seedEntry({ status: "idea" });
+    expect(
+      await runBacklogRecord({
+        target: seeded.id,
+        stages: [],
+        project: "ad-hoc-film",
+        status: "drafted",
+        cwd: repoRoot,
+      }),
+    ).toBe(0);
+    const entry = loadBacklogEntry(repoRoot, seeded.id)!;
+    expect(entry?.status).toBe("drafted");
+    expect(entry?.project).toBe("ad-hoc-film");
+    expect(entry?.drafted_at).toBeDefined();
+  });
+
+  it("refuses to mark an entry drafted without a project", async () => {
+    const seeded = seedEntry({ status: "idea" });
+    consoleErrors = [];
+    expect(
+      await runBacklogRecord({
+        target: seeded.id,
+        stages: [],
+        status: "drafted",
+        cwd: repoRoot,
+      }),
+    ).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(/has no project/);
+  });
+
   it("reports an unknown target", async () => {
     consoleErrors = [];
     expect(

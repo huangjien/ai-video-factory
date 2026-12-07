@@ -1121,6 +1121,12 @@ gates for a novel entry with the pending one as the continue command;
 spent); the auto-producer drafts a novel entry and parks it
 (awaiting-approval) instead of rendering and publishing unattended.
 
+A film produced outside the backlog (an ad-hoc session that never went
+through `--from-backlog`) is reconciled into the store the same way:
+`video backlog record <id> --project <slug> --status drafted` links the entry
+to the project on disk and marks it produced — the project directory must
+exist, and only an open entry may be reconciled.
+
 Design: [`docs/plans/2026-11-18-backlog-feature-design.md`](./plans/2026-11-18-backlog-feature-design.md).
 
 ### Harvest: from documents, and from demand

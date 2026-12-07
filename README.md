@@ -324,7 +324,11 @@ against their own API key.
 Hosted providers return their own output sizes; scenes are fitted to the
 requested 1920×1080 frame at render time. `video thumbnail` takes the
 same providers through `--provider` (`mock | minimax | openai | gemini`,
-`mock` still the default there).
+`mock` still the default there). Since 2026-12-07 the thumbnail
+auto-picks `assets/images/scene_1.jpg` as a style reference and rides the
+minimax-h3 edit chain, so the cover inherits the film's own
+medium/palette instead of a text-only guess (`--no-auto-reference` opts
+out; `--reference <img>` picks a different frame).
 
 ```bash
 video make my-project                           # scene visuals via MiniMax (default)
@@ -381,6 +385,17 @@ failures are surfaced readably (envelope status 2056 etc.). Output is
 `thumbnail.jpg` (JPEG) for the real provider, `thumbnail.png` for the mock.
 The **MockImageProvider** stays the default — deterministic, offline,
 hash-derived solid color.
+
+**Style match (2026-12-07)**: with `assets/images/scene_1.jpg` on disk,
+the thumbnail auto-picks it as the reference and switches to the
+minimax-h3 edit chain (`cloudflare-minimax-h3` fallback) — the cover is
+re-composed from the film's own pixels, keeping medium, palette and
+lighting instead of drifting like text-only generation. An explicit
+`--provider` stands the auto-pick down; `--reference <img>` chooses a
+different frame; `--no-auto-reference` forces text-only. When the
+reference chain fails, generation fails loudly (retry with
+`--no-auto-reference` for a text-only cover) — no silent style-drift
+fallback art.
 
 ### Shorts clip — `video shorts <project>`
 

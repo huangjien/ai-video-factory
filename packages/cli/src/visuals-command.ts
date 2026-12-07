@@ -223,7 +223,7 @@ export function registerVisuals(program: Command): void {
     .option("--cwd <dir>", "base directory for the project")
     .option(
       "--image-provider <provider>",
-      "image provider: minimax (default) | minimax-h3 | cloudflare-flux-schnell | openai | gemini | mock | none",
+      "image provider: minimax (default) | minimax-h3 | cloudflare-minimax-h3 | openai | gemini | mock | none",
     )
     .option(
       "--image-sources <mode>",

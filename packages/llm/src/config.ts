@@ -53,7 +53,7 @@ const ROLE_NAMES = [
 const imageProvider = z.enum([
   "minimax",
   "minimax-h3",
-  "cloudflare-flux-schnell",
+  "cloudflare-minimax-h3",
   "openai",
   "gemini",
   "mock",

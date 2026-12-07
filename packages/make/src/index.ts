@@ -76,7 +76,7 @@ import {
   type AudioAssetProvider,
 } from "@video/audio-assets";
 import {
-  CloudflareFluxSchnellImageProvider,
+  CloudflareMinimaxH3ImageProvider,
   GeminiImageProvider,
   MiniMaxH3ImageProvider,
   MiniMaxImageProvider,
@@ -951,7 +951,7 @@ export async function syncStoryboardFromArticle(
 const IMAGE_PROVIDER_VALUES = [
   "minimax",
   "minimax-h3",
-  "cloudflare-flux-schnell",
+  "cloudflare-minimax-h3",
   "openai",
   "gemini",
   "mock",
@@ -1044,7 +1044,7 @@ export function createImageChain(
     "minimax-h3": "MINIMAX_API_KEY",
     openai: "OPENAI_API_KEY",
     gemini: "GEMINI_API_KEY",
-    "cloudflare-flux-schnell": "CLOUDFLARE_API_TOKEN",
+    "cloudflare-minimax-h3": "CLOUDFLARE_API_TOKEN",
   };
   return providers.flatMap<{ name: string; provider: ImageProvider }>(
     (name, index) => {
@@ -1054,7 +1054,7 @@ export function createImageChain(
       if (index > 0 && !process.env[keys[name]]) return [];
       if (
         index > 0 &&
-        name === "cloudflare-flux-schnell" &&
+        name === "cloudflare-minimax-h3" &&
         !process.env["CLOUDFLARE_ACCOUNT_ID"]
       )
         return [];
@@ -1063,7 +1063,7 @@ export function createImageChain(
         "minimax-h3": MiniMaxH3ImageProvider,
         openai: OpenAIImageProvider,
         gemini: GeminiImageProvider,
-        "cloudflare-flux-schnell": CloudflareFluxSchnellImageProvider,
+        "cloudflare-minimax-h3": CloudflareMinimaxH3ImageProvider,
       };
       return [{ name, provider: new constructors[name]() }];
     },

@@ -31,6 +31,16 @@ export interface ThumbnailOptions {
   /** Reference image for edit-capable providers (minimax-h3). Read from
    *  disk, Base64-encoded, and sent as the edit's reference. */
   referencePath?: string | undefined;
+  /** Auto-pick `assets/images/scene_1.jpg` as the style reference when no
+   *  `referencePath` is given (2026-12-07: the film's own frame pins
+   *  medium/palette/lighting a text suffix cannot). `video thumbnail`
+   *  defaults it on (`--no-auto-reference` disables); `video youtube`
+   *  opts in at its auto-generate call. */
+  autoReference?: boolean | undefined;
+  /** True when a human passed `--provider` — their choice wins for the
+   *  run, so the auto-pick stands down. `video youtube`'s providerName
+   *  ("minimax") is a pipeline default, not a choice, and omits this. */
+  providerExplicit?: boolean | undefined;
 }
 
 /**
@@ -69,6 +79,38 @@ export function applyVisualIdentity(
   return parts.join("\n");
 }
 
+/** Edit-mode brief prepended when a frame rides along (2026-12-07): the
+ *  prompt must tell the model to KEEP the reference's look while
+ *  re-composing — without it an edit prompt reads as free scene text and
+ *  the model may redraw in its own taste. The v0.10.3 style suffix stays
+ *  behind it as the redundancy net. */
+export const THUMBNAIL_REFERENCE_BRIEF =
+  "The attached reference is a frame from the finished video. Keep its exact art medium, palette, linework and lighting; re-compose it as this video's thumbnail with one clear focal subject that stays readable at small size.";
+
+/**
+ * Which image anchors the thumbnail's style, if any. An explicit
+ * `--reference` wins; then the auto-picked first scene frame — the film's
+ * own pixels are the only style contract the model cannot drift from (the
+ * text-only style suffix shipped in v0.10.3 still left thumbnails looking
+ * like a different film). An explicit `--provider` stands the auto-pick
+ * down; a chosen provider the frame can't help would ignore or misread
+ * it, so the reference only ever rides the minimax-h3 chain (decided by
+ * the caller).
+ */
+export function resolveThumbnailReference(opts: {
+  projectRoot: string;
+  referencePath?: string | undefined;
+  autoReference?: boolean | undefined;
+  providerExplicit?: boolean | undefined;
+}): { path: string; auto: boolean } | null {
+  if (opts.referencePath !== undefined) {
+    return { path: opts.referencePath, auto: false };
+  }
+  if (!opts.autoReference || opts.providerExplicit) return null;
+  const frame = path.join(opts.projectRoot, "assets", "images", "scene_1.jpg");
+  return existsSync(frame) ? { path: frame, auto: true } : null;
+}
+
 function safeGitHead(cwd: string): string {
   try {
     return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
@@ -101,6 +143,10 @@ export async function generateThumbnailImage(opts: {
   /** Reference image for edit-capable providers (minimax-h3): the edit
    *  re-renders the subject from this image instead of from text alone. */
   referencePath?: string | undefined;
+  /** See {@link ThumbnailOptions.autoReference}. */
+  autoReference?: boolean | undefined;
+  /** See {@link ThumbnailOptions.providerExplicit}. */
+  providerExplicit?: boolean | undefined;
 }): Promise<string | null> {
   const projectRoot = opts.projectRoot;
   // The run record's duration is the WORK, not the wrapper: a
@@ -134,7 +180,56 @@ export async function generateThumbnailImage(opts: {
       identity = null;
     }
   }
-  const prompt = applyVisualIdentity(basePrompt, identity);
+  const route = mediaRouting("thumbnail");
+  const reference = resolveThumbnailReference({
+    projectRoot,
+    ...(opts.referencePath !== undefined
+      ? { referencePath: opts.referencePath }
+      : {}),
+    ...(opts.autoReference !== undefined
+      ? { autoReference: opts.autoReference }
+      : {}),
+    ...(opts.providerExplicit !== undefined
+      ? { providerExplicit: opts.providerExplicit }
+      : {}),
+  });
+  // A reference needs a reference-capable chain, and it always rides
+  // minimax-h3: `minimax` (image-01) has one reference slot and it means
+  // CHARACTER likeness — a style frame would be misread as a person. An
+  // explicit `--provider` other than minimax-h3 wins for that run and
+  // goes text-only; the frame is dropped loudly, not silently ignored.
+  let primary: Exclude<ImageProviderName, "none"> =
+    opts.providerName ?? route.default;
+  let referenceUsed: { path: string; auto: boolean } | null = null;
+  if (reference !== null) {
+    if (opts.providerExplicit && primary !== "minimax-h3") {
+      console.log(
+        `  reference dropped: --provider ${primary} cannot use a reference (minimax-h3 edit mode only)`,
+      );
+    } else {
+      referenceUsed = reference;
+      primary = "minimax-h3";
+      console.log(
+        `  reference: ${path.basename(reference.path)} (${reference.auto ? "auto-picked scene frame" : "explicit"}) — style comes from the film's own pixels`,
+      );
+    }
+  }
+  const referenceImages = referenceUsed
+    ? [
+        {
+          base64: (await readFile(referenceUsed.path)).toString("base64"),
+          contentType: referenceUsed.path.toLowerCase().endsWith(".png")
+            ? "image/png"
+            : "image/jpeg",
+        },
+      ]
+    : undefined;
+  const prompt = applyVisualIdentity(
+    referenceImages !== undefined
+      ? `${THUMBNAIL_REFERENCE_BRIEF}\n${basePrompt}`
+      : basePrompt,
+    identity,
+  );
   if (prompt !== basePrompt) {
     console.log(
       `thumbnail: applied video visual identity (style/setting from article.md)`,
@@ -146,22 +241,6 @@ export async function generateThumbnailImage(opts: {
   const width = opts.width ?? 1280;
   const height = opts.height ?? 720;
 
-  const route = mediaRouting("thumbnail");
-  const primary = opts.providerName ?? route.default;
-  let referenceImages: { base64: string; contentType: string }[] | undefined;
-  if (primary === "minimax-h3" && opts.referencePath !== undefined) {
-    referenceImages = [
-      {
-        base64: (await readFile(opts.referencePath)).toString("base64"),
-        contentType: opts.referencePath.toLowerCase().endsWith(".png")
-          ? "image/png"
-          : "image/jpeg",
-      },
-    ];
-    console.log(
-      `  reference: ${path.basename(opts.referencePath)} (H3 edit mode)`,
-    );
-  }
   const chain = createImageChain(
     providerChain(route, primary, referenceImages !== undefined),
     { width, height },
@@ -201,7 +280,12 @@ export async function generateThumbnailImage(opts: {
     actor: "tool" as const,
     tool: providerName,
     input_commit: safeGitHead(projectRoot),
-    input_files: ["youtube/thumbnail-prompt.txt"],
+    input_files: [
+      "youtube/thumbnail-prompt.txt",
+      ...(referenceUsed !== null
+        ? [path.relative(projectRoot, referenceUsed.path)]
+        : []),
+    ],
     output_files: [
       result.contentType === "image/jpeg"
         ? `youtube/${baseName}.jpg`
@@ -260,6 +344,11 @@ export async function runThumbnail(opts: ThumbnailOptions): Promise<number> {
     ...(opts.providerName !== undefined
       ? { providerName: opts.providerName }
       : {}),
+    providerExplicit: opts.providerName !== undefined,
+    ...(opts.referencePath !== undefined
+      ? { referencePath: opts.referencePath }
+      : {}),
+    autoReference: opts.autoReference,
     width: opts.width ?? (vertical ? 720 : 1280),
     height: opts.height ?? (vertical ? 1280 : 720),
     baseName,
@@ -346,11 +435,15 @@ export function registerThumbnail(program: Command): void {
     )
     .option(
       "--provider <name>",
-      "image provider: mock|minimax|minimax-h3|cloudflare-flux-schnell|openai|gemini (default and fallbacks in llm.yaml routing.thumbnail)",
+      "image provider: mock|minimax|minimax-h3|cloudflare-minimax-h3|openai|gemini (default and fallbacks in llm.yaml routing.thumbnail)",
     )
     .option(
       "--reference <path>",
-      "reference image for minimax-h3 edit mode: the thumbnail re-renders this image's subject (jpg/png)",
+      "reference image for minimax-h3 edit mode: the thumbnail re-renders this image's subject; overrides the auto-picked scene frame (jpg/png)",
+    )
+    .option(
+      "--no-auto-reference",
+      "don't auto-pick assets/images/scene_1.jpg as the style reference — text-only generation (style may drift from the video)",
     )
     .action(
       async (
@@ -362,6 +455,7 @@ export function registerThumbnail(program: Command): void {
           format?: "landscape" | "vertical";
           provider?: Exclude<ImageProviderName, "none">;
           reference?: string;
+          autoReference?: boolean;
         },
       ) => {
         process.exitCode = await runThumbnail({
@@ -370,12 +464,14 @@ export function registerThumbnail(program: Command): void {
           ...(opts.width !== undefined ? { width: opts.width } : {}),
           ...(opts.height !== undefined ? { height: opts.height } : {}),
           ...(opts.format !== undefined ? { format: opts.format } : {}),
+          providerExplicit: opts.provider !== undefined,
           ...(opts.provider !== undefined
             ? { providerName: opts.provider }
             : {}),
           ...(opts.reference !== undefined
             ? { referencePath: opts.reference }
             : {}),
+          autoReference: opts.autoReference,
         });
       },
     );

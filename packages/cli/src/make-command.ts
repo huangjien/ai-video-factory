@@ -80,8 +80,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
   try {
     const entry = loadBacklogStore(repoRoot).ideas.find(
-      (candidate) =>
-        candidate.project === path.basename(resolvedProject.root),
+      (candidate) => candidate.project === path.basename(resolvedProject.root),
     );
     const missing = entry === undefined ? [] : novelGatesPending(entry);
     if (missing.length > 0) {
@@ -96,7 +95,9 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   } catch (err) {
     // A corrupt backlog store must not block a non-novel render — say so
     // and continue (the gates only act on a readable entry).
-    console.error(`! backlog store unreadable, novel gates skipped: ${(err as Error).message}`);
+    console.error(
+      `! backlog store unreadable, novel gates skipped: ${(err as Error).message}`,
+    );
   }
 
   // Banner BEFORE the run: the first live progress lines arrive with
@@ -216,7 +217,7 @@ export function registerMake(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "scene-image provider: minimax, minimax-h3, cloudflare-flux-schnell, openai, gemini, mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
+      "scene-image provider: minimax, minimax-h3, cloudflare-minimax-h3, openai, gemini, mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
     )
     .option(
       "--image-sources <mode>",

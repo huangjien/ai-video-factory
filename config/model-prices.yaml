@@ -27,7 +27,7 @@ plans:
     weekly: unlimited
     covers: [chat, image, tts]
     quota_source: "10k neurons/天免费；超出 $0.011/1k neurons（dash.cloudflare.com 面板）"
-    note: "≈ flux-1-schnell 29 张/天免费（约 346 neurons/张@1080p@4steps）；适合预览、草稿与 minimax 窗口耗尽时的溢出"
+    note: "图像回退已从 flux-schnell 换成 minimax/h3-image（2026-12-07，token 计价，单张 neuron 折算未披露）；适合预览、草稿与 minimax 窗口耗尽时的溢出"
   - provider: openai
     plan: pay-as-you-go
     window: "-"
@@ -79,17 +79,16 @@ prices:
     pending: true
   # ── image：Cloudflare Workers AI（同类能力）──
   - provider: cloudflare-workers-ai
-    model: "@cf/black-forest-labs/flux-1-schnell"
+    model: minimax/h3-image
     capability: image
     unit: per-image
-    price: 0.0038
-    currency: usd
-    tier: 2
+    tier: 3
     source: official
-    source_url: "https://developers.cloudflare.com/workers-ai/platform/pricing/"
-    verified: "2026-12-06"
+    source_url: "https://developers.cloudflare.com/ai/models/minimax/h3-image/"
+    verified: "2026-12-07"
     plan: cloudflare-workers-ai
-    note: "官方单价 $0.0000528/512² tile + $0.0001056/step；按 1920×1080 @4 steps 约 8–12 tile 估算 $0.0038–0.0057。每日免费 10k neurons"
+    pending: true
+    note: "经 Cloudflare 计费的 H3-Image（2026-12-07 替代 flux-schnell）；MiniMax provider token 单价 input image $1.50 / input text $2.30 / output image $3.80 每 1M tokens，单张折算待人工核实"
   - provider: cloudflare-workers-ai
     model: "@cf/black-forest-labs/flux-2-klein-4b"
     capability: image

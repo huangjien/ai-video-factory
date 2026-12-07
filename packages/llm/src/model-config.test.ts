@@ -84,16 +84,16 @@ describe("config/llm.yaml — the single source of model ids", () => {
     ] as const) {
       expect(providerChain(mediaRouting(role))).toEqual([
         "minimax",
-        "cloudflare-flux-schnell",
+        "cloudflare-minimax-h3",
         "openai",
       ]);
     }
     expect(providerChain(mediaRouting("scene_image"), undefined, true)).toEqual(
-      ["minimax", "minimax-h3"],
+      ["minimax", "minimax-h3", "cloudflare-minimax-h3"],
     );
     expect(
       providerChain(mediaRouting("thumbnail"), "minimax-h3", true),
-    ).toEqual(["minimax-h3"]);
+    ).toEqual(["minimax-h3", "cloudflare-minimax-h3"]);
   });
 
   it("reads ordered media fallbacks and lets a routing-only override replace one route", () => {
@@ -127,6 +127,9 @@ describe("config/llm.yaml — the single source of model ids", () => {
       "f5tts",
       "voicebox",
       "minimax",
+      "cloudflare-minimax",
+      "cloudflare-melotts",
+      "cloudflare-aura",
       "edge",
     ]);
     expect(defaultModel("image", "minimax")).toBe(model);

@@ -120,7 +120,7 @@ it("routes one or multiple cast references without dropping any", async () => {
   expect(plain).not.toHaveBeenCalled();
 });
 
-it("falls back through Cloudflare before OpenAI for a text-only request", async () => {
+it("falls back through Cloudflare H3-Image before OpenAI for a text-only request", async () => {
   vi.stubEnv("MINIMAX_API_KEY", "minimax");
   vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "cloudflare-account");
   vi.stubEnv("CLOUDFLARE_API_TOKEN", "cloudflare");
@@ -130,22 +130,36 @@ it("falls back through Cloudflare before OpenAI for a text-only request", async 
   const calls: string[] = [];
   let cloudflareAvailable = true;
   const jpeg = Buffer.from([255, 216, 255, 217]);
-  const image = jpeg.toString("base64");
+  const jpegBytes = new Uint8Array(jpeg);
   vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
     if (url.includes("cloudflare.com")) {
-      calls.push("cloudflare-flux-schnell");
-      expect(url).toContain("/ai/run/@cf/black-forest-labs/flux-1-schnell");
+      calls.push("cloudflare-minimax-h3");
+      expect(url).toContain("/ai/run");
       expect(JSON.parse(String(init?.body))).toEqual({
-        prompt: "Park in May",
-        steps: 4,
+        model: "minimax/h3-image",
+        input: {
+          prompt: "Park in May",
+          size: "1920x1080",
+          n: 1,
+          output_format: "jpeg",
+          disable_prompt_enhanced: true,
+        },
       });
       return cloudflareAvailable
-        ? Response.json({ success: true, result: { image } })
+        ? Response.json({
+            state: "Completed",
+            result: { image: "https://cdn.minimax.io/h3/abc.jpg" },
+          })
         : new Response("quota", { status: 429 });
+    }
+    if (url.includes("cdn.minimax.io")) {
+      return new Response(jpeg, {
+        headers: { "Content-Type": "image/jpeg" },
+      });
     }
     if (url.includes("openai.com")) {
       calls.push("openai");
-      return Response.json({ data: [{ b64_json: image }] });
+      return Response.json({ data: [{ b64_json: jpeg.toString("base64") }] });
     }
     calls.push("minimax");
     return new Response("quota", { status: 429 });
@@ -153,18 +167,16 @@ it("falls back through Cloudflare before OpenAI for a text-only request", async 
   const request = { prompt: "Park in May", width: 1920, height: 1080 };
   try {
     const chain = createImageChain(providerChain(mediaRouting("scene_image")));
-    await expect(generateWithChain(chain, request)).resolves.toMatchObject({
-      servedBy: "cloudflare-flux-schnell",
-      bytes: jpeg,
-    });
-    expect(calls.splice(0)).toEqual(["minimax", "cloudflare-flux-schnell"]);
+    const cfServed = await generateWithChain(chain, request);
+    expect(cfServed.servedBy).toBe("cloudflare-minimax-h3");
+    expect(cfServed.bytes).toEqual(jpegBytes);
+    expect(calls.splice(0)).toEqual(["minimax", "cloudflare-minimax-h3"]);
     cloudflareAvailable = false;
-    await expect(generateWithChain(chain, request)).resolves.toMatchObject({
-      servedBy: "openai",
-    });
+    const openaiServed = await generateWithChain(chain, request);
+    expect(openaiServed.servedBy).toBe("openai");
     expect(calls.splice(0)).toEqual([
       "minimax",
-      "cloudflare-flux-schnell",
+      "cloudflare-minimax-h3",
       "openai",
     ]);
     vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", undefined);

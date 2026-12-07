@@ -221,6 +221,21 @@ to `assets/images/contact-sheet.png` for review. `video approve visuals
 <project>` freezes the set; add `require_visual_approval: true` to
 `article.md` frontmatter to make `video make` enforce it.
 
+### The thumbnail inherits the film's own pixels (2026-12-07)
+
+Text style contracts (the v0.10.3 suffix) could not stop the thumbnail
+reading as a different film. `video thumbnail` now auto-picks
+`assets/images/scene_1.jpg` and rides the minimax-h3 edit chain — the
+prompt (`THUMBNAIL_REFERENCE_BRIEF` + `applyVisualIdentity`) tells the
+model to KEEP the frame's medium/palette/linework/lighting and
+re-compose as a cover. Precedence: explicit `--reference` > auto-picked
+`scene_1.jpg` > text-only; an explicit `--provider` (one a frame cannot
+help, i.e. anything but minimax-h3) stands the auto-pick down and drops
+an explicit reference loudly. The frame never goes to `minimax`
+(image-01): its single reference slot is a character likeness, and a
+style frame would be misread as a person. Reference-chain failure fails
+loudly — retry with `--no-auto-reference` for a text-only cover.
+
 ### Generated images carry NO readable text
 
 **Hard rule. Image models cannot render writing — they emit

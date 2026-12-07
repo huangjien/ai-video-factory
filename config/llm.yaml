@@ -33,28 +33,30 @@ routing:
   scene_image:
     default: minimax
     fallback:
-      minimax: [cloudflare-flux-schnell, openai]
-      minimax-h3: [cloudflare-flux-schnell, openai]
-      cloudflare-flux-schnell: [openai]
+      minimax: [cloudflare-minimax-h3, openai]
+      minimax-h3: [cloudflare-minimax-h3, openai]
+      cloudflare-minimax-h3: [openai]
       openai: [minimax, minimax-h3, gemini]
       gemini: [minimax, minimax-h3, openai]
     reference_fallback:
-      minimax: [minimax-h3]
-      minimax-h3: [minimax]
+      minimax: [minimax-h3, cloudflare-minimax-h3]
+      minimax-h3: [minimax, cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax, minimax-h3]
       openai: [minimax, minimax-h3, gemini]
       gemini: [minimax, minimax-h3, openai]
   thumbnail:
     default: minimax
     fallback:
-      minimax: [cloudflare-flux-schnell, openai]
-      minimax-h3: [cloudflare-flux-schnell, openai]
-      cloudflare-flux-schnell: [openai]
+      minimax: [cloudflare-minimax-h3, openai]
+      minimax-h3: [cloudflare-minimax-h3, openai]
+      cloudflare-minimax-h3: [openai]
     reference_fallback:
-      minimax-h3: []
+      minimax-h3: [cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax-h3]
   character_sheet:
     default: minimax
     fallback:
-      minimax: [cloudflare-flux-schnell, openai]
+      minimax: [cloudflare-minimax-h3, openai]
   clips:
     default: minimax-h3
     fallback: {}
@@ -67,8 +69,17 @@ routing:
   audio: &speech_routing
     default: minimax
     fallback:
-      f5tts: [voicebox, minimax, cloudflare-minimax, cloudflare-melotts, cloudflare-aura, edge]
-      voicebox: [minimax, cloudflare-minimax, cloudflare-melotts, cloudflare-aura, edge]
+      f5tts:
+        [
+          voicebox,
+          minimax,
+          cloudflare-minimax,
+          cloudflare-melotts,
+          cloudflare-aura,
+          edge,
+        ]
+      voicebox:
+        [minimax, cloudflare-minimax, cloudflare-melotts, cloudflare-aura, edge]
       minimax: [cloudflare-minimax, cloudflare-melotts, cloudflare-aura, edge]
       cloudflare-minimax: [cloudflare-melotts, cloudflare-aura, edge]
       cloudflare-melotts: [cloudflare-aura, edge]
@@ -93,7 +104,12 @@ models:
   image:
     minimax: image-01
     minimax-h3: MiniMax-H3-Image
-    cloudflare-flux-schnell: "@cf/black-forest-labs/flux-1-schnell"
+    # Cloudflare-hosted H3-Image — same model as minimax-h3, billed via
+    # CLOUDFLARE_ACCOUNT_ID/CLOUDFLARE_API_TOKEN, reference-capable
+    # (developers.cloudflare.com/ai/models/minimax/h3-image). Replaced
+    # flux-schnell (2026-12-07): the chain must never hold a
+    # reference-blind image model.
+    cloudflare-minimax-h3: minimax/h3-image
     openai: gpt-image-2.6-flare
     gemini: gemini-3.1-flash-image
   video:

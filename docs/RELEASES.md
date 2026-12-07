@@ -17,6 +17,31 @@ video research → script → storyboard → audio (TTS) → audio-asset (BGM+SF
 
 ## Unreleased — the public install: Apache-2.0, one bundled npm package
 
+**flux-schnell removed from every image route (2026-12-07).** The
+Cloudflare FLUX.1 Schnell fallback has no reference-image endpoint, so any
+character-anchored scene that fell to it was redrawn from text alone —
+identity drift. It is gone from `routing.scene_image`, `routing.thumbnail`,
+`routing.character_sheet`, the provider registry, and the `--image-provider`
+choices. The replacement Cloudflare fallback is `cloudflare-minimax-h3`
+(`minimax/h3-image`, billed with `CLOUDFLARE_ACCOUNT_ID` +
+`CLOUDFLARE_API_TOKEN`), which is reference-capable (1–16 images) and
+therefore also joins the `reference_fallback` chains after the direct
+minimax models. `cloudflare-minimax-image-01` was evaluated and rejected:
+image-01 is proprietary and Cloudflare does not serve it.
+
+**Thumbnails inherit the film's own pixels (2026-12-07).** The thumbnail
+was text-only and kept reading as a different film despite the v0.10.3
+style suffix. `video thumbnail` (and the auto-generate inside
+`video youtube --upload`) now auto-picks `assets/images/scene_1.jpg` and
+switches to the minimax-h3 edit chain (`cloudflare-minimax-h3`
+fallback): the cover is re-composed from the film's own frame, keeping
+medium, palette and lighting. `--reference <img>` picks a different
+frame, `--no-auto-reference` forces text-only, and an explicit
+`--provider` stands the auto-pick down. Reference-chain failure is loud
+(no silent text-only fallback); `video thumbnail --reference` now also
+actually reaches the provider — the flag was silently dropped by
+`runThumbnail` before.
+
 **Novel adaptations stop at two human gates (2026-12-07).** After 毛大福's
 script drift surfaced only once paid footage existed, fiction adaptations
 marked `kind: novel` on the backlog entry now stop twice for human approval

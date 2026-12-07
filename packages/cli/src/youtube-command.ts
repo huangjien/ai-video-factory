@@ -553,6 +553,7 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
         projectRoot,
         projectLabel: opts.project,
         providerName: opts.thumbnailProvider ?? "minimax",
+        autoReference: true,
       });
       if (generated === null) {
         console.log(

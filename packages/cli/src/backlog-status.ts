@@ -8,6 +8,8 @@ import { slugifyProjectName } from "./project-path.js";
 import {
   isStaleDrafting,
   loadBacklogStore,
+  NOVEL_GATES,
+  novelGatesPending,
   type BacklogEntry,
 } from "./backlog-store.js";
 import {
@@ -97,6 +99,17 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
     existsSync(path.join(dir, "bilibili", "bvid.txt"));
   const publishedZh = done("publish-zh", published(roots["zh"]!));
   const publishedEn = done("publish-en", published(roots["en"]!));
+  // Novel gates (2026-12-07): a fiction adaptation stops between the
+  // draft and any paid production until the human approvals are stamped.
+  // Both gate rows always show for a novel — a stamped gate must stay
+  // visible as ✓, not vanish from the checklist. The receipts live only
+  // in the store — an approval has no on-disk artifact to fall back to.
+  const novel = entry.kind === "novel";
+  const gates = novelGatesPending(entry);
+  const gateRows = NOVEL_GATES.map((stage) => ({
+    label: stage,
+    done: !gates.includes(stage),
+  }));
   const features = {
     zh: dirMissing ? undefined : readYouTubeReceipt(roots["zh"]!),
     en: dirMissing ? undefined : readYouTubeReceipt(roots["en"]!),
@@ -136,6 +149,7 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
       label: `draft-${source}`,
       done: entry.status === "drafted" || (!dirMissing && existsSync(article)),
     },
+    ...(novel ? gateRows : []),
     { label: `make-${source}`, done: makeSource },
     { label: `translate-${target}`, done: translate },
     { label: `make-${target}`, done: makeTarget },
@@ -150,6 +164,12 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
     next =
       `projects/${slug} 已删除 — 以 backlog 记录为准：重制请把 status 改回 idea 后 ` +
       `video draft --from-backlog ${entry.id}；放弃请 video backlog drop ${entry.id}`;
+  } else if (gates.length > 0) {
+    const gate = gates[0]!;
+    next =
+      gate === "script-review"
+        ? `等待审批：逐节拍原文对照表交用户裁决 — 通过后 video backlog record ${slug} script-review`
+        : `等待审批：人物定妆 HTML 交用户裁决 — 通过后 video backlog record ${slug} characters`;
   } else if (!makeSource) {
     next = `video make ${slug}`;
   } else if (!translate) {

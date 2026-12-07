@@ -294,4 +294,91 @@ describe("runBacklogStatus", () => {
     expect(text).toMatch(/STALE >24h/);
     expect(text).toMatch(/video backlog reset 2026-11-19-top/);
   });
+
+  it("a novel adaptation shows its two approval gates and stops before make", async () => {
+    seed({ status: "drafted", project: "novel-film", kind: "novel" });
+    const root = path.join(repoRoot, "projects", "novel-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 小说\n");
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).toMatch(/script-review ✗/);
+    expect(text).toMatch(/characters ✗/);
+    expect(text).toMatch(/等待审批：逐节拍原文对照表/);
+    expect(text).toMatch(/video backlog record novel-film script-review/);
+    expect(text).not.toMatch(/→ continue: video make/);
+  });
+
+  it("a novel's stamped gates move the stop to the next one", async () => {
+    seed({
+      status: "drafted",
+      project: "novel-film",
+      kind: "novel",
+      progress: { "script-review": "2026-11-19T08:00:00Z" },
+    });
+    const root = path.join(repoRoot, "projects", "novel-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 小说\n");
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).toMatch(/script-review ✓/);
+    expect(text).toMatch(/characters ✗/);
+    expect(text).toMatch(/等待审批：人物定妆/);
+    expect(text).toMatch(/video backlog record novel-film characters/);
+  });
+
+  it("both gates stamped, the novel continues to make", async () => {
+    seed({
+      status: "drafted",
+      project: "novel-film",
+      kind: "novel",
+      progress: {
+        "script-review": "2026-11-19T08:00:00Z",
+        characters: "2026-11-19T09:00:00Z",
+      },
+    });
+    const root = path.join(repoRoot, "projects", "novel-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 小说\n");
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).toMatch(/script-review ✓/);
+    expect(text).toMatch(/characters ✓/);
+    expect(text).toMatch(/→ continue: video make novel-film/);
+  });
+
+  it("a non-novel entry never shows gates", async () => {
+    seed({ status: "drafted", project: "essay-film" });
+    const root = path.join(repoRoot, "projects", "essay-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 随笔\n");
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).not.toMatch(/script-review/);
+    expect(text).not.toMatch(/等待审批/);
+  });
 });

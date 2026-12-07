@@ -444,6 +444,42 @@ describe("runBacklogAuto — the pipeline", () => {
     );
   });
 
+  it("a novel adaptation stops after the draft — no paid stage fires", async () => {
+    // 2026-12-07 operator mandate: 原文对照 + 人物定妆 need a human; the
+    // nightly run drafts and parks the entry at the approval gates.
+    seed({
+      status: "idea",
+      source: "manual",
+      kind: "novel",
+      topic: "毛大福",
+    });
+    seedJudgeCache("2026-11-19-top-idea");
+
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async () => 0,
+    });
+
+    expect(code).toBe(0);
+    expect(draftMock).toHaveBeenCalledTimes(1);
+    expect(approveMock).not.toHaveBeenCalled();
+    expect(makeMock).not.toHaveBeenCalled();
+    expect(translateMock).not.toHaveBeenCalled();
+    expect(shortsMock).not.toHaveBeenCalled();
+    const text = consoleOutput.join("\n");
+    expect(text).toMatch(/停在两道人工审批门前/);
+    expect(text).toMatch(/video backlog record 毛大福 script-review/);
+    expect(text).toMatch(/video backlog record 毛大福 characters/);
+    expect(vi.mocked(writeRun).mock.calls.at(-1)?.[1]).toMatchObject({
+      status: "succeeded", // awaiting-approval maps onto it; the reason lives in error
+      error: expect.stringMatching(/novel: stopped after draft/),
+    });
+    expect(existsSync(path.join(repoRoot, "runs", "backlog-auto.lock"))).toBe(
+      false,
+    );
+  });
+
   it("records how long each stage took", async () => {
     // Only Date is faked — the make stub moves the clock, nothing waits.
     vi.useFakeTimers({ toFake: ["Date"] });

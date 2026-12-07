@@ -79,3 +79,68 @@ describe("runMakeCli", () => {
     ).toBe(false);
   });
 });
+
+describe("runMakeCli — novel adaptation gates (2026-12-07)", () => {
+  let novelRoot: string;
+  const ENTRY = (progress: string) =>
+    `schema: backlog/1
+ideas:
+  - id: 2026-12-07-novel-demo
+    topic: 小说改编
+    status: drafted
+    source: manual
+    created: "2026-12-07"
+    project: novel-demo
+    kind: novel
+    progress:
+${progress}
+`;
+
+  beforeAll(async () => {
+    novelRoot = await mkdtemp(path.join(tmpdir(), "vf-make-novel-"));
+    const proj = path.join(novelRoot, "projects", "novel-demo");
+    await mkdir(path.join(proj, "storyboard"), { recursive: true });
+    await writeProjectState(proj, initState("novel-demo"));
+    await writeFile(path.join(proj, "article.md"), ARTICLE, "utf8");
+    await writeFile(
+      path.join(proj, "audio-config.yaml"),
+      "voice: zh-CN-YunjianNeural\nbgm: calm\n",
+      "utf8",
+    );
+  });
+
+  afterAll(async () => {
+    await rm(novelRoot, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it("refuses with exit 2 while an approval receipt is missing", async () => {
+    await writeFile(
+      path.join(novelRoot, "backlog.yaml"),
+      ENTRY('      characters: "2026-12-07T09:00:00Z"'),
+      "utf8",
+    );
+    const code = await runMakeCli({
+      project: "novel-demo",
+      cwd: novelRoot,
+      dryRun: true,
+    });
+    expect(code).toBe(2);
+  });
+
+  it("runs once both receipts are stamped", async () => {
+    await writeFile(
+      path.join(novelRoot, "backlog.yaml"),
+      ENTRY(
+        '      script-review: "2026-12-07T08:00:00Z"\n      characters: "2026-12-07T09:00:00Z"',
+      ),
+      "utf8",
+    );
+    const code = await runMakeCli({
+      project: "novel-demo",
+      cwd: novelRoot,
+      fake: true,
+      dryRun: true,
+    });
+    expect(code).toBe(0);
+  });
+});

@@ -9,6 +9,7 @@ import {
   isStaleDrafting,
   loadBacklogStore,
   nextBacklogId,
+  NOVEL_GATES,
   saveBacklogStore,
   type BacklogEntry,
   type BacklogStore,
@@ -23,7 +24,7 @@ import { addJudgeCommand } from "./backlog-judge-panel.js";
 import { writeBacklogHtml } from "./backlog-html.js";
 import { addAutoCommand } from "./backlog-auto.js";
 import { addStatusCommand } from "./backlog-status.js";
-import { registerBacklogSync } from "./backlog-cloud.js";
+import { registerBacklogSync, syncBacklogQuietly } from "./backlog-cloud.js";
 
 /**
  * `video backlog` — the idea store (design:
@@ -44,6 +45,9 @@ export interface BacklogAddOptions {
   lang?: "zh-CN" | "en-US";
   /** Draft target in seconds; stored on the entry. */
   duration?: number;
+  /** Adaptation kind — "novel" marks a fiction adaptation for the two
+   *  approval gates (script-review, characters). */
+  kind?: string;
   force?: boolean;
   cwd?: string;
 }
@@ -107,6 +111,12 @@ export async function runBacklogAdd(opts: BacklogAddOptions): Promise<number> {
     (!Number.isInteger(opts.duration) || opts.duration <= 0)
   ) {
     console.error("--duration must be a whole number of seconds");
+    return 1;
+  }
+  if (opts.kind !== undefined && opts.kind !== "novel") {
+    console.error(
+      `✗ --kind: unknown kind "${opts.kind}" — only "novel" is defined`,
+    );
     return 1;
   }
   let content: string | undefined;
@@ -183,6 +193,7 @@ export async function runBacklogAdd(opts: BacklogAddOptions): Promise<number> {
     ...(content !== undefined ? { content } : {}),
     ...(opts.lang !== undefined ? { lang: opts.lang } : {}),
     ...(opts.duration !== undefined ? { duration: opts.duration } : {}),
+    ...(opts.kind !== undefined ? { kind: "novel" as const } : {}),
   };
   store.ideas.push(entry);
   saveBacklogStore(repoRoot, store);
@@ -269,6 +280,90 @@ export async function runBacklogReset(opts: {
   });
 }
 
+export interface BacklogRecordOptions {
+  /** Entry id or project slug — the gates stamp both pre-draft entries
+   *  (id, no project yet) and drafted ones (project slug). */
+  target: string;
+  /** Stage receipts to stamp (novel gates: script-review, characters). */
+  stages: string[];
+  /** Adaptation kind — "novel" marks the entry for the two-gate flow. */
+  kind?: string;
+  cwd?: string;
+}
+
+/** `video backlog record` — stamp novel-gate receipts and the adaptation
+ *  kind on an entry. The agent-side approvals (原文对照表, 人物定妆 HTML)
+ *  live outside the CLI, so this verb is how their outcome reaches the
+ *  store: the receipts decide what `backlog status` shows as pending and
+ *  whether `video make` may run (2026-12-07 operator mandate). */
+export async function runBacklogRecord(
+  opts: BacklogRecordOptions,
+): Promise<number> {
+  const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+  if (opts.kind !== undefined && opts.kind !== "novel") {
+    console.error(
+      `✗ --kind: unknown kind "${opts.kind}" — only "novel" is defined`,
+    );
+    return 1;
+  }
+  let store: BacklogStore;
+  try {
+    store = initBacklogStore(repoRoot);
+  } catch (err) {
+    console.error(`✗ ${(err as Error).message}`);
+    return 1;
+  }
+  const entry =
+    store.ideas.find((e) => e.id === opts.target) ??
+    store.ideas.find((e) => e.project === opts.target);
+  if (entry === undefined) {
+    const available = store.ideas
+      .map((e) => `${e.id}${e.project ? ` (${e.project})` : ""}`)
+      .join(", ");
+    console.error(
+      `✗ no backlog entry matches "${opts.target}" by id or project — entries: ${available || "(none)"}`,
+    );
+    return 1;
+  }
+  let changed = false;
+  if (opts.kind !== undefined && entry.kind !== opts.kind) {
+    entry.kind = opts.kind;
+    changed = true;
+  }
+  // Novel gate receipts are only meaningful on a novel adaptation — a
+  // stray `characters` stamp on an essay would flip its status view.
+  const gateStamps = opts.stages.filter((stage) =>
+    (NOVEL_GATES as readonly string[]).includes(stage),
+  );
+  if (gateStamps.length > 0 && entry.kind !== "novel") {
+    console.error(
+      `✗ ${entry.id}: ${gateStamps.join(", ")} 是小说审批闸门 — 先标 kind：video backlog record ${opts.target} --kind novel`,
+    );
+    return 1;
+  }
+  entry.progress ??= {};
+  const now = new Date().toISOString();
+  for (const stage of opts.stages) {
+    if (typeof entry.progress[stage] === "string") continue; // first stamp wins
+    entry.progress[stage] = now;
+    changed = true;
+  }
+  if (!changed) {
+    console.log(`  nothing to record — ${entry.id} already carries these receipts`);
+    return 0;
+  }
+  saveBacklogStore(repoRoot, store);
+  console.log(`✓ ${entry.id}${entry.project ? ` → ${entry.project}` : ""}`);
+  if (opts.kind !== undefined) console.log(`  kind: ${entry.kind}`);
+  for (const stage of opts.stages) {
+    if (typeof entry.progress[stage] === "string") {
+      console.log(`  ${stage}: ${entry.progress[stage]}`);
+    }
+  }
+  syncBacklogQuietly(repoRoot);
+  return 0;
+}
+
 export function registerBacklog(program: Command): void {
   const backlog = program
     .command("backlog")
@@ -295,6 +390,10 @@ export function registerBacklog(program: Command): void {
       "draft target in seconds, stored on the entry (default: the drafter's 360)",
     )
     .option(
+      "--kind <kind>",
+      'adaptation kind — "novel" marks a fiction adaptation for the two approval gates (script-review, characters)',
+    )
+    .option(
       "--force",
       "add despite overlap warnings from the existing-catalog scan",
     )
@@ -314,6 +413,7 @@ export function registerBacklog(program: Command): void {
         ...(opts.duration !== undefined
           ? { duration: Number(opts.duration) }
           : {}),
+        ...(opts.kind !== undefined ? { kind: opts.kind } : {}),
         ...(opts.force === true ? { force: true } : {}),
         ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
       });
@@ -391,6 +491,27 @@ export function registerBacklog(program: Command): void {
       ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
     });
   });
+
+  backlog
+    .command("record")
+    .description(
+      "stamp stage receipts / the adaptation kind on an entry — novel gates: `record <project> script-review characters` after each human approval; `--kind novel` marks a fiction adaptation",
+    )
+    .argument("<target>", "backlog entry id or project slug")
+    .argument(
+      "[stages...]",
+      "stage receipts to stamp, e.g. script-review characters",
+    )
+    .option("--kind <kind>", 'adaptation kind — only "novel" is defined')
+    .option("--cwd <dir>")
+    .action(async (target: string, stages: string[], opts) => {
+      process.exitCode = await runBacklogRecord({
+        target,
+        stages,
+        ...(opts.kind !== undefined ? { kind: opts.kind } : {}),
+        ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
+      });
+    });
 
   // Sibling modules own their flags and runners; the parent only mounts
   // them under `video backlog` so the verb stays one --help block.

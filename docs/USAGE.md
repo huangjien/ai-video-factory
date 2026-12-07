@@ -1072,8 +1072,10 @@ read time and never written back.
 
 ```bash
 video backlog add "为什么停火线能冻结几十年" --note "监督机制+利益冻结" --anchor "板门店停战协议
+video backlog add "《毛大福》" --kind novel   # fiction adaptation — two human approval gates
 video backlog list                  # sorted, dropped hidden
 video backlog html                  # backlog.html — the open ideas in the judge's order
+video backlog record <id-or-project> script-review characters   # stamp novel-gate receipts after each human approval
 video backlog harvest               # LLM extracts candidates from docs/plans + learnings → proposed
 video backlog stats                 # which idea sources become published videos
 video backlog schedule --install    # weekly launchd auto-harvest (VIDEO_ASK=off)
@@ -1106,6 +1108,18 @@ API (`DATA_API_TOKEN`, same endpoint as `pnpm data:sync`). A deleted
 and `backlog status` names the recovery instead of advising a make that
 cannot run. `video backlog sync` pushes the store by hand; without
 `DATA_API_TOKEN` the push is skipped, never a failure.
+
+### Novel adaptations: two human approval gates (2026-12-07)
+
+A fiction adaptation (`kind: novel`) stops twice for human approval before
+any paid production — the beat-by-beat script-vs-original comparison
+(`script-review`) first, then the character designs (`characters`). Each
+gate is stamped by hand once the user approves: `video backlog record
+<id-or-project> script-review` / `… characters`. `backlog status` lists both
+gates for a novel entry with the pending one as the continue command;
+`video make` refuses to run while a receipt is missing (exit 2, nothing
+spent); the auto-producer drafts a novel entry and parks it
+(awaiting-approval) instead of rendering and publishing unattended.
 
 Design: [`docs/plans/2026-11-18-backlog-feature-design.md`](./plans/2026-11-18-backlog-feature-design.md).
 

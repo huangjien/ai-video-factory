@@ -13,7 +13,11 @@ import {
 import { resolveProjectDir } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
 import { findRepoRoot } from "./learn-command.js";
-import { recordProgress } from "./backlog-store.js";
+import {
+  loadBacklogStore,
+  novelGatesPending,
+  recordProgress,
+} from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import {
   MARK_FAIL,
@@ -67,6 +71,32 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
       console.error((err as Error).message);
       return 1;
     }
+  }
+
+  // Novel gates (2026-12-07 operator mandate): a fiction adaptation must
+  // carry both human-approval receipts — the beat-by-beat original-text
+  // comparison, then the character designs — before any paid render.
+  // Exit 2 like the draft ask gate: pending human action, nothing spent.
+  const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+  try {
+    const entry = loadBacklogStore(repoRoot).ideas.find(
+      (candidate) =>
+        candidate.project === path.basename(resolvedProject.root),
+    );
+    const missing = entry === undefined ? [] : novelGatesPending(entry);
+    if (missing.length > 0) {
+      console.error(
+        `✗ 小说改编未过审批门（缺 ${missing.join(" + ")}）— make 不执行，未产生任何花费`,
+      );
+      console.error(
+        `  顺序：原文对照（逐节拍对照表）→ 人物定妆；每道经用户裁决后 video backlog record ${path.basename(resolvedProject.root)} ${missing.join(" ")}`,
+      );
+      return 2;
+    }
+  } catch (err) {
+    // A corrupt backlog store must not block a non-novel render — say so
+    // and continue (the gates only act on a readable entry).
+    console.error(`! backlog store unreadable, novel gates skipped: ${(err as Error).message}`);
   }
 
   // Banner BEFORE the run: the first live progress lines arrive with

@@ -893,6 +893,35 @@ export async function runBacklogAuto(
   if (draftCode !== 0) return fail("draft-zh", draftCode);
   record("draft-zh", 0);
 
+  // Novel gates (2026-12-07 operator mandate): a fiction adaptation
+  // stops here. The beat-by-beat original-text comparison and the
+  // character designs need a human; the paid stages (character refs,
+  // keyframes, footage, TTS, render) must not start before both are
+  // approved. The session that gets each approval stamps the receipt
+  // (`video backlog record <slug> script-review|characters`); `backlog
+  // status` then names the remaining gate and the continue command.
+  if (entry.kind === "novel") {
+    conditions.push(
+      "novel: stopped after draft — script-review + characters need human approval",
+    );
+    console.log("⏸ 小说改编 — 起草完成，停在两道人工审批门前：");
+    console.log(
+      `  1. 原文对照（逐节拍对照表交用户裁决）→ video backlog record ${slug} script-review`,
+    );
+    console.log(
+      `  2. 人物定妆（HTML 交用户裁决）→ video backlog record ${slug} characters`,
+    );
+    await recordRun(
+      repoRoot,
+      "awaiting-approval",
+      [...conditions, ...stageTrace()],
+      startedAt,
+      slug,
+    );
+    releaseAutoLock(repoRoot);
+    return 0;
+  }
+
   // make's render step gates on an approved storyboard (measured
   // 2026-11-19: render-preview refused without it). The gate exists so a
   // human reads the storyboard — the auto run reads it by construction:
@@ -1134,7 +1163,12 @@ export async function runBacklogAuto(
  *  itself completed; the decision lives in `error`. */
 async function recordRun(
   repoRoot: string,
-  status: "skipped" | "dry-run" | "failed" | "succeeded",
+  status:
+    | "skipped"
+    | "dry-run"
+    | "failed"
+    | "succeeded"
+    | "awaiting-approval",
   conditions: string[],
   startedAt: number,
   slug?: string,

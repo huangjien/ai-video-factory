@@ -4,8 +4,8 @@ description: Operate the AI Video Factory monorepo — a pnpm TypeScript pipelin
 metadata:
   author: local
   source: internal://~/workspace/ai-video-factory
-  version: "0.11.2"  # mirrors packages/cli/src/version.ts — the doc reflects the BINARY version, the git/release tag is in docs/RELEASES.md
-  last_reviewed: 2026-12-05
+  version: "0.11.3"  # mirrors packages/cli/src/version.ts — the doc reflects the BINARY version, the git/release tag is in docs/RELEASES.md
+  last_reviewed: 2026-12-07
   local_only: true
   shipped_versions: [v0.4, v0.5, v0.5.1, v0.5.2, v0.5.3, v0.6, v0.6.0, v0.7, v0.7.1, v0.8, v0.8.1, v0.9, v0.9.1, v0.10, v0.11, v0.11.1, v0.11.2]  # mirrors docs/RELEASES.md tag table
 ---
@@ -21,7 +21,7 @@ A pnpm TypeScript monorepo. Two human-edit files (`article.md`, `audio-config.ya
 - `article.md` and `audio-config.yaml` are the human-editable sources. Treat storyboards and render outputs as derived; edit the source and regenerate derived files.
 - 文学作品先核对底本。同语种使用原著，跨语种优先使用经核实且可使用的目标语译著。找不到合适的译著时，直接依据原著自译，并标注自译。保留原著或所选译著的对白、叙述语气和揭晓顺序。篇幅有限时优先删节，保留人物口吻和关键段落。在 `article.md` 记录作者、书名、版本、译者（如有）和出处。
 - 小说、故事、民间传说等虚构作品：标题用原著标题（目标语译名，作者可跟在后面），不重述情节，不承诺反转。标题、开头 hook、小节标题、字幕、旁白、章节名、YouTube/B 站/抖音的标题与简介开头、封面、Shorts hook，都不得在原著揭晓之前说出或暗示结局（2026-12-04 用户明确要求：欧·亨利《忙碌经纪人的罗曼史》的发布文案把结局写进了标题和简介开头，惊喜消失）。介绍原著时按原著的开场介绍。
-- 文学改编的 article 草成后、任何付费素材生产（角色参考、关键帧、H3 take、配音）之前，必须逐节拍对照原文，产出「原文节拍 → 改编处理 → 保留/弱化/缺失」对照表与好坏评价（起伏结构、揭晓顺序、关键台词与道具），交用户裁决接受或重写；对照一致时可在答复中说明一致并省略表格（2026-12-05 用户明确要求：《毛大福》初版 article 删掉了原文后半段的危机、受械、扑空、狼救主、衔履破案，等素材生成完才发现，重出代价 125s H3 + 全套关键帧 + 配音）。
+- 小说等虚构叙事作品（backlog 条目 `kind: novel`，2026-12-07 用户要求）在付费素材生产（角色参考、关键帧、H3 take、配音、渲染）前必须停下等两道人工审批，顺序固定：① 脚本对照原文——article 通过评审后，逐节拍产出「原文节拍 → 改编处理 → 保留/弱化/缺失」对照表与好坏评价（起伏结构、揭晓顺序、关键台词与道具），交用户裁决接受或重写，对照一致时可在答复中说明一致并省略表格（2026-12-05 用户明确要求：《毛大福》初版 article 删掉了原文后半段的危机、受械、扑空、狼救主、衔履破案，等素材生成完才发现，重出代价 125s H3 + 全套关键帧 + 配音），通过后 `video backlog record <project> script-review`；② 人物定型——定妆参考图与候选音色的人物 HTML 交用户审批（见手动起草的第一次审批），通过后 `video backlog record <project> characters`。回执未盖齐时 `video make` 拒绝执行（exit 2），backlog auto 对 `kind: novel` 条目起草后即停；进度看 `video backlog status`（未过闸门 ✗ + 继续命令）。
 - 用户要求「手动起草」「手动 draft」或明确交给助手逐步起草时，执行[手动起草的两次 HTML 审批](workflows/manual-draft-approvals.md)。先编写分镜脚本，定妆后交人物 HTML，收到该版明确通过才制作分镜首尾帧。首尾帧完成后另交逐镜 HTML，收到该版明确通过才进入 footage 生成和粗剪。每个审批点交付可独立打开、内嵌图片的 HTML，然后停下来等用户。
 - 首帧即真相：图生视频 take 从关键帧继承一切——画面里不该出现的人/物必须先从关键帧里去掉，只改生成提示词拦不住参考帧；修 take 前先目检首帧，首帧有错就先重出关键帧、再重出 take（2026-12-05《毛大福》scene-14b：清朝官服只改提示词重出一次无效，重出首帧后才修掉）。
 - 形象与音色同档同定：重制或新片先定人物形象时，同一轮把每个有台词角色的中英文音色各自确定，写进角色档案 `character.yaml` 的 `voice` 段（zh-CN 与 en-US 都必填，缺一校验失败；每条记 provider 与选声依据；无台词角色不写）。音色库选声：中文 MiniMax 系统音色、英文 Edge 音色，与该语种旁白同一家后端。管道侧 `video make` 的 voice-cast 阶段优先采用 `cast:` 绑定角色的档案音色（含 minimax/edge 路由），档案未配音色的角色才走自动分配表（2026-12-06 用户要求：《我们选择的道路》重制，确定形象时音色也确定，写入人物 yaml；做法已落 character-profile schema 与 make/voice-cast）。

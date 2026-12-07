@@ -17,6 +17,21 @@ video research → script → storyboard → audio (TTS) → audio-asset (BGM+SF
 
 ## Unreleased — the public install: Apache-2.0, one bundled npm package
 
+**Novel adaptations stop at two human gates (2026-12-07).** After 毛大福's
+script drift surfaced only once paid footage existed, fiction adaptations
+marked `kind: novel` on the backlog entry now stop twice for human approval
+before any paid production: the beat-by-beat script-vs-original comparison
+(`script-review`) first, then the character designs (`characters`). The
+approvals land in the store via `video backlog record <target> <gate>`;
+`video backlog status` shows both gates per novel entry with the pending
+one as the continue command; `video make` refuses to run while a receipt is
+missing (exit 2 — pending human action, nothing spent); and the nightly
+auto-producer drafts a novel pick and parks it (`awaiting-approval` run
+record) instead of rendering and publishing unattended. New verb `video
+backlog record`, `video backlog add --kind novel`, and gate-refusal on
+non-novel entries are covered by unit tests (103 across the five backlog /
+make suites).
+
 **Licence.** The repository is Apache-2.0 (`LICENSE`), and every package
 manifest carries `license: "Apache-2.0"`.
 

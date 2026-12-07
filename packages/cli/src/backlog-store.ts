@@ -54,6 +54,14 @@ export interface BacklogEntry {
   /** When the draft succeeded. */
   drafted_at?: string;
   lang?: "zh-CN" | "en-US";
+  /** Adaptation kind. "novel" = a fiction adaptation (2026-12-07
+   *  operator mandate): the pipeline stops for two human approvals before
+   *  any paid production — the beat-by-beat original-text comparison
+   *  (`script-review`) first, then the character designs (`characters`).
+   *  Stamped by `video backlog add --kind novel` / `video backlog record
+   *  <target> --kind novel`; the auto-producer stops after the draft, and
+   *  `video make` refuses to run while a gate receipt is missing. */
+  kind?: "novel";
   /** Publish links, keyed by lane (`bili-zh`, `yt-en`, `douyin-zh`, …).
    *  Stamped by the auto-producer's publish loop from the upload
    *  receipts; an existing link is never overwritten. */
@@ -262,9 +270,24 @@ export function recordLinks(
   return changed;
 }
 
-/** Stamp stage receipts on the entry whose project slug matches. Only
- *  stages not recorded yet are written — the FIRST completion keeps its
- *  timestamp. No entry carries that project (a film made outside the
+/** The approval gates a novel adaptation must clear before any paid
+ *  production, in order: the script-vs-original comparison first (it can
+ *  still rewrite the article for free), then the character designs. */
+export const NOVEL_GATES = ["script-review", "characters"] as const;
+
+/** Gate receipts not yet stamped on a novel entry, in gate order. A
+ *  non-novel entry has no gates. */
+export function novelGatesPending(entry: BacklogEntry): string[] {
+  if (entry.kind !== "novel") return [];
+  return NOVEL_GATES.filter(
+    (stage) => typeof entry.progress?.[stage] !== "string",
+  );
+}
+
+/** Stamp stage receipts on the entry whose project slug — or entry id —
+ *  matches (the gates stamp pre-draft entries that have no project yet).
+ *  Only stages not recorded yet are written — the FIRST completion keeps
+ *  its timestamp. No entry carries that project (a film made outside the
  *  backlog, `video draft <topic>`) → false, nothing written.
  *
  *  The caller syncs the store to Cloudflare afterwards (backlog-cloud);
@@ -277,7 +300,9 @@ export function recordProgress(
   now = new Date().toISOString(),
 ): boolean {
   const store = loadBacklogStore(repoRoot);
-  const entry = store.ideas.find((candidate) => candidate.project === project);
+  const entry = store.ideas.find(
+    (candidate) => candidate.project === project || candidate.id === project,
+  );
   if (entry === undefined) return false;
   entry.progress ??= {};
   let changed = false;

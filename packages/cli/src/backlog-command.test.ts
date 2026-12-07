@@ -13,6 +13,7 @@ import {
   runBacklogApprove,
   runBacklogDrop,
   runBacklogList,
+  runBacklogRecord,
   runBacklogReset,
 } from "./backlog-command.js";
 import {
@@ -230,6 +231,103 @@ describe("list / approve / drop / reset lifecycle", () => {
     expect(await runBacklogDrop({ id: "no-such-id", cwd: repoRoot })).toBe(1);
     expect(consoleErrors.join("\n")).toMatch(
       /no backlog entry "no-such-id" — ids:/,
+    );
+  });
+});
+
+describe("runBacklogRecord — novel gate receipts", () => {
+  it("rejects an unknown kind", async () => {
+    const seeded = seedEntry({});
+    consoleErrors = [];
+    expect(
+      await runBacklogRecord({
+        target: seeded.id,
+        stages: [],
+        kind: "essay",
+        cwd: repoRoot,
+      }),
+    ).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(/unknown kind "essay"/);
+  });
+
+  it("add stores kind: novel with --kind", async () => {
+    expect(
+      await runBacklogAdd({
+        topic: "《毛大福》改编",
+        kind: "novel",
+        cwd: repoRoot,
+      }),
+    ).toBe(0);
+    expect(loadBacklogStore(repoRoot).ideas[0]?.kind).toBe("novel");
+  });
+
+  it("stamps kind by entry id before a project exists", async () => {
+    const seeded = seedEntry({});
+    expect(
+      await runBacklogRecord({
+        target: seeded.id,
+        stages: [],
+        kind: "novel",
+        cwd: repoRoot,
+      }),
+    ).toBe(0);
+    expect(loadBacklogEntry(repoRoot, seeded.id)?.kind).toBe("novel");
+  });
+
+  it("stamps gate receipts by project slug; the first stamp wins", async () => {
+    const seeded = seedEntry({
+      status: "drafted",
+      project: "novel-film",
+      kind: "novel",
+    });
+    expect(
+      await runBacklogRecord({
+        target: "novel-film",
+        stages: ["script-review", "characters"],
+        cwd: repoRoot,
+      }),
+    ).toBe(0);
+    const entry = loadBacklogEntry(repoRoot, seeded.id)!;
+    expect(entry?.progress?.["script-review"]).toBeDefined();
+    expect(entry?.progress?.["characters"]).toBeDefined();
+    consoleOutput = [];
+    expect(
+      await runBacklogRecord({
+        target: "novel-film",
+        stages: ["characters"],
+        cwd: repoRoot,
+      }),
+    ).toBe(0);
+    expect(consoleOutput.join("\n")).toMatch(/nothing to record/);
+  });
+
+  it("refuses gate stamps on a non-novel entry", async () => {
+    const seeded = seedEntry({ status: "drafted", project: "essay-film" });
+    consoleErrors = [];
+    expect(
+      await runBacklogRecord({
+        target: "essay-film",
+        stages: ["characters"],
+        cwd: repoRoot,
+      }),
+    ).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(/是小说审批闸门/);
+    expect(
+      loadBacklogEntry(repoRoot, seeded.id)?.progress?.["characters"],
+    ).toBeUndefined();
+  });
+
+  it("reports an unknown target", async () => {
+    consoleErrors = [];
+    expect(
+      await runBacklogRecord({
+        target: "ghost",
+        stages: ["script-review"],
+        cwd: repoRoot,
+      }),
+    ).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(
+      /no backlog entry matches "ghost" by id or project/,
     );
   });
 });

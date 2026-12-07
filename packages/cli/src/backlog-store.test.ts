@@ -20,6 +20,7 @@ import {
   loadBacklogForJudging,
   loadBacklogStore,
   nextBacklogId,
+  novelGatesPending,
   recordProgress,
   topEligibleScored,
   hasScoredEntries,
@@ -265,6 +266,43 @@ describe("recordProgress — stage receipts in the store", () => {
     expect(recordProgress(repoRoot, "not-in-the-store", ["make-zh"])).toBe(
       false,
     );
+  });
+
+  it("also matches an entry id — novel gates stamp pre-draft entries", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(entry({ id: "2026-12-07-novel", kind: "novel" }));
+    saveBacklogStore(repoRoot, store);
+    expect(
+      recordProgress(
+        repoRoot,
+        "2026-12-07-novel",
+        ["script-review"],
+        "2026-12-07T08:00:00Z",
+      ),
+    ).toBe(true);
+    expect(
+      loadBacklogEntry(repoRoot, "2026-12-07-novel")?.progress?.[
+        "script-review"
+      ],
+    ).toBe("2026-12-07T08:00:00Z");
+  });
+});
+
+describe("novelGatesPending — the two human approval gates", () => {
+  it("a non-novel entry has no gates", () => {
+    expect(novelGatesPending(entry({}))).toEqual([]);
+  });
+
+  it("a novel entry carries both gates in fixed order until stamped", () => {
+    const novel = entry({ kind: "novel" });
+    expect(novelGatesPending(novel)).toEqual(["script-review", "characters"]);
+    novel.progress = { "script-review": "2026-12-07T08:00:00Z" };
+    expect(novelGatesPending(novel)).toEqual(["characters"]);
+    novel.progress = {
+      "script-review": "2026-12-07T08:00:00Z",
+      characters: "2026-12-07T09:00:00Z",
+    };
+    expect(novelGatesPending(novel)).toEqual([]);
   });
 });
 

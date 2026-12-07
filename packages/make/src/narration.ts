@@ -31,7 +31,7 @@ type NarrationRoute = "narration" | "audio";
 function narrationChain(
   preferred?: string,
   routeKey: NarrationRoute = "narration",
-) {
+): string[] {
   const route = mediaRouting(routeKey);
   switch (preferred) {
     case "minimax":

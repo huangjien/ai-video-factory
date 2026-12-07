@@ -27,7 +27,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 
 function parseArgs(argv) {
   const args = { project: undefined, only: undefined, concurrency: 6 };
@@ -39,7 +42,9 @@ function parseArgs(argv) {
     else throw new Error(`unknown flag ${flag}`);
   }
   if (args.project === undefined) {
-    throw new Error("usage: node scripts/keyframes.mjs --project projects/<slug>");
+    throw new Error(
+      "usage: node scripts/keyframes.mjs --project projects/<slug>",
+    );
   }
   return args;
 }
@@ -55,8 +60,12 @@ const { resolveSceneCast } = await import(
 const llm = await import(path.join(repoRoot, "packages/llm/dist/index.js"));
 
 const { parseArticle, expandSceneBrief, resolveImageStyle } = draft;
-const { buildCastBlock, createImageChain, generateWithChain, IMAGE_PROMPT_BUDGET } =
-  make;
+const {
+  buildCastBlock,
+  createImageChain,
+  generateWithChain,
+  IMAGE_PROMPT_BUDGET,
+} = make;
 const { loadProviderConfig, mediaRouting, providerChain } = llm;
 
 function chatProvider(name) {
@@ -76,12 +85,14 @@ const article = parseArticle(
 /** A frame from an earlier run keeps its record (which model served it)
  *  — the review document is the cost record, and a resume must not
  *  rewrite it into "on-disk, model unknown". */
-const reviewPath = path.join(projectRoot, "production/storyboard-review-v1.json");
+const reviewPath = path.join(
+  projectRoot,
+  "production/storyboard-review-v1.json",
+);
 const previousFrames = new Map(
-  (
-    existsSync(reviewPath)
-      ? JSON.parse(readFileSync(reviewPath, "utf8")).frames ?? []
-      : []
+  (existsSync(reviewPath)
+    ? (JSON.parse(readFileSync(reviewPath, "utf8")).frames ?? [])
+    : []
   ).map((frame) => [`${frame.shot}:${frame.frame}`, frame]),
 );
 const style = resolveImageStyle(article.frontmatter.image_style);
@@ -120,7 +131,8 @@ const jobs = [];
 for (const shot of shotsDoc.shots) {
   if (args.only !== undefined && !args.only.has(shot.id)) continue;
   const index = article.scenes.findIndex((s) => s.id === shot.scene);
-  if (index < 0) throw new Error(`${shot.id}: no scene ${shot.scene} in article.md`);
+  if (index < 0)
+    throw new Error(`${shot.id}: no scene ${shot.scene} in article.md`);
   const scene = article.scenes[index];
   const cast = resolveSceneCast(projectRoot, article, index);
   for (const frame of ["first", "last"]) {
@@ -193,7 +205,7 @@ async function worker() {
           }),
     };
     let prompt;
-    let expander = "none";
+    let expander;
     try {
       const result = await expandSceneBrief(
         sceneInput,
@@ -210,8 +222,7 @@ async function worker() {
       expander = `fallback: ${String(err?.message ?? err).slice(0, 60)}`;
     }
     if (cast !== null) {
-      prompt +=
-        "\n" + buildCastBlock(cast.identities, IMAGE_PROMPT_BUDGET);
+      prompt += "\n" + buildCastBlock(cast.identities, IMAGE_PROMPT_BUDGET);
     }
     const references = cast?.references ?? [];
     const chain = references.length > 0 ? referenceChain : plainChain;
@@ -223,11 +234,7 @@ async function worker() {
         ...(references.length > 0 ? { referenceImages: references } : {}),
       });
       writeFrame(result.bytes, outPath);
-      writeFileSync(
-        outPath.replace(/\.png$/, ".prompt.txt"),
-        prompt,
-        "utf8",
-      );
+      writeFileSync(outPath.replace(/\.png$/, ".prompt.txt"), prompt, "utf8");
       const seconds = ((Date.now() - started) / 1000).toFixed(1);
       records.push({
         shot: shot.id,
@@ -308,7 +315,8 @@ for (const failure of failures.splice(0)) {
       promptFallback,
     ).then((r) => {
       let p = r.prompt;
-      if (cast !== null) p += "\n" + buildCastBlock(cast.identities, IMAGE_PROMPT_BUDGET);
+      if (cast !== null)
+        p += "\n" + buildCastBlock(cast.identities, IMAGE_PROMPT_BUDGET);
       return { prompt: p };
     });
     const result = await generateWithChain(chain, {
@@ -346,10 +354,9 @@ for (const record of records) {
 }
 const PRICE = {
   openai: { price: 0.0203, source: "https://platform.openai.com/docs/pricing" },
-  minimax: { price: 0.0196, source: "https://platform.minimax.io/docs/pricing" },
-  "cloudflare-flux-schnell": {
-    price: 0.0038,
-    source: "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  minimax: {
+    price: 0.0196,
+    source: "https://platform.minimax.io/docs/pricing",
   },
 };
 const models = [...byModel.entries()].map(([model, generated]) => {
@@ -359,13 +366,13 @@ const models = [...byModel.entries()].map(([model, generated]) => {
     generated,
     ...(known === undefined
       ? { estimated_usd: null, note: "单价未披露（Token Plan 窗口内）" }
-      : { estimated_usd: Number((known.price * generated).toFixed(4)), official_pricing: known.source }),
+      : {
+          estimated_usd: Number((known.price * generated).toFixed(4)),
+          official_pricing: known.source,
+        }),
   };
 });
-const estimated = models.reduce(
-  (sum, m) => sum + (m.estimated_usd ?? 0),
-  0,
-);
+const estimated = models.reduce((sum, m) => sum + (m.estimated_usd ?? 0), 0);
 const doc = {
   version: 1,
   shots: new Set(records.map((r) => r.shot)).size,
@@ -383,6 +390,8 @@ writeFileSync(
 );
 console.log(
   `✓ ${records.length} frames across ${doc.shots} shots → production/storyboard-review-v1.json (estimated $${doc.estimated_usd})` +
-    (failures.length > 0 ? ` — ${failures.length} frame(s) failed, re-run to fill them` : ""),
+    (failures.length > 0
+      ? ` — ${failures.length} frame(s) failed, re-run to fill them`
+      : ""),
 );
 if (failures.length > 0) process.exitCode = 1;

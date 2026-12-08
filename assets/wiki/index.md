@@ -136,6 +136,15 @@
 | [characters/roads_tidball/refs/flat-vector/v1.jpg](../characters/roads_tidball/refs/flat-vector/v1.jpg) | `47563108ae4f44cd8266b938d44b8365910c4a260a0243f5a8c7e022eb576baf` |
 | [characters/stagehand_01/character.yaml](../characters/stagehand_01/character.yaml) | `791f4081463e68edb2f1589a33bfd8f830044b931b2cc844296ef4ba235949e1` |
 | [characters/stagehand_01/refs/manga/v1.jpg](../characters/stagehand_01/refs/manga/v1.jpg) | `a23708c12a4c54911ca50ae4d4dc0b27ac3b7a5b33304634cab028ddc68dbf51` |
+| [characters/the_brother/character.yaml](../characters/the_brother/character.yaml) | `fbd984c19f9d9a45315e4004abc64db87b32802c47ef9e17509291f679c4edc3` |
+| [characters/the_brother/refs/editorial/v1.jpg](../characters/the_brother/refs/editorial/v1.jpg) | `aedffadded1f826ac1d74eac7bfb5437b99e88cc1e8d42e870881c4550bc2e9b` |
+| [characters/the_brother/refs/editorial/v2.jpg](../characters/the_brother/refs/editorial/v2.jpg) | `1b6ea12fcf5cab52c07b02495c59efdee6c1d717ded5ed92565f73df23f31b3e` |
+| [characters/the_sister/character.yaml](../characters/the_sister/character.yaml) | `8aef4b2fbc569a023802a000efb23b3079f37cbe9b01ea50abc8fac2c656905a` |
+| [characters/the_sister/refs/editorial/v1.jpg](../characters/the_sister/refs/editorial/v1.jpg) | `7589848c9eb089245534053178c56b25decf976847e8a04d43fa4d845f676472` |
+| [characters/the_sister/refs/editorial/v2.jpg](../characters/the_sister/refs/editorial/v2.jpg) | `adbb80b5c10eb194165c320a186675a83c1a98b75ff838bf2fa82bcf926f7569` |
+| [characters/the_sister/refs/editorial/v3.jpg](../characters/the_sister/refs/editorial/v3.jpg) | `4330b62155ae4769d29f26f3046b1c55c48dd32b2705299e28c3c199f044a7be` |
+| [characters/trysdale/character.yaml](../characters/trysdale/character.yaml) | `c99038dcaaf87fb5a63824e3328f181707a5c04371b9332159321ca476c2223e` |
+| [characters/trysdale/refs/editorial/v1.jpg](../characters/trysdale/refs/editorial/v1.jpg) | `42143b388f63a58fb9c02124879a62231e9cd1dfd735e7dc30fd132f982906eb` |
 | [characters/wiki/casting-notes.md](../characters/wiki/casting-notes.md) | `f67f62934486c596cfa5f9b4d10bf5a7ad5dd797ae451705c6754f1a84e3d498` |
 | [characters/wiki/index.md](../characters/wiki/index.md) | `380629dd4ccc9c45c572478d87d3ce222b3b1dad38e769ef35917ed67ac3cf16` |
 | [characters/wolf_01/character.yaml](../characters/wolf_01/character.yaml) | `5695e4a1709d2b48963342e63d2f144c58f2ea8770c6d1065e24b3041166f1d0` |

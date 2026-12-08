@@ -425,3 +425,22 @@ export function writeBacklogHtml(repoRoot: string): {
     scored: rows.filter((row) => row.judge !== undefined).length,
   };
 }
+
+/** Regenerate the backlog page after a pool mutation — best effort.
+ *
+ *  The page mirrors the pool, so a mutation that changes the pool must
+ *  not leave the page showing the old one: it used to be regenerated
+ *  only by `video backlog html`, the judge panel and the score command,
+ *  which meant every add/approve/drop/record/reset — and the nightly
+ *  auto-producer — left it stale.
+ *
+ *  A failure here must never fail the mutation that triggered it: the
+ *  STORE is the source of truth, the page is derived. So the error is
+ *  reported and swallowed. */
+export function regenerateBacklogPage(repoRoot: string): void {
+  try {
+    writeBacklogHtml(repoRoot);
+  } catch (err) {
+    console.error(`! backlog page not regenerated: ${(err as Error).message}`);
+  }
+}

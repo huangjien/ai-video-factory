@@ -396,6 +396,42 @@ describe("runBacklogStatus", () => {
     expect(text).toMatch(/broken-film · make-zh — tts failed \(exit 1\)/);
   });
 
+  it("shows how far a crashed make got (the journal is the receipt)", async () => {
+    // No `make-zh` receipt in the store — the run died before the whole
+    // make succeeded. The per-step journal is the evidence.
+    seed({ status: "drafted", project: "half-film" });
+    const root = path.join(repoRoot, "projects", "half-film");
+    mkdirSync(path.join(root, "storyboard"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 半片\n");
+    writeFileSync(
+      path.join(root, "storyboard", "storyboard.yaml"),
+      "scenes: []\n",
+    );
+    for (const [step, status] of [
+      ["sync-storyboard", "succeeded"],
+      ["generate-visuals", "succeeded"],
+      ["tts", "failed"],
+    ] as const) {
+      await writeRun(root, {
+        run_id: `make-${step}-2026-12-08T09:00:00Z-001`,
+        stage: `make-${step}`,
+        status,
+        actor: "tool",
+        tool: "make",
+        input_commit: "abc1234",
+        input_files: [],
+        output_files: [],
+        created_at: "2026-12-08T09:00:00Z",
+        ...(status === "failed" ? { error: "tts died" } : {}),
+      } satisfies RunRecord);
+    }
+
+    await runBacklogStatus({ cwd: repoRoot });
+    const text = out.join("\n");
+    expect(text).toContain("make-zh ●");
+    expect(text).toContain("停在 tts");
+  });
+
   it("does not list a project whose runs all succeeded", async () => {
     seed({ status: "drafted", project: "good-film" });
     const root = path.join(repoRoot, "projects", "good-film");

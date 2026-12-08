@@ -3,6 +3,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -170,6 +171,48 @@ describe("runBacklogAdd", () => {
     expect(bad).toBe(1);
     expect(consoleErrors.join("\n")).toContain(
       "--duration must be a whole number of seconds",
+    );
+  });
+});
+
+describe("the backlog page follows the pool (2026-12-08)", () => {
+  it("regenerates the page when an idea is added", async () => {
+    expect(existsSync(path.join(repoRoot, "backlog.html"))).toBe(false);
+    const code = await runBacklogAdd({
+      topic: "为什么军官要定期轮岗",
+      cwd: repoRoot,
+    });
+    expect(code).toBe(0);
+    const page = path.join(repoRoot, "backlog.html");
+    expect(existsSync(page)).toBe(true);
+    expect(readFileSync(page, "utf8")).toContain("为什么军官要定期轮岗");
+  });
+
+  it("regenerates the page when an entry changes state", async () => {
+    seedEntry({ id: "2026-01-01-x", topic: "会掉色的点子", status: "idea" });
+    await runBacklogAdd({ topic: "新点子", cwd: repoRoot });
+    await runBacklogDrop({ id: "2026-01-01-x", cwd: repoRoot });
+    const page = readFileSync(path.join(repoRoot, "backlog.html"), "utf8");
+    // The dropped idea leaves the open pool; the page must not keep it.
+    expect(page).not.toContain("会掉色的点子");
+    expect(page).toContain("新点子");
+  });
+
+  it("keeps the page when a receipt is stamped", async () => {
+    const entry = seedEntry({
+      id: "2026-01-01-y",
+      topic: "带闸门的点子",
+      status: "idea",
+      kind: "novel",
+    });
+    const code = await runBacklogRecord({
+      target: entry.id,
+      stages: ["script-review"],
+      cwd: repoRoot,
+    });
+    expect(code).toBe(0);
+    expect(readFileSync(path.join(repoRoot, "backlog.html"), "utf8")).toContain(
+      "带闸门的点子",
     );
   });
 });

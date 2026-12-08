@@ -16,6 +16,7 @@ import { formatRunId, writeRun, approveCheckpoint } from "@video/workflow";
 import type { Storyboard } from "@video/vdsl";
 import { inspectFootage } from "@video/video-renderer";
 import { findRepoRoot } from "./learn-command.js";
+import { regenerateBacklogPage } from "./backlog-html.js";
 import { slugifyProjectName } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
 import { runBilibili } from "./bilibili-command.js";
@@ -852,6 +853,7 @@ export async function runBacklogAuto(
     assertTransition(target, "idea");
     target.status = "idea";
     saveBacklogStore(repoRoot, approved);
+    regenerateBacklogPage(repoRoot);
     conditions.push("auto-approved the proposed entry");
   }
   const slug = slugifyProjectName(entry.topic);

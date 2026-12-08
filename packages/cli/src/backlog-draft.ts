@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { runDraft, type DraftOptions } from "./draft-command.js";
 import { findRepoRoot } from "./learn-command.js";
+import { regenerateBacklogPage } from "./backlog-html.js";
 import { ensureProject } from "./ensure-project.js";
 import { slugifyProjectName } from "./project-path.js";
 import { audienceForLane, isLane } from "./channel-analytics-analysis.js";
@@ -133,6 +134,7 @@ export async function runDraftFromBacklog(
   stamped.status = "drafting";
   stamped.drafting_at = new Date().toISOString();
   saveBacklogStore(repoRoot, store);
+  regenerateBacklogPage(repoRoot);
   console.log(`▷ backlog ${entry.id} → drafting (project: ${slug})`);
 
   // The entry's context reaches the drafter through the existing
@@ -198,6 +200,7 @@ export async function runDraftFromBacklog(
     done.project = slug;
     done.drafted_at = new Date().toISOString();
     saveBacklogStore(repoRoot, finalize);
+    regenerateBacklogPage(repoRoot);
     console.log(`✓ backlog ${entry.id} → drafted (project: ${slug})`);
   } else {
     // Exit 2 = the ask gate has questions; nothing was spent and the

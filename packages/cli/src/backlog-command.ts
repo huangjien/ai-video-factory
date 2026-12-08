@@ -21,7 +21,7 @@ import { addHarvestCommand } from "./backlog-harvest.js";
 import { addStatsCommand } from "./backlog-stats.js";
 import { addScheduleCommand } from "./backlog-schedule.js";
 import { addJudgeCommand } from "./backlog-judge-panel.js";
-import { writeBacklogHtml } from "./backlog-html.js";
+import { regenerateBacklogPage, writeBacklogHtml } from "./backlog-html.js";
 import { addAutoCommand } from "./backlog-auto.js";
 import { addStatusCommand } from "./backlog-status.js";
 import { registerBacklogSync, syncBacklogQuietly } from "./backlog-cloud.js";
@@ -100,6 +100,8 @@ function mutateEntry(
     return 1;
   }
   saveBacklogStore(repoRoot, store);
+  // The page mirrors the pool — keep it in step with the store.
+  regenerateBacklogPage(repoRoot);
   console.log(`✓ ${entry.id} — ${entryLine(entry)}`);
   return 0;
 }
@@ -197,6 +199,7 @@ export async function runBacklogAdd(opts: BacklogAddOptions): Promise<number> {
   };
   store.ideas.push(entry);
   saveBacklogStore(repoRoot, store);
+  regenerateBacklogPage(repoRoot);
   console.log(`✓ added ${entry.id}`);
   console.log(`  ${entryLine(entry)}`);
   return 0;
@@ -429,6 +432,7 @@ export async function runBacklogRecord(
     return 0;
   }
   saveBacklogStore(repoRoot, store);
+  regenerateBacklogPage(repoRoot);
   console.log(`✓ ${entry.id}${entry.project ? ` → ${entry.project}` : ""}`);
   if (opts.kind !== undefined) console.log(`  kind: ${entry.kind}`);
   if (opts.project !== undefined) console.log(`  project: ${entry.project}`);

@@ -19,7 +19,7 @@ import {
 } from "./backlog-schedule.js";
 import { PANEL_JUDGE_CACHE, readJudgeCache } from "./backlog-judge-cache.js";
 import { publishLink } from "./backlog-auto.js";
-import { MARK_FAIL } from "./ui.js";
+import { MARK_FAIL, MARK_NOW } from "./ui.js";
 
 /**
  * `video backlog status` — one screen answering: is anything running, did
@@ -39,8 +39,10 @@ export interface BacklogStatusOptions {
 
 interface EntryProgress {
   entry: BacklogEntry;
-  /** Stage checklist for produced/in-flight ideas. */
-  stages: { label: string; done: boolean }[];
+  /** Stage checklist for produced/in-flight ideas. A row can carry a
+   *  third state — a make that got halfway is neither done nor
+   *  untouched — plus a note saying how far it got. */
+  stages: { label: string; done: boolean; mark?: string; note?: string }[];
   youtube: string[];
   /** Publish links: lane → URL. From the store's receipts first; for a
    *  legacy entry with the project still on disk, the upload receipts
@@ -64,7 +66,42 @@ function readYouTubeReceipt(dir: string, ...segments: string[]) {
   }
 }
 
-function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
+/** The journal for a project tree, read once per tree. */
+function journalProgress(
+  journal: Map<string, Promise<MakeProgress | undefined>>,
+  root: string,
+): Promise<MakeProgress | undefined> {
+  const cached = journal.get(root);
+  if (cached !== undefined) return cached;
+  const reading = makeProgress(root);
+  journal.set(root, reading);
+  return reading;
+}
+
+/** The make row: done, or — when the journal shows a run that got
+ *  halfway — how far it got and where it stopped. */
+function makeRow(
+  label: string,
+  done: boolean,
+  progress: MakeProgress | undefined,
+): { label: string; done: boolean; mark?: string; note?: string } {
+  if (done || progress === undefined) return { label, done };
+  return {
+    label,
+    done: false,
+    mark: MARK_NOW,
+    note:
+      progress.stoppedAt === undefined
+        ? `${progress.completed.length} 步完成`
+        : `${progress.completed.length} 步完成 · 停在 ${progress.stoppedAt}`,
+  };
+}
+
+async function entryProgress(
+  repoRoot: string,
+  entry: BacklogEntry,
+  journal: Map<string, Promise<MakeProgress | undefined>>,
+): Promise<EntryProgress> {
   const slug = entry.project ?? slugifyProjectName(entry.topic);
   const root = path.join(repoRoot, "projects", slug);
   // Records first (2026-12-06 operator mandate): every pipeline
@@ -91,8 +128,17 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
   const roots = { [source]: root, [target]: localized };
   const rendered = (dir: string) =>
     existsSync(path.join(dir, "output", "final-mixed.mp4"));
-  const makeSource = done(`make-${source}`, rendered(root));
-  const makeTarget = done(`make-${target}`, rendered(localized));
+  // A lane counts as made when the store says so, when the master is on
+  // disk, OR when the journal says the run finished — a crashed make
+  // leaves its per-step records behind, and those are proof the work
+  // was done even though no receipt was stamped.
+  const sourceProgress = await journalProgress(journal, root);
+  const targetProgress = await journalProgress(journal, localized);
+  const makeSource =
+    done(`make-${source}`, rendered(root)) || sourceProgress?.finished === true;
+  const makeTarget =
+    done(`make-${target}`, rendered(localized)) ||
+    targetProgress?.finished === true;
   const translate = done(
     `translate-${target}`,
     makeTarget || existsSync(path.join(localized, "article.md")),
@@ -164,9 +210,9 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
       done: entry.status === "drafted" || (!dirMissing && existsSync(article)),
     },
     ...(novel ? gateRows : []),
-    { label: `make-${source}`, done: makeSource },
+    makeRow(`make-${source}`, makeSource, sourceProgress),
     { label: `translate-${target}`, done: translate },
-    { label: `make-${target}`, done: makeTarget },
+    makeRow(`make-${target}`, makeTarget, targetProgress),
     { label: "publish-zh", done: publishedZh },
     { label: "publish-yt-zh", done: done("publish-yt-zh", ytReceipt("zh")) },
     { label: "publish-yt-en", done: done("publish-yt-en", ytReceipt("en")) },
@@ -275,6 +321,60 @@ interface ProjectFailure {
   error: string;
   /** ISO timestamp — the newest-first sort key. */
   createdAt: string;
+}
+
+/** How far the last make got, per the per-step journal the pipeline
+ *  writes under `projects/<slug>/runs/` (stage `make-<step>`).
+ *
+ *  A make that crashed after the images were generated left no receipt:
+ *  the store only stamps `make-zh` when the WHOLE make succeeds, so the
+ *  status used to say "not made" for a film whose scenes were already
+ *  paid for. The journal is the evidence — it holds one record per
+ *  step, rewritten with the step's outcome. */
+interface MakeProgress {
+  /** Steps the last run completed, in pipeline order. */
+  completed: string[];
+  /** The step the last run stopped in — the first one that failed or
+   *  never finished. */
+  stoppedAt?: string | undefined;
+  /** When the last run started. */
+  at?: string | undefined;
+  /** The run finished — every step succeeded. */
+  finished: boolean;
+}
+
+async function makeProgress(
+  projectRoot: string,
+): Promise<MakeProgress | undefined> {
+  let records: RunRecord[];
+  try {
+    records = await listRuns(projectRoot);
+  } catch {
+    return undefined;
+  }
+  const steps = records.filter((record) => record.stage.startsWith("make-"));
+  if (steps.length === 0) return undefined;
+  // Newest record per step: a re-run rewrites the same step.
+  const newest = new Map<string, RunRecord>();
+  for (const record of steps) {
+    const known = newest.get(record.stage);
+    if (known === undefined || record.created_at >= known.created_at) {
+      newest.set(record.stage, record);
+    }
+  }
+  const ordered = [...newest.values()].sort((a, b) =>
+    a.created_at.localeCompare(b.created_at),
+  );
+  const completed = ordered
+    .filter((record) => record.status === "succeeded")
+    .map((record) => record.stage.slice("make-".length));
+  const stopped = ordered.find((record) => record.status !== "succeeded");
+  return {
+    completed,
+    stoppedAt: stopped?.stage.slice("make-".length),
+    at: ordered[0]?.created_at,
+    finished: stopped === undefined,
+  };
 }
 
 /** Every project tree a backlog entry points at: the project root, its
@@ -399,6 +499,7 @@ export async function runBacklogStatus(
   }
 
   // 3. in-progress + produced-with-gaps entries
+  const journal = new Map<string, Promise<MakeProgress | undefined>>();
   let inProgressCount = 0;
   for (const entry of store.ideas) {
     if (entry.status === "drafting") {
@@ -413,10 +514,14 @@ export async function runBacklogStatus(
       continue;
     }
     if (entry.status !== "drafted") continue;
-    const progress = entryProgress(repoRoot, entry);
+    const progress = await entryProgress(repoRoot, entry, journal);
     if (progress.stages.every((s) => s.done)) continue;
     const marks = progress.stages
-      .map((s) => `${s.label} ${s.done ? "✓" : "✗"}`)
+      .map(
+        (s) =>
+          `${s.label} ${s.done ? "✓" : (s.mark ?? "✗")}` +
+          (s.note === undefined ? "" : ` (${s.note})`),
+      )
       .join("  ");
     console.log(`⏳ in progress: ${progress.entry.id}  ${marks}`);
     if (progress.entry.defects?.length) {

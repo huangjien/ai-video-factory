@@ -33,12 +33,18 @@ const repoRoot = path.resolve(
 );
 
 function parseArgs(argv) {
-  const args = { project: undefined, only: undefined, concurrency: 6 };
+  const args = {
+    project: undefined,
+    only: undefined,
+    concurrency: 6,
+    force: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     if (flag === "--project") args.project = argv[++i];
     else if (flag === "--only") args.only = new Set(argv[++i].split(","));
     else if (flag === "--concurrency") args.concurrency = Number(argv[++i]);
+    else if (flag === "--force") args.force = true;
     else throw new Error(`unknown flag ${flag}`);
   }
   if (args.project === undefined) {
@@ -167,7 +173,7 @@ async function worker() {
         ? shot.generation.first_frame
         : shot.generation.last_frame,
     );
-    if (existsSync(outPath)) {
+    if (existsSync(outPath) && args.force !== true) {
       // A frame from an earlier (partial) run — it counts, and a re-run
       // never pays for it twice. Its record (which model served it)
       // carries over from the previous review document.

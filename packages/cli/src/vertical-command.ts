@@ -28,6 +28,7 @@ import {
 import { resolveProjectDir } from "./project-path.js";
 import { providerInstance } from "./draft-command.js";
 import { loadProviderConfig } from "@video/llm";
+import { parseImageSourcesMode } from "@video/make";
 import { probeDurationSec, selectShortsWindow } from "./shorts-command.js";
 import { readSceneTimings } from "@video/media";
 import { runMakeCli } from "./make-command.js";
@@ -91,6 +92,10 @@ export interface VerticalOptions {
   force?: boolean;
   /** Image provider for the vertical render (default: the project's own). */
   imageProvider?: string | undefined;
+  /** Historical-picture retrieval for the vertical's scene images. Default
+   *  on (pipeline default); films assembled from pre-approved stills run
+   *  with "off" so the retrieval digest never invalidates their cache. */
+  imageSources?: string | undefined;
 }
 
 export function verticalRootFor(projectRoot: string): string {
@@ -289,6 +294,10 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     return 1;
   }
 
+  const imageSources =
+    opts.imageSources === undefined
+      ? undefined
+      : parseImageSourcesMode(opts.imageSources);
   const code = await runMakeCli({
     project: verticalRoot,
     cwd: repoRoot,
@@ -296,6 +305,7 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     // baked into the parent's scene WAVs) — re-deciding would only
     // re-synthesize the character segments.
     voiceCast: "off",
+    ...(imageSources === undefined ? {} : { sources: imageSources }),
     ...(opts.imageProvider !== undefined
       ? {
           imageProvider: opts.imageProvider as
@@ -378,10 +388,19 @@ export function registerVertical(program: Command): void {
       "--image-provider <provider>",
       "image provider for the vertical render (default: the project's own)",
     )
+    .option(
+      "--image-sources <mode>",
+      "historical-picture retrieval for the vertical's scene images: on (default) | off — films assembled from pre-approved stills want off",
+    )
     .action(
       async (
         project: string,
-        opts: { cwd?: string; force?: boolean; imageProvider?: string },
+        opts: {
+          cwd?: string;
+          force?: boolean;
+          imageProvider?: string;
+          imageSources?: string;
+        },
       ) => {
         process.exitCode = await runVertical({
           project,
@@ -389,6 +408,9 @@ export function registerVertical(program: Command): void {
           ...(opts.force === true ? { force: true } : {}),
           ...(opts.imageProvider !== undefined
             ? { imageProvider: opts.imageProvider }
+            : {}),
+          ...(opts.imageSources !== undefined
+            ? { imageSources: opts.imageSources }
             : {}),
         });
       },

@@ -19,19 +19,45 @@ import { execFileSync } from "node:child_process";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function parseArgs(argv) {
-  const args = { project: undefined, imageProvider: "minimax" };
+  const args = {
+    project: undefined,
+    imageProvider: "minimax",
+    lang: undefined,
+    workdir: undefined,
+    map: undefined,
+    crop: undefined,
+  };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--project") args.project = argv[++i];
     else if (argv[i] === "--image-provider") args.imageProvider = argv[++i];
+    else if (argv[i] === "--lang") args.lang = argv[++i];
+    else if (argv[i] === "--workdir") args.workdir = argv[++i];
+    else if (argv[i] === "--map") args.map = argv[++i];
+    else if (argv[i] === "--crop") args.crop = argv[++i];
     else throw new Error(`unknown flag ${argv[i]}`);
   }
   if (args.project === undefined)
-    throw new Error("usage: node scripts/place-keyframes.mjs --project projects/<slug>");
+    throw new Error("usage: node scripts/place-keyframes.mjs --project projects/<slug> [--lang en-US] [--workdir vertical] [--map map.json] [--crop 9:16]");
   return args;
 }
 
 const args = parseArgs(process.argv.slice(2));
 const projectRoot = path.resolve(repoRoot, args.project);
+/** A l10n workdir keeps its own assets/images with keys derived from ITS
+ *  article (the translated visual lines are cache-key inputs) — placing
+ *  with the zh key in the en workdir would mismatch and re-spend. */
+const workRoot =
+  args.workdir !== undefined
+    ? path.join(projectRoot, args.workdir)
+    : args.lang === undefined
+      ? projectRoot
+      : path.join(projectRoot, "l10n", args.lang);
+/** --map: {"<workdir scene index>": "<landscape scene number>"} — a
+ *  derivative workdir (the vertical cut) re-uses the approved landscape
+ *  frames instead of generating its own. */
+const frameMap = args.map
+  ? JSON.parse(readFileSync(path.resolve(repoRoot, args.map), "utf8"))
+  : null;
 
 const draft = await import(path.join(repoRoot, "packages/draft/dist/index.js"));
 const make = await import(path.join(repoRoot, "packages/make/dist/index.js"));
@@ -43,14 +69,14 @@ const { resolveSceneCast } = await import(
 );
 
 const article = draft.parseArticle(
-  readFileSync(path.join(projectRoot, "article.md"), "utf8"),
+  readFileSync(path.join(workRoot, "article.md"), "utf8"),
 );
 const imageStyle = draft.resolveImageStyle(article.frontmatter.image_style);
-const wsRoot = make.workspaceRootFor(projectRoot);
+const wsRoot = make.workspaceRootFor(workRoot);
 const learned = wsRoot
   ? learn.promptRules(learn.loadLessonStore(wsRoot), "image-prompt")
   : "";
-const imageDir = path.join(projectRoot, "assets/images");
+const imageDir = path.join(workRoot, "assets/images");
 const bakeManifest = await generators.loadBakeManifest(imageDir);
 const size = visualCache.requestedImageSize(args.imageProvider, article.frontmatter.format ?? "landscape");
 
@@ -59,13 +85,14 @@ let missing = [];
 for (let i = 0; i < article.scenes.length; i++) {
   const scene = article.scenes[i];
   const n = i + 1;
+  const landscapeScene = frameMap ? frameMap[String(n)] : n;
   const firstFrame = path.join(
     projectRoot,
     "assets/frames",
-    `scene-${String(i + 1).padStart(2, "0")}-first.png`,
+    `scene-${String(landscapeScene).padStart(2, "0")}-first.png`,
   );
   if (!existsSync(firstFrame)) {
-    missing.push(`scene-${String(i + 1).padStart(2, "0")}`);
+    missing.push(`scene-${String(n).padStart(2, "0")} ← landscape ${landscapeScene}`);
     continue;
   }
   const cast = resolveSceneCast(projectRoot, article, i);
@@ -83,16 +110,23 @@ for (let i = 0; i < article.scenes.length; i++) {
     height: size.height,
   });
   const imagePath = path.join(imageDir, `scene_${n}.jpg`);
-  execFileSync("python3", [
-    "-c",
-    [
-      "from PIL import Image",
-      "import sys",
-      "Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'JPEG', quality=92)",
-    ].join("\n"),
-    firstFrame,
-    imagePath,
-  ]);
+  const resizeOp = args.crop === "9:16"
+    ? [
+        "from PIL import Image",
+        "import sys",
+        "im = Image.open(sys.argv[1]).convert('RGB')",
+        "w, h = im.size",
+        "cw = int(h * 9 / 16)",
+        "left = (w - cw) // 2",
+        "im = im.crop((left, 0, left + cw, h)).resize((1080, 1920), Image.LANCZOS)",
+        "im.save(sys.argv[2], 'JPEG', quality=92)",
+      ].join("\n")
+    : [
+        "from PIL import Image",
+        "import sys",
+        "Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'JPEG', quality=92)",
+      ].join("\n");
+  execFileSync("python3", ["-c", resizeOp, firstFrame, imagePath]);
   writeFileSync(
     visualCache.imageCacheSidecarPath(imagePath),
     JSON.stringify({ cacheKey: key, createdAt: new Date().toISOString() }, null, 2),

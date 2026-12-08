@@ -78,3 +78,15 @@ export function createBrowserPool(
 export const sharedBrowser: BrowserPool = createBrowserPool(() =>
   openHeadlessBrowser(),
 );
+
+/** Close the shared render browser — the process-lifetime cleanup.
+ *
+ *  The scene-batch path closes the pool itself, but the whole-plan render
+ *  (`video final`) opens the same singleton and never closed it: the
+ *  orphaned Chrome kept the CLI alive forever (the command finished its
+ *  work and then hung), held Remotion's server port, and every later
+ *  render in that window died with "Visited http://localhost:3000/index.html
+ *  but got no response". Whoever renders a whole plan closes it. */
+export async function closeSharedBrowser(): Promise<void> {
+  await sharedBrowser.close();
+}

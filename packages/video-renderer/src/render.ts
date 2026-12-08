@@ -337,6 +337,55 @@ export async function concatScenes(
   }
 }
 
+/** Render the plan with the pool's browser, retrying ONCE when the
+ *  browser never reaches Remotion's bundle server.
+ *
+ *  Remotion serves the bundle on localhost and navigates the browser to
+ *  it. On macOS "localhost" can resolve to ::1 while the server binds
+ *  127.0.0.1, and the browser then gets no response — the render dies
+ *  with `Visited "http://localhost:3000/index.html" but got no response`.
+ *  It is a handshake failure, not a content failure: the same render
+ *  succeeds on the next attempt, with a fresh browser and a fresh
+ *  server. So: drop the browser and try once more. */
+async function renderWithBrowser(
+  pool: BrowserPool,
+  serveUrl: string,
+  plan: RenderPlan,
+  outPath: string,
+): Promise<void> {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const browser = await pool.get();
+    try {
+      const composition = await selectComposition({
+        serveUrl,
+        id: "video-factory",
+        inputProps: { renderPlan: plan },
+        puppeteerInstance: browser,
+      });
+      await renderMedia({
+        composition,
+        serveUrl,
+        codec: "h264",
+        outputLocation: outPath,
+        inputProps: { renderPlan: plan },
+        overwrite: true,
+        puppeteerInstance: browser,
+      });
+      return;
+    } catch (err) {
+      const handshake =
+        err instanceof Error && err.message.includes("got no response");
+      if (!handshake || attempt === 2) throw err;
+      // Drop the browser so the retry opens a fresh one (and Remotion a
+      // fresh server) instead of inheriting the broken pair.
+      pool.invalidate();
+    }
+  }
+}
+
+/** Render the plan to a single MP4 — the whole film in one render.
+ *  Splitting per scene lives in pipeline.ts; this is the one-shot path
+ *  (`video final`). */
 export async function renderPlanToVideo(
   renderPlan: RenderPlan,
   outPath: string,
@@ -389,23 +438,8 @@ export async function renderPlanToVideo(
     // one Chrome across concurrent renderMedia calls was never designed
     // here — browser.ts assumes one scene at a time.
     const pool = opts.browserPool ?? sharedBrowser;
-    const browser = await pool.get();
     try {
-      const composition = await selectComposition({
-        serveUrl,
-        id: "video-factory",
-        inputProps: { renderPlan: planWithVideo },
-        puppeteerInstance: browser,
-      });
-      await renderMedia({
-        composition,
-        serveUrl,
-        codec: "h264",
-        outputLocation: outPath,
-        inputProps: { renderPlan: planWithVideo },
-        overwrite: true,
-        puppeteerInstance: browser,
-      });
+      await renderWithBrowser(pool, serveUrl, planWithVideo, outPath);
     } catch (err) {
       // The shared browser may be the cause — it died, or the connection
       // dropped. Drop it so the next render opens a fresh one instead of

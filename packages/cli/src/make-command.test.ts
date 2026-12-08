@@ -205,39 +205,43 @@ ${progress}
     expect(code).toBe(0);
   });
 
-  it("a successful fake make upserts the quality markers on the entry", async () => {
-    // render-preview gates on the storyboard checkpoint — the same gate a
-    // real run passes before it reaches the mix.
-    // approve requires the storyboard artifact on disk.
-    await mkdir(path.join(novelRoot, "storyboard"), { recursive: true });
-    await writeFile(
-      path.join(novelRoot, "storyboard", "storyboard.yaml"),
-      "scenes: []\n",
-      "utf8",
-    );
-    const approved = await approveCheckpoint(
-      path.join(novelRoot, "projects", "novel-demo"),
-      { stage: "storyboard" },
-    );
-    console.log("APPROVE:", JSON.stringify(approved));
-    await writeFile(
-      path.join(novelRoot, "backlog.yaml"),
-      ENTRY(
-        '      script-review: "2026-12-07T08:00:00Z"\n      characters: "2026-12-07T09:00:00Z"\n      "storyboard-frames": "2026-12-07T10:00:00Z"',
-      ),
-      "utf8",
-    );
-    const code = await runMakeCli({
-      project: "novel-demo",
-      cwd: novelRoot,
-      fake: true,
-    });
-    expect(code).toBe(0);
-    const entry = parseYaml(
-      readFileSync(path.join(novelRoot, "backlog.yaml"), "utf8"),
-    ).ideas[0];
-    expect(entry.quality.sfx).toBe("mock");
-    expect(entry.quality.voice).toBe("single");
-    expect(entry.progress["make-zh"]).toBeDefined();
-  });
+  it(
+    "a successful fake make upserts the quality markers on the entry",
+    { timeout: 30_000 },
+    async () => {
+      // render-preview gates on the storyboard checkpoint — the same gate a
+      // real run passes before it reaches the mix.
+      // approve requires the storyboard artifact on disk.
+      await mkdir(path.join(novelRoot, "storyboard"), { recursive: true });
+      await writeFile(
+        path.join(novelRoot, "storyboard", "storyboard.yaml"),
+        "scenes: []\n",
+        "utf8",
+      );
+      const approved = await approveCheckpoint(
+        path.join(novelRoot, "projects", "novel-demo"),
+        { stage: "storyboard" },
+      );
+      console.log("APPROVE:", JSON.stringify(approved));
+      await writeFile(
+        path.join(novelRoot, "backlog.yaml"),
+        ENTRY(
+          '      script-review: "2026-12-07T08:00:00Z"\n      characters: "2026-12-07T09:00:00Z"\n      "storyboard-frames": "2026-12-07T10:00:00Z"',
+        ),
+        "utf8",
+      );
+      const code = await runMakeCli({
+        project: "novel-demo",
+        cwd: novelRoot,
+        fake: true,
+      });
+      expect(code).toBe(0);
+      const entry = parseYaml(
+        readFileSync(path.join(novelRoot, "backlog.yaml"), "utf8"),
+      ).ideas[0];
+      expect(entry.quality.sfx).toBe("mock");
+      expect(entry.quality.voice).toBe("single");
+      expect(entry.progress["make-zh"]).toBeDefined();
+    },
+  );
 });

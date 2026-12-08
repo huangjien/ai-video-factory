@@ -28,3 +28,4 @@ export {
   type SceneCacheTerms,
 } from "./scene-cache.js";
 export { inspectFootage } from "./footage.js";
+export { closeSharedBrowser } from "./browser.js";

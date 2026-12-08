@@ -15,6 +15,7 @@ import {
 import { validateProject } from "@video/vdsl";
 import { REGISTRY } from "@video/video-components";
 import {
+  closeSharedBrowser,
   faststart,
   loadOrCompileStoryboard,
   renderPlanToVideo,
@@ -158,7 +159,16 @@ export async function runFinal(
   }
 
   const out = path.join(root, "output", "final.mp4");
-  await renderPlanToVideo(renderPlan, out);
+  // The whole-plan render opens the shared Chrome; nobody else closes it
+  // (the scene-batch path closes its own). Leaving it open stranded the
+  // CLI: the command finished and then hung, and the orphaned browser
+  // held Remotion's server port so the next render failed. Close it —
+  // on the failure path too.
+  try {
+    await renderPlanToVideo(renderPlan, out);
+  } finally {
+    await closeSharedBrowser();
+  }
   const faststartOut = path.join(root, "output", "final-faststart.mp4");
   await faststart(out, faststartOut);
 

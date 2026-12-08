@@ -1,4 +1,4 @@
-*Status:** Planned
+*Status:** Complete
 
 # v0.12 — Decision surfaces (the OpenAI Decisions API, everywhere it fits)
 
@@ -13,10 +13,11 @@ safety rules — unchanged by this milestone)
 > (`docs/CONTRIBUTING.md` § Release process), because `Complete` means "shipped" — and
 > `sync_version.sh --from-gsd` reads this line to drive the package version.
 >
-> **One line left to do:** bump `package.json` + `packages/cli/package.json` to `0.12.0`, commit,
-> tag `v0.12`, push, `gh release create v0.12 --title "v0.12 — Decision surfaces, the 2.6 image
-> provider, and two films" --notes-file <RELEASES.md section>`, then flip this line to
-> `*Status:** Complete`.
+> **Shipped (2026-12-08).** `package.json` + `packages/cli/package.json` + `packages/cli/src/version.ts`
+> carry `0.12.0`, the commit is tagged `v0.12`, the tag is pushed, and the GitHub Release exists
+> ("v0.12 — progress visibility"). The release carries this milestone's decision surfaces plus the
+> v0.12 progress-visibility work (fail-closed approval gates, the per-step make journal, the
+> content-keyed render tail, `video make --resume`, `video status --all`).
 
 ## One-line scope
 

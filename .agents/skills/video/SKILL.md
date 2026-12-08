@@ -4,8 +4,8 @@ description: Operate the AI Video Factory monorepo — a pnpm TypeScript pipelin
 metadata:
   author: local
   source: internal://~/workspace/ai-video-factory
-  version: "0.11.3"  # mirrors packages/cli/src/version.ts — the doc reflects the BINARY version, the git/release tag is in docs/RELEASES.md
-  last_reviewed: 2026-12-07
+  version: "0.12.0"  # mirrors packages/cli/src/version.ts — the doc reflects the BINARY version, the git/release tag is in docs/RELEASES.md
+  last_reviewed: 2026-12-08
   local_only: true
   shipped_versions: [v0.4, v0.5, v0.5.1, v0.5.2, v0.5.3, v0.6, v0.6.0, v0.7, v0.7.1, v0.8, v0.8.1, v0.9, v0.9.1, v0.10, v0.11, v0.11.1, v0.11.2]  # mirrors docs/RELEASES.md tag table
 ---
@@ -32,12 +32,28 @@ A pnpm TypeScript monorepo. Two human-edit files (`article.md`, `audio-config.ya
 - For provider selection, package boundaries, or runtime pitfalls, load [CLI and runtime reference](references/cli-and-runtime.md).
 - When the CLI or prerequisites fail, load [setup and installation](workflows/setup-and-installation.md), then run its checker.
 - Use `--fake` for offline/keyless pipeline checks. Do not claim a command or render succeeded unless it was run and its output inspected.
+- 进度可见性（2026-12-08）：`video status <project>` 末行打印该项目的唯一 next 命令；`video status --all` 列出仓库里每个项目（阶段 ✓/○、最近一次 run、master 新鲜度、next 命令），backlog 之外手工起草的项目也在其中；`video backlog status` 额外列出项目树里的失败 run（手动 make/translate/render 的失败此前在任何 status 输出里都看不到）。`video make` 把每一步写进 `projects/<slug>/runs/`（stage `make-<step>`）：被杀的进程留下 `in_progress` 记录，那就是中断痕迹；`video make --resume` 跳过日志证明已完成的步骤，渲染尾部（preview + mix）按内容哈希缓存，输入没变就不重渲。
 - Prefer `video draft` and `video make` for the standard create-and-render path; use focused commands only when the requested stage is clear.
 - Ask before a paid generation only when an important choice is genuinely unspecified and the ask protocol is available; otherwise honor explicit flags and project frontmatter.
 - Never hand-edit derived `storyboard.yaml`; change `article.md` and regenerate it.
 - 视频发布时，中文和英文横屏完整版都上传 YouTube，默认设为私有，由用户在 Studio 改为公开。中文完整版投 B 站时也照常上传 YouTube，无需再确认（2026-11-30 用户明确要求）。
 - 中文视频投稿 bilibili 时，同步出一份 zhihu 手动上传包（知乎无公开 API）：复用 `bilibili/package.yaml` 的标题/简介/标签/封面与 `output/final-mixed.mp4`，投稿完成后提醒人工传 zhihu.com 创作中心；英文视频不做这一步（用户未要求）。⚠️ 脚本自动化已于 2026-11-15 尝试并搁置：Playwright 能过登录/选文件/拿到 oauth token 与上传权限（rights is_pass=true），但知乎上传器始终静默不发上传请求 — 真实 Chrome、隐藏 webdriver、headed 均无效，无报错可修（取证在 projects/<id>/bilibili/zhihu-debug/）。`scripts/zhihu-upload.py` 保留作参考但不可用。
 - Shorts 是发布的缺省一环，**不要问，直接出**（2026-11-26 用户明确要求：shorts 是缺省应该出的，以后不要问）。每次发布都出 zh + en 两条竖版 Short 并上传 YouTube（私有，人工改公开）：`video vertical <project>` → `video shorts <vertical project> --upload`。`--upload` 需要 YouTube 凭据；无凭据时 clip 仍留在磁盘上，返回非零。
+
+## Output shape — ADHD rules, always on
+
+The reader has ADHD. While this skill is loaded, every reply follows the 10 rules of `~/.agents/skills/i-have-adhd/SKILL.md` (canonical policy: the "Output shape: ADHD-friendly" section of `~/.agents/AGENTS.md`). They persist across turns and topics; only "stop adhd mode" turns them off. Same exceptions as the hub section (explain-requests, destructive-action confirmation, debug spiral, real ambiguity, rule-vs-task, rule-vs-harness). Applied to video work:
+
+1. **Lead with the next action.** First line is runnable: `video draft <topic>`, `video backlog status <project>`, or a concrete file path. Context comes after, if at all.
+2. **Number multi-step work.** Pipeline operations become numbered steps, one bounded action each, fewest steps that still work. No step contains "and then" twice.
+3. **End with one concrete next action** under two minutes. At approval gates, that action is "review the HTML, reply 通过/重写" — then stop and wait.
+4. **Suppress tangents.** Finish the requested stage (draft, render, publish) before offering adjacent work. Mid-work questions get answered inline, not parked.
+5. **Restate state every turn.** Use the task/checklist tool for multi-stage work: one item per stage, one in progress. Always name which gate the project sits at (script-review / characters / storyboard-frames); `video backlog status` output carries this.
+6. **Give specific time estimates.** Concrete units from `runs/*.yaml` durations and past logs (e.g., "125s H3 take plus full keyframe set"), never "a while" or "some time".
+7. **Make completed work visible.** Name what now works and where: `output/final-mixed.mp4` exists, gate now ✓, Short uploaded (private).
+8. **Matter-of-fact tone for errors.** Failed take or render: state cause and fix directly — 首帧有错先重出关键帧再重出 take — no "uh oh" or "there seems to be a problem".
+9. **Cap lists at 5 items.** Longer lists split into "do now" vs "later", or "must" vs "nice to have".
+10. **No preamble, no recap, no closing pleasantries.** Start with the answer. End when the answer is done.
 
 ## On-demand material
 

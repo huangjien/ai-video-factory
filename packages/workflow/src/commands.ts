@@ -25,9 +25,15 @@ function ctx(runId: string) {
   return { run_id: runId, actor: "human" as const };
 }
 
-function safeGitHead(cwd: string): string {
+export function safeGitHead(cwd: string): string {
   try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
+    // stderr is discarded: a project outside a git tree must not print
+    // "not a git repository" into the caller's output.
+    return execSync("git rev-parse HEAD", {
+      cwd,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
   } catch {
     return "unknown";
   }

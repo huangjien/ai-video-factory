@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeAll, afterAll } from "vitest";
+import { describe, expect, it, beforeAll, afterAll, vi } from "vitest";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -86,6 +86,54 @@ describe("runMakeCli", () => {
   });
 });
 
+describe("runMakeCli — an unreadable backlog store fails closed (2026-12-08)", () => {
+  let brokenRoot: string;
+  let errors: string[];
+
+  beforeAll(async () => {
+    brokenRoot = await mkdtemp(path.join(tmpdir(), "vf-make-broken-"));
+    const proj = path.join(brokenRoot, "projects", "broken-demo");
+    await mkdir(path.join(proj, "storyboard"), { recursive: true });
+    await writeProjectState(proj, initState("broken-demo"));
+    await writeFile(path.join(proj, "article.md"), ARTICLE, "utf8");
+    await writeFile(
+      path.join(proj, "audio-config.yaml"),
+      "voice: zh-CN-YunjianNeural\nbgm: calm\n",
+      "utf8",
+    );
+    errors = [];
+    vi.spyOn(console, "error").mockImplementation((m?: unknown) => {
+      errors.push(String(m));
+    });
+  });
+
+  afterAll(async () => {
+    vi.restoreAllMocks();
+    await rm(brokenRoot, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it("refuses with exit 2, spends nothing, and names the cause and the fix", async () => {
+    await writeFile(
+      path.join(brokenRoot, "backlog.yaml"),
+      "schema: backlog/1\nideas: [\n",
+      "utf8",
+    );
+    const code = await runMakeCli({
+      project: "broken-demo",
+      cwd: brokenRoot,
+      fake: true,
+    });
+    expect(code).toBe(2);
+    const out = errors.join("\n");
+    expect(out).toContain("backlog.yaml");
+    expect(out).toContain("未产生任何花费");
+    // Nothing was rendered — the run stopped before any paid step.
+    expect(
+      existsSync(path.join(brokenRoot, "projects", "broken-demo", "output")),
+    ).toBe(false);
+  });
+});
+
 describe("runMakeCli — novel adaptation gates (2026-12-07)", () => {
   let novelRoot: string;
   const ENTRY = (progress: string) =>
@@ -167,7 +215,10 @@ ${progress}
       "scenes: []\n",
       "utf8",
     );
-    const approved = await approveCheckpoint(path.join(novelRoot, "projects", "novel-demo"), { stage: "storyboard" });
+    const approved = await approveCheckpoint(
+      path.join(novelRoot, "projects", "novel-demo"),
+      { stage: "storyboard" },
+    );
     console.log("APPROVE:", JSON.stringify(approved));
     await writeFile(
       path.join(novelRoot, "backlog.yaml"),

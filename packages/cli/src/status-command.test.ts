@@ -4,7 +4,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { initState, writeProjectState } from "@video/workflow";
 import { Command } from "commander";
-import { registerStatus, runStatus } from "./status-command.js";
+import {
+  registerStatus,
+  runStatus,
+  runStatusOverview,
+} from "./status-command.js";
 
 describe("runStatus", () => {
   let root: string;
@@ -123,6 +127,59 @@ describe("runStatus", () => {
     expect(code).toBe(0);
     expect(logs.join("\n")).toContain("report unreadable");
   });
+
+  it("names the one next command for the project", async () => {
+    await makeProject("st-next");
+    const proj = path.join(root, "projects", "st-next");
+    await mkdir(path.join(proj, "storyboard"), { recursive: true });
+    await writeFile(path.join(proj, "article.md"), "# t\n", "utf8");
+    await writeFile(
+      path.join(proj, "storyboard", "storyboard.yaml"),
+      "scenes: []\n",
+      "utf8",
+    );
+    const code = await runStatus("st-next", root);
+    expect(code).toBe(0);
+    expect(logs.join("\n")).toContain("Next: video make st-next");
+  });
+});
+
+describe("runStatusOverview", () => {
+  let root: string;
+  let logs: string[];
+
+  beforeEach(async () => {
+    root = await mkdtemp(path.join(tmpdir(), "vf-overview-cmd-"));
+    logs = [];
+    vi.spyOn(console, "log").mockImplementation((m?: unknown) => {
+      logs.push(String(m));
+    });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+
+  afterEach(async () => {
+    vi.restoreAllMocks();
+    await rm(root, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it("lists every project, including one without state.yaml", async () => {
+    // A project that was never created by `video new` has no state.yaml —
+    // the per-project view cannot show it, the overview can.
+    const proj = path.join(root, "projects", "ov-manual");
+    await mkdir(proj, { recursive: true });
+    await writeFile(path.join(proj, "article.md"), "# t\n", "utf8");
+    const code = await runStatusOverview(root);
+    expect(code).toBe(0);
+    const out = logs.join("\n");
+    expect(out).toContain("Projects (1)");
+    expect(out).toContain("ov-manual");
+    expect(out).toContain("next: video draft ov-manual");
+  });
+
+  it("fails when the repo holds no projects", async () => {
+    const code = await runStatusOverview(root);
+    expect(code).toBe(1);
+  });
 });
 
 describe("registerStatus", () => {
@@ -132,6 +189,7 @@ describe("registerStatus", () => {
     const cmd = program.commands.find((c) => c.name() === "status");
     expect(cmd).toBeDefined();
     expect(cmd?.options.map((o) => o.long)).toContain("--cwd");
+    expect(cmd?.options.map((o) => o.long)).toContain("--all");
   });
 
   it("runs the status command through the commander wiring", async () => {

@@ -23,6 +23,7 @@ export {
   writeRun,
   type RunRecord,
 } from "./runs.js";
+export { safeGitHead } from "./commands.js";
 export {
   approveSceneVersion,
   extractSceneFragment,

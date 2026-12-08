@@ -15,7 +15,204 @@ video research → script → storyboard → audio (TTS) → audio-asset (BGM+SF
        video review                          → Content/Visual/Technical review YAMLs
 ```
 
-## Unreleased — the public install: Apache-2.0, one bundled npm package
+## v0.12 (2026-11-16) — the decision layer, the 2.6 image provider, and two films
+
+Three things shipped together:
+
+1. **The decision layer, everywhere it fits.** It had a contract
+   (`choice` / `score` / `noul` with a confidence) and two wired
+   surfaces. This release wires three more, fills in the bench's missing
+   cost column, and **measures two candidates into cancellation** before
+   writing a line of surface code for them.
+2. **The OpenAI image provider moves to `gpt-image-2.6-flare`**, measured
+   against MiniMax `image-01` on a real shipped scene prompt (same
+   prompt, same minute, `scripts/measure-image-providers.mjs`):
+
+   | provider | wall clock | cost/image | prompt fidelity |
+   |---|---|---|---|
+   | minimax image-01 | 17.2 s | $0.0196 | atmosphere, but the diagram it was asked for was unreadable |
+   | **gpt-image-2.6-flare `low`** | **8.1 s** | **$0.0203** | followed the prompt's two-part structure and drew a legible diagram |
+   | gpt-image-2.6-flare `medium` | 8.6 s | $0.0357 | same structure, cleaner glyphs |
+   | gpt-image-2.6-sunburst `medium` | 41.7 s | $0.0357 | same price, 4× slower |
+
+   `low` costs what image-01 costs, renders twice as fast, and is the
+   only one of the three that drew the diagram the prompt asked for. 2.6
+   also takes custom dimensions, so the provider now asks for the
+   composition size itself (1920×1088 for 16:9) instead of snapping to
+   the 1536×1024 recommended set and letting the renderer crop. The 2.5
+   models stay reachable through `defaultModel`.
+3. **Two films** — 《孙子兵法的数学原理》 (zh) and The Hidden Mathematics
+   of Sun Tzu (en) — re-shot on the new provider and published.
+
+**The bench can rank providers now.** `packages/prompts/decisions/prices.yaml`
+was empty, so every cost column read `n/a` and the ranking rule never
+reached its tiebreaker. The prices are now filled from each provider's own
+pricing page (read 2026-11-16): `gpt-6-luna` $0.10/M input · $0.50/M
+output, `MiniMax-M3.1-Flash` $0.15/M · $0.60/M — **$0.000050 per
+decision** for the OpenAI provider. A full re-run of the corpus measured
+**174/187 = 0.930**, brier **0.000**, p50 210 ms, p95 488 ms; the shipped
+release note's 0.924 is corrected to the 0.930 that §7.5's table and the
+re-run agree on.
+
+**Three new surfaces, all advisory.** Each one is consulted, logged to
+`<project>/decision-log.jsonl` beside a deterministic baseline, and
+**never acts** — the pipeline's output is byte-identical with the layer
+on and off.
+
+| surface | where | measured (live API, 2026-11-16) |
+|---|---|---|
+| `caption-overlap` | `video qa` | 68/68 = **1.000**, brier **0.000** — including the two documented failures the deterministic caption check misses. |
+| `review-verdict` | `video review` | 27/27 = **1.000** against the review agent's own per-section verdict, where the field-status rule scores 0.926. |
+
+The `motion-prescreen` surface was wired, measured at chance (**47/92 =
+0.511** on a balanced corpus from 26 shipped storyboards — the label says
+which elements the shipped plan animates, and those are renderer-internal
+ids the model cannot see) and **retired**: it is not wired into any
+command and it does not gate the provider choice. The bench now gates over
+the ACTIVE surfaces and compares the baseline **per surface**, so a
+retired surface cannot drag the corpus-wide gate down. Over the active
+surfaces the OpenAI provider measures **265/278 = 0.953** and stays
+eligible.
+
+**Two candidates measured into cancellation.** The image-brief skip
+(`scripts/measure-image-brief-expansion.mjs`): the shipped `visual:`
+lines are already concrete prose (median 104 characters over 1189
+scenes) and the expander's real job is to translate and structure them
+into the six-part English brief — there is no bare-category population
+to skip, so the surface has no corpus. The article judge's per-dimension
+score (`scripts/measure-judge-dimension-scores.mjs`): a `score` decision
+agrees with the judge's own numbers (mean absolute error **0.366** on the
+0–5 scale, 53/56 within one point) but cannot replace the judge (it also
+returns findings and risk flags) and cannot save the judge's call.
+
+**Also:** the prompt-eval harness now reads each rubric axis through the
+Decisions API's `score` question, so an axis carries a calibrated
+confidence beside the chat judge's number; and `packages/llm/src/decision/consult.ts`
+collects the consult loop the surfaces used to copy.
+
+**`video mix` now reads `audio-config.yaml`.** The standalone command
+read `mix.yaml` — a file the pipeline does not write — and ignored the
+SFX cues entirely, so it mixed a DIFFERENT track than `video make` did:
+on the 孙子兵法 film the command played `ambient-take-your-pick` with 0
+cues where the make step played `light-gravity` with 2 cues (measured
+2026-11-16). The translation now lives in one place
+(`mixOptionsFromAudioConfig` in `@video/make`) and both paths use it;
+the flags override the file. `--bgm` accepts a library tag as well as a
+path.
+
+**`mix.yaml` is downgraded to a fallback.** The v0.3.5 mix format is
+still read — an old project keeps mixing the way it did — but it only
+fills the gaps `audio-config.yaml` leaves, and the mixer now prints a
+warning when it is there, naming the keys to move. The docs (`README.md`
+§SFX Cues + BGM Fades, `docs/USAGE.md` §6.5 and its zh-CN twin,
+`docs/CONTRIBUTING.md`) mark it legacy and carry the migration: copy
+`bgm:`, `sfx:`, `bgm_fade_in_sec:` and `bgm_fade_out_sec:` into
+`audio-config.yaml`, delete the file.
+
+**Two films shipped on the new provider — 《孙子兵法的数学原理》 (zh) and
+The Hidden Mathematics of Sun Tzu (en).** Both were published on
+2026-11-16, and both were re-shot because the first cut's diagrams were
+unreadable: MiniMax `image-01` drew the six-row ratio table as an EMPTY
+grid and the Lanchester equations as chalk scribbles. The three Chinese
+scenes that carry an argument (the ratio table, the equations, the
+curve) and all twenty-two English scenes were re-shot with
+`gpt-image-2.6-flare`.
+
+| | zh | en |
+|---|---|---|
+| YouTube | https://youtu.be/0p4h_hg93fQ | https://youtu.be/qy656c_h5h4 |
+| Bilibili | https://www.bilibili.com/video/BV1TBsu6vEwd | https://www.bilibili.com/video/BV15Zsz6PEFS |
+
+The first uploads of both films were deleted on YouTube and **marked**
+`【旧版·已重拍】` on Bilibili (the creator-center delete endpoint is not
+reachable with the uploader's cookies, so the old uploads were marked
+rather than deleted — `scripts/bili-mark-superseded.py` does the
+marking, by driving the creator center the way the shelved Zhihu
+uploader does). The draft score was 93/100 (zh) and 91.1/100 (en), both
+grade A on the first attempt; the Chinese film ran 266.9 s, the English
+291.6 s, both QA-clean.
+
+**A third film on the new provider: "The AI Pricing Shift" (EN + zh).**
+From the draft `docs/draft/ai_era_software_value_and_pricing.md` — what
+should customers pay for when the software does the work. The English cut
+scored **93.7/100 (grade A)** on the first attempt (27 scenes, 723 words,
+324 s); the Chinese cut came from the `l10n` path, which **shares the
+image store — zero image spend** — and ran 326 s. Both QA-clean.
+
+| | YouTube | Bilibili |
+|---|---|---|
+| 中文 | https://youtu.be/0_PkAM91V20 | https://www.bilibili.com/video/BV1oGsD6YEgK |
+| English | https://youtu.be/RKZttuu0xQM | https://www.bilibili.com/video/BV1d5sD6wEKb |
+
+Two operational findings came out of it and are worth keeping: **English
+narration overflows the caption safe area** (the caption block is capped at
+4 lines × 24 units and an ASCII character counts 0.5 a unit, so ~192
+characters — a 190-character narration wraps to 5 lines and fails the VDSL
+validation for the whole render), and **`gpt-image-2.6` is fast alone and
+slow in parallel** (8–12 s per image single-threaded, 60–150 s under the
+pipeline's 4-way concurrency). The handover note lives at
+`projects/ai-era-software-value-and-pricing/HANDOVER.md`.
+
+**The OpenAI image provider moves to `gpt-image-2.6-flare`.** Measured
+against MiniMax image-01 on a real shipped scene prompt (same prompt,
+same minute, `scripts/measure-image-providers.mjs`):
+
+| provider | wall clock | cost/image | prompt fidelity |
+|---|---|---|---|
+| minimax image-01 | 17.2 s | $0.0196 | atmosphere, but the diagram it was asked for was unreadable |
+| **gpt-image-2.6-flare `low`** | **8.1 s** | **$0.0203** | followed the prompt's two-part structure and drew a legible diagram |
+| gpt-image-2.6-flare `medium` | 8.6 s | $0.0357 | same structure, cleaner glyphs |
+| gpt-image-2.6-sunburst `medium` | 41.7 s | $0.0357 | same price, 4× slower |
+
+`low` costs what image-01 costs, renders twice as fast, and is the only
+one of the three that drew the diagram the prompt asked for. 2.6 also
+takes custom dimensions, so the provider now asks for the composition
+size itself (1920×1088 for 16:9) instead of snapping to the 1536×1024
+recommended set and letting the renderer crop. The 2.5 models stay
+reachable through `defaultModel`.
+
+The corpus is **370 cases across 5 surfaces**, every one derived from a
+shipped artifact. The labelling rules are in
+`packages/prompts/decisions/POLICY.md`; the plan is in
+`docs/plans/v0.12/`.
+
+## v0.12 (continued, 2026-12-08) — progress visibility: where you are, what is done, what to do next
+
+The pipeline could produce a film but could not say where it stood. Four
+questions went unanswered: is anything running, what is finished, what do
+I run next, and where did the last run die. This release answers all four.
+
+**The approval gates fail closed.** `video make` reads `backlog.yaml` to
+check the three novel-approval receipts (script-review, characters,
+storyboard-frames). A malformed store made that check impossible — and
+the old code carried on into a paid render, spending money on an
+unapproved adaptation. An unreadable store now stops the run with exit 2,
+naming the cause and the fix. Nothing is spent.
+
+**Every step is journaled.** `video make` writes one run record per step
+under `projects/<slug>/runs/` (`make-<step>`), plus one summary record per
+run. A record is written `in_progress` before the step runs and rewritten
+with the outcome, so a process killed mid-step leaves the `in_progress`
+record behind: that is the interruption trace. `video make --resume`
+reads the journal, skips the steps it proves are done (their files are
+still on disk) and reports where the previous run stopped.
+
+**The render tail is cached.** The front of the pipeline already cached
+itself — per-scene image sha sidecars, content-keyed narration, a derived
+storyboard hash. The tail cached nothing, so an interrupted render meant
+re-rendering from scratch. `render-preview` and `mix` are now
+content-keyed with a sidecar next to the output: unchanged inputs reuse
+the rendered output, and an overwrite of the output invalidates the entry.
+
+**Status surfaces.** `video status <project>` ends with the one next
+command to run. `video status --all` lists every project in the repo —
+stage marks, the last run, the master's age and the next command — so a
+project that was never created by `video new` (no `state.yaml`) is
+visible for the first time. `video backlog status` now also lists failed
+runs inside the project trees: manual `video make` / `translate` / `render`
+failures were previously invisible in every status output.
+
+## v0.12 (continued, 2026-12-07) — the public install: Apache-2.0, one bundled npm package
 
 **flux-schnell removed from every image route (2026-12-07).** The
 Cloudflare FLUX.1 Schnell fallback has no reference-image endpoint, so any
@@ -302,167 +499,6 @@ twice (1376×816 for a 1280×720 cover). With the second call gone the
 cover is 1328×768 with one badge, the same as `video youtube --upload`
 produces.
 
-## v0.12 (2026-11-16) — the decision layer, the 2.6 image provider, and two films
-
-Three things shipped together:
-
-1. **The decision layer, everywhere it fits.** It had a contract
-   (`choice` / `score` / `noul` with a confidence) and two wired
-   surfaces. This release wires three more, fills in the bench's missing
-   cost column, and **measures two candidates into cancellation** before
-   writing a line of surface code for them.
-2. **The OpenAI image provider moves to `gpt-image-2.6-flare`**, measured
-   against MiniMax `image-01` on a real shipped scene prompt (same
-   prompt, same minute, `scripts/measure-image-providers.mjs`):
-
-   | provider | wall clock | cost/image | prompt fidelity |
-   |---|---|---|---|
-   | minimax image-01 | 17.2 s | $0.0196 | atmosphere, but the diagram it was asked for was unreadable |
-   | **gpt-image-2.6-flare `low`** | **8.1 s** | **$0.0203** | followed the prompt's two-part structure and drew a legible diagram |
-   | gpt-image-2.6-flare `medium` | 8.6 s | $0.0357 | same structure, cleaner glyphs |
-   | gpt-image-2.6-sunburst `medium` | 41.7 s | $0.0357 | same price, 4× slower |
-
-   `low` costs what image-01 costs, renders twice as fast, and is the
-   only one of the three that drew the diagram the prompt asked for. 2.6
-   also takes custom dimensions, so the provider now asks for the
-   composition size itself (1920×1088 for 16:9) instead of snapping to
-   the 1536×1024 recommended set and letting the renderer crop. The 2.5
-   models stay reachable through `defaultModel`.
-3. **Two films** — 《孙子兵法的数学原理》 (zh) and The Hidden Mathematics
-   of Sun Tzu (en) — re-shot on the new provider and published.
-
-**The bench can rank providers now.** `packages/prompts/decisions/prices.yaml`
-was empty, so every cost column read `n/a` and the ranking rule never
-reached its tiebreaker. The prices are now filled from each provider's own
-pricing page (read 2026-11-16): `gpt-6-luna` $0.10/M input · $0.50/M
-output, `MiniMax-M3.1-Flash` $0.15/M · $0.60/M — **$0.000050 per
-decision** for the OpenAI provider. A full re-run of the corpus measured
-**174/187 = 0.930**, brier **0.000**, p50 210 ms, p95 488 ms; the shipped
-release note's 0.924 is corrected to the 0.930 that §7.5's table and the
-re-run agree on.
-
-**Three new surfaces, all advisory.** Each one is consulted, logged to
-`<project>/decision-log.jsonl` beside a deterministic baseline, and
-**never acts** — the pipeline's output is byte-identical with the layer
-on and off.
-
-| surface | where | measured (live API, 2026-11-16) |
-|---|---|---|
-| `caption-overlap` | `video qa` | 68/68 = **1.000**, brier **0.000** — including the two documented failures the deterministic caption check misses. |
-| `review-verdict` | `video review` | 27/27 = **1.000** against the review agent's own per-section verdict, where the field-status rule scores 0.926. |
-
-The `motion-prescreen` surface was wired, measured at chance (**47/92 =
-0.511** on a balanced corpus from 26 shipped storyboards — the label says
-which elements the shipped plan animates, and those are renderer-internal
-ids the model cannot see) and **retired**: it is not wired into any
-command and it does not gate the provider choice. The bench now gates over
-the ACTIVE surfaces and compares the baseline **per surface**, so a
-retired surface cannot drag the corpus-wide gate down. Over the active
-surfaces the OpenAI provider measures **265/278 = 0.953** and stays
-eligible.
-
-**Two candidates measured into cancellation.** The image-brief skip
-(`scripts/measure-image-brief-expansion.mjs`): the shipped `visual:`
-lines are already concrete prose (median 104 characters over 1189
-scenes) and the expander's real job is to translate and structure them
-into the six-part English brief — there is no bare-category population
-to skip, so the surface has no corpus. The article judge's per-dimension
-score (`scripts/measure-judge-dimension-scores.mjs`): a `score` decision
-agrees with the judge's own numbers (mean absolute error **0.366** on the
-0–5 scale, 53/56 within one point) but cannot replace the judge (it also
-returns findings and risk flags) and cannot save the judge's call.
-
-**Also:** the prompt-eval harness now reads each rubric axis through the
-Decisions API's `score` question, so an axis carries a calibrated
-confidence beside the chat judge's number; and `packages/llm/src/decision/consult.ts`
-collects the consult loop the surfaces used to copy.
-
-**`video mix` now reads `audio-config.yaml`.** The standalone command
-read `mix.yaml` — a file the pipeline does not write — and ignored the
-SFX cues entirely, so it mixed a DIFFERENT track than `video make` did:
-on the 孙子兵法 film the command played `ambient-take-your-pick` with 0
-cues where the make step played `light-gravity` with 2 cues (measured
-2026-11-16). The translation now lives in one place
-(`mixOptionsFromAudioConfig` in `@video/make`) and both paths use it;
-the flags override the file. `--bgm` accepts a library tag as well as a
-path.
-
-**`mix.yaml` is downgraded to a fallback.** The v0.3.5 mix format is
-still read — an old project keeps mixing the way it did — but it only
-fills the gaps `audio-config.yaml` leaves, and the mixer now prints a
-warning when it is there, naming the keys to move. The docs (`README.md`
-§SFX Cues + BGM Fades, `docs/USAGE.md` §6.5 and its zh-CN twin,
-`docs/CONTRIBUTING.md`) mark it legacy and carry the migration: copy
-`bgm:`, `sfx:`, `bgm_fade_in_sec:` and `bgm_fade_out_sec:` into
-`audio-config.yaml`, delete the file.
-
-**Two films shipped on the new provider — 《孙子兵法的数学原理》 (zh) and
-The Hidden Mathematics of Sun Tzu (en).** Both were published on
-2026-11-16, and both were re-shot because the first cut's diagrams were
-unreadable: MiniMax `image-01` drew the six-row ratio table as an EMPTY
-grid and the Lanchester equations as chalk scribbles. The three Chinese
-scenes that carry an argument (the ratio table, the equations, the
-curve) and all twenty-two English scenes were re-shot with
-`gpt-image-2.6-flare`.
-
-| | zh | en |
-|---|---|---|
-| YouTube | https://youtu.be/0p4h_hg93fQ | https://youtu.be/qy656c_h5h4 |
-| Bilibili | https://www.bilibili.com/video/BV1TBsu6vEwd | https://www.bilibili.com/video/BV15Zsz6PEFS |
-
-The first uploads of both films were deleted on YouTube and **marked**
-`【旧版·已重拍】` on Bilibili (the creator-center delete endpoint is not
-reachable with the uploader's cookies, so the old uploads were marked
-rather than deleted — `scripts/bili-mark-superseded.py` does the
-marking, by driving the creator center the way the shelved Zhihu
-uploader does). The draft score was 93/100 (zh) and 91.1/100 (en), both
-grade A on the first attempt; the Chinese film ran 266.9 s, the English
-291.6 s, both QA-clean.
-
-**A third film on the new provider: "The AI Pricing Shift" (EN + zh).**
-From the draft `docs/draft/ai_era_software_value_and_pricing.md` — what
-should customers pay for when the software does the work. The English cut
-scored **93.7/100 (grade A)** on the first attempt (27 scenes, 723 words,
-324 s); the Chinese cut came from the `l10n` path, which **shares the
-image store — zero image spend** — and ran 326 s. Both QA-clean.
-
-| | YouTube | Bilibili |
-|---|---|---|
-| 中文 | https://youtu.be/0_PkAM91V20 | https://www.bilibili.com/video/BV1oGsD6YEgK |
-| English | https://youtu.be/RKZttuu0xQM | https://www.bilibili.com/video/BV1d5sD6wEKb |
-
-Two operational findings came out of it and are worth keeping: **English
-narration overflows the caption safe area** (the caption block is capped at
-4 lines × 24 units and an ASCII character counts 0.5 a unit, so ~192
-characters — a 190-character narration wraps to 5 lines and fails the VDSL
-validation for the whole render), and **`gpt-image-2.6` is fast alone and
-slow in parallel** (8–12 s per image single-threaded, 60–150 s under the
-pipeline's 4-way concurrency). The handover note lives at
-`projects/ai-era-software-value-and-pricing/HANDOVER.md`.
-
-**The OpenAI image provider moves to `gpt-image-2.6-flare`.** Measured
-against MiniMax image-01 on a real shipped scene prompt (same prompt,
-same minute, `scripts/measure-image-providers.mjs`):
-
-| provider | wall clock | cost/image | prompt fidelity |
-|---|---|---|---|
-| minimax image-01 | 17.2 s | $0.0196 | atmosphere, but the diagram it was asked for was unreadable |
-| **gpt-image-2.6-flare `low`** | **8.1 s** | **$0.0203** | followed the prompt's two-part structure and drew a legible diagram |
-| gpt-image-2.6-flare `medium` | 8.6 s | $0.0357 | same structure, cleaner glyphs |
-| gpt-image-2.6-sunburst `medium` | 41.7 s | $0.0357 | same price, 4× slower |
-
-`low` costs what image-01 costs, renders twice as fast, and is the only
-one of the three that drew the diagram the prompt asked for. 2.6 also
-takes custom dimensions, so the provider now asks for the composition
-size itself (1920×1088 for 16:9) instead of snapping to the 1536×1024
-recommended set and letting the renderer crop. The 2.5 models stay
-reachable through `defaultModel`.
-
-The corpus is **370 cases across 5 surfaces**, every one derived from a
-shipped artifact. The labelling rules are in
-`packages/prompts/decisions/POLICY.md`; the plan is in
-`docs/plans/v0.12/`.
-
 ## v0.11.2 (2026-11-15) — the brand icon's background is transparent
 
 The corner watermark (`brand.yaml` → `assets/brand/icon.png`) shipped as
@@ -612,7 +648,7 @@ renderer upscales. The last one bites `video thumbnail`: the overlay that
 rendered CJK titles crisply was Pillow inside the deleted worker, so
 `youtube/thumbnail.*` must now be typed in YouTube Studio.
 
-## Unreleased — the 300-second tax, and a draft stage that leaves a trace
+## v0.12 (continued) — the 300-second tax, and a draft stage that leaves a trace
 
 **A long model call is no longer paid for twice.** Node's bundled undici
 gives up waiting for response headers after 300 seconds, and a

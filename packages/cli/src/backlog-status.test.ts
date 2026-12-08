@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { runBacklogStatus } from "./backlog-status.js";
+import { writeRun, type RunRecord } from "@video/workflow";
 import { acquireAutoLock, releaseAutoLock } from "./backlog-auto.js";
 import {
   loadBacklogStore,
@@ -364,6 +365,106 @@ describe("runBacklogStatus", () => {
     expect(text).toMatch(/script-review ✓/);
     expect(text).toMatch(/characters ✓/);
     expect(text).toMatch(/→ continue: video make novel-film/);
+  });
+
+  it("lists a failed run from a project tree", async () => {
+    seed({ status: "drafted", project: "broken-film" });
+    const root = path.join(repoRoot, "projects", "broken-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 坏片\n");
+    await writeRun(root, {
+      run_id: "make-2026-11-19T11:00:00Z-001",
+      stage: "make-zh",
+      status: "failed",
+      actor: "tool",
+      tool: "video",
+      input_commit: "abc1234",
+      input_files: [],
+      output_files: [],
+      created_at: "2026-11-19T11:00:00Z",
+      error: "  tts failed (exit 1)  ",
+    } satisfies RunRecord);
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).toMatch(/failed project runs/);
+    expect(text).toMatch(/broken-film · make-zh — tts failed \(exit 1\)/);
+  });
+
+  it("does not list a project whose runs all succeeded", async () => {
+    seed({ status: "drafted", project: "good-film" });
+    const root = path.join(repoRoot, "projects", "good-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 好片\n");
+    await writeRun(root, {
+      run_id: "make-2026-11-19T11:00:00Z-001",
+      stage: "make-zh",
+      status: "succeeded",
+      actor: "tool",
+      tool: "video",
+      input_commit: "abc1234",
+      input_files: [],
+      output_files: [],
+      created_at: "2026-11-19T11:00:00Z",
+    } satisfies RunRecord);
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).not.toMatch(/failed project runs/);
+    expect(text).not.toMatch(/good-film · make-zh/);
+  });
+
+  it("skips a project tree that does not exist", async () => {
+    seed({ status: "drafted", project: "ghost-film" });
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).not.toMatch(/failed project runs/);
+    expect(text).not.toMatch(/ghost-film ·/);
+  });
+
+  it("lists a failed run from a project's l10n subtree", async () => {
+    seed({ status: "drafted", project: "l10n-film" });
+    const root = path.join(repoRoot, "projects", "l10n-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 片\n");
+    const localized = path.join(root, "l10n", "en-US");
+    await writeRun(localized, {
+      run_id: "make-2026-11-19T10:00:00Z-001",
+      stage: "make-en",
+      status: "failed",
+      actor: "tool",
+      tool: "video",
+      input_commit: "abc1234",
+      input_files: [],
+      output_files: [],
+      created_at: "2026-11-19T10:00:00Z",
+      error: "render crashed",
+    } satisfies RunRecord);
+
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+      runLaunchctl: async () => 0,
+    });
+
+    const text = out.join("\n");
+    expect(text).toMatch(/l10n-film\/l10n\/en-US · make-en — render crashed/);
   });
 
   it("a non-novel entry never shows gates", async () => {

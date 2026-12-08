@@ -131,6 +131,21 @@ import {
   ttsCacheModelFor,
   type TtsScene,
 } from "./tts-cache.js";
+import {
+  createStepJournal,
+  readJournal,
+  stepAlreadyDone,
+  writeMakeSummary,
+  type JournalView,
+  type StepJournal,
+} from "./make-journal.js";
+import {
+  listFiles,
+  tailCacheHit,
+  tailCacheKey,
+  writeTailCache,
+  type TailCacheSpec,
+} from "./render-cache.js";
 
 export {
   ttsCacheKey,
@@ -391,6 +406,10 @@ export interface MakeOptions {
   idempotent?: boolean;
   /** If true, log what would be done without executing. */
   dryRun?: boolean;
+  /** Continue where the last run stopped: the journal proves which
+   *  steps already finished (and their files are still on disk), so
+   *  those are skipped instead of redone. */
+  resume?: boolean;
   /** Voice cast: "auto" (default) lets the stage decide whether quoted
    *  characters get voices of their own; "off" never re-voices a film. */
   voiceCast?: "auto" | "on" | "off" | undefined;
@@ -431,6 +450,8 @@ export interface MakeStep {
 export interface MakeReport {
   steps: MakeStep[];
   outputFiles: string[];
+  /** Present on a resumed run: where the previous run stopped. */
+  resume?: { stoppedAt?: string };
 }
 
 /** Process-boundary adapters, injectable so tests can drive the whole
@@ -461,15 +482,59 @@ export async function runMake(
 
   // video-progress/1: one stderr-bound event sink shared by every step.
   const emit = opts.onEvent ?? noopEmit;
-  const step = (name: string, run: () => Promise<string[]>) =>
-    runStep(report, name, idempotent, dryRun, run, emit);
+  // The journal — a durable per-step trace under <projectRoot>/runs/.
+  // A dry run executes nothing, so it writes nothing.
+  const journal = dryRun ? undefined : createStepJournal(opts.projectRoot);
+  // --resume reads the journal and skips the steps it proves are done.
+  const resumeView =
+    opts.resume === true ? await readJournal(opts.projectRoot) : undefined;
+  if (resumeView !== undefined) {
+    report.resume = {
+      ...(resumeView.stoppedAt === undefined
+        ? {}
+        : { stoppedAt: resumeView.stoppedAt.stage }),
+    };
+  }
+  const step = (
+    name: string,
+    run: () => Promise<string[]>,
+    cache?: TailCacheSpec,
+  ) =>
+    runStep(
+      report,
+      name,
+      idempotent,
+      dryRun,
+      run,
+      emit,
+      cache,
+      journal,
+      resumeView === undefined
+        ? undefined
+        : { root: opts.projectRoot, view: resumeView },
+    );
 
   // 0. Inputs must exist.
+  const started = Date.now();
+  // One summary record per run — the whole-run trace beside the per-step
+  // records, so a failed run says what it was and how far it got.
+  const finish = async (): Promise<MakeReport> => {
+    if (!dryRun) {
+      const failed = report.steps.find((s) => s.status === "fail");
+      await writeMakeSummary(opts.projectRoot, {
+        status: failed === undefined ? "succeeded" : "failed",
+        durationMs: Date.now() - started,
+        ...(failed?.message === undefined ? {} : { error: failed.message }),
+      });
+    }
+    report.outputFiles = await collectOutputs(opts.projectRoot);
+    return report;
+  };
   const articlePath = path.join(opts.projectRoot, "article.md");
   const audioConfigPath = path.join(opts.projectRoot, "audio-config.yaml");
   if (!existsSync(articlePath)) {
     failStep(report, "inputs", `article.md not found at ${articlePath}`);
-    return report;
+    return finish();
   }
   if (!existsSync(audioConfigPath)) {
     failStep(
@@ -477,7 +542,7 @@ export async function runMake(
       "inputs",
       `audio-config.yaml not found at ${audioConfigPath}`,
     );
-    return report;
+    return finish();
   }
 
   const articleMd = await readFile(articlePath, "utf8");
@@ -500,7 +565,7 @@ export async function runMake(
       "inputs",
       `failed to parse article.md: ${(err as Error).message}`,
     );
-    return report;
+    return finish();
   }
   if (opts.requireFootage) {
     const { inspectFootage } = await import("@video/video-renderer");
@@ -515,7 +580,7 @@ export async function runMake(
       status: coverage.errors.length > 0 ? "fail" : "ran",
       outputs: [...coverage.lines, ...coverage.errors],
     });
-    if (coverage.errors.length > 0) return report;
+    if (coverage.errors.length > 0) return finish();
   }
 
   const audioConfig = parseYaml(
@@ -536,7 +601,7 @@ export async function runMake(
           ? "require_visual_approval: true but no approved visuals checkpoint — run `video visuals <project>`, review the contact sheet, then `video approve visuals <project>`"
           : `visuals changed since approval — stale: ${gate.staleScenes.map((n) => `scene_${n}`).join(", ")}. Re-run \`video visuals <project>\`, then \`video approve visuals <project>\``,
       );
-      return report;
+      return finish();
     }
     report.steps.push({
       name: "visuals-gate",
@@ -675,25 +740,65 @@ export async function runMake(
     );
 
     // 3. Render preview (compile article → VDSL → mp4).
-    await step("render-preview", () =>
-      deps.renderPreview
-        ? deps.renderPreview(opts.projectRoot, article)
-        : runRenderPreview(opts.projectRoot, opts.requireFootage === true),
+    await step(
+      "render-preview",
+      () =>
+        deps.renderPreview
+          ? deps.renderPreview(opts.projectRoot, article)
+          : runRenderPreview(opts.projectRoot, opts.requireFootage === true),
+      {
+        anchor: path.join(opts.projectRoot, "output", "preview.mp4"),
+        requires: [
+          path.join(opts.projectRoot, "output", "preview-faststart.mp4"),
+        ],
+        inputs: async () => ({
+          content: [
+            path.join(opts.projectRoot, "storyboard", "storyboard.yaml"),
+            ...(await listFiles(path.join(opts.projectRoot, "captions"))),
+          ],
+          stamps: [
+            ...(await listFiles(
+              path.join(opts.projectRoot, "assets", "images"),
+            )),
+            ...(await listFiles(
+              path.join(opts.projectRoot, "assets", "frames"),
+            )),
+          ],
+        }),
+      },
     );
 
     // 4. Mix narration + BGM + SFX cues.
-    await step("mix", () =>
-      (deps.mix ?? runMix)(opts.projectRoot, audioConfig),
+    await step(
+      "mix",
+      () => (deps.mix ?? runMix)(opts.projectRoot, audioConfig),
+      {
+        anchor: path.join(opts.projectRoot, "output", "final-mixed.mp4"),
+        requires: [],
+        inputs: async () => ({
+          content: [
+            path.join(opts.projectRoot, "audio-config.yaml"),
+            path.join(opts.projectRoot, "storyboard", "storyboard.yaml"),
+          ],
+          stamps: [
+            // The mix takes the rendered preview as its video source.
+            path.join(opts.projectRoot, "output", "preview.mp4"),
+            ...(await listFiles(
+              path.join(opts.projectRoot, "assets", "audio"),
+            )),
+            ...(await listFiles(
+              path.join(opts.projectRoot, "assets", "audio-assets"),
+            )),
+          ],
+        }),
+      },
     );
   } catch {
     // runStep already recorded the failure; later steps depend on the
     // failed one's outputs, so stop here and let the CLI report it.
   }
 
-  // Collect outputs.
-  report.outputFiles = await collectOutputs(opts.projectRoot);
-
-  return report;
+  return finish();
 }
 
 async function runStep(
@@ -703,17 +808,57 @@ async function runStep(
   dryRun: boolean,
   run: () => Promise<string[]>,
   emit: ProgressEmit = noopEmit,
+  cache?: TailCacheSpec,
+  journal?: StepJournal,
+  resume?: { root: string; view: JournalView },
 ): Promise<void> {
   if (dryRun) {
     report.steps.push({ name, status: "would-run" });
     return;
   }
+  // The tail cache: the inputs decide the output, so unchanged inputs
+  // mean the work is already done. The tail was the one part of the
+  // pipeline with no cache — an interrupted render meant re-rendering.
+  let cacheKey: string | undefined;
+  if (cache !== undefined) {
+    cacheKey = await tailCacheKey(await cache.inputs());
+    if (await tailCacheHit(cache.anchor, cache.requires, cacheKey)) {
+      report.steps.push({
+        name,
+        status: "skip",
+        message: "inputs unchanged — the cached output is reused",
+      });
+      return;
+    }
+  }
+  // --resume: the journal proves this step already finished and its
+  // files are still on disk.
+  if (resume !== undefined && stepAlreadyDone(resume.root, resume.view, name)) {
+    report.steps.push({
+      name,
+      status: "skip",
+      message: "resumed — the last run already finished this step",
+    });
+    return;
+  }
   const t0 = Date.now();
+  const journalStep =
+    journal === undefined ? undefined : await journal.begin(name);
   emit({ kind: "start", label: name });
   try {
     const outputs = await heartbeat(name, run, emit);
     emit({ kind: "done", label: name, elapsedSec: elapsedSinceSec(t0) });
     report.steps.push({ name, status: "ran", outputs });
+    if (journal !== undefined && journalStep !== undefined) {
+      await journal.complete(journalStep, {
+        status: "succeeded",
+        durationMs: Date.now() - t0,
+        outputs,
+      });
+    }
+    if (cache !== undefined && cacheKey !== undefined) {
+      await writeTailCache(cache.anchor, cacheKey);
+    }
   } catch (err) {
     emit({
       kind: "fail",
@@ -726,6 +871,13 @@ async function runStep(
       status: "fail",
       message: (err as Error).message,
     });
+    if (journal !== undefined && journalStep !== undefined) {
+      await journal.complete(journalStep, {
+        status: "failed",
+        durationMs: Date.now() - t0,
+        error: (err as Error).message,
+      });
+    }
     throw err;
   }
 }

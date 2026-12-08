@@ -148,13 +148,13 @@ re-running after an edit only re-executes what the edit affected.
 
 Useful flags:
 
-| Flag                                                               | Effect                                                                                                                                                                                                                                                                                       |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--dry-run`                                                        | Print what would run and what would be skipped, without executing                                                                                                                                                                                                                            |
-| `--fake`                                                           | Fully offline: silent placeholder audio and no AI images                                                                                                                                                                                                                                     |
+| Flag                                                               | Effect                                                                                                                                                                                                                                            |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--dry-run`                                                        | Print what would run and what would be skipped, without executing                                                                                                                                                                                 |
+| `--fake`                                                           | Fully offline: silent placeholder audio and no AI images                                                                                                                                                                                          |
 | `--image-provider mock\|minimax\|minimax-h3\|openai\|gemini\|none` | Choose the image backend; `minimax` is the default. `minimax-h3` is MiniMax-H3-Image (native 1080p, reference-image edit), ~\$0.02–0.05 per image. Default and per-provider fallback order are set by `routing.scene_image` in `config/llm.yaml`. |
-| `--bgm-dir <dir>`                                                  | Use your own BGM library instead of the mock placeholder                                                                                                                                                                                                                                     |
-| `--sfx-dir <dir>`                                                  | Use your own SFX library                                                                                                                                                                                                                                                                     |
+| `--bgm-dir <dir>`                                                  | Use your own BGM library instead of the mock placeholder                                                                                                                                                                                          |
+| `--sfx-dir <dir>`                                                  | Use your own SFX library                                                                                                                                                                                                                          |
 
 `--fake` is the canonical offline mode. It skips both text-to-speech
 (writing silent placeholder WAVs) and real image generation. Existing
@@ -216,7 +216,6 @@ expansion provider fails, the sidecar falls back to a deterministic
 assembly (raw visual + hold-the-pose timeline + negative line) and the run
 log says so; scenes with a public-domain clip on disk or a borrowed archive
 frame get no clip prompt.
-
 
 #### Edit existing footage
 
@@ -292,7 +291,10 @@ takes, a different cut order, or an excerpt from the project.
       "id": "pickup",
       "brief": "Lift the bag in place with the right hand and hold it steady.",
       "takes": [
-        { "file": "assets/ai-video/scene_1.mp4", "keep": { "start": 0.5, "end": 4.5 } },
+        {
+          "file": "assets/ai-video/scene_1.mp4",
+          "keep": { "start": 0.5, "end": 4.5 }
+        },
         "assets/ai-video/pickup-alt.mp4"
       ],
       "take": 0,
@@ -817,13 +819,13 @@ path.
 
 Publishing metadata is not part of `video make`; invoke it separately.
 
-| Command                     | Output                                                                                                                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `video youtube <project>`   | The YouTube package: title, description, chapters VTT, thumbnail prompt, Shorts hook                                                                                      |
-| `video thumbnail <project>` | A 1280×720 thumbnail. Defaults to MiniMax `image-01`, with `minimax-h3` as fallback. Use `--provider mock` for an offline placeholder or `--provider minimax-h3 --reference <img>` for H3 edit mode. |
+| Command                     | Output                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `video youtube <project>`   | The YouTube package: title, description, chapters VTT, thumbnail prompt, Shorts hook                                                                                                                                                                                                                                                                                                                  |
+| `video thumbnail <project>` | A 1280×720 thumbnail. Defaults to MiniMax `image-01`, with `minimax-h3` as fallback. Use `--provider mock` for an offline placeholder or `--provider minimax-h3 --reference <img>` for H3 edit mode.                                                                                                                                                                                                  |
 | `video shorts <project>`    | A vertical 9:16 clip from `final-mixed.mp4`; portrait masters stay intact, landscape masters use a blurred inset so the full frame remains visible; `--provider minimax\|minimax-h3\|minimax-h3-lite` generates an AI clip from the thumbnail + shorts hook (H3 flagship is the model that held the film style in the 2026-12-03 probes); `--upload` publishes the clip to YouTube as a private Short |
-| `video bilibili <project>`  | The Bilibili package: title, 简介, tags, suggested 分区, cover brief, and a manual upload checklist                                                                       |
-| `video douyin <project>`    | The 抖音 package: title, 文案, 话题, cover brief, a vertical 9:16 cut of the film, and a manual upload checklist; `--upload` publishes through the official API |
+| `video bilibili <project>`  | The Bilibili package: title, 简介, tags, suggested 分区, cover brief, and a manual upload checklist                                                                                                                                                                                                                                                                                                   |
+| `video douyin <project>`    | The 抖音 package: title, 文案, 话题, cover brief, a vertical 9:16 cut of the film, and a manual upload checklist; `--upload` publishes through the official API                                                                                                                                                                                                                                       |
 
 `video youtube` prefers `article.md` and derives the title, hook, sections,
 and chapter timings from it. It falls back to the older `research.md` +

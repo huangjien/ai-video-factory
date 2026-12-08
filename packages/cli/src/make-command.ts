@@ -18,6 +18,7 @@ import {
   novelGatesPending,
   recordProgress,
   recordQuality,
+  type BacklogEntry,
 } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import {
@@ -51,6 +52,9 @@ export interface MakeOptions {
   /** Voice cast: auto (default) | on | off — forwarded to `video make`. */
   voiceCast?: "auto" | "on" | "off";
   /** BGM generation: auto (MiniMax when key present) | minimax | mock. */
+  /** Continue where the last run stopped — the journal proves which
+   *  steps already finished, so they are not redone. */
+  resume?: boolean;
 }
 
 export async function runMakeCli(opts: MakeOptions): Promise<number> {
@@ -79,26 +83,34 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   // comparison, then the character designs — before any paid render.
   // Exit 2 like the draft ask gate: pending human action, nothing spent.
   const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+  let entry: BacklogEntry | undefined;
   try {
-    const entry = loadBacklogStore(repoRoot).ideas.find(
+    entry = loadBacklogStore(repoRoot).ideas.find(
       (candidate) => candidate.project === path.basename(resolvedProject.root),
     );
-    const missing = entry === undefined ? [] : novelGatesPending(entry);
-    if (missing.length > 0) {
-      console.error(
-        `✗ 小说改编未过审批门（缺 ${missing.join(" + ")}）— make 不执行，未产生任何花费`,
-      );
-      console.error(
-        `  顺序：原文对照（逐节拍对照表）→ 人物定妆；每道经用户裁决后 video backlog record ${path.basename(resolvedProject.root)} ${missing.join(" ")}`,
-      );
-      return 2;
-    }
   } catch (err) {
-    // A corrupt backlog store must not block a non-novel render — say so
-    // and continue (the gates only act on a readable entry).
+    // FAIL CLOSED (2026-12-08): a malformed backlog.yaml cannot prove
+    // the project is not a novel, and a novel needs its approval
+    // receipts before any paid render. An unreadable store is not
+    // evidence of "no gates pending" — so stop here, spend nothing.
     console.error(
-      `! backlog store unreadable, novel gates skipped: ${(err as Error).message}`,
+      `✗ backlog.yaml 无法解析（backlog store unreadable）— make 不执行，未产生任何花费`,
     );
+    console.error(`  原因：${(err as Error).message}`);
+    console.error(
+      `  修复：修复 backlog.yaml（使其可被 YAML 解析）后重新运行 \`video ${command} ${opts.project}\``,
+    );
+    return 2;
+  }
+  const missing = entry === undefined ? [] : novelGatesPending(entry);
+  if (missing.length > 0) {
+    console.error(
+      `✗ 小说改编未过审批门（缺 ${missing.join(" + ")}）— make 不执行，未产生任何花费`,
+    );
+    console.error(
+      `  顺序：原文对照（逐节拍对照表）→ 人物定妆；每道经用户裁决后 video backlog record ${path.basename(resolvedProject.root)} ${missing.join(" ")}`,
+    );
+    return 2;
   }
 
   // Banner BEFORE the run: the first live progress lines arrive with
@@ -124,6 +136,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
       ? { videoSources: opts.videoSources }
       : {}),
     ...(opts.voiceCast !== undefined ? { voiceCast: opts.voiceCast } : {}),
+    ...(opts.resume !== undefined ? { resume: opts.resume } : {}),
     ...(opts.bgmDir !== undefined ? { bgmDir: opts.bgmDir } : {}),
     ...(opts.sfxDir !== undefined ? { sfxDir: opts.sfxDir } : {}),
   });
@@ -177,9 +190,9 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
     // 阶段回执补全（2026-12-08）：SFX 占位与配音分轨是 CURRENT 状态标记，
     // make 改善后翻转（mock → real），与 write-once 的进度回执不同。
-    const voiceText = (report.steps.find((s) => s.name === "voice-cast"))
-      ?.outputs
-      ?.join("\n") ?? "";
+    const voiceText =
+      report.steps.find((s) => s.name === "voice-cast")?.outputs?.join("\n") ??
+      "";
     const sfx = opts.sfxDir !== undefined ? "real" : "mock";
     const voice =
       voiceText.includes("multi") || voiceText.includes("bible cast")
@@ -250,6 +263,10 @@ export function registerMake(program: Command): void {
       "local SFX library dir — sfx cue tags resolve to {tag}.wav inside it (default: mock silent placeholder)",
     )
     .option("--dry-run", "log which steps would run without executing them")
+    .option(
+      "--resume",
+      "continue where the last run stopped — steps the journal proves are done are skipped",
+    )
     .option(
       "--lang <lang>",
       "render a translated language variant from l10n/<lang>/ (created by `video translate`) — same shared images, per-language narration/captions/output",

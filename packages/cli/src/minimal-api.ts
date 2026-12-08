@@ -26,7 +26,7 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
   {
     invocation: "video make <project>",
     purpose:
-      "TTS → audio assets → render → mix (`--dry-run` for a read-only impact table of what would re-run, `--fake` for offline TTS, `--image-provider mock\\|minimax\\|openai\\|gemini\\|none`, `--bgm-dir`/`--sfx-dir <dir>` to use your own music library; **v0.8** scene images are content-keyed so visual edits regenerate)",
+      "TTS → audio assets → render → mix (`--dry-run` for a read-only impact table of what would re-run, `--fake` for offline TTS, `--image-provider mock\\|minimax\\|openai\\|gemini\\|none`, `--bgm-dir`/`--sfx-dir <dir>` to use your own music library; **v0.8** scene images are content-keyed so visual edits regenerate; **2026-12-08** every step is journaled under `projects/<slug>/runs/`, `--resume` skips the steps the journal proves are done, and the render tail is content-cached so an unchanged re-run does not re-render)",
   },
   {
     invocation: "video visuals <project>",
@@ -39,9 +39,9 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
       "**v0.4** ask the LLM for 3 concrete edits to `article.md` based on the latest runs + QA report (writes `projects/<slug>/retrospect.md`); `--dry-run` shows the input without calling the LLM",
   },
   {
-    invocation: "video status <project>",
+    invocation: "video status <project> / --all",
     purpose:
-      "shows current workflow checkpoint + **v0.4** the latest QA finding count next to the gate",
+      "shows current workflow checkpoint + **v0.4** the latest QA finding count next to the gate + the one next command to run; `--all` lists every project in the repo with its stage marks, last run and next command",
   },
   {
     invocation: "video theme [name] / --cwd <root>",

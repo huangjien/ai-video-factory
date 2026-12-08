@@ -3,6 +3,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { Command } from "commander";
 import { canonicalLanguage } from "@video/draft";
+import { listRuns, type RunRecord } from "@video/workflow";
 import { findRepoRoot } from "./learn-command.js";
 import { slugifyProjectName } from "./project-path.js";
 import {
@@ -18,6 +19,7 @@ import {
 } from "./backlog-schedule.js";
 import { PANEL_JUDGE_CACHE, readJudgeCache } from "./backlog-judge-cache.js";
 import { publishLink } from "./backlog-auto.js";
+import { MARK_FAIL } from "./ui.js";
 
 /**
  * `video backlog status` — one screen answering: is anything running, did
@@ -102,9 +104,13 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
   const ytReceipt = (lang: "zh" | "en") =>
     existsSync(path.join(roots[lang]!, "youtube", "upload.json"));
   const verticalMaster = (lang: "zh" | "en") =>
-    existsSync(path.join(roots[lang]!, "vertical", "output", "final-mixed.mp4"));
+    existsSync(
+      path.join(roots[lang]!, "vertical", "output", "final-mixed.mp4"),
+    );
   const shortsReceipt = (lang: "zh" | "en") =>
-    existsSync(path.join(roots[lang]!, "vertical", "youtube", "short", "upload.json"));
+    existsSync(
+      path.join(roots[lang]!, "vertical", "youtube", "short", "upload.json"),
+    );
   const publishedZh = done("publish-zh", published(roots["zh"]!));
   const publishedEn = done("publish-en", published(roots["en"]!));
   // Novel gates (2026-12-07): a fiction adaptation stops between the
@@ -260,6 +266,75 @@ function recentAutoRecords(repoRoot: string, cap: number): AutoRecord[] {
   return out;
 }
 
+/** A run record that failed inside a project tree (manual make / translate /
+ *  render runs — not the nightly tick log). */
+interface ProjectFailure {
+  /** Project label: the slug, or the subtree path for l10n/vertical runs. */
+  project: string;
+  stage: string;
+  error: string;
+  /** ISO timestamp — the newest-first sort key. */
+  createdAt: string;
+}
+
+/** Every project tree a backlog entry points at: the project root, its
+ *  l10n/<lang>/ translations and their vertical/ cuts. */
+function projectTreeRoots(repoRoot: string, entry: BacklogEntry): string[] {
+  const slug = entry.project ?? slugifyProjectName(entry.topic);
+  const root = path.join(repoRoot, "projects", slug);
+  const roots = [root, path.join(root, "vertical")];
+  const l10n = path.join(root, "l10n");
+  let langs: string[] = [];
+  try {
+    langs = readdirSync(l10n, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name);
+  } catch {
+    // no l10n tree (or unreadable) — the project root alone is the tree
+  }
+  for (const lang of langs) {
+    const localized = path.join(l10n, lang);
+    roots.push(localized);
+    roots.push(path.join(localized, "vertical"));
+  }
+  return roots;
+}
+
+/** Newest failed run records across every project's trees — the manual
+ *  `video make` / `translate` / `render` failures that the repo-root
+ *  backlog-auto tick log never sees. Missing trees are skipped silently. */
+async function recentProjectFailures(
+  repoRoot: string,
+  entries: BacklogEntry[],
+): Promise<ProjectFailure[]> {
+  const failures: ProjectFailure[] = [];
+  const seen = new Set<string>();
+  for (const entry of entries) {
+    for (const root of projectTreeRoots(repoRoot, entry)) {
+      if (seen.has(root)) continue;
+      seen.add(root);
+      let records: RunRecord[];
+      try {
+        records = await listRuns(root);
+      } catch {
+        // unreadable run dir — skip this tree, keep the others
+        continue;
+      }
+      for (const record of records) {
+        if (record.status !== "failed") continue;
+        const rel = path.relative(path.join(repoRoot, "projects"), root);
+        failures.push({
+          project: rel.split(path.sep).join("/"),
+          stage: record.stage,
+          error: (record.error ?? "").trim() || "(no detail)",
+          createdAt: record.created_at ?? "",
+        });
+      }
+    }
+  }
+  return failures.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
 export async function runBacklogStatus(
   opts: BacklogStatusOptions,
 ): Promise<number> {
@@ -400,6 +475,17 @@ export async function runBacklogStatus(
     console.log(
       `recent run: ${newest.status ?? "?"} — ${newest.error ?? "(clean)"}`,
     );
+  }
+
+  // 5. failed runs inside the project trees — manual make / translate /
+  // render failures live in projects/<slug>/runs/, never in the
+  // repo-root tick log the section above reads.
+  const projectFailures = await recentProjectFailures(repoRoot, store.ideas);
+  if (projectFailures.length > 0) {
+    console.log("failed project runs (newest first):");
+    for (const f of projectFailures.slice(0, 5)) {
+      console.log(`  ${MARK_FAIL} ${f.project} · ${f.stage} — ${f.error}`);
+    }
   }
 
   return 0;

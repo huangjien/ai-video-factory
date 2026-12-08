@@ -1,8 +1,17 @@
-import { describe, expect, it, beforeAll, afterAll } from "vitest";
+import {
+  describe,
+  expect,
+  it,
+  beforeAll,
+  afterAll,
+  beforeEach,
+  afterEach,
+} from "vitest";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
+import { listRuns, type RunRecord } from "@video/workflow";
 import { runMake, type MakeDeps } from "./index.js";
 
 const ARTICLE = `---
@@ -83,19 +92,24 @@ describe("runMake — orchestration through injected process seams", () => {
   });
 
   it("reports all missing footage before making render assets", async () => {
-    const report = await runMake({
-      projectRoot: dir,
-      requireFootage: true,
-      dryRun: true,
-    }, fakeDeps);
-    expect(report.steps).toEqual([{
-      name: "footage-coverage",
-      status: "fail",
-      outputs: [
-        "scene-01: missing clip in assets/video or assets/ai-video",
-        "scene-02: missing clip in assets/video or assets/ai-video",
-      ],
-    }]);
+    const report = await runMake(
+      {
+        projectRoot: dir,
+        requireFootage: true,
+        dryRun: true,
+      },
+      fakeDeps,
+    );
+    expect(report.steps).toEqual([
+      {
+        name: "footage-coverage",
+        status: "fail",
+        outputs: [
+          "scene-01: missing clip in assets/video or assets/ai-video",
+          "scene-02: missing clip in assets/video or assets/ai-video",
+        ],
+      },
+    ]);
     expect(calls).toEqual([]);
   });
 
@@ -142,4 +156,222 @@ describe("runMake — orchestration through injected process seams", () => {
     expect(report.steps.every((s) => s.status === "would-run")).toBe(true);
     expect(calls).toEqual([]);
   });
+});
+
+describe("runMake — the step journal (2026-12-08)", () => {
+  let dir: string;
+
+  beforeAll(async () => {
+    dir = await mkdtemp(path.join(tmpdir(), "vf-run-make-journal-"));
+    await mkdir(dir, { recursive: true });
+    await writeProject(dir);
+  });
+
+  afterAll(async () => {
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
+  });
+
+  async function runRecords(): Promise<RunRecord[]> {
+    return listRuns(dir);
+  }
+
+  it(
+    "writes one record per executed step plus a run summary",
+    { timeout: 30_000 },
+    async () => {
+      const deps: MakeDeps = {
+        renderPreview: async () => ["output/preview.mp4"],
+        mix: async () => ["output/final-mixed.mp4"],
+      };
+      await runMake({ projectRoot: dir, fake: true }, deps);
+      const records = await runRecords();
+      const stages = records.map((r) => r.stage);
+      for (const step of STEP_ORDER) {
+        expect(stages).toContain(`make-${step}`);
+      }
+      expect(stages).toContain("make");
+      const tts = records.find((r) => r.stage === "make-tts");
+      expect(tts?.status).toBe("succeeded");
+      expect(tts?.duration_ms).toBeTypeOf("number");
+      // The summary records the whole run.
+      const summary = records.find((r) => r.stage === "make");
+      expect(summary?.status).toBe("succeeded");
+    },
+  );
+
+  it(
+    "records the failing step and stops there",
+    { timeout: 30_000 },
+    async () => {
+      const failing = await mkdtemp(path.join(tmpdir(), "vf-run-make-fail-"));
+      try {
+        await mkdir(failing, { recursive: true });
+        await writeProject(failing);
+        const boom: MakeDeps = {
+          renderPreview: async () => {
+            throw new Error("remotion exploded");
+          },
+          mix: async () => [],
+        };
+        await runMake({ projectRoot: failing, fake: true }, boom);
+        const records = await listRuns(failing);
+        const render = records.find((r) => r.stage === "make-render-preview");
+        expect(render?.status).toBe("failed");
+        expect(render?.error).toContain("remotion exploded");
+        // The step after the failure never ran, so it has no record.
+        expect(records.some((r) => r.stage === "make-mix")).toBe(false);
+      } finally {
+        await rm(failing, { recursive: true, force: true }).catch(() => {});
+      }
+    },
+  );
+
+  it("writes nothing for a dry run", async () => {
+    const dry = await mkdtemp(path.join(tmpdir(), "vf-run-make-dry-"));
+    try {
+      await mkdir(dry, { recursive: true });
+      await writeProject(dry);
+      const deps: MakeDeps = {
+        renderPreview: async () => [],
+        mix: async () => [],
+      };
+      await runMake({ projectRoot: dry, fake: true, dryRun: true }, deps);
+      expect(await listRuns(dry)).toEqual([]);
+    } finally {
+      await rm(dry, { recursive: true, force: true }).catch(() => {});
+    }
+  });
+});
+
+describe("runMake — the tail cache (2026-12-08)", () => {
+  let dir: string;
+  let calls: string[];
+
+  /** Deps that actually write the outputs, so the cache has something
+   *  to hit. */
+  const writingDeps = (): MakeDeps => ({
+    renderPreview: async () => {
+      calls.push("render");
+      await mkdir(path.join(dir, "output"), { recursive: true });
+      await writeFile(path.join(dir, "output", "preview.mp4"), "video");
+      await writeFile(
+        path.join(dir, "output", "preview-faststart.mp4"),
+        "video",
+      );
+      return ["output/preview.mp4"];
+    },
+    mix: async () => {
+      calls.push("mix");
+      await mkdir(path.join(dir, "output"), { recursive: true });
+      await writeFile(path.join(dir, "output", "final-mixed.mp4"), "video");
+      return ["output/final-mixed.mp4"];
+    },
+  });
+
+  beforeEach(async () => {
+    dir = await mkdtemp(path.join(tmpdir(), "vf-run-make-cache-"));
+    calls = [];
+    await mkdir(dir, { recursive: true });
+    await writeProject(dir);
+  });
+
+  afterEach(async () => {
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it(
+    "reuses the render and the mix when the inputs did not change",
+    { timeout: 30_000 },
+    async () => {
+      const first = await runMake(
+        { projectRoot: dir, fake: true },
+        writingDeps(),
+      );
+      expect(first.steps.find((s) => s.name === "render-preview")?.status).toBe(
+        "ran",
+      );
+      expect(calls).toEqual(["render", "mix"]);
+
+      calls.length = 0;
+      const second = await runMake(
+        { projectRoot: dir, fake: true },
+        writingDeps(),
+      );
+      expect(
+        second.steps.find((s) => s.name === "render-preview")?.status,
+      ).toBe("skip");
+      expect(second.steps.find((s) => s.name === "mix")?.status).toBe("skip");
+      expect(calls).toEqual([]);
+    },
+  );
+
+  it("renders again when an input changed", { timeout: 30_000 }, async () => {
+    await runMake({ projectRoot: dir, fake: true }, writingDeps());
+    calls.length = 0;
+    await writeFile(
+      path.join(dir, "audio-config.yaml"),
+      "voice: zh-CN-YunjianNeural\nbgm: other\n",
+      "utf8",
+    );
+    const second = await runMake(
+      { projectRoot: dir, fake: true },
+      writingDeps(),
+    );
+    expect(second.steps.find((s) => s.name === "mix")?.status).toBe("ran");
+    expect(calls).toContain("mix");
+  });
+});
+
+describe("runMake — --resume (2026-12-08)", () => {
+  let dir: string;
+
+  beforeEach(async () => {
+    dir = await mkdtemp(path.join(tmpdir(), "vf-run-make-resume-"));
+    await mkdir(dir, { recursive: true });
+    await writeProject(dir);
+  });
+
+  afterEach(async () => {
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it(
+    "skips the steps the journal proves are done and reports where it stopped",
+    { timeout: 30_000 },
+    async () => {
+      const boom: MakeDeps = {
+        renderPreview: async () => {
+          throw new Error("remotion exploded");
+        },
+        mix: async () => [],
+      };
+      await runMake({ projectRoot: dir, fake: true }, boom);
+
+      const calls: string[] = [];
+      const deps: MakeDeps = {
+        renderPreview: async () => {
+          calls.push("render");
+          return ["output/preview.mp4"];
+        },
+        mix: async () => {
+          calls.push("mix");
+          return ["output/final-mixed.mp4"];
+        },
+      };
+      const resumed = await runMake(
+        { projectRoot: dir, fake: true, resume: true },
+        deps,
+      );
+      // The run stopped at the render last time.
+      expect(resumed.resume?.stoppedAt).toBe("make-render-preview");
+      // The steps that finished and left their files are not redone.
+      const tts = resumed.steps.find((s) => s.name === "tts");
+      expect(tts?.status).toBe("skip");
+      // The failed step runs again.
+      expect(
+        resumed.steps.find((s) => s.name === "render-preview")?.status,
+      ).toBe("ran");
+      expect(calls).toEqual(["render", "mix"]);
+    },
+  );
 });

@@ -42,6 +42,8 @@ export interface BacklogStatusOptions {
 
 interface EntryProgress {
   entry: BacklogEntry;
+  /** The operator closed it — no more work will be invested. */
+  closed: boolean;
   /** Stage checklist for produced/in-flight ideas. A row can carry a
    *  third state — a make that got halfway is neither done nor
    *  untouched — plus a note saying how far it got. */
@@ -133,6 +135,11 @@ async function entryProgress(
   const record = entry.progress ?? {};
   const recorded = (stage: string) => typeof record[stage] === "string";
   const dirMissing = !existsSync(root);
+  // The operator closed it — no more work will be invested, so the
+  // checklist stops suggesting stages.
+  const closed =
+    entry.progress?.closed !== undefined ||
+    (!dirMissing && existsSync(path.join(root, "closed")));
   /** A stage is done when the store says so; for entries whose project
    *  still exists, a pre-records artifact on disk counts too (legacy
    *  films rendered before receipts existed). */
@@ -325,7 +332,9 @@ async function entryProgress(
   ];
 
   let next = "done — nothing to continue";
-  if (dirMissing && entry.status === "drafted") {
+  if (closed) {
+    next = "done — 已完结（不再投入）";
+  } else if (dirMissing && entry.status === "drafted") {
     // The record stands; there is no tree to continue against. Say so
     // instead of advising a make that would fail on a missing project.
     next =
@@ -366,7 +375,7 @@ async function entryProgress(
   } else if (!shortsReceipt("en")) {
     next = `video shorts ${slug}/l10n/${targetLang}/vertical --upload`;
   }
-  return { entry, stages, youtube, links, next };
+  return { entry, closed, stages, youtube, links, next };
 }
 
 interface AutoRecord {
@@ -601,6 +610,7 @@ export async function runBacklogStatus(
   const journal = new Map<string, Promise<MakeProgress | undefined>>();
   const treeCache = new Map<string, Promise<RunRecord[]>>();
   let inProgressCount = 0;
+  let closedCount = 0;
   for (const entry of store.ideas) {
     if (entry.status === "drafting") {
       const stale = isStaleDrafting(entry);
@@ -615,6 +625,10 @@ export async function runBacklogStatus(
     }
     if (entry.status !== "drafted") continue;
     const progress = await entryProgress(repoRoot, entry, journal, treeCache);
+    if (progress.closed) {
+      closedCount += 1;
+      continue;
+    }
     if (progress.stages.every((s) => s.done)) continue;
     const marks = progress.stages
       .map((s) => {
@@ -651,6 +665,11 @@ export async function runBacklogStatus(
     }
     console.log(`   → continue: ${progress.next}`);
     inProgressCount++;
+  }
+  if (closedCount > 0) {
+    console.log(
+      `已完结（不再投入）：${closedCount} 个 — 重新打开请删除 projects/<slug>/closed 并 video backlog record <id>`,
+    );
   }
   if (inProgressCount === 0) {
     console.log("in progress: nothing — every produced idea is complete");

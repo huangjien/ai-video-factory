@@ -367,6 +367,28 @@ describe("runBacklogStatus", () => {
     expect(text).toMatch(/→ continue: video make novel-film/);
   });
 
+  it("stops suggesting stages for a closed entry", async () => {
+    seed({ status: "drafted", project: "closed-film" });
+    const root = path.join(repoRoot, "projects", "closed-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 完结的片\n");
+    // The store receipt and the marker file — either is enough; both is
+    // what the operator flow stamps.
+    const store = loadBacklogStore(repoRoot);
+    const entry = store.ideas.find((e) => e.project === "closed-film");
+    entry?.progress ? (entry.progress["closed"] = "2026-12-08") : null;
+    saveBacklogStore(repoRoot, store);
+    writeFileSync(path.join(root, "closed"), "closed: 2026-12-08\n");
+
+    await runBacklogStatus({ cwd: repoRoot });
+    const text = out.join("\n");
+    expect(text).toContain("已完结（不再投入）：1 个");
+    // The entry is not listed as pending work...
+    expect(text).not.toMatch(/in progress: .*closed-film/);
+    // ...and no stage is suggested for it.
+    expect(text).not.toContain("→ continue: video make closed-film");
+  });
+
   it("lists a failed run from a project tree", async () => {
     seed({ status: "drafted", project: "broken-film" });
     const root = path.join(repoRoot, "projects", "broken-film");

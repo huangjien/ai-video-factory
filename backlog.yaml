@@ -972,6 +972,8 @@ ideas:
     drafting_at: 2026-12-06T05:00:57.487Z
     project: 唐朝人穿什么-what-tang-dynasty-people-really-w
     drafted_at: 2026-12-06T05:03:26.459Z
+    progress:
+      closed: 2026-12-08T19:05:04.496Z
   - id: 2026-11-19-留白-the-power-of-blank-space-in-chinese-p
     topic: 留白 The power of blank space in Chinese painting
     status: dropped
@@ -3194,6 +3196,8 @@ ideas:
     links:
       bili-en: https://www.bilibili.com/video/BV1Y6kkzPEUY
       yt-en: https://youtu.be/1eAam9vKkXY
+    progress:
+      closed: 2026-12-08T19:05:09.841Z
   - id: 2026-11-30-欧-亨利-蒂尔迪的短暂登场-the-brief-d-but-of-tildy-醉
     topic: 欧·亨利《蒂尔迪的短暂登场》The Brief Début of Tildy：醉汉的一吻让她以为自己被爱，三天后他来道歉
     status: drafted
@@ -3353,6 +3357,7 @@ ideas:
       publish-yt-zh: 2026-12-08T14:05:34.630Z
       shorts-zh: 2026-12-08T14:05:34.630Z
       shorts-en: 2026-12-08T14:05:34.630Z
+      closed: 2026-12-08T19:05:06.626Z
     drafting_at: 2026-12-07T10:10:41.487Z
     project: 欧-亨利-仙人掌-the-cactus
     drafted_at: 2026-12-07T10:18:40.902Z
@@ -3482,6 +3487,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1DVk2zMERu
       yt-zh: https://youtu.be/julcUHD0_Hk
       yt-en: https://youtu.be/T3rCW7UJsyQ
+    progress:
+      closed: 2026-12-08T19:05:07.817Z
   - id: 2026-12-02-欧-亨利-我们选择的道路-the-roads-we-take
     topic: 欧·亨利《我们选择的道路》The Roads We Take
     status: drafted
@@ -3554,6 +3561,8 @@ ideas:
     drafted_at: 2026-12-05T03:09:45.585Z
     links:
       yt-zh: https://youtu.be/TwOMsdBHuJ8
+    progress:
+      closed: 2026-12-08T19:05:05.637Z
   - id: 2026-12-02-欧-亨利-公主与美洲狮-the-princess-and-the-puma
     topic: 欧·亨利《公主与美洲狮》The Princess and the Puma
     status: idea
@@ -3632,6 +3641,7 @@ ideas:
     progress:
       make-zh: 2026-12-06T21:27:40.101Z
       make-en: 2026-12-06T21:31:41.115Z
+      closed: 2026-12-08T19:05:08.814Z
     links:
       yt-zh: https://youtu.be/Xv--GAFc0no
       bili-zh: https://www.bilibili.com/video/BV1SNC5z7EDL

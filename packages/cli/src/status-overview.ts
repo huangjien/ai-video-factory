@@ -33,6 +33,8 @@ export interface ProjectFacts {
   shorts: boolean;
   /** bilibili/bvid.txt — the Chinese master is on Bilibili. */
   published: boolean;
+  /** The operator closed this project: no more work will be invested. */
+  closed: boolean;
   /** youtube/upload.json — the master is on YouTube. */
   uploaded: boolean;
   /** Newest run record under the project's runs/ dir. */
@@ -60,6 +62,7 @@ export async function collectFacts(projectRoot: string): Promise<ProjectFacts> {
     vertical: exists(path.join(root, "vertical", "output", "final-mixed.mp4")),
     shorts: exists(path.join(root, "vertical", "youtube", "shorts.mp4")),
     published: exists(path.join(root, "bilibili", "bvid.txt")),
+    closed: exists(path.join(root, "closed")),
     uploaded: exists(path.join(root, "youtube", "upload.json")),
     lastRun: await newestRun(root),
     masterAgeMs,
@@ -105,6 +108,11 @@ export function nextActionFor(
   entry: BacklogEntry | undefined,
 ): string {
   const slug = facts.slug;
+  // The operator closed it — no more work will be invested. Every other
+  // suggestion would be noise.
+  if (facts.closed || entry?.progress?.closed !== undefined) {
+    return "done — 已完结（不再投入）";
+  }
   if (entry !== undefined && entry.kind === "novel") {
     const gates = novelGatesPending(entry);
     const gate = gates[0];

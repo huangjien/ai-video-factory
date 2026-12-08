@@ -154,18 +154,39 @@ describe("status overview", () => {
     // matching" for a film that was published and uploaded.
     const proj = path.join(root, "projects", "legacy-film");
     await mkdir(path.join(proj, "output"), { recursive: true });
-    await writeFile(path.join(proj, "output", "legacy-film.mp4"), "video", "utf8");
-    expect(listProjectRoots(root)).toEqual([path.join(root, "projects", "legacy-film")]);
+    await writeFile(
+      path.join(proj, "output", "legacy-film.mp4"),
+      "video",
+      "utf8",
+    );
+    expect(listProjectRoots(root)).toEqual([
+      path.join(root, "projects", "legacy-film"),
+    ]);
   });
 
   it("has nothing to run for a film the CLI pipeline does not own", async () => {
     const proj = path.join(root, "projects", "legacy-film");
     await mkdir(path.join(proj, "output"), { recursive: true });
-    await writeFile(path.join(proj, "output", "legacy-film.mp4"), "video", "utf8");
+    await writeFile(
+      path.join(proj, "output", "legacy-film.mp4"),
+      "video",
+      "utf8",
+    );
     const facts = await collectFacts(proj);
     expect(facts.master).toBe(true);
     expect(nextActionFor(facts, undefined)).toContain("外部管线");
   });
+  it("stops suggesting work for a closed project", async () => {
+    const proj = await makeProject("ov-closed");
+    await touch(path.join(proj, "article.md"));
+    await touch(path.join(proj, "storyboard", "storyboard.yaml"));
+    await touch(path.join(proj, "output", "final-mixed.mp4"));
+    await touch(proj + path.sep + "closed");
+    const facts = await collectFacts(proj);
+    expect(facts.closed).toBe(true);
+    expect(nextActionFor(facts, undefined)).toContain("已完结");
+  });
+
   it("formats an age in concrete units", () => {
     expect(formatAge(5_000)).toBe("5s");
     expect(formatAge(120_000)).toBe("2m");

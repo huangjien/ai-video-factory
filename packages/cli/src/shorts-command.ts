@@ -5,8 +5,11 @@ import { promisify } from "node:util";
 import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
 import path from "node:path";
-import { resolveProjectDir } from "./project-path.js";
-import { existsSync, readFileSync } from "node:fs";
+import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
+import { findRepoRoot } from "./learn-command.js";
+import { recordProgress } from "./backlog-store.js";
+import { syncBacklogQuietly } from "./backlog-cloud.js";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { formatRunId } from "@video/workflow";
 import { readSceneTimings } from "@video/media";
 import { verticalFilter } from "@video/douyin";
@@ -94,6 +97,24 @@ async function uploadShortsToYouTube(
     console.log(
       `  ✓ shorts uploaded: https://youtu.be/${videoId} (${watchUrl})`,
     );
+    // Upload receipt (2026-12-08): backlog status / publishLink read
+    // vertical/youtube/short/upload.json for the shorts-* stage markers.
+    const shortDir = path.join(filmRoot, "youtube", "short");
+    mkdirSync(shortDir, { recursive: true });
+    writeFileSync(
+      path.join(shortDir, "upload.json"),
+      JSON.stringify(
+        { videoId, watchUrl, privacy: "private", uploadedAt: new Date().toISOString() },
+        null,
+        2,
+      ),
+      "utf8",
+    );
+    // 阶段回执（2026-12-08）：Shorts 上传上账本（shorts-<lang>）。
+    recordProgress(findRepoRoot(process.cwd()), slugForProjectRoot(filmRoot), [
+      filmRoot.includes("l10n") ? "shorts-en" : "shorts-zh",
+    ]);
+    syncBacklogQuietly(findRepoRoot(process.cwd()));
     return 0;
   } catch (err) {
     console.error(`  ! shorts upload failed: ${(err as Error).message}`);

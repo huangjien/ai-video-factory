@@ -381,6 +381,30 @@ describe("runBacklogRecord — novel gate receipts", () => {
     expect(consoleErrors.join("\n")).toMatch(/has no project/);
   });
 
+  it("appends and resolves defects", async () => {
+    const seeded = seedEntry({ status: "drafted", project: "novel-film" });
+    expect(
+      await runBacklogRecord({
+        target: "novel-film",
+        stages: [],
+        defect: "scene_60 残留纹理",
+        cwd: repoRoot,
+      }),
+    ).toBe(0);
+    expect(loadBacklogEntry(repoRoot, seeded.id)?.defects).toEqual([
+      "scene_60 残留纹理",
+    ]);
+    expect(
+      await runBacklogRecord({
+        target: "novel-film",
+        stages: [],
+        defectResolve: 1,
+        cwd: repoRoot,
+      }),
+    ).toBe(0);
+    expect(loadBacklogEntry(repoRoot, seeded.id)?.defects).toBeUndefined();
+  });
+
   it("reports an unknown target", async () => {
     consoleErrors = [];
     expect(

@@ -17,6 +17,7 @@ import {
   loadBacklogStore,
   novelGatesPending,
   recordProgress,
+  recordQuality,
 } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import {
@@ -174,13 +175,22 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   // --dry-run executed nothing to record.
   if (opts.dryRun !== true) {
     const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
-    if (
-      recordProgress(repoRoot, path.basename(resolvedProject.root), [
-        `make-${opts.lang === "en-US" ? "en" : "zh"}`,
-      ])
-    ) {
-      syncBacklogQuietly(repoRoot);
-    }
+    // 阶段回执补全（2026-12-08）：SFX 占位与配音分轨是 CURRENT 状态标记，
+    // make 改善后翻转（mock → real），与 write-once 的进度回执不同。
+    const voiceText = (report.steps.find((s) => s.name === "voice-cast"))
+      ?.outputs
+      ?.join("\n") ?? "";
+    const sfx = opts.sfxDir !== undefined ? "real" : "mock";
+    const voice =
+      voiceText.includes("multi") || voiceText.includes("bible cast")
+        ? "split"
+        : "single";
+    const slug = path.basename(resolvedProject.root);
+    const stamped = recordProgress(repoRoot, slug, [
+      `make-${opts.lang === "en-US" ? "en" : "zh"}`,
+    ]);
+    const qualityStamped = recordQuality(repoRoot, slug, { sfx, voice });
+    if (stamped || qualityStamped) syncBacklogQuietly(repoRoot);
   }
   return 0;
 }

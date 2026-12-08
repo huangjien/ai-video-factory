@@ -215,7 +215,7 @@ describe("runBacklogStatus", () => {
     });
 
     expect(out.join("\n")).toMatch(
-      /draft-en ✓  make-en ✓  translate-zh ✓  make-zh ✓  publish-zh ✓  publish-en ✗[\s\S]*youtube-zh private  youtube-en private[\s\S]*continue: upload the English edition to Bilibili/,
+      /draft-en ✓  make-en ✓  translate-zh ✓  make-zh ✓  publish-zh ✓  publish-yt-zh ✓  publish-yt-en ✓  publish-en ✗[\s\S]*youtube-zh private  youtube-en private[\s\S]*continue: upload the English edition to Bilibili/,
     );
   });
 
@@ -339,7 +339,7 @@ describe("runBacklogStatus", () => {
     expect(text).toMatch(/video backlog record novel-film characters/);
   });
 
-  it("both gates stamped, the novel continues to make", async () => {
+  it("all three gates stamped, the novel continues to make", async () => {
     seed({
       status: "drafted",
       project: "novel-film",
@@ -347,6 +347,7 @@ describe("runBacklogStatus", () => {
       progress: {
         "script-review": "2026-11-19T08:00:00Z",
         characters: "2026-11-19T09:00:00Z",
+        "storyboard-frames": "2026-11-19T10:00:00Z",
       },
     });
     const root = path.join(repoRoot, "projects", "novel-film");

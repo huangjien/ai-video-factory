@@ -293,14 +293,19 @@ describe("novelGatesPending — the two human approval gates", () => {
     expect(novelGatesPending(entry({}))).toEqual([]);
   });
 
-  it("a novel entry carries both gates in fixed order until stamped", () => {
+  it("a novel entry carries the three gates in fixed order until stamped", () => {
     const novel = entry({ kind: "novel" });
-    expect(novelGatesPending(novel)).toEqual(["script-review", "characters"]);
+    expect(novelGatesPending(novel)).toEqual([
+      "script-review",
+      "characters",
+      "storyboard-frames",
+    ]);
     novel.progress = { "script-review": "2026-12-07T08:00:00Z" };
-    expect(novelGatesPending(novel)).toEqual(["characters"]);
+    expect(novelGatesPending(novel)).toEqual(["characters", "storyboard-frames"]);
     novel.progress = {
       "script-review": "2026-12-07T08:00:00Z",
       characters: "2026-12-07T09:00:00Z",
+      "storyboard-frames": "2026-12-07T10:00:00Z",
     };
     expect(novelGatesPending(novel)).toEqual([]);
   });

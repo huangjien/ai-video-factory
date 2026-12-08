@@ -1,6 +1,19 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 
+/** The project slug for any path under projects/<slug>/… — l10n/<lang>/
+ *  and vertical/ subroots resolve to the same film slug (their basenames
+ *  are a language tag or the literal "vertical", not the film). */
+export function slugForProjectRoot(root: string): string {
+  let cur = path.resolve(root);
+  const fallback = path.basename(cur);
+  for (; path.dirname(cur) !== cur; cur = path.dirname(cur)) {
+    if (path.basename(path.dirname(cur)) === "projects")
+      return path.basename(cur);
+  }
+  return fallback;
+}
+
 /** Canonical slugify for a project directory name — used by `video new`,
  * `video research`, `video script`, and `video storyboard` so the same topic always
  * lands at the same directory regardless of which verb ran first.

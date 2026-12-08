@@ -55,13 +55,24 @@ export interface BacklogEntry {
   drafted_at?: string;
   lang?: "zh-CN" | "en-US";
   /** Adaptation kind. "novel" = a fiction adaptation (2026-12-07
-   *  operator mandate): the pipeline stops for two human approvals before
-   *  any paid production — the beat-by-beat original-text comparison
-   *  (`script-review`) first, then the character designs (`characters`).
-   *  Stamped by `video backlog add --kind novel` / `video backlog record
-   *  <target> --kind novel`; the auto-producer stops after the draft, and
-   *  `video make` refuses to run while a gate receipt is missing. */
+   *  operator mandate): the pipeline stops for the human approval gates
+   *  in NOVEL_GATES before any paid production. Stamped by `video backlog
+   *  add --kind novel` / `video backlog record <target> --kind novel`;
+   *  the auto-producer stops after the draft, and `video make` refuses to
+   *  run while a gate receipt is missing. */
   kind?: "novel";
+  /** Open visual/audio defects worth fixing when quota allows — appended
+   *  by `video backlog record <target> --defect "…"`, resolved with
+   *  --defect-resolve <n>. Rendered on `backlog status`. */
+  defects?: string[];
+  /** Output-quality markers the pipeline upserts after a successful make —
+   *  unlike the write-once progress receipts these describe the CURRENT
+   *  state and flip when a later make improves it (mock SFX → real). */
+  quality?: {
+    sfx?: "real" | "mock";
+    voice?: "single" | "split";
+    at?: string;
+  };
   /** Publish links, keyed by lane (`bili-zh`, `yt-en`, `douyin-zh`, …).
    *  Stamped by the auto-producer's publish loop from the upload
    *  receipts; an existing link is never overwritten. */
@@ -272,8 +283,13 @@ export function recordLinks(
 
 /** The approval gates a novel adaptation must clear before any paid
  *  production, in order: the script-vs-original comparison first (it can
- *  still rewrite the article for free), then the character designs. */
-export const NOVEL_GATES = ["script-review", "characters"] as const;
+ *  still rewrite the article for free), then the character designs, then
+ *  the storyboard first/last frames. */
+export const NOVEL_GATES = [
+  "script-review",
+  "characters",
+  "storyboard-frames",
+] as const;
 
 /** Gate receipts not yet stamped on a novel entry, in gate order. A
  *  non-novel entry has no gates. */
@@ -313,6 +329,31 @@ export function recordProgress(
   }
   if (changed) saveBacklogStore(repoRoot, store);
   return changed;
+}
+
+/** Upsert the CURRENT-state quality markers on the entry whose project
+ *  slug matches. Unlike the write-once progress receipts these describe
+ *  the state as of NOW — a later make that re-synthesizes real SFX flips
+ *  sfx from "mock" to "real". Fields left undefined keep their value.
+ *  No entry carries that project → false, nothing written. */
+export function recordQuality(
+  repoRoot: string,
+  project: string,
+  patch: { sfx?: "real" | "mock"; voice?: "single" | "split" },
+  now = new Date().toISOString(),
+): boolean {
+  const store = loadBacklogStore(repoRoot);
+  const entry = store.ideas.find(
+    (candidate) => candidate.project === project || candidate.id === project,
+  );
+  if (entry === undefined) return false;
+  entry.quality = {
+    ...entry.quality,
+    ...patch,
+    at: now,
+  };
+  saveBacklogStore(repoRoot, store);
+  return true;
 }
 
 /** The open entry with the highest judge score — the pick the

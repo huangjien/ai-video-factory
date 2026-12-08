@@ -294,6 +294,10 @@ export interface BacklogRecordOptions {
   /** Status to set. Only "drafted" — the reconciliation path for a film
    *  produced outside the backlog. */
   status?: string;
+  /** Append an open defect (`--defect "scene_60 残留纹理"`). */
+  defect?: string;
+  /** Resolve an open defect by its 1-based position in `backlog status`. */
+  defectResolve?: number;
   cwd?: string;
 }
 
@@ -317,6 +321,13 @@ export async function runBacklogRecord(
       `✗ --status: only "drafted" can be set here — the other transitions belong to the pipeline`,
     );
     return 1;
+  }
+  if (opts.defectResolve !== undefined) {
+    const index = Number(opts.defectResolve);
+    if (!Number.isInteger(index) || index < 1) {
+      console.error(`✗ --defect-resolve: 序号从 1 开始（收到 ${opts.defectResolve}）`);
+      return 1;
+    }
   }
   let store: BacklogStore;
   try {
@@ -371,6 +382,24 @@ export async function runBacklogRecord(
     }
     entry.status = "drafted";
     entry.drafted_at = new Date().toISOString();
+    changed = true;
+  }
+  if (opts.defect !== undefined) {
+    entry.defects ??= [];
+    entry.defects.push(opts.defect);
+    changed = true;
+  }
+  if (opts.defectResolve !== undefined) {
+    const index = Number(opts.defectResolve) - 1;
+    if (!entry.defects?.length || index >= entry.defects.length) {
+      console.error(
+        `✗ --defect-resolve: ${entry.id} 没有第 ${opts.defectResolve} 条缺陷 — 见 backlog status 的 defects 行`,
+      );
+      return 1;
+    }
+    const [resolved] = entry.defects.splice(index, 1);
+    if (entry.defects.length === 0) delete entry.defects;
+    console.log(`  已解决缺陷: ${resolved}`);
     changed = true;
   }
   if (opts.kind !== undefined && entry.kind !== opts.kind) {
@@ -552,6 +581,11 @@ export function registerBacklog(program: Command): void {
       "stage receipts to stamp, e.g. script-review characters",
     )
     .option("--kind <kind>", 'adaptation kind — only "novel" is defined')
+    .option("--defect <text>", "append an open defect (rendered on backlog status)")
+    .option(
+      "--defect-resolve <n>",
+      "resolve the n-th open defect (1-based)",
+    )
     .option(
       "--project <slug>",
       "link the entry to a produced project (projects/<slug> must exist)",
@@ -566,6 +600,10 @@ export function registerBacklog(program: Command): void {
         target,
         stages,
         ...(opts.kind !== undefined ? { kind: opts.kind } : {}),
+        ...(opts.defect !== undefined ? { defect: opts.defect } : {}),
+        ...(opts.defectResolve !== undefined
+          ? { defectResolve: Number(opts.defectResolve) }
+          : {}),
         ...(opts.project !== undefined ? { project: opts.project } : {}),
         ...(opts.status !== undefined ? { status: opts.status } : {}),
         ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),

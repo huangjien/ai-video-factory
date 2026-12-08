@@ -25,7 +25,10 @@ import {
   splitFrontmatterParts,
   type ParsedArticle,
 } from "@video/draft";
-import { resolveProjectDir } from "./project-path.js";
+import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
+import { findRepoRoot } from "./learn-command.js";
+import { recordProgress } from "./backlog-store.js";
+import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { providerInstance } from "./draft-command.js";
 import { loadProviderConfig } from "@video/llm";
 import { parseImageSourcesMode } from "@video/make";
@@ -369,6 +372,11 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     );
   }
   console.log(`✓ vertical master: ${masterPath}`);
+  // 阶段回执（2026-12-08）：竖版母带上账本（vertical-<lang>）。
+  recordProgress(findRepoRoot(opts.cwd ?? process.cwd()), slugForProjectRoot(verticalRoot), [
+    verticalRoot.includes("l10n") ? "vertical-en" : "vertical-zh",
+  ]);
+  syncBacklogQuietly(findRepoRoot(opts.cwd ?? process.cwd()));
   return 0;
 }
 

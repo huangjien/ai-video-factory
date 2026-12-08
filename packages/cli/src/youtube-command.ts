@@ -4,7 +4,10 @@ import { createHash } from "node:crypto";
 import { execSync, spawn } from "node:child_process";
 import http from "node:http";
 import path from "node:path";
-import { resolveProjectDir } from "./project-path.js";
+import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
+import { findRepoRoot } from "./learn-command.js";
+import { recordProgress } from "./backlog-store.js";
+import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { isHeadless } from "./headless.js";
 import { existsSync, readFileSync } from "node:fs";
 import {
@@ -575,6 +578,31 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
         ? `  thumbnail set from youtube/thumbnail.png|jpg`
         : `  note: no thumbnail was set — the video is published without one`,
     );
+    // Upload receipt (2026-12-08): backlog status / publishLink read
+    // youtube/upload.json — without it the publish-yt-* stage markers and
+    // the yt links vanish from the board.
+    await mkdir(path.join(projectRoot, "youtube"), { recursive: true });
+    await writeFile(
+      path.join(projectRoot, "youtube", "upload.json"),
+      JSON.stringify(
+        {
+          videoId: uploaded.videoId,
+          watchUrl: uploaded.watchUrl,
+          privacy,
+          thumbnailSet: uploaded.thumbnailSet,
+          uploadedAt: new Date().toISOString(),
+        },
+        null,
+        2,
+      ),
+      "utf8",
+    );
+    // 阶段回执（2026-12-08）：YouTube 上传上账本（publish-yt-<lang>），
+    // slug 从任意子目录（l10n/en-US 等）归一。
+    recordProgress(findRepoRoot(cwd), slugForProjectRoot(projectRoot), [
+      projectRoot.includes("l10n") ? "publish-yt-en" : "publish-yt-zh",
+    ]);
+    syncBacklogQuietly(findRepoRoot(cwd));
     if (privacy === "private") {
       console.log(
         "  note: uploaded PRIVATE — testing-mode OAuth apps lock uploads private;",

@@ -97,6 +97,14 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
   );
   const published = (dir: string) =>
     existsSync(path.join(dir, "bilibili", "bvid.txt"));
+  /** YouTube upload receipt / vertical master / Shorts receipt — the
+   *  on-disk half of the publish-yt / vertical / shorts stage markers. */
+  const ytReceipt = (lang: "zh" | "en") =>
+    existsSync(path.join(roots[lang]!, "youtube", "upload.json"));
+  const verticalMaster = (lang: "zh" | "en") =>
+    existsSync(path.join(roots[lang]!, "vertical", "output", "final-mixed.mp4"));
+  const shortsReceipt = (lang: "zh" | "en") =>
+    existsSync(path.join(roots[lang]!, "vertical", "youtube", "short", "upload.json"));
   const publishedZh = done("publish-zh", published(roots["zh"]!));
   const publishedEn = done("publish-en", published(roots["en"]!));
   // Novel gates (2026-12-07): a fiction adaptation stops between the
@@ -154,7 +162,19 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
     { label: `translate-${target}`, done: translate },
     { label: `make-${target}`, done: makeTarget },
     { label: "publish-zh", done: publishedZh },
+    { label: "publish-yt-zh", done: done("publish-yt-zh", ytReceipt("zh")) },
+    { label: "publish-yt-en", done: done("publish-yt-en", ytReceipt("en")) },
     { label: "publish-en", done: publishedEn },
+    {
+      label: "vertical-zh",
+      done: done("vertical-zh", verticalMaster("zh")),
+    },
+    {
+      label: "vertical-en",
+      done: done("vertical-en", verticalMaster("en")),
+    },
+    { label: "shorts-zh", done: done("shorts-zh", shortsReceipt("zh")) },
+    { label: "shorts-en", done: done("shorts-en", shortsReceipt("en")) },
   ];
 
   let next = "done — nothing to continue";
@@ -169,7 +189,9 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
     next =
       gate === "script-review"
         ? `等待审批：逐节拍原文对照表交用户裁决 — 通过后 video backlog record ${slug} script-review`
-        : `等待审批：人物定妆 HTML 交用户裁决 — 通过后 video backlog record ${slug} characters`;
+        : gate === "characters"
+          ? `等待审批：人物定妆 HTML 交用户裁决 — 通过后 video backlog record ${slug} characters`
+          : `等待审批：分镜首尾帧 HTML 交用户裁决 — 通过后 video backlog record ${slug} storyboard-frames`;
   } else if (!makeSource) {
     next = `video make ${slug}`;
   } else if (!translate) {
@@ -180,10 +202,22 @@ function entryProgress(repoRoot: string, entry: BacklogEntry): EntryProgress {
     next = features.zh
       ? "upload the Chinese edition to Bilibili"
       : `upload by hand (bilibili: python3 scripts/bilibili-upload.py ${slug}; zhihu: 创作中心)`;
+  } else if (!done("publish-yt-zh", ytReceipt("zh"))) {
+    next = `video youtube ${slug} --upload --privacy private`;
+  } else if (!ytReceipt("en")) {
+    next = `video youtube ${slug}/l10n/${targetLang} --upload --privacy private`;
   } else if (!publishedEn) {
     next = features.en
       ? "upload the English edition to Bilibili"
       : "upload the English edition by hand (bilibili --standalone, then YouTube --upload)";
+  } else if (!verticalMaster("zh")) {
+    next = `video vertical ${slug}`;
+  } else if (!verticalMaster("en")) {
+    next = `video vertical ${slug}/l10n/${targetLang}`;
+  } else if (!shortsReceipt("zh")) {
+    next = `video shorts ${slug}/vertical --upload`;
+  } else if (!shortsReceipt("en")) {
+    next = `video shorts ${slug}/l10n/${targetLang}/vertical --upload`;
   }
   return { entry, stages, youtube, links, next };
 }
@@ -310,6 +344,16 @@ export async function runBacklogStatus(
       .map((s) => `${s.label} ${s.done ? "✓" : "✗"}`)
       .join("  ");
     console.log(`⏳ in progress: ${progress.entry.id}  ${marks}`);
+    if (progress.entry.defects?.length) {
+      console.log(
+        `   ⚠ defects: ${progress.entry.defects.join("；")}（video backlog record ${progress.entry.id} --defect-resolve <n> 清除）`,
+      );
+    }
+    if (progress.entry.quality?.sfx === "mock") {
+      console.log(
+        `   ⚠ sfx: 静音占位（mock://）— 音效额度恢复后重跑 make 换真实音效`,
+      );
+    }
     if (progress.youtube.length > 0) {
       console.log(`   upload receipts: ${progress.youtube.join("  ")}`);
     }

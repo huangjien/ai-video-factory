@@ -1,9 +1,15 @@
 import { describe, expect, it, beforeAll, afterAll } from "vitest";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { initState, writeProjectState } from "@video/workflow";
+import { parse as parseYaml } from "yaml";
+import { parseArticle, articleToStoryboardYaml } from "@video/draft";
+import {
+  approveCheckpoint,
+  initState,
+  writeProjectState,
+} from "@video/workflow";
 import { runMakeCli } from "./make-command.js";
 
 const ARTICLE = `---
@@ -102,6 +108,13 @@ ${progress}
     await mkdir(path.join(proj, "storyboard"), { recursive: true });
     await writeProjectState(proj, initState("novel-demo"));
     await writeFile(path.join(proj, "article.md"), ARTICLE, "utf8");
+    // 预写派生 storyboard：质量测试的 checkpoint 批准要求 article 与
+    // storyboard 一致，否则 make 的 sync-storyboard 会把批准作废。
+    await writeFile(
+      path.join(proj, "storyboard", "storyboard.yaml"),
+      articleToStoryboardYaml(parseArticle(ARTICLE)),
+      "utf8",
+    );
     await writeFile(
       path.join(proj, "audio-config.yaml"),
       "voice: zh-CN-YunjianNeural\nbgm: calm\n",
@@ -127,11 +140,11 @@ ${progress}
     expect(code).toBe(2);
   });
 
-  it("runs once both receipts are stamped", async () => {
+  it("runs once all three receipts are stamped", async () => {
     await writeFile(
       path.join(novelRoot, "backlog.yaml"),
       ENTRY(
-        '      script-review: "2026-12-07T08:00:00Z"\n      characters: "2026-12-07T09:00:00Z"',
+        '      script-review: "2026-12-07T08:00:00Z"\n      characters: "2026-12-07T09:00:00Z"\n      "storyboard-frames": "2026-12-07T10:00:00Z"',
       ),
       "utf8",
     );
@@ -142,5 +155,38 @@ ${progress}
       dryRun: true,
     });
     expect(code).toBe(0);
+  });
+
+  it("a successful fake make upserts the quality markers on the entry", async () => {
+    // render-preview gates on the storyboard checkpoint — the same gate a
+    // real run passes before it reaches the mix.
+    // approve requires the storyboard artifact on disk.
+    await mkdir(path.join(novelRoot, "storyboard"), { recursive: true });
+    await writeFile(
+      path.join(novelRoot, "storyboard", "storyboard.yaml"),
+      "scenes: []\n",
+      "utf8",
+    );
+    const approved = await approveCheckpoint(path.join(novelRoot, "projects", "novel-demo"), { stage: "storyboard" });
+    console.log("APPROVE:", JSON.stringify(approved));
+    await writeFile(
+      path.join(novelRoot, "backlog.yaml"),
+      ENTRY(
+        '      script-review: "2026-12-07T08:00:00Z"\n      characters: "2026-12-07T09:00:00Z"\n      "storyboard-frames": "2026-12-07T10:00:00Z"',
+      ),
+      "utf8",
+    );
+    const code = await runMakeCli({
+      project: "novel-demo",
+      cwd: novelRoot,
+      fake: true,
+    });
+    expect(code).toBe(0);
+    const entry = parseYaml(
+      readFileSync(path.join(novelRoot, "backlog.yaml"), "utf8"),
+    ).ideas[0];
+    expect(entry.quality.sfx).toBe("mock");
+    expect(entry.quality.voice).toBe("single");
+    expect(entry.progress["make-zh"]).toBeDefined();
   });
 });

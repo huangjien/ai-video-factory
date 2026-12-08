@@ -148,6 +148,24 @@ describe("status overview", () => {
     );
   });
 
+  it("lists a tree that only a finished film identifies", async () => {
+    // A Python-pipeline film: a rendered movie and nothing else. It has
+    // no storyboard and no state.yaml — the CLI used to say "no project
+    // matching" for a film that was published and uploaded.
+    const proj = path.join(root, "projects", "legacy-film");
+    await mkdir(path.join(proj, "output"), { recursive: true });
+    await writeFile(path.join(proj, "output", "legacy-film.mp4"), "video", "utf8");
+    expect(listProjectRoots(root)).toEqual([path.join(root, "projects", "legacy-film")]);
+  });
+
+  it("has nothing to run for a film the CLI pipeline does not own", async () => {
+    const proj = path.join(root, "projects", "legacy-film");
+    await mkdir(path.join(proj, "output"), { recursive: true });
+    await writeFile(path.join(proj, "output", "legacy-film.mp4"), "video", "utf8");
+    const facts = await collectFacts(proj);
+    expect(facts.master).toBe(true);
+    expect(nextActionFor(facts, undefined)).toContain("外部管线");
+  });
   it("formats an age in concrete units", () => {
     expect(formatAge(5_000)).toBe("5s");
     expect(formatAge(120_000)).toBe("2m");

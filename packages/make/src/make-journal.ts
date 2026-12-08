@@ -180,6 +180,9 @@ export function stepAlreadyDone(
 export interface MakeProgress {
   /** Steps the last run completed, in pipeline order. */
   completed: string[];
+  /** Every step the last run touched, with its outcome and time — the
+   *  raw material for the store's partial receipt. */
+  steps: { name: string; status: string; at: string }[];
   /** The step the last run stopped in — the first that failed or never
    *  finished. */
   stoppedAt?: string | undefined;
@@ -213,6 +216,11 @@ export async function makeProgress(
   const stopped = ordered.find((record) => record.status !== "succeeded");
   return {
     completed,
+    steps: ordered.map((record) => ({
+      name: record.stage.slice("make-".length),
+      status: record.status,
+      at: record.created_at,
+    })),
     stoppedAt: stopped?.stage.slice("make-".length),
     at: ordered[0]?.created_at,
     finished: stopped === undefined,

@@ -4,6 +4,7 @@ import { parse as parseYaml } from "yaml";
 import type { Command } from "commander";
 import { canonicalLanguage } from "@video/draft";
 import { listRuns, type RunRecord } from "@video/workflow";
+import { makeProgress, type MakeProgress } from "@video/make";
 import { findRepoRoot } from "./learn-command.js";
 import { slugifyProjectName } from "./project-path.js";
 import {
@@ -42,7 +43,16 @@ interface EntryProgress {
   /** Stage checklist for produced/in-flight ideas. A row can carry a
    *  third state — a make that got halfway is neither done nor
    *  untouched — plus a note saying how far it got. */
-  stages: { label: string; done: boolean; mark?: string; note?: string }[];
+  stages: {
+    label: string;
+    done: boolean;
+    mark?: string;
+    note?: string;
+    /** When the stage completed — from the run records. */
+    at?: string | undefined;
+    /** How long the stage took — from the run record. */
+    durationMs?: number | undefined;
+  }[];
   youtube: string[];
   /** Publish links: lane → URL. From the store's receipts first; for a
    *  legacy entry with the project still on disk, the upload receipts
@@ -101,6 +111,7 @@ async function entryProgress(
   repoRoot: string,
   entry: BacklogEntry,
   journal: Map<string, Promise<MakeProgress | undefined>>,
+  treeCache: Map<string, Promise<RunRecord[]>>,
 ): Promise<EntryProgress> {
   const slug = entry.project ?? slugifyProjectName(entry.topic);
   const root = path.join(repoRoot, "projects", slug);
@@ -149,6 +160,16 @@ async function entryProgress(
    *  on-disk half of the publish-yt / vertical / shorts stage markers. */
   const ytReceipt = (lang: "zh" | "en") =>
     existsSync(path.join(roots[lang]!, "youtube", "upload.json"));
+  /** Published to YouTube: the upload receipt, OR a succeeded `youtube`
+   *  run record. The upload does not always leave a receipt behind, and
+   *  a film that was uploaded must not read as "not published". */
+  const publishedToYoutube = async (lang: "zh" | "en"): Promise<boolean> => {
+    if (ytReceipt(lang)) return true;
+    const tree = await treeRecords(treeCache, roots[lang]!);
+    return tree.some(
+      (record) => record.stage === "youtube" && record.status === "succeeded",
+    );
+  };
   const verticalMaster = (lang: "zh" | "en") =>
     existsSync(
       path.join(roots[lang]!, "vertical", "output", "final-mixed.mp4"),
@@ -204,29 +225,83 @@ async function entryProgress(
   for (const [lane, url] of Object.entries(merged)) {
     links.push({ lane, url });
   }
+  // Each row carries WHEN it completed and how long it took — the run
+  // records are the only place that knows. "How long has this been
+  // sitting here" is the question a bare ✓ cannot answer.
+  const verticalRoots = {
+    zh: path.join(roots["zh"]!, "vertical"),
+    en: path.join(roots["en"]!, "vertical"),
+  };
+  const stamp = async (
+    root: string,
+    stages: string[],
+  ): Promise<{ at: string; durationMs?: number | undefined } | undefined> =>
+    dirMissing ? undefined : stageStamp(treeCache, root, stages);
   const stages = [
     {
       label: `draft-${source}`,
       done: entry.status === "drafted" || (!dirMissing && existsSync(article)),
+      ...(await stamp(root, [
+        "draft",
+        "draft-judge",
+        "draft-research",
+        "draft-audio-plan",
+      ])),
     },
     ...(novel ? gateRows : []),
-    makeRow(`make-${source}`, makeSource, sourceProgress),
-    { label: `translate-${target}`, done: translate },
-    makeRow(`make-${target}`, makeTarget, targetProgress),
-    { label: "publish-zh", done: publishedZh },
-    { label: "publish-yt-zh", done: done("publish-yt-zh", ytReceipt("zh")) },
-    { label: "publish-yt-en", done: done("publish-yt-en", ytReceipt("en")) },
-    { label: "publish-en", done: publishedEn },
+    {
+      ...makeRow(`make-${source}`, makeSource, sourceProgress),
+      ...(await stamp(root, ["make", "render", "audio-mix"])),
+    },
+    {
+      label: `translate-${target}`,
+      done: translate,
+      ...(await stamp(localized, ["translate"])),
+    },
+    {
+      ...makeRow(`make-${target}`, makeTarget, targetProgress),
+      ...(await stamp(localized, ["make", "render", "audio-mix"])),
+    },
+    {
+      label: "publish-zh",
+      done: publishedZh,
+      ...(await stamp(roots["zh"]!, ["bilibili", "douyin"])),
+    },
+    {
+      label: "publish-yt-zh",
+      done: done("publish-yt-zh", await publishedToYoutube("zh")),
+      ...(await stamp(roots["zh"]!, ["youtube"])),
+    },
+    {
+      label: "publish-yt-en",
+      done: done("publish-yt-en", await publishedToYoutube("en")),
+      ...(await stamp(roots["en"]!, ["youtube"])),
+    },
+    {
+      label: "publish-en",
+      done: publishedEn,
+      ...(await stamp(roots["en"]!, ["bilibili", "douyin"])),
+    },
     {
       label: "vertical-zh",
       done: done("vertical-zh", verticalMaster("zh")),
+      ...(await stamp(verticalRoots.zh, ["make", "render"])),
     },
     {
       label: "vertical-en",
       done: done("vertical-en", verticalMaster("en")),
+      ...(await stamp(verticalRoots.en, ["make", "render"])),
     },
-    { label: "shorts-zh", done: done("shorts-zh", shortsReceipt("zh")) },
-    { label: "shorts-en", done: done("shorts-en", shortsReceipt("en")) },
+    {
+      label: "shorts-zh",
+      done: done("shorts-zh", shortsReceipt("zh")),
+      ...(await stamp(verticalRoots.zh, ["shorts"])),
+    },
+    {
+      label: "shorts-en",
+      done: done("shorts-en", shortsReceipt("en")),
+      ...(await stamp(verticalRoots.en, ["shorts"])),
+    },
   ];
 
   let next = "done — nothing to continue";
@@ -254,9 +329,9 @@ async function entryProgress(
     next = features.zh
       ? "upload the Chinese edition to Bilibili"
       : `upload by hand (bilibili: python3 scripts/bilibili-upload.py ${slug}; zhihu: 创作中心)`;
-  } else if (!done("publish-yt-zh", ytReceipt("zh"))) {
+  } else if (!done("publish-yt-zh", await publishedToYoutube("zh"))) {
     next = `video youtube ${slug} --upload --privacy private`;
-  } else if (!ytReceipt("en")) {
+  } else if (!(await publishedToYoutube("en"))) {
     next = `video youtube ${slug}/l10n/${targetLang} --upload --privacy private`;
   } else if (!publishedEn) {
     next = features.en
@@ -331,50 +406,54 @@ interface ProjectFailure {
  *  status used to say "not made" for a film whose scenes were already
  *  paid for. The journal is the evidence — it holds one record per
  *  step, rewritten with the step's outcome. */
-interface MakeProgress {
-  /** Steps the last run completed, in pipeline order. */
-  completed: string[];
-  /** The step the last run stopped in — the first one that failed or
-   *  never finished. */
-  stoppedAt?: string | undefined;
-  /** When the last run started. */
-  at?: string | undefined;
-  /** The run finished — every step succeeded. */
-  finished: boolean;
+/** The run records of a project tree, read once per tree. */
+function treeRecords(
+  cache: Map<string, Promise<RunRecord[]>>,
+  root: string,
+): Promise<RunRecord[]> {
+  const cached = cache.get(root);
+  if (cached !== undefined) return cached;
+  const reading = listRuns(root).catch(() => [] as RunRecord[]);
+  cache.set(root, reading);
+  return reading;
 }
 
-async function makeProgress(
-  projectRoot: string,
-): Promise<MakeProgress | undefined> {
-  let records: RunRecord[];
-  try {
-    records = await listRuns(projectRoot);
-  } catch {
-    return undefined;
+/** When a stage completed, and how long it took — from the run records
+ *  the pipeline writes under `runs/`. The operator's question is "how
+ *  long has this been sitting here", and a bare ✓ cannot answer it. */
+async function stageStamp(
+  cache: Map<string, Promise<RunRecord[]>>,
+  root: string,
+  stages: string[],
+): Promise<{ at: string; durationMs?: number | undefined } | undefined> {
+  const records = await treeRecords(cache, root);
+  const matching = records
+    .filter((record) => stages.includes(record.stage))
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const newest = matching[0];
+  if (newest === undefined) return undefined;
+  return { at: newest.created_at, durationMs: newest.duration_ms };
+}
+
+/** "08-08 09:48 · 2m13s" — when, and how long it took. */
+function formatStamp(stamp: {
+  at: string;
+  durationMs?: number | undefined;
+}): string {
+  const when = new Date(stamp.at);
+  const month = String(when.getMonth() + 1).padStart(2, "0");
+  const day = String(when.getDate()).padStart(2, "0");
+  const hours = String(when.getHours()).padStart(2, "0");
+  const minutes = String(when.getMinutes()).padStart(2, "0");
+  const date = `${month}-${day} ${hours}:${minutes}`;
+  if (stamp.durationMs === undefined) return date;
+  const seconds = Math.round(stamp.durationMs / 1000);
+  if (seconds < 60) return `${date} · ${seconds}s`;
+  const mins = Math.floor(seconds / 60);
+  if (mins < 60) {
+    return `${date} · ${mins}m${String(seconds % 60).padStart(2, "0")}s`;
   }
-  const steps = records.filter((record) => record.stage.startsWith("make-"));
-  if (steps.length === 0) return undefined;
-  // Newest record per step: a re-run rewrites the same step.
-  const newest = new Map<string, RunRecord>();
-  for (const record of steps) {
-    const known = newest.get(record.stage);
-    if (known === undefined || record.created_at >= known.created_at) {
-      newest.set(record.stage, record);
-    }
-  }
-  const ordered = [...newest.values()].sort((a, b) =>
-    a.created_at.localeCompare(b.created_at),
-  );
-  const completed = ordered
-    .filter((record) => record.status === "succeeded")
-    .map((record) => record.stage.slice("make-".length));
-  const stopped = ordered.find((record) => record.status !== "succeeded");
-  return {
-    completed,
-    stoppedAt: stopped?.stage.slice("make-".length),
-    at: ordered[0]?.created_at,
-    finished: stopped === undefined,
-  };
+  return `${date} · ${Math.floor(mins / 60)}h${String(mins % 60).padStart(2, "0")}m`;
 }
 
 /** Every project tree a backlog entry points at: the project root, its
@@ -500,6 +579,7 @@ export async function runBacklogStatus(
 
   // 3. in-progress + produced-with-gaps entries
   const journal = new Map<string, Promise<MakeProgress | undefined>>();
+  const treeCache = new Map<string, Promise<RunRecord[]>>();
   let inProgressCount = 0;
   for (const entry of store.ideas) {
     if (entry.status === "drafting") {
@@ -514,14 +594,21 @@ export async function runBacklogStatus(
       continue;
     }
     if (entry.status !== "drafted") continue;
-    const progress = await entryProgress(repoRoot, entry, journal);
+    const progress = await entryProgress(repoRoot, entry, journal, treeCache);
     if (progress.stages.every((s) => s.done)) continue;
     const marks = progress.stages
-      .map(
-        (s) =>
-          `${s.label} ${s.done ? "✓" : (s.mark ?? "✗")}` +
-          (s.note === undefined ? "" : ` (${s.note})`),
-      )
+      .map((s) => {
+        const mark = s.done ? "✓" : (s.mark ?? "✗");
+        const note =
+          s.note === undefined && s.at === undefined
+            ? ""
+            : ` (${
+                s.note === undefined
+                  ? formatStamp({ at: s.at!, durationMs: s.durationMs })
+                  : `${s.note}${s.at === undefined ? "" : ` · ${formatStamp({ at: s.at, durationMs: s.durationMs })}`}`
+              })`;
+        return `${s.label} ${mark}${note}`;
+      })
       .join("  ");
     console.log(`⏳ in progress: ${progress.entry.id}  ${marks}`);
     if (progress.entry.defects?.length) {

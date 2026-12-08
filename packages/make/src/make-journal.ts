@@ -170,3 +170,51 @@ export function stepAlreadyDone(
     existsSync(path.isAbsolute(file) ? file : path.join(projectRoot, file)),
   );
 }
+
+/** How far the last make got, per the per-step journal.
+ *
+ *  A make that crashed after the images were generated left no receipt:
+ *  the store only stamps `make-zh` when the WHOLE make succeeds. The
+ *  journal is the evidence — one record per step, rewritten with the
+ *  step's outcome. */
+export interface MakeProgress {
+  /** Steps the last run completed, in pipeline order. */
+  completed: string[];
+  /** The step the last run stopped in — the first that failed or never
+   *  finished. */
+  stoppedAt?: string | undefined;
+  /** When the last run started. */
+  at?: string | undefined;
+  /** The run finished — every step it attempted succeeded. */
+  finished: boolean;
+}
+
+/** Read the journal of a project and say how far the last make got. */
+export async function makeProgress(
+  projectRoot: string,
+): Promise<MakeProgress | undefined> {
+  const records = await listRuns(projectRoot).catch(() => [] as RunRecord[]);
+  const steps = records.filter((record) => record.stage.startsWith("make-"));
+  if (steps.length === 0) return undefined;
+  // Newest record per step: a re-run rewrites the same step.
+  const newest = new Map<string, RunRecord>();
+  for (const record of steps) {
+    const known = newest.get(record.stage);
+    if (known === undefined || record.created_at >= known.created_at) {
+      newest.set(record.stage, record);
+    }
+  }
+  const ordered = [...newest.values()].sort((a, b) =>
+    a.created_at.localeCompare(b.created_at),
+  );
+  const completed = ordered
+    .filter((record) => record.status === "succeeded")
+    .map((record) => record.stage.slice("make-".length));
+  const stopped = ordered.find((record) => record.status !== "succeeded");
+  return {
+    completed,
+    stoppedAt: stopped?.stage.slice("make-".length),
+    at: ordered[0]?.created_at,
+    finished: stopped === undefined,
+  };
+}

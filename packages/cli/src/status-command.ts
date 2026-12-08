@@ -11,7 +11,9 @@ import {
   listProjectRoots,
   loadBacklogEntries,
   nextActionFor,
+  stageRows,
 } from "./status-overview.js";
+import { makeProgress } from "@video/make";
 import {
   MARK_FAIL,
   MARK_NOW,
@@ -49,8 +51,15 @@ export async function runStatus(
     }
     root = resolved.root;
   }
+  const repoRoot = findRepoRoot(root);
   const state = await readProjectState(root);
-  if (!state) return 1;
+  if (!state) {
+    // A project the state machine never saw — an agent-drafted film, a
+    // legacy tree. It used to exit 1 with NOTHING printed, which is the
+    // worst answer: the operator cannot tell "no such project" from
+    // "this project is invisible". Derive the view from the artifacts.
+    return runDerivedStatus(root, repoRoot);
+  }
 
   // Channel-home header: operator sees project + current checkpoint at a
   // glance, then a vertical timeline, then a QA footer.
@@ -115,11 +124,55 @@ export async function runStatus(
 
   // The one next command for this project (2026-12-08): the operator
   // should never have to guess which verb moves the film forward.
-  const repoRoot = findRepoRoot(root);
   const facts = await collectFacts(root);
   const entries = loadBacklogEntries(repoRoot);
   console.log("");
   console.log(`Next: ${nextActionFor(facts, entries.get(facts.slug))}`);
+  return 0;
+}
+
+/** The status of a project without a state.yaml — derived from the
+ *  artifacts on disk, in the same vocabulary the backlog checklist uses.
+ *
+ *  This is where the two state sources meet: the backlog store says a
+ *  film was made, the journal says the last make died at the render.
+ *  Both are true, and the operator must see the conflict instead of
+ *  one source quietly winning. */
+async function runDerivedStatus(
+  root: string,
+  repoRoot: string,
+): Promise<number> {
+  const facts = await collectFacts(root);
+  const slug = facts.slug;
+  console.log(brandBannerLine());
+  console.log(channelHeader(slug, "no state.yaml"));
+  console.log("");
+  console.log(
+    "这个项目没有 state.yaml（不是 `video new` 建的）— 下面的阶段由磁盘上的产物推断",
+  );
+  console.log("Pipeline");
+  console.log("────────");
+  for (const row of stageRows(facts)) {
+    console.log(`  ${row.done ? MARK_OK : MARK_TODO} ${row.label}`);
+  }
+  console.log("");
+  const entries = loadBacklogEntries(repoRoot);
+  const entry = entries.get(slug);
+  const progress = await makeProgress(root);
+  if (entry !== undefined && progress !== undefined) {
+    const receipt = entry.progress?.["make-zh"];
+    if (receipt !== undefined && !progress.finished) {
+      console.log(
+        `⚠ 冲突：backlog 记录 make-zh 已完成（${receipt}），但最后一次 make 停在 ${progress.stoppedAt ?? "未知步骤"}`,
+      );
+    } else if (receipt === undefined && progress.finished) {
+      console.log(
+        `⚠ 冲突：最后一次 make 全部完成，但 backlog 没有回执 — video backlog record ${slug} make-zh`,
+      );
+    }
+  }
+  console.log("");
+  console.log(`Next: ${nextActionFor(facts, entry)}`);
   return 0;
 }
 

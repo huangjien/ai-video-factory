@@ -149,3 +149,20 @@ export function formatAge(ms: number): string {
   if (hours < 48) return `${hours}h`;
   return `${Math.round(hours / 24)}d`;
 }
+
+/** The pipeline stages a project shows, in pipeline order — the same
+ *  vocabulary the backlog checklist uses, so both surfaces read alike. */
+export function stageRows(
+  facts: ProjectFacts,
+): { label: string; done: boolean }[] {
+  return [
+    { label: "draft", done: facts.article && facts.storyboard },
+    { label: "make", done: facts.master },
+    // "publish" covers both lanes (bilibili + youtube), like the backlog
+    // checklist: a mark that meant one lane would contradict the next
+    // command.
+    { label: "publish", done: facts.published && facts.uploaded },
+    { label: "vertical", done: facts.vertical },
+    { label: "shorts", done: facts.shorts },
+  ];
+}

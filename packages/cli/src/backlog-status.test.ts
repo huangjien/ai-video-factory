@@ -396,6 +396,30 @@ describe("runBacklogStatus", () => {
     expect(text).toMatch(/broken-film · make-zh — tts failed \(exit 1\)/);
   });
 
+  it("stamps each stage with when it ran and how long it took", async () => {
+    seed({ status: "drafted", project: "stamped-film" });
+    const root = path.join(repoRoot, "projects", "stamped-film");
+    mkdirSync(path.join(root, "output"), { recursive: true });
+    writeFileSync(path.join(root, "article.md"), "# 有时间戳的片\n");
+    await writeRun(root, {
+      run_id: "draft-2026-12-08T09:00:00Z-001",
+      stage: "draft",
+      status: "succeeded",
+      actor: "tool",
+      tool: "video-draft",
+      input_commit: "abc1234",
+      input_files: [],
+      output_files: ["article.md"],
+      created_at: "2026-12-08T09:00:00Z",
+      duration_ms: 95_000,
+    } satisfies RunRecord);
+
+    await runBacklogStatus({ cwd: repoRoot });
+    const text = out.join("\n");
+    // The stage row carries the time and the duration.
+    expect(text).toMatch(/draft-zh ✓ \(.*1m35s\)/);
+  });
+
   it("shows how far a crashed make got (the journal is the receipt)", async () => {
     // No `make-zh` receipt in the store — the run died before the whole
     // make succeeded. The per-step journal is the evidence.

@@ -159,6 +159,12 @@ export {
 } from "./tts-cache.js";
 export { computeMakeImpact, formatImpact } from "./impact.js";
 export {
+  makeProgress,
+  readJournal,
+  stepAlreadyDone,
+  type MakeProgress,
+} from "./make-journal.js";
+export {
   listAvailableBgms,
   mixProject,
   parseSfxFlags,

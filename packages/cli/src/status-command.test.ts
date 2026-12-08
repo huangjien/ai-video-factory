@@ -2,7 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { initState, writeProjectState } from "@video/workflow";
+import {
+  initState,
+  writeProjectState,
+  writeRun,
+  type RunRecord,
+} from "@video/workflow";
 import { Command } from "commander";
 import {
   registerStatus,
@@ -62,7 +67,10 @@ describe("runStatus", () => {
     expect(errors.join("\n")).toMatch(/no project at/);
   });
 
-  it("fails when the project directory carries no state.yaml", async () => {
+  it("derives the view for a project without state.yaml", async () => {
+    // 2026-12-08: it used to exit 1 with NOTHING printed — the worst
+    // answer, because the operator could not tell "no such project"
+    // from "this project is invisible".
     const proj = path.join(root, "projects", "st-nostate");
     await mkdir(path.join(proj, "storyboard"), { recursive: true });
     await writeFile(
@@ -71,7 +79,11 @@ describe("runStatus", () => {
       "utf8",
     );
     const code = await runStatus("st-nostate", root);
-    expect(code).toBe(1);
+    expect(code).toBe(0);
+    const out = logs.join("\n");
+    expect(out).toContain("没有 state.yaml");
+    expect(out).toContain("Pipeline");
+    expect(out).toContain("Next:");
   });
 
   it("summarizes the QA findings from the render report", async () => {
@@ -128,6 +140,56 @@ describe("runStatus", () => {
     expect(logs.join("\n")).toContain("report unreadable");
   });
 
+  it("surfaces a conflict between the backlog receipt and the journal", async () => {
+    // The repo root is the directory holding pnpm-workspace.yaml — the
+    // CLI finds it by walking up from the project.
+    await writeFile(
+      path.join(root, "pnpm-workspace.yaml"),
+      "packages: []\n",
+      "utf8",
+    );
+    const proj = path.join(root, "projects", "st-conflict");
+    await mkdir(path.join(proj, "storyboard"), { recursive: true });
+    await writeFile(
+      path.join(proj, "storyboard", "storyboard.yaml"),
+      "scenes: []\n",
+      "utf8",
+    );
+    await writeFile(
+      path.join(root, "backlog.yaml"),
+      `schema: backlog/1
+ideas:
+  - id: 2026-12-08-st-conflict
+    topic: 冲突片
+    status: drafted
+    source: manual
+    created: "2026-12-08"
+    project: st-conflict
+    progress:
+      make-zh: "2026-12-08T09:00:00Z"
+`,
+      "utf8",
+    );
+    // The journal says the last make died at the render.
+    await writeRun(proj, {
+      run_id: "make-render-preview-2026-12-08T10:00:00Z-001",
+      stage: "make-render-preview",
+      status: "failed",
+      actor: "tool",
+      tool: "make",
+      input_commit: "abc1234",
+      input_files: [],
+      output_files: [],
+      created_at: "2026-12-08T10:00:00Z",
+      error: "render died",
+    } satisfies RunRecord);
+
+    const code = await runStatus("st-conflict", root);
+    expect(code).toBe(0);
+    const out = logs.join("\n");
+    expect(out).toContain("冲突");
+    expect(out).toContain("render-preview");
+  });
   it("names the one next command for the project", async () => {
     await makeProject("st-next");
     const proj = path.join(root, "projects", "st-next");

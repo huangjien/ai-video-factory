@@ -118,7 +118,7 @@ The page was regenerated only by `video backlog html`, the judge panel
 and the score command, so every add/approve/drop/record/reset — and the
 nightly auto-producer — left it showing the old pool.
 
-**Applied** (`8d9ee0f` + `bef2200`): the page is derived from the
+**Applied** (`8d9ee0f` + `7625ea7`): the page is derived from the
 store, so it now follows it. Nine mutation sites rewrite it — add,
 approve, drop, reset, record, the draft's drafting/drafted stamps, the
 draft's revert, the harvest's additions, the judge panel's score

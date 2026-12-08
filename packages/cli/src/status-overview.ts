@@ -6,6 +6,7 @@ import {
   novelGatesPending,
   type BacklogEntry,
 } from "./backlog-store.js";
+import { hasRenderedFilm, isProjectRoot } from "./project-path.js";
 
 /**
  * Cross-project progress facts + the next command for one project.
@@ -53,7 +54,9 @@ export async function collectFacts(projectRoot: string): Promise<ProjectFacts> {
     root,
     article: exists(path.join(root, "article.md")),
     storyboard: exists(path.join(root, "storyboard", "storyboard.yaml")),
-    master: exists(master),
+    // A film counts whichever pipeline made it: the CLI's own master is
+    // output/final-mixed.mp4, a Python pipeline's film has its own name.
+    master: exists(master) || hasRenderedFilm(root),
     vertical: exists(path.join(root, "vertical", "output", "final-mixed.mp4")),
     shorts: exists(path.join(root, "vertical", "youtube", "shorts.mp4")),
     published: exists(path.join(root, "bilibili", "bvid.txt")),
@@ -74,12 +77,17 @@ async function newestRun(root: string): Promise<RunRecord | undefined> {
   }
 }
 
-/** Every project directory in the repo — the tree is the roster. */
+/** Every project directory in the repo — the tree is the roster.
+ *
+ *  The same rule the CLI resolves projects with (`isProjectRoot`), so
+ *  the overview and the single-project view never disagree about what
+ *  a project is — including the trees a Python pipeline produced, which
+ *  have a rendered film but no storyboard. */
 export function listProjectRoots(repoRoot: string): string[] {
   const dir = path.join(repoRoot, "projects");
   if (!exists(dir)) return [];
   return readdirSync(dir)
-    .filter((name) => existsSync(path.join(dir, name, "article.md")))
+    .filter((name) => isProjectRoot(path.join(dir, name)))
     .map((name) => path.join(dir, name))
     .sort();
 }
@@ -104,7 +112,16 @@ export function nextActionFor(
       return `等待审批：${gate} — 通过后 video backlog record ${slug} ${gate}`;
     }
   }
-  if (!facts.article) return `video draft ${slug}`;
+  if (!facts.article) {
+    // A finished film with no source article: it came from another
+    // pipeline (a Python script, an older tool). Advising a draft would
+    // be wrong — there is nothing to draft from, and the CLI pipeline
+    // has no part in it.
+    if (facts.master) {
+      return "这个项目的成片由外部管线产出（没有 article.md）— CLI 流水线对它无事可做";
+    }
+    return `video draft ${slug}`;
+  }
   if (!facts.storyboard) return `video draft ${slug}`;
   if (!facts.master) return `video make ${slug}`;
   if (!facts.published) {

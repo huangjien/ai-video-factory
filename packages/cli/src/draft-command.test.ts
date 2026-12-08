@@ -233,6 +233,13 @@ describe("runDraft — end to end against a fake LLM", () => {
     );
     expect(storyboard).toContain("schema_version");
     expect(storyboard).toContain("scene-01");
+
+    // Every flow leaves a state.yaml (2026-12-08): the draft creates
+    // the project itself, so it used to be the one flow that produced a
+    // tree the state machine had never seen.
+    const state = await readFile(path.join(proj, "state.yaml"), "utf8");
+    expect(state).toContain("status: DRAFT");
+    expect(state).toContain("current_stage: init");
   });
 
   it("keeps a hand-set tts_provider across a re-draft (default is absent-only)", async () => {

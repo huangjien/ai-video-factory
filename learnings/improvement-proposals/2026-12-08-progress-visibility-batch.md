@@ -162,10 +162,16 @@ printed, and a disagreement between the store and the journal is
 surfaced: `⚠ 冲突：backlog 记录 make-zh 已完成，但最后一次 make 停在
 render-preview`.
 
-**Still open:** two legacy trees (`october-and-june-en`,
-`the-memento`) have neither `state.yaml` nor
-`storyboard/storyboard.yaml`, so the CLI cannot resolve them at all.
-Making every project tree resolvable is the remaining piece.
+**Also applied (2026-12-08, same day):** every flow now leaves a
+state.yaml — `video draft` creates the project itself and used to be
+the one flow that produced a tree the state machine had never seen
+(`video status` fell back to the derived view; `video final` failed in
+silence). And every project tree is resolvable: `isProjectRoot` now
+accepts a rendered movie, so the two Python-pipeline films
+(`the-memento`, `october-and-june-en`) show up in `video status --all`
+with an honest note that the CLI pipeline has nothing to run for them.
+`packages/cli/src/draft-command.ts`, `project-path.ts`,
+`status-overview.ts`, `render-command.ts`.
 
 ## P11 — A checklist row said nothing about *when*
 
@@ -184,8 +190,10 @@ held Remotion's server port, and every later render in that window died
 with `Visited "http://localhost:3000/index.html" but got no response`.
 
 **Applied** (`7fab10f`): the browser is closed after the whole-plan
-render, on the failure path too. A bounded retry with a fresh browser
-and a fresh server clears the residual handshake failure.
+render, on the failure path too. A bounded retry — once, and only
+inside the first 15 seconds, i.e. while the failure is still in the
+browser↔server handshake — clears the residual flake; a failure after
+minutes of rendering is the render itself and is never paid for twice.
 `packages/video-renderer/src/browser.ts`, `render.ts`,
 `packages/cli/src/render-command.ts`.
 

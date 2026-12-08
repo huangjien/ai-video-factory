@@ -353,8 +353,11 @@ async function renderWithBrowser(
   plan: RenderPlan,
   outPath: string,
 ): Promise<void> {
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  const maxTries = 2;
+  const handshakeRetryWindowMs = 15_000;
+  for (let attempt = 1; attempt <= maxTries; attempt++) {
     const browser = await pool.get();
+    const started = Date.now();
     try {
       const composition = await selectComposition({
         serveUrl,
@@ -375,7 +378,11 @@ async function renderWithBrowser(
     } catch (err) {
       const handshake =
         err instanceof Error && err.message.includes("got no response");
-      if (!handshake || attempt === 2) throw err;
+      // A failure inside the handshake window is the flake — retry. A
+      // failure after minutes of rendering is the render itself, and a
+      // retry would just pay for it twice.
+      const inWindow = Date.now() - started < handshakeRetryWindowMs;
+      if (!handshake || !inWindow || attempt === maxTries) throw err;
       // Drop the browser so the retry opens a fresh one (and Remotion a
       // fresh server) instead of inheriting the broken pair.
       pool.invalidate();
@@ -417,9 +424,13 @@ export async function renderPlanToVideo(
       // the workDir root, so clips copied here resolve via staticFile().
       const publicDir = path.join(workDir, "public");
       if (hasClip) {
-        planWithVideo = await resolveVideoSources(resolvedPlan, publicDir, (message) => {
-          if (opts.requireFootage) throw new Error(message);
-        });
+        planWithVideo = await resolveVideoSources(
+          resolvedPlan,
+          publicDir,
+          (message) => {
+            if (opts.requireFootage) throw new Error(message);
+          },
+        );
       }
       const entry = path.join(workDir, "entry.tsx");
       await writeFile(entry, staticEntry(), "utf8");
@@ -499,9 +510,10 @@ export async function resolveImageSources(
         // video-scenes-design.md). Captions ride the overlay track, so
         // the swap touches only the background layer; resolveVideoSources
         // then copies the clip into the bundler's public dir.
-        const clip = plan.projectRoot === undefined
-          ? null
-          : sceneClipPath(plan.projectRoot, scene.id, scene.index);
+        const clip =
+          plan.projectRoot === undefined
+            ? null
+            : sceneClipPath(plan.projectRoot, scene.id, scene.index);
         if (clip !== null) {
           // The Pillow key-info banner survives the swap — it is a
           // separate layer, not part of the picture the clip replaces.

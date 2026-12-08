@@ -12,7 +12,9 @@ import {
   loadBacklogStore,
   NOVEL_GATES,
   novelGatesPending,
+  readMakePartial,
   type BacklogEntry,
+  type MakePartial,
 } from "./backlog-store.js";
 import {
   schedulerState,
@@ -88,22 +90,30 @@ function journalProgress(
   return reading;
 }
 
-/** The make row: done, or — when the journal shows a run that got
- *  halfway — how far it got and where it stopped. */
+/** The make row: done, or — when a run got halfway — how far it got
+ *  and where it stopped.
+ *
+ *  Two sources, in this order: the STORE's partial receipt (synced to
+ *  Cloudflare — what another operator sees) and the local journal (richer,
+ *  but only on this machine). */
 function makeRow(
   label: string,
   done: boolean,
   progress: MakeProgress | undefined,
+  partial?: MakePartial,
 ): { label: string; done: boolean; mark?: string; note?: string } {
-  if (done || progress === undefined) return { label, done };
+  if (done) return { label, done };
+  const doneSteps = partial?.done ?? progress?.completed;
+  const stopped = partial?.stopped ?? progress?.stoppedAt;
+  if (doneSteps === undefined) return { label, done };
   return {
     label,
     done: false,
     mark: MARK_NOW,
     note:
-      progress.stoppedAt === undefined
-        ? `${progress.completed.length} 步完成`
-        : `${progress.completed.length} 步完成 · 停在 ${progress.stoppedAt}`,
+      stopped === undefined
+        ? `${doneSteps.length} 步完成`
+        : `${doneSteps.length} 步完成 · 停在 ${stopped}`,
   };
 }
 
@@ -250,7 +260,12 @@ async function entryProgress(
     },
     ...(novel ? gateRows : []),
     {
-      ...makeRow(`make-${source}`, makeSource, sourceProgress),
+      ...makeRow(
+        `make-${source}`,
+        makeSource,
+        sourceProgress,
+        readMakePartial(entry, source),
+      ),
       ...(await stamp(root, ["make", "render", "audio-mix"])),
     },
     {
@@ -259,7 +274,12 @@ async function entryProgress(
       ...(await stamp(localized, ["translate"])),
     },
     {
-      ...makeRow(`make-${target}`, makeTarget, targetProgress),
+      ...makeRow(
+        `make-${target}`,
+        makeTarget,
+        targetProgress,
+        readMakePartial(entry, target),
+      ),
       ...(await stamp(localized, ["make", "render", "audio-mix"])),
     },
     {

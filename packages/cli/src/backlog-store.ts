@@ -356,6 +356,64 @@ export function recordQuality(
   return true;
 }
 
+/** How far the last make got, stamped on the entry.
+ *
+ *  The per-step journal is local to one machine; the STORE is what
+ *  syncs to Cloudflare, so it is what another operator sees. A make
+ *  that crashed after the images were generated left no receipt at all
+ *  (the whole-make receipt only lands on success), so the second
+ *  machine read "not made" for a film whose scenes were already paid
+ *  for. This carries the partial state: the steps that completed and
+ *  the one that stopped the run.
+ *
+ *  It is a CURRENT-state field, not a write-once receipt — a re-run
+ *  replaces it. */
+export interface MakePartial {
+  /** The steps that completed, in pipeline order. */
+  done: string[];
+  /** The step the run stopped in — the first that failed. */
+  stopped?: string;
+  /** When the run started. */
+  at?: string;
+}
+
+/** Stamp (or replace) the partial make state on an entry. */
+export function recordMakePartial(
+  repoRoot: string,
+  project: string,
+  lane: string,
+  partial: MakePartial,
+  now = new Date().toISOString(),
+): boolean {
+  const store = loadBacklogStore(repoRoot);
+  const entry = store.ideas.find(
+    (candidate) => candidate.project === project || candidate.id === project,
+  );
+  if (entry === undefined) return false;
+  entry.progress ??= {};
+  entry.progress[`make-${lane}.partial`] = JSON.stringify({
+    ...partial,
+    at: partial.at ?? now,
+  });
+  saveBacklogStore(repoRoot, store);
+  return true;
+}
+
+/** The partial make state stamped on an entry, if any. */
+export function readMakePartial(
+  entry: BacklogEntry,
+  lane: string,
+): MakePartial | undefined {
+  const raw = entry.progress?.[`make-${lane}.partial`];
+  if (typeof raw !== "string") return undefined;
+  try {
+    const parsed = JSON.parse(raw) as MakePartial;
+    return Array.isArray(parsed.done) ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** The open entry with the highest judge score — the pick the
  *  auto-producer makes straight from the store, without asking the panel
  *  again (an entry with a score is never re-judged). */

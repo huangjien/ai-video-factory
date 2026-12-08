@@ -16,10 +16,12 @@ import { findRepoRoot } from "./learn-command.js";
 import {
   loadBacklogStore,
   novelGatesPending,
+  recordMakePartial,
   recordProgress,
   recordQuality,
   type BacklogEntry,
 } from "./backlog-store.js";
+import { makeProgress } from "@video/make";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import {
   MARK_FAIL,
@@ -55,6 +57,25 @@ export interface MakeOptions {
   /** Continue where the last run stopped — the journal proves which
    *  steps already finished, so they are not redone. */
   resume?: boolean;
+}
+
+/** Stamp the partial make state from the per-step journal — the steps
+ *  that completed and the one that stopped the run. */
+async function stampPartialMake(
+  repoRoot: string,
+  slug: string,
+  lane: string,
+  projectRoot: string,
+): Promise<boolean> {
+  const progress = await makeProgress(projectRoot);
+  if (progress === undefined) return false;
+  return recordMakePartial(repoRoot, slug, lane, {
+    done: progress.completed,
+    ...(progress.stoppedAt === undefined
+      ? {}
+      : { stopped: progress.stoppedAt }),
+    ...(progress.at === undefined ? {} : { at: progress.at }),
+  });
 }
 
 export async function runMakeCli(opts: MakeOptions): Promise<number> {
@@ -157,6 +178,21 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     for (const o of s.outputs ?? []) console.log(`      ${o}`);
   }
   const failed = report.steps.filter((s) => s.status === "fail");
+  // The PARTIAL state goes into the store whether the run succeeded or
+  // failed — that is the whole point of it: a crashed make is exactly
+  // the case that needs to be remembered. The coarse whole-make
+  // receipt below still only lands on success.
+  if (opts.dryRun !== true) {
+    const partialStamped = await stampPartialMake(
+      findRepoRoot(opts.cwd ?? process.cwd()),
+      path.basename(resolvedProject.root),
+      opts.lang === "en-US" ? "en" : "zh",
+      projectRoot,
+    );
+    if (partialStamped) {
+      syncBacklogQuietly(findRepoRoot(opts.cwd ?? process.cwd()));
+    }
+  }
   if (failed.length > 0) {
     console.error(
       `\n${command}: ${failed.length} step(s) failed — fix and re-run \`video ${command} ${opts.project}\``,
@@ -199,9 +235,8 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
         ? "split"
         : "single";
     const slug = path.basename(resolvedProject.root);
-    const stamped = recordProgress(repoRoot, slug, [
-      `make-${opts.lang === "en-US" ? "en" : "zh"}`,
-    ]);
+    const lane = opts.lang === "en-US" ? "en" : "zh";
+    const stamped = recordProgress(repoRoot, slug, [`make-${lane}`]);
     const qualityStamped = recordQuality(repoRoot, slug, { sfx, voice });
     if (stamped || qualityStamped) syncBacklogQuietly(repoRoot);
   }

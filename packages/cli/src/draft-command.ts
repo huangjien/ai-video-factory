@@ -3,6 +3,7 @@ import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { execSync } from "node:child_process";
 import path from "node:path";
 import { existsSync } from "node:fs";
+import { initState, writeProjectState } from "@video/workflow";
 import {
   GLMProvider,
   MiniMaxProvider,
@@ -1059,6 +1060,14 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
 
   const articlePath = path.join(projectRoot, "article.md");
   await mkdir(path.dirname(articlePath), { recursive: true });
+  // Every flow leaves a state.yaml (2026-12-08): the draft creates the
+  // project itself, so it used to be the ONE flow that produced a tree
+  // the state machine had never seen — `video status` fell back to the
+  // derived view and `video final` failed in silence. The state is the
+  // project's own; writing it here makes the two paths agree.
+  if (!existsSync(path.join(projectRoot, "state.yaml"))) {
+    await writeProjectState(projectRoot, initState(path.basename(projectRoot)));
+  }
   // v0.10: read the outgoing article first so durable config a human set by
   // hand (notably `setting:`) survives this re-draft.
   let previousArticle: string | null = null;

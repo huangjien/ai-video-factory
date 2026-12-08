@@ -44,11 +44,33 @@ export function slugifyProjectName(s: string): string {
   );
 }
 
-function isProjectRoot(dir: string): boolean {
+/** Is this directory a project the CLI can speak about?
+ *
+ *  Three shapes the pipeline creates (a storyboard, a state file, an
+ *  article), plus the shape a FINISHED film has: a directory with a
+ *  rendered movie and nothing else. Two trees in this repo — `the-memento`,
+ *  `october-and-june-en` — were produced by a Python pipeline, so they
+ *  have no storyboard and no state.yaml, and the CLI could not resolve
+ *  them at all: `video status` said "no project matching", while the
+ *  films were sitting right there, published and uploaded. A finished
+ *  film is a project, whoever rendered it. */
+export function isProjectRoot(dir: string): boolean {
   return (
     existsSync(path.join(dir, "storyboard", "storyboard.yaml")) ||
-    existsSync(path.join(dir, "state.yaml"))
+    existsSync(path.join(dir, "state.yaml")) ||
+    existsSync(path.join(dir, "article.md")) ||
+    hasRenderedFilm(dir)
   );
+}
+
+/** A rendered movie in output/ — the artifact every pipeline leaves. */
+export function hasRenderedFilm(dir: string): boolean {
+  const output = path.join(dir, "output");
+  try {
+    return readdirSync(output).some((name) => name.endsWith(".mp4"));
+  } catch {
+    return false;
+  }
 }
 
 /** Normalize for fuzzy comparison: lowercase, collapse any non-

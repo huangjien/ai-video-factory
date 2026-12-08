@@ -134,6 +134,65 @@ describe("runMakeCli — an unreadable backlog store fails closed (2026-12-08)",
   });
 });
 
+describe("runMakeCli — the partial receipt (2026-12-08)", () => {
+  let partialRoot: string;
+
+  beforeAll(async () => {
+    partialRoot = await mkdtemp(path.join(tmpdir(), "vf-make-partial-"));
+    const proj = path.join(partialRoot, "projects", "partial-demo");
+    await mkdir(path.join(proj, "storyboard"), { recursive: true });
+    await writeProjectState(proj, initState("partial-demo"));
+    await writeFile(path.join(proj, "article.md"), ARTICLE, "utf8");
+    await writeFile(
+      path.join(proj, "audio-config.yaml"),
+      "voice: zh-CN-YunjianNeural\nbgm: calm\n",
+      "utf8",
+    );
+    await writeFile(
+      path.join(partialRoot, "backlog.yaml"),
+      `schema: backlog/1
+ideas:
+  - id: 2026-12-08-partial-demo
+    topic: 半途而废的片
+    status: drafted
+    source: manual
+    created: "2026-12-08"
+    project: partial-demo
+`,
+      "utf8",
+    );
+  });
+
+  afterAll(async () => {
+    await rm(partialRoot, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it("stamps how far the run got, even when the run failed", async () => {
+    // The render fails (no project state for the renderer), so the
+    // whole-make receipt never lands — but the PARTIAL state does: it is
+    // what another machine needs to see.
+    const code = await runMakeCli({
+      project: "partial-demo",
+      cwd: partialRoot,
+      fake: true,
+    });
+    expect(code).toBe(1);
+    const store = parseYaml(
+      readFileSync(path.join(partialRoot, "backlog.yaml"), "utf8"),
+    ) as { ideas: { progress?: Record<string, string> }[] };
+    const partial = store.ideas[0]?.progress?.["make-zh.partial"];
+    expect(partial).toBeTypeOf("string");
+    const parsed = JSON.parse(partial ?? "{}") as {
+      done: string[];
+      stopped?: string;
+    };
+    expect(parsed.done.length).toBeGreaterThan(3);
+    expect(parsed.stopped).toBe("render-preview");
+    // The coarse whole-make receipt stays absent — the make did not finish.
+    expect(store.ideas[0]?.progress?.["make-zh"]).toBeUndefined();
+  });
+});
+
 describe("runMakeCli — novel adaptation gates (2026-12-07)", () => {
   let novelRoot: string;
   const ENTRY = (progress: string) =>

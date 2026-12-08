@@ -98,7 +98,18 @@ export async function runFinal(
   }
   const root = projectResolved.root;
   const state = await readProjectState(root);
-  if (!state) return 1;
+  if (!state) {
+    // A project with no state.yaml cannot be rendered by the state
+    // machine — and the old code said NOTHING, so the operator saw
+    // "exit 1" with no reason.
+    console.error(
+      `final: ${path.basename(root)} has no state.yaml — the workflow state machine does not know this project`,
+    );
+    console.error(
+      `  fix: run \`video draft <topic>\` (it writes the state) or \`video new <topic>\` to scaffold it`,
+    );
+    return 1;
+  }
   if (state.current_stage !== "review" || state.status !== "APPROVED") {
     console.error(
       `final: requires review checkpoint APPROVED (current: ${state.current_stage} ${state.status})`,

@@ -1569,7 +1569,7 @@ ideas:
     judged_at: 2026-12-06 11:43:55.198000+00:00
 - id: 2026-11-19-史料还是想象-历史人物形象是怎么被-画-出来的
   topic: 史料还是想象：历史人物形象是怎么被'画'出来的
-  status: drafted
+  status: drafting
   source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
   created: 2026-11-19
   note: '教会观众做来源批判：我们看到的''李世民''里多少是史料，多少是画家的发明 — 区分文献可考的身份锚点与美术推断，并为每处艺术加工标注来源 — ⚠ possible overlap: carlo-and-pizza
@@ -1585,7 +1585,6 @@ ideas:
     judged_at: 2026-12-06 11:43:55.198000+00:00
   drafting_at: 2026-12-08 01:00:06.243000+00:00
   project: 史料还是想象-历史人物形象是怎么被-画-出来的
-  drafted_at: 2026-12-08 01:02:31.663000+00:00
   progress: {}
   quality:
     sfx: mock

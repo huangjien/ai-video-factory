@@ -130,7 +130,9 @@ export async function runDraftFromBacklog(
   const store = loadBacklogStore(repoRoot);
   const stamped = store.ideas.find((e) => e.id === entry.id)!;
   if (stamped.status === "proposed") stamped.status = "idea";
-  assertTransition(stamped, "drafting");
+  // A re-run of a mid-draft entry resumes it: drafting → drafting is not a
+  // transition, it is the same state — only assert the edge when moving.
+  if (stamped.status !== "drafting") assertTransition(stamped, "drafting");
   stamped.status = "drafting";
   stamped.drafting_at = new Date().toISOString();
   saveBacklogStore(repoRoot, store);

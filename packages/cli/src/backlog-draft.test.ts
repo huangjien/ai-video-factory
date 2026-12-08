@@ -125,6 +125,23 @@ describe("draftingContext — the drafter's context", () => {
   });
 });
 
+describe("runDraftFromBacklog — resume of a mid-draft entry", () => {
+  // 2026-12-08: re-running a drafting entry crashed on its own stamp —
+  // drafting → drafting is the same state, not a transition edge.
+  it("resumes a drafting entry instead of throwing on the drafting stamp", async () => {
+    seed({ status: "drafting", drafting_at: "2026-12-08T01:00:00.000Z" });
+    runDraft.mockResolvedValue(0);
+    const code = await runDraftFromBacklog({
+      id: "2026-11-18-停火线",
+      draft: DRAFT(),
+    });
+    expect(code).toBe(0);
+    // The resume ran the draft to completion: the entry lands on drafted.
+    const store = loadBacklogStore(repoRoot);
+    expect(store.ideas[0]!.status).toBe("drafted");
+  });
+});
+
 describe("runDraftFromBacklog — duration", () => {
   it("drafts to the entry's duration; a --duration on the command line still wins", async () => {
     seed({ duration: 440 });

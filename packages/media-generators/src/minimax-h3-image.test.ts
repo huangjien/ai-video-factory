@@ -50,6 +50,7 @@ describe("MiniMaxH3ImageProvider — /v1/images/generations + /v1/images/edits",
   let lastBody: string | undefined;
   let statusToSend = 200;
   let responseBody: unknown = B64_RESPONSE;
+  let responseQueue: unknown[] = [];
   let attempts = 0;
 
   beforeAll(async () => {
@@ -63,7 +64,7 @@ describe("MiniMaxH3ImageProvider — /v1/images/generations + /v1/images/edits",
         lastBody = Buffer.concat(chunks).toString("utf8");
         res.statusCode = statusToSend;
         res.setHeader("Content-Type", "application/json");
-        res.end(JSON.stringify(responseBody));
+        res.end(JSON.stringify(responseQueue.shift() ?? responseBody));
       });
     });
     baseUrl = await listen(server);
@@ -191,6 +192,47 @@ describe("MiniMaxH3ImageProvider — /v1/images/generations + /v1/images/edits",
       .generate({ prompt: "x", width: 1280, height: 720 })
       .catch((e) => e);
     expect(String(err)).toContain("rejected");
+    responseBody = B64_RESPONSE;
+  });
+
+  it("sleeps out envelope 1002 (RPM) and re-sends within one retry budget", async () => {
+    process.env["MINIMAX_API_KEY"] = "test-key";
+    const rateLimited = {
+      error: null,
+      base_resp: { status_code: 1002, status_msg: "rate limit exceeded(RPM)" },
+    };
+    responseQueue = [rateLimited, rateLimited, B64_RESPONSE];
+    const before = attempts;
+    const p = new MiniMaxH3ImageProvider({
+      apiHost: baseUrl,
+      retrySleeps: [1, 1, 1],
+      rateLimitSleeps: [1, 1, 1],
+    });
+    const result = await p.generate({
+      prompt: "x",
+      width: 1280,
+      height: 720,
+    });
+    expect(result.contentType).toBe("image/jpeg");
+    // Two 1002 waits, then the image — three requests total.
+    expect(attempts - before).toBe(3);
+    expect(responseQueue).toHaveLength(0);
+  });
+
+  it("surfaces envelope 1002 verbatim once the rate-limit budget is exhausted", async () => {
+    process.env["MINIMAX_API_KEY"] = "test-key";
+    responseBody = {
+      error: null,
+      base_resp: { status_code: 1002, status_msg: "rate limit exceeded(RPM)" },
+    };
+    const p = new MiniMaxH3ImageProvider({
+      apiHost: baseUrl,
+      retrySleeps: [1, 1, 1],
+      rateLimitSleeps: [1, 1],
+    });
+    await expect(
+      p.generate({ prompt: "x", width: 1280, height: 720 }),
+    ).rejects.toThrow(/envelope error 1002.*rate limit/i);
     responseBody = B64_RESPONSE;
   });
 

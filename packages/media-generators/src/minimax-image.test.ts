@@ -33,6 +33,7 @@ describe("MiniMaxImageProvider (v0.3 phase 1) — platform.minimax.io docs", () 
     metadata: { success_count: 1, failed_count: 0 },
     base_resp: { status_code: 0, status_msg: "success" },
   };
+  let responseQueue: unknown[] = [];
 
   beforeAll(async () => {
     server = createServer((req: IncomingMessage, res: ServerResponse) => {
@@ -43,7 +44,7 @@ describe("MiniMaxImageProvider (v0.3 phase 1) — platform.minimax.io docs", () 
         lastBody = Buffer.concat(chunks).toString("utf8");
         res.statusCode = statusToSend;
         res.setHeader("Content-Type", "application/json");
-        res.end(JSON.stringify(responseBody));
+        res.end(JSON.stringify(responseQueue.shift() ?? responseBody));
       });
     });
     baseUrl = await listen(server);
@@ -176,6 +177,53 @@ describe("MiniMaxImageProvider (v0.3 phase 1) — platform.minimax.io docs", () 
     await expect(
       p.generate({ prompt: "x", width: 1280, height: 720 }),
     ).rejects.toThrow(/2056.*usage limit/i);
+    responseBody = {
+      id: "x",
+      data: { image_base64: [TINY_JPEG_B64] },
+      metadata: { success_count: 1, failed_count: 0 },
+      base_resp: { status_code: 0, status_msg: "success" },
+    };
+  });
+
+  it("sleeps out envelope 1002 (RPM) and re-sends within one retry budget", async () => {
+    process.env["MINIMAX_API_KEY"] = "test-key";
+    const rateLimited = {
+      base_resp: { status_code: 1002, status_msg: "rate limit exceeded(RPM)" },
+    };
+    responseQueue = [
+      rateLimited,
+      rateLimited,
+      {
+        id: "x",
+        data: { image_base64: [TINY_JPEG_B64] },
+        metadata: { success_count: 1, failed_count: 0 },
+        base_resp: { status_code: 0, status_msg: "success" },
+      },
+    ];
+    const p = new MiniMaxImageProvider({
+      apiHost: baseUrl,
+      retrySleeps: [1, 1, 1],
+      rateLimitSleeps: [1, 1, 1],
+    });
+    const result = await p.generate({ prompt: "x", width: 1280, height: 720 });
+    expect(result.contentType).toBe("image/jpeg");
+    // Three queued responses consumed: two 1002 waits, then the image.
+    expect(responseQueue).toHaveLength(0);
+  });
+
+  it("surfaces envelope 1002 verbatim once the rate-limit budget is exhausted", async () => {
+    process.env["MINIMAX_API_KEY"] = "test-key";
+    responseBody = {
+      base_resp: { status_code: 1002, status_msg: "rate limit exceeded(RPM)" },
+    };
+    const p = new MiniMaxImageProvider({
+      apiHost: baseUrl,
+      retrySleeps: [1, 1, 1],
+      rateLimitSleeps: [1, 1],
+    });
+    await expect(
+      p.generate({ prompt: "x", width: 1280, height: 720 }),
+    ).rejects.toThrow(/envelope error 1002.*rate limit/i);
     responseBody = {
       id: "x",
       data: { image_base64: [TINY_JPEG_B64] },

@@ -1,4 +1,4 @@
-import { defaultModel, withRetry } from "@video/llm";
+import { defaultModel, sleep, withRetry } from "@video/llm";
 import {
   ImageGenerationError,
   type ImageProvider,
@@ -11,6 +11,14 @@ export interface MiniMaxImageProviderOptions {
   defaultModel?: string | undefined;
   /** Override the default retry sleeps (default: [1000, 2000, 4000]). Tests use [1,1,1]. */
   retrySleeps?: number[] | undefined;
+  /**
+   * Backoff waits for envelope code 1002 (rate limit / RPM). The code
+   * rides inside an HTTP 200 via `base_resp`, where the withRetry
+   * classifier never sees it — the provider waits these out and re-sends
+   * the same request within one retry attempt instead of failing the
+   * scene. A rolling per-minute window clears in seconds; three 20 s
+   * waits cover it. Tests use [1,1,1]. */
+  rateLimitSleeps?: number[] | undefined;
   /**
    * Hard ceiling on a single in-flight HTTP request to the image
    * endpoint. The remote API has its own timeout semantics that
@@ -34,6 +42,16 @@ export interface MiniMaxImageProviderOptions {
 }
 
 const DEFAULT_REQUEST_TIMEOUT_MS = 120_000;
+
+/** HTTP-200 envelope shape per the platform.minimax.io image-generation
+ *  docs: quota/auth/rate-limit failures come back as `base_resp`
+ *  (1004 auth, 2038 verification, 2056 quota, 1002 rate limit) with a
+ *  200 status, so they are invisible to HTTP-level retry classifiers. */
+type MiniMaxImageResponse = {
+  data?: { image_base64?: string[] } | null;
+  metadata?: { success_count?: number; failed_count?: number };
+  base_resp?: { status_code?: number; status_msg?: string };
+};
 
 /** `prompt` is documented as max 1500 characters
  *  (platform.minimax.io/docs/api-reference/image-generation-t2i, read
@@ -84,6 +102,7 @@ export class MiniMaxImageProvider implements ImageProvider {
   private readonly apiHost: string;
   private readonly defaultModel: string;
   private readonly retrySleeps: number[];
+  private readonly rateLimitSleeps: number[];
   private readonly requestTimeoutMs: number;
   private readonly promptOptimizer: boolean;
 
@@ -94,6 +113,7 @@ export class MiniMaxImageProvider implements ImageProvider {
       "https://api.minimax.io";
     this.defaultModel = opts.defaultModel ?? defaultModel("image", "minimax");
     this.retrySleeps = opts.retrySleeps ?? [1000, 2000, 4000];
+    this.rateLimitSleeps = opts.rateLimitSleeps ?? [20000, 20000, 20000];
     this.requestTimeoutMs = opts.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;
     this.promptOptimizer = opts.promptOptimizer ?? false;
   }
@@ -123,82 +143,88 @@ export class MiniMaxImageProvider implements ImageProvider {
       );
     }
     const reference = references[0];
-    const data = await withRetry(
-      async () => {
-        // The remote API times out at the network's whim, and `fetch`
-        // does not honour any default — the documented observed behavior
-        // is a TCP-level hang that stalls the whole pipeline until a
-        // parent process kills it. Race a deadline against the fetch
-        // and abort the request if the API hasn't answered by then.
-        const controller = new AbortController();
-        const timer = setTimeout(
-          () => controller.abort(),
-          this.requestTimeoutMs,
-        );
-        let res: Response;
-        try {
-          res = await fetch(`${this.apiHost}/v1/image_generation`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${key}`,
-            },
-            body: JSON.stringify({
-              model: this.defaultModel,
-              prompt: req.prompt,
-              aspect_ratio: closestAspectRatio(req.width, req.height),
-              response_format: "base64",
-              n: 1,
-              // Sent explicitly rather than omitted. The API default is
-              // false today, but a brief this carefully composed must not
-              // be silently rewritten because a server default moved.
-              prompt_optimizer: this.promptOptimizer,
-              ...(reference === undefined
-                ? {}
-                : {
-                    subject_reference: [
-                      {
-                        type: "character",
-                        image_file: `data:${reference.contentType};base64,${reference.base64}`,
-                      },
-                    ],
-                  }),
-            }),
-            signal: controller.signal,
-          });
-        } catch (err) {
-          if ((err as { name?: string }).name === "AbortError") {
-            const e = new ImageGenerationError(
-              `MiniMax image request timed out after ${this.requestTimeoutMs}ms`,
-              this.name,
-            );
-            (e as ImageGenerationError & { timeoutMs: number }).timeoutMs =
-              this.requestTimeoutMs;
-            throw e;
-          }
-          throw err;
-        } finally {
-          clearTimeout(timer);
-        }
-        const text = await res.text();
-        if (!res.ok) {
-          const excerpt = text.slice(0, 200);
-          const err = new ImageGenerationError(
-            `MiniMax image API ${res.status}: ${excerpt.slice(0, 80)}`,
+    const callApi = async (): Promise<MiniMaxImageResponse> => {
+      // The remote API times out at the network's whim, and `fetch`
+      // does not honour any default — the documented observed behavior
+      // is a TCP-level hang that stalls the whole pipeline until a
+      // parent process kills it. Race a deadline against the fetch
+      // and abort the request if the API hasn't answered by then.
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), this.requestTimeoutMs);
+      let res: Response;
+      try {
+        res = await fetch(`${this.apiHost}/v1/image_generation`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${key}`,
+          },
+          body: JSON.stringify({
+            model: this.defaultModel,
+            prompt: req.prompt,
+            aspect_ratio: closestAspectRatio(req.width, req.height),
+            response_format: "base64",
+            n: 1,
+            // Sent explicitly rather than omitted. The API default is
+            // false today, but a brief this carefully composed must not
+            // be silently rewritten because a server default moved.
+            prompt_optimizer: this.promptOptimizer,
+            ...(reference === undefined
+              ? {}
+              : {
+                  subject_reference: [
+                    {
+                      type: "character",
+                      image_file: `data:${reference.contentType};base64,${reference.base64}`,
+                    },
+                  ],
+                }),
+          }),
+          signal: controller.signal,
+        });
+      } catch (err) {
+        if ((err as { name?: string }).name === "AbortError") {
+          const e = new ImageGenerationError(
+            `MiniMax image request timed out after ${this.requestTimeoutMs}ms`,
             this.name,
           );
-          (err as ImageGenerationError & { status: number }).status =
-            res.status;
-          (
-            err as ImageGenerationError & { body_excerpt: string }
-          ).body_excerpt = excerpt;
-          throw err;
+          (e as ImageGenerationError & { timeoutMs: number }).timeoutMs =
+            this.requestTimeoutMs;
+          throw e;
         }
-        return JSON.parse(text) as {
-          data?: { image_base64?: string[] } | null;
-          metadata?: { success_count?: number; failed_count?: number };
-          base_resp?: { status_code?: number; status_msg?: string };
-        };
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+      const text = await res.text();
+      if (!res.ok) {
+        const excerpt = text.slice(0, 200);
+        const err = new ImageGenerationError(
+          `MiniMax image API ${res.status}: ${excerpt.slice(0, 80)}`,
+          this.name,
+        );
+        (err as ImageGenerationError & { status: number }).status = res.status;
+        (err as ImageGenerationError & { body_excerpt: string }).body_excerpt =
+          excerpt;
+        throw err;
+      }
+      return JSON.parse(text) as MiniMaxImageResponse;
+    };
+    const data = await withRetry(
+      async () => {
+        let parsed = await callApi();
+        // Envelope 1002 (rate limit / RPM) rides inside an HTTP 200, so
+        // the retry classifier below never sees it. It is a rolling
+        // per-minute window: sleep it out and re-send the same request
+        // here rather than failing the scene (observed nightly when the
+        // 8-wide scene pool bursts the cap).
+        for (let i = 0; (parsed.base_resp?.status_code ?? 0) === 1002; i += 1) {
+          const ms = this.rateLimitSleeps[i];
+          if (ms === undefined) break;
+          await sleep(ms);
+          parsed = await callApi();
+        }
+        return parsed;
       },
       {
         // Timeout is the client's cap on a hung connection. The server

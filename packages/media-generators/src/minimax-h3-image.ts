@@ -1,4 +1,4 @@
-import { defaultModel, withRetry } from "@video/llm";
+import { defaultModel, sleep, withRetry } from "@video/llm";
 import {
   ImageGenerationError,
   type ImageProvider,
@@ -37,6 +37,10 @@ export interface MiniMaxH3ImageProviderOptions {
    *  H3 at 4K generates noticeably slower than image-01. */
   requestTimeoutMs?: number | undefined;
   retrySleeps?: number[] | undefined;
+  /** Backoff waits for envelope code 1002 (rate limit / RPM) — same
+   *  semantics as `MiniMaxImageProviderOptions.rateLimitSleeps`.
+   *  Tests use [1,1,1]. */
+  rateLimitSleeps?: number[] | undefined;
 }
 
 /** H3 Image models. Both take identical parameters. */
@@ -141,6 +145,7 @@ export class MiniMaxH3ImageProvider implements ImageProvider {
   private readonly model: string;
   private readonly requestTimeoutMs: number;
   private readonly retrySleeps: number[];
+  private readonly rateLimitSleeps: number[];
 
   private readonly disablePromptEnhanced: boolean;
   private readonly constraintGuard: string[] | null;
@@ -155,6 +160,7 @@ export class MiniMaxH3ImageProvider implements ImageProvider {
     this.constraintGuard = opts.constraintGuard ?? null;
     this.requestTimeoutMs = opts.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;
     this.retrySleeps = opts.retrySleeps ?? [1000, 2000, 4000];
+    this.rateLimitSleeps = opts.rateLimitSleeps ?? [20000, 20000, 20000];
   }
 
   async generate(req: ImageRequest): Promise<ImageResult> {
@@ -254,7 +260,21 @@ export class MiniMaxH3ImageProvider implements ImageProvider {
       return JSON.parse(text) as H3ImagesResponse;
     };
 
-    let data = await withRetry(callOnce, {
+    // Envelope 1002 (rate limit / RPM) rides inside an HTTP 200, so the
+    // retry classifier never sees it — sleep the rolling window out and
+    // re-send within one retry attempt (same policy as image-01).
+    const callWithRateLimit = async (): Promise<H3ImagesResponse> => {
+      let parsed = await callOnce();
+      for (let i = 0; (parsed.base_resp?.status_code ?? 0) === 1002; i += 1) {
+        const ms = this.rateLimitSleeps[i];
+        if (ms === undefined) break;
+        await sleep(ms);
+        parsed = await callOnce();
+      }
+      return parsed;
+    };
+
+    let data = await withRetry(callWithRateLimit, {
       // Retry transient/network failures; never a 4xx (the client's own
       // bad request will not improve) and never a client-side timeout
       // (each attempt re-spends; a hung connection is reported instead).
@@ -282,7 +302,7 @@ export class MiniMaxH3ImageProvider implements ImageProvider {
           `  H3 prompt enhancement dropped ${dropped.length} constraint marker(s) (${dropped.join(", ").slice(0, 80)}) — regenerating with the verbatim brief`,
         );
         body["disable_prompt_enhanced"] = true;
-        data = await withRetry(callOnce, {
+        data = await withRetry(callWithRateLimit, {
           isRetriable: (err) =>
             !/MiniMax H3 image API (?:4\d\d|request timed out)/.test(
               String(err),

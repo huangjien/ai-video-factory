@@ -6,6 +6,15 @@ import type {
 } from "./provider.js";
 import { addTelemetry, emptyTelemetry } from "./provider.js";
 
+/** Wait `ms` milliseconds. Used between retry attempts and for
+ *  provider-side rate-limit windows (envelope 1002), which arrive
+ *  inside HTTP 200 where `withRetry`'s classifier cannot see them.
+ *  Inline executor form: the repo's TS lib target predates
+ *  `Promise.withResolvers` (same pattern as withRetry below). */
+export function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 /** Bounded retry policy per doc §62.1:
  * validation failures are NEVER retried; transient (network / 5xx / timeouts)
  * up to 3 attempts with backoff. The `isRetriable` predicate defaults to

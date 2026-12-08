@@ -2922,6 +2922,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1941CzkEgW
       yt-zh: https://youtu.be/qbAhL-H8Wgs
       yt-en: https://youtu.be/-mGtu94AcRk
+    progress:
+      closed: 2026-12-08T21:56:00.319Z
   - id: 2026-11-20-how-machines-detect-scene-cuts-and-why-y
     topic: How machines detect scene cuts (and why yours saw none)
     status: dropped
@@ -3202,6 +3204,20 @@ ideas:
     drafting_at: 2026-12-08 03:00:04.609000+00:00
     project: ai能不能先在暗处试错
     drafted_at: 2026-12-08 03:02:53.575000+00:00
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-08T21:43:26.307Z"}'
+      make-zh: 2026-12-08T21:49:00.767Z
+      translate-en: 2026-12-08T21:50:26.518Z
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-08T21:50:42.315Z"}'
+      make-en: 2026-12-08T21:57:56.863Z
+      publish-yt-zh: 2026-12-08T21:59:08.001Z
+      publish-yt-en: 2026-12-08T21:59:58.786Z
+      publish-zh: 2026-12-08T22:00:44.034Z
+      publish-en: 2026-12-08T22:00:44.034Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-08T21:57:56.899Z
   - id: 2026-11-30-欧-亨利-纪念品-the-memento-牧师锁在盒里的-理想爱人-是她自己踢下
     topic: 欧·亨利《纪念品》The Memento：牧师锁在盒里的"理想爱人"，是她自己踢下台的吊袜带
     status: drafted
@@ -3299,6 +3315,7 @@ ideas:
       make-zh: 2026-12-07 10:02:37.737000+00:00
       make-en: 2026-12-07 10:02:37.737000+00:00
       publish-zh: 2026-12-07 10:02:37.737000+00:00
+      closed: 2026-12-08T21:56:07.457Z
   - id: 2026-12-02-欧-亨利-仙人掌
     topic: 欧·亨利《仙人掌》The Cactus
     status: drafted

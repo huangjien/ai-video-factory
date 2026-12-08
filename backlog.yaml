@@ -3356,6 +3356,8 @@ ideas:
     drafting_at: 2026-12-07T10:10:41.487Z
     project: 欧-亨利-仙人掌-the-cactus
     drafted_at: 2026-12-07T10:18:40.902Z
+    defects:
+      - scene_60 帧内残留模型自绘纹理，待额度恢复后 --force --only scene-60 重出
   - id: 2026-12-02-欧-亨利-华而不实
     topic: 欧·亨利《华而不实》Lost on Dress Parade
     status: idea

@@ -887,6 +887,11 @@ ideas:
       make-en: 2026-12-07T10:00:36.705Z
       publish-zh: 2026-12-07T14:48:58.374Z
       publish-en: 2026-12-07T14:48:58.374Z
+      publish-yt-zh: 2026-12-08T19:35:19.356Z
+      publish-yt-en: 2026-12-08T19:35:19.356Z
+      vertical-zh: 2026-12-08T19:35:19.356Z
+      vertical-en: 2026-12-08T19:35:19.356Z
+      closed: 2026-12-08T19:35:19.356Z
   - id: 2026-11-19-为什么静止画面更能讲故事-why-stillness-tells-better-
     topic: 为什么静止画面更能讲故事 Why stillness tells better stories
     status: proposed
@@ -3227,6 +3232,11 @@ ideas:
       make-en: 2026-12-07T05:33:38.406Z
       publish-zh: 2026-12-07T05:34:35.661Z
       publish-en: 2026-12-07T05:42:55.270Z
+      publish-yt-zh: 2026-12-08T19:35:20.347Z
+      publish-yt-en: 2026-12-08T19:35:20.347Z
+      vertical-zh: 2026-12-08T19:35:20.347Z
+      vertical-en: 2026-12-08T19:35:20.347Z
+      closed: 2026-12-08T19:35:20.347Z
     links:
       bili-zh: https://www.bilibili.com/video/BV1AekDz3EmS
       bili-en: https://www.bilibili.com/video/BV1pqkDzuEy6
@@ -3511,6 +3521,14 @@ ideas:
     progress:
       make-zh: 2026-12-06T10:32:54.660Z
       make-en: 2026-12-06T11:18:37.096Z
+      translate-en: 2026-12-08T19:35:21.346Z
+      publish-zh: 2026-12-08T19:35:21.346Z
+      publish-yt-zh: 2026-12-08T19:35:21.346Z
+      publish-yt-en: 2026-12-08T19:35:21.346Z
+      publish-en: 2026-12-08T19:35:21.346Z
+      vertical-zh: 2026-12-08T19:35:21.346Z
+      vertical-en: 2026-12-08T19:35:21.346Z
+      closed: 2026-12-08T19:35:21.346Z
     links:
       yt-zh: https://youtu.be/bnQbl3pUxbI
       yt-en: https://youtu.be/D-EAZNpLMe4
@@ -3667,4 +3685,6 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1NfCNznEm3
       yt-zh: https://youtu.be/wmLKd-NdGqc
       yt-en: https://youtu.be/nCyblXtszwc
+    progress:
+      closed: 2026-12-08T19:35:22.363Z
 

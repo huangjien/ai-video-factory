@@ -13,6 +13,7 @@
     "assets:wiki": "node scripts/assets-wiki.mjs",
     "data:sync": "node scripts/assets-wiki.mjs",
     "data:restore": "node ../website/services/data-api/restore.mjs .",
+    "project:retire": "node scripts/retire-project.mjs",
     "build": "tsc -b",
     "lint": "eslint .",
     "format": "prettier --write .",

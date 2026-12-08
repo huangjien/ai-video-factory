@@ -33,7 +33,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["packages/*/src/**/*.test.{ts,tsx}"],
+    include: ["packages/*/src/**/*.test.{ts,tsx}", "scripts/*.test.mjs"],
     passWithNoTests: true,
     // v0.11.2: a 30-s per-test timeout catches hangs on slow CI runners
     // (a 2-core Linux box + chromium-pending processes can stall a fork

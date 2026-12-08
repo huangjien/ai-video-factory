@@ -32,7 +32,11 @@ import {
   type JudgeRank,
   type PanelCard,
 } from "./backlog-judge-cache.js";
-import { BACKLOG_HTML_FILENAME, writeBacklogHtml } from "./backlog-html.js";
+import {
+  BACKLOG_HTML_FILENAME,
+  regenerateBacklogPage,
+  writeBacklogHtml,
+} from "./backlog-html.js";
 import { evidenceExcerpt, runBacklogJudge } from "./backlog-score.js";
 import { findRepoRoot } from "./learn-command.js";
 
@@ -505,6 +509,7 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
     }
     if (cleared > 0) {
       saveBacklogStore(root, store);
+      regenerateBacklogPage(root);
       syncBacklogQuietly(root);
       console.log(`  cleared ${cleared} stored judge score(s) — re-judging`);
     }

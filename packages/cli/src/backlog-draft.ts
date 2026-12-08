@@ -213,6 +213,7 @@ export async function runDraftFromBacklog(
     done.status = previousStatus === "proposed" ? "proposed" : "idea";
     delete done.drafting_at;
     saveBacklogStore(repoRoot, finalize);
+    regenerateBacklogPage(repoRoot);
     console.error(
       code === 2
         ? `  draft not started (questions pending) — ${entry.id} back to ${done.status}`

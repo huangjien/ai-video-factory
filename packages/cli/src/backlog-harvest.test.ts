@@ -151,6 +151,21 @@ describe("runBacklogHarvest — happy path", () => {
     expect(chatMock).toHaveBeenCalledTimes(1);
   });
 
+  it("regenerates the backlog page when it adds entries", async () => {
+    const root = mkFixture();
+    chatMock.mockResolvedValue({
+      content: reply([
+        { topic: "为什么停火线能冻结几十年", why: "机制反直觉" },
+      ]),
+    });
+    captureConsole();
+    expect(existsSync(path.join(root, "backlog.html"))).toBe(false);
+    await runBacklogHarvest({ cwd: root });
+    const page = path.join(root, "backlog.html");
+    expect(existsSync(page)).toBe(true);
+    expect(readFileSync(page, "utf8")).toContain("为什么停火线能冻结几十年");
+  });
+
   it("reads a note that carries prose instead of dropping the candidate", async () => {
     const root = mkFixture();
     chatMock.mockResolvedValue({

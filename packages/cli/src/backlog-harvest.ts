@@ -20,6 +20,7 @@ import {
 import { extractFencedYaml } from "@video/llm";
 import type { ChatMessage, Provider } from "@video/llm";
 import { formatRunId, writeRun } from "@video/workflow";
+import { regenerateBacklogPage } from "./backlog-html.js";
 import { findRepoRoot } from "./learn-command.js";
 import { backlogToday } from "./backlog-command.js";
 import {
@@ -689,6 +690,8 @@ export async function runBacklogHarvest(
 
   if (added.length > 0) {
     saveBacklogStore(repoRoot, store);
+    // New ideas entered the pool — the page mirrors the pool.
+    regenerateBacklogPage(repoRoot);
   }
   // Every SOURCE failed — no doc and no demand lane gave anything.
   const sources = docs.length + demandTargets.length;

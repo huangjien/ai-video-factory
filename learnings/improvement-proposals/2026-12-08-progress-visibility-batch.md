@@ -118,12 +118,19 @@ The page was regenerated only by `video backlog html`, the judge panel
 and the score command, so every add/approve/drop/record/reset — and the
 nightly auto-producer — left it showing the old pool.
 
-**Applied** (`8d9ee0f`): the page is derived from the store, so it now
-follows it. Six mutation sites rewrite it; the regeneration is
+**Applied** (`8d9ee0f` + `0a4c0f1`): the page is derived from the
+store, so it now follows it. Nine mutation sites rewrite it — add,
+approve, drop, reset, record, the draft's drafting/drafted stamps, the
+draft's revert, the harvest's additions, the judge panel's score
+clear, and the nightly auto-producer's approval; the regeneration is
 best-effort, because the store is the source of truth and a page
-failure must not fail the mutation.
+failure must not fail the mutation. The last three sites were found by
+re-reading the audit item against the code on 2026-12-08: the first
+pass covered only the six obvious ones, and the harvest, the revert
+and the score-clear still left the page stale.
 `packages/cli/src/backlog-html.ts`, `backlog-command.ts`,
-`backlog-draft.ts`, `backlog-auto.ts`.
+`backlog-draft.ts`, `backlog-auto.ts`, `backlog-harvest.ts`,
+`backlog-judge-panel.ts`.
 
 ## P9 — A crashed make still read as "not made"
 

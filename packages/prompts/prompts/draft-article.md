@@ -548,6 +548,15 @@ When a claim is uncertain, disputed, or dependent on interpretation, phrase it a
 
 14. STORYTELLING
 
+The audience line describes who WATCHES — it is a register hint, never a
+license to bend the subject toward that audience's profession. A film on
+Chinese painting history written for developers still talks about
+painting, brushwork and historical evidence; it does not turn the artwork
+into a user interface, an annotation tool or a software-layout analogy.
+Borrow at most one bridging sentence when a genuine structural analogy
+exists, and only when it serves the subject. Never address "对开发者来说 /
+as a developer" in narration or visuals for a non-technical subject.
+
 For a video adaptation of a novel or short story with source text, follow the
 original narrative voice, character dialogue, point of view, and order of
 revelations. Keep distinctive source sentences where possible. In another

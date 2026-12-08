@@ -1181,6 +1181,14 @@ ideas:
     drafting_at: 2026-12-08T01:00:06.243Z
     project: 史料还是想象-历史人物形象是怎么被-画-出来的
     drafted_at: 2026-12-08T01:02:31.663Z
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-08T20:19:27.140Z"}'
+      make-zh: 2026-12-08T20:26:10.007Z
+      translate-en: 2026-12-08T20:28:29.937Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-08T20:26:33.656Z
   - id: 2026-11-19-为什么ai画的地图上不能有地名
     topic: 为什么AI画的地图上不能有地名
     status: drafted

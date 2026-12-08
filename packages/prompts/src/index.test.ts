@@ -66,6 +66,17 @@ describe("image brief expander", () => {
   // pass nor fail the assertion.
   const flat = loadPrompt("draft-image-prompt").replace(/\s+/g, " ");
 
+  it("tells the drafter the audience is a register hint, not a topic bend", () => {
+    // 2026-12-08: the overnight auto draft wrote an art-history film as a
+    // developer annotation-tool walkthrough because the audience default is
+    // "developers". Pin the guard line so it cannot silently disappear.
+    const article = loadPrompt("draft-article").replace(/\s+/g, " ");
+    expect(article).toContain(
+      "never a license to bend the subject toward that audience's profession",
+    );
+    expect(article).toContain("Never address");
+  });
+
   it("declares the six labelled lines in a fixed order", () => {
     const labels = [
       "1. Subject:",

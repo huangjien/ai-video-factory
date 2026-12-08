@@ -25,6 +25,7 @@ import {
 } from "@video/llm";
 import { MiniMaxWebSearch, ResearchError, callResearch } from "@video/research";
 import { runDraftDecisionShadow } from "@video/draft";
+import { audienceForLane, laneOf } from "./channel-analytics-analysis.js";
 import { decisionLogPath, resolveDecisionMode } from "@video/llm";
 import {
   applyRevisionToMarkdown,
@@ -776,7 +777,11 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
   }
   const language = opts.lang ?? "zh-CN";
   const duration = opts.duration ?? 360;
-  const audience = opts.audience ?? "developers";
+  // No explicit --audience: name the audience the topic's catalogue lane
+  // already watches (audienceForLane(laneOf(topic))). The old blanket
+  // "developers" default bent non-technical subjects toward software
+  // framing (2026-12-08 史料还是想象 regression).
+  const audience = opts.audience ?? audienceForLane(laneOf(topic)) ?? "developers";
 
   let webContext: { url: string; title: string; snippet: string }[] | undefined;
   // The seed mode skips the topic search: the article already exists,

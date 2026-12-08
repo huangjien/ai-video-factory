@@ -13,6 +13,7 @@ import type { FetchImpl } from "@video/youtube";
 import {
   ageDays,
   analyze,
+  audienceForLane,
   bucketOf,
   coreEngagement,
   coreRate,
@@ -116,6 +117,31 @@ describe("laneOf — the subject a title belongs to", () => {
     ["Don t Raise a Red Flag", "其他"],
   ] as const)("%s → %s", (title, lane) => {
     expect(laneOf(title)).toBe(lane);
+  });
+});
+
+describe("audienceForLane — the drafter's default audience follows the lane", () => {
+  // 2026-12-08: draft-command now resolves its implicit audience through
+  // audienceForLane(laneOf(topic)) instead of a blanket "developers" —
+  // that default bent an art-history film into a developer annotation-tool
+  // walkthrough. Pin the resolutions the draft command relies on.
+  it.each([
+    [
+      "史料还是想象：历史人物形象是怎么被「画」出来的",
+      "对艺术、考古与文明史感兴趣的一般观众，偏人文社科",
+    ],
+    ["世界杯冠军之路", "对该题材本身感兴趣的一般观众"],
+    [
+      "解构预备役制度：国防体系里的弹性扩缩容架构",
+      "对军事制度、战争史与兵制沿革感兴趣的一般读者与历史爱好者",
+    ],
+    [
+      "AI Agent 为什么会一本正经地胡说八道",
+      "关心 AI 判断是否可靠、决策如何落地的从业者与爱好者",
+    ],
+    ["RAG 检索增强生成实战", "做 AI 系统与软件工程的工程师与技术负责人"],
+  ] as const)("%s → %s", (topic, audience) => {
+    expect(audienceForLane(laneOf(topic))).toBe(audience);
   });
 });
 

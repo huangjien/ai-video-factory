@@ -170,7 +170,7 @@ const LANE_RULES: ReadonlyArray<readonly [Lane, RegExp]> = [
   ],
   [
     "艺术考古与文明",
-    /图坦卡蒙|tutankhamun|面部重建|facial reconstruction|古人|\bancient\b|绘画|painting|gongbi|工笔|颜料|palette|留白|negative space|马远|ma yuan|铁剑|sword|文明|civilization|bronze|青铜|艺术|artist|考古|archaeolog|雕像|sculpture|壁画|mural|文艺复兴|renaissance|甲骨|oracle bone|象形|hieroglyph|金字塔|pyramid|木乃伊|mummy|化石|fossil|恐龙|dinosaur|进化|evolution|物种|species|金属|metal/,
+    /图坦卡蒙|tutankhamun|面部重建|facial reconstruction|古人|\bancient\b|绘画|painting|gongbi|工笔|颜料|palette|留白|negative space|马远|ma yuan|铁剑|sword|文明|civilization|bronze|青铜|艺术|artist|考古|archaeolog|雕像|sculpture|壁画|mural|文艺复兴|renaissance|甲骨|oracle bone|象形|hieroglyph|金字塔|pyramid|木乃伊|mummy|化石|fossil|恐龙|dinosaur|进化|evolution|物种|species|金属|metal|历史人物|肖像|portrait/,
   ],
   [
     "心理与沟通",

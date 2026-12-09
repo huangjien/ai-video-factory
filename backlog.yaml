@@ -3474,7 +3474,7 @@ ideas:
       - scene_60 帧内残留模型自绘纹理，待额度恢复后 --force --only scene-60 重出
   - id: 2026-12-02-欧-亨利-华而不实
     topic: 欧·亨利《华而不实》Lost on Dress Parade
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-02
     note: 年轻建筑从业者攒钱扮阔，请看似店员的姑娘吃饭。她其实是富家女，偏偏最看不上他装出来的闲散阔少。适合以两人离开餐厅后的去向揭晓身份。英文原文
@@ -3491,6 +3491,9 @@ ideas:
       judged_at: 2026-12-06 11:43:55.198000+00:00
     kind: novel
     progress: {}
+    drafting_at: 2026-12-09T05:00:06.024Z
+    project: 欧-亨利-华而不实-lost-on-dress-parade
+    drafted_at: 2026-12-09T05:09:57.358Z
   - id: 2026-12-02-欧-亨利-麦琪的礼物-the-gift-of-the-magi
     topic: 欧·亨利《麦琪的礼物》The Gift of the Magi
     status: dropped

@@ -139,6 +139,8 @@
 | [characters/the_brother/character.yaml](../characters/the_brother/character.yaml) | `fbd984c19f9d9a45315e4004abc64db87b32802c47ef9e17509291f679c4edc3` |
 | [characters/the_brother/refs/editorial/v1.jpg](../characters/the_brother/refs/editorial/v1.jpg) | `aedffadded1f826ac1d74eac7bfb5437b99e88cc1e8d42e870881c4550bc2e9b` |
 | [characters/the_brother/refs/editorial/v2.jpg](../characters/the_brother/refs/editorial/v2.jpg) | `1b6ea12fcf5cab52c07b02495c59efdee6c1d717ded5ed92565f73df23f31b3e` |
+| [characters/the_cactus/character.yaml](../characters/the_cactus/character.yaml) | `632fcd7cb1ba39af92d3c97db7ce1f38c8895bfbfc438e8508cd7c53c467f351` |
+| [characters/the_cactus/refs/editorial/v1.jpg](../characters/the_cactus/refs/editorial/v1.jpg) | `1d25a8c5c6b534b7772fffc9fe406500ebb460aca2f625ac505b55d5c8d8ecd4` |
 | [characters/the_sister/character.yaml](../characters/the_sister/character.yaml) | `8aef4b2fbc569a023802a000efb23b3079f37cbe9b01ea50abc8fac2c656905a` |
 | [characters/the_sister/refs/editorial/v1.jpg](../characters/the_sister/refs/editorial/v1.jpg) | `7589848c9eb089245534053178c56b25decf976847e8a04d43fa4d845f676472` |
 | [characters/the_sister/refs/editorial/v2.jpg](../characters/the_sister/refs/editorial/v2.jpg) | `adbb80b5c10eb194165c320a186675a83c1a98b75ff838bf2fa82bcf926f7569` |

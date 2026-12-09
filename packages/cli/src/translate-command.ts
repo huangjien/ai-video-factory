@@ -3,6 +3,7 @@ import {
   GLMProvider,
   MiniMaxProvider,
   defaultModel,
+  loadProviderConfig,
   type Provider,
 } from "@video/llm";
 import {
@@ -92,7 +93,20 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
   );
   console.log("");
 
-  const provider = providerInstance(opts.model ?? "glm");
+  // The role's routing (config/llm.yaml roles.translate): the primary
+  // provider, and the configured backup that takes over when the
+  // primary's quota is exhausted (GLM's weekly/monthly cap did that on
+  // 2026-12-09 and killed the whole translation).
+  const roleCfg = loadProviderConfig()["translate"];
+  const chosenName = opts.model ?? roleCfg.primary;
+  const provider = providerInstance(chosenName);
+  const fallbackName =
+    chosenName === roleCfg.primary
+      ? roleCfg.fallback
+      : chosenName === roleCfg.fallback
+        ? roleCfg.primary
+        : undefined;
+  const fallback = fallbackName ? providerInstance(fallbackName) : undefined;
   const startedAt = Date.now();
   // A translation can take minutes; before this it printed nothing at
   // all until the end, so a slow call looked exactly like a hung
@@ -118,6 +132,7 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
       projectRoot,
       targetLang: opts.lang,
       provider,
+      ...(fallback !== undefined ? { fallback } : {}),
       voice: opts.voice ?? defaultVoice(opts.lang),
       ...(opts.force !== undefined ? { force: opts.force } : {}),
       onProgress,

@@ -16,6 +16,7 @@
 
 roles:
   research: { primary: glm, fallback: minimax }
+  translate: { primary: glm, fallback: minimax }
   script: { primary: minimax, fallback: glm }
   storyboard: { primary: minimax, fallback: glm }
   visual: { primary: minimax, fallback: glm }

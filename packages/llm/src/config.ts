@@ -10,7 +10,13 @@ import { z } from "zod/v3";
  * via the `LL_CONFIG` env var pointing at another YAML file.
  */
 export type Role =
-  "research" | "script" | "storyboard" | "visual" | "motion" | "review";
+  | "research"
+  | "translate"
+  | "script"
+  | "storyboard"
+  | "visual"
+  | "motion"
+  | "review";
 
 export interface ProviderRef {
   primary: string;
@@ -43,6 +49,7 @@ export interface LlmConfig {
 
 const ROLE_NAMES = [
   "research",
+  "translate",
   "script",
   "storyboard",
   "visual",
@@ -161,6 +168,7 @@ const configSchema = z.preprocess((value) => {
  *  only source, so a model change can never leave a stale duplicate. */
 const DEFAULT_CONFIG: ProviderConfig = {
   research: { primary: "glm", fallback: "minimax" },
+  translate: { primary: "glm", fallback: "minimax" },
   script: { primary: "minimax", fallback: "glm" },
   storyboard: { primary: "minimax", fallback: "glm" },
   visual: { primary: "minimax", fallback: "glm" },

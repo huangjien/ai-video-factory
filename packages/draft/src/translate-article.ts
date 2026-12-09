@@ -37,6 +37,7 @@ import {
 } from "@video/media";
 import {
   stripReasoning,
+  isQuotaError,
   type ChatRequest,
   type ChatResponse,
   type Provider,
@@ -118,6 +119,11 @@ export interface TranslateArticleOptions {
   maxAttempts?: number;
   /** Overwrite an existing translation. */
   force?: boolean;
+  /** Second provider for when the first one's quota is exhausted. GLM's
+   *  weekly/monthly plan returned "已达到每周/每月使用上限" and the whole
+   *  translation died with it; the fallback keeps the run alive on the
+   *  role's configured backup (config/llm.yaml roles.translate). */
+  fallback?: Provider | undefined;
   /** Called before and after every model call. A translation can take
    *  minutes and used to print nothing until the very end, so a slow
    *  call looked exactly like a hung process. */
@@ -1002,7 +1008,10 @@ function lstatExists(p: string): boolean {
 export async function translateArticle(
   opts: TranslateArticleOptions,
 ): Promise<TranslateArticleResult> {
-  const { projectRoot, targetLang, provider, voice } = opts;
+  const { projectRoot, targetLang, voice } = opts;
+  /** The provider in use — the role's fallback replaces it when the first
+   *  one's quota is exhausted (see the chat helper below). */
+  let provider = opts.provider;
   const canonicalPath = path.join(projectRoot, "article.md");
   if (!existsSync(canonicalPath)) {
     throw new TranslateArticleError(`article.md not found at ${canonicalPath}`);
@@ -1034,7 +1043,22 @@ export async function translateArticle(
     const call = calls;
     const started = Date.now();
     opts.onProgress?.({ call, stage, phase: "start" });
-    const res = await provider.chat(req);
+    // A quota-exhausted provider fails every call the same way, so the
+    // switch to the fallback is sticky: retry the same request there and
+    // keep the rest of the run on it.
+    let res;
+    try {
+      res = await provider.chat(req);
+    } catch (err) {
+      if (opts.fallback === undefined || !isQuotaError((err as Error).message)) {
+        throw err;
+      }
+      provider = opts.fallback;
+      console.error(
+        `  ! ${opts.fallback.name} takes over: the primary provider's quota is exhausted`,
+      );
+      res = await provider.chat(req);
+    }
     const elapsedMs = Date.now() - started;
     usage.input += res.usage.input;
     usage.output += res.usage.output;

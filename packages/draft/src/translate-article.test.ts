@@ -282,6 +282,63 @@ describe("translate prompt — name localization rule", () => {
 });
 
 describe("translateArticle", () => {
+  it("falls back to the second provider when the first one's quota is exhausted", async () => {
+    // 2026-12-09: GLM's weekly/monthly cap ("已达到每周/每月使用上限")
+    // killed the whole translation. The role's fallback must take over.
+    const root = await makeProject();
+    const exhausted: Provider = {
+      name: "exhausted",
+      chat: async () => {
+        throw new Error(
+          'GLM API 429: {"code":"1310","message":"您已达到每周/每月使用上限"}',
+        );
+      },
+    };
+    const backup: Provider = {
+      name: "backup",
+      chat: async () => ({
+        content: TRANSLATED(),
+        usage: { input: 1, output: 1 },
+      }),
+    };
+    try {
+      const res = await translateArticle({
+        projectRoot: root,
+        targetLang: "en-US",
+        provider: exhausted,
+        fallback: backup,
+        voice: "en-US-ChristopherNeural",
+      });
+      const article = readFileSync(res.articlePath, "utf8");
+      expect(article).toContain("language: en-US");
+      expect(article).toContain("Narration for the first scene.");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("still fails when the primary is out of quota and no fallback is configured", async () => {
+    const root = await makeProject();
+    const exhausted: Provider = {
+      name: "exhausted",
+      chat: async () => {
+        throw new Error("GLM API 429: usage limit reached");
+      },
+    };
+    try {
+      await expect(
+        translateArticle({
+          projectRoot: root,
+          targetLang: "en-US",
+          provider: exhausted,
+          voice: "en-US-ChristopherNeural",
+        }),
+      ).rejects.toThrow(/429/);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("creates an l10n workdir with pinned visuals, rewritten frontmatter, swapped voice, and its own copy of the image store", async () => {
     const root = await makeProject();
     await writeFile(

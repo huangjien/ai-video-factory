@@ -2155,6 +2155,15 @@ ideas:
     drafting_at: 2026-12-08 05:00:06.608000+00:00
     project: the-black-box-recorder-for-ai-decisions
     drafted_at: 2026-12-08 05:02:14.475000+00:00
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-09T02:22:41.726Z"}'
+      make-zh: 2026-12-09T02:28:06.531Z
+      translate-en: 2026-12-09T02:30:02.677Z
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay"],"stopped":"tts","at":"2026-12-09T02:30:03.957Z"}'
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-09T02:28:06.569Z
   - id: 2026-11-19-the-cache-that-shipped-a-patchwork-of-er
     topic: The cache that shipped a patchwork of eras
     status: dropped

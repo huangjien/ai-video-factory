@@ -958,6 +958,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV19skpzkEFc
       yt-zh: https://youtu.be/-1v_KnHL2dc
       yt-en: https://youtu.be/v-3y0T-ZVBw
+    progress:
+      closed: 2026-12-08T23:05:02.082Z
   - id: 2026-11-19-唐朝人穿什么-what-tang-dynasty-people-really-w
     topic: 唐朝人穿什么 What Tang dynasty people really wore
     status: drafted
@@ -1194,6 +1196,7 @@ ideas:
       shorts-en: 2026-12-08T21:20:12.732Z
       publish-zh: 2026-12-08T21:39:39.076Z
       publish-en: 2026-12-08T21:39:39.076Z
+      closed: 2026-12-08T23:06:21.655Z
     quality:
       sfx: mock
       voice: single
@@ -1738,6 +1741,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1Db1TzvEj3
       yt-zh: https://youtu.be/aHKrd5vX52c
       yt-en: https://youtu.be/wsCACnh7ZWo
+    progress:
+      closed: 2026-12-08T23:06:15.949Z
   - id: 2026-11-19-为什么航母拦阻着舰是最危险的常规作业
     topic: 为什么航母拦阻着舰是最危险的常规作业
     status: drafted
@@ -2614,7 +2619,7 @@ ideas:
       judged_at: 2026-12-06 11:43:55.198000+00:00
   - id: 2026-11-20-让画里的雨动起来-为什么整幅画会变形
     topic: 让画里的雨动起来，为什么整幅画会变形
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-20
     note: '用"让一幅画下雨"这个具体案例讲透合成与图层的基础原理 — 单张合成图没有独立图层，局部动画必须靠遮罩把动态层与静态底分离 — ⚠
@@ -2629,6 +2634,16 @@ ideas:
       rank: 8
       eligible: true
       judged_at: 2026-12-06 11:43:55.198000+00:00
+    drafting_at: 2026-12-09T01:00:05.804Z
+    project: 让画里的雨动起来-为什么整幅画会变形
+    drafted_at: 2026-12-09T01:02:55.532Z
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-09T01:02:55.616Z"}'
+      make-zh: 2026-12-09T01:12:14.506Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-09T01:12:14.548Z
   - id: 2026-11-20-没有词级时间戳时-字幕是如何与语音同步的
     topic: 没有词级时间戳时，字幕是如何与语音同步的
     status: proposed
@@ -3139,6 +3154,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1D71vz2Eeg
       yt-zh: https://youtu.be/ks_LpcImNek
       yt-en: https://youtu.be/ka0BsxbrlYM
+    progress:
+      closed: 2026-12-08T23:11:25.281Z
   - id: 2026-11-26-ai说有九成把握时-它真的对九成吗
     topic: AI说有九成把握时，它真的对九成吗？
     status: drafted
@@ -3161,6 +3178,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1iokpzDEdu
       yt-zh: https://youtu.be/O64LikYRHa8
       yt-en: https://youtu.be/oSdFXgNFciI
+    progress:
+      closed: 2026-12-08T23:02:39.458Z
   - id: 2026-11-26-换个顺序-ai裁判就会改判吗
     topic: 换个顺序，AI裁判就会改判吗？
     status: drafted
@@ -3292,6 +3311,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1T71hzwEDa
       yt-zh: https://youtu.be/j2xeHA5O5H4
       yt-en: https://youtu.be/ztG0zOfhGOE
+    progress:
+      closed: 2026-12-08T23:04:00.174Z
   - id: 2026-12-02-欧-亨利-五月是个结婚月
     topic: 欧·亨利《五月是个结婚月》The Marry Month of May
     status: drafted
@@ -3510,6 +3531,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV11qknzdEDM
       yt-zh: https://youtu.be/SSMenDSlLso
       yt-en: https://youtu.be/FHWr41dxPyA
+    progress:
+      closed: 2026-12-08T23:09:39.971Z
   - id: 2026-12-02-欧-亨利-女巫的面包-witches-loaves
     topic: 欧·亨利《女巫的面包》Witches' Loaves
     status: drafted

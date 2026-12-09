@@ -135,6 +135,25 @@ describe("MiniMaxH3ImageProvider — /v1/images/generations + /v1/images/edits",
     expect(body2.disable_prompt_enhanced).toBe(false);
   });
 
+  it("never sends disable_prompt_enhanced to the edits endpoint", async () => {
+    // The edits endpoint enhances unconditionally and rejects the flag
+    // with a 400 ("disable_prompt_enhanced is not supported for image
+    // edits") — including when it is false.
+    const p = new MiniMaxH3ImageProvider({
+      apiHost: baseUrl,
+      disablePromptEnhanced: true,
+    });
+    await p.generate({
+      prompt: "a red apple",
+      width: 1280,
+      height: 720,
+      referenceImages: [{ base64: TINY_JPEG_B64, contentType: "image/jpeg" }],
+    });
+    expect(lastPath).toBe("/v1/images/edits");
+    const body = JSON.parse(lastBody ?? "{}");
+    expect(body.disable_prompt_enhanced).toBeUndefined();
+  });
+
   it("rejects a size below the API's area floor before spending", async () => {
     const p = new MiniMaxH3ImageProvider({ apiHost: baseUrl });
     await expect(
@@ -363,6 +382,42 @@ describe("MiniMaxH3ImageProvider — /v1/images/generations + /v1/images/edits",
       });
       expect(result.bytes.length).toBeGreaterThan(0);
       expect(bodies).toHaveLength(1);
+    });
+
+    it("puts the dropped markers back into the brief on the edits endpoint", async () => {
+      // The edits endpoint enhances unconditionally and rejects
+      // disable_prompt_enhanced, so the guard cannot turn enhancement
+      // off there — it re-sends the brief with the marker text appended.
+      const bodies = await useScriptedServer([
+        {
+          created: 1,
+          data: [
+            { b64_json: TINY_JPEG_B64, revised_prompt: "a prettier apple" },
+          ],
+        },
+        {
+          created: 2,
+          data: [
+            {
+              b64_json: TINY_JPEG_B64,
+              revised_prompt: "a red apple #FF0000, no text",
+            },
+          ],
+        },
+      ]);
+      const p = new MiniMaxH3ImageProvider({ apiHost: baseUrl });
+      const result = await p.generate({
+        prompt: "a red apple #FF0000, no text",
+        width: 1280,
+        height: 720,
+        referenceImages: [{ base64: TINY_JPEG_B64, contentType: "image/jpeg" }],
+      });
+      expect(result.bytes.length).toBeGreaterThan(0);
+      expect(bodies).toHaveLength(2);
+      const second = JSON.parse(bodies[1] ?? "{}");
+      expect(second.disable_prompt_enhanced).toBeUndefined();
+      expect(second.prompt).toContain("no text");
+      expect(second.prompt).toContain("#FF0000");
     });
   });
 });

@@ -21,65 +21,122 @@ from PIL import Image
 
 MARGIN = 0.14  # fraction of the side treated as a margin band
 CORNER = 0.20  # fraction of the side treated as a corner band
+CORNER_PX = 210  # absolute corner depth — a sheet is 1024 px, a frame 1920
 MIN_SEAL_PX = 25
 MIN_TEXT_PX = 12
 
 
 def seal_hits(arr: np.ndarray) -> list[str]:
-    """Saturated red marks near the edges — a 印章 is always red."""
+    """Saturated red marks in a corner — a 印章.
+
+    Three conditions, each calibrated against real output:
+      * the mark is SATURATED RED (the editorial palette's rust accent
+        #B5533C is warmer and spread over the whole surface, not one
+        compact cluster);
+      * it sits in a CORNER, within CORNER_PX of two edges (a sheet is
+        1024 px wide, a rendered frame 1920 — a fraction would sweep up
+        half the scene);
+      * its immediate surround is PALE PAPER (luminance > 175). This is
+        what separates ink on a portrait sheet from a warm scene: skin
+        and lips are also red-on-pale, but they are neither compact
+        corner marks nor surrounded by a flat paper field.
+    """
     height, width = arr.shape[:2]
     red = arr[:, :, 0]
     green = arr[:, :, 1]
     blue = arr[:, :, 2]
     mask = (red > 110) & (red - green > 50) & (red - blue > 50)
+    if not mask.any():
+        return []
+    luminance = arr.mean(axis=2)
+    pale = luminance > 175
     hits = []
-    bands = {
-        "bottom-right": (int(width * (1 - CORNER)), int(height * (1 - CORNER))),
-        "bottom-left": (0, int(height * (1 - CORNER))),
-        "top-right": (int(width * (1 - CORNER)), 0),
-        "top-left": (0, 0),
-    }
-    for name, (x0, y0) in bands.items():
-        x1 = width if x0 else int(width * CORNER)
-        y1 = height if y0 else int(height * CORNER)
-        count = int(mask[y0:y1, x0:x1].sum())
-        if count >= MIN_SEAL_PX:
-            hits.append(f"seal:{name}({count}px)")
+    for (x0, y0, x1, y1, size) in _components(mask):
+        if size < 40:
+            continue
+        near_x = x0 < CORNER_PX or x1 >= width - CORNER_PX
+        near_y = y0 < CORNER_PX or y1 >= height - CORNER_PX
+        if not (near_x and near_y):
+            continue
+        # The ring just outside the mark must be pale paper.
+        pad = 6
+        ry0, ry1 = max(0, y0 - pad), min(height, y1 + pad + 1)
+        rx0, rx1 = max(0, x0 - pad), min(width, x1 + pad + 1)
+        ring = np.ones((ry1 - ry0, rx1 - rx0), dtype=bool)
+        inner = ring.copy()
+        inner[y0 - ry0 : y1 - ry0 + 1, x0 - rx0 : x1 - rx0 + 1] = False
+        if not inner.any():
+            continue
+        if float(pale[ry0:ry1, rx0:rx1][inner].mean()) >= 0.7:
+            hits.append(f"seal:({x0},{y0})-({x1},{y1}) {size}px")
     return hits
 
 
-def text_hits(arr: np.ndarray) -> list[str]:
-    """Glyph-like dark clusters in the margin bands.
+def _components(mask: np.ndarray) -> list[tuple[int, int, int, int, int]]:
+    """Connected components of a boolean mask, as (x0, y0, x1, y1, size)."""
+    height, width = mask.shape
+    seen = np.zeros_like(mask, dtype=bool)
+    out: list[tuple[int, int, int, int, int]] = []
+    for y in range(height):
+        for x in range(width):
+            if not mask[y, x] or seen[y, x]:
+                continue
+            stack = [(x, y)]
+            seen[y, x] = True
+            x0 = x1 = x
+            y0 = y1 = y
+            size = 0
+            while stack:
+                cx, cy = stack.pop()
+                size += 1
+                x0, x1 = min(x0, cx), max(x1, cx)
+                y0, y1 = min(y0, cy), max(y1, cy)
+                for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+                    if 0 <= nx < width and 0 <= ny < height and mask[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        stack.append((nx, ny))
+            out.append((x0, y0, x1, y1, size))
+    return out
 
-    A glyph is small and dark against the pale paper; the portrait's own
-    dark costume is in the middle of the frame, so only the margins are
-    scanned.
+
+def text_hits(arr: np.ndarray) -> list[str]:
+    """A stray signature or caption in the outermost margin strip.
+
+    Measured on real sheets: the artifact is a column of glyph-sized
+    marks (runs of 2-12 px) in the outer 5% strip, with few dark pixels
+    overall. The portrait's own coat runs into that strip too, but as a
+    WIDE run (a shoulder is 28-42 px across), so the run width separates
+    type from costume.
     """
     height, width = arr.shape[:2]
     luminance = arr.mean(axis=2)
     dark = luminance < 120
     hits = []
+    strip = int(width * 0.05)
     bands = {
-        "left": (0, 0, int(width * MARGIN), height),
-        "right": (int(width * (1 - MARGIN)), 0, width, height),
-        "top": (0, 0, width, int(height * MARGIN)),
-        "bottom": (0, int(height * (1 - MARGIN)), width, height),
+        "left": dark[:, :strip],
+        "right": dark[:, width - strip :],
+        "top": dark[:strip, :],
+        "bottom": dark[height - strip :, :],
     }
-    for name, (x0, y0, x1, y1) in bands.items():
-        band = dark[y0:y1, x0:x1]
-        # Count rows that hold a narrow run of dark pixels — the shape of
-        # a line of type, rather than the broad mass of a shoulder.
-        rows = 0
+    for name, band in bands.items():
+        dark_pixels = int(band.sum())
+        if dark_pixels == 0:
+            continue
+        glyph_rows = 0
+        widest = 0
         for row in band:
             run = 0
             longest = 0
             for value in row:
                 run = run + 1 if value else 0
                 longest = max(longest, run)
-            if 2 <= longest <= int(width * 0.05):
-                rows += 1
-        if rows >= MIN_TEXT_PX:
-            hits.append(f"text:{name}({rows}rows)")
+            widest = max(widest, longest)
+            if 2 <= longest <= 12:
+                glyph_rows += 1
+        # Type: many glyph-width rows, no wide run, little ink.
+        if glyph_rows >= 20 and widest <= 12 and dark_pixels <= 900:
+            hits.append(f"text:{name}({glyph_rows}glyph-rows)")
     return hits
 
 

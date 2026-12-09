@@ -44,7 +44,7 @@ import {
   type SynthesizeSegment,
   type VoiceCastStageResult,
 } from "./voice-cast-stage.js";
-import type { VoiceCastChat } from "./voice-cast.js";
+import { dubProviderFor, type VoiceCastChat } from "./voice-cast.js";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import {
   FakeTTSProvider,
@@ -2932,24 +2932,23 @@ function voiceCastSynthesizer(
   dir: string,
 ): SynthesizeSegment {
   const edge = new Map<string, TTSProvider>();
-  const minimax = new Map<string, TTSProvider>();
   let n = 0;
-  // The narrator already carries whatever endpoint the article resolved
-  // to (direct api.minimax.io, or the Cloudflare gateway) — a MiniMax-cast
-  // role reads through it instead of a bare provider that would bypass
-  // that resolution. Per-role rate nudges are dropped on this path: the
-  // narrator's own synthesis settings apply.
-  const narratorIsMinimax = /minimax/.test(narrator.name);
   return async (segment, voice) => {
     let provider: TTSProvider;
-    if (voice.provider === "minimax") {
-      if (!narratorIsMinimax) {
-        throw new Error(
-          `voice-cast: ${voice.voice} is cast for minimax but narration runs on ${narrator.name} — set the article's tts_provider to match the bible's cast`,
-        );
-      }
+    // The narrator already carries whatever endpoint the article resolved
+    // to (direct api.minimax.io, or the Cloudflare gateway) — a MiniMax-cast
+    // role reads through it instead of a bare provider that would bypass
+    // that resolution. Per-role rate nudges are dropped on this path: the
+    // narrator's own synthesis settings apply.
+    const backend = dubProviderFor({
+      speaker: segment.speaker,
+      provider: voice.provider,
+      voice: voice.voice,
+      narratorProvider: narrator.name,
+    });
+    if (backend === "narrator") {
       provider = narrator;
-    } else if (voice.provider === "edge") {
+    } else {
       // Edge takes a rate knob — the Edge-style rate string maps straight
       // onto it ("+4%" → rate). One provider instance per rate.
       if (voice.rate !== undefined) {
@@ -2960,10 +2959,6 @@ function voiceCastSynthesizer(
         provider = edge.get("") ?? new EdgeTTSProvider();
         edge.set("", provider);
       }
-    } else {
-      throw new Error(
-        `voice-cast: no dub branch for provider "${voice.provider}" (${voice.voice})`,
-      );
     }
     // Edge now and then answers a perfectly good request with no audio
     // at all; the same text goes through on a retry.

@@ -261,6 +261,50 @@ export interface VoiceSegment {
   text: string;
 }
 
+/** Which backend reads one line of a dubbed scene. */
+export type DubBackend = "narrator" | "edge";
+
+/**
+ * The backend one line of a dubbed scene reads through.
+ *
+ * The film's own lines read through the provider the film was narrated
+ * with — only the resolved provider knows whether the article's
+ * `voice:` is a MiniMax id or an Edge id, and reading a MiniMax id
+ * through Edge (or the reverse) returns no audio at all.
+ *
+ * A character's line reads through the provider its 角色圣经 entry
+ * declares: a MiniMax voice id only speaks on MiniMax, an Edge voice id
+ * only on Edge. A character with no declared provider (an auto-assigned
+ * cast voice) reads through Edge, the stage default.
+ */
+export function dubProviderFor(opts: {
+  /** "narrator" for the film's own lines, a role id for a character's. */
+  speaker: string;
+  /** The provider the character's profile declares; absent = Edge. */
+  provider: string | undefined;
+  /** The voice id — named in the error messages. */
+  voice: string;
+  /** The provider the film narrates with ("minimax-tts", "edge", …). */
+  narratorProvider: string;
+}): DubBackend {
+  if (opts.speaker === "narrator") return "narrator";
+  if (opts.provider === "minimax") {
+    if (!/minimax/.test(opts.narratorProvider)) {
+      throw new Error(
+        `voice-cast: ${opts.voice} is cast for minimax but narration runs on ${opts.narratorProvider} — set the article's tts_provider to match the bible's cast`,
+      );
+    }
+    // A MiniMax voice id reads through the narrator's own resolved
+    // endpoint (the Cloudflare gateway when the article resolved to it),
+    // not through a bare provider that would bypass that resolution.
+    return "narrator";
+  }
+  if (opts.provider === "edge" || opts.provider === undefined) return "edge";
+  throw new Error(
+    `voice-cast: no dub branch for provider "${opts.provider}" (${opts.voice})`,
+  );
+}
+
 /** Spoken text: no quote marks (curly or straight — a dangling one makes
  *  Edge TTS return no audio), single spaces. Apostrophes stay: they are
  *  letters, not quotation. */

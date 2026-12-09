@@ -23,7 +23,7 @@
  * disagree about who is in it.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -125,18 +125,24 @@ mkdirSync(framesDir, { recursive: true });
 function writeFrame(bytes, outPath) {
   const tmp = `${outPath}.tmp`;
   writeFileSync(tmp, bytes);
-  execFileSync("python3", [
-    "-c",
-    [
-      "from PIL import Image",
-      "import sys",
-      "im = Image.open(sys.argv[1]).convert('RGB')",
-      "im = im.resize((1920, 1080), Image.LANCZOS)",
-      "im.save(sys.argv[2])",
-    ].join("\n"),
-    tmp,
-    outPath,
-  ]);
+  try {
+    execFileSync("python3", [
+      "-c",
+      [
+        "from PIL import Image",
+        "import sys",
+        "im = Image.open(sys.argv[1]).convert('RGB')",
+        "im = im.resize((1920, 1080), Image.LANCZOS)",
+        "im.save(sys.argv[2])",
+      ].join("\n"),
+      tmp,
+      outPath,
+    ]);
+  } finally {
+    // The resized frame is written; the raw provider bytes are spent
+    // disk unless they go. 116 frames × ~3 MB is 340 MB of leak.
+    rmSync(tmp, { force: true });
+  }
 }
 
 const jobs = [];

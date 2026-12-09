@@ -39,16 +39,18 @@ anchors:
       sure."
 voice:
   zh-CN:
-    voice_id: Chinese (Mandarin)_Warm_Girl
+    voice_id: Chinese (Mandarin)_Crisp_Girl
     provider: minimax
-    note: 青年女声，柔暖不甜腻——她说话时带着一层教养的从容，不该是活泼甜美的少女腔
+    note: 青年女声，清脆明亮——对应原文「merry and kind」里那股快活劲儿。原选 Warm_Girl 太柔，听不出这是「先拿问题试他」的机灵劲儿；清脆音高把她的活泼托起来，又不甜腻，符合门第教养
   en-US:
     voice_id: en-US-JennyNeural
     provider: edge
-    note: 年轻女声，语速平稳；英文版旁白同为 Edge，语种内只有一家后端
+    note: 年轻女声，友好明亮（friendly, bright）——英文版旁白同为 Edge，语种内只有一家后端
 variants: []
 references:
   - style: editorial
     version: v1
-    status: candidate
+    status: approved
     file: refs/editorial/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-09T12:38:38.696Z

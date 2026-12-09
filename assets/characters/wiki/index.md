@@ -33,6 +33,50 @@
 - [gongbi/v1](../bearded_man_01/refs/gongbi/v1.jpg) · candidate
 - [terminal/v1](../bearded_man_01/refs/terminal/v1.jpg) · candidate
 
+## 塔沃斯·钱德勒（Towers Chandler）
+
+`dress_parade_chandler` · 1900 年代初的纽约（The Four Million 时代） · [角色档案](../dress_parade_chandler/character.yaml)
+
+- 窄长脸，下颌线清晰，颧骨略高；眉毛浓而平直，眼神坦率无藏，说话时眉梢带一点得意
+- 二十二岁，身形瘦高而窄肩，脊背挺直但略显拘谨；穿上租来的晚礼服后肩膀才撑起来
+- 蓝眼睛，眼神明快发亮（kindling and frank blue eyes）——全片最重要的暗扣，结尾姐妹对话里「蓝眼睛」指的正是他
+- 深栗色短发向后梳，额前自然分开垂下一绺，鬓角收紧
+- 晚礼服：黑色晚礼服外套、白浆硬领、立领丝质领结、马甲与长裤同色；出场时熨得笔挺
+- 一个磨旧的小皮钱夹，里面留着一枚美元硬币
+- 晚礼服口袋里一方素色手帕
+- [editorial/v1](../dress_parade_chandler/refs/editorial/v1.jpg) · superseded
+- [editorial/v2](../dress_parade_chandler/refs/editorial/v2.jpg) · superseded
+- [editorial/v3](../dress_parade_chandler/refs/editorial/v3.jpg) · approved
+
+## 玛丽安（Miss Marian）
+
+`dress_parade_marian` · 1900 年代初的纽约（The Four Million 时代） · [角色档案](../dress_parade_marian/character.yaml)
+
+- 细长鹅蛋脸，眉色淡而平直，眼神快活而和气（merry and kind）；嘴角常有一点克制的笑，不张扬
+- 二十多岁，身形纤细，肩线窄；站着时姿态端正，穿回自己的衣裳后那种端庄才回来
+- 深栗色头发在脑后盘起，鬓边留几缕碎发；上街时用一条旧布把头发拢住
+- 上街装扮：素净的黑色旧连衣裙，深色裙身浆洗得发白，配一顶黑草帽，帽上只有一条天鹅绒带子和一个绒结
+- 家中装扮：深色丝质长裙，领口别一枚素净胸针，头发重新梳整
+- 一顶借来的黑草帽（天鹅绒带子 + 绒结）
+- 一方素色手帕
+- [editorial/v1](../dress_parade_marian/refs/editorial/v1.jpg) · approved
+
+## 姐姐（Marian 的姐姐，原文未具名）
+
+`dress_parade_sister` · 1900 年代初的纽约（The Four Million 时代） · [角色档案](../dress_parade_sister/character.yaml)
+
+- 圆脸，下颌柔和，眉形比妹妹略浓；神情是惯于操心的那种安然，笑起来眼角有细纹
+- 二十多岁，身形中等偏高，肩背端正；站着或坐着时都稳，是家里拿主意的那个人
+- 深栗色头发梳得平整，向后盘起，发际线一丝不乱，鬓边没有碎发
+- 深黑丝绒家常长裙，高领，衣领与袖口有精细的浅色镶边，胸前别一枚素净胸针，深色裙身垂坠
+- 一方素色手帕
+- [editorial/v1](../dress_parade_sister/refs/editorial/v1.jpg) · superseded
+- [editorial/v2](../dress_parade_sister/refs/editorial/v2.jpg) · superseded
+- [editorial/v3](../dress_parade_sister/refs/editorial/v3.jpg) · superseded
+- [editorial/v4](../dress_parade_sister/refs/editorial/v4.jpg) · superseded
+- [editorial/v5](../dress_parade_sister/refs/editorial/v5.jpg) · superseded
+- [editorial/v6](../dress_parade_sister/refs/editorial/v6.jpg) · approved
+
 ## 绅士 01（鹰钩鼻）
 
 `gentleman_01` · 20 世纪初的纽约 · [角色档案](../gentleman_01/character.yaml)
@@ -152,10 +196,11 @@
 - 灰蓝背心，无花色米白衬衫，炭灰裤，褐色旧靴；户外按分镜可加烟灰色短外套
 - [flat-vector/v1](../red_chief_sam/refs/flat-vector/v1.jpg) · approved
 
-## 大狗（John Big Dog）
+## 约翰·大狗（John Big Dog）
 
 `roads_big_dog` · 1880 年代美国西南部亚利桑那 Territory · [角色档案](../roads_big_dog/character.yaml)
 
+- 一名人类成年男子；「大狗」是他的绰号（外号 John Big Dog），不是狗，画面里只有人
 - 宽而方的一张脸，颧骨高，眼窝深，肤色晒成深褐；鼻梁宽而直，下颌宽厚，颏下无须
 - 三十出头，身形壮实，肩厚腰粗；站姿微微前倾，重心落在前脚掌上
 - 黑发在脑后收拢成一小束，两鬓剃短；不戴帽
@@ -220,6 +265,53 @@
 - 一顶软呢帽
 - 沾满油墨与铁锈的双手
 - [manga/v1](../stagehand_01/refs/manga/v1.jpg) · approved
+
+## 哥哥
+
+`the_brother` · Manhattan, New York, circa 1902（本人常驻南美庞塔雷东达一带） · [角色档案](../the_brother/character.yaml)
+
+- 四十上下，圆方脸，红润，浓眉，上唇一撮浓密短髭，下巴留短胡茬，笑起来眼角堆出细纹
+- 壮实，站姿松垮、肩膀略前倾；一只手常搭在餐具柜边
+- 深棕短发略乱，鬓角被南美的湿热打湿，贴住额头
+- 1902 年黑色晚礼服但略皱起，衬衫领口敞开两粒扣，袖口卷起
+- 矮脚玻璃杯装的琥珀色白兰地；手里捏着一枚素色空白纸签——纸签上不出现任何文字，标签上的西文由后期叠加
+- [editorial/v1](../the_brother/refs/editorial/v1.jpg) · superseded
+- [editorial/v2](../the_brother/refs/editorial/v2.jpg) · approved
+
+## 仙人掌
+
+`the_cactus` · Manhattan, New York, circa 1902（室内桌面盆栽） · [角色档案](../the_cactus/character.yaml)
+
+- 一株热带仙人掌：扁平厚实的深绿肉质茎节从基部叠生，向上伸出多根细长的带状肉质长叶，叶端渐尖、微微下弯又向上翘，似触须般向人招手
+- 小型桌面盆栽，总高一拃半；长叶从盆口向四周放射伸展，最长的一根伸到桌沿之外；植株轮廓在任何镜次里保持同一株形——叶的数量、长度与弯曲方向不得随镜变化
+- 未上釉的红陶盆（red earthen jar），粗陶颗粒质感，盆口弧线压住画面下缘；盆土表面有一小团干泥
+- 一枚素白小纸签用细绳系在植株基部，纸签上不出现任何文字（Ventomarme 西文由后期叠加）
+- [editorial/v1](../the_cactus/refs/editorial/v1.jpg) · approved
+
+## 新娘
+
+`the_sister` · Manhattan, New York, circa 1902 · [角色档案](../the_sister/character.yaml)
+
+- 二十七八岁，鹅蛋脸，浅褐色眼睛，眉淡唇薄，鼻梁窄而直；神情安静，心里有主意但不外露
+- 纤细，肩窄，坐姿端正，双手自然并在膝上；走路时背挺直
+- 栗褐色头发，1902 年式松松盘起，鬓边留一缕散发
+- 浅色（象牙白转浅灰绿）缎面晚装，浅色高领，袖口一枚小珠扣
+- 素色丝袜手套；无珠花、无手提物
+- 外观变体 `the_sister__bride` · 新娘造型（婚礼）
+- [editorial/v1](../the_sister/refs/editorial/v1.jpg) · approved
+- [editorial/v2](../the_sister/refs/editorial/v2.jpg) · superseded
+- [editorial/v3](../the_sister/refs/editorial/v3.jpg) · superseded
+
+## 特里斯代尔
+
+`trysdale` · Manhattan, New York, circa 1902 · [角色档案](../trysdale/character.yaml)
+
+- 三十五岁上下，长脸偏窄，颧骨平，灰蓝色眼睛，眉骨略高、眉压得偏低；上唇一撮修剪整齐的深栗色短髭，其余面部干净；唇线薄，嘴角习惯性收着，神态是自以为是的克制
+- 身形修长挺括，肩线平直，站立时下巴微抬；解手套时肩膀略略前倾
+- 深栗色短发，向后梳贴，鬓角修剪利落，无鬓须、无胡须
+- 黑色呢料晚礼服上衣配白领结；公寓段为深炭灰三件套与同色马甲；婚礼回忆段为黑色礼服，衣襟别一朵白色小饰花
+- 白色羊皮手套——开场逐颗解扣，末镜握在桌边；黑礼帽搁在椅背
+- [editorial/v1](../trysdale/refs/editorial/v1.jpg) · approved
 
 ## 引路狼
 
@@ -302,3 +394,26 @@
 - 暗梅紫高领厚呢外套，同色小檐帽，帽上别一朵同色花，浅色皮手套
 - 一封米色素封信
 - [photoreal/v1](../young_woman_03/refs/photoreal/v1.jpg) · candidate
+
+## 胡养真
+
+`yuqian_hu` · 清初滨州（改编设定） · [角色档案](../yuqian_hu/character.yaml)
+
+- 宽额方脸，银白眉，长直白须
+- 身型挺直，举止从容
+- 白发鬓角露出深炭灰软布便帽
+- 深褐旧布袍，深炭灰软布便帽，低圆贴头，帽口一道窄布边，无帽檐、无饰物
+- 空手踏禹步，以袖势止钱
+- [period-cinema/v1](../yuqian_hu/refs/period-cinema/v1.jpg) · candidate
+- [period-cinema/v2](../yuqian_hu/refs/period-cinema/v2.jpg) · candidate
+
+## 秀才
+
+`yuqian_scholar` · 清初滨州（改编设定） · [角色档案](../yuqian_scholar/character.yaml)
+
+- 成年瘦长脸，细直眉，黑色短八字髭，颏尖短须
+- 瘦削，坐姿略前倾
+- 黑发藏在素黑便帽下
+- 灰青粗布袍，素黑便帽
+- 线装书、旧方孔铜钱
+- [period-cinema/v1](../yuqian_scholar/refs/period-cinema/v1.jpg) · candidate

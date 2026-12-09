@@ -203,14 +203,20 @@ export class MiniMaxH3ImageProvider implements ImageProvider {
       size: `${req.width}x${req.height}`,
       n: 1,
       output_format: "jpeg",
-      // Sent explicitly rather than omitted — the same policy as the
-      // image-01 provider's prompt_optimizer: a server default moving
-      // must not silently start rewriting a composed brief.
-      disable_prompt_enhanced: this.disablePromptEnhanced,
       // Self-contained like the image-01 provider: the bytes come back in
       // the response instead of a URL that has to be fetched separately.
       response_format: "b64_json",
     };
+    // The edits endpoint enhances unconditionally and REJECTS the flag
+    // outright ("disable_prompt_enhanced is not supported for image
+    // edits") — sending it, even as false, fails the whole request with
+    // a 400. Only the generations endpoint takes it.
+    if (endpoint === "generations") {
+      // Sent explicitly rather than omitted — the same policy as the
+      // image-01 provider's prompt_optimizer: a server default moving
+      // must not silently start rewriting a composed brief.
+      body["disable_prompt_enhanced"] = this.disablePromptEnhanced;
+    }
     if (references.length > 0) {
       body["images"] = references.map((ref) => ({
         image_url: `data:${ref.contentType};base64,${ref.base64}`,
@@ -301,7 +307,15 @@ export class MiniMaxH3ImageProvider implements ImageProvider {
         console.error(
           `  H3 prompt enhancement dropped ${dropped.length} constraint marker(s) (${dropped.join(", ").slice(0, 80)}) — regenerating with the verbatim brief`,
         );
-        body["disable_prompt_enhanced"] = true;
+        if (endpoint === "edits") {
+          // The edits endpoint enhances unconditionally and rejects
+          // disable_prompt_enhanced, so the constraints are put back into
+          // the brief itself: the marker text is appended to the prompt
+          // and the request is re-sent for the rewrite to keep.
+          body["prompt"] = `${req.prompt}\n\n${dropped.join(", ")}`;
+        } else {
+          body["disable_prompt_enhanced"] = true;
+        }
         data = await withRetry(callWithRateLimit, {
           isRetriable: (err) =>
             !/MiniMax H3 image API (?:4\d\d|request timed out)/.test(

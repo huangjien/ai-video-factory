@@ -3508,10 +3508,24 @@ ideas:
       eligible: true
       judged_at: 2026-12-06 11:43:55.198000+00:00
     kind: novel
-    progress: {}
+    progress:
+      script-review: 2026-12-09T12:39:11.312Z
+      characters: 2026-12-09T12:47:28.319Z
+      storyboard-frames: 2026-12-09T13:34:17.439Z
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-09T14:05:16.793Z"}'
+      make-zh: 2026-12-09T14:14:48.884Z
+      translate-en: 2026-12-09T14:22:22.136Z
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-09T14:23:22.011Z"}'
+      make-en: 2026-12-09T14:38:30.073Z
+      publish-yt-zh: 2026-12-09T14:46:36.778Z
+      publish-yt-en: 2026-12-09T15:05:25.603Z
     drafting_at: 2026-12-09T05:00:06.024Z
     project: 欧-亨利-华而不实-lost-on-dress-parade
     drafted_at: 2026-12-09T05:09:57.358Z
+    quality:
+      sfx: mock
+      voice: split
+      at: 2026-12-09T14:38:30.109Z
   - id: 2026-12-02-欧-亨利-麦琪的礼物-the-gift-of-the-magi
     topic: 欧·亨利《麦琪的礼物》The Gift of the Magi
     status: dropped

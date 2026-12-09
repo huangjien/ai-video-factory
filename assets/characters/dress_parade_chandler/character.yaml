@@ -48,9 +48,15 @@ variants: []
 references:
   - style: editorial
     version: v1
-    status: candidate
+    status: superseded
     file: refs/editorial/v1.jpg
   - style: editorial
     version: v2
-    status: candidate
+    status: superseded
     file: refs/editorial/v2.jpg
+  - style: editorial
+    version: v3
+    status: approved
+    file: refs/editorial/v3.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-09T12:38:38.423Z

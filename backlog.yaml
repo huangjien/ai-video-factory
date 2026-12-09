@@ -1202,6 +1202,13 @@ ideas:
       voice: single
       at: 2026-12-08T21:02:57.077Z
     drafted_at: 2026-12-08T20:43:18.091Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1gRC8zFEgo
+      bili-en: https://www.bilibili.com/video/BV1uRC8zFETA
+      yt-zh: https://youtu.be/-kItMG9wahU
+      yt-en: https://youtu.be/iqsfVHQSD7U
+      yt-short-zh: https://youtu.be/-74FHlxI5V0
+      yt-short-en: https://youtu.be/V6MZ6Miwg6U
   - id: 2026-11-19-为什么ai画的地图上不能有地名
     topic: 为什么AI画的地图上不能有地名
     status: drafted
@@ -2173,6 +2180,13 @@ ideas:
       sfx: mock
       voice: single
       at: 2026-12-09T02:37:59.238Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1pbCazREZT
+      bili-en: https://www.bilibili.com/video/BV1CbCazREHb
+      yt-zh: https://youtu.be/ivJf6QE69eE
+      yt-en: https://youtu.be/8E0RXX39VFw
+      yt-short-zh: https://youtu.be/aJvtw0UWXvo
+      yt-short-en: https://youtu.be/eOkb2iD6_Ww
   - id: 2026-11-19-the-cache-that-shipped-a-patchwork-of-er
     topic: The cache that shipped a patchwork of eras
     status: dropped
@@ -3259,6 +3273,13 @@ ideas:
       sfx: mock
       voice: single
       at: 2026-12-08T21:57:56.899Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV13UC8zPEo3
+      bili-en: https://www.bilibili.com/video/BV1gXC8zhEVN
+      yt-zh: https://youtu.be/5MKuEzE8-GY
+      yt-en: https://youtu.be/v1vzCLkXyDs
+      yt-short-zh: https://youtu.be/viXzZ5sZ_7M
+      yt-short-en: https://youtu.be/uqLR4Upp15g
   - id: 2026-11-30-欧-亨利-纪念品-the-memento-牧师锁在盒里的-理想爱人-是她自己踢下
     topic: 欧·亨利《纪念品》The Memento：牧师锁在盒里的"理想爱人"，是她自己踢下台的吊袜带
     status: drafted

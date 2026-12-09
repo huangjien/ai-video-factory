@@ -2159,11 +2159,20 @@ ideas:
       make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-09T02:22:41.726Z"}'
       make-zh: 2026-12-09T02:28:06.531Z
       translate-en: 2026-12-09T02:30:02.677Z
-      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay"],"stopped":"tts","at":"2026-12-09T02:30:03.957Z"}'
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-09T02:31:49.701Z"}'
+      make-en: 2026-12-09T02:37:59.202Z
+      publish-yt-zh: 2026-12-09T02:41:42.924Z
+      publish-yt-en: 2026-12-09T02:42:58.980Z
+      vertical-zh: 2026-12-09T02:51:55.630Z
+      vertical-en: 2026-12-09T02:59:40.938Z
+      shorts-zh: 2026-12-09T02:59:45.267Z
+      shorts-en: 2026-12-09T02:59:50.001Z
+      publish-zh: 2026-12-09T05:12:14.515Z
+      publish-en: 2026-12-09T05:12:14.515Z
     quality:
       sfx: mock
       voice: single
-      at: 2026-12-09T02:28:06.569Z
+      at: 2026-12-09T02:37:59.238Z
   - id: 2026-11-19-the-cache-that-shipped-a-patchwork-of-er
     topic: The cache that shipped a patchwork of eras
     status: dropped

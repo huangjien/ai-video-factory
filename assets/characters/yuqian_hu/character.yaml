@@ -36,11 +36,11 @@ voice:
     note: 较低稳的成年男声，以沉着停顿和收紧语速表现年长书生的克制。 英语试音待剪辑确认。
 variants: []
 references:
-- style: period-cinema
-  version: v1
-  status: candidate
-  file: refs/period-cinema/v1.jpg
-- style: period-cinema
-  version: v2
-  status: candidate
-  file: refs/period-cinema/v2.jpg
+  - style: period-cinema
+    version: v1
+    status: candidate
+    file: refs/period-cinema/v1.jpg
+  - style: period-cinema
+    version: v2
+    status: candidate
+    file: refs/period-cinema/v2.jpg

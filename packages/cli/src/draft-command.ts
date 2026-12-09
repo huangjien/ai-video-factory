@@ -781,7 +781,8 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
   // already watches (audienceForLane(laneOf(topic))). The old blanket
   // "developers" default bent non-technical subjects toward software
   // framing (2026-12-08 史料还是想象 regression).
-  const audience = opts.audience ?? audienceForLane(laneOf(topic)) ?? "developers";
+  const audience =
+    opts.audience ?? audienceForLane(laneOf(topic)) ?? "developers";
 
   let webContext: { url: string; title: string; snippet: string }[] | undefined;
   // The seed mode skips the topic search: the article already exists,

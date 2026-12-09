@@ -36,10 +36,18 @@ const scenes = [
 
 describe("decideVoiceCast", () => {
   it("goes multi-voice when two roles each own a quoted line", () => {
-    const d = decideVoiceCast({ scenes, analysis: twoRoles, language: "zh-CN", narrator });
+    const d = decideVoiceCast({
+      scenes,
+      analysis: twoRoles,
+      language: "zh-CN",
+      narrator,
+    });
 
     expect(d.mode).toBe("multi");
-    expect(d.dialogue).toEqual({ scene_4: { 0: "twenty" }, scene_9: { 0: "mike" } });
+    expect(d.dialogue).toEqual({
+      scene_4: { 0: "twenty" },
+      scene_9: { 0: "mike" },
+    });
     expect(d.narrator).toEqual(narrator);
     expect(d.cast.twenty?.voice).toBe("zh-CN-YunjianNeural");
     expect(d.cast.twenty?.rate).toBe("-4%");
@@ -57,7 +65,12 @@ describe("decideVoiceCast — the two-role threshold", () => {
         { scene: "scene_9", index: 0, role: "twenty" },
       ],
     };
-    const d = decideVoiceCast({ scenes, analysis: oneRole, language: "zh-CN", narrator });
+    const d = decideVoiceCast({
+      scenes,
+      analysis: oneRole,
+      language: "zh-CN",
+      narrator,
+    });
 
     expect(d.mode).toBe("single");
     expect(d.cast).toEqual({});
@@ -73,7 +86,12 @@ describe("decideVoiceCast — the two-role threshold", () => {
         { scene: "scene_9", index: 0, role: "narrator" },
       ],
     };
-    const d = decideVoiceCast({ scenes, analysis: sloppy, language: "zh-CN", narrator });
+    const d = decideVoiceCast({
+      scenes,
+      analysis: sloppy,
+      language: "zh-CN",
+      narrator,
+    });
 
     expect(d.mode).toBe("single");
     expect(d.dialogue).toEqual({});
@@ -87,7 +105,12 @@ describe("assignVoices", () => {
       analysis: {
         roles: [
           { id: "woman", name: "the woman", gender: "female", tone: "weary" },
-          { id: "one", name: "the one-dollar bill", gender: "male", tone: "bright" },
+          {
+            id: "one",
+            name: "the one-dollar bill",
+            gender: "male",
+            tone: "bright",
+          },
         ],
         quotes: [
           { scene: "scene_4", index: 0, role: "woman" },
@@ -152,7 +175,9 @@ describe("decideVoiceCast — the bible's casting wins", () => {
     });
     expect(d.mode).toBe("multi");
     expect(d.cast.dodson?.voice).toBe("Chinese (Mandarin)_Stubborn_Friend");
-    expect(d.cast.tidball?.voice).toBe("Chinese (Mandarin)_Unrestrained_Young_Man");
+    expect(d.cast.tidball?.voice).toBe(
+      "Chinese (Mandarin)_Unrestrained_Young_Man",
+    );
   });
 
   // Roads-we-take shape: the article's cast binds Dodson to a bible
@@ -251,7 +276,10 @@ describe("decideVoiceCast — the bible's casting wins", () => {
 
 describe("segmentsFor", () => {
   it("splits a narration into narrator and role segments, quote marks stripped", () => {
-    const segs = segmentsFor("头顶那张说：“老杰克要大闹一场。”脏钱，是流行词。", { 0: "twenty" });
+    const segs = segmentsFor(
+      "头顶那张说：“老杰克要大闹一场。”脏钱，是流行词。",
+      { 0: "twenty" },
+    );
 
     expect(segs).toEqual([
       { speaker: "narrator", text: "头顶那张说：" },
@@ -328,7 +356,9 @@ describe("rewriteReportedSpeech", () => {
   const reportedScenes = [
     { id: "scene_9", narration: "老杰克把它揭下来，递给她，说这是一张脏钞。" },
   ];
-  const reported = [{ scene: "scene_9", role: "old_jack", quote: "这是一张脏钞。" }];
+  const reported = [
+    { scene: "scene_9", role: "old_jack", quote: "这是一张脏钞。" },
+  ];
 
   it("turns a reported line into a quoted one and attributes it to the speaker", async () => {
     const chat = async () => "老杰克把它揭下来，递给她：“这是一张脏钞。”";
@@ -341,7 +371,11 @@ describe("rewriteReportedSpeech", () => {
     });
 
     expect(r).toEqual({
-      scene_9: { narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”", role: "old_jack", index: 0 },
+      scene_9: {
+        narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”",
+        role: "old_jack",
+        index: 0,
+      },
     });
   });
 
@@ -397,12 +431,21 @@ describe("applyVoiceCastRewrite", () => {
     await writeFile(articlePath, original, "utf8");
 
     const scenes = await applyVoiceCastRewrite(dir, {
-      scene_9: { narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”", role: "old_jack", index: 0 },
+      scene_9: {
+        narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”",
+        role: "old_jack",
+        index: 0,
+      },
     });
 
-    expect(await readFile(path.join(dir, "article.md.bak"), "utf8")).toBe(original);
+    expect(await readFile(path.join(dir, "article.md.bak"), "utf8")).toBe(
+      original,
+    );
     expect(scenes.map(({ id, narration }) => ({ id, narration }))).toEqual([
-      { id: "scene_9", narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”\n" },
+      {
+        id: "scene_9",
+        narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”\n",
+      },
       { id: "scene_10", narration: "别的，一个字也不肯再讲。\n" },
     ]);
   });

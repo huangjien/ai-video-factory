@@ -147,9 +147,9 @@ describe("GLMProvider (todo 3) — docs.z.ai/devpack", () => {
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
     const port = (server.address() as AddressInfo).port;
     const p = new GLMProvider({ baseUrl: `http://127.0.0.1:${port}` });
-    await expect(
-      p.chat({ ...baseReq, thinking: "disabled" }),
-    ).rejects.toThrow(/unknown model/);
+    await expect(p.chat({ ...baseReq, thinking: "disabled" })).rejects.toThrow(
+      /unknown model/,
+    );
     expect(calls).toBe(1);
     await new Promise<void>((r) => server.close(() => r()));
   });

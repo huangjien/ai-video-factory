@@ -91,21 +91,44 @@ describe("staleness", () => {
 
 describe("lookupPrice / estimatePrice", () => {
   const prices = table({
-    prices: [entry({}), entry({ provider: "edge", model: "zh-CN-YunjianNeural", capability: "tts", unit: "per-minute", price: 0, tier: 2, source: "official" })],
+    prices: [
+      entry({}),
+      entry({
+        provider: "edge",
+        model: "zh-CN-YunjianNeural",
+        capability: "tts",
+        unit: "per-minute",
+        price: 0,
+        tier: 2,
+        source: "official",
+      }),
+    ],
   });
 
   it("matches on provider/model/capability", () => {
     expect(
-      lookupPrice(prices, { provider: "openai", model: "gpt-image-2.6-flare", capability: "image" })?.price,
+      lookupPrice(prices, {
+        provider: "openai",
+        model: "gpt-image-2.6-flare",
+        capability: "image",
+      })?.price,
     ).toBe(0.0203);
   });
   it("returns undefined for unknown models", () => {
     expect(
-      lookupPrice(prices, { provider: "glm", model: "glm-5.4", capability: "chat" }),
+      lookupPrice(prices, {
+        provider: "glm",
+        model: "glm-5.4",
+        capability: "chat",
+      }),
     ).toBeUndefined();
   });
   it("estimates spend from units", () => {
-    const hit = lookupPrice(prices, { provider: "openai", model: "gpt-image-2.6-flare", capability: "image" })!;
+    const hit = lookupPrice(prices, {
+      provider: "openai",
+      model: "gpt-image-2.6-flare",
+      capability: "image",
+    })!;
     expect(estimatePrice(hit, 47)).toEqual({ amount: 0.9541, currency: "usd" });
   });
   it("keeps a pending entry unknown — never free", () => {
@@ -119,8 +142,13 @@ describe("loadModelPrices", () => {
   it("throws with the file path when malformed", () => {
     const root = mkdtempSync(path.join(tmpdir(), "vf-prices-"));
     mkdirSync(path.join(root, "config"), { recursive: true });
-    writeFileSync(path.join(root, "config", "model-prices.yaml"), "schema: [unclosed");
-    expect(() => loadModelPrices(root)).toThrow(/model-prices\.yaml is malformed/);
+    writeFileSync(
+      path.join(root, "config", "model-prices.yaml"),
+      "schema: [unclosed",
+    );
+    expect(() => loadModelPrices(root)).toThrow(
+      /model-prices\.yaml is malformed/,
+    );
     rmSync(root, { recursive: true, force: true });
   });
 });

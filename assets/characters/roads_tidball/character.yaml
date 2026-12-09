@@ -24,13 +24,15 @@ anchors:
   props:
     value: 肩上的帆布钱袋，袋口用麻绳扎紧
     basis: sourced
-    source: 原文「with their booty in a stout canvas bag」「tied the mouth of it tightly
+    source:
+      原文「with their booty in a stout canvas bag」「tied the mouth of it tightly
       with a cord」
 voice:
   zh-CN:
     voice_id: Chinese (Mandarin)_Unrestrained_Young_Man
     provider: minimax
-    note: 洒脱不羁的成年男声——话密、爱开玩笑，正对得上原文那句「it ain't the roads we take; it's what's inside
+    note:
+      洒脱不羁的成年男声——话密、爱开玩笑，正对得上原文那句「it ain't the roads we take; it's what's inside
       of us」
   en-US:
     voice_id: en-US-RogerNeural

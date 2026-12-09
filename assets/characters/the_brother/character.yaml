@@ -8,7 +8,8 @@ anchors:
   face_shape:
     value: 四十上下，圆方脸，红润，浓眉，上唇一撮浓密短髭，下巴留短胡茬，笑起来眼角堆出细纹
     basis: inferred
-    note: 服化定妆（editorial/v2 定妆照为准），据原文「another accessory」「my guilt rests
+    note:
+      服化定妆（editorial/v2 定妆照为准），据原文「another accessory」「my guilt rests
       lightly」的轻佻口吻定神态。
   silhouette:
     value: 壮实，站姿松垮、肩膀略前倾；一只手常搭在餐具柜边

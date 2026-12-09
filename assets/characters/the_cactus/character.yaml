@@ -8,7 +8,8 @@ anchors:
   face_shape:
     value: 一株热带仙人掌：扁平厚实的深绿肉质茎节从基部叠生，向上伸出多根细长的带状肉质长叶，叶端渐尖、微微下弯又向上翘，似触须般向人招手
     basis: sourced
-    source: O. Henry, "The Cactus" (1902)——"long, tentacular leaves that perpetually
+    source:
+      O. Henry, "The Cactus" (1902)——"long, tentacular leaves that perpetually
       swayed with the slightest breeze with a peculiar beckoning motion"
   silhouette:
     value: 小型桌面盆栽，总高一拃半；长叶从盆口向四周放射伸展，最长的一根伸到桌沿之外；植株轮廓在任何镜次里保持同一株形——叶的数量、长度与弯曲方向不得随镜变化
@@ -17,12 +18,14 @@ anchors:
   costume:
     value: 未上釉的红陶盆（red earthen jar），粗陶颗粒质感，盆口弧线压住画面下缘；盆土表面有一小团干泥
     basis: sourced
-    source: O. Henry, "The Cactus" (1902)——"a singular-looking green plant in a red
+    source:
+      O. Henry, "The Cactus" (1902)——"a singular-looking green plant in a red
       earthen jar"
   props:
     value: 一枚素白小纸签用细绳系在植株基部，纸签上不出现任何文字（Ventomarme 西文由后期叠加）
     basis: sourced
-    source: O. Henry, "The Cactus" (1902)——"a tag upon the plant bearing a barbarous
+    source:
+      O. Henry, "The Cactus" (1902)——"a tag upon the plant bearing a barbarous
       foreign or botanical name"
 variants: []
 references:

@@ -104,7 +104,12 @@ async function uploadShortsToYouTube(
     writeFileSync(
       path.join(shortDir, "upload.json"),
       JSON.stringify(
-        { videoId, watchUrl, privacy: "private", uploadedAt: new Date().toISOString() },
+        {
+          videoId,
+          watchUrl,
+          privacy: "private",
+          uploadedAt: new Date().toISOString(),
+        },
         null,
         2,
       ),

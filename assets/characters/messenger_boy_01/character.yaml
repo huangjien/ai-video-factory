@@ -26,7 +26,8 @@ anchors:
       - 一只磨旧的棕色皮箱
       - 手心里的半美元硬币
     basis: sourced
-    source: 欧·亨利《By Courier》原文（Wikisource, The Four Million）："Behind him tagged a
+    source:
+      欧·亨利《By Courier》原文（Wikisource, The Four Million）："Behind him tagged a
       boy carrying a suit-case."；"He touched the brim of the old plaid bicycle
       cap perched on the back of his head."；"The young man dropped a half-dollar
       into the boy's hand."

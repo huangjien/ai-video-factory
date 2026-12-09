@@ -16,7 +16,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 
 function parseArgs(argv) {
   const args = {
@@ -37,7 +40,9 @@ function parseArgs(argv) {
     else throw new Error(`unknown flag ${argv[i]}`);
   }
   if (args.project === undefined)
-    throw new Error("usage: node scripts/place-keyframes.mjs --project projects/<slug> [--lang en-US] [--workdir vertical] [--map map.json] [--crop 9:16]");
+    throw new Error(
+      "usage: node scripts/place-keyframes.mjs --project projects/<slug> [--lang en-US] [--workdir vertical] [--map map.json] [--crop 9:16]",
+    );
   return args;
 }
 
@@ -61,8 +66,12 @@ const frameMap = args.map
 
 const draft = await import(path.join(repoRoot, "packages/draft/dist/index.js"));
 const make = await import(path.join(repoRoot, "packages/make/dist/index.js"));
-const visualCache = await import(path.join(repoRoot, "packages/make/dist/visual-cache.js"));
-const generators = await import(path.join(repoRoot, "packages/media-generators/dist/index.js"));
+const visualCache = await import(
+  path.join(repoRoot, "packages/make/dist/visual-cache.js")
+);
+const generators = await import(
+  path.join(repoRoot, "packages/media-generators/dist/index.js")
+);
 const learn = await import(path.join(repoRoot, "packages/learn/dist/index.js"));
 const { resolveSceneCast } = await import(
   path.join(repoRoot, "packages/make/dist/scene-cast.js")
@@ -78,7 +87,10 @@ const learned = wsRoot
   : "";
 const imageDir = path.join(workRoot, "assets/images");
 const bakeManifest = await generators.loadBakeManifest(imageDir);
-const size = visualCache.requestedImageSize(args.imageProvider, article.frontmatter.format ?? "landscape");
+const size = visualCache.requestedImageSize(
+  args.imageProvider,
+  article.frontmatter.format ?? "landscape",
+);
 
 let placed = 0;
 let missing = [];
@@ -92,7 +104,9 @@ for (let i = 0; i < article.scenes.length; i++) {
     `scene-${String(landscapeScene).padStart(2, "0")}-first.png`,
   );
   if (!existsSync(firstFrame)) {
-    missing.push(`scene-${String(n).padStart(2, "0")} ← landscape ${landscapeScene}`);
+    missing.push(
+      `scene-${String(n).padStart(2, "0")} ← landscape ${landscapeScene}`,
+    );
     continue;
   }
   const cast = resolveSceneCast(projectRoot, article, i);
@@ -110,26 +124,31 @@ for (let i = 0; i < article.scenes.length; i++) {
     height: size.height,
   });
   const imagePath = path.join(imageDir, `scene_${n}.jpg`);
-  const resizeOp = args.crop === "9:16"
-    ? [
-        "from PIL import Image",
-        "import sys",
-        "im = Image.open(sys.argv[1]).convert('RGB')",
-        "w, h = im.size",
-        "cw = int(h * 9 / 16)",
-        "left = (w - cw) // 2",
-        "im = im.crop((left, 0, left + cw, h)).resize((1080, 1920), Image.LANCZOS)",
-        "im.save(sys.argv[2], 'JPEG', quality=92)",
-      ].join("\n")
-    : [
-        "from PIL import Image",
-        "import sys",
-        "Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'JPEG', quality=92)",
-      ].join("\n");
+  const resizeOp =
+    args.crop === "9:16"
+      ? [
+          "from PIL import Image",
+          "import sys",
+          "im = Image.open(sys.argv[1]).convert('RGB')",
+          "w, h = im.size",
+          "cw = int(h * 9 / 16)",
+          "left = (w - cw) // 2",
+          "im = im.crop((left, 0, left + cw, h)).resize((1080, 1920), Image.LANCZOS)",
+          "im.save(sys.argv[2], 'JPEG', quality=92)",
+        ].join("\n")
+      : [
+          "from PIL import Image",
+          "import sys",
+          "Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], 'JPEG', quality=92)",
+        ].join("\n");
   execFileSync("python3", ["-c", resizeOp, firstFrame, imagePath]);
   writeFileSync(
     visualCache.imageCacheSidecarPath(imagePath),
-    JSON.stringify({ cacheKey: key, createdAt: new Date().toISOString() }, null, 2),
+    JSON.stringify(
+      { cacheKey: key, createdAt: new Date().toISOString() },
+      null,
+      2,
+    ),
     "utf8",
   );
   placed++;

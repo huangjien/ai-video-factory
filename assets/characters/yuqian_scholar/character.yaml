@@ -36,7 +36,7 @@ voice:
     note: 清晰爽利的成年男声，能从坦然自然收紧到失望与诘问。 英语试音待剪辑确认。
 variants: []
 references:
-- style: period-cinema
-  version: v1
-  status: candidate
-  file: refs/period-cinema/v1.jpg
+  - style: period-cinema
+    version: v1
+    status: candidate
+    file: refs/period-cinema/v1.jpg

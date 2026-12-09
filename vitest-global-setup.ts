@@ -36,6 +36,9 @@ export default function setup(): void {
     "GEMINI_API_KEY",
     "GLM_API_KEY",
     "MINIMAX_API_KEY",
+    "MINIMAX_VIDEO_API_KEY",
+    "CLOUDFLARE_ACCOUNT_ID",
+    "CLOUDFLARE_API_TOKEN",
   ]) {
     delete process.env[key];
   }

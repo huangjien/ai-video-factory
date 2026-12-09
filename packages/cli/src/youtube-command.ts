@@ -107,7 +107,12 @@ export function defaultClientSecretPath(): string {
  *  plist baked a revoked token on 2026-11-23 and every auto-run's upload
  *  failed with invalid_grant until the plist was re-installed). */
 export function storedYouTubeRefreshToken(
-  file: string = path.join(process.env["HOME"] ?? "~", ".config", "secrets", "ai.env"),
+  file: string = path.join(
+    process.env["HOME"] ?? "~",
+    ".config",
+    "secrets",
+    "ai.env",
+  ),
 ): string | undefined {
   if (!existsSync(file)) return undefined;
   const line = readFileSync(file, "utf8")

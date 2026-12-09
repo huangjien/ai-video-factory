@@ -228,7 +228,10 @@ describe("voiceFor — the voice that reads a character in one language", () => 
   const cast = CharacterProfileSchema.parse({
     ...structuredClone(PROFILE),
     voice: {
-      "zh-CN": { voice_id: "Chinese (Mandarin)_Radio_Host", provider: "minimax" },
+      "zh-CN": {
+        voice_id: "Chinese (Mandarin)_Radio_Host",
+        provider: "minimax",
+      },
       "en-US": { voice_id: "en-US-ChristopherNeural", provider: "edge" },
     },
   });

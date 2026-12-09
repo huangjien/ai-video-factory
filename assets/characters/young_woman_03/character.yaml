@@ -7,7 +7,8 @@ anchors:
   face_shape:
     value: 年轻而细腻的面部轮廓，眉眼清亮，嘴角一线克制的弧度
     basis: inferred
-    note: 原文只写 "the fine and youthful contours of her cheek" 与 "the arch though
+    note:
+      原文只写 "the fine and youthful contours of her cheek" 与 "the arch though
       resolute curve of her lips"；具体五官为试装设定
   silhouette:
     value: 身形纤细，肩线窄，坐姿端正
@@ -25,7 +26,8 @@ anchors:
     value:
       - 一封米色素封信
     basis: sourced
-    source: 欧·亨利《By Courier》原文（Wikisource, The Four Million）："The young lady
+    source:
+      欧·亨利《By Courier》原文（Wikisource, The Four Million）："The young lady
       unfolded the letter, somewhat doubtfully, and read it."；"The young lady
       refolded the letter, and handed it back to the boy."
     note: 信纸为原文所记，颜色属美术设定

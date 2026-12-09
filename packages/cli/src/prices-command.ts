@@ -80,7 +80,11 @@ function renderList(prices: ModelPrices, today: Date): string {
     const capability = ROLE_CAPABILITY[role];
     if (capability === undefined) continue;
     for (const [providerName, model] of Object.entries(providers)) {
-      const hit = lookupPrice(prices, { provider: providerName, model, capability });
+      const hit = lookupPrice(prices, {
+        provider: providerName,
+        model,
+        capability,
+      });
       if (hit === undefined) missing.push(`${role}: ${providerName}/${model}`);
     }
   }
@@ -103,7 +107,8 @@ async function publish(repoRoot: string): Promise<number> {
   const endpoint = new URL(
     process.env["DATA_API_URL"] ?? "https://data.huangjien.com/api/v1/",
   );
-  if (!endpoint.pathname.endsWith("/")) endpoint.pathname = `${endpoint.pathname}/`;
+  if (!endpoint.pathname.endsWith("/"))
+    endpoint.pathname = `${endpoint.pathname}/`;
 
   const documents: { name: string; body: string }[] = [
     {
@@ -157,7 +162,10 @@ export function registerPrices(program: Command): void {
       "模型价格表（config/model-prices.yaml）：查看新鲜度与覆盖缺口，发布 JSON 给 website 同页展示",
     )
     .argument("[verb]", "list（默认）| publish")
-    .option("--cwd <dir>", "repo root (default: walk up to pnpm-workspace.yaml)")
+    .option(
+      "--cwd <dir>",
+      "repo root (default: walk up to pnpm-workspace.yaml)",
+    )
     .action(async (verb: string | undefined, opts: { cwd?: string }) => {
       const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
       if (!existsSync(path.join(repoRoot, "config", "model-prices.yaml"))) {

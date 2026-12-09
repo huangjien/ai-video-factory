@@ -240,7 +240,10 @@ describe("effectiveTtsVoice — the fallback follows the backend", () => {
     expect(effectiveTtsVoice(undefined, "zh-CN", "edge")).toBe(
       "zh-CN-YunjianNeural",
     );
-    // No provider stated at all → the historical Edge default.
-    expect(effectiveTtsVoice(undefined, "zh-CN")).toBe("zh-CN-YunjianNeural");
+    // No provider stated at all → the configured default backend's voice
+    // (routing.narration.default in config/llm.yaml is MiniMax).
+    expect(effectiveTtsVoice(undefined, "zh-CN")).toBe(
+      "Chinese (Mandarin)_Male_Announcer",
+    );
   });
 });

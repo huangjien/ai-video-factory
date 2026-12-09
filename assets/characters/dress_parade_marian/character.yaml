@@ -1,0 +1,54 @@
+schema: character-profile/1
+id: dress_parade_marian
+name: 玛丽安（Miss Marian）
+identity:
+  era_region: 1900 年代初的纽约（The Four Million 时代）
+  role: 富家小姐，故意借女仆玛丽的旧衣与草帽上街，装成店员试探这个城市里的男人；全片揭晓的一方
+anchors:
+  face_shape:
+    value: 细长鹅蛋脸，眉色淡而平直，眼神快活而和气（merry and kind）；嘴角常有一点克制的笑，不张扬
+    basis: inferred
+    note: 原文写「pretty in a refined way」「her eye was both merry and
+      kind」，不记五官；面相为本片造型设定。欧裔白人面孔特征明写。
+  silhouette:
+    value: 二十多岁，身形纤细，肩线窄；站着时姿态端正，穿回自己的衣裳后那种端庄才回来
+    basis: inferred
+    note: 原文「a model for the self-respecting working girl of the best
+      type」——她演得出店员的体面，也藏得住富家小姐的骨架。
+  hair:
+    value: 深栗色头发在脑后盘起，鬓边留几缕碎发；上街时用一条旧布把头发拢住
+    basis: inferred
+    note: 原文只写「her glossy dark-brown hair showed its coils beneath a cheap hat of
+      black straw」。
+  costume:
+    value:
+      - 上街装扮：素净的黑色旧连衣裙，深色裙身浆洗得发白，配一顶黑草帽，帽上只有一条天鹅绒带子和一个绒结
+      - 家中装扮：深色丝质长裙，领口别一枚素净胸针，头发重新梳整
+    basis: inferred
+    note: 原文记「inexpensively clothed in a plain black dress」「a cheap hat of black
+      straw whose only ornament was a velvet ribbon and bow」「My costume and
+      Marie's hat were just what I needed」。两套服装是本片的身份机关——同一件草帽在街上是伪装，在门厅里什么也不是。
+  props:
+    value:
+      - 一顶借来的黑草帽（天鹅绒带子 + 绒结）
+      - 一方素色手帕
+    basis: sourced
+    source: O. Henry, "Lost on Dress Parade" (1906)——"a cheap hat of black straw
+      whose only ornament was a velvet ribbon and bow"；"My costume and Marie's
+      hat were just what I needed. Every one thought I was a shopgirl, I am
+      sure."
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Warm_Girl
+    provider: minimax
+    note: 青年女声，柔暖不甜腻——她说话时带着一层教养的从容，不该是活泼甜美的少女腔
+  en-US:
+    voice_id: en-US-JennyNeural
+    provider: edge
+    note: 年轻女声，语速平稳；英文版旁白同为 Edge，语种内只有一家后端
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: candidate
+    file: refs/editorial/v1.jpg

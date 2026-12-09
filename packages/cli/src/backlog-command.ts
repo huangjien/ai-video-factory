@@ -328,7 +328,9 @@ export async function runBacklogRecord(
   if (opts.defectResolve !== undefined) {
     const index = Number(opts.defectResolve);
     if (!Number.isInteger(index) || index < 1) {
-      console.error(`✗ --defect-resolve: 序号从 1 开始（收到 ${opts.defectResolve}）`);
+      console.error(
+        `✗ --defect-resolve: 序号从 1 开始（收到 ${opts.defectResolve}）`,
+      );
       return 1;
     }
   }
@@ -428,7 +430,9 @@ export async function runBacklogRecord(
     changed = true;
   }
   if (!changed) {
-    console.log(`  nothing to record — ${entry.id} already carries these receipts`);
+    console.log(
+      `  nothing to record — ${entry.id} already carries these receipts`,
+    );
     return 0;
   }
   saveBacklogStore(repoRoot, store);
@@ -585,11 +589,11 @@ export function registerBacklog(program: Command): void {
       "stage receipts to stamp, e.g. script-review characters",
     )
     .option("--kind <kind>", 'adaptation kind — only "novel" is defined')
-    .option("--defect <text>", "append an open defect (rendered on backlog status)")
     .option(
-      "--defect-resolve <n>",
-      "resolve the n-th open defect (1-based)",
+      "--defect <text>",
+      "append an open defect (rendered on backlog status)",
     )
+    .option("--defect-resolve <n>", "resolve the n-th open defect (1-based)")
     .option(
       "--project <slug>",
       "link the entry to a produced project (projects/<slug> must exist)",

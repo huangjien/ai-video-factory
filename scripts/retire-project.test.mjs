@@ -25,7 +25,7 @@ function fakeApi() {
         files.set(rel, meta.sha256);
       }
     },
-    fetch: async (url) => {
+    fetch: async () => {
       const items = [...files.entries()].map(([p, sha256]) => ({
         path: p,
         sha256,

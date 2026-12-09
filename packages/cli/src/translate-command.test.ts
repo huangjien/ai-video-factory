@@ -292,7 +292,13 @@ describe("runTranslate", () => {
     const out = logs.join("\n");
     expect(out).toMatch(/\[1\] translate article/);
     expect(out).toMatch(/calls=\d+ tokens in=\d+ out=\d+/);
-    const l10n = path.join(projectsRoot, "projects", "tr-trace", "l10n", "en-US");
+    const l10n = path.join(
+      projectsRoot,
+      "projects",
+      "tr-trace",
+      "l10n",
+      "en-US",
+    );
     const runs = path.join(l10n, "runs");
     const files = existsSync(runs) ? readdirSync(runs) : [];
     expect(files.some((f) => f.startsWith("translate-"))).toBe(true);

@@ -1050,7 +1050,10 @@ export async function translateArticle(
     try {
       res = await provider.chat(req);
     } catch (err) {
-      if (opts.fallback === undefined || !isQuotaError((err as Error).message)) {
+      if (
+        opts.fallback === undefined ||
+        !isQuotaError((err as Error).message)
+      ) {
         throw err;
       }
       provider = opts.fallback;

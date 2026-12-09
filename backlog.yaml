@@ -2672,10 +2672,28 @@ ideas:
     progress:
       make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-09T01:02:55.616Z"}'
       make-zh: 2026-12-09T01:12:14.506Z
+      translate-en: 2026-12-09T05:23:36.311Z
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-09T05:25:21.312Z"}'
+      make-en: 2026-12-09T05:32:02.324Z
+      publish-yt-zh: 2026-12-09T05:36:48.314Z
+      publish-yt-en: 2026-12-09T05:40:20.850Z
+      vertical-zh: 2026-12-09T05:45:01.268Z
+      shorts-zh: 2026-12-09T05:45:41.269Z
+      vertical-en: 2026-12-09T05:54:31.895Z
+      shorts-en: 2026-12-09T05:55:01.179Z
+      publish-zh: 2026-12-09T05:57:50.773Z
+      publish-en: 2026-12-09T05:57:50.773Z
     quality:
       sfx: mock
       voice: single
-      at: 2026-12-09T01:12:14.548Z
+      at: 2026-12-09T05:32:02.364Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1HiCezZEwR
+      yt-zh: https://youtu.be/iUoxonk-b30
+      yt-en: https://youtu.be/D5f66GzcQbs
+      bili-en: https://www.bilibili.com/video/BV1WvCezbEx8
+      yt-short-zh: https://youtu.be/9mmDe9N5v4U
+      yt-short-en: https://youtu.be/uqirF3cUS7U
   - id: 2026-11-20-没有词级时间戳时-字幕是如何与语音同步的
     topic: 没有词级时间戳时，字幕是如何与语音同步的
     status: proposed

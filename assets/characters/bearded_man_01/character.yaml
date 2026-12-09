@@ -3,13 +3,15 @@ id: bearded_man_01
 name: 棕色尖胡须男子 01（圆框眼镜）
 identity:
   era_region: 20 世纪初的纽约
-  role: 建筑制图员（欧·亨利《女巫的面包》布卢姆伯格）；说英语带着浓重的德国口音（原文："He spoke English with a strong
+  role:
+    建筑制图员（欧·亨利《女巫的面包》布卢姆伯格）；说英语带着浓重的德国口音（原文："He spoke English with a strong
     German accent."）
 anchors:
   face_shape:
     value: 圆框眼镜后面一双蓝眼睛，眉毛浓而平直，颧骨不高
     basis: sourced
-    source: 欧·亨利《Witches' Loaves》原文（Wikisource, Sixes and Sevens）："a middle-aged
+    source:
+      欧·亨利《Witches' Loaves》原文（Wikisource, Sixes and Sevens）："a middle-aged
       man, wearing spectacles and a brown beard trimmed to a careful point"；"his
       blue eyes blazing behind his spectacles"
     note: 眼镜与蓝眼是原文所记；眉形与颧骨为美术设定
@@ -28,7 +30,8 @@ anchors:
   costume:
     value: 洗得发白的深灰衬衫、褪色马甲、袖口磨破的旧西装外套，皱巴巴的深色长裤
     basis: sourced
-    source: 原文："His clothes were worn and darned in places, and wrinkled and baggy
+    source:
+      原文："His clothes were worn and darned in places, and wrinkled and baggy
       in others. But he looked neat, and had very good manners."
     note: 破旧而整洁是原文所记；具体衣物件数与颜色为美术设定
   props:
@@ -37,7 +40,8 @@ anchors:
       - 一卷描好的市政厅设计图
       - 手指侧面常年沾着的红褐色印子
     basis: sourced
-    source: 原文："laid his nickel on the showcase"；"drawing a plan for a new city
+    source:
+      原文："laid his nickel on the showcase"；"drawing a plan for a new city
       hall"；"Once Miss Martha saw a red and brown stain on his fingers"
     note: 物件与手上的印子为原文所记
 variants: []

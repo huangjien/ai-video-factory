@@ -252,7 +252,10 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     for (const suffix of [".wav", ".wav.json"] as const) {
       const source = path.join(sourceAudioDir, `${scene.id}${suffix}`);
       if (existsSync(source)) {
-        copyFileSync(source, path.join(verticalAudioDir, `${scene.id}${suffix}`));
+        copyFileSync(
+          source,
+          path.join(verticalAudioDir, `${scene.id}${suffix}`),
+        );
       }
     }
   }
@@ -373,9 +376,11 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
   }
   console.log(`✓ vertical master: ${masterPath}`);
   // 阶段回执（2026-12-08）：竖版母带上账本（vertical-<lang>）。
-  recordProgress(findRepoRoot(opts.cwd ?? process.cwd()), slugForProjectRoot(verticalRoot), [
-    verticalRoot.includes("l10n") ? "vertical-en" : "vertical-zh",
-  ]);
+  recordProgress(
+    findRepoRoot(opts.cwd ?? process.cwd()),
+    slugForProjectRoot(verticalRoot),
+    [verticalRoot.includes("l10n") ? "vertical-en" : "vertical-zh"],
+  );
   syncBacklogQuietly(findRepoRoot(opts.cwd ?? process.cwd()));
   return 0;
 }

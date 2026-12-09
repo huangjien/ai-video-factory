@@ -1,10 +1,10 @@
 case: user-idea-seed-preserved
 agent: draft
-prompt_hash: sha256:abbd47d596d697e0435ec8ddf24cab3d1344f829f8bf1cb32296a4069b9ec853
+prompt_hash: sha256:cbd1a82871d5d2e407afc3573517bf033d3c7ceae2eb808255d8021ab098fb27
 messages:
   - role: system
-    bytes: 29853
-    content_sha256: sha256:d154315ce0aaeb4a65c81b4a4594dbb501a0a45b588dde2ba07229fbdc77b873
+    bytes: 30435
+    content_sha256: sha256:42ac676d691f93cbf0f742b11c39ec3307f89b739acee88941914c9b55c4613f
     blocks:
       - § 1a. HUMAN VOICE (no machine prose)
       - "Endings:"

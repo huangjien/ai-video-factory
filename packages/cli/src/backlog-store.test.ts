@@ -301,7 +301,10 @@ describe("novelGatesPending — the two human approval gates", () => {
       "storyboard-frames",
     ]);
     novel.progress = { "script-review": "2026-12-07T08:00:00Z" };
-    expect(novelGatesPending(novel)).toEqual(["characters", "storyboard-frames"]);
+    expect(novelGatesPending(novel)).toEqual([
+      "characters",
+      "storyboard-frames",
+    ]);
     novel.progress = {
       "script-review": "2026-12-07T08:00:00Z",
       characters: "2026-12-07T09:00:00Z",

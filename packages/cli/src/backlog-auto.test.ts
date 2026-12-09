@@ -1141,7 +1141,13 @@ describe("pickTopOpenId — the judge just scored the last unjudged ideas", () =
             judged_at: "2026-12-05T00:00:00Z",
           },
         },
-        { id: "2026-12-02-b", topic: "还没评分", status: "idea" as const, source: "manual" as const, created: "2026-12-02" },
+        {
+          id: "2026-12-02-b",
+          topic: "还没评分",
+          status: "idea" as const,
+          source: "manual" as const,
+          created: "2026-12-02",
+        },
       ],
     };
     saveBacklogStore(repoRoot, store as never);
@@ -1161,8 +1167,15 @@ describe("pickTopOpenId — the judge just scored the last unjudged ideas", () =
     // The judge stamps the unjudged entry and exits 0.
     judgeMock.mockImplementation(() => {
       const fresh = loadBacklogStore(repoRoot);
-      const b = fresh.ideas.find((candidate) => candidate.id === "2026-12-02-b");
-      b!.judge = { score: 95, rank: 1, eligible: true, judged_at: "2026-12-06T12:00:00Z" };
+      const b = fresh.ideas.find(
+        (candidate) => candidate.id === "2026-12-02-b",
+      );
+      b!.judge = {
+        score: 95,
+        rank: 1,
+        eligible: true,
+        judged_at: "2026-12-06T12:00:00Z",
+      };
       saveBacklogStore(repoRoot, fresh);
       return 0;
     });

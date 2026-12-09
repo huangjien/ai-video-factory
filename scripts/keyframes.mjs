@@ -115,10 +115,7 @@ const plainChain = createImageChain(providerChain(route));
 // budget is separate from the drained Token Plan), with OpenAI kept as
 // the last resort for the shots that outlive every plan.
 const referenceChain = createImageChain([
-  ...new Set([
-    ...providerChain(route, "minimax-h3", true),
-    "openai",
-  ]),
+  ...new Set([...providerChain(route, "minimax-h3", true), "openai"]),
 ]);
 const framesDir = path.join(projectRoot, "assets/frames");
 mkdirSync(framesDir, { recursive: true });

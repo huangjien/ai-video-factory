@@ -19,18 +19,28 @@ const identity = (id: string, name: string): SceneIdentity => ({
 describe("buildCastBlock", () => {
   it("binds each reference image to a role and says one person per role", () => {
     const block = buildCastBlock(
-      [identity("roads_dodson", "多德森（Shark Dodson）"), identity("roads_tidball", "鲍勃·蒂德尔（Bob Tidball）")],
+      [
+        identity("roads_dodson", "多德森（Shark Dodson）"),
+        identity("roads_tidball", "鲍勃·蒂德尔（Bob Tidball）"),
+      ],
       IMAGE_PROMPT_BUDGET,
     );
-    expect(block).toContain("Reference image 1 is 多德森（Shark Dodson） (roads_dodson)");
-    expect(block).toContain("Reference image 2 is 鲍勃·蒂德尔（Bob Tidball） (roads_tidball)");
+    expect(block).toContain(
+      "Reference image 1 is 多德森（Shark Dodson） (roads_dodson)",
+    );
+    expect(block).toContain(
+      "Reference image 2 is 鲍勃·蒂德尔（Bob Tidball） (roads_tidball)",
+    );
     expect(block).toContain("one person per role");
   });
 
   it("never repeats the full anchors — the brief already carries them", () => {
     // image-prompt.ts is explicit that anchors must not be duplicated, and
     // the duplication is what overflowed MiniMax's 1500-character cap.
-    const block = buildCastBlock([identity("roads_dodson", "多德森")], IMAGE_PROMPT_BUDGET);
+    const block = buildCastBlock(
+      [identity("roads_dodson", "多德森")],
+      IMAGE_PROMPT_BUDGET,
+    );
     expect(block).not.toContain("手里一支双发的旧左轮");
     expect(block).not.toContain("深土黄色粗布长衫");
   });

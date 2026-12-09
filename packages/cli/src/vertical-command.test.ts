@@ -253,11 +253,7 @@ describe("runVertical", () => {
     const code = await runVertical({ project: "demo-film", cwd: repoRoot });
 
     expect(code).toBe(0);
-    const vAudio = path.join(
-      verticalRootFor(proj),
-      "assets",
-      "audio",
-    );
+    const vAudio = path.join(verticalRootFor(proj), "assets", "audio");
     expect(existsSync(path.join(vAudio, "scene_1.wav"))).toBe(true);
     expect(existsSync(path.join(vAudio, "scene_1.wav.json"))).toBe(true);
     expect(existsSync(path.join(vAudio, "scene_2.wav"))).toBe(false);

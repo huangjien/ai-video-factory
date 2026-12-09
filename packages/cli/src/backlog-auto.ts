@@ -1165,12 +1165,7 @@ export async function runBacklogAuto(
  *  itself completed; the decision lives in `error`. */
 async function recordRun(
   repoRoot: string,
-  status:
-    | "skipped"
-    | "dry-run"
-    | "failed"
-    | "succeeded"
-    | "awaiting-approval",
+  status: "skipped" | "dry-run" | "failed" | "succeeded" | "awaiting-approval",
   conditions: string[],
   startedAt: number,
   slug?: string,

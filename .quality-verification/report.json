@@ -12,10 +12,7 @@
         "ok": true,
         "attempts": [
           {
-            "command": [
-              "pnpm",
-              "lint"
-            ],
+            "command": ["pnpm", "lint"],
             "cwd": "/Users/huangjien/workspace/ai-video-factory",
             "exit_code": 0,
             "duration_s": 0.45937371253967285,
@@ -33,10 +30,7 @@
         "ok": true,
         "attempts": [
           {
-            "command": [
-              "pnpm",
-              "test"
-            ],
+            "command": ["pnpm", "test"],
             "cwd": "/Users/huangjien/workspace/ai-video-factory",
             "exit_code": 0,
             "duration_s": 178.49945402145386,
@@ -56,10 +50,7 @@
         "ok": true,
         "attempts": [
           {
-            "command": [
-              "pnpm",
-              "build"
-            ],
+            "command": ["pnpm", "build"],
             "cwd": "/Users/huangjien/workspace/ai-video-factory",
             "exit_code": 0,
             "duration_s": 0.19479608535766602,

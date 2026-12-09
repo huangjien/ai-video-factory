@@ -26,7 +26,8 @@ anchors:
       - 上衣内袋里的几封素色信
       - 半美元硬币与一枚银元
     basis: sourced
-    source: 欧·亨利《By Courier》原文（Wikisource, The Four Million）："The young man took out
+    source:
+      欧·亨利《By Courier》原文（Wikisource, The Four Million）："The young man took out
       his handkerchief and wiped his brow. It was a good handkerchief."；"His
       hand flew to the inside pocket of his coat, and drew out a handful of
       letters."；"The young man dropped a half-dollar into the boy's

@@ -385,15 +385,10 @@ async function renderScenesIncrementally(
         const job = stale[nextJob];
         if (job === undefined) break;
         nextJob += 1;
-        await renderSceneToVideo(
-          renderPlan,
-          job.sceneId,
-          job.file,
-          {
-            ...(browserPool ? { browserPool } : {}),
-            ...(opts.requireFootage ? { requireFootage: true } : {}),
-          },
-        );
+        await renderSceneToVideo(renderPlan, job.sceneId, job.file, {
+          ...(browserPool ? { browserPool } : {}),
+          ...(opts.requireFootage ? { requireFootage: true } : {}),
+        });
         writeSceneCacheMeta(job.file, job.meta);
         result.renderedSceneIds.push(job.sceneId);
       }

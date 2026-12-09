@@ -171,7 +171,8 @@ export async function resolveVideoSourcesForScenes(opts: {
             ),
             new Promise<never>((_, reject) => {
               deadline = setTimeout(
-                () => reject(new Error("video source plan timed out after 180s")),
+                () =>
+                  reject(new Error("video source plan timed out after 180s")),
                 180_000,
               );
             }),

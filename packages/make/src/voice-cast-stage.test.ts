@@ -7,17 +7,16 @@ import { promisify } from "node:util";
 
 import { parseArticle } from "@video/draft";
 
-import {
-  runVoiceCast,
-  type SynthesizeSegment,
-} from "./voice-cast-stage.js";
+import { runVoiceCast, type SynthesizeSegment } from "./voice-cast-stage.js";
 import type { VoiceCastChat } from "./voice-cast.js";
 
 const exec = promisify(execFile);
 const dirs: string[] = [];
 
 afterEach(async () => {
-  await Promise.all(dirs.splice(0).map((d) => rm(d, { recursive: true, force: true })));
+  await Promise.all(
+    dirs.splice(0).map((d) => rm(d, { recursive: true, force: true })),
+  );
 });
 
 async function project(narrations: Record<string, string>): Promise<string> {
@@ -49,8 +48,16 @@ function fakeSynth(spoken: string[]): SynthesizeSegment {
     spoken.push(segment.speaker);
     const file = path.join(tmpdir(), `vc-${process.pid}-${spoken.length}.wav`);
     await exec("ffmpeg", [
-      "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "1",
-      "-c:a", "pcm_s16le", "-y", file,
+      "-f",
+      "lavfi",
+      "-i",
+      "anullsrc=r=44100:cl=mono",
+      "-t",
+      "1",
+      "-c:a",
+      "pcm_s16le",
+      "-y",
+      file,
     ]);
     return { file, durationSec: 1 };
   };
@@ -77,8 +84,23 @@ describe("runVoiceCast", () => {
     const plain = path.join(dir, "assets/audio/scene_2.wav");
     await exec("mkdir", ["-p", path.join(dir, "assets/audio")]);
     for (const f of [wav, plain]) {
-      await exec("ffmpeg", ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "1", "-c:a", "pcm_s16le", "-y", f]);
-      await writeFile(`${f}.json`, JSON.stringify({ cacheKey: "key-1" }), "utf8");
+      await exec("ffmpeg", [
+        "-f",
+        "lavfi",
+        "-i",
+        "anullsrc=r=44100:cl=mono",
+        "-t",
+        "1",
+        "-c:a",
+        "pcm_s16le",
+        "-y",
+        f,
+      ]);
+      await writeFile(
+        `${f}.json`,
+        JSON.stringify({ cacheKey: "key-1" }),
+        "utf8",
+      );
     }
     const spoken: string[] = [];
     const chat = chatAnswering({
@@ -96,7 +118,9 @@ describe("runVoiceCast", () => {
     const result = await runVoiceCast({
       ...base,
       projectRoot: dir,
-      article: parseArticle(await readFile(path.join(dir, "article.md"), "utf8")),
+      article: parseArticle(
+        await readFile(path.join(dir, "article.md"), "utf8"),
+      ),
       chat,
       synthesize: fakeSynth(spoken),
     });
@@ -106,13 +130,27 @@ describe("runVoiceCast", () => {
     expect(spoken).toEqual(["narrator", "twenty", "narrator", "mike"]);
     // Two 1 s segments + one 0.22 s speaker-change gap ≈ 2.2 s; the untouched scene keeps its 1 s.
     const dur = async (f: string) =>
-      Number((await exec("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])).stdout.trim());
+      Number(
+        (
+          await exec("ffprobe", [
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            f,
+          ])
+        ).stdout.trim(),
+      );
     expect(await dur(wav)).toBeGreaterThan(2.1);
     expect(await dur(plain)).toBeCloseTo(1, 1);
     const sidecar = JSON.parse(await readFile(`${wav}.json`, "utf8"));
     expect(sidecar.cacheKey).toBe("key-1");
     expect(sidecar.voiceCast.multi).toBe(true);
-    const record = JSON.parse(await readFile(path.join(dir, "voice-cast.json"), "utf8"));
+    const record = JSON.parse(
+      await readFile(path.join(dir, "voice-cast.json"), "utf8"),
+    );
     expect(record.cast.mike.voice).toBe("zh-CN-YunyangNeural");
   });
 
@@ -127,7 +165,9 @@ describe("runVoiceCast", () => {
         { id: "old_jack", name: "老杰克", gender: "male", tone: "gruff" },
       ],
       quotes: [{ scene: "scene_1", index: 0, role: "twenty" }],
-      reported: [{ scene: "scene_2", role: "old_jack", quote: "这是一张脏钞。" }],
+      reported: [
+        { scene: "scene_2", role: "old_jack", quote: "这是一张脏钞。" },
+      ],
     };
     const chat: VoiceCastChat = async (messages) => {
       const user = messages.at(-1)!.content;
@@ -140,7 +180,9 @@ describe("runVoiceCast", () => {
     const result = await runVoiceCast({
       ...base,
       projectRoot: dir,
-      article: parseArticle(await readFile(path.join(dir, "article.md"), "utf8")),
+      article: parseArticle(
+        await readFile(path.join(dir, "article.md"), "utf8"),
+      ),
       chat,
       synthesize: fakeSynth(spoken),
     });
@@ -151,18 +193,25 @@ describe("runVoiceCast", () => {
       "头顶那张说：“老杰克要大闹一场。”",
       "老杰克把它揭下来，递给她：“这是一张脏钞。”",
     ]);
-    expect(await readFile(path.join(dir, "article.md.bak"), "utf8")).toMatch(/说这是一张脏钞/);
+    expect(await readFile(path.join(dir, "article.md.bak"), "utf8")).toMatch(
+      /说这是一张脏钞/,
+    );
     expect(spoken).toContain("old_jack");
   });
 
   it("stays single-voiced and touches nothing when the model gives no usable advice", async () => {
-    const dir = await project({ scene_1: "有人说话。", scene_2: "也有人说话。" });
+    const dir = await project({
+      scene_1: "有人说话。",
+      scene_2: "也有人说话。",
+    });
     const spoken: string[] = [];
 
     const result = await runVoiceCast({
       ...base,
       projectRoot: dir,
-      article: parseArticle(await readFile(path.join(dir, "article.md"), "utf8")),
+      article: parseArticle(
+        await readFile(path.join(dir, "article.md"), "utf8"),
+      ),
       chat: async () => "not json",
       synthesize: fakeSynth(spoken),
     });

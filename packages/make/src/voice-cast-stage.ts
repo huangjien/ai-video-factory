@@ -13,7 +13,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 
-import { characterRootFor, loadCharacterById, type ParsedArticle } from "@video/draft";
+import {
+  characterRootFor,
+  loadCharacterById,
+  type ParsedArticle,
+} from "@video/draft";
 
 import {
   analyzeVoiceCast,
@@ -54,8 +58,18 @@ export interface VoiceCastStageResult {
   article: ParsedArticle;
 }
 
-function singleDecision(narrator: NarratorVoice, reason: string): VoiceCastDecision {
-  return { mode: "single", reason, narrator, cast: {}, dialogue: {}, roles: [] };
+function singleDecision(
+  narrator: NarratorVoice,
+  reason: string,
+): VoiceCastDecision {
+  return {
+    mode: "single",
+    reason,
+    narrator,
+    cast: {},
+    dialogue: {},
+    roles: [],
+  };
 }
 
 /** The film's `cast:` bindings, resolved against the workspace 角色圣经:
@@ -111,13 +125,36 @@ async function ffmpeg(args: string[]): Promise<void> {
 
 async function writeSilence(file: string, seconds: number): Promise<void> {
   await ffmpeg([
-    "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", String(seconds),
-    "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", "-y", file,
+    "-f",
+    "lavfi",
+    "-i",
+    "anullsrc=r=44100:cl=mono",
+    "-t",
+    String(seconds),
+    "-ac",
+    "1",
+    "-ar",
+    "44100",
+    "-c:a",
+    "pcm_s16le",
+    "-y",
+    file,
   ]);
 }
 
 async function toMonoWav(src: string, dest: string): Promise<void> {
-  await ffmpeg(["-i", src, "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", "-y", dest]);
+  await ffmpeg([
+    "-i",
+    src,
+    "-ac",
+    "1",
+    "-ar",
+    "44100",
+    "-c:a",
+    "pcm_s16le",
+    "-y",
+    dest,
+  ]);
 }
 
 /** Rebuild one scene's WAV from its segments and keep the TTS cache key:
@@ -147,7 +184,10 @@ async function revoiceScene(opts: {
   const list: string[] = [];
   for (const [i, part] of parts.entries()) {
     if (i > 0) {
-      const gap = path.join(opts.workDir, `gap-${String(i).padStart(4, "0")}.wav`);
+      const gap = path.join(
+        opts.workDir,
+        `gap-${String(i).padStart(4, "0")}.wav`,
+      );
       const seconds =
         parts[i - 1]!.speaker === part.speaker
           ? PAUSE_SAME_SPEAKER_SEC
@@ -158,12 +198,31 @@ async function revoiceScene(opts: {
     list.push(part.file);
   }
   const concatList = path.join(opts.workDir, "list.txt");
-  await writeFile(concatList, list.map((f) => `file '${f}'`).join("\n"), "utf8");
+  await writeFile(
+    concatList,
+    list.map((f) => `file '${f}'`).join("\n"),
+    "utf8",
+  );
   await ffmpeg([
-    "-f", "concat", "-safe", "0", "-i", concatList,
-    "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", "-y", opts.target,
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    concatList,
+    "-ac",
+    "1",
+    "-ar",
+    "44100",
+    "-c:a",
+    "pcm_s16le",
+    "-y",
+    opts.target,
   ]);
-  return { segments: segments.length, voices: new Set(segments.map((s) => s.speaker)).size };
+  return {
+    segments: segments.length,
+    voices: new Set(segments.map((s) => s.speaker)).size,
+  };
 }
 
 export async function runVoiceCast(opts: {
@@ -188,7 +247,9 @@ export async function runVoiceCast(opts: {
   ): VoiceCastStageResult => ({ decision, lines, article, rewritten });
 
   if (opts.mode === "off") {
-    return keep(singleDecision(opts.narrator, "switched off"), ["voice-cast: off (--voice-cast off)"]);
+    return keep(singleDecision(opts.narrator, "switched off"), [
+      "voice-cast: off (--voice-cast off)",
+    ]);
   }
   if (opts.chat === null) {
     return keep(singleDecision(opts.narrator, "no chat provider"), [
@@ -233,7 +294,11 @@ export async function runVoiceCast(opts: {
 
   // Reported speech is the only thing a quote-less script lacks. Rewrite
   // it, then decide again on the article as it now reads.
-  if (decision.mode === "single" && analysis.reported.length > 0 && opts.dryRun !== true) {
+  if (
+    decision.mode === "single" &&
+    analysis.reported.length > 0 &&
+    opts.dryRun !== true
+  ) {
     const rewrites = await rewriteReportedSpeech({
       scenes: scenesOf(article),
       reported: analysis.reported,
@@ -242,7 +307,10 @@ export async function runVoiceCast(opts: {
     });
     const ids = Object.keys(rewrites);
     if (ids.length > 0) {
-      article = { ...article, scenes: await applyVoiceCastRewrite(opts.projectRoot, rewrites) };
+      article = {
+        ...article,
+        scenes: await applyVoiceCastRewrite(opts.projectRoot, rewrites),
+      };
       decision = decideVoiceCast({
         scenes: scenesOf(article),
         analysis: {
@@ -268,14 +336,29 @@ export async function runVoiceCast(opts: {
   }
 
   if (decision.mode === "single") {
-    return keep(decision, [`voice-cast: single — ${decision.reason}`, ...lines], article, rewritten);
+    return keep(
+      decision,
+      [`voice-cast: single — ${decision.reason}`, ...lines],
+      article,
+      rewritten,
+    );
   }
   if (opts.dryRun === true) {
-    return keep(decision, [`voice-cast (dry-run): multi — ${decision.reason}`, ...lines], article, rewritten);
+    return keep(
+      decision,
+      [`voice-cast (dry-run): multi — ${decision.reason}`, ...lines],
+      article,
+      rewritten,
+    );
   }
 
   if (opts.synthesize === null) {
-    return keep(decision, [`voice-cast: multi — ${decision.reason}`, ...lines], article, rewritten);
+    return keep(
+      decision,
+      [`voice-cast: multi — ${decision.reason}`, ...lines],
+      article,
+      rewritten,
+    );
   }
   lines.unshift(`voice-cast: multi — ${decision.reason}`);
   lines.push(
@@ -325,7 +408,10 @@ export async function applyVoiceCast(opts: {
       });
       // Keep the cache key: the narration did not change, only who speaks.
       const sidecarPath = `${target}.json`;
-      const sidecar: Record<string, unknown> = await readFile(sidecarPath, "utf8")
+      const sidecar: Record<string, unknown> = await readFile(
+        sidecarPath,
+        "utf8",
+      )
         .then((text) => JSON.parse(text) as Record<string, unknown>)
         .catch(() => ({}));
       await writeFile(
@@ -334,7 +420,11 @@ export async function applyVoiceCast(opts: {
           {
             ...sidecar,
             synthesizedAt: new Date().toISOString(),
-            voiceCast: { multi: true, segments: done.segments, voices: done.voices },
+            voiceCast: {
+              multi: true,
+              segments: done.segments,
+              voices: done.voices,
+            },
           },
           null,
           2,

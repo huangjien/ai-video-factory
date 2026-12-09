@@ -94,7 +94,11 @@ export type Staleness = "fresh" | "warn" | "stale";
 
 export function staleness(verified: string, today: Date): Staleness {
   const then = new Date(`${verified}T00:00:00Z`);
-  const now = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  const now = Date.UTC(
+    today.getUTCFullYear(),
+    today.getUTCMonth(),
+    today.getUTCDate(),
+  );
   const days = Math.round((now - then.getTime()) / 86_400_000);
   if (days > 90) return "stale";
   if (days > 30) return "warn";
@@ -102,13 +106,25 @@ export function staleness(verified: string, today: Date): Staleness {
 }
 
 /** 四元组键（provider/model/capability/quality），账本与查找共用。 */
-export function priceKey(entry: Pick<PriceEntry, "provider" | "model" | "capability" | "quality">): string {
-  return [entry.provider, entry.model, entry.capability, entry.quality ?? ""].join("/");
+export function priceKey(
+  entry: Pick<PriceEntry, "provider" | "model" | "capability" | "quality">,
+): string {
+  return [
+    entry.provider,
+    entry.model,
+    entry.capability,
+    entry.quality ?? "",
+  ].join("/");
 }
 
 export function lookupPrice(
   prices: ModelPrices,
-  want: { provider: string; model: string; capability: PriceCapability; quality?: string },
+  want: {
+    provider: string;
+    model: string;
+    capability: PriceCapability;
+    quality?: string;
+  },
 ): PriceEntry | undefined {
   return prices.prices.find(
     (entry) =>
@@ -136,7 +152,9 @@ export function pricesPath(repoRoot: string): string {
 export function loadModelPrices(repoRoot: string): ModelPrices {
   const file = pricesPath(repoRoot);
   if (!existsSync(file)) {
-    throw new Error(`model prices table not found at ${file} — create it (docs/plans/2026-12-06-model-prices-design.md)`);
+    throw new Error(
+      `model prices table not found at ${file} — create it (docs/plans/2026-12-06-model-prices-design.md)`,
+    );
   }
   const raw = (() => {
     try {

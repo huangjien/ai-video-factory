@@ -115,11 +115,7 @@ const CAST_VOICES: Record<string, { male: string[]; female: string[] }> = {
       "en-US-BrianNeural",
       "en-US-RogerNeural",
     ],
-    female: [
-      "en-US-AvaNeural",
-      "en-US-JennyNeural",
-      "en-US-MichelleNeural",
-    ],
+    female: ["en-US-AvaNeural", "en-US-JennyNeural", "en-US-MichelleNeural"],
   },
 };
 
@@ -155,9 +151,7 @@ export function assignVoices(
  *  article's `cast:` declares (鲍勃·蒂德尔) and what the analyzer returns
  *  (鲍勃). Latin names also case-fold. Either side may contain the other. */
 function normalizeName(name: string): string {
-  return name
-    .replace(/[\s·・.。,，、()（）\-—_]/g, "")
-    .toLowerCase();
+  return name.replace(/[\s·・.。,，、()（）\-—_]/g, "").toLowerCase();
 }
 
 function nameMatches(a: string, b: string): boolean {
@@ -187,7 +181,9 @@ export function decideVoiceCast(opts: {
    *  that quietly swapped the voice would undo that decision. */
   declared?: DeclaredVoice[] | undefined;
 }): VoiceCastDecision {
-  const counts = new Map(opts.scenes.map((s) => [s.id, quoteCount(s.narration)]));
+  const counts = new Map(
+    opts.scenes.map((s) => [s.id, quoteCount(s.narration)]),
+  );
   const roleIds = new Set(opts.analysis.roles.map((r) => r.id));
   const dialogue: Record<string, Record<number, string>> = {};
   let attributed = 0;
@@ -198,7 +194,9 @@ export function decideVoiceCast(opts: {
     (dialogue[q.scene] ??= {})[q.index] = q.role;
     attributed += 1;
   }
-  const used = new Set(Object.values(dialogue).flatMap((m) => Object.values(m)));
+  const used = new Set(
+    Object.values(dialogue).flatMap((m) => Object.values(m)),
+  );
   const single = (reason: string): VoiceCastDecision => ({
     mode: "single",
     reason,
@@ -208,22 +206,30 @@ export function decideVoiceCast(opts: {
     roles: [],
   });
   if (used.size < MIN_ROLES) {
-    return single(`${used.size} speaking role(s) with quoted lines; ${MIN_ROLES} needed`);
+    return single(
+      `${used.size} speaking role(s) with quoted lines; ${MIN_ROLES} needed`,
+    );
   }
   if (attributed < MIN_QUOTES) {
-    return single(`${attributed} quoted line(s) attributed; ${MIN_QUOTES} needed`);
+    return single(
+      `${attributed} quoted line(s) attributed; ${MIN_QUOTES} needed`,
+    );
   }
   // Cast in order of first appearance, so the earlier a character enters
   // the story the earlier they draw from the voice list.
   const order: string[] = [];
   for (const scene of opts.scenes) {
-    const indices = Object.keys(dialogue[scene.id] ?? {}).map(Number).sort((a, b) => a - b);
+    const indices = Object.keys(dialogue[scene.id] ?? {})
+      .map(Number)
+      .sort((a, b) => a - b);
     for (const i of indices) {
       const role = dialogue[scene.id]![i]!;
       if (!order.includes(role)) order.push(role);
     }
   }
-  const roles = order.map((id) => opts.analysis.roles.find((r) => r.id === id)!);
+  const roles = order.map((id) =>
+    opts.analysis.roles.find((r) => r.id === id)!,
+  );
   // The bible's casting is authoritative where it exists: a role that
   // matches a declared character (by id, else by name) reads with the
   // timbre that character's profile declares — provider included — and
@@ -237,9 +243,7 @@ export function decideVoiceCast(opts: {
     const declared =
       opts.declared?.find((d) => d.id === role.id) ??
       opts.declared?.find((d) => nameMatches(d.name, role.name));
-    cast[role.id] =
-      declared?.voice ??
-      auto[role.id]!;
+    cast[role.id] = declared?.voice ?? auto[role.id]!;
   }
   return {
     mode: "multi",
@@ -443,7 +447,10 @@ export async function rewriteReportedSpeech(opts: {
     try {
       raw = (
         await opts.chat([
-          { role: "system", content: "You output only the rewritten narration." },
+          {
+            role: "system",
+            content: "You output only the rewritten narration.",
+          },
           { role: "user", content: user },
         ])
       ).trim();

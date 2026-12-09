@@ -22,6 +22,7 @@ project: impact
 language: zh-CN
 duration_target_sec: 12
 voice: zh-CN-YunjianNeural
+tts_provider: edge
 ---
 
 # 标题
@@ -150,8 +151,8 @@ describe("computeMakeImpact", () => {
   it("visuals gate: missing checkpoint, then ok, then stale after image bytes change", async () => {
     const dir = await mkProject(
       ARTICLE.replace(
-        "voice: zh-CN-YunjianNeural\n---",
-        "voice: zh-CN-YunjianNeural\nrequire_visual_approval: true\n---",
+        "voice: zh-CN-YunjianNeural\ntts_provider: edge\n---",
+        "voice: zh-CN-YunjianNeural\ntts_provider: edge\nrequire_visual_approval: true\n---",
       ),
     );
     try {
@@ -159,8 +160,8 @@ describe("computeMakeImpact", () => {
         dir,
         parseArticleWithRecovery(
           ARTICLE.replace(
-            "voice: zh-CN-YunjianNeural\n---",
-            "voice: zh-CN-YunjianNeural\nrequire_visual_approval: true\n---",
+            "voice: zh-CN-YunjianNeural\ntts_provider: edge\n---",
+            "voice: zh-CN-YunjianNeural\ntts_provider: edge\nrequire_visual_approval: true\n---",
           ),
         ).article,
         { provider: "mock" },

@@ -117,9 +117,7 @@ export function resolveNarration(
         if (input.minimaxKey) {
           return {
             provider: new MinimaxTTSProvider(
-              input.ttsSpeed !== undefined
-                ? { speed: input.ttsSpeed }
-                : {},
+              input.ttsSpeed !== undefined ? { speed: input.ttsSpeed } : {},
             ),
             voice: fallback ? minimaxSystemVoice(input.language) : input.voice,
             warnings,
@@ -129,8 +127,11 @@ export function resolveNarration(
         break;
       case "cloudflare-minimax":
         if (
-          input.cloudflareAvailable
-          ?? Boolean(process.env["CLOUDFLARE_ACCOUNT_ID"] && process.env["CLOUDFLARE_API_TOKEN"])
+          input.cloudflareAvailable ??
+          Boolean(
+            process.env["CLOUDFLARE_ACCOUNT_ID"] &&
+            process.env["CLOUDFLARE_API_TOKEN"],
+          )
         ) {
           return {
             provider: new CloudflareMinimaxTTSProvider(input.ttsSpeed),
@@ -144,21 +145,30 @@ export function resolveNarration(
         break;
       case "cloudflare-melotts":
       case "cloudflare-aura": {
-        const supported = name === "cloudflare-aura"
-          ? input.language.startsWith("en")
-          : /^(zh|en)(-|$)/.test(input.language);
+        const supported =
+          name === "cloudflare-aura"
+            ? input.language.startsWith("en")
+            : /^(zh|en)(-|$)/.test(input.language);
         if (!supported) {
           warnings.push(`${name} does not support ${input.language}`);
           break;
         }
-        if (input.cloudflareAvailable ?? Boolean(process.env["CLOUDFLARE_ACCOUNT_ID"] && process.env["CLOUDFLARE_API_TOKEN"])) {
+        if (
+          input.cloudflareAvailable ??
+          Boolean(
+            process.env["CLOUDFLARE_ACCOUNT_ID"] &&
+            process.env["CLOUDFLARE_API_TOKEN"],
+          )
+        ) {
           return {
             provider: new CloudflareSpeechProvider(name),
             voice: defaultVoiceForProvider(name, input.language),
             warnings,
           };
         }
-        warnings.push(`${name} needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN`);
+        warnings.push(
+          `${name} needs CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN`,
+        );
         break;
       }
       case "edge":
@@ -198,10 +208,12 @@ export async function resolveAvailableNarration(
     voice,
     voiceboxHealthy:
       chain.includes("voicebox") && (await voiceboxStatus()).healthy,
-    f5ttsAvailable:
-      chain.includes("f5tts") && (await f5ttsStatus()).available,
+    f5ttsAvailable: chain.includes("f5tts") && (await f5ttsStatus()).available,
     minimaxKey: Boolean(process.env["MINIMAX_API_KEY"]),
-    cloudflareAvailable: Boolean(process.env["CLOUDFLARE_ACCOUNT_ID"] && process.env["CLOUDFLARE_API_TOKEN"]),
+    cloudflareAvailable: Boolean(
+      process.env["CLOUDFLARE_ACCOUNT_ID"] &&
+      process.env["CLOUDFLARE_API_TOKEN"],
+    ),
   };
   const chosen = resolveNarration(availability, chain);
   const remaining = chain.slice(chain.indexOf(routeName(chosen.provider)) + 1);
@@ -209,11 +221,14 @@ export async function resolveAvailableNarration(
   while (remaining.length) {
     let candidate: NarrationDecision;
     try {
-      candidate = resolveNarration({
-        ...availability,
-        ttsProvider: remaining[0],
-        voice: defaultVoiceForProvider(remaining[0]!, input.language),
-      }, remaining);
+      candidate = resolveNarration(
+        {
+          ...availability,
+          ttsProvider: remaining[0],
+          voice: defaultVoiceForProvider(remaining[0]!, input.language),
+        },
+        remaining,
+      );
     } catch {
       break;
     }
@@ -221,7 +236,10 @@ export async function resolveAvailableNarration(
     remaining.splice(0, remaining.indexOf(routeName(candidate.provider)) + 1);
   }
   return alternatives.length
-    ? { ...chosen, provider: new FallbackNarrationProvider(chosen, alternatives) }
+    ? {
+        ...chosen,
+        provider: new FallbackNarrationProvider(chosen, alternatives),
+      }
     : chosen;
 }
 
@@ -246,23 +264,33 @@ export class FallbackNarrationProvider implements TTSProvider {
     for (const candidate of [this.primary, ...this.alternatives]) {
       const { provider } = candidate;
       if (this.quotaExhausted.has(provider.name)) continue;
-      const voice = candidate === this.primary ||
-        (routeName(this.primary.provider).includes("minimax") && routeName(provider).includes("minimax"))
-        ? req.voice
-        : candidate.voice;
+      const voice =
+        candidate === this.primary ||
+        (routeName(this.primary.provider).includes("minimax") &&
+          routeName(provider).includes("minimax"))
+          ? req.voice
+          : candidate.voice;
       try {
         const result = await provider.synthesize({ ...req, voice });
         if (candidate === this.primary) return result;
         return { ...result, servedBy: { provider: provider.name, voice } };
       } catch (error) {
         failure = error;
-        if (error instanceof TTSError && (error.status === 2056 || /quota exhausted|usage limit reached/i.test(error.message))) {
+        if (
+          error instanceof TTSError &&
+          (error.status === 2056 ||
+            /quota exhausted|usage limit reached/i.test(error.message))
+        ) {
           this.quotaExhausted.add(provider.name);
         }
         if (candidate === this.alternatives.at(-1)) throw error;
-        console.warn(`warning: ${provider.name} synthesis failed, trying the next available TTS backend`);
+        console.warn(
+          `warning: ${provider.name} synthesis failed, trying the next available TTS backend`,
+        );
       }
     }
-    throw failure ?? new TTSError("No available fallback TTS backend", this.name);
+    throw (
+      failure ?? new TTSError("No available fallback TTS backend", this.name)
+    );
   }
 }

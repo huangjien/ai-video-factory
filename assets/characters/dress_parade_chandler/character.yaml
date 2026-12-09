@@ -1,0 +1,56 @@
+schema: character-profile/1
+id: dress_parade_chandler
+name: 塔沃斯·钱德勒（Towers Chandler）
+identity:
+  era_region: 1900 年代初的纽约（The Four Million 时代）
+  role: 二十二岁的建筑事务所职员；每攒十周的钱去演一晚「阔少」，全片主视角
+anchors:
+  face_shape:
+    value: 窄长脸，下颌线清晰，颧骨略高；眉毛浓而平直，眼神坦率无藏，说话时眉梢带一点得意
+    basis: inferred
+    note: 原文只写「animated but self-possessed」「kindling and frank blue
+      eyes」，不记五官；面相为本片造型设定。欧裔白人面孔特征明写，避免图像模型默认成东亚面孔。
+  silhouette:
+    value: 二十二岁，身形瘦高而窄肩，脊背挺直但略显拘谨；穿上租来的晚礼服后肩膀才撑起来
+    basis: inferred
+    note: 原文「twenty-two years old」「a tall young man」的替代形象；具体比例为本片设定。
+  eyes:
+    value: 蓝眼睛，眼神明快发亮（kindling and frank blue eyes）——全片最重要的暗扣，结尾姐妹对话里「蓝眼睛」指的正是他
+    basis: sourced
+    source: O. Henry, "Lost on Dress Parade" (1906)——"his animated but
+      self-possessed manner and his kindling and frank blue eyes"
+    note: 原文两处写蓝眼睛：餐桌对面那一眼，以及结尾她对姐姐说的择偶标准。此锚点是那处暗扣的视觉落点，不得改成深色眼睛。
+  hair:
+    value: 深栗色短发向后梳，额前自然分开垂下一绺，鬓角收紧
+    basis: inferred
+    note: 原文未记发式。
+  costume:
+    value: 晚礼服：黑色晚礼服外套、白浆硬领、立领丝质领结、马甲与长裤同色；出场时熨得笔挺
+    basis: inferred
+    note: 原文只记「patent leather shoes」「low-cut vest」「his regalia of millionaires and
+      presidents」；具体剪裁为本片设定。晚礼服是他租来的一晚，不是他日常的衣服。
+  props:
+    value:
+      - 一个磨旧的小皮钱夹，里面留着一枚美元硬币
+      - 晚礼服口袋里一方素色手帕
+    basis: inferred
+    note: 熨斗是场面道具（第一场的视觉提示负责），不是身份特征——写进定妆档案会让图像模型把它画成一件奇怪的随身物（第一版参考图就画成了这样）。这一晚他是攒钱演阔少的人，钱夹和硬币才是他的标记。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Sincere_Adult
+    provider: minimax
+    note: 二十二岁青年男声，诚恳清亮——对应原文「kindling and frank」的坦率；不用中年播音腔，那会把他的穷与年轻磨平
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: 年轻男声，语速利落；英文版旁白同为 Edge，语种内只有一家后端
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: candidate
+    file: refs/editorial/v1.jpg
+  - style: editorial
+    version: v2
+    status: candidate
+    file: refs/editorial/v2.jpg

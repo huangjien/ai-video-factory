@@ -1,0 +1,52 @@
+schema: character-profile/1
+id: dress_parade_sister
+name: 姐姐（Marian 的姐姐，原文未具名）
+identity:
+  era_region: 1900 年代初的纽约（The Four Million 时代）
+  role: 家中长姐；玛丽安回家时在窗口张望的人，也是最后那句「说吧，你这个糊涂虫」的人
+anchors:
+  face_shape:
+    value: 圆脸，下颌柔和，眉形比妹妹略浓；神情是惯于操心的那种安然，笑起来眼角有细纹
+    basis: inferred
+    note: 原文只写「a handsome young lady in an elaborate house dress」和「smiled the
+      other」，不记五官；面相为本片造型设定。
+  silhouette:
+    value: 二十多岁，身形中等偏高，肩背端正；站着或坐着时都稳，是家里拿主意的那个人
+    basis: inferred
+    note: 原文以「the elder girl」「the handsome young lady」称之；具体体态为本片设定。
+  hair:
+    value: 深栗色头发梳得平整，向后盘起，发际线一丝不乱，鬓边没有碎发
+    basis: inferred
+    note: 原文未记发式。妹妹在窗口的乱发与她的整齐形成对照。
+  costume:
+    value: 深黑丝绒家常长裙，高领，衣领与袖口有精细的浅色镶边，胸前别一枚素净胸针，深色裙身垂坠
+    basis: sourced
+    source: O. Henry, "Lost on Dress Parade" (1906)——"a handsome young lady in an
+      elaborate house dress"
+    note: 「elaborate house
+      dress」是原文原话——家中的讲究，与妹妹身上那件借来的旧裙相对。第一版参考图画成了蓝绿色连衣裙，与「深黑」的锚点不符，所以改成深黑并重出。
+  props:
+    value:
+      - 一方素色手帕
+    basis: inferred
+    note: 原文记「Marie, tell mamma that Miss Marian has
+      returned」——她按铃叫女仆转告母亲。草帽不在这一张：它已经在妹妹的定妆图上，画两遍会让人误认成两个角色。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Wise_Women
+    provider: minimax
+    note: 沉稳理智的中年女声——姐姐的语气是打趣里带着纵容，不是刻薄
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    note: 成熟女声，语气温和；英文版旁白同为 Edge，语种内只有一家后端
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: candidate
+    file: refs/editorial/v1.jpg
+  - style: editorial
+    version: v2
+    status: candidate
+    file: refs/editorial/v2.jpg

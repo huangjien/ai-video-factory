@@ -560,7 +560,7 @@ export async function runBacklogStatus(
   });
   const schedLabel =
     sched.kind === "auto"
-      ? "nightly 01:00/03:00/05:00 auto-producer"
+      ? "daily 01:00/11:00 auto-producer"
       : "weekly harvest";
   console.log(
     `scheduler: ${sched.installed ? `installed (${sched.loaded ? "loaded" : "NOT loaded"})` : "not installed"} — ${schedLabel}`,

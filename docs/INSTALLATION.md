@@ -274,13 +274,13 @@ value`) and never applied in part. An installed package carries the file at
 
 ## 4. Optional local components
 
-### 4.1 The nightly auto-producer (macOS)
+### 4.1 The auto-producer (macOS)
 
 `video backlog` keeps an idea store and can produce films on a schedule via
 launchd:
 
 ```bash
-video backlog schedule --install --kind auto    # nightly 01:00/03:00/05:00 producer
+video backlog schedule --install --kind auto    # daily 01:00/11:00 producer
 video backlog schedule --status
 video backlog schedule --remove
 ```
@@ -480,7 +480,7 @@ node packages/cli/dist/index.js prompts eval --judge glm --update-recorded  # re
 Re-record only when the prompt change was deliberate; otherwise revert it.
 `git push --no-verify` bypasses the hook knowingly.
 
-### The nightly producer holds a stale lock
+### The producer holds a stale lock
 
 `backlog status` reports `owner pid … is DEAD — lock is stale`. The next
 scheduled fire takes it over; delete `runs/backlog-auto.lock` to release it

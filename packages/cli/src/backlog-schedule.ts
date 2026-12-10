@@ -107,19 +107,16 @@ const TRIGGER_AUTO = `  <key>StartCalendarInterval</key>
     </dict>
     <dict>
       <key>Hour</key>
-      <integer>3</integer>
-    </dict>
-    <dict>
-      <key>Hour</key>
-      <integer>5</integer>
+      <integer>11</integer>
     </dict>
   </array>`;
 
 /** LaunchAgent plist for a schedule kind. Weekly harvest (Sunday 09:00 —
- *  no deadline pressure) or the auto-producer: nightly 01:00/03:00/05:00
- *  (2h spacing inside the owner's 01:00-05:00 window, 2026-11-19;
- *  StartInterval cannot express a time-of-day window). The quota/idle/
- *  lock gates still decide each fire. */
+ *  no deadline pressure) or the auto-producer: daily 01:00 and 11:00
+ *  (2026-12-11 user change — the old 01:00/03:00/05:00 nightly window
+ *  became one night slot plus one daytime slot; StartInterval cannot
+ *  express a time-of-day window). The quota/idle/lock gates still decide
+ *  each fire. */
 export function plistContentFor(
   kind: ScheduleKind,
   opts: PlistContentOptions,
@@ -146,8 +143,8 @@ export interface BacklogScheduleOptions {
   install?: boolean;
   remove?: boolean;
   status?: boolean;
-  /** Which LaunchAgent to manage: weekly harvest (default) or the nightly
-   *  01:00-05:00 auto-producer (every 2h). */
+  /** Which LaunchAgent to manage: weekly harvest (default) or the daily
+   *  01:00/11:00 auto-producer. */
   kind?: ScheduleKind;
   cwd?: string;
   /** TEST SEAM: overrides the LaunchAgents directory (default ~/Library/LaunchAgents). */
@@ -398,7 +395,7 @@ async function doInstall(opts: BacklogScheduleOptions): Promise<number> {
   }
   const cadence =
     kind === "auto"
-      ? "auto-producer (nightly 01:00-05:00, every 2h)"
+      ? "auto-producer (daily 01:00 and 11:00)"
       : "weekly backlog harvest";
   console.log(`installed ${labelOf(kind)} — ${cadence}, plist at ${target}`);
   console.log(
@@ -476,7 +473,7 @@ export function addScheduleCommand(backlog: Command): void {
   backlog
     .command("schedule")
     .description(
-      "manage launchd LaunchAgents: weekly harvest (default) or the nightly 01:00-05:00 auto-producer (--kind auto)",
+      "manage launchd LaunchAgents: weekly harvest (default) or the daily 01:00/11:00 auto-producer (--kind auto)",
     )
     .option("--install", "write the plist and launchctl load it")
     .option("--remove", "launchctl unload and delete the plist")

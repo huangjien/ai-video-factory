@@ -101,7 +101,7 @@ describe("plistContentFor", () => {
     expect(args.indexOf("backlog")).toBeLessThan(args.indexOf("harvest"));
   });
 
-  it("schedules harvest weekly (Sunday 09:00) and auto nightly at 01:00/03:00/05:00", () => {
+  it("schedules harvest weekly (Sunday 09:00) and auto daily at 01:00/11:00", () => {
     const harvest = plistContentFor("harvest", base("/node"));
     expect(harvest).toContain("<key>Weekday</key>");
     expect(harvest).toContain("<integer>0</integer>"); // launchd: 0 = Sunday
@@ -113,7 +113,7 @@ describe("plistContentFor", () => {
     const hours = [
       ...auto.matchAll(/<key>Hour<\/key>\s*<integer>(\d+)<\/integer>/g),
     ].map((m) => m[1]);
-    expect(hours).toEqual(["1", "3", "5"]); // 2h spacing inside 01:00-05:00
+    expect(hours).toEqual(["1", "11"]); // one night slot + one daytime slot
   });
 
   it("sets WorkingDirectory so the CLI can find the repo from launchd's / cwd", () => {
@@ -282,7 +282,7 @@ describe("runBacklogSchedule — install", () => {
     expect(consoleErrors.join("\n")).toContain(`launchctl load "${plistPath}"`);
   });
 
-  it("installs the AUTO agent nightly 01:00-05:00 under --kind auto", async () => {
+  it("installs the AUTO agent daily 01:00/11:00 under --kind auto", async () => {
     captureConsole();
     const plistPath = path.join(
       fixturePlistDir(),
@@ -299,9 +299,9 @@ describe("runBacklogSchedule — install", () => {
     const written = readFileSync(plistPath, "utf8");
     expect(written).toContain(DEFAULT_AUTO_LABEL);
     expect(written).toContain("<integer>1</integer>");
-    expect(written).toContain("<integer>3</integer>");
+    expect(written).toContain("<integer>11</integer>");
     expect(written).toContain("<string>auto</string>");
-    expect(consoleOutput.join("\n")).toMatch(/every 2h/);
+    expect(consoleOutput.join("\n")).toMatch(/01:00 and 11:00/);
   });
 
   it("bakes present provider keys into the plist and tightens it to 0600", async () => {

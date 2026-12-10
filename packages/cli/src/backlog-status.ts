@@ -347,7 +347,7 @@ async function entryProgress(
         ? `等待审批：逐节拍原文对照表交用户裁决 — 通过后 video backlog record ${slug} script-review`
         : gate === "characters"
           ? `等待审批：人物定妆 HTML 交用户裁决 — 通过后 video backlog record ${slug} characters`
-          : `等待审批：分镜首尾帧 HTML 交用户裁决 — 通过后 video backlog record ${slug} storyboard-frames`;
+          : `等待审批：分镜首帧 HTML 交用户裁决 — 通过后 video backlog record ${slug} storyboard-frames`;
   } else if (!makeSource) {
     next = `video make ${slug}`;
   } else if (!translate) {

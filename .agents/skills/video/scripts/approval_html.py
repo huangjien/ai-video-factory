@@ -86,7 +86,10 @@ def storyboard_row(project, shot, start, end, max_width=None):
         )
     )
     first = image(project, generation["first_frame"], f'{shot["id"]} 首帧', max_width)
-    last = image(project, generation["last_frame"], f'{shot["id"]} 尾帧', max_width)
+    # 尾帧 is optional (2026-12-11 cost mandate): a normal make needs one
+    # frame per scene. Only footage/take work asks for the end frame.
+    last_frame = generation.get("last_frame")
+    last = image(project, last_frame, f'{shot["id"]} 尾帧', max_width) if last_frame else ""
     return (
         f'<section class="shot" id="{escape(shot["id"])}">'
         f'<h2><span class="time">{escape(timing)}</span>{escape(shot["brief"])}</h2>'

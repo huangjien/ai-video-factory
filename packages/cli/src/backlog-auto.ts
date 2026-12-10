@@ -70,7 +70,7 @@ import {
  * idea into TWO finished MP4s (zh draft+make, en translate+make) without
  * a human gate. Refuses to run while another auto holds the lock or any
  * idea is stuck mid-pipeline — a failed render must never silently burn
- * the next idea. Designed to be poked every 10 minutes by launchd
+ * the next idea. Fired by launchd at 01:00 and 11:00 daily
  * (`--install-scheduler`, VIDEO_ASK=off); bare invocations run one check.
  */
 
@@ -933,33 +933,37 @@ export async function runBacklogAuto(
   if (!approveZh.ok) return fail("approve-storyboard-zh", 1);
   record("approve-storyboard-zh", 0);
 
-  const chooseRender = async (root: string, lang: string): Promise<boolean> => {
-    let reason: string;
-    let requireFootage = false;
+  // make-footage is operator-only (2026-12-11 cost mandate): the auto
+  // lane renders from the scene stills and never spends on footage. A
+  // clip sitting on disk is left alone — only an operator decides to
+  // pay for footage, with `video make-footage`.
+  const reportRender = async (root: string, lang: string): Promise<void> => {
+    let note: string;
     try {
       const storyboard = parseYaml(
         readFileSync(path.join(root, "storyboard", "storyboard.yaml"), "utf8"),
       ) as Storyboard;
       if (storyboard.scenes.length === 0) {
-        reason = "storyboard has no scenes";
+        note = "storyboard has no scenes";
       } else {
         const coverage = await inspectFootage(root, storyboard.scenes);
-        requireFootage = coverage.errors.length === 0;
-        reason = coverage.errors[0] ?? "footage covers every planned scene";
+        note =
+          coverage.errors.length === 0
+            ? "footage exists but is unused — make-footage is operator-only"
+            : "no footage — stills only";
       }
     } catch (error) {
-      reason = `footage check failed: ${(error as Error).message}`;
+      note = `footage check failed: ${(error as Error).message}`;
     }
-    const decision = `render ${lang}: ${requireFootage ? "make-footage" : "make"} (${reason})`;
+    const decision = `render ${lang}: make (${note})`;
     conditions.push(decision);
     console.log(`▷ ${decision}`);
-    return requireFootage;
   };
 
+  await reportRender(zhRoot, "zh");
   const makeZhCode = await runMakeCli({
     project: slug,
     cwd: repoRoot,
-    requireFootage: await chooseRender(zhRoot, "zh"),
   });
   if (makeZhCode !== 0) return fail("make-zh", makeZhCode);
   record("make-zh", 0);
@@ -977,11 +981,11 @@ export async function runBacklogAuto(
   if (!approveEn.ok) return fail("approve-storyboard-en", 1);
   record("approve-storyboard-en", 0);
 
+  await reportRender(enRoot, "en-US");
   const makeEnCode = await runMakeCli({
     project: slug,
     lang: "en-US",
     cwd: repoRoot,
-    requireFootage: await chooseRender(enRoot, "en-US"),
   });
   if (makeEnCode !== 0) return fail("make-en", makeEnCode);
   record("make-en", 0);
@@ -1227,10 +1231,10 @@ export function addAutoCommand(backlog: Command): void {
     )
     .option(
       "--install-scheduler",
-      "install the nightly (01:00-05:00, every 2h) launchd LaunchAgent for this check",
+      "install the daily (01:00 and 11:00) launchd LaunchAgent for this check",
     )
-    .option("--remove-scheduler", "remove the nightly LaunchAgent")
-    .option("--scheduler-status", "report the nightly LaunchAgent state")
+    .option("--remove-scheduler", "remove the auto-producer LaunchAgent")
+    .option("--scheduler-status", "report the auto-producer LaunchAgent state")
     .option(
       "--no-shorts",
       "skip both language editions of Shorts and their uploads",

@@ -182,6 +182,12 @@ An `LL_CONFIG` override can replace an individual route.
 
 #### Render footage in every scene
 
+`video make-footage` is an operator-only command (cost mandate, 2026-12-11):
+nothing runs it for you. `video backlog auto` always renders through the
+plain `video make` — the scene stills — even when a clip is already on
+disk; the auto lane never spends on footage. Call `video make-footage`
+yourself when you want the clip-based render.
+
 Run `video make-footage <project> --dry-run` to see which clip will play in
 each scene. Supply `assets/video/scene_1.mp4`, `scene_2.mp4`, and so on, or
 put generated clips under `assets/ai-video/` with the same names. When both

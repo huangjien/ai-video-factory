@@ -408,15 +408,17 @@ describe("runBacklogAuto — the pipeline", () => {
       draft: { cwd: repoRoot, noAsk: true },
     });
     expect(makeMock).toHaveBeenCalledTimes(2);
+    // make-footage is operator-only (2026-12-11 cost mandate): a clip is
+    // sitting on disk, yet the auto lane still renders from the stills.
+    expect(makeMock.mock.calls[0]?.[0]).not.toHaveProperty("requireFootage");
     expect(makeMock.mock.calls[0]?.[0]).toMatchObject({
       project: "为什么停火线能冻结几十年",
       cwd: repoRoot,
-      requireFootage: true,
     });
+    expect(makeMock.mock.calls[1]?.[0]).not.toHaveProperty("requireFootage");
     expect(makeMock.mock.calls[1]?.[0]).toMatchObject({
       project: "为什么停火线能冻结几十年",
       lang: "en-US",
-      requireFootage: false,
     });
     expect(translateMock).toHaveBeenCalledTimes(1);
     expect(translateMock.mock.calls[0]?.[0]).toMatchObject({

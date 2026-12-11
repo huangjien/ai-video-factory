@@ -53,6 +53,14 @@ runs/frames/
 # under it stays local (untracked since 2026-11-19).
 runs/
 
+# Root output/ — generated publish artifacts (the WeChat lane writes mp4s,
+# covers and upload receipts here) plus data-API restore/delete reports.
+# None of it is repo material; 1.2 GB of published media was tracked here
+# until 2026-12-11. Root-anchored: projects/*/output/ is covered by the
+# projects/* rule above.
+/output/
+
 # backlog.html — the backlog page, rebuilt from backlog.yaml + the judge
 # snapshot by `video backlog html` (and by every judge run).
 backlog.html
+

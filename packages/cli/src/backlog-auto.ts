@@ -21,6 +21,7 @@ import { slugifyProjectName } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
 import { runBilibili } from "./bilibili-command.js";
 import { runDouyin } from "./douyin-command.js";
+import { publishWechat } from "./wechat-command.js";
 import { runYouTube, resolveYouTubeCredentials } from "./youtube-command.js";
 import { runShorts } from "./shorts-command.js";
 import { shortsDescription } from "./shorts-description.js";
@@ -37,11 +38,13 @@ import {
   loadBacklogStore,
   recordLinks,
   recordProgress,
+  recordPublish,
   saveBacklogStore,
   topEligibleScored,
   hasScoredEntries,
   type BacklogEntry,
   type BacklogStore,
+  type PublishReceipt,
 } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { runDraftFromBacklog } from "./backlog-draft.js";
@@ -467,6 +470,12 @@ export function publishLink(
     ? path.join(repoRoot, "projects", slug, "l10n", "en-US")
     : path.join(repoRoot, "projects", slug);
   try {
+    if (kind === "wechat-zh") {
+      const receipt = JSON.parse(
+        readFileSync(path.join(root, "wechat", "upload.json"), "utf8"),
+      ) as { watchUrl?: string };
+      return receipt.watchUrl || null;
+    }
     if (kind.startsWith("bili")) {
       const bvid = readFileSync(
         path.join(root, "bilibili", "bvid.txt"),
@@ -502,7 +511,13 @@ export function publishLink(
 }
 
 export type PublishStepKind =
-  "bili-zh" | "yt-zh" | "yt-en" | "bili-en" | "douyin-zh" | "douyin-en";
+  | "bili-zh"
+  | "yt-zh"
+  | "yt-en"
+  | "bili-en"
+  | "douyin-zh"
+  | "douyin-en"
+  | "wechat-zh";
 
 export interface PublishStep {
   kind: PublishStepKind;
@@ -561,11 +576,61 @@ export function publishModel(): "minimax" | "glm" {
   return process.env["BACKLOG_PUBLISH_MODEL"] === "glm" ? "glm" : "minimax";
 }
 
+interface WechatUploadReceipt {
+  title?: string;
+  description?: string;
+  topics?: string[];
+  width?: number;
+  height?: number;
+  duration_sec?: number;
+  collection?: string;
+  visibleType?: number;
+  publishedAt?: string;
+}
+
+/** The WeChat upload receipt, as the backlog keeps it: what the post
+ *  said and how it was framed — not only where it lives. */
+export function wechatReceipt(
+  repoRoot: string,
+  slug: string,
+): PublishReceipt | null {
+  try {
+    const raw = JSON.parse(
+      readFileSync(
+        path.join(repoRoot, "projects", slug, "wechat", "upload.json"),
+        "utf8",
+      ),
+    ) as WechatUploadReceipt;
+    if (typeof raw.title !== "string" || raw.title === "") return null;
+    const receipt: PublishReceipt = { title: raw.title, source: slug };
+    if (raw.description !== undefined) receipt.description = raw.description;
+    if (raw.topics !== undefined) receipt.topics = raw.topics;
+    if (raw.width !== undefined) receipt.width = raw.width;
+    if (raw.height !== undefined) receipt.height = raw.height;
+    if (raw.duration_sec !== undefined) receipt.durationSec = raw.duration_sec;
+    if (raw.collection !== undefined) receipt.collection = raw.collection;
+    if (raw.visibleType !== undefined) receipt.visible = raw.visibleType;
+    if (raw.publishedAt !== undefined) receipt.publishedAt = raw.publishedAt;
+    return receipt;
+  } catch {
+    return null;
+  }
+}
+
 /** The real publish step. YouTube stays PRIVATE: testing-mode OAuth apps
  *  lock uploads private anyway, and going public stays a human call in
  *  Studio. bilibili is the channel's public surface, matching every
  *  manual publish so far. */
 async function defaultPublish(step: PublishStep): Promise<number> {
+  if (step.kind === "wechat-zh") {
+    try {
+      await publishWechat(step.slug, { cwd: step.repoRoot });
+      return 0;
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+      return 1;
+    }
+  }
   if (step.kind === "yt-zh" || step.kind === "yt-en") {
     const projectArg =
       step.kind === "yt-en"
@@ -968,6 +1033,50 @@ export async function runBacklogAuto(
   if (makeZhCode !== 0) return fail("make-zh", makeZhCode);
   record("make-zh", 0);
 
+  const anchors = entry.anchors ?? [];
+  const publishOne = async (kind: PublishStepKind): Promise<void> => {
+    const code = await (opts.runPublish ?? defaultPublish)({
+      kind,
+      slug,
+      repoRoot,
+      anchors,
+    });
+    record(`publish-${kind}`, code);
+    if (code !== 0) {
+      publishFailures.push(`publish-${kind}`);
+      console.error(
+        `  ! publish-${kind} failed (exit ${code}) — non-fatal: the MP4s are produced, retry the upload by hand`,
+      );
+    }
+    if (code === 0 || kind === "wechat-zh") {
+      // Record the outcome in the store (then push to Cloudflare) so a
+      // deleted projects/ dir cannot un-know it: the public lane is what
+      // `backlog status` counts as published, and every lane's link is
+      // kept on the entry.
+      const stages: string[] = [];
+      const link = publishLink(repoRoot, slug, kind);
+      if (kind === "bili-zh" || kind === "bili-en") {
+        stages.push(kind === "bili-zh" ? "publish-zh" : "publish-en");
+      } else if (kind === "wechat-zh" && code === 0 && link !== null) {
+        stages.push("publish-wechat-zh");
+      }
+      let changed = stages.length > 0 && recordProgress(repoRoot, slug, stages);
+      if (link !== null && recordLinks(repoRoot, slug, { [kind]: link })) {
+        changed = true;
+      }
+      if (kind === "wechat-zh" && code === 0) {
+        // The receipt carries what the post said; the backlog keeps it
+        // next to the link, so the idea knows what went out.
+        const receipt = wechatReceipt(repoRoot, slug);
+        if (receipt !== null && recordPublish(repoRoot, slug, kind, receipt)) {
+          changed = true;
+        }
+      }
+      if (changed) syncBacklogQuietly(repoRoot);
+    }
+  };
+  await publishOne("wechat-zh");
+
   const translateCode = await runTranslate({
     project: slug,
     lang: "en-US",
@@ -994,7 +1103,6 @@ export async function runBacklogAuto(
   // bilibili (public) + zh YouTube (private) + en YouTube (private) +
   // en bilibili standalone (public). A publish failure is NON-fatal —
   // the MP4s exist; the upload can be retried by hand.
-  const anchors = entry.anchors ?? [];
   for (const kind of [
     "bili-zh",
     "yt-zh",
@@ -1003,38 +1111,11 @@ export async function runBacklogAuto(
     "douyin-zh",
     "douyin-en",
   ] as const) {
-    const code = await (opts.runPublish ?? defaultPublish)({
-      kind,
-      slug,
-      repoRoot,
-      anchors,
-    });
-    record(`publish-${kind}`, code);
-    if (code !== 0) {
-      publishFailures.push(`publish-${kind}`);
-      console.error(
-        `  ! publish-${kind} failed (exit ${code}) — non-fatal: the MP4s are produced, retry the upload by hand`,
-      );
-    } else {
-      // Record the outcome in the store (then push to Cloudflare) so a
-      // deleted projects/ dir cannot un-know it: the public lane is what
-      // `backlog status` counts as published, and every lane's link is
-      // kept on the entry.
-      const stages: string[] = [];
-      if (kind === "bili-zh" || kind === "bili-en") {
-        stages.push(kind === "bili-zh" ? "publish-zh" : "publish-en");
-      }
-      let changed = stages.length > 0 && recordProgress(repoRoot, slug, stages);
-      const link = publishLink(repoRoot, slug, kind);
-      if (link !== null && recordLinks(repoRoot, slug, { [kind]: link })) {
-        changed = true;
-      }
-      if (changed) syncBacklogQuietly(repoRoot);
-    }
+    await publishOne(kind);
   }
   if (publishFailures.length === 0) {
     console.log(
-      "✓ published: bilibili zh+en (public), YouTube zh+en (private), Douyin zh+en",
+      "✓ published: bilibili zh+en (public), YouTube zh+en (private), Douyin zh+en, 微信视频号 zh (public)",
     );
   }
   console.log(

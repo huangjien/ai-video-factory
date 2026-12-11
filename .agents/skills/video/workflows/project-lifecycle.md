@@ -148,6 +148,16 @@ lifecycle `proposed → idea → drafting → drafted | dropped` lives in
 `backlog.yaml`; `video backlog reset <id>` recovers a crash. Design:
 `docs/plans/2026-11-18-backlog-feature-design.md`.
 
+### 微信视频号发布规则
+
+1. 新生成的中文成片进入发布阶段时，使用已验收的本地成片。补发 YouTube 库存时，按累计播放量筛选尚未发到视频号的中文作品，下载选中的原片。用 YouTube 视频 ID 或项目 ID 核对既有回执，避免重复发布。
+2. 通过已登录的视频号账号直接调用视频号内部接口上传媒体并发表。用中文短标题、简介和话题。虚构作品用原著标题，文案遵守原著的揭晓顺序。发表请求不带城市或坐标，位置对象为空。默认所有人可见，发表后在目标账号的内容列表核对公开状态并记录作品短链。
+3. 欧·亨利中文作品归入已存在的「欧亨利短篇」。作品处于审核中时等待审核结束，然后在合集管理添加，核对作品出现在合集列表。发布成功与加入合集分别核验。
+4. 内部接口失败或回执不明确时，先查内容列表确认是否已有该作品，再决定是否重试。网页登录凭据仅在当前发布进程内使用。接口实现可参考 [ChannelsPublisher](https://github.com/liuxuehao/weixinshipinhao_publisher)，发布前核对请求的目标账号、位置字段和可见范围。
+5. `video backlog auto` 在中文版混音完成后运行上述步骤，对最终成片重新跑 QA。视频号失败不阻塞其他发布平台，发布回执保存在 `wechat/upload.json`，并把短链同步到选题池。恢复登录或修复 QA 后用 `bin/video wechat "<project>" --upload` 继续。
+6. 回执记全，backlog 也记全（2026-12-10）：`wechat/upload.json` 除短链外还写标题、简介、话题、宽高、时长、合集、可见范围与发布时间；`video backlog auto` 把这份回执写进选题池条目的 `publish["wechat-zh"]`（短链在 `links["wechat-zh"]`），`video backlog list` 与 `--json` 会显示每个渠道实际发出去的标题。回执一条只写一次——后来的上传不覆盖先发的那条。
+7. 一个故事有多个版本时，每个版本一个 lane（2026-12-11 补发 31 部欧·亨利作品时定下）：`wechat-zh` = 横屏完整版，`wechat-short-zh` = 竖屏短版，`wechat-extended-zh` = 横屏加长版，`wechat-short-extended-zh` = 竖屏加长版短片。同一故事的多条回执挂在同一条选题条目下（如《最后一片叶子》四条）。
+
 ### Zhihu companion upload (Chinese videos, standing rule 2026-11-15)
 
 When a CHINESE video is submitted to bilibili, also hand the owner a Zhihu

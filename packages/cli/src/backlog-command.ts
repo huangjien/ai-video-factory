@@ -64,6 +64,10 @@ function entryLine(e: BacklogEntry): string {
   const bits = [`${e.status}`, e.source];
   if (e.project !== undefined) bits.push(`→ ${e.project}`);
   if (e.drop_reason !== undefined) bits.push(`(dropped: ${e.drop_reason})`);
+  // What each lane actually published — the title the audience saw.
+  for (const [lane, receipt] of Object.entries(e.publish ?? {})) {
+    bits.push(`published ${lane}《${receipt.title}》`);
+  }
   return `${e.id}  ${e.topic}  [${bits.join(", ")}]`;
 }
 

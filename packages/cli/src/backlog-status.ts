@@ -231,7 +231,7 @@ async function entryProgress(
   const links: { lane: string; url: string }[] = [];
   const merged: Record<string, string> = {};
   if (!dirMissing) {
-    for (const kind of ["bili-zh", "yt-zh", "douyin-zh"] as const) {
+    for (const kind of ["bili-zh", "yt-zh", "douyin-zh", "wechat-zh"] as const) {
       const url = publishLink(repoRoot, slug, kind);
       if (url !== null) merged[kind] = url;
     }

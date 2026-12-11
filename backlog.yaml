@@ -816,7 +816,7 @@ ideas:
       bili-zh: https://www.bilibili.com/video/BV1Wmse6vERR
   - id: 2026-11-19-李世民的双面人生-li-shimin-from-young-war-prince
     topic: 李世民的双面人生 Li Shimin from young war prince to emperor
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "A complete character arc where the shadow of fratricide meets the
@@ -831,10 +831,12 @@ ideas:
       - 虎牢关之战 Battle of Hulao Pass
       - 贞观之治 Zhenguan era
     judge:
-      score: 75
-      rank: 21
+      score: 95
+      rank: 3
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 与「李世民的两个身份」孪生；且与已发布的《古人的脸，是谁画出来的？认出《步辇图》里的唐太宗》（yt
+      -kItMG9wahU，2026-12-08）和《AI角色为什么会变脸》（yt 5Fa8cG42tK8）同属「同一历史人物跨期形象」选题，已被拍过
   - id: 2026-11-19-古人长什么样-reconstructing-what-historical-fi
     topic: 古人长什么样 Reconstructing what historical figures looked like
     status: drafted
@@ -909,10 +911,10 @@ ideas:
       - slow cinema
       - 静观美学 contemplative aesthetics
     judge:
-      score: 57
-      rank: 37
+      score: 96
+      rank: 3
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-说书人传统-the-chinese-oral-storyteller-tradi
     topic: 说书人传统 The Chinese oral storyteller tradition
     status: proposed
@@ -930,10 +932,10 @@ ideas:
       - 说书人 street storytellers
       - 单田芳 Shan Tianfang
     judge:
-      score: 70
-      rank: 25
+      score: 86
+      rank: 7
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-中国画颜色的来源-where-chinese-painting-colors-c
     topic: 中国画颜色的来源 Where Chinese painting colors come from
     status: drafted
@@ -1004,7 +1006,7 @@ ideas:
       judged_at: 2026-12-06 11:43:55.198000+00:00
   - id: 2026-11-19-李世民的征战路线图-li-shimin-s-campaigns-that-won
     topic: 李世民的征战路线图 Li Shimin's campaigns that won the empire
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "Map-plus-war narrative suits single-diagram storytelling; single battles
@@ -1019,10 +1021,12 @@ ideas:
       - 虎牢关 Hulao Pass
       - 洛阳 Luoyang
     judge:
-      score: 59
-      rank: 35
+      score: 92
+      rank: 6
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 孪生：与「How a 22-year-old prince won the wars that built the
+      Tang」（虎牢关/王世充/窦建德）同一批建唐战役，只留一条；路线图版可作保留片的分镜方案
   - id: 2026-11-19-玄武门之变-一场改变唐朝走向的宫门伏杀
     topic: 玄武门之变：一场改变唐朝走向的宫门伏杀
     status: dropped
@@ -1085,7 +1089,7 @@ ideas:
     drop_reason: 孪生：与留白条目重复
   - id: 2026-11-19-说书人的叙事弧线-为什么故事要从高潮讲起
     topic: 说书人的叙事弧线：为什么故事要从高潮讲起
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-19
     note: "可拆解的通用结构，观众能立刻在自己看过的片子里找到例证 — 悬念—背景—局势—选择—回扣开场的结构先抛出结果再倒叙铺垫 — ⚠ possible
@@ -1099,12 +1103,13 @@ ideas:
       - in medias res 叙事法
     judge:
       score: 45
-      rank: 49
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      rank: 59
+      eligible: false
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 重讲已发布的《说书的悬念弧线：同一只纸袋，两种讲法》（yt IsP26HJg8-E 2026-11-30）——倒叙开场与回扣结构就是那支片
   - id: 2026-11-19-近乎静止的镜头-慢推为什么让人入静
     topic: 近乎静止的镜头：慢推为什么让人入静
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-19
     note: "解释纪录片最古老技巧之一的感知机制，并回答何时应该完全不动 — 1–2%的缓慢放大给静帧注入呼吸感，同时不制造注意力扰动 — ⚠ possible
@@ -1117,10 +1122,11 @@ ideas:
       - 纪录片《The Civil War》
       - 静帧动画化
     judge:
-      score: 39
-      rank: 58
+      score: 62
+      rank: 15
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 孪生：与「为什么静止画面更能讲故事」同一命题（镜头少动＝更好叙事），只留一条
   - id: 2026-11-19-旁白语速与两行字幕-阅读与聆听的认知极限
     topic: 旁白语速与两行字幕：阅读与聆听的认知极限
     status: proposed
@@ -1137,13 +1143,13 @@ ideas:
       - BBC 字幕规范
       - 中文播音语速标准
     judge:
-      score: 25
-      rank: 71
+      score: 83
+      rank: 8
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-李世民长什么样-跨场景保持同一张脸有多难
     topic: 李世民长什么样：跨场景保持同一张脸有多难
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-19
     note: "拆解观众熟悉的'角色漂移'问题的机制，叠加同一人两个时期的真实变化 — 用脸型、发式、体态、服饰、道具等锚点锁定'青年秦王'与'后期皇帝'两个变体
@@ -1157,10 +1163,13 @@ ideas:
       - 青年秦王与贞观天子形象
       - 角色联系表
     judge:
-      score: 66
+      score: 52
       rank: 28
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 重讲已发布的《AI角色为什么会变脸？跨镜头一致性锁定与审核指南》（yt
+      5Fa8cG42tK8，2026-12-10）：该片就用李世民「青年秦王／贞观天子」两个变体和角色联系表演示跨场景漂移；同题另有《李世民到底长什么样》（yt
+      ClEDuCEsnmU）
   - id: 2026-11-19-史料还是想象-历史人物形象是怎么被-画-出来的
     topic: 史料还是想象：历史人物形象是怎么被'画'出来的
     status: drafted
@@ -1270,10 +1279,10 @@ ideas:
       - "@video/llm"
       - collision-flip rule
     judge:
-      score: 18
-      rank: 75
+      score: 51
+      rank: 23
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-the-pigeonhole-principle-breaks-a-config
     topic: The Pigeonhole Principle Breaks a Config Table
     status: drafted
@@ -1297,6 +1306,13 @@ ideas:
       bili-zh: https://www.bilibili.com/video/BV1b8yHzMEYY
       bili-en: https://www.bilibili.com/video/BV1Sb1TzvEmf
       yt-en: https://youtu.be/PiiUG-RpCj0
+      yt-zh: https://youtu.be/IUiK93u6CIY
+      yt-short-en: https://youtu.be/b5RXrm_hyqE
+    progress:
+      publish-yt-zh: 2026-12-10T07:29:50.430Z
+      publish-yt-en: 2026-12-10T07:30:22.161Z
+      shorts-en: 2026-12-10T07:30:22.161Z
+      closed: 2026-12-10T07:33:36.560Z
   - id: 2026-11-19-the-bug-that-only-appears-when-you-chang
     topic: The Bug That Only Appears When You Change a Setting
     status: proposed
@@ -1315,10 +1331,10 @@ ideas:
       - llm.config.yaml defaults
       - coincidental correctness
     judge:
-      score: 63
-      rank: 32
+      score: 49
+      rank: 25
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-make-it-an-invariant-not-a-coincidence
     topic: Make It an Invariant, Not a Coincidence
     status: proposed
@@ -1337,13 +1353,13 @@ ideas:
       - config drift risk
       - code invariants
     judge:
-      score: 22
-      rank: 74
+      score: 25
+      rank: 37
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-who-judges-the-judges-measuring-ai-with-
     topic: Who Judges the Judges? Measuring AI With AI
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-19
     note: "The meta-evaluation problem is genuinely unsolved and provocative:
@@ -1358,10 +1374,11 @@ ideas:
       - --gen / --judge split
       - baseline compatibility
     judge:
-      score: 61
-      rank: 34
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      score: 50
+      rank: 58
+      eligible: false
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 重讲同一部《当AI批改AI的作业》（yt eyFZmryEXRk）——用 LLM 给 LLM 打分的循环性问题已被拍过
   - id: 2026-11-19-why-some-quality-checks-skip-the-ai-enti
     topic: Why Some Quality Checks Skip the AI Entirely
     status: proposed
@@ -1380,10 +1397,10 @@ ideas:
       - video qa stage
       - hybrid verification
     judge:
-      score: 24
-      rank: 73
+      score: 25
+      rank: 38
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-designing-loud-graceful-failure
     topic: Designing Loud, Graceful Failure
     status: proposed
@@ -1402,10 +1419,10 @@ ideas:
       - stderr warnings
       - flipped-judge stderr notice
     judge:
-      score: 26
-      rank: 69
+      score: 24
+      rank: 39
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-provenance-recording-who-wrote-it-and-wh
     topic: "Provenance: Recording Who Wrote It and Who Graded It"
     status: proposed
@@ -1423,10 +1440,10 @@ ideas:
       - dropped judge usage accounting
       - run records
     judge:
-      score: 47
-      rank: 47
+      score: 45
+      rank: 27
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-a-stable-of-models-why-pipelines-assign-
     topic: "A Stable of Models: Why Pipelines Assign Different Brains to Different
       Jobs"
@@ -1446,10 +1463,10 @@ ideas:
       - minimax storyboard role
       - review role defaults
     judge:
-      score: 65
-      rank: 30
+      score: 38
+      rank: 34
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-为什么停火线能冻结几十年
     topic: 为什么停火线能冻结几十年
     status: dropped
@@ -1481,10 +1498,10 @@ ideas:
       - 军事停战委员会
       - 板门店共同警备区
     judge:
-      score: 65
-      rank: 29
+      score: 79
+      rank: 9
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-朝鲜战争从未正式结束
     topic: 朝鲜战争从未正式结束
     status: drafted
@@ -1515,10 +1532,10 @@ ideas:
       - 克什米尔 LoC
       - 1972年西姆拉协定
     judge:
-      score: 71
-      rank: 23
+      score: 90
+      rank: 5
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-为什么-冻结的冲突-对双方都有利
     topic: 为什么"冻结的冲突"对双方都有利
     status: drafted
@@ -1539,6 +1556,14 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV15P19zuEE5
       yt-zh: https://youtu.be/ZwA4t6NfFUI
       yt-en: https://youtu.be/FWRIEtkC-Mg
+      yt-short-zh: https://youtu.be/QbAgKh7bkK0
+      yt-short-en: https://youtu.be/xj_ITmfrS6M
+    progress:
+      publish-yt-zh: 2026-12-10T07:30:23.368Z
+      publish-yt-en: 2026-12-10T07:30:23.368Z
+      shorts-zh: 2026-12-10T07:30:23.368Z
+      shorts-en: 2026-12-10T07:30:23.368Z
+      closed: 2026-12-10T07:33:43.696Z
   - id: 2026-11-19-the-duplicate-filter-that-ate-every-new-
     topic: The duplicate filter that ate every new idea
     status: drafted
@@ -1564,6 +1589,8 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1MC1VznEQs
       yt-zh: https://youtu.be/GxarWGQuO1Q
       yt-en: https://youtu.be/euimTYv85XM
+    progress:
+      closed: 2026-12-10T06:38:11.672Z
   - id: 2026-11-19-finding-duplicate-text-in-a-language-wit
     topic: Finding duplicate text in a language with no spaces
     status: proposed
@@ -1580,10 +1607,10 @@ ideas:
       - CJK tokenization
       - n-gram shingling
     judge:
-      score: 52
-      rank: 43
+      score: 66
+      rank: 14
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-deterministic-core-ai-at-the-edges
     topic: Deterministic core, AI at the edges
     status: proposed
@@ -1601,9 +1628,9 @@ ideas:
       - LLM-as-judge
     judge:
       score: 58
-      rank: 36
+      rank: 17
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-every-idea-needs-a-status
     topic: Every idea needs a status
     status: proposed
@@ -1621,10 +1648,10 @@ ideas:
       - Kanban
       - finite-state machine
     judge:
-      score: 45
-      rank: 51
+      score: 8
+      rank: 46
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-database-transactions-for-creative-work
     topic: Database transactions for creative work
     status: proposed
@@ -1641,10 +1668,10 @@ ideas:
       - database transactions
       - rollback
     judge:
-      score: 49
-      rank: 45
+      score: 19
+      rank: 44
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-why-software-should-refuse-to-fix-your-b
     topic: Why software should refuse to fix your broken files
     status: proposed
@@ -1661,10 +1688,10 @@ ideas:
       - fail-fast design
       - YAML schema validation
     judge:
-      score: 54
-      rank: 38
+      score: 39
+      rank: 33
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-ai-archaeology-of-your-own-notes
     topic: AI archaeology of your own notes
     status: proposed
@@ -1681,10 +1708,10 @@ ideas:
       - LLM information extraction
       - human-in-the-loop
     judge:
-      score: 66
-      rank: 27
+      score: 28
+      rank: 36
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-which-idea-sources-actually-finish
     topic: Which idea sources actually finish
     status: proposed
@@ -1702,10 +1729,10 @@ ideas:
       - funnel analytics
       - entity resolution
     judge:
-      score: 30
-      rank: 65
+      score: 21
+      rank: 42
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-为什么演习要专门养一支-假想敌部队
     topic: 为什么演习要专门养一支「假想敌部队」
     status: drafted
@@ -1856,10 +1883,10 @@ ideas:
       - motion-prescreen surface
       - caption-overlap surface
     judge:
-      score: 70
-      rank: 26
+      score: 65
+      rank: 15
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-cancelled-before-it-was-built-the-measur
     topic: Cancelled before it was built — the measurement with no corpus
     status: proposed
@@ -1875,10 +1902,10 @@ ideas:
       - image-brief expansion skip
       - evaluation corpus
     judge:
-      score: 25
-      rank: 72
+      score: 7
+      rank: 47
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-the-difference-between-done-and-shipped
     topic: The difference between "done" and "shipped"
     status: proposed
@@ -1896,13 +1923,13 @@ ideas:
       - GitHub Releases
       - sync_version.sh
     judge:
-      score: 43
-      rank: 53
+      score: 10
+      rank: 45
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-choice-score-noul-three-shapes-of-an-ai-
     topic: Choice, score, noul — three shapes of an AI decision
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/milestone-v0.12-decision-surfaces.md
     created: 2026-11-19
     note: "A clean conceptual frame for the different jobs an AI judgment can do
@@ -1915,10 +1942,12 @@ ideas:
       - OpenAI Decisions API
       - decision contract
     judge:
-      score: 26
-      rank: 67
+      score: 48
+      rank: 35
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: "孪生：与「Judgment APIs: models that return decisions, not
+      prose」同一契约（决策即值：choice/score/none），只留一条"
   - id: 2026-11-19-judging-the-judge-scoring-an-ai-rubric-j
     topic: Judging the judge — scoring an AI rubric judge
     status: dropped
@@ -1950,10 +1979,10 @@ ideas:
       - article-judge
       - dimension score
     judge:
-      score: 17
-      rank: 77
+      score: 44
+      rank: 30
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-shadow-mode-how-ai-earns-the-right-to-ac
     topic: "Shadow mode: how AI earns the right to act"
     status: drafted
@@ -1994,10 +2023,10 @@ ideas:
       - OpenAI Decisions API decide() contract
       - graceful degradation in distributed systems
     judge:
-      score: 38
-      rank: 60
+      score: 44
+      rank: 28
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-teaching-a-model-to-say-i-don-t-know
     topic: Teaching a model to say 'I don't know'
     status: dropped
@@ -2060,10 +2089,10 @@ ideas:
       - corpus provenance rules
       - zh-CN/en-US corpus spanning
     judge:
-      score: 34
-      rank: 62
+      score: 57
+      rank: 20
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-retiring-an-ai-feature-that-performed-at
     topic: Retiring an AI feature that performed at chance
     status: dropped
@@ -2113,10 +2142,10 @@ ideas:
       - advisory-only safety rule
       - human QA gates
     judge:
-      score: 44
-      rank: 52
+      score: 30
+      rank: 35
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-how-to-rank-ai-providers-accuracy-then-p
     topic: "How to rank AI providers: accuracy, then price, then speed"
     status: proposed
@@ -2134,10 +2163,10 @@ ideas:
       - prices.yaml null values
       - gpt-6-luna vs MiniMax-M3.1-Flash
     judge:
-      score: 45
-      rank: 50
+      score: 60
+      rank: 16
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-the-black-box-recorder-for-ai-decisions
     topic: The black box recorder for AI decisions
     status: drafted
@@ -2176,6 +2205,7 @@ ideas:
       shorts-en: 2026-12-09T02:59:50.001Z
       publish-zh: 2026-12-09T05:12:14.515Z
       publish-en: 2026-12-09T05:12:14.515Z
+      closed: 2026-12-10T06:36:39.056Z
     quality:
       sfx: mock
       voice: single
@@ -2228,10 +2258,10 @@ ideas:
       - sceneImageDigest helper
       - bake-text.ts hash convention
     judge:
-      score: 36
-      rank: 61
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      score: 33
+      rank: 48
+      eligible: false
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-why-the-scene-cut-detector-missed-every-
     topic: Why the scene-cut detector missed every single cut
     status: dropped
@@ -2292,10 +2322,10 @@ ideas:
       - 2026-10-17 caption-change incident (59 stale mp4s)
       - shared sceneImageDigest helper
     judge:
-      score: 48
-      rank: 46
+      score: 44
+      rank: 29
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-the-failure-that-made-no-sound
     topic: The failure that made no sound
     status: proposed
@@ -2312,10 +2342,10 @@ ideas:
       - draft loop judge (article-review)
       - retry-less loop design
     judge:
-      score: 53
-      rank: 41
+      score: 43
+      rank: 31
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-how-to-migrate-a-cache-without-nuking-it
     topic: How to migrate a cache without nuking it
     status: proposed
@@ -2332,10 +2362,10 @@ ideas:
       - scene-cache sidecar metadata
       - projectHash / captionsHash / rendererRevision precedents
     judge:
-      score: 26
-      rank: 68
+      score: 23
+      rank: 40
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-19-军队的实弹对抗演习怎么打-实弹打向哪里-如何判定胜负
     topic: 军队的实弹对抗演习怎么打？实弹打向哪里？如何判定胜负？
     status: drafted
@@ -2365,9 +2395,11 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV12q1TzFEgN
       yt-zh: https://youtu.be/gCnpPGaTfMU
       yt-en: https://youtu.be/ACWMMWvO7X4
+    progress:
+      closed: 2026-12-10T06:36:31.758Z
   - id: 2026-11-20-why-coups-kept-happening-at-the-same-pal
     topic: Why coups kept happening at the same palace gate
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-20
     note: "Geography explaining politics: one gate, multiple successful coups — a
@@ -2386,6 +2418,41 @@ ideas:
       rank: 11
       eligible: true
       judged_at: 2026-12-06 11:43:55.198000+00:00
+    drafting_at: 2026-12-11T01:00:04.797Z
+    project: why-coups-kept-happening-at-the-same-pal
+    drafted_at: 2026-12-11T01:03:27.231Z
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-11T01:03:27.324Z"}'
+      make-zh: 2026-12-11T01:16:07.038Z
+      publish-wechat-zh: 2026-12-11T01:18:27.061Z
+      translate-en: 2026-12-11T01:19:53.794Z
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-11T01:19:53.895Z"}'
+      make-en: 2026-12-11T01:30:11.546Z
+      publish-zh: 2026-12-11T01:30:48.978Z
+      publish-yt-zh: 2026-12-11T01:32:22.420Z
+      publish-en: 2026-12-11T01:34:20.182Z
+      vertical-zh: 2026-12-11T01:51:32.921Z
+      vertical-en: 2026-12-11T02:11:35.847Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-11T01:30:11.597Z
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A367pKcyX
+      bili-zh: https://www.bilibili.com/video/BV1JACsz8En6
+      yt-zh: https://youtu.be/-RizmAaT7mQ
+      bili-en: https://www.bilibili.com/video/BV1rwCszcEbF
+    publish:
+      wechat-zh:
+        title: 唐朝政变为何总绕不开玄武门
+        source: why-coups-kept-happening-at-the-same-pal
+        description: 同一座宫门前，有人夺走了皇位，也有人丢掉了储位。唐朝的玄武门，怎么会一次次出现在政变里？
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 369.366667
+        visible: 1
+        publishedAt: 2026-12-11T01:18:21Z
   - id: 2026-11-20-how-a-22-year-old-prince-won-the-wars-th
     topic: How a 22-year-old prince won the wars that built the Tang
     status: proposed
@@ -2403,13 +2470,13 @@ ideas:
       - 王世充
       - 窦建德
     judge:
-      score: 81
-      rank: 14
+      score: 96
+      rank: 2
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-why-the-winning-brother-couldn-t-inherit
     topic: "Why the winning brother couldn't inherit: birthright vs merit"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-20
     note: "A classic why-question with stakes: what happens when inheritance rules
@@ -2424,13 +2491,15 @@ ideas:
       - 李建成
       - 天策上将
     judge:
-      score: 80
-      rank: 15
+      score: 82
+      rank: 11
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 重讲已发布的《玄武门之变：李世民为何必须对自己的兄弟兵戎相见？》（yt
+      q-pbcVq05S8，2026-10-20）：该片已讲「嫡长子继承的金字塔」「凌驾东宫的天策府」「三个皇子一把椅子」与立储之争，同一问题（继承制撞战功）已被拍过
   - id: 2026-11-20-what-gongbi-painting-is-fine-lines-thin-
     topic: "What gongbi painting is: fine lines, thin color, chosen detail"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-20
     note: "A visible mechanism of restraint that teaches a general audience how to
@@ -2445,10 +2514,12 @@ ideas:
       - 阎立本《步辇图》
       - 宋代画院
     judge:
-      score: 78
-      rank: 17
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      score: 4
+      rank: 65
+      eligible: false
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 重讲已发布的《工笔画：线定形，薄染成色》（yt mq1GAUs7Xtw 2026-12-07 / kDgt_VXJNF4 12-08
+      / B站 BV1Ndk9zXEUH）
   - id: 2026-11-20-the-mineral-palette-behind-old-chinese-p
     topic: The mineral palette behind old Chinese paintings
     status: dropped
@@ -2473,7 +2544,7 @@ ideas:
     drop_reason: 评审判定重复：中国画的颜色，从石头里来
   - id: 2026-11-20-blank-paper-as-picture-the-logic-of-nega
     topic: "Blank paper as picture: the logic of negative space"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-20
     note: "Once shown, everyone can see it — a compact aesthetic mechanism
@@ -2488,13 +2559,15 @@ ideas:
       - 马远《寒江独钓图》
       - 计白当黑
     judge:
-      score: 76
-      rank: 18
+      score: 100
+      rank: 1
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:05:49.020Z
+    drop_reason: 重讲已发布的《留白》：同一素材（马远《寒江独钓图》）、同一论点（留白如何成江），YouTube eHEoEUFlzbk / B站
+      BV19D1dzyEwk 已于 2026-11-30 发布；与 2026-11-19 两条留白条目同为孪生
   - id: 2026-11-20-what-did-li-shimin-actually-look-like
     topic: What did Li Shimin actually look like
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-20
     note: "Pulls back the curtain on how documentary images of historical faces are
@@ -2513,6 +2586,34 @@ ideas:
       rank: 13
       eligible: true
       judged_at: 2026-12-06 11:43:55.198000+00:00
+    drafting_at: 2026-12-10T05:00:06.548Z
+    project: what-did-li-shimin-actually-look-like
+    drafted_at: 2026-12-10T05:03:01.596Z
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-10T20:34:20.673Z"}'
+      make-zh: 2026-12-10T20:44:41.941Z
+      translate-en: 2026-12-10T20:45:54.101Z
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-10T20:46:15.620Z"}'
+      make-en: 2026-12-10T20:55:32.735Z
+      publish-yt-en: 2026-12-10T21:02:20.471Z
+      publish-yt-zh: 2026-12-10T21:04:59.362Z
+      vertical-zh: 2026-12-10T21:15:59.000Z
+      vertical-en: 2026-12-10T21:24:11.842Z
+      shorts-zh: 2026-12-10T21:24:17.413Z
+      shorts-en: 2026-12-10T21:24:23.473Z
+      publish-zh: 2026-12-10T21:26:19.608Z
+      publish-en: 2026-12-10T21:26:19.608Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-10T20:55:32.788Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1UsCpziE7b
+      bili-en: https://www.bilibili.com/video/BV1DLCpzkEQi
+      yt-zh: https://youtu.be/ClEDuCEsnmU
+      yt-en: https://youtu.be/ECp5ZIbb92M
+      yt-short-zh: https://youtu.be/5z9NUxRx7Nc
+      yt-short-en: https://youtu.be/NTdHBTwzKHo
   - id: 2026-11-20-why-slow-narration-holds-attention-the-c
     topic: "Why slow narration holds attention: the craft of the pause"
     status: proposed
@@ -2530,10 +2631,10 @@ ideas:
       - 中国说书
       - 静观式叙事
     judge:
-      score: 40
-      rank: 57
+      score: 72
+      rank: 12
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-why-you-recognize-a-character-in-any-art
     topic: Why you recognize a character in any art style
     status: proposed
@@ -2552,13 +2653,13 @@ ideas:
       - 角色圣经
       - IP视觉识别系统
     judge:
-      score: 75
-      rank: 22
+      score: 90
+      rank: 4
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-李世民的两个身份-青年秦王与后期皇帝
     topic: 李世民的两个身份：青年秦王与后期皇帝
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-20
     note: "清晰的人物弧线，可讨论历史形象如何随身份与年龄转变 — 同一人物在统一战争时期与贞观治世的外观、角色与史料形象差异 — ⚠ possible
@@ -2571,13 +2672,14 @@ ideas:
       - 秦王
       - 唐太宗
     judge:
-      score: 54
-      rank: 40
+      score: 82
+      rank: 12
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 孪生：与「李世民的双面人生」同一问题（同一人物在统一战争时期与贞观治世的形象差异），二者只留一条
   - id: 2026-11-20-说书的悬念弧线-悬念-背景-局势-转折-回扣开场
     topic: 说书的悬念弧线：悬念—背景—局势—转折—回扣开场
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-20
     note: "可拆解几乎任何故事的通用结构，观众能直接套用到自己爱看的作品 — 传统说书人以固定讲述者、停顿和回扣开场来组织单集故事结构 — ⚠
@@ -2590,13 +2692,14 @@ ideas:
       - 说书人
       - 中国叙事传统
     judge:
-      score: 38
-      rank: 59
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      score: 39
+      rank: 60
+      eligible: false
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 与《说书的悬念弧线》同一结构，已由 yt IsP26HJg8-E 发布；同一条不再留两个选题
   - id: 2026-11-20-ai生成画面里的角色为什么会前后-变脸
     topic: AI生成画面里的角色为什么会前后"变脸"
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-20
     note: "观众都见过AI角色不一致的穿帮，讲清成因与解法有广泛共鸣 — 图像模型不接收参考图时，靠身份文字锚点、年龄变体档案、联系表与人工审核维持一致性 —
@@ -2613,9 +2716,38 @@ ideas:
       rank: 12
       eligible: true
       judged_at: 2026-12-06 11:43:55.198000+00:00
+    drafting_at: 2026-12-10T01:00:04.921Z
+    project: ai生成画面里的角色为什么会前后-变脸
+    drafted_at: 2026-12-10T01:02:39.949Z
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-10T01:02:40.041Z"}'
+      make-zh: 2026-12-10T01:10:19.086Z
+      translate-en: 2026-12-10T01:11:33.561Z
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-10T01:11:33.629Z"}'
+      make-en: 2026-12-10T01:18:47.648Z
+      publish-zh: 2026-12-10T01:19:23.812Z
+      publish-yt-zh: 2026-12-10T01:20:37.172Z
+      publish-yt-en: 2026-12-10T01:21:58.243Z
+      publish-en: 2026-12-10T01:22:45.241Z
+      vertical-zh: 2026-12-10T01:45:38.275Z
+      vertical-en: 2026-12-10T07:33:05.277Z
+      shorts-en: 2026-12-10T07:35:18.216Z
+      shorts-zh: 2026-12-10T07:39:19.495Z
+      closed: 2026-12-10T07:39:20.789Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-10T01:18:47.689Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1srC6zUEjM
+      yt-zh: https://youtu.be/5Fa8cG42tK8
+      yt-en: https://youtu.be/HXHi_VVDnFs
+      bili-en: https://www.bilibili.com/video/BV1xrC6zUEPt
+      yt-short-zh: https://youtu.be/QPz_0QbT2NI
+      yt-short-en: https://youtu.be/PDQA45JUvJ8
   - id: 2026-11-20-静观运动-为什么镜头越少动越有味道
     topic: 静观运动：为什么镜头越少动越有味道
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-20
     note: "反直觉的剪辑美学，用动静对比片段即可直观演示其对注意力的影响 — 默认静止、每镜至多一种1–2%慢推，拒绝节拍驱动的运动堆叠与自动高亮 — ⚠
@@ -2627,13 +2759,14 @@ ideas:
       - Ken Burns慢推
       - 纪录片静态构图
     judge:
-      score: 43
-      rank: 54
+      score: 61
+      rank: 17
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 孪生：与「为什么静止画面更能讲故事」同一命题，只留一条
   - id: 2026-11-20-为什么不能相信ai画的地图
     topic: 为什么不能相信AI画的地图
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-20
     note: "关乎观众被误导的机制解释，历史与地理爱好者都会点开 — 生成式地图的山河与路线关系不可靠，须用可核验的矢量路径与标记数据重绘 — ⚠
@@ -2645,10 +2778,11 @@ ideas:
       - 战役路线图
       - 矢量地图数据
     judge:
-      score: 75
-      rank: 19
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      score: 5
+      rank: 63
+      eligible: false
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 重讲已发布的《AI画的地图，为什么不能有地名？扩散模型的原理缺陷与三层正确架构》（yt dMElCa6FDU0 2026-11-23）
   - id: 2026-11-20-让画里的雨动起来-为什么整幅画会变形
     topic: 让画里的雨动起来，为什么整幅画会变形
     status: drafted
@@ -2683,6 +2817,7 @@ ideas:
       shorts-en: 2026-12-09T05:55:01.179Z
       publish-zh: 2026-12-09T05:57:50.773Z
       publish-en: 2026-12-09T05:57:50.773Z
+      closed: 2026-12-10T06:40:43.132Z
     quality:
       sfx: mock
       voice: single
@@ -2696,7 +2831,7 @@ ideas:
       yt-short-en: https://youtu.be/uqirF3cUS7U
   - id: 2026-11-20-没有词级时间戳时-字幕是如何与语音同步的
     topic: 没有词级时间戳时，字幕是如何与语音同步的
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-20
     note: "人人都见过对不上的字幕，讲清时间轴背后如何被计算有揭秘感 — 按标点切分字幕、按文字长度比例对着实测音频时长分配显示区间，凑出近似同步 — ⚠
@@ -2709,13 +2844,14 @@ ideas:
       - TTS旁白
       - 句读切分
     judge:
-      score: 63
-      rank: 33
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      score: 3
+      rank: 66
+      eligible: false
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 重讲已发布的《没有词级时间戳，字幕怎么跟上旁白？》（B站 BV1Q91dzkEen 2026-11-30，短版 yt j1Na7YL19Ec）
   - id: 2026-11-20-llm-as-a-judge-who-scores-the-machines
     topic: "LLM-as-a-judge: who scores the machines"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-20
     note: "Explains how the AI leaderboards everyone quotes are actually built — and
@@ -2729,10 +2865,11 @@ ideas:
       - LMSYS leaderboard
       - MT-Bench
     judge:
-      score: 64
-      rank: 31
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      score: 6
+      rank: 64
+      eligible: false
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 重讲已发布的《当AI批改AI的作业：LLM-as-a-judge 谁来给裁判打分？》（yt eyFZmryEXRk，2026-11-21）
   - id: 2026-11-20-the-bug-that-hid-because-two-settings-ha
     topic: The bug that hid because two settings happened to match
     status: proposed
@@ -2748,10 +2885,10 @@ ideas:
       - Hyrum's Law
       - latent software defects
     judge:
-      score: 41
-      rank: 55
+      score: 49
+      rank: 24
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-when-the-referee-changes-the-scores-stop
     topic: When the referee changes, the scores stop comparing
     status: proposed
@@ -2769,10 +2906,10 @@ ideas:
       - Flynn effect
       - benchmark comparability
     judge:
-      score: 31
-      rank: 64
+      score: 69
+      rank: 13
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-the-paper-trail-inside-every-file
     topic: The paper trail inside every file
     status: proposed
@@ -2789,10 +2926,10 @@ ideas:
       - chain of custody
       - software bill of materials (SBOM)
     judge:
-      score: 18
-      rank: 76
+      score: 22
+      rank: 41
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-checklists-vs-judgment-calls
     topic: Checklists vs judgment calls
     status: proposed
@@ -2808,10 +2945,10 @@ ideas:
       - Atul Gawande's Checklist Manifesto
       - linters vs human code review
     judge:
-      score: 25
-      rank: 70
+      score: 58
+      rank: 18
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-why-two-different-minds-beat-one-smarter
     topic: Why two different minds beat one smarter mind
     status: proposed
@@ -2828,10 +2965,10 @@ ideas:
       - Condorcet jury theorem
       - ensemble methods
     judge:
-      score: 40
-      rank: 56
+      score: 72
+      rank: 11
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-why-ceasefire-lines-can-stay-frozen-for-
     topic: Why ceasefire lines can stay frozen for decades
     status: dropped
@@ -2871,13 +3008,13 @@ ideas:
       - provider chain pattern
       - structured/typed model outputs
     judge:
-      score: 49
-      rank: 44
+      score: 47
+      rank: 26
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-the-null-contract-engineering-ai-you-can
     topic: "The null contract: engineering AI you can safely ignore"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-20
     note: "The counterintuitive core of safe AI integration: the failure mode is
@@ -2893,10 +3030,11 @@ ideas:
       - circuit breaker pattern
       - fail-safe defaults
     judge:
-      score: 12
-      rank: 80
+      score: 60
+      rank: 20
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: 孪生：与「The AI that never crashes the pipeline」同一机制（决策调用永不抛出、优雅降级、失败默认值），只留一条
   - id: 2026-11-20-why-test-cases-must-come-from-real-artif
     topic: Why test cases must come from real artifacts
     status: proposed
@@ -2915,10 +3053,10 @@ ideas:
       - benchmark contamination
       - label drift
     judge:
-      score: 11
-      rank: 81
+      score: 55
+      rank: 21
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-ai-advises-deterministic-code-decides
     topic: AI advises, deterministic code decides
     status: proposed
@@ -2937,13 +3075,13 @@ ideas:
       - human-in-the-loop gates
       - separation of judgment and control
     judge:
-      score: 54
-      rank: 39
+      score: 57
+      rank: 19
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-the-map-of-where-ai-doesn-t-belong
     topic: The map of where AI doesn't belong
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-20
     note: "Negative-space design is compelling: what a team refuses to automate
@@ -2958,10 +3096,11 @@ ideas:
       - deterministic selection rules
       - human-gated review
     judge:
-      score: 47
-      rank: 48
+      score: 58
+      rank: 24
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: "孪生：与「The no-go map: where AI must never be consulted」同一份禁用清单，只留一条"
   - id: 2026-11-20-why-a-cache-can-ship-the-wrong-video
     topic: Why a cache can ship the wrong video
     status: drafted
@@ -3025,10 +3164,10 @@ ideas:
       - judge retry policy
       - draft/run records
     judge:
-      score: 28
-      rank: 66
+      score: 41
+      rank: 32
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-invalidating-a-cache-exactly-once
     topic: Invalidating a cache exactly once
     status: proposed
@@ -3047,10 +3186,10 @@ ideas:
       - rendererRevision precedent
       - RENDERER_REVISION
     judge:
-      score: 16
-      rank: 79
+      score: 21
+      rank: 43
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-same-prompt-different-picture
     topic: Same prompt, different picture
     status: dropped
@@ -3091,13 +3230,13 @@ ideas:
       - lessons.yaml recurrence counts
       - 17 QA render reports
     judge:
-      score: 33
-      rank: 63
+      score: 52
+      rank: 22
       eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-11-20-canonical-forms-the-same-bytes-two-spell
     topic: "Canonical forms: the same bytes, two spellings"
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-20
     note: "Hashing feels absolute but silently breaks on representation differences
@@ -3113,10 +3252,12 @@ ideas:
       - sceneImageDigest helper
       - sha256 digest convention
     judge:
-      score: 17
-      rank: 78
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
+      score: 24
+      rank: 62
+      eligible: false
+      judged_at: 2026-12-11T07:12:40.945Z
+    drop_reason: "孪生：与「How a computer knows when a file changed: content
+      hashing」同一机制（sha256 摘要与规范化），只留一条"
   - id: 2026-11-21-军队招募制度的历史沿革-从府兵-募兵到义务兵与志愿兵
     topic: 军队招募制度的历史沿革：从府兵、募兵到义务兵与志愿兵
     status: drafted
@@ -3287,6 +3428,7 @@ ideas:
       vertical-en: 2026-12-09T02:22:25.983Z
       shorts-zh: 2026-12-09T02:22:31.042Z
       shorts-en: 2026-12-09T02:22:35.855Z
+      closed: 2026-12-10T06:36:35.240Z
     quality:
       sfx: mock
       voice: single
@@ -3315,8 +3457,40 @@ ideas:
     links:
       bili-en: https://www.bilibili.com/video/BV1Y6kkzPEUY
       yt-en: https://youtu.be/1eAam9vKkXY
+      wechat-zh: https://weixin.qq.com/sph/AnkUR2GAl
+      wechat-short-zh: https://weixin.qq.com/sph/AgWrhR3mE
     progress:
       closed: 2026-12-08 19:05:09.841000+00:00
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    publish:
+      wechat-zh:
+        title: 欧亨利短篇纪念品
+        description: 一位离开舞台的女演员回到百老汇，在老朋友的房间里讲起她的夏天。她带回来一件纪念品，把它锁在一只小匣子里。改编自欧·亨利短篇《纪念品》，普通话配音。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 彩色漫画
+        width: 640
+        height: 360
+        durationSec: 622
+        collection: 欧亨利短篇
+        visible: 1
+        source: LiibACZotwY
+        publishedAt: 2026-12-10T23:01:32Z
+      wechat-short-zh:
+        title: 《纪念品》竖屏版
+        description: 一件锁进小匣子的纪念品，替一位离开舞台的女演员记着她的夏天。竖屏彩色漫画短片，改编自欧·亨利短篇《纪念品》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 44.164
+        collection: 欧亨利短篇
+        visible: 1
+        source: b3ws_76iUig
+        publishedAt: 2026-12-11T00:15:17Z
   - id: 2026-11-30-欧-亨利-蒂尔迪的短暂登场-the-brief-d-but-of-tildy-醉
     topic: 欧·亨利《蒂尔迪的短暂登场》The Brief Début of Tildy：醉汉的一吻让她以为自己被爱，三天后他来道歉
     status: drafted
@@ -3351,9 +3525,41 @@ ideas:
       vertical-zh: 2026-12-08 19:35:20.347000+00:00
       vertical-en: 2026-12-08 19:35:20.347000+00:00
       closed: 2026-12-08 19:35:20.347000+00:00
+      publish-wechat-zh: 2026-12-11T00:01:41Z
     links:
       bili-zh: https://www.bilibili.com/video/BV1AekDz3EmS
       bili-en: https://www.bilibili.com/video/BV1pqkDzuEy6
+      wechat-short-zh: https://weixin.qq.com/sph/Aq0mSmErN
+      wechat-zh: https://weixin.qq.com/sph/Ai9vbtoy9
+    publish:
+      wechat-short-zh:
+        title: 《蒂尔迪的短暂登场》竖屏版
+        description: 小餐馆里有两个女侍。艾琳经过桌边，客人没话也要找句话说；蒂尔迪走到同一张桌边，人家往往已经低头吃饭了。同一张餐桌上的两种目光。竖屏短片，改编自欧·亨利短篇《蒂尔迪的短暂登场》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 179.049
+        collection: 欧亨利短篇
+        visible: 1
+        source: MJ6m8CpiFfU
+        publishedAt: 2026-12-11T00:01:41Z
+      wechat-zh:
+        title: 《蒂尔迪的短暂登场》｜欧·亨利
+        description: 小餐馆里有两个女侍。艾琳经过桌边，客人没话也要找句话说；蒂尔迪走到同一张桌边，人家往往已经低头吃饭了。这一版读同一张餐桌上的不同目光，讨论餐馆里的招呼规矩，以及人物如何从短暂互动中重新理解自己。改编自欧·亨利短篇《蒂尔迪的短暂登场》，中文配音。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 文学解读
+        width: 1920
+        height: 1080
+        durationSec: 753.627
+        collection: 欧亨利短篇
+        visible: 1
+        source: Q4-47Umn1PQ
+        publishedAt: 2026-12-11T00:00:35Z
   - id: 2026-11-30-欧-亨利-信使-by-courier-情侣吵架靠一个街头小孩传话-小孩把情话全译
     topic: 欧·亨利《信使》By Courier：情侣吵架靠一个街头小孩传话，小孩把情话全译成俚语
     status: drafted
@@ -3372,8 +3578,40 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1T71hzwEDa
       yt-zh: https://youtu.be/j2xeHA5O5H4
       yt-en: https://youtu.be/ztG0zOfhGOE
+      wechat-zh: https://weixin.qq.com/sph/AXGH49wZX
+      wechat-short-zh: https://weixin.qq.com/sph/AFaVnt1BU
     progress:
       closed: 2026-12-08T23:04:00.174Z
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    publish:
+      wechat-zh:
+        title: 欧亨利短篇信使
+        description: 一个送信男孩跑了三趟，一封解释信却迟到了。一段原本可以说清的误会，为什么越拖越深？改编自欧·亨利短篇《信使》，普通话配音。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 文学改编
+        width: 640
+        height: 360
+        durationSec: 298
+        collection: 欧亨利短篇
+        visible: 1
+        source: j2xeHA5O5H4
+        publishedAt: 2026-12-10T22:33:23Z
+      wechat-short-zh:
+        title: 《信使》竖屏版
+        description: 初春的纽约公园，一位女士独坐长椅，心事重重。被拒绝的青年即将远走旧金山，临行前把话托给一个提皮箱的男孩——一趟、两趟、三趟奔跑。竖屏剧情短片，改编自欧·亨利短篇《信使》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 142.06
+        collection: 欧亨利短篇
+        visible: 1
+        source: Gjsav40hAt0
+        publishedAt: 2026-12-11T00:16:31Z
   - id: 2026-12-02-欧-亨利-五月是个结婚月
     topic: 欧·亨利《五月是个结婚月》The Marry Month of May
     status: drafted
@@ -3398,6 +3636,39 @@ ideas:
       make-en: 2026-12-07 10:02:37.737000+00:00
       publish-zh: 2026-12-07 10:02:37.737000+00:00
       closed: 2026-12-08T21:56:07.457Z
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AzDsmAH3Y
+      wechat-short-zh: https://weixin.qq.com/sph/A7724WzWr
+    publish:
+      wechat-zh:
+        title: 五月是个结婚月
+        description: 纽约的五月来了。老库尔森先生、他的女儿康斯坦西娅和女管家威达普太太同住一栋房子，各自有各自的心事。改编自欧·亨利短篇《五月是个结婚月》，中文有声连环画。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 有声连环画
+        width: 640
+        height: 360
+        durationSec: 691
+        collection: 欧亨利短篇
+        visible: 1
+        source: xOpj1ewcO90
+        publishedAt: 2026-12-10T22:41:26Z
+      wechat-short-zh:
+        title: 五月是个结婚月短版
+        description: 老库尔森先生向女管家示好的那天，女儿叫送冰工往地下室搬了一千磅冰。一场婚礼，一句始终没说出口的解释，都被这间屋子的沉默挡在门外。竖屏有声短片，改编自欧·亨利短篇《五月是个结婚月》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 156.549
+        collection: 欧亨利短篇
+        visible: 1
+        source: lwJJBwhMue0
+        publishedAt: 2026-12-10T23:57:33Z
   - id: 2026-12-02-欧-亨利-仙人掌
     topic: 欧·亨利《仙人掌》The Cactus
     status: drafted
@@ -3485,11 +3756,44 @@ ideas:
       shorts-zh: 2026-12-08 14:05:34.630000+00:00
       shorts-en: 2026-12-08 14:05:34.630000+00:00
       closed: 2026-12-08 19:05:06.626000+00:00
+      publish-wechat-zh: 2026-12-10T23:56:19Z
     drafting_at: 2026-12-07 10:10:41.487000+00:00
     project: 欧-亨利-仙人掌-the-cactus
     drafted_at: 2026-12-07 10:18:40.902000+00:00
     defects:
       - scene_60 帧内残留模型自绘纹理，待额度恢复后 --force --only scene-60 重出
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/A7sdJ9hjv
+      wechat-zh: https://weixin.qq.com/sph/AySyPcqO9
+    publish:
+      wechat-short-zh:
+        title: 《仙人掌》竖屏版
+        description: 婚礼刚散场，特里斯代尔回到单身寓所，慢慢解着手套。桌上一只红陶盆里种着一株模样古怪的仙人掌。脱手套的这几分钟里，他把一场恋爱从头到尾想了一遍。竖屏短片，改编自欧·亨利短篇《仙人掌》，中文有声连环画。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 165.93
+        collection: 欧亨利短篇
+        visible: 1
+        source: dhncrtpLElg
+        publishedAt: 2026-12-10T23:56:19Z
+      wechat-zh:
+        title: 《仙人掌》｜欧·亨利
+        description: 婚礼刚散场，特里斯代尔回到单身寓所，站在胡桃木桌旁慢慢解着手套。桌上一只红陶盆里种着一株模样古怪的仙人掌；餐具柜旁，新娘的哥哥正抱怨没人陪他喝酒。就在脱手套的这几分钟里，他把一场恋爱从头到尾想了一遍。改编自欧·亨利短篇《仙人掌》，中文有声连环画。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 有声连环画
+        width: 1920
+        height: 1080
+        durationSec: 697.365
+        collection: 欧亨利短篇
+        visible: 1
+        source: NRRvHc6_HR8
+        publishedAt: 2026-12-10T23:55:13Z
   - id: 2026-12-02-欧-亨利-华而不实
     topic: 欧·亨利《华而不实》Lost on Dress Parade
     status: drafted
@@ -3519,6 +3823,8 @@ ideas:
       make-en: 2026-12-09T14:38:30.073Z
       publish-yt-zh: 2026-12-09T14:46:36.778Z
       publish-yt-en: 2026-12-09T15:05:25.603Z
+      closed: 2026-12-10T07:30:35.976Z
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
     drafting_at: 2026-12-09T05:00:06.024Z
     project: 欧-亨利-华而不实-lost-on-dress-parade
     drafted_at: 2026-12-09T05:09:57.358Z
@@ -3526,6 +3832,25 @@ ideas:
       sfx: mock
       voice: split
       at: 2026-12-09T14:38:30.109Z
+    links:
+      yt-zh: https://youtu.be/p3LmYfeTKJE
+      yt-en: https://youtu.be/mgCHAYkEtsQ
+      wechat-zh: https://weixin.qq.com/sph/AnvHb5v73
+    publish:
+      wechat-zh:
+        title: 欧亨利短篇华而不实
+        description: 钱德勒在狭小的卧室里熨着晚礼服。为了偶尔吃一顿像样的晚餐，他每周从薪水里留出一美元。这一回，街角的相遇让这顿晚餐多了一位客人。欧·亨利短篇《华而不实》中文改编。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 文学改编
+        width: 640
+        height: 360
+        durationSec: 638
+        collection: 欧亨利短篇
+        visible: 1
+        source: p3LmYfeTKJE
+        publishedAt: 2026-12-10T23:06:01Z
   - id: 2026-12-02-欧-亨利-麦琪的礼物-the-gift-of-the-magi
     topic: 欧·亨利《麦琪的礼物》The Gift of the Magi
     status: dropped
@@ -3609,8 +3934,40 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV11qknzdEDM
       yt-zh: https://youtu.be/SSMenDSlLso
       yt-en: https://youtu.be/FHWr41dxPyA
+      wechat-short-zh: https://weixin.qq.com/sph/AGr0U6DcN
+      wechat-zh: https://weixin.qq.com/sph/AiqtAADse
     progress:
       closed: 2026-12-08T23:09:39.971Z
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    publish:
+      wechat-short-zh:
+        title: 《忙碌经纪人的罗曼史》｜欧·亨利
+        description: 九点半，纽约证券经纪人麦克斯韦尔和速记员莱斯利小姐走进办公室。电话、电报和报价纸带接连涌来，忙碌的一天就此开始。这一版是竖屏短片，改编自欧·亨利短篇《忙碌经纪人的罗曼史》，中文配音。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 175.125
+        collection: 欧亨利短篇
+        visible: 1
+        source: bJuQz2DCqJc
+        publishedAt: 2026-12-10T23:22:04Z
+      wechat-zh:
+        title: 忙碌经纪人的罗曼史
+        description: 九点半，纽约证券经纪人麦克斯韦尔和速记员莱斯利小姐走进办公室。电话、电报和报价纸带接连涌来，忙碌的一天就此开始。欧·亨利短篇《忙碌经纪人的罗曼史》中文解读。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 文学解读
+        width: 640
+        height: 360
+        durationSec: 442
+        collection: 欧亨利短篇
+        visible: 1
+        source: SSMenDSlLso
+        publishedAt: 2026-12-10T22:40:00Z
   - id: 2026-12-02-欧-亨利-女巫的面包-witches-loaves
     topic: 欧·亨利《女巫的面包》Witches' Loaves
     status: drafted
@@ -3633,8 +3990,40 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1DVk2zMERu
       yt-zh: https://youtu.be/julcUHD0_Hk
       yt-en: https://youtu.be/T3rCW7UJsyQ
+      wechat-zh: https://weixin.qq.com/sph/ANY6wUnBe
+      wechat-short-zh: https://weixin.qq.com/sph/At3n5Jiri
     progress:
       closed: 2026-12-08 19:05:07.817000+00:00
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    publish:
+      wechat-zh:
+        title: 欧亨利的女巫面包
+        description: 街角面包店的玛莎发现，一位客人每次都只买隔夜面包。她猜他是个穷画家，决定悄悄帮他一把。改编自欧·亨利短篇《女巫的面包》，普通话配音。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 水彩动画
+        width: 640
+        height: 360
+        durationSec: 389
+        collection: 欧亨利短篇
+        visible: 1
+        source: julcUHD0_Hk
+        publishedAt: 2026-12-10T22:24:54Z
+      wechat-short-zh:
+        title: 《女巫的面包》竖屏版
+        description: 街角面包店的玛莎注意到，有位客人每次都只买两个隔夜面包。她猜他是个穷画家，便想悄悄帮他一把。竖屏水彩短片，改编自欧·亨利短篇《女巫的面包》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 51.897
+        collection: 欧亨利短篇
+        visible: 1
+        source: MFC7bw8402g
+        publishedAt: 2026-12-11T00:14:24Z
   - id: 2026-12-02-欧-亨利-我们选择的道路-the-roads-we-take
     topic: 欧·亨利《我们选择的道路》The Roads We Take
     status: drafted
@@ -3665,14 +4054,46 @@ ideas:
       vertical-zh: 2026-12-08 19:35:21.346000+00:00
       vertical-en: 2026-12-08 19:35:21.346000+00:00
       closed: 2026-12-08 19:35:21.346000+00:00
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
     links:
       yt-zh: https://youtu.be/bnQbl3pUxbI
       yt-en: https://youtu.be/D-EAZNpLMe4
       bili-zh: https://www.bilibili.com/video/BV1WQCgz8E9r
       bili-en: https://www.bilibili.com/video/BV1VgC3z7Ee2
+      wechat-zh: https://weixin.qq.com/sph/Ass9xdkac
+      wechat-short-zh: https://weixin.qq.com/sph/APZCHf3Xb
+    publish:
+      wechat-zh:
+        title: 我们选择的道路
+        description: 黄昏时，落日快车在塔克森以西的一座水塔旁停下来加水。车厢里突然出现两个蒙面人，铁路线外还有人在等他们。改编自欧·亨利短篇《我们选择的道路》，中文有声连环画。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 有声连环画
+        width: 640
+        height: 360
+        durationSec: 577
+        collection: 欧亨利短篇
+        visible: 1
+        source: bnQbl3pUxbI
+        publishedAt: 2026-12-10T23:07:44Z
+      wechat-short-zh:
+        title: 《我们选择的道路》竖屏版
+        description: 落日快车在塔克森以西二十英里的水塔旁停了下来。机车本来只想加点水，车上却多了两个蒙面人，线路外还等着第三名同伙。竖屏有声连环画，改编自欧·亨利短篇《我们选择的道路》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 155.481
+        collection: 欧亨利短篇
+        visible: 1
+        source: BWtm9Pyt86o
+        publishedAt: 2026-12-11T00:13:30Z
   - id: 2026-12-02-欧-亨利-麦迪逊广场的天方夜谭-a-madison-square-arabian
     topic: 欧·亨利《麦迪逊广场的天方夜谭》A Madison Square Arabian Night
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-02
     note: 收到匿名信怀疑妻子的富商查默斯，学哈里发把面包队里的流浪汉请回家吃饭；那人原是肖像画家，画里能看出人的本性。他照妻子的照片画了一张素描，富商不敢看，请楼上年轻画家来评判：“这是天使的脸。”改编：适合；公寓一景到底，四个说话角色，对白约占六成，最适合分角色配音，餐桌对话是主体；完整改编约
@@ -3686,13 +4107,16 @@ ideas:
       - Sherrard Plumer 普卢默
       - The Trimmed Lamp
     duration: 820
-    judge:
-      score: 79
-      rank: 16
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
     kind: novel
     progress: {}
+    judge:
+      score: 97
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-11T07:34:30.956Z
+    drafting_at: 2026-12-11T11:00:07.265Z
+    project: 欧-亨利-麦迪逊广场的天方夜谭-a-madison-square-arabian
+    drafted_at: 2026-12-11T11:31:43.061Z
   - id: 2026-12-02-欧-亨利-红毛酋长的赎金-the-ransom-of-red-chief
     topic: 欧·亨利《红毛酋长的赎金》The Ransom of Red Chief
     status: drafted
@@ -3715,8 +4139,40 @@ ideas:
     drafted_at: 2026-12-05 03:09:45.585000+00:00
     links:
       yt-zh: https://youtu.be/TwOMsdBHuJ8
+      wechat-short-zh: https://weixin.qq.com/sph/AOVKPKPke
+      wechat-zh: https://weixin.qq.com/sph/Aie6eYNQs
     progress:
       closed: 2026-12-08 19:05:05.637000+00:00
+      publish-wechat-zh: 2026-12-11T00:07:59Z
+    publish:
+      wechat-short-zh:
+        title: 红毛酋长的赎金｜竖屏版
+        description: 山姆和比尔在阿拉巴马州有了一个主意，两人起初都觉得挺不错。为了那笔赎金，他们把整件事从头到尾做了一遍。竖屏版，改编自欧·亨利短篇《红毛酋长的赎金》，中文插画故事。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 145.589
+        collection: 欧亨利短篇
+        visible: 1
+        source: RpSNzrueqF0
+        publishedAt: 2026-12-11T00:07:59Z
+      wechat-zh:
+        title: 红毛酋长的赎金｜欧·亨利
+        description: 山姆和比尔在阿拉巴马州有了一个主意，两人起初都觉得挺不错。为了那笔赎金，他们把整件事从头到尾做了一遍——可赎金交割的时候，没有一件事按他们的打算走。改编自欧·亨利短篇《红毛酋长的赎金》，中文插画故事完整版。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 插画故事
+        width: 1920
+        height: 1080
+        durationSec: 1147.414
+        collection: 欧亨利短篇
+        visible: 1
+        source: TwOMsdBHuJ8
+        publishedAt: 2026-12-11T00:06:56Z
   - id: 2026-12-02-欧-亨利-公主与美洲狮-the-princess-and-the-puma
     topic: 欧·亨利《公主与美洲狮》The Princess and the Puma
     status: idea
@@ -3733,13 +4189,13 @@ ideas:
       - Ripley Givens 盖文斯
       - Heart of the West
     duration: 810
-    judge:
-      score: 71
-      rank: 24
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
     kind: novel
     progress: {}
+    judge:
+      score: 89
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-12-02-欧-亨利-马车夫的座位-from-the-cabby-s-seat
     topic: 欧·亨利《马车夫的座位》From the Cabby's Seat
     status: idea
@@ -3757,13 +4213,13 @@ ideas:
       - Norah Walsh 诺拉
       - The Four Million 四百万
     duration: 600
-    judge:
-      score: 52
-      rank: 42
-      eligible: true
-      judged_at: 2026-12-06 11:43:55.198000+00:00
     kind: novel
     progress: {}
+    judge:
+      score: 75
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-11T07:34:30.956Z
   - id: 2026-12-02-欧-亨利-带家具出租的房间-the-furnished-room
     topic: 欧·亨利《带家具出租的房间》The Furnished Room
     status: dropped
@@ -3823,4 +4279,259 @@ ideas:
       yt-en: https://youtu.be/nCyblXtszwc
     progress:
       closed: 2026-12-08 19:35:22.363000+00:00
+  - id: 2026-12-10-欧-亨利-财神与爱神-the-mammon-and-the-archer-圣诞夜
+    topic: 欧·亨利《财神与爱神》The Mammon and the Archer：兰特里小姐只给理查德六到八分钟，马车却堵了两个钟头
+    status: drafted
+    source: manual
+    created: 2026-12-10
+    kind: novel
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ArVhzVsLv
+    progress:
+      publish-wechat-zh: 2026-12-10T23:27:38.252Z
+    publish:
+      wechat-zh:
+        title: 《财神与爱神》｜欧·亨利
+        description: 兰特里小姐只给理查德留了六到八分钟。那天晚上，马车在百老汇与三十四街的路口堵了整整两个钟头，电车、货车、搬家车挤在一起。动弹不得的马车里，理查德掏出母亲留下的金戒指开了口。改编自欧·亨利短篇《财神与爱神》，中文解读。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 文学解读
+        width: 1920
+        height: 1080
+        durationSec: 467
+        collection: 欧亨利短篇
+        visible: 1
+        source: MT5UBTnrlEY
+        publishedAt: 2026-12-10T23:25:35Z
+  - id: 2026-12-10-欧-亨利-十月与六月-october-and-june-一封拒婚信说两人年纪差得
+    topic: 欧·亨利《十月与六月》October and June：一封拒婚信说两人年纪差得太多，他还是坐上火车当面问
+    status: drafted
+    source: manual
+    created: 2026-12-10
+    kind: novel
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AAi2qEmwm
+      wechat-short-zh: https://weixin.qq.com/sph/A36rdDXci
+    progress:
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    publish:
+      wechat-zh:
+        title: 欧亨利短篇十月与六月
+        description: 一位上尉收到一封拒婚信。信里说，两人的年纪差得太多。他还是坐上火车，想当面问个明白。改编自欧·亨利短篇《十月与六月》，中文配音和字幕。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 漫画短片
+        width: 638
+        height: 360
+        durationSec: 155
+        collection: 欧亨利短篇
+        visible: 1
+        source: mNTX5zNGzls
+        publishedAt: 2026-12-10T23:04:11Z
+      wechat-short-zh:
+        title: 《十月与六月》竖屏版
+        description: 一封拒婚信，一个夏日黄昏。她说，两个人差的只是几岁。上尉还是搭上了去田纳西的火车，想当面问个明白。竖屏漫画短片，改编自欧·亨利短篇小说《十月与六月》，全中文配音与字幕。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 155.063
+        collection: 欧亨利短篇
+        visible: 1
+        source: SlLgZaNHhWU
+        publishedAt: 2026-12-11T00:33:21Z
+  - id: 2026-12-10-欧-亨利-菜单上的春天-springtime-la-carte-三月的纽约-替餐
+    topic: 欧·亨利《菜单上的春天》Springtime à la Carte：三月的纽约，替餐馆打菜单换来一日三餐
+    status: drafted
+    source: manual
+    created: 2026-12-10
+    kind: novel
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AIxW5FuMw
+      wechat-short-zh: https://weixin.qq.com/sph/AXv1RMR5u
+    progress:
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    publish:
+      wechat-zh:
+        title: 菜单上的春天
+        description: 三月的纽约，萨拉靠替隔壁餐馆打菜单换来一日三餐。一天，一道时令蔬菜让她想起去年夏天的蒲公英花冠，也想起那封迟迟未到的信。改编自欧·亨利短篇《菜单上的春天》，中文动画短片。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 中文动画
+        width: 640
+        height: 360
+        durationSec: 287
+        collection: 欧亨利短篇
+        visible: 1
+        source: dOijvmPwdU8
+        publishedAt: 2026-12-10T22:59:38Z
+      wechat-short-zh:
+        title: 《菜单上的春天》竖屏版
+        description: 三月的纽约，萨拉靠替隔壁餐馆打菜单换来一日三餐。一道时令蔬菜，却让她想起去年夏天的蒲公英花冠，以及一封迟迟未到的信。竖屏动画短片，改编自欧·亨利短篇小说《菜单上的春天》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 138.344
+        collection: 欧亨利短篇
+        visible: 1
+        source: G__EXKs4UaA
+        publishedAt: 2026-12-11T00:22:21Z
+  - id: 2026-12-10-欧-亨利-第三样配料-the-third-ingredient-只剩十五美分的两
+    topic: 欧·亨利《第三样配料》The Third Ingredient：只剩十五美分的两穷姑娘，深夜炖锅还差一样料
+    status: drafted
+    source: manual
+    created: 2026-12-10
+    kind: novel
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AtCKGaZLv
+      wechat-short-zh: https://weixin.qq.com/sph/AXzYDdIxe
+    progress:
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    publish:
+      wechat-zh:
+        title: 欧亨利的第三样配料
+        description: 海蒂手里只剩十五美分，却买回了一小块牛肉。她和塞西莉亚凑齐了牛肉和土豆，一锅炖菜还差一个洋葱。改编自欧·亨利短篇《第三样配料》，普通话配音。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 文学改编
+        width: 640
+        height: 360
+        durationSec: 1612
+        collection: 欧亨利短篇
+        visible: 1
+        source: Su4kkq4IkYk
+        publishedAt: 2026-12-10T22:26:52Z
+      wechat-short-zh:
+        title: 《第三样配料》竖屏版
+        description: 一九〇九年的纽约格林威治村：海蒂·佩珀刚丢了百货店的工作，兜里只剩十五美分，却买下够两个人分的牛肉。两颗土豆凑齐了，还少一样。竖屏有声短片，改编自欧·亨利短篇《第三样配料》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 173.685
+        collection: 欧亨利短篇
+        visible: 1
+        source: SYDxHABgcuo
+        publishedAt: 2026-12-11T00:23:41Z
+  - id: 2026-12-10-欧-亨利-最后一片叶子-the-last-leaf-格林威治村的肺炎-和窗外数下
+    topic: 欧·亨利《最后一片叶子》The Last Leaf：格林威治村的肺炎，和窗外数下来的常春藤
+    status: drafted
+    source: manual
+    created: 2026-12-10
+    kind: novel
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AEFDn0pNp
+      wechat-short-zh: https://weixin.qq.com/sph/ADAOp8Nxm
+      wechat-short-extended-zh: https://weixin.qq.com/sph/AurdBxSLc
+      wechat-extended-zh: https://weixin.qq.com/sph/A9naDzHpb
+    progress:
+      publish-wechat-zh: 2026-12-10T23:27:38.253Z
+    publish:
+      wechat-zh:
+        title: 最后一片叶子
+        description: 纽约格林威治村，年轻画家琼西病倒了。她躺在床上，数着窗外常春藤上越来越少的叶子，好友苏守在她身边。改编自欧·亨利短篇《最后一片叶子》，中文有声连环画。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 有声连环画
+        width: 640
+        height: 360
+        durationSec: 192
+        collection: 欧亨利短篇
+        visible: 1
+        source: elt6zLBUsBY
+        publishedAt: 2026-12-10T22:58:12Z
+      wechat-short-zh:
+        title: 《最后一片叶子》短版
+        description: 纽约格林威治村，一场肺炎让年轻画家琼西困在床上。窗外的常春藤一片片落下，她相信最后一片叶子凋落时，自己的生命也会走到尽头。竖屏有声连环画，改编自欧·亨利短篇小说《最后一片叶子》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 53.963
+        collection: 欧亨利短篇
+        visible: 1
+        source: Ja8srm7fnvI
+        publishedAt: 2026-12-11T00:25:38Z
+      wechat-short-extended-zh:
+        title: 《最后一片叶子》加长版短片
+        description: 纽约格林威治村，一场肺炎让年轻画家琼西卧床不起。她数着窗外的常春藤叶，相信最后一片落下时，自己也会随它离开。竖屏有声连环画，按欧·亨利英文原作重新节译。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 133.584
+        collection: 欧亨利短篇
+        visible: 1
+        source: PxdaJvhEcHw
+        publishedAt: 2026-12-11T00:24:43Z
+      wechat-extended-zh:
+        title: 《最后一片叶子》加长版｜欧·亨利
+        description: 纽约格林威治村，一场肺炎让年轻画家琼西卧床不起。她数着窗外的常春藤叶，相信最后一片落下时，自己也会随它离开。这一版按欧·亨利英文原作重新节译，保留了更多叙述和对白。改编自欧·亨利短篇《最后一片叶子》，中文有声连环画。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 加长版
+        width: 1920
+        height: 1080
+        durationSec: 438
+        collection: 欧亨利短篇
+        visible: 1
+        source: _NThJYJ7HTU
+        publishedAt: 2026-12-10T23:23:53Z
+  - id: 2026-12-11-欧-亨利-一张十元钞的故事-the-tale-of-a-tainted-tenn
+    topic: 欧·亨利《一张十元钞的故事》The Tale of a Tainted Tenner：一张十元美钞自述它六年里的流转
+    status: drafted
+    source: manual
+    created: 2026-12-11
+    kind: novel
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AdQBHiHjs
+      wechat-short-zh: https://weixin.qq.com/sph/Aa8gR1wW1
+    progress:
+      publish-wechat-zh: 2026-12-11T00:21:17Z
+    publish:
+      wechat-zh:
+        title: 一张十元钞的故事｜欧·亨利
+        description: 一张1901年版十元美钞，以第一人称讲述自己六年间的流转：它被押上赌桌，夹进老杰克捐给教堂的五万块，又在凌晨一点落到一位贫困母亲手中。改编自欧·亨利短篇《一张十元钞的故事》，中文配音。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 故事书
+        width: 1920
+        height: 1080
+        durationSec: 210.651
+        collection: 欧亨利短篇
+        visible: 1
+        source: pqNiGrfcRI0
+        publishedAt: 2026-12-11T00:21:17Z
+      wechat-short-zh:
+        title: 一张十元钞的故事｜竖屏版
+        description: 一张1901年版十元美钞，以第一人称讲述自己六年间的流转：它被押上赌桌，夹进老杰克捐给教堂的五万块，又在凌晨一点落到一位贫困母亲手中。竖屏短片，改编自欧·亨利短篇《一张十元钞的故事》。
+        topics:
+          - 欧亨利
+          - 经典短篇
+          - 竖屏短片
+        width: 1080
+        height: 1920
+        durationSec: 162.702
+        collection: 欧亨利短篇
+        visible: 1
+        source: enIvwkYLHYA
+        publishedAt: 2026-12-11T00:18:04Z
 

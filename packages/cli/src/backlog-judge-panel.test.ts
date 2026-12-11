@@ -283,6 +283,68 @@ describe("panel inputs", () => {
     expect(messages[1]!.content).toContain("- P1: An old film");
     expect(messages[0]?.role).toBe("system");
   });
+
+  it("counts a published video the projects/ tree no longer holds", () => {
+    // 2026-12-11: an idea re-telling the published 《留白》 ranked first
+    // because the judges only saw the films still on disk. The published
+    // catalogue comes from the analytics snapshot.
+    const root = mkdtempSync(path.join(tmpdir(), "panel-published-"));
+    try {
+      writeFileSync(path.join(root, "pnpm-workspace.yaml"), "");
+      saveBacklogStore(root, {
+        schema: "backlog/1",
+        ideas: [
+          {
+            id: "a",
+            topic: "Blank paper as picture",
+            status: "idea",
+            source: "manual",
+            created: "2026-11-27",
+          },
+        ],
+      });
+      mkdirSync(path.join(root, "docs", "analytics"), { recursive: true });
+      writeFileSync(
+        path.join(root, "docs", "analytics", "2026-12-11-data.json"),
+        JSON.stringify({
+          schema: "channel-analytics/1",
+          generatedAt: "2026-12-11T00:00:00.000Z",
+          notes: [],
+          rows: [
+            {
+              platform: "youtube",
+              id: "eHEoEUFlzbk",
+              title: "留白：空处怎么画出一条江？ #Shorts",
+              durationSec: 49,
+              publishedAt: "2026-11-30",
+              views: 9,
+              likes: 0,
+              comments: 0,
+            },
+            {
+              platform: "wechat",
+              id: "export/x",
+              title: "视频号短标题",
+              durationSec: 49,
+              publishedAt: "2026-11-30",
+              views: 0,
+              likes: 0,
+              comments: 0,
+            },
+          ],
+        }),
+      );
+      const inputs = panelInputs(root, loadBacklogForJudging(root));
+      expect(inputs.produced).toEqual([
+        { slug: "youtube:eHEoEUFlzbk", title: "留白：空处怎么画出一条江？ #Shorts" },
+      ]);
+      expect(inputs.messages[1]!.content).toContain(
+        "- P1: 留白：空处怎么画出一条江？ #Shorts",
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 // --- the run ---------------------------------------------------------------

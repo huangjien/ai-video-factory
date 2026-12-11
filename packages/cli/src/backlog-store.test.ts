@@ -22,6 +22,7 @@ import {
   nextBacklogId,
   novelGatesPending,
   recordProgress,
+  recordPublish,
   topEligibleScored,
   hasScoredEntries,
   saveBacklogStore,
@@ -215,6 +216,71 @@ it("matches completed projects by explicit link or exact title and leaves nearby
     ["unfinished", "idea", undefined],
     ["same-title", "idea", undefined],
   ]);
+});
+
+describe("recordPublish — the publish receipt in the store", () => {
+  it("keeps what the post said, not only the link", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(entry({ project: "demo-film" }));
+    saveBacklogStore(repoRoot, store);
+    expect(
+      recordPublish(repoRoot, "demo-film", "wechat-zh", {
+        title: "《最后一片叶子》｜欧·亨利",
+        description: "纽约格林威治村，一场肺炎让年轻画家琼西卧床不起。",
+        topics: ["欧亨利", "经典短篇"],
+        width: 1920,
+        height: 1080,
+        durationSec: 438,
+        collection: "欧亨利短篇",
+        visible: 1,
+        source: "_NThJYJ7HTU",
+        publishedAt: "2026-12-10T23:23:53Z",
+      }),
+    ).toBe(true);
+    const stamped = loadBacklogEntry(repoRoot, "2026-11-18-demo");
+    expect(stamped?.publish?.["wechat-zh"]).toMatchObject({
+      title: "《最后一片叶子》｜欧·亨利",
+      width: 1920,
+      height: 1080,
+      collection: "欧亨利短篇",
+      visible: 1,
+      source: "_NThJYJ7HTU",
+    });
+    expect(stamped?.publish?.["wechat-zh"]?.topics).toEqual([
+      "欧亨利",
+      "经典短篇",
+    ]);
+  });
+
+  it("never overwrites a receipt — the first publish is the record", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(entry({ project: "demo-film" }));
+    saveBacklogStore(repoRoot, store);
+    recordPublish(repoRoot, "demo-film", "wechat-zh", { title: "第一次" });
+    expect(
+      recordPublish(repoRoot, "demo-film", "wechat-zh", { title: "第二次" }),
+    ).toBe(false);
+    expect(
+      loadBacklogEntry(repoRoot, "2026-11-18-demo")?.publish?.["wechat-zh"]
+        ?.title,
+    ).toBe("第一次");
+  });
+
+  it("matches an entry id and reports a miss", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(entry({ id: "2026-12-07-novel", kind: "novel" }));
+    saveBacklogStore(repoRoot, store);
+    expect(
+      recordPublish(repoRoot, "2026-12-07-novel", "wechat-zh", {
+        title: "标题",
+      }),
+    ).toBe(true);
+    expect(
+      recordPublish(repoRoot, "not-in-the-store", "wechat-zh", {
+        title: "标题",
+      }),
+    ).toBe(false);
+  });
 });
 
 describe("recordProgress — stage receipts in the store", () => {

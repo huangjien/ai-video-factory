@@ -1,0 +1,295 @@
+import { execFile } from "node:child_process";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { promisify } from "node:util";
+import { buildFallbackPackage, clampChars } from "@video/bilibili";
+import { parseArticleLenient } from "@video/draft";
+import { probeVideoMetaOrNull } from "@video/media";
+import type { Command } from "commander";
+import { parse, stringify } from "yaml";
+import { findRepoRoot } from "./learn-command.js";
+import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
+import { wechatCookieFile, wechatPython } from "./wechat-local.js";
+
+const execFileAsync = promisify(execFile);
+const assistantUrl = "https://channels.weixin.qq.com/";
+
+async function optionalText(file: string): Promise<string> {
+  try {
+    return await readFile(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return "";
+    throw error;
+  }
+}
+
+async function isFile(file: string): Promise<boolean> {
+  try {
+    return (await stat(file)).isFile();
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
+  }
+}
+
+function readTags(yaml: string): string[] {
+  try {
+    const tags: unknown = parse(yaml)?.tags;
+    return Array.isArray(tags)
+      ? tags.filter((tag): tag is string => typeof tag === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+interface WechatOptions {
+  cwd?: string;
+  vertical?: boolean;
+  video?: string;
+  cover?: string;
+  upload?: boolean;
+}
+
+async function packageWechat(
+  project: string,
+  opts: WechatOptions,
+): Promise<string> {
+  const resolved = resolveProjectDir(project, opts.cwd);
+  if (!resolved.ok) throw new Error(resolved.message);
+
+  const root = resolved.root;
+  const source = opts.vertical ? path.join(root, "vertical") : root;
+  const video = opts.video
+    ? path.resolve(opts.video)
+    : path.join(source, "output", "final-mixed.mp4");
+  if (!(await isFile(video))) {
+    throw new Error(
+      `找不到成片 ${video}。请先渲染成片，或用 --video 指定 MP4。`,
+    );
+  }
+  if (path.extname(video).toLowerCase() !== ".mp4") {
+    throw new Error(`请选择 MP4 成片：${video}`);
+  }
+  const media = await probeVideoMetaOrNull(video);
+  if (!media || media.durationSec <= 0) {
+    throw new Error(`无法读取视频 ${video}，请检查文件和 ffprobe。`);
+  }
+  if (opts.vertical && media.height <= media.width) {
+    throw new Error(
+      `--vertical 需要竖屏成片，当前为 ${media.width}×${media.height}。`,
+    );
+  }
+
+  const [sourceArticle, biliYaml] = await Promise.all([
+    optionalText(path.join(source, "article.md")),
+    optionalText(path.join(root, "bilibili", "package.yaml")),
+  ]);
+  const article =
+    sourceArticle ||
+    (source !== root ? await optionalText(path.join(root, "article.md")) : "");
+  const fallback = buildFallbackPackage({ article });
+  const title = clampChars(
+    article ? fallback.title : slugForProjectRoot(root),
+    50,
+  );
+  const hook = article
+    .match(/^>\s*\*\*Hook\*\*[^\r\n:]*[:：][ \t]*(.*)(?:\r?\n>[ \t]*(.*))?/m)
+    ?.slice(1)
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+  const description = clampChars(
+    hook ||
+      ((fallback.description === "untitled"
+        ? title
+        : fallback.description
+      ).split(/\n\s*\n/)[0] ??
+        title),
+    200,
+  );
+  const tags = readTags(biliYaml);
+  const topics = [
+    ...new Set(
+      (tags.length > 0 ? tags : fallback.tags)
+        .map((tag) => tag.trim().replace(/^#+/, "").replace(/\s+/g, ""))
+        .filter(Boolean),
+    ),
+  ].slice(0, 5);
+  const caption = [description, topics.map((topic) => `#${topic}`).join(" ")]
+    .filter(Boolean)
+    .join("\n\n");
+
+  const out = path.join(root, opts.vertical ? "wechat-vertical" : "wechat");
+  let cover = opts.cover ? path.resolve(opts.cover) : undefined;
+  if (cover && !(await isFile(cover))) {
+    throw new Error(`找不到封面：${cover}`);
+  }
+  if (!cover && !opts.video) {
+    const brandedCover = path.join(
+      source,
+      "youtube",
+      media.height > media.width ? "thumbnail-vertical.jpg" : "thumbnail.jpg",
+    );
+    if (await isFile(brandedCover)) cover = brandedCover;
+  }
+
+  await mkdir(out, { recursive: true });
+  if (!cover) {
+    const frame = await execFileAsync(
+      "ffmpeg",
+      [
+        "-v",
+        "error",
+        "-ss",
+        String(Math.min(media.durationSec * 0.1, 15)),
+        "-i",
+        video,
+        "-map",
+        "0:v:0",
+        "-frames:v",
+        "1",
+        "-f",
+        "image2pipe",
+        "-c:v",
+        "mjpeg",
+        "-q:v",
+        "2",
+        "pipe:1",
+      ],
+      { encoding: "buffer", maxBuffer: 16 * 1024 * 1024 },
+    );
+    if (frame.stdout.length === 0)
+      throw new Error("成片未能提取封面，请用 --cover 指定图片。");
+    cover = path.join(out, "cover.jpg");
+    await writeFile(cover, frame.stdout);
+  }
+
+  const videoPath = path.relative(out, video);
+  const coverPath = path.relative(out, cover);
+  await Promise.all([
+    writeFile(
+      path.join(out, "package.yaml"),
+      stringify({
+        title,
+        description,
+        topics,
+        video: videoPath,
+        cover: coverPath,
+        width: media.width,
+        height: media.height,
+        duration_sec: media.durationSec,
+      }),
+    ),
+    writeFile(path.join(out, "post.txt"), `${caption}\n`),
+    writeFile(
+      path.join(out, "CHECKLIST.md"),
+      [
+        "# 微信视频号发布清单",
+        "",
+        `1. 打开 [视频号助手](${assistantUrl})，用创建视频号的微信号扫码，选择对应账号。`,
+        `2. 上传成片 \`${videoPath}\`（${media.width}×${media.height}），设置封面 \`${coverPath}\`。`,
+        `3. 短标题使用「${title}」，动态描述贴入 \`post.txt\` 的内容，并确认话题识别。`,
+        "4. 在手机预览检查画面、声音、字幕和封面裁切，确认后发表。",
+        "",
+        "文件路径相对于本目录，实际上传限制以发表页提示为准。",
+        "",
+      ].join("\n"),
+    ),
+  ]);
+  console.log(
+    `已生成微信视频号发布包 ${out}（${media.width}×${media.height}）`,
+  );
+  return out;
+}
+
+export async function publishWechat(
+  project: string,
+  opts: WechatOptions,
+): Promise<void> {
+  const resolved = resolveProjectDir(project, opts.cwd);
+  if (!resolved.ok) throw new Error(resolved.message);
+  const root = resolved.root;
+  const source = opts.vertical ? path.join(root, "vertical") : root;
+  const { frontmatter, proseBody } = parseArticleLenient(
+    await readFile(path.join(source, "article.md"), "utf8"),
+  );
+  if (frontmatter.language !== "zh-CN") {
+    console.log("微信视频号仅发布中文成片，已跳过。");
+    return;
+  }
+  const out = await packageWechat(project, opts);
+  const metadata = parse(
+    await readFile(path.join(out, "package.yaml"), "utf8"),
+  );
+  const video = path.resolve(out, metadata.video);
+  const { loadOrCompileStoryboard } = await import("@video/video-renderer");
+  const { writeQaArtifacts } = await import("@video/qa");
+  const { renderPlan } = await loadOrCompileStoryboard(source);
+  const qa = await writeQaArtifacts(source, renderPlan, video);
+  if (qa.findings.some((finding) => finding.level === "error")) {
+    throw new Error(
+      "微信视频号发布已暂停：成片未通过 QA，见 qa/render-report.json。",
+    );
+  }
+  const script = path.join(
+    findRepoRoot(opts.cwd ?? process.cwd()),
+    "scripts",
+    "wechat-upload.py",
+  );
+  const cookie = wechatCookieFile();
+  if (!(await isFile(cookie)))
+    throw new Error(`微信视频号登录凭据缺失：${cookie}`);
+  const shortTitle = metadata.title.replace(/[^\p{L}\p{N}\s]/gu, "").trim();
+  const request = {
+    ...metadata,
+    title: clampChars(
+      [...shortTitle].length >= 6
+        ? shortTitle
+        : `${shortTitle} 微信视频号`.trim(),
+      16,
+    ),
+    video,
+    cover: path.resolve(out, metadata.cover),
+    collection: /欧[·・\s]?亨利|O[.\s]+Henry/i.test(
+      `${metadata.title}\n${proseBody.split(/^##\s+Scenes/m)[0]}`,
+    )
+      ? "欧亨利短篇"
+      : undefined,
+  };
+  try {
+    const { stdout } = await execFileAsync(
+      wechatPython(),
+      [script, out, cookie, JSON.stringify(request)],
+      { timeout: 15 * 60 * 1000 },
+    );
+    if (stdout.trim()) console.log(stdout.trim());
+  } catch (error) {
+    const stderr = (error as { stderr?: string }).stderr?.trim();
+    throw new Error(stderr || "微信视频号发布进程未完成，请先核对内容列表。");
+  }
+}
+
+export function registerWechat(program: Command): void {
+  program
+    .command("wechat")
+    .argument("<project>", "project to package: topic, folder name, or path")
+    .description("微信视频号发布包，默认使用原画幅成片")
+    .option("--cwd <dir>", "base directory for the project")
+    .option("--vertical", "use the rendered vertical version")
+    .option("--video <path>", "use a specific MP4")
+    .option("--cover <path>", "use a specific cover")
+    .option(
+      "--upload",
+      "publish the approved Chinese master through WeChat Channels",
+    )
+    .action(async (project: string, opts: WechatOptions) => {
+      try {
+        if (opts.upload) await publishWechat(project, opts);
+        else await packageWechat(project, opts);
+      } catch (error) {
+        console.error(error instanceof Error ? error.message : String(error));
+        process.exitCode = 1;
+      }
+    });
+}

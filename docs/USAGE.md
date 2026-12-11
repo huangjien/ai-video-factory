@@ -1270,15 +1270,16 @@ in the run record.
 
 Both judges read the channel's own numbers first. `video analytics` produces
 them: it pulls the public YouTube videos and the hundred most recent
-Bilibili videos — views, likes, comments, and on Bilibili coins, favorites,
-shares and danmaku — and writes `docs/analytics/<date>-report.md`. The report
+Bilibili videos and the public WeChat Channels videos — views, likes, comments,
+and where available favorites and shares — and writes `docs/analytics/<date>-report.md`.
+The report
 opens with a ranked digest that the judges are told to read before the
 tables: which topic lanes lead and lag on each platform, which lengths get
 watched, Shorts against long-form, Chinese against English, and the videos
 few people saw but the ones who did valued.
 
 ```bash
-video analytics            # pull both platforms, write the report (about 40 s)
+video analytics            # pull all three platforms and write the report
 video analytics --offline  # re-render today's report from the saved snapshot
 ```
 
@@ -1289,7 +1290,12 @@ digest's first line says where the channel is actually watched, so a topic
 is judged on the platform that watches it. Videos younger than three days
 are reported as a launch size, never as a rate. A pull that cannot run
 exits non-zero and names the fix — it never writes a report that says the
-channel has no videos.
+channel has no videos. WeChat Channels is optional for the report. It reads
+the internal API with the local publishing session (`~/.config/secrets/wechat-cookie.txt`,
+or `WECHAT_COOKIE_FILE`) without launching a browser. Missing or expired
+credentials are noted in the report while YouTube and Bilibili still run.
+This endpoint supplies cumulative work-level counts. No completion rate is
+available from it. The weekly job runs this command directly.
 
 The YouTube token needs a read scope: `video youtube --auth --scope manage`
 (plain `--auth` mints an upload-only one). The token in

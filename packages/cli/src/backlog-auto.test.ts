@@ -497,7 +497,7 @@ describe("runBacklogAuto — the pipeline", () => {
         error?: string;
       };
       expect(written?.error).toMatch(
-        /draft-zh 0s \| approve-storyboard-zh 0s \| make-zh 37m \| translate-en 0s/,
+        /draft-zh 0s \| approve-storyboard-zh 0s \| make-zh 37m \| publish-wechat-zh 0s \| translate-en 0s/,
       );
     } finally {
       vi.useRealTimers();
@@ -822,7 +822,7 @@ describe("runBacklogAuto — the pipeline", () => {
     expect(consoleOutput.join("\n")).toContain("no eligible");
   });
 
-  it("publishes every lane after make-en; a publish failure is non-fatal", async () => {
+  it("publishes WeChat after the Chinese master and the other lanes after the English master", async () => {
     const publishCalls: string[] = [];
     const fire = (ytZhFails: boolean): Promise<number> => {
       const id = `2026-11-19-idea-${publishCalls.length}`;
@@ -832,6 +832,10 @@ describe("runBacklogAuto — the pipeline", () => {
         cwd: repoRoot,
         fetchImpl: quotaOk(),
         runPublish: async (step) => {
+          expect(makeMock).toHaveBeenCalledTimes(
+            (publishCalls.length >= 7 ? 2 : 0) +
+              (step.kind === "wechat-zh" ? 1 : 2),
+          );
           publishCalls.push(step.kind);
           return step.kind === "yt-zh" && ytZhFails ? 1 : 0;
         },
@@ -841,6 +845,7 @@ describe("runBacklogAuto — the pipeline", () => {
     let code = await fire(false);
     expect(code).toBe(0);
     expect(publishCalls).toEqual([
+      "wechat-zh",
       "bili-zh",
       "yt-zh",
       "yt-en",
@@ -854,7 +859,8 @@ describe("runBacklogAuto — the pipeline", () => {
     consoleErrors = [];
     code = await fire(true);
     expect(code).toBe(0);
-    expect(publishCalls.slice(6)).toEqual([
+    expect(publishCalls.slice(7)).toEqual([
+      "wechat-zh",
       "bili-zh",
       "yt-zh",
       "yt-en",
@@ -898,6 +904,22 @@ describe("runBacklogAuto — the pipeline", () => {
       path.join(zh, "douyin", "share_url.txt"),
       "https://v.douyin.com/zh1\n",
     );
+    mkdirSync(path.join(zh, "wechat"), { recursive: true });
+    writeFileSync(
+      path.join(zh, "wechat", "upload.json"),
+      JSON.stringify({
+        watchUrl: "https://weixin.qq.com/sph/WechatZhLink",
+        title: "《财神与爱神》｜欧·亨利",
+        description: "兰特里小姐只给理查德留了六到八分钟。",
+        topics: ["欧亨利", "经典短篇"],
+        width: 1920,
+        height: 1080,
+        duration_sec: 467,
+        collection: "欧亨利短篇",
+        visibleType: 1,
+        publishedAt: "2026-12-10T23:23:53Z",
+      }),
+    );
 
     const code = await runBacklogAuto({
       cwd: repoRoot,
@@ -912,11 +934,26 @@ describe("runBacklogAuto — the pipeline", () => {
       "bili-zh": "https://www.bilibili.com/video/BV1ZhLink",
       "yt-zh": "https://youtu.be/ZhVid123",
       "douyin-zh": "https://v.douyin.com/zh1",
+      "wechat-zh": "https://weixin.qq.com/sph/WechatZhLink",
       "bili-en": "https://www.bilibili.com/video/BV1EnLink",
     });
     // The public lanes also stamp the publish receipts.
     expect(entry?.progress?.["publish-zh"]).toBeDefined();
     expect(entry?.progress?.["publish-en"]).toBeDefined();
+    expect(entry?.progress?.["publish-wechat-zh"]).toBeDefined();
+    // The WeChat lane keeps WHAT it published next to the link.
+    expect(entry?.publish?.["wechat-zh"]).toMatchObject({
+      title: "《财神与爱神》｜欧·亨利",
+      width: 1920,
+      height: 1080,
+      durationSec: 467,
+      collection: "欧亨利短篇",
+      visible: 1,
+    });
+    expect(entry?.publish?.["wechat-zh"]?.topics).toEqual([
+      "欧亨利",
+      "经典短篇",
+    ]);
   });
 
   it("runs the shorts derivative + uploads to YouTube Shorts + writes the TikTok lane", async () => {

@@ -658,6 +658,38 @@ Three deliberate choices worth knowing:
   already exists, so the Bilibili cover and the YouTube thumbnail show the
   same video.
 
+### 微信视频号发布包
+
+```bash
+bin/video wechat "<project>"
+bin/video wechat "<project>" --vertical
+bin/video wechat "<project>" --upload
+```
+
+默认使用 `output/final-mixed.mp4` 的原画幅。加上 `--vertical` 后使用
+`vertical/output/final-mixed.mp4`。也可用 `--video <path>` 和
+`--cover <path>` 指定素材。命令需要 FFmpeg 和 ffprobe。
+
+发布包写入项目下的 `wechat/` 或 `wechat-vertical/`，包含
+`package.yaml`、可直接复制的 `post.txt` 和 `CHECKLIST.md`。
+清单列出了成片和封面路径。已有合适的项目缩略图时会复用，否则从成片截帧。
+只运行打包命令时，可以按清单在视频号助手预览。加上 `--upload` 会先检查
+成片 QA，再通过内部接口发表，并把发布回执写到 `wechat/upload.json`。
+
+频道发布阶段按[微信视频号发布规则](.agents/skills/video/workflows/project-lifecycle.md#微信视频号发布规则)
+通过内部接口发布中文成片，默认所有人可见且不显示位置。欧·亨利中文作品发布后加入「欧亨利短篇」。
+
+`video backlog auto` 会在中文混音成片完成后执行这一步。QA 未通过、登录失效或接口失败时，
+该平台步骤记录失败，其他平台仍按原流程处理。恢复后可运行 `bin/video wechat "<project>" --upload`
+核对既有投稿并重试；已确认发布但尚未归入合集的作品会继续补加合集。
+
+本机需安装 [ChannelsPublisher](https://github.com/liuxuehao/weixinshipinhao_publisher)
+的 `channels_publisher.py` 和 `china_city_centers.py` 到 `~/.config/ai-video-factory/wechat/`，
+并为该目录的 `.venv/bin/python` 安装 `requests` 和 `Pillow`，以便定时任务使用同一环境。
+视频号助手扫码登录后，将目标账号会话的
+Cookie 请求头内容保存到权限为 `600` 的 `~/.config/secrets/wechat-cookie.txt`。
+可通过 `WECHAT_PUBLISHER_DIR`、`WECHAT_PYTHON`、`WECHAT_COOKIE_FILE` 覆盖这些路径。
+
 ## Harness adapters (v0.4.1)
 
 The `video` CLI is the **stable harness-agnostic surface**. The repo ships

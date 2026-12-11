@@ -25,6 +25,7 @@ import { registerRevise } from "./revise-command.js";
 import { registerYouTube } from "./youtube-command.js";
 import { registerBilibili } from "./bilibili-command.js";
 import { registerDouyin } from "./douyin-command.js";
+import { registerWechat } from "./wechat-command.js";
 import { registerThumbnail } from "./thumbnail-command.js";
 import { registerShorts } from "./shorts-command.js";
 import { registerValidate } from "./validate-command.js";
@@ -85,6 +86,7 @@ for (const register of [
   registerYouTube,
   registerBilibili,
   registerDouyin,
+  registerWechat,
   registerThumbnail,
   registerShorts,
   registerValidate,

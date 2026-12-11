@@ -22,7 +22,16 @@
  * of counts.
  */
 
-export type Platform = "youtube" | "bilibili";
+const PLATFORMS = ["bilibili", "youtube", "wechat"] as const;
+export type Platform = (typeof PLATFORMS)[number];
+
+function byPlatform<T>(map: (platform: Platform) => T): Record<Platform, T> {
+  return {
+    youtube: map("youtube"),
+    bilibili: map("bilibili"),
+    wechat: map("wechat"),
+  };
+}
 
 export type Lane =
   | "神话比较"
@@ -48,6 +57,7 @@ export interface VideoRow {
   comments: number;
   /** Bilibili only. */
   coins?: number;
+  /** Bilibili and WeChat Channels. */
   favorites?: number;
   shares?: number;
   danmaku?: number;
@@ -287,7 +297,7 @@ export function viewsPerDay(row: VideoRow, today: string): number {
   return row.views / Math.max(ageDays(row.publishedAt, today), 1);
 }
 
-/** Likes plus comments — the one engagement both platforms report, and
+/** Likes plus comments — the engagement all platforms report, and
  *  the only rate that can be compared across them. */
 export function coreEngagement(row: VideoRow): number {
   return row.likes + row.comments;
@@ -348,7 +358,6 @@ function lengthStats(
   today: string,
   platform: Platform,
 ): LengthStat[] {
-  const extra = platform === "bilibili";
   const out: LengthStat[] = [];
   for (const [, , bucket] of LENGTH_BUCKETS) {
     const grp = rows.filter((row) => bucketOf(row.durationSec) === bucket);
@@ -361,7 +370,10 @@ function lengthStats(
     const extraRate = (
       pick: (row: VideoRow) => number | undefined,
     ): number | null =>
-      extra ? pooledRate(grp, (row) => pick(row) ?? 0) : null;
+      pooledRate(
+        grp.filter((row) => pick(row) !== undefined),
+        (row) => pick(row) ?? 0,
+      );
     out.push({
       bucket,
       n: grp.length,
@@ -373,10 +385,26 @@ function lengthStats(
       likeRate: pooledRate(grp, (row) => row.likes),
       commentRate: pooledRate(grp, (row) => row.comments),
       coreRate: pooledRate(grp),
-      coinRate: extraRate((row) => row.coins),
-      favoriteRate: extraRate((row) => row.favorites),
-      shareRate: extraRate((row) => row.shares),
-      danmakuRate: extraRate((row) => row.danmaku),
+      coinRate:
+        platform === "bilibili"
+          ? pooledRate(grp, (row) => row.coins ?? 0)
+          : null,
+      favoriteRate:
+        platform === "bilibili"
+          ? pooledRate(grp, (row) => row.favorites ?? 0)
+          : platform === "wechat"
+            ? extraRate((row) => row.favorites)
+            : null,
+      shareRate:
+        platform === "bilibili"
+          ? pooledRate(grp, (row) => row.shares ?? 0)
+          : platform === "wechat"
+            ? extraRate((row) => row.shares)
+            : null,
+      danmakuRate:
+        platform === "bilibili"
+          ? pooledRate(grp, (row) => row.danmaku ?? 0)
+          : null,
     });
   }
   return out;
@@ -453,14 +481,12 @@ export function analyze(
   previous?: AnalyticsSnapshot | null,
   openByLane?: Readonly<Record<Lane, number>>,
 ): Analysis {
-  const perPlatform: Record<Platform, VideoRow[]> = {
-    youtube: snapshot.rows.filter((row) => row.platform === "youtube"),
-    bilibili: snapshot.rows.filter((row) => row.platform === "bilibili"),
-  };
-  const pooledCore: Record<Platform, number | null> = {
-    youtube: pooledRate(perPlatform.youtube),
-    bilibili: pooledRate(perPlatform.bilibili),
-  };
+  const perPlatform = byPlatform((platform) =>
+    snapshot.rows.filter((row) => row.platform === platform),
+  );
+  const pooledCore = byPlatform((platform) =>
+    pooledRate(perPlatform[platform]),
+  );
   // Ranked by the rate the report PRINTS for that platform — core on
   // YouTube, everything on Bilibili — so the list reads in order.
   const engagementLeaders = (
@@ -512,54 +538,39 @@ export function analyze(
   const analysis: Analysis = {
     today,
     generatedAt: snapshot.generatedAt,
-    counts: {
-      youtube: perPlatform.youtube.length,
-      bilibili: perPlatform.bilibili.length,
-    },
-    overall: {
-      youtube: cohort(perPlatform.youtube, today),
-      bilibili: cohort(perPlatform.bilibili, today),
-    },
+    counts: byPlatform((platform) => perPlatform[platform].length),
+    overall: byPlatform((platform) => cohort(perPlatform[platform], today)),
     pooledCore,
-    length: {
-      youtube: lengthStats(perPlatform.youtube, today, "youtube"),
-      bilibili: lengthStats(perPlatform.bilibili, today, "bilibili"),
-    },
-    lanes: [
-      ...laneStats(perPlatform.bilibili, today, "bilibili"),
-      ...laneStats(perPlatform.youtube, today, "youtube"),
-    ],
+    length: byPlatform((platform) =>
+      lengthStats(perPlatform[platform], today, platform),
+    ),
+    lanes: PLATFORMS.flatMap((platform) =>
+      laneStats(perPlatform[platform], today, platform),
+    ),
     shortsVsLong:
       shorts.length > 0 && long.length > 0
         ? { shorts: cohort(shorts, today), long: cohort(long, today) }
         : null,
-    language: {
-      youtube: languageSplit(perPlatform.youtube, today),
-      bilibili: languageSplit(perPlatform.bilibili, today),
-    },
-    engagementLeaders: {
-      youtube: engagementLeaders("youtube", coreRate),
-      bilibili: engagementLeaders(
-        "bilibili",
-        (row) => totalEngagement(row) / row.views,
+    language: byPlatform((platform) =>
+      languageSplit(perPlatform[platform], today),
+    ),
+    engagementLeaders: byPlatform((platform) =>
+      engagementLeaders(
+        platform,
+        platform === "bilibili"
+          ? (row) => totalEngagement(row) / row.views
+          : coreRate,
       ),
-    },
-    undervalued: {
-      youtube: undervalued("youtube"),
-      bilibili: undervalued("bilibili"),
-    },
-    topViewsPerDay: {
-      youtube: topViewsPerDay(perPlatform.youtube),
-      bilibili: topViewsPerDay(perPlatform.bilibili),
-    },
+    ),
+    undervalued: byPlatform(undervalued),
+    topViewsPerDay: byPlatform((platform) =>
+      topViewsPerDay(perPlatform[platform]),
+    ),
     prevDate:
       previous === undefined || previous === null
         ? null
         : localDate(previous.generatedAt),
-    gainedSincePrev: {
-      youtube: gained("youtube"),
-      bilibili: gained("bilibili"),
-    },
+    gainedSincePrev: byPlatform(gained),
     notes: [...snapshot.notes, ...derivedNotes(perPlatform.youtube)],
     supply: null,
   };
@@ -838,9 +849,8 @@ export function localDate(iso: string): string {
 const PLATFORM_LABEL: Record<Platform, string> = {
   youtube: "YouTube",
   bilibili: "Bilibili",
+  wechat: "微信视频号",
 };
-
-const PLATFORMS: readonly Platform[] = ["bilibili", "youtube"];
 
 const SUPPLY_LABEL: Record<NonNullable<SupplyRow["verdict"]> | "none", string> =
   {
@@ -880,6 +890,16 @@ export function renderDigest(a: Analysis): string[] {
     const bili = a.overall.bilibili;
     out.push(
       `平台分工：YouTube 的量来自 Shorts（播放/天中位 ${perDay(shorts.medianViewsPerDay)}，n=${shorts.n}），YouTube 长视频只有 ${perDay(long.medianViewsPerDay)}（n=${long.n}），Bilibili 长视频 ${perDay(bili.medianViewsPerDay)}（n=${bili.n}）—— 题材表现以 Bilibili 和 YouTube Shorts 的数字为准，YouTube 长视频的低播放不代表题材差`,
+    );
+  }
+  if (a.counts.wechat > 0) {
+    const wechat = a.overall.wechat;
+    const views = a.length.wechat.reduce(
+      (sum, bucket) => sum + bucket.views,
+      0,
+    );
+    out.push(
+      `微信视频号：${wechat.n} 部公开作品，累计 ${views} 播放，单片播放中位 ${wechat.medianViews ?? "—"}，核心互动率 ${pct(wechat.coreRate)}`,
     );
   }
   for (const platform of PLATFORMS) {
@@ -980,10 +1000,12 @@ export function renderReport(a: Analysis): string {
   // a supply section and from 2 when it has not — never a gap.
   const section = (withSupply: number): number =>
     a.supply === null ? withSupply - 1 : withSupply;
+  const reportPlatforms: Platform[] = ["youtube", "bilibili"];
+  if (a.counts.wechat > 0) reportPlatforms.push("wechat");
   const lines: string[] = [
     `# 频道分析 ${a.today}`,
     "",
-    `> YouTube 公开 ${a.counts.youtube} 部 · Bilibili ${a.counts.bilibili} 部 · 生成于 ${a.generatedAt}`,
+    `> YouTube 公开 ${a.counts.youtube} 部 · Bilibili ${a.counts.bilibili} 部${a.counts.wechat > 0 ? ` · 微信视频号 ${a.counts.wechat} 部公开` : ""} · 生成于 ${a.generatedAt}`,
     ...a.notes.map((note) => `> ${note}`),
     "",
     "## 评委证据摘要",
@@ -1020,7 +1042,7 @@ export function renderReport(a: Analysis): string {
     }
   }
   lines.push("", `## ${section(3)}. 长度 × 播放`, "");
-  for (const platform of ["youtube", "bilibili"] as const) {
+  for (const platform of reportPlatforms) {
     lines.push(
       `### ${PLATFORM_LABEL[platform]}（n=${a.counts[platform]}）`,
       "",
@@ -1056,6 +1078,20 @@ export function renderReport(a: Analysis): string {
       `| ${stat.bucket} | ${stat.n} | ${stat.views} | ${pct(stat.likeRate)} | ${pct(stat.coinRate)} | ${pct(stat.favoriteRate)} | ${pct(stat.shareRate)} | ${pct(stat.commentRate)} | ${pct(stat.danmakuRate)} |`,
     );
   }
+  if (a.counts.wechat > 0) {
+    lines.push(
+      "",
+      "### 微信视频号",
+      "",
+      "| 长度段 | 部数 | 播放 | 点赞率 | 评论率 | 收藏率 | 分享率 |",
+      "|---|---|---|---|---|---|---|",
+    );
+    for (const stat of a.length.wechat) {
+      lines.push(
+        `| ${stat.bucket} | ${stat.n} | ${stat.views} | ${pct(stat.likeRate)} | ${pct(stat.commentRate)} | ${pct(stat.favoriteRate)} | ${pct(stat.shareRate)} |`,
+      );
+    }
+  }
   lines.push("", `## ${section(5)}. 形式与语言`, "");
   if (a.shortsVsLong !== null) {
     const { shorts, long } = a.shortsVsLong;
@@ -1065,7 +1101,7 @@ export function renderReport(a: Analysis): string {
   } else {
     lines.push("- YouTube：Shorts 或长视频缺一边，无法对比");
   }
-  for (const platform of ["youtube", "bilibili"] as const) {
+  for (const platform of reportPlatforms) {
     const split = a.language[platform];
     lines.push(
       split === null
@@ -1091,10 +1127,18 @@ export function renderReport(a: Analysis): string {
     ...bullets(a.engagementLeaders.bilibili, (row) =>
       pct(totalEngagement(row) / row.views),
     ),
-    "",
-    `## ${section(7)}. 低播放高互动（被低估，值得续作/重拍）`,
   );
-  for (const platform of PLATFORMS) {
+  if (a.counts.wechat > 0) {
+    lines.push(
+      "",
+      "### 微信视频号 — 核心互动率（赞+评/播放）",
+      ...bullets(a.engagementLeaders.wechat, (row) => pct(coreRate(row))),
+    );
+  }
+  lines.push("", `## ${section(7)}. 低播放高互动（被低估，值得续作/重拍）`);
+  for (const platform of PLATFORMS.filter((platform) =>
+    reportPlatforms.includes(platform),
+  )) {
     lines.push("", `### ${PLATFORM_LABEL[platform]}`);
     lines.push(
       ...bullets(a.undervalued[platform], (row) => pct(coreRate(row))),
@@ -1104,7 +1148,7 @@ export function renderReport(a: Analysis): string {
     "",
     `## ${section(8)}. 播放/天 TOP${TOP_VIEWS_CAP}（发布 ≥ ${MIN_AGE_DAYS} 天）`,
   );
-  for (const platform of ["youtube", "bilibili"] as const) {
+  for (const platform of reportPlatforms) {
     lines.push("", `### ${PLATFORM_LABEL[platform]}`);
     lines.push(
       ...bullets(
@@ -1115,7 +1159,9 @@ export function renderReport(a: Analysis): string {
   }
   if (a.prevDate !== null) {
     lines.push("", `## ${section(9)}. 与上次（${a.prevDate}）对比`);
-    for (const platform of PLATFORMS) {
+    for (const platform of PLATFORMS.filter((platform) =>
+      reportPlatforms.includes(platform),
+    )) {
       lines.push(
         "",
         `### ${PLATFORM_LABEL[platform]} — 期间新增播放 TOP${LIST_CAP}`,

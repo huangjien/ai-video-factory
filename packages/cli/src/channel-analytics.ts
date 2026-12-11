@@ -22,6 +22,7 @@ import {
   at,
   ChannelAnalyticsError,
   pullBilibili,
+  pullWechat,
   pullYouTube,
   text,
   type PullDeps,
@@ -37,7 +38,7 @@ import {
  * `video analytics` — pull the channel's numbers and write the report the
  * backlog judge ranks by.
  *
- *   video analytics             pull YouTube + Bilibili, write both files
+ *   video analytics             pull YouTube, Bilibili and WeChat Channels
  *   video analytics --offline   re-render today's report, no network
  *
  * Two files land in docs/analytics/, both named after today:
@@ -120,11 +121,12 @@ export async function runChannelAnalytics(
     }
     const youtube = await pullYouTube(resolveYouTubeCredentials(), deps);
     const bilibili = await pullBilibili(loadBilibiliCookies(), deps);
+    const wechat = await (deps.pullWechat ?? pullWechat)(repoRoot);
     const snapshot: AnalyticsSnapshot = {
       schema: "channel-analytics/1",
       generatedAt: new Date(deps.now?.() ?? Date.now()).toISOString(),
-      rows: [...youtube.rows, ...bilibili.rows],
-      notes: [...youtube.notes, ...bilibili.notes],
+      rows: [...youtube.rows, ...bilibili.rows, ...wechat.rows],
+      notes: [...youtube.notes, ...bilibili.notes, ...wechat.notes],
     };
     const dataFile = path.join(dir, `${today}${DATA_SUFFIX}`);
     writeFileSync(dataFile, `${JSON.stringify(snapshot, null, 1)}\n`, "utf8");
@@ -136,7 +138,7 @@ export async function runChannelAnalytics(
     );
     writeFileSync(reportFile, renderReport(analysis), "utf8");
     console.log(
-      `✓ YouTube ${analysis.counts.youtube} 部公开 · Bilibili ${analysis.counts.bilibili} 部`,
+      `✓ YouTube ${analysis.counts.youtube} 部公开 · Bilibili ${analysis.counts.bilibili} 部${analysis.counts.wechat > 0 ? ` · 微信视频号 ${analysis.counts.wechat} 部公开` : ""}`,
     );
     for (const note of analysis.notes) console.log(`  ! ${note}`);
     console.log(`report → ${shown(reportFile)}`);
@@ -288,7 +290,7 @@ export function registerAnalytics(program: Command): void {
   program
     .command("analytics")
     .description(
-      "pull the channel's YouTube + Bilibili numbers and write the report the backlog judge ranks by",
+      "pull YouTube, Bilibili and WeChat Channels numbers and write the channel analysis",
     )
     .option(
       "--cwd <dir>",

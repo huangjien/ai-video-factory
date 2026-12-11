@@ -1,13 +1,18 @@
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { promisify } from "node:util";
 import {
   refreshAccessToken,
   type FetchImpl,
   type YouTubeCredentials,
 } from "@video/youtube";
 import { localDate, type VideoRow } from "./channel-analytics-analysis.js";
+import { wechatCookieFile, wechatPython } from "./wechat-local.js";
 
 /**
- * The two platform pulls behind `video analytics`. Thin on purpose: the
+ * Platform pulls behind `video analytics`. Thin on purpose: the
  * only decisions made here are what to request and how to read the reply.
  *
  * Every read into a reply goes through a guard (`at`, `text`, `count`) —
@@ -34,11 +39,82 @@ export interface PullDeps {
   /** Between Bilibili requests. The real one waits; tests do not. */
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
+  pullWechat?: (repoRoot: string) => Promise<PullResult>;
 }
 
 export interface PullResult {
   rows: VideoRow[];
   notes: string[];
+}
+
+const execFileAsync = promisify(execFile);
+
+export async function pullWechat(repoRoot: string): Promise<PullResult> {
+  const cookie = wechatCookieFile();
+  if (!existsSync(cookie)) {
+    return { rows: [], notes: ["微信视频号未采集：未配置本地登录会话。"] };
+  }
+  try {
+    const { stdout } = await execFileAsync(
+      wechatPython(),
+      [path.join(repoRoot, "scripts", "wechat-analytics.py"), cookie],
+      { timeout: 5 * 60 * 1000, maxBuffer: 8 * 1024 * 1024 },
+    );
+    const result: unknown = JSON.parse(stdout);
+    const rawRows = at(result, "rows");
+    if (!Array.isArray(rawRows)) throw new Error("缺少作品列表");
+    const rows: VideoRow[] = rawRows.map((row) => {
+      const id = text(at(row, "id"));
+      const title = text(at(row, "title"));
+      const epoch = count(at(row, "publishedAtSec"));
+      const durationSec = count(at(row, "durationSec"));
+      const views = count(at(row, "views"));
+      const likes = count(at(row, "likes"));
+      const comments = count(at(row, "comments"));
+      if (
+        !id ||
+        !title ||
+        epoch === undefined ||
+        durationSec === undefined ||
+        views === undefined ||
+        likes === undefined ||
+        comments === undefined
+      ) {
+        throw new Error("作品字段缺失");
+      }
+      const favorites = count(at(row, "favorites"));
+      const shares = count(at(row, "shares"));
+      return {
+        platform: "wechat",
+        id,
+        title,
+        durationSec,
+        views,
+        likes,
+        comments,
+        publishedAt: localDate(new Date(epoch * 1000).toISOString()),
+        ...(favorites === undefined ? {} : { favorites }),
+        ...(shares === undefined ? {} : { shares }),
+      };
+    });
+    const skipped = count(at(result, "skipped")) ?? 0;
+    const notes = [
+      rows.length === 0
+        ? "微信视频号：当前没有可统计的公开视频。"
+        : "微信视频号采用作品列表累计播放和互动计数。该接口未提供完播率。",
+    ];
+    if (skipped > 0)
+      notes.push(
+        `微信视频号有 ${skipped} 部公开作品缺少必要统计字段，未纳入计算。`,
+      );
+    return { rows, notes };
+  } catch (error) {
+    const reason = (error as { stderr?: string }).stderr?.trim();
+    return {
+      rows: [],
+      notes: [`微信视频号未采集：${reason || "作品统计接口不可用"}。`],
+    };
+  }
 }
 
 const YOUTUBE_DATA = "https://www.googleapis.com/youtube/v3";

@@ -22,6 +22,7 @@ import {
   type BacklogStore,
 } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
+import { ANALYTICS_DIR, latestSnapshot } from "./channel-analytics.js";
 import {
   latestAnalyticsReport,
   makeJudgeCacheRecord,
@@ -84,7 +85,7 @@ const SEATS: readonly Seat[] = [
 
 /** Bumped whenever the prompt changes, so a snapshot cached under the
  *  old one is never served. */
-const PANEL_PROMPT_VERSION = "1";
+const PANEL_PROMPT_VERSION = "2";
 const NOTE_CAP = 260;
 /** In every answering editor's top N. */
 const STABLE_TOP = 5;
@@ -332,6 +333,23 @@ export function rankPanel(
     }));
 }
 
+/** The channel's published catalogue — every video the analytics snapshot
+ *  knows about, newest first. The projects/ tree only holds what is
+ *  still on disk, and a retired project leaves the judges blind: on
+ *  2026-12-11 an idea re-telling the published 《留白》 ranked first
+ *  because the produced list they saw held two folders. */
+export function publishedFilms(repoRoot: string): Film[] {
+  const found = latestSnapshot(path.join(repoRoot, ANALYTICS_DIR));
+  if (found === null) return [];
+  const rows = [...found.snapshot.rows]
+    .filter((row) => row.platform === "youtube" || row.platform === "bilibili")
+    .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0));
+  return rows.map((row) => ({
+    slug: `${row.platform}:${row.id}`,
+    title: row.title.trim(),
+  }));
+}
+
 /** Every input the prompt carries, hashed: a change in any of them is a
  *  cache miss. `produced` comes from the project folders, so finishing a
  *  film re-judges the backlog that might re-tell it. Only JUDGEABLE
@@ -357,6 +375,11 @@ export function panelInputs(repoRoot: string, store: BacklogStore) {
       return [{ slug, title }];
     },
   );
+  for (const film of publishedFilms(repoRoot)) {
+    if (film.title === "" || seen.has(film.title)) continue;
+    seen.add(film.title);
+    produced.push(film);
+  }
   const report = latestAnalyticsReport(repoRoot);
   const fingerprint = createHash("sha256")
     .update(

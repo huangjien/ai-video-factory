@@ -24,6 +24,31 @@ export const BACKLOG_STATUSES: BacklogStatus[] = [
   "dropped",
 ];
 
+/** One platform upload, as the publisher recorded it: the short title,
+ *  the body, the topics, the frame, the collection and the visibility.
+ *  `links` keeps the URL — this keeps the rest of the publish record
+ *  with the idea (2026-12-10: the WeChat Channels backfill — the
+ *  backlog must say WHAT was published, not only where to find it). */
+export interface PublishReceipt {
+  /** Short title on the platform. */
+  title: string;
+  /** The post body. */
+  description?: string;
+  /** Hashtags / topics, in the order they were posted. */
+  topics?: string[];
+  durationSec?: number;
+  width?: number;
+  height?: number;
+  /** The collection the post belongs to (WeChat Channels). */
+  collection?: string;
+  /** Visibility as the platform numbers it: 1 = everyone can see. */
+  visible?: number;
+  /** Where the post was published (e.g. the source video id). */
+  source?: string;
+  /** When it went live (ISO). */
+  publishedAt?: string;
+}
+
 export interface BacklogEntry {
   /** Stable slug, never reused: `<yyyy-mm-dd>-<topic-slug>`. */
   id: string;
@@ -77,6 +102,9 @@ export interface BacklogEntry {
    *  Stamped by the auto-producer's publish loop from the upload
    *  receipts; an existing link is never overwritten. */
   links?: Record<string, string>;
+  /** What each lane's upload wrote, keyed by lane (`wechat-zh`,
+   *  `yt-zh`, …). Stamped next to the link from the upload receipt. */
+  publish?: Record<string, PublishReceipt>;
   /** Stage receipts the pipeline records on success — `make-zh`,
    *  `translate-en`, `publish-zh`, … → ISO timestamp. `backlog status`
    *  reads these instead of probing the projects/ tree, so a deleted
@@ -279,6 +307,27 @@ export function recordLinks(
   }
   if (changed) saveBacklogStore(repoRoot, store);
   return changed;
+}
+
+/** Stamp a publish receipt on the entry — matched by project slug or
+ *  entry id. Write-once per lane, like the links: a later upload never
+ *  overwrites the record of what the audience already sees. */
+export function recordPublish(
+  repoRoot: string,
+  target: string,
+  lane: string,
+  receipt: PublishReceipt,
+): boolean {
+  const store = loadBacklogStore(repoRoot);
+  const entry = store.ideas.find(
+    (candidate) => candidate.project === target || candidate.id === target,
+  );
+  if (entry === undefined) return false;
+  entry.publish ??= {};
+  if (entry.publish[lane] !== undefined) return false;
+  entry.publish[lane] = receipt;
+  saveBacklogStore(repoRoot, store);
+  return true;
 }
 
 /** The approval gates a novel adaptation must clear before any paid

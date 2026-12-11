@@ -327,7 +327,7 @@ describe("analyze — what the numbers are allowed to say", () => {
 
   it("counts, pooled rates, and lane tables by hand", () => {
     const a = analyze(snapshot, TODAY);
-    expect(a.counts).toEqual({ youtube: 7, bilibili: 7 });
+    expect(a.counts).toEqual({ youtube: 7, bilibili: 7, wechat: 0 });
     expect(a.pooledCore.bilibili).toBeCloseTo(124 / 1820);
     expect(a.pooledCore.youtube).toBeCloseTo(19 / 2000);
 
@@ -1239,7 +1239,7 @@ describe("runChannelAnalytics", () => {
     expect(previousSnapshot(path.join(root, "nope"), TODAY_RUN)).toBeNull();
   });
 
-  it("pulls both platforms, writes the snapshot and the report, and says where", async () => {
+  it("includes WeChat in the snapshot and report alongside YouTube and Bilibili", async () => {
     fakeHome(true);
     // The shell still holds the previous token; the file holds the fresh one.
     process.env["YOUTUBE_REFRESH_TOKEN"] = "env-token";
@@ -1249,7 +1249,28 @@ describe("runChannelAnalytics", () => {
     expect(
       await runChannelAnalytics({
         cwd: root,
-        deps: { fetchImpl, sleep: noWait, now: () => NOW },
+        deps: {
+          fetchImpl,
+          sleep: noWait,
+          now: () => NOW,
+          pullWechat: async () => ({
+            rows: [
+              {
+                platform: "wechat",
+                id: "wechat-1",
+                title: "欧亨利短篇信使",
+                publishedAt: "2026-11-18",
+                durationSec: 300,
+                views: 100,
+                likes: 12,
+                comments: 3,
+                favorites: 4,
+                shares: 8,
+              },
+            ],
+            notes: ["微信视频号接口未提供完播率。"],
+          }),
+        },
       }),
     ).toBe(0);
 
@@ -1274,14 +1295,22 @@ describe("runChannelAnalytics", () => {
       "youtube:v1",
       "youtube:v3",
       "bilibili:BV1",
+      "wechat:wechat-1",
     ]);
     expect(data.notes).toEqual([
       expect.stringContaining("未在此项目启用"),
       "1 个 B 站视频读取统计失败（已删除或审核中），已跳过",
+      "微信视频号接口未提供完播率。",
     ]);
-    expect(
-      readFileSync(path.join(dir(), `${TODAY_RUN}-report.md`), "utf8"),
-    ).toContain("## 评委证据摘要");
+    const report = readFileSync(
+      path.join(dir(), `${TODAY_RUN}-report.md`),
+      "utf8",
+    );
+    expect(report).toContain("## 评委证据摘要");
+    expect(report).toContain("微信视频号：1 部公开作品，累计 100 播放");
+    expect(report).toContain(
+      "| 4-6min | 1 | 100 | 12.0% | 3.0% | 4.0% | 8.0% |",
+    );
     const out = logs.join("\n");
     expect(out).toMatch(/✓ YouTube 2 部公开 · Bilibili 1 部/);
     expect(out).toContain(`report → docs/analytics/${TODAY_RUN}-report.md`);

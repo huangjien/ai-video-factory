@@ -35,6 +35,11 @@ Constraints:
   literal text.
   Correct: `description: |` then the text indented one level.
   WRONG:   `description: "第一行… 把"书名"换成…"` — the inner quotes break it.
+- Write every URL BARE — `https://example.org/page`, never wrapped in angle
+  brackets (`<https://…>`). The YouTube Data API rejects a description that
+  contains `<` or `>` with `400 invalidDescription`, and the upload fails
+  with nothing published (2026-12-10: 李世民到底长什么样). Markdown autolinks
+  are not YouTube markdown.
 - VISUAL STYLE — prefer people over screens in both thumbnail and shorts.
 
 FICTION — when the video adapts a story, novel, folk tale or any other work

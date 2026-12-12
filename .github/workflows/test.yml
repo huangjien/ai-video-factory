@@ -87,13 +87,26 @@ jobs:
           node scripts/check-render-determinism.mjs
           node scripts/generate-command-docs.mjs --check
 
-  # Fast lane: every test that does NOT spin up a CLI subprocess, an
-  # HTTP server, or ffmpeg. Most of the 1500-test suite lives here.
-  # ~1-2 min on a 2-core runner. Coverage disabled to keep the v8
-  # instrumentation walk from doubling wall time — the ratchet thresholds
-  # (lines/statements 80, functions 78, branches 62) live on the
-  # `pnpm test` script, not the config, so disabling in CI doesn't
+  # Fast lane: every non-cli test file. Most of the 1500-test suite
+  # lives here. ~2 min on a 2-core runner. Coverage disabled to keep
+  # the v8 instrumentation walk from doubling wall time — the ratchet
+  # thresholds (lines/statements 80, functions 78, branches 62) live on
+  # the `pnpm test` script, not the config, so disabling in CI doesn't
   # loosen the gate. `pnpm test` locally still runs with coverage.
+  #
+  # This lane really does run 181 files (the `--dir packages` that used
+  # to sit here resolved the include globs against packages/ and matched
+  # NOTHING — the lane had been green-on-empty since it was written).
+  # Two consequences, both fixed below:
+  #   - it needs ffmpeg: ~10 suites synthesize their own fixtures with
+  #     it (audio-mix, make/sync-durations, video-renderer), and the
+  #     runner image ships no ffmpeg → `spawnSync ffmpeg ENOENT` at
+  #     import time.
+  #   - the two files that cannot run here are excluded: the renderer
+  #     integration file (needs the cached Remotion browser and the
+  #     300 s per-test budget → it lives in the render lane) and the
+  #     scripts/ suite (it imports the data-API policy from the sibling
+  #     website/ checkout, which CI does not have).
   unit-fast:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -120,6 +133,13 @@ jobs:
       - name: Install dependencies
         run: rm -rf node_modules && pnpm install
 
+      - name: Install ffmpeg
+        # The suites that build their own fixtures shell out to ffmpeg
+        # (audio-mix, make/sync-durations, video-renderer). The runner
+        # image has no ffmpeg, so without this every one of them dies
+        # at import with `spawnSync ffmpeg ENOENT` (2026-12-12).
+        run: sudo apt-get install -y -qq ffmpeg && ffmpeg -version
+
       - name: Non-cli tests
         # Run every test file that is NOT in packages/cli/. The cli
         # package has its own lane because every test file in it spins
@@ -129,6 +149,8 @@ jobs:
           pnpm exec vitest run
           --coverage.enabled=false
           --exclude 'packages/cli/**'
+          --exclude 'packages/video-renderer/src/render.test.ts'
+          --exclude 'scripts/**'
 
   # Slow lane: every cli test. cli has 43 test files; each one
   # createServer()s an HTTP mock and shells out to the CLI. 5-8 min
@@ -254,12 +276,16 @@ jobs:
         # has no consumer (thresholds live on `pnpm test` only).
         # The serial renders + cold browser need more than the old 25-min
         # job cap — which canceled a run mid-final (2026-11-04).
+        # packages/video-renderer/src/render.test.ts joined this lane on
+        # 2026-12-12: it needs the cached Remotion browser and the 300 s
+        # per-test budget, neither of which the fast lane has.
         run: >-
           pnpm exec vitest run
           packages/cli/src/pipeline-integration.test.ts
           packages/cli/src/demo-mcp.test.ts
           packages/cli/src/demo-ai-concept.test.ts
           packages/cli/src/demo-devops.test.ts
+          packages/video-renderer/src/render.test.ts
           --no-file-parallelism
           --coverage.enabled=false
           --testTimeout=300000

@@ -44,7 +44,7 @@ export {
   type ProviderTelemetry,
   type Usage,
 } from "./provider.js";
-export { withRetry, chatWithFallback, sleep } from "./retry.js";
+export { withRetry, chatWithFallback, isQuotaError, sleep } from "./retry.js";
 export { LLM_TIMEOUT_MS } from "./timeout.js";
 export { closeLlmHttp, llmFetch } from "./http.js";
 export { stripReasoning, chatStream, isHeadersTimeout } from "./stream.js";
@@ -77,51 +77,3 @@ export {
   GENERATOR_POOL,
   type GeneratorName,
 } from "./generator-pool.js";
-export {
-  appendDecisionRows,
-  buildDecisionFunction,
-  clampProbability,
-  consultDecision,
-  consultDecisionMany,
-  decisionInputToText,
-  deriveValueFromDistribution,
-  functionNameFor,
-  stateToText,
-  requestToBatch,
-  validateDecisionBatch,
-  validateQuestion,
-  valueToString,
-  winnerKey,
-  OpenAIDecisionProvider,
-  GoogleDecisionProvider,
-  MiniMaxDecisionProvider,
-  type ConfidenceSource,
-  type DecisionAnswer,
-  type DecisionBatchAnswer,
-  type DecisionBatchConsult,
-  type DecisionBatchQuestion,
-  type DecisionBatchRequest,
-  type DecisionBatchResult,
-  type DecisionConsult,
-  type DecisionError,
-  type DecisionFunctionSchema,
-  type DecisionKind,
-  type DecisionInputModality,
-  type DecisionInputPart,
-  type DecisionProvider,
-  type DecisionQuestion,
-  type DecisionRequest,
-  type DecisionValue,
-  type MiniMaxDecisionProviderOptions,
-  type OpenAIDecisionProviderOptions,
-  type GoogleDecisionProviderOptions,
-} from "./decision/index.js";
-export {
-  createDecisionProvider,
-  decisionLogPath,
-  isQuotaError,
-  resolveDecisionMode,
-  warnIfQuotaExhausted,
-  type CreateDecisionProviderOptions,
-  type DecisionMode,
-} from "./decision/index.js";

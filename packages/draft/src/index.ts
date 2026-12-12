@@ -174,14 +174,3 @@ export {
   type EmitContext,
   type TimelineAnimation,
 } from "./animation-emitter.js";
-export { parseDecisionLog, type DecisionLogRow } from "./decision-log.js";
-
-export {
-  buildDraftBarState,
-  consultDraftDecision,
-  draftBarDecisionQuestion,
-  runDraftDecisionShadow,
-  verdictFactsFromAttempt,
-  type DraftBarAttemptFacts,
-  type DraftDecisionRow,
-} from "./draft-decision.js";

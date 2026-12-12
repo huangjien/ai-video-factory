@@ -30,13 +30,7 @@ export const GENERATOR_POOL = ["openai", "gemini", "glm"] as const;
 export type GeneratorName = (typeof GENERATOR_POOL)[number];
 
 /** Where a model id lives in the config: `models.<kind>.<provider>`. */
-export const MODEL_KINDS = [
-  "chat",
-  "decision",
-  "image",
-  "video",
-  "tts",
-] as const;
+export const MODEL_KINDS = ["chat", "image", "video", "tts"] as const;
 export type ModelKind = (typeof MODEL_KINDS)[number];
 
 /** The routing, model IDs, and draft settings supplied by one config file. */
@@ -57,15 +51,7 @@ const ROLE_NAMES = [
   "review",
 ] as const satisfies readonly Role[];
 
-const imageProvider = z.enum([
-  "minimax",
-  "minimax-h3",
-  "cloudflare-minimax-h3",
-  "openai",
-  "gemini",
-  "mock",
-  "none",
-]);
+const imageProvider = z.enum(["minimax", "mock", "none"]);
 const clipProvider = z.enum(["minimax-h3", "cloudflare-h3-lite"]);
 const shortsProvider = z.enum([
   "mock",

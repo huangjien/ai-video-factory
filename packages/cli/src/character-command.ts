@@ -229,15 +229,18 @@ export async function runCharacter(
     // The next free version — sheets are never overwritten.
     const version = opts.version ?? nextVersionLabel(profile, style);
 
+    if (
+      opts.provider !== undefined &&
+      opts.provider !== "minimax" &&
+      opts.provider !== "mock"
+    ) {
+      console.error(
+        "character: only minimax (image-01) and mock are available",
+      );
+      return 1;
+    }
     const chain = createImageChain(
-      providerChain(
-        mediaRouting("character_sheet"),
-        opts.provider === undefined
-          ? undefined
-          : opts.provider === "mock"
-            ? "mock"
-            : "minimax",
-      ),
+      providerChain(mediaRouting("character_sheet"), opts.provider),
     );
     const prompt = buildSheetPrompt(profile, resolvedStyle, opts.variant);
     let bytes: Uint8Array;

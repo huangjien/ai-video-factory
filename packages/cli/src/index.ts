@@ -11,7 +11,6 @@ import { registerNew } from "./new-command.js";
 import { registerDraft } from "./draft-command.js";
 import { registerMake } from "./make-command.js";
 import { registerReview } from "./review-command.js";
-import { registerRevise } from "./revise-command.js";
 import { registerYouTube } from "./youtube-command.js";
 import { registerBilibili } from "./bilibili-command.js";
 import { registerDouyin } from "./douyin-command.js";
@@ -57,7 +56,6 @@ for (const register of [
   registerDraft,
   registerMake,
   registerReview,
-  registerRevise,
   registerYouTube,
   registerBilibili,
   registerDouyin,

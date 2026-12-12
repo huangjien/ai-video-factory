@@ -74,12 +74,8 @@ import {
   type AudioAssetProvider,
 } from "@video/audio-assets";
 import {
-  CloudflareMinimaxH3ImageProvider,
-  GeminiImageProvider,
-  MiniMaxH3ImageProvider,
   MiniMaxImageProvider,
   MockImageProvider,
-  OpenAIImageProvider,
   type ImageProvider,
   type ImageResult,
   loadBakeManifest,
@@ -403,7 +399,7 @@ export interface MakeOptions {
   /** Voice cast: "auto" (default) lets the stage decide whether quoted
    *  characters get voices of their own; "off" never re-voices a film. */
   voiceCast?: "auto" | "on" | "off" | undefined;
-  /** Image provider for scene visuals: "minimax" | "openai" | "gemini"
+  /** Image provider for scene visuals: "minimax"
    * (hosted AI image APIs), "mock" (deterministic placeholder), or
    * "none" (skip image generation; scenes without cached images use the
    * theme background). */
@@ -1086,15 +1082,7 @@ export async function syncStoryboardFromArticle(
   return sync.notes;
 }
 
-const IMAGE_PROVIDER_VALUES = [
-  "minimax",
-  "minimax-h3",
-  "cloudflare-minimax-h3",
-  "openai",
-  "gemini",
-  "mock",
-  "none",
-] as const;
+const IMAGE_PROVIDER_VALUES = ["minimax", "mock", "none"] as const;
 export type ImageProviderName = (typeof IMAGE_PROVIDER_VALUES)[number];
 
 /** Target length of ONE image-to-video clip, in seconds — the timeline a
@@ -1131,7 +1119,13 @@ export function resolveImageProvider(
   explicit: ImageProviderName | undefined,
   articleDefault?: string,
 ): ImageProviderName {
-  if (explicit !== undefined) return explicit;
+  if (explicit !== undefined) {
+    if (!isKnownImageProvider(explicit))
+      throw new Error(
+        `Disabled image provider: ${explicit}. Use minimax, mock or none.`,
+      );
+    return explicit;
+  }
   if (fake) return "none";
   // `article.md` is the source of truth for durable project config: a
   // `video draft --image-provider` answer is stamped into the frontmatter
@@ -1147,8 +1141,7 @@ export function resolveImageProvider(
  * description, it is skipped and the renderer uses a quiet theme background.
  *
  * The chosen provider is tried first, then its configured fallback providers.
- * - No silent fallback art: a real-provider run (minimax/minimax-h3/openai/
- *   gemini) FAILS when any visual-bearing scene still lacks an image
+ * - No silent fallback art: a MiniMax run fails when any visual-bearing scene still lacks an image
  *   after the chain. Offline runs keep only the theme background.
  *
  * v0.4 (T3): when `--image-provider minimax`, the article's one-line
@@ -1176,33 +1169,16 @@ export function createImageChain(
   providers: readonly ImageProviderName[],
   mockSize?: { width: number; height: number },
 ): { name: string; provider: ImageProvider }[] {
-  const keys = {
-    minimax: "MINIMAX_API_KEY",
-    "minimax-h3": "MINIMAX_API_KEY",
-    openai: "OPENAI_API_KEY",
-    gemini: "GEMINI_API_KEY",
-    "cloudflare-minimax-h3": "CLOUDFLARE_API_TOKEN",
-  };
   return providers.flatMap<{ name: string; provider: ImageProvider }>(
-    (name, index) => {
+    (name) => {
       if (name === "none") return [];
       if (name === "mock")
         return [{ name, provider: new MockImageProvider(mockSize) }];
-      if (index > 0 && !process.env[keys[name]]) return [];
-      if (
-        index > 0 &&
-        name === "cloudflare-minimax-h3" &&
-        !process.env["CLOUDFLARE_ACCOUNT_ID"]
-      )
-        return [];
-      const constructors = {
-        minimax: MiniMaxImageProvider,
-        "minimax-h3": MiniMaxH3ImageProvider,
-        openai: OpenAIImageProvider,
-        gemini: GeminiImageProvider,
-        "cloudflare-minimax-h3": CloudflareMinimaxH3ImageProvider,
-      };
-      return [{ name, provider: new constructors[name]() }];
+      if (name !== "minimax")
+        throw new Error(
+          `Disabled image provider: ${name}. Only minimax image-01 is enabled.`,
+        );
+      return [{ name, provider: new MiniMaxImageProvider() }];
     },
   );
 }
@@ -1399,9 +1375,7 @@ export async function generateSceneVisuals(
     // cannot, the picture becomes the frame instead of being dropped.
     // Keep the archive's existing direct-frame behavior. The MiniMax
     // reference routes here are for character likenesses.
-    referenceCapable: chain.some(
-      (c) => c.name === "gemini" && c.provider.supportsReferences === true,
-    ),
+    referenceCapable: false,
     ...(opts.sourcePlan !== undefined ? { plan: opts.sourcePlan } : {}),
     ...(opts.pictureSources !== undefined
       ? { sources: opts.pictureSources }

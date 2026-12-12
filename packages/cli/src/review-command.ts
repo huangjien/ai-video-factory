@@ -7,18 +7,14 @@ import { existsSync, readFileSync } from "node:fs";
 import {
   modelLabel,
   GLMProvider,
-  decisionLogPath,
   judgePickForName,
   loadProviderConfig,
   MiniMaxProvider,
   pickJudgeProvider,
-  resolveDecisionMode,
 } from "@video/llm";
 import {
   callReview,
   ReviewPackageSchema,
-  reviewSectionFacts,
-  runReviewVerdictShadow,
   type ReviewPackage,
 } from "@video/review";
 import { parseArticleWithRecovery } from "@video/draft";
@@ -104,8 +100,7 @@ const NO_CLAIMS_NOTE =
   "This project has no claims artifact (no `video research` run). Do not assert independent factual verification — report material claims as unverifiable rather than as errors.";
 
 /** The artifacts a review judge reads: the storyboard (required), the
- *  script (or article.md), the claims (optional). Shared with
- *  `video revise --re-review` so both read the project the same way. */
+ *  script (or article.md), and claims (optional). */
 export interface ReviewArtifacts {
   storyboard: string;
   script: string;
@@ -315,30 +310,6 @@ export async function runReview(opts: ReviewOptions): Promise<number> {
     stringifyYaml({ technical: result.review.technical }),
     "utf8",
   );
-
-  // v0.12 (P5): the review-verdict shadow pass. One consult per review
-  // section — the decision model reads the section's findings and
-  // decides the verdict they earn. The answer lands in the decision
-  // log; the review YAMLs are NOT rewritten and nothing gates.
-  const decisionMode = resolveDecisionMode();
-  if (decisionMode !== "off") {
-    const shadow = await runReviewVerdictShadow({
-      project: opts.project,
-      sections: (["content", "visual", "technical"] as const).map(
-        (section) => ({
-          section: reviewSectionFacts(result.review, section),
-          baseline: result.review[section].overall,
-        }),
-      ),
-      mode: decisionMode,
-      logPath: decisionLogPath(projectRoot),
-    });
-    if (shadow.consulted > 0) {
-      console.log(
-        `  decision shadow (review): ${shadow.consulted} section(s) consulted, ${shadow.agreed} agreed with the review agent's verdict`,
-      );
-    }
-  }
 
   // Run record — model reflects the SERVING provider (may differ from the
   // chosen one after failover) and prompt_hash hashes the messages the

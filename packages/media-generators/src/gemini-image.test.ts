@@ -24,6 +24,10 @@ const TINY_JPEG_B64 =
 describe("GeminiImageProvider — ai.google.dev/gemini-api/docs/image-generation", () => {
   let server: Server;
   let baseUrl: string;
+  const fixtureOptions = () => ({
+    apiBaseUrl: baseUrl,
+    defaultModel: "gemini-3.1-flash-image",
+  });
   let lastApiKeyHeader: string | undefined;
   let lastBody: string | undefined;
   let lastPath: string | undefined;
@@ -54,7 +58,7 @@ describe("GeminiImageProvider — ai.google.dev/gemini-api/docs/image-generation
 
   it("sends x-goog-api-key to /interactions with the nano-banana model", async () => {
     process.env["GEMINI_API_KEY"] = "test-key";
-    const p = new GeminiImageProvider({ apiBaseUrl: baseUrl });
+    const p = new GeminiImageProvider({ ...fixtureOptions() });
     const result = await p.generate({
       prompt: "dark tech thumbnail",
       width: 1280,
@@ -72,7 +76,7 @@ describe("GeminiImageProvider — ai.google.dev/gemini-api/docs/image-generation
 
   it("uses snake_case response_format keys and maps the aspect ratio", async () => {
     process.env["GEMINI_API_KEY"] = "test-key";
-    const p = new GeminiImageProvider({ apiBaseUrl: baseUrl });
+    const p = new GeminiImageProvider({ ...fixtureOptions() });
 
     await p.generate({ prompt: "landscape", width: 1920, height: 1080 });
     let body = JSON.parse(lastBody ?? "{}");
@@ -104,7 +108,7 @@ describe("GeminiImageProvider — ai.google.dev/gemini-api/docs/image-generation
       },
     };
     const p = new GeminiImageProvider({
-      apiBaseUrl: baseUrl,
+      ...fixtureOptions(),
       retrySleeps: [1, 1, 1],
     });
     await expect(
@@ -127,7 +131,7 @@ describe("GeminiImageProvider — ai.google.dev/gemini-api/docs/image-generation
       },
     ];
     const p = new GeminiImageProvider({
-      apiBaseUrl: baseUrl,
+      ...fixtureOptions(),
       retrySleeps: [1, 1, 1],
     });
     await expect(
@@ -138,7 +142,7 @@ describe("GeminiImageProvider — ai.google.dev/gemini-api/docs/image-generation
 
   it("throws explicit message when GEMINI_API_KEY is missing", async () => {
     delete process.env["GEMINI_API_KEY"];
-    const p = new GeminiImageProvider({ apiBaseUrl: baseUrl });
+    const p = new GeminiImageProvider({ ...fixtureOptions() });
     await expect(
       p.generate({ prompt: "x", width: 1024, height: 1024 }),
     ).rejects.toThrow(/GEMINI_API_KEY not set/);
@@ -150,7 +154,7 @@ describe("GeminiImageProvider — ai.google.dev/gemini-api/docs/image-generation
     statusToSend = 500;
     responseBody = { error: { message: "internal error" } };
     const p = new GeminiImageProvider({
-      apiBaseUrl: baseUrl,
+      ...fixtureOptions(),
       retrySleeps: [1, 1, 1],
     });
     const err = await p
@@ -163,7 +167,7 @@ describe("GeminiImageProvider — ai.google.dev/gemini-api/docs/image-generation
   it("fails with a clear message when no image is returned", async () => {
     process.env["GEMINI_API_KEY"] = "test-key";
     responseBody = { output_image: null };
-    const p = new GeminiImageProvider({ apiBaseUrl: baseUrl });
+    const p = new GeminiImageProvider({ ...fixtureOptions() });
     await expect(
       p.generate({ prompt: "blocked", width: 1024, height: 1024 }),
     ).rejects.toThrow(/no image in response/i);

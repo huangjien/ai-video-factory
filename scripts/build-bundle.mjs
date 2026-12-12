@@ -214,12 +214,6 @@ for (const name of RUNTIME_SCRIPTS) {
   cpSync(src, path.join(outDir, "assets", "scripts", name));
 }
 
-// The decision-eval fixtures travel too (same dual-layout resolver).
-const decisionsSrc = path.join(workspacePkgsDir, "prompts", "decisions");
-if (existsSync(decisionsSrc)) {
-  cpSync(decisionsSrc, path.join(outDir, "decisions"), { recursive: true });
-}
-
 // The golden-set fixtures travel with the package so `video prompts eval`
 // works for an installed user too.
 cpSync(

@@ -146,7 +146,7 @@ are newer than its inputs (`--dry-run` shows what it would do).
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `video new <id>`                            | scaffold a project under `projects/<id>/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `video draft <topic>`                       | write `article.md` + `audio-config.yaml` from a topic via MiniMax/GLM (research + script + storyboard + audio plan in one; `--no-audio-plan` to skip audio planning; `--file <path>` to seed with your raw idea, opinions preserved; **v0.4** `--style <theme>` writes storyboard theme; **v0.4** `--no-captions` skips the caption overlay; `--from-review <project>` revises an existing project from its `video review` report — surgical, no regeneration, project frontmatter preserved)                                       |
-| `video make <project>`                      | TTS → audio assets → render → mix (`--dry-run` for a read-only impact table of what would re-run, `--fake` for offline TTS, `--image-provider mock\|minimax\|openai\|gemini\|none`, `--bgm-dir`/`--sfx-dir <dir>` to use your own music library; **v0.8** scene images are content-keyed so visual edits regenerate; **2026-12-08** every step is journaled under `projects/<slug>/runs/`, `--resume` skips the steps the journal proves are done, and the render tail is content-cached so an unchanged re-run does not re-render) |
+| `video make <project>`                      | TTS → audio assets → render → mix (`--dry-run` for a read-only impact table of what would re-run, `--fake` for offline TTS, `--image-provider mock\|minimax\|none`, `--bgm-dir`/`--sfx-dir <dir>` to use your own music library; **v0.8** scene images are content-keyed so visual edits regenerate; **2026-12-08** every step is journaled under `projects/<slug>/runs/`, `--resume` skips the steps the journal proves are done, and the render tail is content-cached so an unchanged re-run does not re-render) |
 | `video visuals <project>`                   | **v0.8** (optional) generate scene images + a Pillow contact sheet for review; `video approve visuals <project>` freezes the set and `video make` enforces it when `require_visual_approval: true` is set in article.md frontmatter                                                                                                                                                                                                                                                                                                 |
 | `video status <project> / --all`            | shows current workflow checkpoint + **v0.4** the latest QA finding count next to the gate + the one next command to run; `--all` lists every project in the repo with its stage marks, last run and next command                                                                                                                                                                                                                                                                                                                    |
 | `video character list / sheet / approve`    | manage the 角色圣经 (character bible) shared across films at `<workspace>/assets/characters/` — `list` every character, `sheet <id> <style>` generate a candidate reference sheet (`--provider mock` for offline), `approve <id> <style> <version> --by <name>` promote a candidate to the 正式角色参考 for its art style                                                                                                                                                                                                           |
@@ -283,38 +283,15 @@ one body. See `docs/CONTRIBUTING.md` → "Prompts".
 
 Scene images come from **MiniMax `image-01`** by default (v0.8.1) — an
 HTTP call that returns in seconds and needs only `MINIMAX_API_KEY`.
-Three hosted providers are available; all of them are HTTP APIs billed
-against their own API key.
-
-| `--image-provider` | Needs             | Latency           | Notes                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------ | ----------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `minimax`          | `MINIMAX_API_KEY` | seconds per scene | default for `video make` / `video visuals`                                                                                                                                                                                                                                                                                                                                                     |
-| `minimax-h3`       | `MINIMAX_API_KEY` | seconds per scene | MiniMax-H3-Image: native 1080p, generation + reference-image edit (`video thumbnail --reference <img>`); ~$0.02/image at 1K. Plain chains try minimax → cloudflare-minimax-h3; reference chains run minimax ↔ minimax-h3 ↔ cloudflare-minimax-h3. Automatic image chains carry no OpenAI (2026-12-07) — see `config/llm.yaml` routing and docs/v0.11-decision-provider-plan.md §16 for pricing |
-| `openai`           | `OPENAI_API_KEY`  | seconds per scene |                                                                                                                                                                                                                                                                                                                                                                                                |
-| `gemini`           | `GEMINI_API_KEY`  | seconds per scene |                                                                                                                                                                                                                                                                                                                                                                                                |
-| `mock`             | nothing           | instant           | deterministic placeholders                                                                                                                                                                                                                                                                                                                                                                     |
-| `none`             | nothing           | —                 | skip image generation entirely                                                                                                                                                                                                                                                                                                                                                                 |
-
-Hosted providers return their own output sizes; scenes are fitted to the
-requested 1920×1080 frame at render time. `video thumbnail` takes the
-same providers through `--provider` (`mock | minimax | openai | gemini`,
-`mock` still the default there). Since 2026-12-07 the thumbnail
-auto-picks `assets/images/scene_1.jpg` as a style reference and rides the
-minimax-h3 edit chain, so the cover inherits the film's own
-medium/palette instead of a text-only guess (`--no-auto-reference` opts
-out; `--reference <img>` picks a different frame).
+Only MiniMax `image-01` is enabled for generated scenes, character sheets and thumbnails.
+Failed requests never switch models. Offline runs can use `mock` or skip scene generation with `none`.
 
 ```bash
 video make my-project                           # scene visuals via MiniMax (default)
-video make my-project --image-provider openai   # scene visuals via OpenAI
-video make my-project --image-provider gemini   # scene visuals via Gemini
 video make my-project --image-provider mock     # deterministic placeholders
 video make my-project --image-provider none     # skip image generation
 video thumbnail my-project --provider minimax   # 1280×720 thumbnail via MiniMax
 ```
-
-Scene image prompts still go through the v0.4 LLM expansion; provider
-failures are non-fatal (scene falls back to `AnimatedIllustration`).
 
 ## Visual guardrails (v0.8 — freshness + review)
 
@@ -347,7 +324,7 @@ the last phase of v0.2.
 
 ```bash
 node packages/cli/dist/index.js youtube "AI 思维链"   # produces thumbnail-prompt.txt
-node packages/cli/dist/index.js thumbnail "AI 思维链"  # mock (default, offline)
+node packages/cli/dist/index.js thumbnail "AI 思维链" --provider mock  # offline
 node packages/cli/dist/index.js thumbnail "AI 思维链" --provider minimax  # REAL AI image
 ```
 
@@ -357,19 +334,10 @@ response, aspect-ratio mapping (1280x720 → `16:9`). Needs
 `MINIMAX_API_KEY` and image quota on your MiniMax plan — quota/auth
 failures are surfaced readably (envelope status 2056 etc.). Output is
 `thumbnail.jpg` (JPEG) for the real provider, `thumbnail.png` for the mock.
-The **MockImageProvider** stays the default — deterministic, offline,
-hash-derived solid color.
+Use `--provider mock` for a deterministic offline placeholder.
 
-**Style match (2026-12-07)**: with `assets/images/scene_1.jpg` on disk,
-the thumbnail auto-picks it as the reference and switches to the
-minimax-h3 edit chain (`cloudflare-minimax-h3` fallback) — the cover is
-re-composed from the film's own pixels, keeping medium, palette and
-lighting instead of drifting like text-only generation. An explicit
-`--provider` stands the auto-pick down; `--reference <img>` chooses a
-different frame; `--no-auto-reference` forces text-only. When the
-reference chain fails, generation fails loudly (retry with
-`--no-auto-reference` for a text-only cover) — no silent style-drift
-fallback art.
+Thumbnails use MiniMax `image-01` by default, even when a scene frame exists.
+Thumbnail generation uses the text prompt and project visual identity.
 
 ### Shorts clip — `video shorts <project>`
 
@@ -707,23 +675,17 @@ Run `video review` after drafting and before final approval. If
 any section's overall is `warn` or `fail`, fix the underlying issue (the
 observations tell you what), then re-run.
 
-### Closing the loop — `video revise` and `video draft --from-review`
-
-The review agent is read-only: its findings never reach the article. Two commands
-connect them.
+### Closing the loop with `video draft --from-review`
 
 ```bash
-node packages/cli/dist/index.js revise "AI 思维链"            # one targeted pass + a re-score
-node packages/cli/dist/index.js draft --from-review "AI 思维链" # the same fix as a draft stage
+video draft --from-review "AI 思维链"
 ```
 
-Both resolve every content/visual finding to the passage it quotes (or the
-scene/section + field it names), then the surgical reviser edits **only those
-passages** — the rest of `article.md` survives byte-for-byte, including the
-`characters:` block, the `hold_after_sec` timing and every frontmatter key.
-`revise` is the short path (one revision + one judge call). `--from-review` runs
-the full draft stage: the article on disk is the loop's seed, the review's
-findings are applied in the first revision, the quality loop continues from
+The draft stage maps content and visual findings to the quoted passages, or
+to the scene or section and field they name. It edits those passages and
+preserves the rest of `article.md`, including character data, scene timing,
+and frontmatter. The draft stage uses the existing article as its seed. It
+applies the findings in the first revision and continues the quality loop from
 there (default budget: 2 attempts — the seed's judge call plus one revision;
 `--max-attempts` raises it), `article-review.yaml` is written, the audio plan
 and narration config are kept, and the storyboard is re-derived. A seeded

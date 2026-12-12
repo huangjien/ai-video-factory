@@ -314,8 +314,7 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     ...(imageSources === undefined ? {} : { sources: imageSources }),
     ...(opts.imageProvider !== undefined
       ? {
-          imageProvider: opts.imageProvider as
-            "minimax" | "openai" | "gemini" | "mock" | "none",
+          imageProvider: opts.imageProvider as "minimax" | "mock" | "none",
         }
       : {}),
   });

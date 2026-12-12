@@ -24,6 +24,10 @@ const TINY_JPEG_B64 =
 describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-generation", () => {
   let server: Server;
   let baseUrl: string;
+  const fixtureOptions = () => ({
+    apiBaseUrl: baseUrl,
+    defaultModel: "gpt-image-2.6-flare",
+  });
   let lastAuth: string | undefined;
   let lastBody: string | undefined;
   let lastPath: string | undefined;
@@ -65,7 +69,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
     process.env["OPENAI_API_KEY"] = "test-key";
     statusToSend = 200;
     responseBody = okBody();
-    const provider = new OpenAIImageProvider({ apiBaseUrl: baseUrl });
+    const provider = new OpenAIImageProvider({ ...fixtureOptions() });
     await provider.generate({
       prompt: "People in a studio",
       width: 1920,
@@ -84,7 +88,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
     process.env["OPENAI_API_KEY"] = "test-key";
     responseBody = okBody();
     statusToSend = 200;
-    const p = new OpenAIImageProvider({ apiBaseUrl: baseUrl });
+    const p = new OpenAIImageProvider({ ...fixtureOptions() });
     const result = await p.generate({
       prompt: "dark tech thumbnail",
       width: 1280,
@@ -106,7 +110,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
     // 1:3 and 3:1, 655,360-8,294,400 px). The 2.5 models only take the
     // recommended set, so the snap below is theirs.
     process.env["OPENAI_API_KEY"] = "test-key";
-    const p = new OpenAIImageProvider({ apiBaseUrl: baseUrl });
+    const p = new OpenAIImageProvider({ ...fixtureOptions() });
 
     await p.generate({ prompt: "landscape", width: 1920, height: 1080 });
     expect(JSON.parse(lastBody ?? "{}").size).toBe("1920x1088");
@@ -120,7 +124,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
 
   it("falls back to the recommended set when the custom size is out of bounds", async () => {
     process.env["OPENAI_API_KEY"] = "test-key";
-    const p = new OpenAIImageProvider({ apiBaseUrl: baseUrl });
+    const p = new OpenAIImageProvider({ ...fixtureOptions() });
 
     // 100x100 is below the 655,360-pixel floor.
     await p.generate({ prompt: "tiny", width: 100, height: 100 });
@@ -130,7 +134,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
   it("snaps width/height to the nearest recommended size on the 2.5 models", async () => {
     process.env["OPENAI_API_KEY"] = "test-key";
     const p = new OpenAIImageProvider({
-      apiBaseUrl: baseUrl,
+      ...fixtureOptions(),
       defaultModel: "gpt-image-2.5-flare",
     });
 
@@ -147,7 +151,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
   it("honors an explicit model and quality", async () => {
     process.env["OPENAI_API_KEY"] = "test-key";
     const p = new OpenAIImageProvider({
-      apiBaseUrl: baseUrl,
+      ...fixtureOptions(),
       defaultModel: "gpt-image-2.5-sunburst",
       quality: "high",
     });
@@ -162,7 +166,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
     statusToSend = 401;
     responseBody = { error: { message: "Incorrect API key provided" } };
     const p = new OpenAIImageProvider({
-      apiBaseUrl: baseUrl,
+      ...fixtureOptions(),
       retrySleeps: [1, 1, 1],
     });
     await expect(
@@ -190,7 +194,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
     }) as typeof fetch;
     try {
       const p = new OpenAIImageProvider({
-        apiBaseUrl: baseUrl,
+        ...fixtureOptions(),
         retrySleeps: [1, 1, 1],
       });
       const err = await p
@@ -221,7 +225,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
       },
     };
     const p = new OpenAIImageProvider({
-      apiBaseUrl: baseUrl,
+      ...fixtureOptions(),
       retrySleeps: [1, 1, 1],
     });
     const err = await p
@@ -244,7 +248,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
     }) as typeof fetch;
     try {
       const p = new OpenAIImageProvider({
-        apiBaseUrl: baseUrl,
+        ...fixtureOptions(),
         retrySleeps: [1, 1, 1],
       });
       await expect(
@@ -259,7 +263,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
 
   it("throws explicit message when OPENAI_API_KEY is missing", async () => {
     delete process.env["OPENAI_API_KEY"];
-    const p = new OpenAIImageProvider({ apiBaseUrl: baseUrl });
+    const p = new OpenAIImageProvider({ ...fixtureOptions() });
     await expect(
       p.generate({ prompt: "x", width: 1024, height: 1024 }),
     ).rejects.toThrow(/OPENAI_API_KEY not set/);
@@ -271,7 +275,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
     statusToSend = 500;
     responseBody = { error: { message: "internal error" } };
     const p = new OpenAIImageProvider({
-      apiBaseUrl: baseUrl,
+      ...fixtureOptions(),
       retrySleeps: [1, 1, 1],
     });
     const err = await p
@@ -284,7 +288,7 @@ describe("OpenAIImageProvider — developers.openai.com/api/docs/guides/image-ge
   it("fails with a clear message when no image is returned", async () => {
     process.env["OPENAI_API_KEY"] = "test-key";
     responseBody = { created: 1, data: [] };
-    const p = new OpenAIImageProvider({ apiBaseUrl: baseUrl });
+    const p = new OpenAIImageProvider({ ...fixtureOptions() });
     await expect(
       p.generate({ prompt: "blocked", width: 1024, height: 1024 }),
     ).rejects.toThrow(/no image in response/i);

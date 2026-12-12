@@ -1,15 +1,7 @@
 import type { Command } from "commander";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import {
-  captionOverlapScenes,
-  decisionLogPath,
-  runCaptionOverlapShadow,
-  runQaDecisionAdvisory,
-  writeQaAdvisoryReport,
-  writeQaArtifacts,
-} from "@video/qa";
-import { resolveDecisionMode } from "@video/llm";
+import { writeQaArtifacts } from "@video/qa";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
 import { loadOrCompileStoryboard } from "@video/video-renderer";
 import { MARK_FAIL, MARK_OK, brandBannerLine, channelHeader } from "./ui.js";
@@ -51,39 +43,7 @@ export async function runQa(opts: QaOptions): Promise<number> {
   }
 
   const { renderPlan } = await loadOrCompileStoryboard(root);
-  let report = await writeQaArtifacts(root, renderPlan, video);
-
-  // v0.11 (D3): the QA triage advisory. One consult per finding, on the
-  // report AS WRITTEN; the advisory fields are attached by re-writing
-  // the report, and the consults land in <root>/decision-log.jsonl.
-  // Advisory never gates — `--strict` reads `level` below. The layer is
-  // on by default; DECISION_MODE=off skips the consult.
-  const decisionMode = resolveDecisionMode();
-  const advisory = await runQaDecisionAdvisory({
-    project: path.basename(root),
-    report,
-    mode: decisionMode,
-    logPath: decisionLogPath(root),
-  });
-  report = advisory.report;
-  if (advisory.consulted > 0) {
-    await writeQaAdvisoryReport(
-      path.join(root, "qa", "render-report.json"),
-      report,
-    );
-  }
-
-  // v0.12 (P2): the caption-overlap shadow pass. One consult per
-  // captioned frame — the deterministic caption check knows where the
-  // caption sits and cannot see what else is drawn in the same band.
-  // The answer lands in the decision log; the report is NOT rewritten
-  // and nothing gates.
-  const captionShadow = await runCaptionOverlapShadow({
-    project: path.basename(root),
-    scenes: captionOverlapScenes(renderPlan),
-    mode: decisionMode,
-    logPath: decisionLogPath(root),
-  });
+  const report = await writeQaArtifacts(root, renderPlan, video);
 
   const errors = report.findings.filter(
     (f: { level: string }) => f.level === "error",
@@ -111,26 +71,9 @@ export async function runQa(opts: QaOptions): Promise<number> {
       const tag = f.level === "error" ? MARK_FAIL : "!";
       console.log(`  ${tag} [${f.level}] ${f.check}: ${f.message}`);
       if (f.fix) console.log(`         fix: ${f.fix}`);
-      if (f.advisory) {
-        console.log(
-          `         ↳ decision advisory: ${f.advisory} (${f.advisory_confidence?.toFixed(2) ?? "?"})`,
-        );
-      }
     }
   }
   console.log("");
-  if (advisory.consulted > 0) {
-    console.log(
-      `  decision advisory: ${advisory.consulted} finding(s) consulted, ${advisory.agreed} agreed with the level rule`,
-    );
-    console.log("");
-  }
-  if (captionShadow.consulted > 0) {
-    console.log(
-      `  decision shadow (captions): ${captionShadow.consulted} frame(s) consulted, ${captionShadow.agreed} agreed with the caption check`,
-    );
-    console.log("");
-  }
   console.log(`  details: qa/render-report.json + qa/contact-sheet.png`);
 
   const strict = opts.strict !== false;

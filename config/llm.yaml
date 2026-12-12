@@ -32,36 +32,14 @@ draft:
 # select an available backend before submission or synthesis.
 routing:
   scene_image:
-    # 2026-12-07: automatic image chains never include OpenAI — it stays
-    # available only as an explicit --image-provider choice (its key below
-    # serves that run's own fallbacks). An exhausted chain fails the scene
-    # loudly instead of drifting to another house style.
     default: minimax
-    fallback:
-      minimax: [cloudflare-minimax-h3]
-      minimax-h3: [cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax-h3]
-      openai: [minimax, minimax-h3, gemini]
-      gemini: [minimax, minimax-h3]
-    reference_fallback:
-      minimax: [minimax-h3, cloudflare-minimax-h3]
-      minimax-h3: [minimax, cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax, minimax-h3]
-      openai: [minimax, minimax-h3, gemini]
-      gemini: [minimax, minimax-h3]
+    fallback: {}
   thumbnail:
     default: minimax
-    fallback:
-      minimax: [cloudflare-minimax-h3]
-      minimax-h3: [cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax-h3]
-    reference_fallback:
-      minimax-h3: [cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax-h3]
+    fallback: {}
   character_sheet:
     default: minimax
-    fallback:
-      minimax: [cloudflare-minimax-h3]
+    fallback: {}
   clips:
     default: minimax-h3
     fallback: {}
@@ -100,25 +78,9 @@ models:
     openai: gpt-6.2-sol
     gemini: gemini-3.5-flash
     minimax: MiniMax-M3
-  # The Decisions API (typed probability answers), not the chat API — the
-  # chat model ids are not available there, and vice versa.
-  decision:
-    openai: gpt-6-luna
-    google: gemini-decision-1
-    minimax: MiniMax-M3.1-Flash
   image:
     minimax: image-01
-    minimax-h3: MiniMax-H3-Image
-    # Cloudflare-hosted H3-Image — same model as minimax-h3, billed via
-    # CLOUDFLARE_ACCOUNT_ID/CLOUDFLARE_API_TOKEN, reference-capable
-    # (developers.cloudflare.com/ai/models/minimax/h3-image). Replaced
-    # flux-schnell (2026-12-07): the chain must never hold a
-    # reference-blind image model.
-    cloudflare-minimax-h3: minimax/h3-image
-    openai: gpt-image-2.6-flare
-    gemini: gemini-3.1-flash-image
   video:
-    minimax: MiniMax-Hailuo-2.3
     # H3-Lite is the only model the account balance may pay for — its
     # provider reads MINIMAX_VIDEO_API_KEY, not MINIMAX_API_KEY.
     minimax-h3-lite: MiniMax-H3-Lite
@@ -127,6 +89,7 @@ models:
     # MiniMax video model whose clips held the film's style; same
     # balance-only key rule as H3-Lite.
     minimax-h3: MiniMax-H3
+    minimax: MiniMax-Hailuo-2.3
   tts:
     minimax: speech-2.8-hd
     cloudflare-minimax: minimax/speech-2.8-hd

@@ -54,6 +54,15 @@ describe("MiniMaxImageProvider (v0.3 phase 1) — platform.minimax.io docs", () 
     await new Promise<void>((r) => server.close(() => r()));
   });
 
+  it.each(["minimax/h3-image", "MiniMax-H3-Image"])(
+    "blocks model override %s before submission",
+    (defaultModel) => {
+      expect(() => new MiniMaxImageProvider({ defaultModel })).toThrow(
+        /image-01/,
+      );
+    },
+  );
+
   it("sends Bearer auth + model image-01 + base64 format, returns JPEG bytes", async () => {
     process.env["MINIMAX_API_KEY"] = "test-key";
     const p = new MiniMaxImageProvider({ apiHost: baseUrl });

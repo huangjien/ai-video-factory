@@ -56,7 +56,6 @@ export const ADVANCED_VERBS: readonly string[] = [
   "douyin",
   "qa",
   "review",
-  "revise",
   "validate",
   "prompts",
   "character",

@@ -24,13 +24,7 @@ const EVERY_ENTRY: [Parameters<typeof defaultModel>[0], string][] = [
   ["chat", "openai"],
   ["chat", "gemini"],
   ["chat", "minimax"],
-  ["decision", "openai"],
-  ["decision", "google"],
-  ["decision", "minimax"],
   ["image", "minimax"],
-  ["image", "minimax-h3"],
-  ["image", "openai"],
-  ["image", "gemini"],
   ["video", "minimax"],
   ["video", "minimax-h3-lite"],
   ["tts", "minimax"],
@@ -76,48 +70,39 @@ describe("config/llm.yaml — the single source of model ids", () => {
     expect(loadProviderConfig()).toEqual(roles);
   });
 
-  it("orders the plain-image fallbacks and retains the reference routes", () => {
+  it("keeps image-01 as the sole default with or without references", () => {
+    expect(defaultModel("image", "minimax")).toBe("image-01");
     for (const role of [
       "scene_image",
       "thumbnail",
       "character_sheet",
     ] as const) {
-      expect(providerChain(mediaRouting(role))).toEqual([
-        "minimax",
-        "cloudflare-minimax-h3",
-      ]);
+      for (const reference of [false, true]) {
+        expect(providerChain(mediaRouting(role), undefined, reference)).toEqual(
+          ["minimax"],
+        );
+      }
     }
-    expect(providerChain(mediaRouting("scene_image"), undefined, true)).toEqual(
-      ["minimax", "minimax-h3", "cloudflare-minimax-h3"],
-    );
-    expect(
-      providerChain(mediaRouting("thumbnail"), "minimax-h3", true),
-    ).toEqual(["minimax-h3", "cloudflare-minimax-h3"]);
   });
+
+  it.each(["minimax-h3", "cloudflare-minimax-h3", "openai", "gemini"])(
+    "rejects disabled image fallback %s",
+    (name) => {
+      override(
+        `routing: { scene_image: { fallback: { minimax: [${name}] } } }`,
+      );
+      expect(() => mediaRouting("scene_image")).toThrow(/fallback/);
+    },
+  );
 
   it("reads ordered media fallbacks and lets a routing-only override replace one route", () => {
     const model = defaultModel("image", "minimax");
-    expect(providerChain(mediaRouting("scene_image"), "openai")).toEqual([
-      "openai",
-      "minimax",
-      "minimax-h3",
-      "gemini",
-    ]);
     override(`routing:
-  scene_image:
-    default: openai
-    fallback:
-      openai: [gemini, minimax]
   clips:
     default: minimax-h3
     fallback:
       minimax-h3: [cloudflare-h3-lite]
 `);
-    expect(providerChain(mediaRouting("scene_image"))).toEqual([
-      "openai",
-      "gemini",
-      "minimax",
-    ]);
     expect(providerChain(mediaRouting("clips"))).toEqual([
       "minimax-h3",
       "cloudflare-h3-lite",

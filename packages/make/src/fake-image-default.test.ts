@@ -65,14 +65,7 @@ describe("resolveImageProvider", () => {
   });
 
   it("honors an explicit provider, including under --fake", () => {
-    for (const explicit of [
-      "minimax",
-      "minimax-h3",
-      "openai",
-      "gemini",
-      "mock",
-      "none",
-    ] as const) {
+    for (const explicit of ["minimax", "mock", "none"] as const) {
       expect(resolveImageProvider(undefined, explicit)).toBe(explicit);
       expect(resolveImageProvider(true, explicit)).toBe(explicit);
     }
@@ -81,20 +74,18 @@ describe("resolveImageProvider", () => {
   it("falls back to the article.md frontmatter image_provider", () => {
     // `video draft --image-provider` stamps this; `video make` must
     // honor it without the flag being passed again.
-    expect(resolveImageProvider(undefined, undefined, "gemini")).toBe("gemini");
+    expect(resolveImageProvider(undefined, undefined, "gemini")).toBe(
+      "minimax",
+    );
     expect(resolveImageProvider(false, undefined, "mock")).toBe("mock");
   });
 
-  it("honors image_provider: minimax-h3 from the article.md frontmatter", () => {
-    // `video draft --image-provider minimax-h3` stamps the frontmatter;
-    // `video make` must honor it without the flag.
-    expect(resolveImageProvider(undefined, undefined, "minimax-h3")).toBe(
-      "minimax-h3",
-    );
-    expect(resolveImageProvider(false, undefined, "minimax-h3")).toBe(
-      "minimax-h3",
-    );
-  });
+  it.each(["minimax-h3", "cloudflare-minimax-h3", "openai", "gemini"])(
+    "ignores disabled project provider %s",
+    (name) => {
+      expect(resolveImageProvider(false, undefined, name)).toBe("minimax");
+    },
+  );
 
   it("precedence: flag > --fake > frontmatter > default", () => {
     // A hand-typed frontmatter typo must not brick the pipeline.

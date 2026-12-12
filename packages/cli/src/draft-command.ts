@@ -23,9 +23,7 @@ import {
   type ProviderTelemetry,
 } from "@video/llm";
 import { MiniMaxWebSearch, ResearchError, callResearch } from "@video/research";
-import { runDraftDecisionShadow } from "@video/draft";
 import { audienceForLane, laneOf } from "./channel-analytics-analysis.js";
-import { decisionLogPath, resolveDecisionMode } from "@video/llm";
 import {
   applyRevisionToMarkdown,
   articleMdToRawArticle,
@@ -127,7 +125,6 @@ export interface DraftOptions {
   visualMode?: "image" | "components";
   /** Scene-image provider — written into the article.md frontmatter
    *  (`image_provider:`) so `video make` picks it up. minimax (default)
-   *  | minimax-h3 (MiniMax-H3-Image, native 1080p) | openai | gemini
    *  | mock | none. Also a video-ask/1 knob: passing it explicitly marks
    *  the image_provider question as specified. */
   imageProvider?: string;
@@ -984,7 +981,6 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
         `  ! best draft scored ${result.score.total}/100 grade ${result.score.computed.grade} (bar: ${minScore}) — edit article.md or raise --max-attempts / lower --min-score`,
       );
     }
-    const decisionMode = resolveDecisionMode();
     const reviewPath = path.join(projectRoot, "article-review.yaml");
     await writeFile(
       reviewPath,
@@ -996,31 +992,6 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
       "utf8",
     );
     console.log(`✓ article review → ${reviewPath}`);
-
-    // v0.11: the draft-bar shadow pass. It asks a decision model what
-    // it thinks of each reviewed draft and records the answer beside the
-    // review's own verdict, in <project>/decision-log.jsonl. It changes
-    // nothing: the article and the review above are final.
-    if (decisionMode !== "off") {
-      const draftShadow = await runDraftDecisionShadow({
-        project: path.basename(projectRoot),
-        attempts: result.attempts.map((attempt) => ({
-          attempt: attempt.attempt,
-          overall: attempt.score?.computed.overall_score,
-          grade: attempt.score?.computed.grade,
-          passing: attempt.passing,
-          findings: attempt.score?.raw.findings,
-          risk_flags: attempt.score?.raw.risk_flags,
-        })),
-        mode: "shadow",
-        logPath: decisionLogPath(projectRoot),
-      });
-      if (draftShadow.consulted > 0) {
-        console.log(
-          `  decision shadow (draft): ${draftShadow.consulted} attempt(s) consulted, ${draftShadow.agreed} agreed with the review's verdict`,
-        );
-      }
-    }
 
     // In the seed mode the loop's markdown is a RE-RENDER of the
     // structured article (the renderer owns the shape, the file owns the
@@ -1454,14 +1425,10 @@ export function registerDraft(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "scene-image provider stamped into article.md: minimax | minimax-h3 | cloudflare-minimax-h3 | openai | gemini | mock | none (default in llm.yaml routing.scene_image)",
+      "scene-image provider stamped into article.md: minimax | mock | none (default in llm.yaml routing.scene_image)",
       (v) => {
         const allowed = [
           "minimax",
-          "minimax-h3",
-          "cloudflare-minimax-h3",
-          "openai",
-          "gemini",
           "mock",
           "none",
         ];

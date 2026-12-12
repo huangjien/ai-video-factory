@@ -5,8 +5,7 @@
   "files": [
     "dist",
     "prompts",
-    "evals",
-    "decisions"
+    "evals"
   ],
   "publishConfig": {
     "access": "public"

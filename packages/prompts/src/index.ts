@@ -27,21 +27,6 @@ export {
   readPromptFile,
   stripTrailingNewline,
 } from "./prompt-loader.js";
-export {
-  DECISION_QUESTIONS,
-  isRetiredSurface,
-  listDecisionSurfaces,
-  loadDecisionQuestion,
-  type DecisionQuestionSpec,
-  type DecisionSurface,
-} from "./decision-questions.js";
-export {
-  DECISION_POLICY_RULES,
-  verdictToLabel,
-  type DecisionExpectation,
-  type DecisionPolicyRule,
-  type DecisionSourceVerdict,
-} from "./decision-policy.js";
 
 export interface ImageStylePreset {
   /** Extra system rules for the prompt-expanding LLM. */

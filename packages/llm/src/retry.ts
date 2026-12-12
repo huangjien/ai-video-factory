@@ -224,3 +224,9 @@ export async function chatWithFallback(
     return { provider: fallback.name, response: merged, failover: true };
   }
 }
+
+/** Match provider quota and rate-limit messages. */
+export function isQuotaError(message: string | null | undefined): boolean {
+  if (!message) return false;
+  return /429|rate.?limit|usage limit|quota|resource_exhausted/i.test(message);
+}

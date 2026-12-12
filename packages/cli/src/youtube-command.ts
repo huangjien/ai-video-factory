@@ -59,7 +59,7 @@ export interface YouTubeOptions {
   /** Image provider for the thumbnail that `--upload` generates. Default
    *  `minimax` — a real thumbnail needs a real image model. `mock` keeps the
    *  offline path (deterministic placeholder). */
-  thumbnailProvider?: "mock" | "minimax" | "openai" | "gemini" | undefined;
+  thumbnailProvider?: "mock" | "minimax" | undefined;
   /** Skip thumbnail generation entirely (upload without one). */
   noThumbnail?: boolean;
 }
@@ -546,7 +546,6 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
         projectRoot,
         projectLabel: opts.project,
         providerName: opts.thumbnailProvider ?? "minimax",
-        autoReference: true,
       });
       if (generated === null) {
         console.log(
@@ -907,7 +906,7 @@ export function registerYouTube(program: Command): void {
     )
     .option(
       "--thumbnail-provider <name>",
-      "image provider for the --upload thumbnail: minimax|openai|gemini|mock (default minimax)",
+      "image provider for the --upload thumbnail: minimax|mock (default minimax)",
     )
     .option(
       "--no-thumbnail",
@@ -1019,8 +1018,7 @@ export function registerYouTube(program: Command): void {
             : {}),
           ...(opts.thumbnailProvider !== undefined
             ? {
-                thumbnailProvider: opts.thumbnailProvider as
-                  "mock" | "minimax" | "openai" | "gemini",
+                thumbnailProvider: opts.thumbnailProvider as "mock" | "minimax",
               }
             : {}),
           ...(opts.thumbnail === false ? { noThumbnail: true } : {}),

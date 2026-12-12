@@ -6,5 +6,5 @@
     "rootDir": "src"
   },
   "include": ["src"],
-  "references": [{ "path": "../theme" }]
+  "references": [{ "path": "../theme" }, { "path": "../vdsl" }]
 }

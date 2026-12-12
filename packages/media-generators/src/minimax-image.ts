@@ -112,6 +112,8 @@ export class MiniMaxImageProvider implements ImageProvider {
       process.env["MINIMAX_API_HOST"] ??
       "https://api.minimax.io";
     this.defaultModel = opts.defaultModel ?? defaultModel("image", "minimax");
+    if (this.defaultModel !== "image-01")
+      throw new Error("Only MiniMax image-01 is enabled for image generation");
     this.retrySleeps = opts.retrySleeps ?? [1000, 2000, 4000];
     this.rateLimitSleeps = opts.rateLimitSleeps ?? [20000, 20000, 20000];
     this.requestTimeoutMs = opts.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;

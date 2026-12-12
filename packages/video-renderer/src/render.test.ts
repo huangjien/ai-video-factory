@@ -691,8 +691,11 @@ describe("resolveImageSources — a placed clip promotes the scene to VideoBackg
 });
 
 describe("M1 — a placed PD clip renders as the scene background", () => {
-  it("binds assets/video/scene_1.mp4 through OffthreadVideo and paints it", async () => {
+  it("binds assets/video/scene_1.mp4 through OffthreadVideo and paints it", async ({
+    onTestFinished,
+  }) => {
     const root = mkdtempSync(path.join(tmpdir(), "vf-m1-"));
+    onTestFinished(() => rmSync(root, { recursive: true, force: true }));
     mkdirSync(path.join(root, "assets", "video"), { recursive: true });
     // Loud flat-blue 3 s clip — if the video layer is not actually
     // composited, the frame stays theme-coloured (dark, low blue).
@@ -754,7 +757,19 @@ describe("M1 — a placed PD clip renders as the scene background", () => {
     };
 
     const outDir = mkdtempSync(path.join(tmpdir(), "vf-m1-out-"));
+    onTestFinished(() => rmSync(outDir, { recursive: true, force: true }));
+    const renderTmp = path.join(root, "tmp");
+    mkdirSync(renderTmp);
+    vi.stubEnv("TMPDIR", renderTmp);
+    onTestFinished(() => {
+      vi.unstubAllEnvs();
+    });
     const [r, g, b] = await meanChannels(path.join(outDir, "clip.mp4"));
+    expect(
+      readdirSync(renderTmp).filter((name) =>
+        /^(video-render-|remotion-webpack-bundle-)/.test(name),
+      ),
+    ).toEqual([]);
     // Blue-dominant frame: the clip's pixels, not the theme's.
     expect(b).toBeGreaterThan(120);
     expect(b).toBeGreaterThan(r + 40);

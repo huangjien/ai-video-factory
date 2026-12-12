@@ -436,6 +436,7 @@ export async function renderPlanToVideo(
       await writeFile(entry, staticEntry(), "utf8");
       serveUrl = await bundle({
         entryPoint: entry,
+        outDir: path.join(workDir, "bundle"),
         // Remotion's default public dir resolves from the process cwd —
         // meaningless in a render pipeline. Point it at the workDir copy
         // resolveVideoSources made; the bundler copies it into the bundle

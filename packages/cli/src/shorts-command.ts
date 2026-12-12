@@ -10,7 +10,7 @@ import { recordProgress } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { safeGitHead, formatRunId } from "@video/workflow";
-import { readSceneTimings } from "@video/media";
+import { probeVideoMetaOrNull, readSceneTimings } from "@video/media";
 import { verticalFilter } from "@video/douyin";
 import { defaultModel, mediaRouting, providerChain } from "@video/llm";
 import { uploadVideo } from "@video/youtube";
@@ -148,11 +148,11 @@ async function shortsFfmpeg(
   out: string,
   start: number,
   duration: number,
+  vertical: boolean,
 ): Promise<void> {
   // Keep the full frame when a landscape master is passed: use the same
   // blurred inset treatment as Douyin packaging. Native vertical masters
   // keep their composition and only get scaled.
-  const vertical = await isVerticalVideo(src);
   // A trimmed cut fades its last second out (video + audio) so the
   // out-point reads as an ending, not a hard chop.
   const fadeStart = Math.max(0, start + duration - 1);
@@ -190,31 +190,6 @@ async function shortsFfmpeg(
     "+faststart",
     out,
   ]);
-}
-
-/** Probe the source frame: true when it is already portrait. */
-async function isVerticalVideo(file: string): Promise<boolean> {
-  try {
-    const { stdout } = await execFileAsync("ffprobe", [
-      "-v",
-      "error",
-      "-select_streams",
-      "v:0",
-      "-show_entries",
-      "stream=width,height",
-      "-of",
-      "csv=p=0",
-      file,
-    ]);
-    const [w, h] = stdout
-      .trim()
-      .split(",")
-      .map((v) => parseInt(v, 10));
-    if (w === undefined || h === undefined) return false;
-    return h > w;
-  } catch {
-    return false;
-  }
 }
 
 /** Probe the container duration in seconds (0 when unreadable). */
@@ -390,9 +365,15 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     // Window: full story by default (hook → payoff). An explicit
     // --duration cuts a scene-aligned teaser; an explicit --start wins
     // verbatim for manual surgical cuts.
-    const masterDur = await probeDurationSec(src);
     const explicitStart = opts.startSec ?? -1;
-    const timings = await readSceneTimings(projectRoot).catch(() => []);
+    const [source, timings] = await Promise.all([
+      probeVideoMetaOrNull(src),
+      opts.durationSec === undefined || explicitStart >= 0
+        ? []
+        : readSceneTimings(projectRoot).catch(() => []),
+    ]);
+    const masterDur = source?.durationSec ?? 0;
+    const vertical = source !== null && source.height > source.width;
     const window = selectShortsWindow(timings, masterDur, opts.durationSec);
     const start = explicitStart >= 0 ? explicitStart : window.start;
     const duration =
@@ -401,7 +382,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     // hook/outro already carry the polish, and re-encoding 3 minutes buys
     // nothing. Anything else (landscape master, teaser, manual window)
     // goes through the re-encode cut.
-    if (window.full && explicitStart < 0 && (await isVerticalVideo(src))) {
+    if (window.full && explicitStart < 0 && vertical) {
       try {
         await execFileAsync("ffmpeg", [
           "-y",
@@ -419,7 +400,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
       }
     } else {
       try {
-        await shortsFfmpeg(src, shortsPath, start, duration);
+        await shortsFfmpeg(src, shortsPath, start, duration, vertical);
       } catch (err) {
         console.error(`ffmpeg failed: ${(err as Error).message}`);
         return 1;

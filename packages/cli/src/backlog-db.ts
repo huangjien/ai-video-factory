@@ -43,6 +43,8 @@ export const BACKLOG_DB_SCHEMA_VERSION = 2;
 
 /** The store schema the exported YAML keeps — the export must stay
  *  readable by every tool that reads `backlog.yaml` today. */
+export const MIRROR_DIGEST_KEY = "backlog_yaml_sha256";
+
 export const EXPORTED_STORE_SCHEMA = "backlog/1";
 
 export class BacklogDbError extends Error {
@@ -301,6 +303,7 @@ function entryPayload(entry: BacklogEntry): string {
 export function upsertIdeas(
   db: DatabaseSync,
   entries: BacklogEntry[],
+  yamlDigest?: string,
 ): { written: number; unchanged: number } {
   const select = db.prepare("SELECT payload, ordinal FROM ideas WHERE id = ?");
   const write = db.prepare(`
@@ -343,7 +346,7 @@ export function upsertIdeas(
   let written = 0;
   let unchanged = 0;
   const keep = new Set(entries.map((entry) => entry.id));
-  db.exec("BEGIN");
+  db.exec("BEGIN IMMEDIATE");
   try {
     for (const [ordinal, entry] of entries.entries()) {
       const payload = entryPayload(entry);
@@ -408,13 +411,22 @@ export function upsertIdeas(
     }
     // The list is the store: entries that left it are gone, receipts and
     // all.
+    let pruned = false;
     for (const row of db.prepare("SELECT id FROM ideas").all()) {
       const id = String(row["id"]);
       if (keep.has(id)) continue;
       prune.run(id);
+      pruned = true;
       clearEvents.run(id);
       clearReceipts.run(id);
       clearLinks.run(id);
+    }
+    if (yamlDigest !== undefined) {
+      if (readMeta(db, MIRROR_DIGEST_KEY) !== yamlDigest) {
+        writeMeta(db, MIRROR_DIGEST_KEY, yamlDigest);
+      }
+    } else if (written > 0 || pruned) {
+      db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
     }
     db.exec("COMMIT");
   } catch (err) {
@@ -618,6 +630,8 @@ export function importRunRecords(
       tokens_output = excluded.tokens_output,
       estimated_cost_usd = excluded.estimated_cost_usd,
       payload = excluded.payload
+    WHERE run_steps.project IS NOT excluded.project
+       OR run_steps.payload IS NOT excluded.payload
   `);
   db.exec("BEGIN");
   try {

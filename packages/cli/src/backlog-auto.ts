@@ -469,11 +469,14 @@ export async function pickTopOpenId(
 export function publishLink(
   repoRoot: string,
   slug: string,
-  kind: PublishStepKind,
+  kind: PublishStepKind | "bili-en",
+  editionRoot?: string,
 ): string | null {
-  const root = kind.endsWith("-en")
-    ? path.join(repoRoot, "projects", slug, "l10n", "en-US")
-    : path.join(repoRoot, "projects", slug);
+  const root =
+    editionRoot ??
+    (kind.endsWith("-en")
+      ? path.join(repoRoot, "projects", slug, "l10n", "en-US")
+      : path.join(repoRoot, "projects", slug));
   try {
     if (kind === "wechat-zh") {
       const receipt = JSON.parse(
@@ -516,13 +519,7 @@ export function publishLink(
 }
 
 export type PublishStepKind =
-  | "bili-zh"
-  | "yt-zh"
-  | "yt-en"
-  | "bili-en"
-  | "douyin-zh"
-  | "douyin-en"
-  | "wechat-zh";
+  "bili-zh" | "yt-zh" | "yt-en" | "douyin-zh" | "douyin-en" | "wechat-zh";
 
 export interface PublishStep {
   kind: PublishStepKind;
@@ -667,31 +664,13 @@ async function defaultPublish(step: PublishStep): Promise<number> {
       model: publishModel(),
     });
   }
-  if (step.kind === "bili-zh") {
-    const pkg = await runBilibili({
-      project: step.slug,
-      cwd: step.repoRoot,
-      model: publishModel(),
-    });
-    if (pkg !== 0) return pkg;
-    const up = await spawnUpload([step.slug], step.repoRoot);
-    return up.code;
-  }
-  // bili-en: the English edition gets its own bilibili/package.yaml from
-  // the same packager as the zh lane — the prompt writes title, description
-  // and tags in the article's language, and BilibiliPackageSchema caps the
-  // tags at 10 × 20 chars (Bilibili rejects a longer tag with 21005; the
-  // research anchors this lane used to pass are 23–40-char citations).
-  // The uploader takes the l10n workdir as a project root and writes
-  // bvid.txt there, where stats' published tier reads it.
-  const enProject = path.join(step.slug, "l10n", "en-US");
   const pkg = await runBilibili({
-    project: enProject,
+    project: step.slug,
     cwd: step.repoRoot,
     model: publishModel(),
   });
   if (pkg !== 0) return pkg;
-  const up = await spawnUpload([enProject], step.repoRoot);
+  const up = await spawnUpload([step.slug], step.repoRoot);
   return up.code;
 }
 
@@ -932,16 +911,20 @@ export async function runBacklogAuto(
   /** Closes a stage with its wall time. The timer covers the stretch
    *  since the previous stage closed, so the run record's stage trace
    *  is also a timing breakdown of the night. */
-  const record = (stage: string, code: number): void => {
+  const record = (stage: string, code: number, elapsedMs?: number): void => {
     const now = Date.now();
-    stages.push({ stage, code, ms: now - stageStartedAt });
+    stages.push({ stage, code, ms: elapsedMs ?? now - stageStartedAt });
     stageStartedAt = now;
   };
   const stageTrace = (): string[] =>
     stages.map((s) => `${s.stage} ${stageTook(s.ms)}`);
   const publishFailures: string[] = [];
-  const fail = async (stage: string, code: number): Promise<number> => {
-    record(stage, code);
+  const fail = async (
+    stage: string,
+    code: number,
+    elapsedMs?: number,
+  ): Promise<number> => {
+    record(stage, code, elapsedMs);
     console.error(
       `✗ stage ${stage} failed (exit ${code}) — entry left in drafting; resume or \`video backlog reset ${entry.id}\``,
     );
@@ -1040,13 +1023,14 @@ export async function runBacklogAuto(
 
   const anchors = entry.anchors ?? [];
   const publishOne = async (kind: PublishStepKind): Promise<void> => {
+    const started = Date.now();
     const code = await (opts.runPublish ?? defaultPublish)({
       kind,
       slug,
       repoRoot,
       anchors,
     });
-    record(`publish-${kind}`, code);
+    record(`publish-${kind}`, code, Date.now() - started);
     if (code !== 0) {
       publishFailures.push(`publish-${kind}`);
       console.error(
@@ -1060,8 +1044,8 @@ export async function runBacklogAuto(
       // kept on the entry.
       const stages: string[] = [];
       const link = publishLink(repoRoot, slug, kind);
-      if (kind === "bili-zh" || kind === "bili-en") {
-        stages.push(kind === "bili-zh" ? "publish-zh" : "publish-en");
+      if (kind === "bili-zh") {
+        stages.push("publish-zh");
       } else if (kind === "wechat-zh" && code === 0 && link !== null) {
         stages.push("publish-wechat-zh");
       }
@@ -1080,15 +1064,26 @@ export async function runBacklogAuto(
       if (changed) syncBacklogQuietly(repoRoot);
     }
   };
-  await publishOne("wechat-zh");
-
-  const translateCode = await runTranslate({
-    project: slug,
-    lang: "en-US",
-    cwd: repoRoot,
-  });
-  if (translateCode !== 0) return fail("translate-en", translateCode);
-  record("translate-en", 0);
+  // These steps read the same finished Chinese project and write to
+  // separate directories. Join both before moving to the English render.
+  const [wechat, translation] = await Promise.allSettled([
+    publishOne("wechat-zh"),
+    (async () => {
+      const started = Date.now();
+      const code = await runTranslate({
+        project: slug,
+        lang: "en-US",
+        cwd: repoRoot,
+      });
+      return { code, elapsedMs: Date.now() - started };
+    })(),
+  ]);
+  if (wechat.status === "rejected") throw wechat.reason;
+  if (translation.status === "rejected") throw translation.reason;
+  const { code: translateCode, elapsedMs: translateMs } = translation.value;
+  if (translateCode !== 0)
+    return fail("translate-en", translateCode, translateMs);
+  record("translate-en", 0, translateMs);
 
   const enRoot = l10nRootOrThrow(zhRoot, "en-US");
   const approveEn = await approveCheckpoint(enRoot, { stage: "storyboard" });
@@ -1104,15 +1099,12 @@ export async function runBacklogAuto(
   if (makeEnCode !== 0) return fail("make-en", makeEnCode);
   record("make-en", 0);
 
-  // Publishing (owner mandate 2026-11-19: upload without waiting): zh
-  // bilibili (public) + zh YouTube (private) + en YouTube (private) +
-  // en bilibili standalone (public). A publish failure is NON-fatal —
-  // the MP4s exist; the upload can be retried by hand.
+  // Bilibili auto-publishes the Chinese edition. The English edition
+  // remains available for manual submission. Upload failures are non-fatal.
   for (const kind of [
     "bili-zh",
     "yt-zh",
     "yt-en",
-    "bili-en",
     "douyin-zh",
     "douyin-en",
   ] as const) {
@@ -1120,7 +1112,7 @@ export async function runBacklogAuto(
   }
   if (publishFailures.length === 0) {
     console.log(
-      "✓ published: bilibili zh+en (public), YouTube zh+en (private), Douyin zh+en, 微信视频号 zh (public)",
+      "✓ published: bilibili zh (public), YouTube zh+en (private), Douyin zh+en, 微信视频号 zh (public)",
     );
   }
   console.log(
@@ -1245,7 +1237,7 @@ export async function runBacklogAuto(
   console.log(`✓ auto complete — ${slug}`);
   console.log(`  zh: projects/${slug}/output/final-mixed.mp4`);
   console.log(`  en: projects/${slug}/l10n/en-US/output/final-mixed.mp4`);
-  console.log(`  upload stays manual (bilibili + zhihu convention)`);
+  console.log(`  manual uploads: Bilibili en (optional), Zhihu`);
   return 0;
 }
 

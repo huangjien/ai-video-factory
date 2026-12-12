@@ -1,4 +1,6 @@
 import { execFile } from "node:child_process";
+import { open } from "node:fs/promises";
+import path from "node:path";
 import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
@@ -64,7 +66,68 @@ export async function probeVideoMetaOrNull(
   }
 }
 
+// The pipeline writes 16-bit PCM RIFF WAVs. Read just their headers
+// rather than starting ffprobe once per scene. Other layouts and codecs
+// keep the general probe path.
+async function pcmWavDuration(file: string): Promise<number | undefined> {
+  const handle = await open(file, "r");
+  try {
+    const header = Buffer.alloc(4096);
+    const { bytesRead } = await handle.read(header, 0, header.length, 0);
+    if (
+      bytesRead < 44 ||
+      header.toString("ascii", 0, 4) !== "RIFF" ||
+      header.toString("ascii", 8, 12) !== "WAVE" ||
+      header.toString("ascii", 12, 16) !== "fmt " ||
+      header.readUInt32LE(16) !== 16 ||
+      header.readUInt16LE(20) !== 1 ||
+      header.readUInt16LE(34) !== 16
+    ) {
+      return undefined;
+    }
+    const channels = header.readUInt16LE(22);
+    const sampleRate = header.readUInt32LE(24);
+    const byteRate = header.readUInt32LE(28);
+    const frameBytes = header.readUInt16LE(32);
+    if (
+      !channels ||
+      !sampleRate ||
+      frameBytes !== 2 * channels ||
+      byteRate !== sampleRate * frameBytes
+    ) {
+      return undefined;
+    }
+
+    for (let offset = 36; offset + 8 <= bytesRead;) {
+      const kind = header.toString("ascii", offset, offset + 4);
+      const size = header.readUInt32LE(offset + 4);
+      const end = offset + 8 + size + (size % 2);
+      if (kind === "data") {
+        const { size: fileSize } = await handle.stat();
+        if (
+          size > 0 &&
+          size % frameBytes === 0 &&
+          end === fileSize &&
+          header.readUInt32LE(4) + 8 === fileSize
+        ) {
+          return Math.round((size / byteRate) * 1_000_000) / 1_000_000;
+        }
+        return undefined;
+      }
+      if (kind !== "LIST" && kind !== "JUNK") return undefined;
+      offset = end;
+    }
+    return undefined;
+  } finally {
+    await handle.close();
+  }
+}
+
 export async function probeAudioDuration(file: string): Promise<number> {
+  if (path.extname(file).toLowerCase() === ".wav") {
+    const duration = await pcmWavDuration(file).catch(() => undefined);
+    if (duration !== undefined) return duration;
+  }
   const { stdout } = await execFileAsync("ffprobe", [
     "-v",
     "error",

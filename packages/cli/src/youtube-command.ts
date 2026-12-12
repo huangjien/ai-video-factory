@@ -328,7 +328,7 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
     syncedDurations =
       readSyncedDurations(rendered, sceneCount) ??
       parsedArticle.scenes.map((sc) => sc.duration);
-    articleInput = synthFromArticle(articleMd, syncedDurations);
+    articleInput = synthFromArticle(articleMd, parsedArticle, syncedDurations);
   } else {
     const sbPath = path.join(projectRoot, "storyboard", "storyboard.yaml");
     const scriptPath = path.join(projectRoot, "script", "script.zh-CN.md");
@@ -620,9 +620,9 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
  * actually used — not from the article's declared ones. */
 function synthFromArticle(
   articleMd: string,
+  article: ReturnType<typeof parseArticleWithRecovery>["article"],
   syncedDurations?: number[] | undefined,
 ): YouTubeInput {
-  const { article } = parseArticleWithRecovery(articleMd);
   const storyboard = synthStoryboardYaml(article.scenes, syncedDurations);
   // The script header anchors the packager's output language too — the
   // translated slug ("AI时代App会消失吗") dragged an en-US title into

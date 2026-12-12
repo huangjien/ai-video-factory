@@ -233,11 +233,13 @@ async function entryProgress(
   if (!dirMissing) {
     for (const kind of [
       "bili-zh",
+      "bili-en",
       "yt-zh",
       "douyin-zh",
       "wechat-zh",
     ] as const) {
-      const url = publishLink(repoRoot, slug, kind);
+      const editionRoot = kind === "bili-en" ? roots.en : roots.zh;
+      const url = publishLink(repoRoot, slug, kind, editionRoot);
       if (url !== null) merged[kind] = url;
     }
   }
@@ -312,7 +314,8 @@ async function entryProgress(
     {
       label: "publish-en",
       done: publishedEn,
-      ...(await stamp(roots["en"]!, ["bilibili", "douyin"])),
+      mark: "手动可选",
+      ...(await stamp(roots["en"]!, ["bilibili"])),
     },
     {
       label: "vertical-zh",
@@ -367,10 +370,6 @@ async function entryProgress(
     next = `video youtube ${slug} --upload --privacy private`;
   } else if (!(await publishedToYoutube("en"))) {
     next = `video youtube ${slug}/l10n/${targetLang} --upload --privacy private`;
-  } else if (!publishedEn) {
-    next = features.en
-      ? "upload the English edition to Bilibili"
-      : "upload the English edition by hand (bilibili --standalone, then YouTube --upload)";
   } else if (!verticalMaster("zh")) {
     next = `video vertical ${slug}`;
   } else if (!verticalMaster("en")) {

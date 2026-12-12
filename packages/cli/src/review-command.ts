@@ -137,11 +137,13 @@ export async function collectReviewArtifacts(
     .find((p) => existsSync(p));
   let script: string;
   let scriptFile: string;
+  let articleText: string | undefined;
   if (scriptPath !== undefined) {
     script = await readFile(scriptPath, "utf8");
     scriptFile = path.relative(projectRoot, scriptPath);
   } else if (existsSync(articlePath)) {
-    script = `${ARTICLE_AS_SCRIPT_NOTE}\n\n${await readFile(articlePath, "utf8")}`;
+    articleText = await readFile(articlePath, "utf8");
+    script = `${ARTICLE_AS_SCRIPT_NOTE}\n\n${articleText}`;
     scriptFile = "article.md";
   } else {
     script = "(no script artifact for this project)";
@@ -167,7 +169,7 @@ export async function collectReviewArtifacts(
   if (existsSync(articlePath)) {
     try {
       const { article } = parseArticleWithRecovery(
-        await readFile(articlePath, "utf8"),
+        articleText ?? (await readFile(articlePath, "utf8")),
       );
       const sync = await deriveStoryboardSync(projectRoot, article);
       if (sync.stale) {

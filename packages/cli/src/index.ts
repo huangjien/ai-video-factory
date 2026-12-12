@@ -7,31 +7,6 @@ import { installStreamGuard } from "./stream-guard.js";
 installStreamGuard();
 
 import { Command } from "commander";
-import { registerNew } from "./new-command.js";
-import { registerDraft } from "./draft-command.js";
-import { registerMake } from "./make-command.js";
-import { registerReview } from "./review-command.js";
-import { registerYouTube } from "./youtube-command.js";
-import { registerBilibili } from "./bilibili-command.js";
-import { registerDouyin } from "./douyin-command.js";
-import { registerWechat } from "./wechat-command.js";
-import { registerThumbnail } from "./thumbnail-command.js";
-import { registerShorts } from "./shorts-command.js";
-import { registerValidate } from "./validate-command.js";
-import { registerStatus } from "./status-command.js";
-import { registerCharacter } from "./character-command.js";
-import { registerWorkflow } from "./workflow-commands.js";
-import { registerVisuals } from "./visuals-command.js";
-import { registerPreview } from "./render-command.js";
-import { registerQa } from "./qa-command.js";
-import { registerFinal } from "./render-command.js";
-import { registerBacklog } from "./backlog-command.js";
-import { registerDb } from "./db-command.js";
-import { registerPrices } from "./prices-command.js";
-import { registerAnalytics } from "./channel-analytics.js";
-import { registerVertical } from "./vertical-command.js";
-import { registerPrompts } from "./prompts-command.js";
-import { registerTranslate } from "./translate-command.js";
 import { buildBanner } from "./minimal-api.js";
 import { VERSION } from "./version.js";
 
@@ -49,36 +24,121 @@ program
 const shortVersion = VERSION.split(".").slice(0, 2).join(".");
 program.addHelpText("before", buildBanner(shortVersion));
 
-// Registration order is the --help verb order. Each verb's flags and
-// action live next to its runner in *-command.ts.
-for (const register of [
-  registerNew,
-  registerDraft,
-  registerMake,
-  registerReview,
-  registerYouTube,
-  registerBilibili,
-  registerDouyin,
-  registerWechat,
-  registerThumbnail,
-  registerShorts,
-  registerValidate,
-  registerStatus,
-  registerCharacter,
-  registerWorkflow,
-  registerVisuals,
-  registerPreview,
-  registerQa,
-  registerFinal,
-  registerBacklog,
-  registerDb,
-  registerPrices,
-  registerAnalytics,
-  registerVertical,
-  registerPrompts,
-  registerTranslate,
-]) {
-  register(program);
+// Keep root help in this order. A known command only needs its own
+// registration. Other invocations use the full tree for help and suggestions.
+const registrations = [
+  {
+    names: ["new"],
+    load: () => import("./new-command.js").then((m) => m.registerNew),
+  },
+  {
+    names: ["draft"],
+    load: () => import("./draft-command.js").then((m) => m.registerDraft),
+  },
+  {
+    names: ["make-footage", "make"],
+    load: () => import("./make-command.js").then((m) => m.registerMake),
+  },
+  {
+    names: ["review"],
+    load: () => import("./review-command.js").then((m) => m.registerReview),
+  },
+  {
+    names: ["youtube"],
+    load: () => import("./youtube-command.js").then((m) => m.registerYouTube),
+  },
+  {
+    names: ["bilibili"],
+    load: () => import("./bilibili-command.js").then((m) => m.registerBilibili),
+  },
+  {
+    names: ["douyin"],
+    load: () => import("./douyin-command.js").then((m) => m.registerDouyin),
+  },
+  {
+    names: ["wechat"],
+    load: () => import("./wechat-command.js").then((m) => m.registerWechat),
+  },
+  {
+    names: ["thumbnail"],
+    load: () =>
+      import("./thumbnail-command.js").then((m) => m.registerThumbnail),
+  },
+  {
+    names: ["shorts"],
+    load: () => import("./shorts-command.js").then((m) => m.registerShorts),
+  },
+  {
+    names: ["validate"],
+    load: () => import("./validate-command.js").then((m) => m.registerValidate),
+  },
+  {
+    names: ["status"],
+    load: () => import("./status-command.js").then((m) => m.registerStatus),
+  },
+  {
+    names: ["character"],
+    load: () =>
+      import("./character-command.js").then((m) => m.registerCharacter),
+  },
+  {
+    names: ["approve", "reject", "rollback", "resume", "reset"],
+    load: () =>
+      import("./workflow-commands.js").then((m) => m.registerWorkflow),
+  },
+  {
+    names: ["visuals"],
+    load: () => import("./visuals-command.js").then((m) => m.registerVisuals),
+  },
+  {
+    names: ["preview"],
+    load: () => import("./render-command.js").then((m) => m.registerPreview),
+  },
+  {
+    names: ["qa"],
+    load: () => import("./qa-command.js").then((m) => m.registerQa),
+  },
+  {
+    names: ["final"],
+    load: () => import("./render-command.js").then((m) => m.registerFinal),
+  },
+  {
+    names: ["backlog"],
+    load: () => import("./backlog-command.js").then((m) => m.registerBacklog),
+  },
+  {
+    names: ["db"],
+    load: () => import("./db-command.js").then((m) => m.registerDb),
+  },
+  {
+    names: ["prices"],
+    load: () => import("./prices-command.js").then((m) => m.registerPrices),
+  },
+  {
+    names: ["analytics"],
+    load: () =>
+      import("./channel-analytics.js").then((m) => m.registerAnalytics),
+  },
+  {
+    names: ["vertical"],
+    load: () => import("./vertical-command.js").then((m) => m.registerVertical),
+  },
+  {
+    names: ["prompts"],
+    load: () => import("./prompts-command.js").then((m) => m.registerPrompts),
+  },
+  {
+    names: ["translate"],
+    load: () =>
+      import("./translate-command.js").then((m) => m.registerTranslate),
+  },
+];
+const firstArg = process.argv[2] ?? "";
+if (firstArg !== "--version" && firstArg !== "-V") {
+  const selected = registrations.find(({ names }) => names.includes(firstArg));
+  const needed = selected ? [selected] : registrations;
+  const registerCommands = await Promise.all(needed.map(({ load }) => load()));
+  for (const register of registerCommands) register(program);
 }
 
 // When invoked with no args, print the banner + verb list (Commander

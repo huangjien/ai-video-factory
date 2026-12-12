@@ -3,12 +3,12 @@ import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import {
   backlogDbPath,
+  MIRROR_DIGEST_KEY,
   ideasCarryOrder,
   openBacklogDb,
   readIdeas,
   readMeta,
   upsertIdeas,
-  writeMeta,
 } from "./backlog-db.js";
 import path from "node:path";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
@@ -178,8 +178,7 @@ export function loadBacklogStore(repoRoot: string): BacklogStore {
   const file = backlogPath(repoRoot);
   if (!existsSync(file)) return { schema: BACKLOG_SCHEMA, ideas: [] };
   const text = readFileSync(file, "utf8");
-  const store = parseBacklogFile(file, text);
-  return readThroughMirror(repoRoot, store, text);
+  return readThroughMirror(repoRoot, file, text);
 }
 
 /** The file as the store — parsed and validated, with no mirror in the
@@ -233,10 +232,6 @@ function parseBacklogFile(file: string, text: string): BacklogStore {
   return { schema: BACKLOG_SCHEMA, ideas };
 }
 
-/** The key the database stores the file digest under — "the mirror is
- *  this exact file". */
-const MIRROR_DIGEST_KEY = "backlog_yaml_sha256";
-
 function fileDigest(text: string): string {
   return createHash("sha256").update(text).digest("hex");
 }
@@ -261,25 +256,37 @@ function openMirror(repoRoot: string): DatabaseSync | undefined {
  *  it has, the file wins and the database catches up. */
 function readThroughMirror(
   repoRoot: string,
-  store: BacklogStore,
+  file: string,
   text: string,
 ): BacklogStore {
   const db = openMirror(repoRoot);
-  if (db === undefined) return store;
+  if (db === undefined) return parseBacklogFile(file, text);
   try {
     const digest = fileDigest(text);
-    if (readMeta(db, MIRROR_DIGEST_KEY) === digest && ideasCarryOrder(db)) {
-      return { schema: BACKLOG_SCHEMA, ideas: readIdeas(db) };
+    try {
+      // Only a previously validated snapshot can have this digest.
+      db.exec("BEGIN");
+      try {
+        if (readMeta(db, MIRROR_DIGEST_KEY) === digest && ideasCarryOrder(db)) {
+          return { schema: BACKLOG_SCHEMA, ideas: readIdeas(db) };
+        }
+      } finally {
+        db.exec("COMMIT");
+      }
+    } catch (err) {
+      console.error(
+        `! backlog database mirror could not be read: ${(err as Error).message}`,
+      );
+      return parseBacklogFile(file, text);
     }
-    upsertIdeas(db, store.ideas);
-    writeMeta(db, MIRROR_DIGEST_KEY, digest);
-    return store;
-  } catch (err) {
-    // The file is still the source here: a mirror that cannot be
-    // updated is reported, not allowed to break the read.
-    console.error(
-      `! backlog database mirror not updated: ${(err as Error).message}`,
-    );
+    const store = parseBacklogFile(file, text);
+    try {
+      upsertIdeas(db, store.ideas, digest);
+    } catch (err) {
+      console.error(
+        `! backlog database mirror not updated: ${(err as Error).message}`,
+      );
+    }
     return store;
   } finally {
     db.close();
@@ -375,20 +382,15 @@ export function loadBacklogForJudging(repoRoot: string): BacklogStore {
 export function saveBacklogStore(repoRoot: string, store: BacklogStore): void {
   const text = yamlStringify(store) + "\n";
   writeFileSync(backlogPath(repoRoot), text, "utf8");
-  writeThroughMirror(repoRoot, store, text);
+  writeThroughMirror(repoRoot, store);
 }
 
 /** Put the store into the mirror. */
-function writeThroughMirror(
-  repoRoot: string,
-  store: BacklogStore,
-  text: string,
-): void {
+function writeThroughMirror(repoRoot: string, store: BacklogStore): void {
   const db = openMirror(repoRoot);
   if (db === undefined) return;
   try {
     upsertIdeas(db, store.ideas);
-    writeMeta(db, MIRROR_DIGEST_KEY, fileDigest(text));
   } catch (err) {
     console.error(
       `! backlog database mirror not updated: ${(err as Error).message}`,

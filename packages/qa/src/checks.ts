@@ -310,33 +310,43 @@ export async function checkStaleSceneRenders(
   return { findings, checks: { checked, stale, ok: stale.length === 0 } };
 }
 
+export async function detectSceneCuts(videoPath: string): Promise<number[]> {
+  const res = await execFileAsync("ffmpeg", [
+    "-nostats",
+    "-i",
+    videoPath,
+    "-vf",
+    // 0.02, not the camera-footage 0.4: illustration-to-illustration cuts
+    // share most pixels between consecutive scenes and score ~0.01-0.02
+    // (measured on carlo-pizza 2026-10-24 — 0.4 detected 0/45 hard cuts,
+    // 0.02 detected 24 at pts exactly on expected starts).
+    "select='gte(scene,0.02)',showinfo",
+    "-an",
+    "-sn",
+    "-dn",
+    "-f",
+    "null",
+    "-",
+  ]);
+  return [...res.stderr.matchAll(/pts_time:([\d.]+)/g)].map(
+    (m) => Math.round(Number.parseFloat(m[1]!) * 100) / 100,
+  );
+}
+
 export async function checkSceneBoundaries(
   plan: RenderPlan,
   videoPath: string,
+  detectedCuts?: number[] | Error,
 ): Promise<{ checks: BoundaryChecks; findings: QaFixableFinding[] }> {
   const fps = plan.project.fps;
   const expectedStartsSec = plan.scenes
     .slice(1) // scene 0 always starts at 0 — not a "cut"
     .map((s) => Math.round((s.startFrame / fps) * 100) / 100);
 
-  let detected: number[] = [];
+  let detected: number[];
   try {
-    const res = await execFileAsync("ffmpeg", [
-      "-i",
-      videoPath,
-      "-vf",
-      // 0.02, not the camera-footage 0.4: illustration-to-illustration cuts
-      // share most pixels between consecutive scenes and score ~0.01-0.02
-      // (measured on carlo-pizza 2026-10-24 — 0.4 detected 0/45 hard cuts,
-      // 0.02 detected 24 at pts exactly on expected starts).
-      "select='gte(scene,0.02)',showinfo",
-      "-f",
-      "null",
-      "-",
-    ]);
-    detected = [...res.stderr.matchAll(/pts_time:([\d.]+)/g)].map(
-      (m) => Math.round(Number.parseFloat(m[1]!) * 100) / 100,
-    );
+    if (detectedCuts instanceof Error) throw detectedCuts;
+    detected = detectedCuts ?? (await detectSceneCuts(videoPath));
   } catch (err) {
     return {
       checks: {

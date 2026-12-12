@@ -1,6 +1,14 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rename,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import type { RenderPlan } from "@video/vdsl";
@@ -9,6 +17,7 @@ import {
   checkSceneAudioSync,
   checkSceneBoundaries,
   checkStaleSceneRenders,
+  detectSceneCuts,
 } from "./checks.js";
 export {
   SEVERITY_AGREEMENT_TOLERANCE,
@@ -94,22 +103,19 @@ export async function detectBlackFrames(
   opts: { minDurationSec?: number } = {},
 ): Promise<BlackSegment[]> {
   const d = opts.minDurationSec ?? 0.5;
-  let stderr = "";
-  try {
-    const res = await execFileAsync("ffmpeg", [
-      "-i",
-      file,
-      "-vf",
-      `blackdetect=d=${d}:pix_th=0.05`,
-      "-f",
-      "null",
-      "-",
-    ]);
-    stderr = res.stderr;
-  } catch (err) {
-    stderr = (err as { stderr?: string }).stderr ?? "";
-    if (!stderr) throw err;
-  }
+  const { stderr } = await execFileAsync("ffmpeg", [
+    "-nostats",
+    "-i",
+    file,
+    "-vf",
+    `blackdetect=d=${d}:pix_th=0.05`,
+    "-an",
+    "-sn",
+    "-dn",
+    "-f",
+    "null",
+    "-",
+  ]);
   const segments: BlackSegment[] = [];
   for (const m of stderr.matchAll(
     /black_start:([\d.]+)\s+black_end:([\d.]+)\s+black_duration:([\d.]+)/g,
@@ -132,6 +138,15 @@ export async function makeContactSheet(
   opts: { frames?: number; thumbWidth?: number; caption?: string } = {},
 ): Promise<void> {
   const info = await probeVideo(file);
+  await writeContactSheet(file, outPath, info, opts);
+}
+
+async function writeContactSheet(
+  file: string,
+  outPath: string,
+  info: VideoStreamInfo,
+  opts: { frames?: number; thumbWidth?: number; caption?: string } = {},
+): Promise<void> {
   const frames = Math.min(
     opts.frames ?? 12,
     Math.max(1, Math.floor(info.duration)),
@@ -222,6 +237,19 @@ export interface RenderReport {
   };
 }
 
+interface VideoAnalysis {
+  info: VideoStreamInfo;
+  blackFrames: BlackSegment[];
+  detectedCuts: number[] | Error;
+}
+
+interface QaCache extends VideoAnalysis {
+  detectedCuts: number[];
+  version: number;
+  videoKey: string;
+  sheetKey: string;
+}
+
 export interface RenderReportOptions {
   /** Duration tolerance in seconds (frame rounding at 30fps ≈ 0.03s/scene). */
   durationToleranceSec?: number;
@@ -236,10 +264,19 @@ export async function buildRenderReport(
   videoPath: string,
   opts: RenderReportOptions = {},
 ): Promise<RenderReport> {
+  return reportForVideo(plan, videoPath, opts);
+}
+
+async function reportForVideo(
+  plan: RenderPlan,
+  videoPath: string,
+  opts: RenderReportOptions,
+  analysis?: VideoAnalysis,
+): Promise<RenderReport> {
   const tolerance = opts.durationToleranceSec ?? 0.5;
   const projectRoot = opts.projectRoot ?? path.dirname(path.dirname(videoPath));
   const findings: QaFinding[] = [];
-  const info = await probeVideo(videoPath);
+  const info = analysis?.info ?? (await probeVideo(videoPath));
 
   const expectedDuration = plan.totalFrames / plan.project.fps;
   const durationOk = Math.abs(info.duration - expectedDuration) <= tolerance;
@@ -286,7 +323,8 @@ export async function buildRenderReport(
     });
   }
 
-  const blackFrames = await detectBlackFrames(videoPath);
+  const blackFrames =
+    analysis?.blackFrames ?? (await detectBlackFrames(videoPath));
   for (const seg of blackFrames) {
     findings.push({
       level: "warn",
@@ -322,7 +360,11 @@ export async function buildRenderReport(
   findings.push(...sceneSync.findings);
   const captions = await checkCaptions(plan, projectRoot, info.duration);
   findings.push(...captions.findings);
-  const boundaries = await checkSceneBoundaries(plan, videoPath);
+  const boundaries = await checkSceneBoundaries(
+    plan,
+    videoPath,
+    analysis?.detectedCuts,
+  );
   findings.push(...boundaries.findings);
   const staleRenders = await checkStaleSceneRenders(plan, projectRoot);
   findings.push(...staleRenders.findings);
@@ -366,16 +408,108 @@ export async function writeQaArtifacts(
   videoPath: string,
 ): Promise<RenderReport> {
   const qaDir = path.join(projectRoot, "qa");
-  const report = await buildRenderReport(plan, videoPath);
+  const reportPath = path.join(qaDir, "render-report.json");
+  const sheetPath = path.join(qaDir, "contact-sheet.png");
+  const cachePath = path.join(qaDir, "media-analysis.json");
+  const videoKey = await fileKey(videoPath, true);
+  const cached = await readQaCache(cachePath, videoKey, sheetPath);
+  const options = { projectRoot };
+
+  if (cached) {
+    // Re-check the current plan, captions, audio and assets on every call.
+    const report = await reportForVideo(plan, videoPath, options, cached);
+    if (videoKey !== (await fileKey(videoPath, true))) {
+      throw new Error(`QA input changed during analysis: ${videoPath}`);
+    }
+    await writeFile(reportPath, JSON.stringify(report, null, 2), "utf8");
+    return report;
+  }
+
+  const info = await probeVideo(videoPath);
+  const blackFrames = await detectBlackFrames(videoPath);
+  // A cut-detection failure is an advisory warning. Preserve the existing
+  // report behavior and leave this scan uncached so the next run retries it.
+  const detectedCuts = await detectSceneCuts(videoPath).catch(
+    (error: Error) => error,
+  );
+  const analysis = { info, blackFrames, detectedCuts };
+  const report = await reportForVideo(plan, videoPath, options, analysis);
 
   await mkdir(qaDir, { recursive: true });
-  await writeFile(
-    path.join(qaDir, "render-report.json"),
-    JSON.stringify(report, null, 2),
-    "utf8",
-  );
-  await makeContactSheet(videoPath, path.join(qaDir, "contact-sheet.png"));
-  return report;
+  const tempDir = await mkdtemp(path.join(qaDir, ".media-analysis-"));
+  try {
+    const tempSheet = path.join(tempDir, "contact-sheet.png");
+    await writeContactSheet(videoPath, tempSheet, info);
+    const sheetKey = await fileKey(tempSheet);
+    if (videoKey !== (await fileKey(videoPath, true))) {
+      throw new Error(`QA input changed during analysis: ${videoPath}`);
+    }
+
+    await rename(tempSheet, sheetPath);
+    await writeFile(reportPath, JSON.stringify(report, null, 2), "utf8");
+    if (Array.isArray(detectedCuts)) {
+      const cache: QaCache = {
+        ...analysis,
+        detectedCuts,
+        version: 1,
+        videoKey,
+        sheetKey,
+      };
+      const tempCache = path.join(tempDir, "media-analysis.json");
+      await writeFile(tempCache, JSON.stringify(cache), "utf8");
+      await rename(tempCache, cachePath);
+    }
+    return report;
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
+  }
+}
+
+async function fileKey(
+  file: string,
+  includeChangeTime = false,
+): Promise<string> {
+  const stats = await stat(file, { bigint: true });
+  return [
+    includeChangeTime ? path.resolve(file) : "",
+    stats.dev,
+    stats.ino,
+    stats.size,
+    stats.mtimeNs,
+    includeChangeTime ? stats.ctimeNs : "",
+  ].join("|");
+}
+
+async function readQaCache(
+  cachePath: string,
+  videoKey: string,
+  sheetPath: string,
+): Promise<QaCache | undefined> {
+  try {
+    const cached = JSON.parse(await readFile(cachePath, "utf8")) as QaCache;
+    if (
+      cached.version === 1 &&
+      cached.videoKey === videoKey &&
+      cached.sheetKey === (await fileKey(sheetPath)) &&
+      [
+        cached.info?.width,
+        cached.info?.height,
+        cached.info?.fps,
+        cached.info?.duration,
+      ].every(Number.isFinite) &&
+      typeof cached.info.hasAudio === "boolean" &&
+      Array.isArray(cached.blackFrames) &&
+      cached.blackFrames.every((segment) =>
+        [segment.start, segment.end, segment.duration].every(Number.isFinite),
+      ) &&
+      Array.isArray(cached.detectedCuts) &&
+      cached.detectedCuts.every(Number.isFinite)
+    ) {
+      return cached;
+    }
+  } catch {
+    // Missing or unreadable cache: analyze the current preview normally.
+  }
 }
 
 // Re-exports from the extended-checks module (T6.1) so consumers import

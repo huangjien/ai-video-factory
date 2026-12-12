@@ -34,7 +34,8 @@ vi.mock("@video/douyin", () => ({
     (uploadDouyin as (...x: unknown[]) => unknown)(...a),
 }));
 
-import { runDouyin } from "./douyin-command.js";
+import { runDouyin, registerDouyin } from "./douyin-command.js";
+import { Command } from "commander";
 
 let consoleOutput: string[] = [];
 let consoleErrors: string[] = [];
@@ -231,3 +232,232 @@ describe("runDouyin — the upload", () => {
 function readdirFirst(dir: string): string {
   return readdirSync(dir)[0] ?? "";
 }
+
+describe("registerDouyin — CLI wiring", () => {
+  it("registers the douyin command with its options", () => {
+    const program = new Command();
+    registerDouyin(program);
+    const cmd = program.commands.find((c) => c.name() === "douyin");
+    expect(cmd).toBeDefined();
+    for (const opt of [
+      "--cwd",
+      "--model",
+      "--upload",
+      "--cut-mode",
+      "--video",
+      "--cover",
+      "--no-cut",
+    ]) {
+      expect(cmd?.options.map((o) => o.long)).toContain(opt);
+    }
+  });
+
+  it("rejects a missing project argument before any work", async () => {
+    captureConsole();
+    const program = new Command();
+    registerDouyin(program);
+    await program.parseAsync(["douyin"], { from: "user" });
+    expect(process.exitCode).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(
+      /douyin requires a project argument/,
+    );
+    expect(callDouyin).not.toHaveBeenCalled();
+    process.exitCode = undefined;
+  });
+
+  it("rejects an unknown --cut-mode before any work", async () => {
+    captureConsole();
+    const program = new Command();
+    registerDouyin(program);
+    await program.parseAsync(["douyin", "demo", "--cut-mode", "diagonal"], {
+      from: "user",
+    });
+    expect(process.exitCode).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(
+      /--cut-mode must be inset or crop \(got diagonal\)/,
+    );
+    expect(callDouyin).not.toHaveBeenCalled();
+    process.exitCode = undefined;
+  });
+});
+
+describe("runDouyin — video and cover overrides", () => {
+  it("fails when the --video file does not exist", async () => {
+    const { root } = mkFixture();
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    captureConsole();
+    const code = await runDouyin({
+      project: "demo",
+      cwd: root,
+      video: "/no/such.mp4",
+    });
+    expect(code).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(/no video at/);
+    expect(cutVertical).not.toHaveBeenCalled();
+  });
+
+  it("uses the --video and --cover files as-is, skipping the cut", async () => {
+    const { root } = mkFixture();
+    const sideVideo = path.join(root, "side-master.mp4");
+    const sideCover = path.join(root, "side-cover.jpg");
+    writeFileSync(sideVideo, "side video");
+    writeFileSync(sideCover, "side cover");
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    captureConsole();
+    const code = await runDouyin({
+      project: "demo",
+      cwd: root,
+      video: sideVideo,
+      cover: sideCover,
+    });
+    expect(code).toBe(0);
+    expect(cutVertical).not.toHaveBeenCalled();
+    // The checklist names the supplied files, resolved to absolute paths.
+    const checklistArgs = renderChecklist.mock.calls[0]?.[0] as {
+      videoPath: string;
+      coverPath: string;
+    };
+    expect(checklistArgs.videoPath).toBe(path.resolve(sideVideo));
+    expect(checklistArgs.coverPath).toBe(path.resolve(sideCover));
+    expect(consoleOutput.join("\n")).toMatch(/side-master\.mp4/);
+  });
+
+  it("--no-cut packages the landscape master without cutting", async () => {
+    const { root, proj } = mkFixture();
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    captureConsole();
+    const code = await runDouyin({
+      project: "demo",
+      cwd: root,
+      noCut: true,
+    });
+    expect(code).toBe(0);
+    expect(cutVertical).not.toHaveBeenCalled();
+    const checklistArgs = renderChecklist.mock.calls[0]?.[0] as {
+      videoPath: string;
+    };
+    expect(checklistArgs.videoPath).toBe(
+      path.join(proj, "output", "final-mixed.mp4"),
+    );
+    expect(consoleOutput.join("\n")).toMatch(
+      /using the landscape master as-is \(--no-cut\)/,
+    );
+  });
+
+  it("surfaces the cut failure and stops", async () => {
+    const { root } = mkFixture();
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    cutVertical.mockRejectedValueOnce(new Error("ffmpeg died"));
+    captureConsole();
+    const code = await runDouyin({ project: "demo", cwd: root });
+    expect(code).toBe(1);
+    expect(consoleErrors.join("\n")).toMatch(/✗ ffmpeg died/);
+    expect(callDouyin).not.toHaveBeenCalled();
+  });
+
+  it("picks the cover from the candidate chain without an explicit --cover", async () => {
+    const { root, proj } = mkFixture();
+    mkdirSync(path.join(proj, "youtube"), { recursive: true });
+    writeFileSync(
+      path.join(proj, "youtube", "thumbnail-vertical.jpg"),
+      "branded",
+    );
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    captureConsole();
+    await runDouyin({ project: "demo", cwd: root });
+    const checklistArgs = renderChecklist.mock.calls[0]?.[0] as {
+      coverPath: string;
+    };
+    expect(checklistArgs.coverPath).toBe(
+      path.join(proj, "youtube", "thumbnail-vertical.jpg"),
+    );
+  });
+});
+
+describe("runDouyin — inputs harvested from the project", () => {
+  it("feeds callDouyin the H1 topic and the two-line hook quote", async () => {
+    const { root, proj } = mkFixture();
+    writeFileSync(
+      path.join(proj, "article.md"),
+      "---\nproject: demo\nlanguage: zh-CN\nduration_target_sec: 60\nvoice: zh-CN-YunjianNeural\n---\n\n# 面部重建：一张脸有多少是证据\n\n> **Hook** (≤20s): 设置行\n> 真正的钩子句\n\n## 1. 颅骨\n\n从骨骼标志点开始。\n\n## Scenes\n\n```yaml\nscenes:\n  - id: scene_1\n    duration: 60\n    caption: 段落 1\n    visual: 颅骨模型\n    narration: |\n      第一段旁白。\n```\n",
+    );
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    captureConsole();
+    await runDouyin({ project: "demo", cwd: root });
+    const input = callDouyin.mock.calls[0]?.[0] as {
+      topic: string;
+      hook: string;
+    };
+    expect(input.topic).toBe("面部重建：一张脸有多少是证据");
+    expect(input.hook).toBe("真正的钩子句");
+  });
+
+  it("derives durationSec from the rendered storyboard, not the frontmatter", async () => {
+    const { root, proj } = mkFixture();
+    writeFileSync(path.join(proj, "article.md"),
+      readFileSync(path.join(proj, "article.md"), "utf8").replace(
+        "duration_target_sec: 60",
+        "duration_target_sec: 120",
+      ),
+    );
+    writeFileSync(
+      path.join(proj, "storyboard", "storyboard.yaml"),
+      "scenes:\n  - id: scene_1\n    duration: 30\n  - id: scene_2\n    duration: 30\n",
+    );
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    captureConsole();
+    await runDouyin({ project: "demo", cwd: root });
+    const input = callDouyin.mock.calls[0]?.[0] as { durationSec?: number };
+    expect(input.durationSec).toBe(60);
+  });
+
+  it("falls back to the declared target when the storyboard yaml is broken", async () => {
+    const { root, proj } = mkFixture();
+    writeFileSync(path.join(proj, "article.md"),
+      readFileSync(path.join(proj, "article.md"), "utf8").replace(
+        "duration_target_sec: 60",
+        "duration_target_sec: 120",
+      ),
+    );
+    writeFileSync(
+      path.join(proj, "storyboard", "storyboard.yaml"),
+      "scenes: [unclosed",
+    );
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    captureConsole();
+    await runDouyin({ project: "demo", cwd: root });
+    const input = callDouyin.mock.calls[0]?.[0] as { durationSec?: number };
+    expect(input.durationSec).toBe(120);
+  });
+
+  it("reuses the youtube cover brief when youtube/package.yaml has one", async () => {
+    const { root, proj } = mkFixture();
+    mkdirSync(path.join(proj, "youtube"), { recursive: true });
+    writeFileSync(
+      path.join(proj, "youtube", "package.yaml"),
+      "thumbnail_prompt: 润色过的封面提示\n",
+    );
+    callDouyin.mockResolvedValue(FAKE_RESULT);
+    captureConsole();
+    await runDouyin({ project: "demo", cwd: root });
+    const brief = callDouyin.mock.calls[0]?.[3] as {
+      youtubeCoverPrompt?: string;
+    };
+    expect(brief).toEqual({ youtubeCoverPrompt: "润色过的封面提示" });
+  });
+
+  it("warns when callDouyin degraded to the deterministic fallback", async () => {
+    const { root } = mkFixture();
+    callDouyin.mockResolvedValue({
+      ...FAKE_RESULT,
+      source: "fallback",
+      warning: "LLM 不可用",
+    });
+    captureConsole();
+    const code = await runDouyin({ project: "demo", cwd: root });
+    expect(code).toBe(0);
+    expect(consoleOutput.join("\n")).toMatch(
+      /degraded to the deterministic fallback: LLM 不可用/,
+    );
+  });
+});

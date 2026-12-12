@@ -160,7 +160,7 @@ describe("runBacklogStatus", () => {
     expect(text).toMatch(/translate-en ✓/);
     expect(text).toMatch(/make-en ✓/);
     expect(text).toMatch(/publish-zh ✓/);
-    expect(text).toMatch(/publish-en ✗/);
+    expect(text).toMatch(/publish-en 手动可选/);
   });
 
   it("does not probe a deleted project directory — the record stands", async () => {
@@ -226,7 +226,7 @@ describe("runBacklogStatus", () => {
 
     const text = out.join("\n");
     expect(text).toMatch(/publish-zh ✓/);
-    expect(text).toMatch(/publish-en ✗/);
+    expect(text).toMatch(/publish-en 手动可选/);
     expect(text).toMatch(/→ continue: video translate 半集 en-US/);
     expect(text).not.toMatch(/nothing to continue/);
   });
@@ -260,7 +260,19 @@ describe("runBacklogStatus", () => {
     });
 
     expect(out.join("\n")).toMatch(
-      /draft-en ✓  make-en ✓  translate-zh ✓  make-zh ✓  publish-zh ✓  publish-yt-zh ✓  publish-yt-en ✓  publish-en ✗[\s\S]*youtube-zh private  youtube-en private[\s\S]*continue: upload the English edition to Bilibili/,
+      /draft-en ✓  make-en ✓  translate-zh ✓  make-zh ✓  publish-zh ✓  publish-yt-zh ✓  publish-yt-en ✓  publish-en 手动可选[\s\S]*youtube-zh private  youtube-en private[\s\S]*continue: video vertical the-memento/,
+    );
+
+    out.length = 0;
+    mkdirSync(path.join(english, "bilibili"), { recursive: true });
+    writeFileSync(path.join(english, "bilibili", "bvid.txt"), "BV1ManualEn\n");
+    await runBacklogStatus({
+      cwd: repoRoot,
+      plistDir: path.join(repoRoot, "LA"),
+    });
+    expect(out.join("\n")).toMatch(/publish-en ✓/);
+    expect(out.join("\n")).toContain(
+      "https://www.bilibili.com/video/BV1ManualEn",
     );
   });
 

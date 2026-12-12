@@ -572,7 +572,7 @@ export async function renderPreviewProject(
   // that hard-fails on QA errors lands in T6.2.
   try {
     const { writeQaArtifacts } = await import("@video/qa");
-    const report = await writeQaArtifacts(root, renderPlan, out);
+    const report = await writeQaArtifacts(root, renderPlan, faststartOut);
     const errors = report.findings.filter((f) => f.level === "error");
     const warns = report.findings.filter((f) => f.level === "warn");
     if (report.findings.length > 0) {

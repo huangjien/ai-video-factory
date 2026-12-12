@@ -1,5 +1,5 @@
 import type { Command } from "commander";
-import { existsSync } from "node:fs";
+import { statSync } from "node:fs";
 import path from "node:path";
 import { writeQaArtifacts } from "@video/qa";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
@@ -34,8 +34,17 @@ export async function runQa(opts: QaOptions): Promise<number> {
     }
     root = resolved.root;
   }
-  const video = path.join(root, "output", "preview.mp4");
-  if (!existsSync(video)) {
+  const legacyPreview = path.join(root, "output", "preview.mp4");
+  const streamablePreview = path.join(root, "output", "preview-faststart.mp4");
+  const rawTime = statSync(legacyPreview, { throwIfNoEntry: false })?.mtimeMs;
+  const streamableTime = statSync(streamablePreview, {
+    throwIfNoEntry: false,
+  })?.mtimeMs;
+  const video =
+    streamableTime !== undefined && streamableTime >= (rawTime ?? 0)
+      ? streamablePreview
+      : legacyPreview;
+  if (rawTime === undefined && streamableTime === undefined) {
     console.error(
       `qa: no preview at ${video} — run \`video preview\` first (QA reports always analyze a real render)`,
     );

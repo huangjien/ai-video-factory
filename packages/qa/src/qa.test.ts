@@ -1,5 +1,12 @@
 import { execFile } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -10,6 +17,7 @@ import {
   detectBlackFrames,
   makeContactSheet,
   probeVideo,
+  writeQaArtifacts,
 } from "./index.js";
 
 const execFileAsync = promisify(execFile);
@@ -125,6 +133,37 @@ describe("@video/qa render report (plan §28)", () => {
     // The injected black segment is still surfaced — as a warning.
     expect(report.checks.blackFrames.length).toBeGreaterThanOrEqual(1);
     expect(report.findings.every((f) => f.level === "warn")).toBe(true);
+  });
+
+  it("reuses media analysis and refreshes the report when inputs change", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "video-qa-cache-"));
+    try {
+      const preview = path.join(root, "preview.mp4");
+      copyFileSync(video, preview);
+      const sheet = path.join(root, "qa", "contact-sheet.png");
+      const plan = makePlan(90);
+      plan.scenes[0]!.audio = null;
+      const cold = await writeQaArtifacts(root, plan, preview);
+      const firstInode = statSync(sheet).ino;
+      expect(cold.checks.duration.ok).toBe(true);
+
+      plan.totalFrames = 30;
+      const warm = await writeQaArtifacts(root, plan, preview);
+      expect(warm.checks.duration.ok).toBe(false);
+      expect(warm.checks.blackFrames).toEqual(cold.checks.blackFrames);
+      expect(statSync(sheet).ino).toBe(firstInode);
+
+      // Even a same-path rewrite of identical bytes needs a fresh scan.
+      copyFileSync(video, preview);
+      await writeQaArtifacts(root, plan, preview);
+      expect(statSync(sheet).ino).not.toBe(firstInode);
+
+      rmSync(sheet);
+      await writeQaArtifacts(root, plan, preview);
+      expect(existsSync(sheet)).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("writes a real PNG contact sheet", async () => {

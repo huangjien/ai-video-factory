@@ -759,8 +759,22 @@ export async function scoreArticle(
   channelProfile?: string,
   task?: ReviewTaskSpec,
 ): Promise<ArticleScore> {
+  return scoreArticleWithMessages(
+    markdown,
+    buildArticleReviewMessages(markdown, channelProfile, task),
+    provider,
+    fallback,
+  );
+}
+
+async function scoreArticleWithMessages(
+  markdown: string,
+  messages: ReturnType<typeof buildArticleReviewMessages>,
+  provider: Provider,
+  fallback?: Provider | null,
+): Promise<ArticleScore> {
   const out = await chatWithFallback(provider, fallback ?? null, {
-    messages: buildArticleReviewMessages(markdown, channelProfile, task),
+    messages,
     // No hidden reasoning — and ONLY here.
     //
     //  Measured on the 2026-11-13 article (MiniMax-M3): the judge wrote
@@ -1081,6 +1095,7 @@ export async function runScoredDraft(
    *  deterministic policy, no LLM-driven control flow. */
   const judgeOnce = async (
     markdown: string,
+    messages: ReturnType<typeof buildArticleReviewMessages>,
   ): Promise<{
     score: ArticleScore | null;
     scoreError: string | undefined;
@@ -1089,19 +1104,11 @@ export async function runScoredDraft(
     let scoreError: string | undefined;
     for (let judgeTry = 1; judgeTry <= 2; judgeTry++) {
       try {
-        score = await scoreArticle(
+        score = await scoreArticleWithMessages(
           markdown,
+          messages,
           judgeProvider,
           judgeFallback,
-          input.channelProfile,
-          // Dimension H needs the commission, not just the article —
-          // see ReviewTaskSpec.
-          {
-            topic: input.topic,
-            audience: input.audience,
-            language: input.language,
-            durationSec: input.duration,
-          },
         );
         scoreError = undefined;
         break;
@@ -1140,8 +1147,18 @@ export async function runScoredDraft(
     // The samples judge the same text independently, so they run
     // together. Serially they cost `judgeSamples` judge calls per
     // attempt — measured 2 × ~40 s, on every one of up to 8 attempts.
+    const messages = buildArticleReviewMessages(
+      markdown,
+      input.channelProfile,
+      {
+        topic: input.topic,
+        audience: input.audience,
+        language: input.language,
+        durationSec: input.duration,
+      },
+    );
     const outs = await Promise.all(
-      Array.from({ length: judgeSamples }, () => judgeOnce(markdown)),
+      Array.from({ length: judgeSamples }, () => judgeOnce(markdown, messages)),
     );
     const samples = outs.flatMap((out) =>
       out.score === null ? [] : [out.score],

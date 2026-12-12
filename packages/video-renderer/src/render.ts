@@ -9,9 +9,10 @@ import {
   stat,
   readFile,
   copyFile,
+  cp,
   rename,
 } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { constants, existsSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -402,16 +403,14 @@ export async function renderPlanToVideo(
   void sweepRemotionTemp().catch(() => {});
   await mkdir(path.dirname(outPath), { recursive: true });
   const resolvedPlan = await resolveImageSources(renderPlan);
-  // A footage clip is served from its bundle's public dir, so a scene that
-  // carries one gets a private bundle; every other scene reuses the
-  // cached static bundle (3.4 s of webpack per scene, saved).
-  // `VIDEO_BUNDLE_CACHE=off` forces a private bundle for every scene —
-  // the escape hatch when the reused bundle is under suspicion.
+  // Clip URLs are local to a render. Give each render its own public
+  // files, while reusing the compiled composition across renders.
   const hasClip = resolvedPlan.scenes.some(
     (scene) => scene.component === "VideoBackground",
   );
+  const cacheDisabled = process.env["VIDEO_BUNDLE_CACHE"] === "off";
   const workDir =
-    hasClip || process.env["VIDEO_BUNDLE_CACHE"] === "off"
+    hasClip || cacheDisabled
       ? await mkdtemp(path.join(tmpdir(), "video-render-"))
       : null;
   let planWithVideo = resolvedPlan;
@@ -420,9 +419,16 @@ export async function renderPlanToVideo(
     if (workDir === null) {
       serveUrl = await cachedBundle();
     } else {
-      // Remotion's bundler serves `<entryDir>/public` — the entry lives at
-      // the workDir root, so clips copied here resolve via staticFile().
-      const publicDir = path.join(workDir, "public");
+      const bundleDir = path.join(workDir, "bundle");
+      const publicDir = cacheDisabled
+        ? path.join(workDir, "public")
+        : path.join(bundleDir, "public");
+      if (!cacheDisabled) {
+        await cp(await cachedBundle(), bundleDir, {
+          recursive: true,
+          mode: constants.COPYFILE_FICLONE,
+        });
+      }
       if (hasClip) {
         planWithVideo = await resolveVideoSources(
           resolvedPlan,
@@ -432,18 +438,17 @@ export async function renderPlanToVideo(
           },
         );
       }
-      const entry = path.join(workDir, "entry.tsx");
-      await writeFile(entry, staticEntry(), "utf8");
-      serveUrl = await bundle({
-        entryPoint: entry,
-        outDir: path.join(workDir, "bundle"),
-        // Remotion's default public dir resolves from the process cwd —
-        // meaningless in a render pipeline. Point it at the workDir copy
-        // resolveVideoSources made; the bundler copies it into the bundle
-        // so staticFile()/OffthreadVideo can serve the clips.
-        publicDir,
-        enableCaching: false,
-      });
+      if (cacheDisabled) {
+        const entry = path.join(workDir, "entry.tsx");
+        await writeFile(entry, staticEntry(), "utf8");
+        await bundle({
+          entryPoint: entry,
+          outDir: bundleDir,
+          publicDir,
+          enableCaching: false,
+        });
+      }
+      serveUrl = bundleDir;
     }
     // Per-worker browser pool when called from the parallel scene pool;
     // the module singleton (serial pipeline default) otherwise. Sharing
@@ -625,7 +630,11 @@ export async function resolveVideoSources(
         // sharing one clip must not each schedule their own copy.
         servedByName.set(src, served);
         await mkdir(publicDir, { recursive: true });
-        await copyFile(abs, path.join(publicDir, served));
+        await copyFile(
+          abs,
+          path.join(publicDir, served),
+          constants.COPYFILE_FICLONE,
+        );
       }
       return { ...scene, props: { ...scene.props, videoSrc: served } };
     }),

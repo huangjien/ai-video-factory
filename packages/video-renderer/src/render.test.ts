@@ -816,10 +816,17 @@ describe("M1 — a placed PD clip renders as the scene background", () => {
     const renderTmp = path.join(root, "tmp");
     mkdirSync(renderTmp);
     vi.stubEnv("TMPDIR", renderTmp);
+    const bundleCache = path.join(root, "bundles");
+    vi.stubEnv("VIDEO_BUNDLE_CACHE", bundleCache);
     onTestFinished(() => {
       vi.unstubAllEnvs();
     });
     const [r, g, b] = await meanChannels(path.join(outDir, "clip.mp4"));
+    const bundles = readdirSync(bundleCache);
+    expect(bundles).toHaveLength(1);
+    expect(readdirSync(path.join(bundleCache, bundles[0]!, "public"))).toEqual(
+      [],
+    );
     expect(
       readdirSync(renderTmp).filter((name) =>
         /^(video-render-|remotion-webpack-bundle-)/.test(name),

@@ -15,11 +15,10 @@ import {
 } from "@video/draft";
 import { resolveProjectDir } from "./project-path.js";
 import { MARK_OK, brandBannerLine } from "./ui.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
-import { formatRunId, writeRun } from "@video/workflow";
-import { execSync } from "node:child_process";
+import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -46,14 +45,6 @@ function providerInstance(name: string): Provider {
 }
 
 /** The commit the work started from — "unknown" outside a checkout. */
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
-}
-
 /** What each model call was for, in the operator's words. */
 const STAGE_LABEL: Record<TranslateProgress["stage"], string> = {
   translate: "translate article",
@@ -152,7 +143,7 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
       status: "succeeded" as const,
       actor: "tool" as const,
       tool: provider.name,
-      input_commit: safeGitHead(projectRoot),
+      input_commit: safeGitHead(projectRoot, { quiet: false }),
       input_files: ["article.md"],
       output_files: ["article.md", "storyboard/storyboard.yaml"],
       created_at: new Date().toISOString(),

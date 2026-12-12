@@ -10,7 +10,6 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { runAudioAsset } from "./audio-asset-command.js";
 import { runThumbnail } from "./thumbnail-command.js";
 import { runShorts } from "./shorts-command.js";
 
@@ -36,7 +35,7 @@ function tone(
   return file;
 }
 
-describe("CLI media integration — runAudioAsset / runThumbnail / runShorts", () => {
+describe("CLI media integration — runThumbnail / runShorts", () => {
   let cwd: string;
   let projectDir: string;
 
@@ -68,48 +67,6 @@ describe("CLI media integration — runAudioAsset / runThumbnail / runShorts", (
 
   afterEach(() => {
     rmSync(cwd, { recursive: true, force: true });
-  });
-
-  // ----- runAudioAsset -----
-
-  it("writes bgm + sfx wav files via the mock provider", async () => {
-    const code = await runAudioAsset({
-      project: "demo",
-      cwd,
-      bgmTag: "calm",
-      sfxTag: "whoosh",
-    });
-    expect(code).toBe(0);
-    expect(
-      existsSync(path.join(projectDir, "assets/audio-assets/bgm/calm.wav")),
-    ).toBe(true);
-    expect(
-      existsSync(path.join(projectDir, "assets/audio-assets/sfx/whoosh.wav")),
-    ).toBe(true);
-  });
-
-  it("writes real files via the file-based provider", async () => {
-    const code = await runAudioAsset({
-      project: "demo",
-      cwd,
-      bgmTag: "calm",
-      bgmDir: cwd,
-    });
-    expect(code).toBe(0);
-    const bytes = readFileSync(
-      path.join(projectDir, "assets/audio-assets/bgm/calm.wav"),
-    );
-    expect(bytes.byteLength).toBeGreaterThan(0);
-  });
-
-  it("exits 1 when neither --bgm nor --sfx is given", async () => {
-    const code = await runAudioAsset({ project: "demo", cwd });
-    expect(code).toBe(1);
-  });
-
-  it("exits 1 when the project does not exist", async () => {
-    const code = await runAudioAsset({ project: "missing", cwd, bgmTag: "x" });
-    expect(code).toBe(1);
   });
 
   // ----- runThumbnail -----

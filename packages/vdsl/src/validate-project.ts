@@ -233,7 +233,7 @@ export async function validateProject(
         field,
         line: 0,
         message: `Clip ${clipFile} has no matching scene (scene ${n} is not in this storyboard) — delete it or rename.`,
-        fix: "Remove the stale clip, or re-run `video make --video-sources on`.",
+        fix: "Remove the stale clip, or replace the supplied clip.",
       });
       continue;
     }
@@ -245,7 +245,7 @@ export async function validateProject(
         field,
         line: 0,
         message: `Clip ${clipFile} has no attribution sidecar (scene_${n}.source.json) — footage on screen without provenance is unshippable.`,
-        fix: "Re-run `video make --video-sources on` to re-retrieve with attribution.",
+        fix: "Add the attribution sidecar for this supplied clip.",
       });
     } else if (hasSidecar) {
       try {
@@ -258,7 +258,7 @@ export async function validateProject(
             file,
             field: `${field}.sidecar`,
             line: 0,
-            message: `Clip sidecar for scene ${n} is not scene-video-source/1 — rewrite it with \`video make --video-sources on\`.`,
+            message: `Clip sidecar for scene ${n} is not scene-video-source/1 — correct its attribution sidecar.`,
           });
         } else if (!["PD", "CC0", "PDM"].includes(sidecar.license ?? "")) {
           errors.push({
@@ -284,7 +284,7 @@ export async function validateProject(
         file,
         field,
         line: 0,
-        message: `Clip ${clipFile} is unreadable by ffprobe — re-run \`video make --video-sources on\`.`,
+        message: `Clip ${clipFile} is unreadable by ffprobe — replace the supplied clip.`,
       });
       continue;
     }
@@ -294,7 +294,7 @@ export async function validateProject(
         field,
         line: 0,
         message: `Clip ${clipFile} is ${meta.width}x${meta.height} — scene clips must be 1080x1920 (the preprocess step enforces this).`,
-        fix: "Re-run `video make --video-sources on`.",
+        fix: "Replace the supplied clip.",
       });
     }
     if (meta.hasAudio) {
@@ -303,7 +303,7 @@ export async function validateProject(
         field,
         line: 0,
         message: `Clip ${clipFile} carries an audio track — scene audio is narration + BGM only; the preprocess step strips it.`,
-        fix: "Re-run `video make --video-sources on`.",
+        fix: "Replace the supplied clip.",
       });
     }
     if (meta.durationSec < scene.duration - 0.5) {
@@ -312,7 +312,7 @@ export async function validateProject(
         field,
         line: 0,
         message: `Clip ${clipFile} runs ${meta.durationSec.toFixed(2)}s but scene ${n} lasts ${scene.duration}s — it cannot cover the scene.`,
-        fix: "Re-run `video make --video-sources on`, or pick a longer clip.",
+        fix: "Replace the supplied clip, or pick a longer clip.",
       });
     }
   }

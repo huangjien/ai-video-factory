@@ -1,7 +1,6 @@
+import { sha256OfMessages } from "@video/prompts";
 import type { Command } from "commander";
 import { mkdir, writeFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
-import { execSync } from "node:child_process";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
 import { existsSync, readFileSync } from "node:fs";
@@ -25,8 +24,8 @@ import {
 import { parseArticleWithRecovery } from "@video/draft";
 import { deriveStoryboardSync } from "@video/make";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
-import type { ChatMessage, Provider } from "@video/llm";
-import { formatRunId } from "@video/workflow";
+import type { Provider } from "@video/llm";
+import { safeGitHead, formatRunId } from "@video/workflow";
 import { MARK_FAIL, MARK_OK, brandBannerLine, channelHeader } from "./ui.js";
 
 export interface ReviewOptions {
@@ -104,21 +103,6 @@ const ARTICLE_AS_SCRIPT_NOTE =
 const NO_CLAIMS_NOTE =
   "This project has no claims artifact (no `video research` run). Do not assert independent factual verification — report material claims as unverifiable rather than as errors.";
 
-function sha256OfMessages(messages: ChatMessage[]): string {
-  const canon = JSON.stringify(
-    messages.map((m) => ({ role: m.role, content: m.content })),
-  );
-  return "sha256:" + createHash("sha256").update(canon).digest("hex");
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
-}
-
 /** The artifacts a review judge reads: the storyboard (required), the
  *  script (or article.md), the claims (optional). Shared with
  *  `video revise --re-review` so both read the project the same way. */
@@ -145,9 +129,7 @@ export async function collectReviewArtifacts(
   const claimsPath = path.join(projectRoot, "research", "claims.yaml");
   const articlePath = path.join(projectRoot, "article.md");
   if (!existsSync(sbPath)) {
-    throw new Error(
-      `missing input: ${sbPath}\n  run video draft / video storyboard first`,
-    );
+    throw new Error(`missing input: ${sbPath}\n  run video draft first`);
   }
   const storyboard = await readFile(sbPath, "utf8");
   const lang = projectLanguage(projectRoot, storyboard);
@@ -369,7 +351,7 @@ export async function runReview(opts: ReviewOptions): Promise<number> {
     status: "succeeded" as const,
     actor: "agent" as const,
     tool: "video-review",
-    input_commit: safeGitHead(projectRoot),
+    input_commit: safeGitHead(projectRoot, { quiet: false }),
     input_files: [
       "storyboard/storyboard.yaml",
       ...(scriptFile !== "" ? [scriptFile] : []),

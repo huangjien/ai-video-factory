@@ -1,11 +1,11 @@
+import { sha256OfMessages } from "@video/prompts";
 import type { Command } from "commander";
 import { mkdir, writeFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
-import { execSync, spawn } from "node:child_process";
+import { spawn } from "node:child_process";
 import http from "node:http";
 import path from "node:path";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { isHeadless } from "./headless.js";
@@ -35,8 +35,8 @@ import {
 } from "@video/youtube";
 import { parseArticleWithRecovery, type Scene } from "@video/draft";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
-import type { ChatMessage, Provider } from "@video/llm";
-import { formatRunId } from "@video/workflow";
+import type { Provider } from "@video/llm";
+import { safeGitHead, formatRunId } from "@video/workflow";
 import {
   MARK_FAIL,
   MARK_OK,
@@ -68,21 +68,6 @@ function providerInstance(name: string): Provider {
   if (name === "glm") return new GLMProvider();
   if (name === "minimax") return new MiniMaxProvider();
   throw new Error(`unsupported provider: ${name}`);
-}
-
-function sha256OfMessages(messages: ChatMessage[]): string {
-  const canon = JSON.stringify(
-    messages.map((m) => ({ role: m.role, content: m.content })),
-  );
-  return "sha256:" + createHash("sha256").update(canon).digest("hex");
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
 }
 
 /** Where client_secret.json lives unless --client-secret says otherwise. */
@@ -355,7 +340,7 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
           `  run \`video draft <topic>\` to generate article.md (preferred),`,
         );
         console.error(
-          `  or run the legacy pipeline: video research / video script / video storyboard`,
+          `  or supply research, script and storyboard artifacts for a legacy project`,
         );
         return 1;
       }
@@ -484,7 +469,7 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
     status: "succeeded" as const,
     actor: "agent" as const,
     tool: "video-youtube",
-    input_commit: safeGitHead(projectRoot),
+    input_commit: safeGitHead(projectRoot, { quiet: false }),
     input_files: inputFiles,
     output_files: [
       "youtube/title.txt",

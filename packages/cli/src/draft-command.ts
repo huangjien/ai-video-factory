@@ -1,9 +1,8 @@
 import type { Command } from "commander";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
-import { execSync } from "node:child_process";
 import path from "node:path";
 import { existsSync } from "node:fs";
-import { initState, writeProjectState } from "@video/workflow";
+import { safeGitHead, initState, writeProjectState } from "@video/workflow";
 import {
   GLMProvider,
   MiniMaxProvider,
@@ -199,20 +198,6 @@ export function providerInstance(name: string): Provider {
   if (name === "openai") return new OpenAIProvider();
   if (name === "gemini") return new GeminiProvider();
   throw new Error(`unsupported provider: ${name}`);
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    // stderr is swallowed: a project outside a git repo would otherwise
-    // print "fatal: not a git repository" into the draft's output.
-    return execSync("git rev-parse HEAD", {
-      cwd,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-  } catch {
-    return "unknown";
-  }
 }
 
 /** One run record per model call.
@@ -1219,7 +1204,7 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
 
   let audioPlanHint: string;
   if (parsedArticle === null) {
-    audioPlanHint = `edit article.md to refine the narrative, then \`video audio-plan <topic>\``;
+    audioPlanHint = `edit article.md and set audio options in audio-config.yaml`;
   } else {
     const step = await writeAudioConfigIfAbsent(
       projectRoot,
@@ -1241,24 +1226,24 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
       audioPlanHint = `edit article.md / audio-config.yaml, then \`video make ${topic}\``;
     } else if (step.status === "skipped" && step.reason === "exists") {
       console.log(
-        `  audio-config.yaml exists — kept (hand edits win); re-run \`video audio-plan\` to regenerate`,
+        `  audio-config.yaml exists — kept (hand edits win); edit audio-config.yaml to change the plan`,
       );
       // v0.7 (--bgm): the answer cannot be applied to a kept config —
       // say so instead of silently dropping it (spec §6, verbatim).
       if (opts.bgm !== undefined) {
         console.error(
-          `bgm answer not applied — audio-config.yaml kept; run 'video audio-plan' to regenerate`,
+          `bgm answer not applied — audio-config.yaml kept; edit audio-config.yaml to change the BGM`,
         );
       }
       audioPlanHint = `edit article.md / audio-config.yaml, then \`video make ${topic}\``;
     } else if (step.status === "skipped") {
-      audioPlanHint = `edit article.md to refine the narrative, then \`video audio-plan <topic>\``;
+      audioPlanHint = `edit article.md and set audio options in audio-config.yaml`;
     } else {
       console.error(`  ! audio-plan step failed: ${step.error.slice(0, 120)}`);
       console.error(
-        `  (article.md was written; run \`video audio-plan\` separately)`,
+        `  (article.md was written; set audio options in audio-config.yaml)`,
       );
-      audioPlanHint = `edit article.md to refine the narrative, then \`video audio-plan <topic>\``;
+      audioPlanHint = `edit article.md and set audio options in audio-config.yaml`;
     }
   }
   console.log(`  next: ${audioPlanHint}`);

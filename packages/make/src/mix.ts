@@ -1,4 +1,3 @@
-import { execSync } from "node:child_process";
 import { promisify } from "node:util";
 import { execFile } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -6,7 +5,7 @@ import { mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { formatRunId, writeRun } from "@video/workflow";
+import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
 import {
   mixTracks,
   mixTracksWithSpec,
@@ -65,14 +64,6 @@ export interface MixProjectOptions {
   sfx?: Record<string, string>;
 }
 
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
-}
-
 /** Walk up from the project root to find the repo root (the directory
  *  that owns `package.json`). Falls back to the project root when not
  *  found (e.g. when the CLI is run outside the monorepo). */
@@ -124,7 +115,7 @@ function pickBgm(projectRoot: string, explicit?: string): string {
     if (curated.length > 0) return curated[0] ?? "";
   }
   throw new Error(
-    `no BGM found: pass --bgm <path>, drop a file in ${curatedDir}, or run \`video audio-asset --bgm <tag>\` first`,
+    `no BGM found: pass --bgm <path>, drop a file in ${curatedDir}, or choose a library track in audio-config.yaml`,
   );
 }
 
@@ -222,7 +213,7 @@ export function pickNarrations(projectRoot: string): string[] {
   const audioDir = path.join(projectRoot, "assets", "audio");
   if (!existsSync(audioDir)) {
     throw new Error(
-      `no narration audio in ${audioDir} — run \`video audio <project>\` first`,
+      `no narration audio in ${audioDir} — run \`video make <project>\` first`,
     );
   }
   const onDisk = readdirSync(audioDir).filter((f) =>
@@ -257,7 +248,7 @@ export function pickNarrations(projectRoot: string): string[] {
   }
   if (missing.length > 0) {
     throw new Error(
-      `narration audio missing for scene(s) ${missing.join(", ")} in ${audioDir} — run \`video audio <project>\` first`,
+      `narration audio missing for scene(s) ${missing.join(", ")} in ${audioDir} — run \`video make <project>\` first`,
     );
   }
   if (files.length === 0) {
@@ -355,7 +346,7 @@ function resolveSfxCues(
       const tagFile = path.join(sfxDir, `${tag}.wav`);
       if (!existsSync(tagFile)) {
         throw new Error(
-          `SFX cue "${tag}" for ${sceneKey} not found at ${tagFile} — run \`video audio-asset --sfx ${tag}\` first`,
+          `SFX cue "${tag}" for ${sceneKey} not found at ${tagFile} — supply the WAV or run \`video make <project>\` first`,
         );
       }
       cues.push({ atSec: cumulative, path: tagFile });
@@ -548,7 +539,7 @@ export async function mixProject(
     status: "succeeded",
     actor: "tool",
     tool: "ffmpeg-mix",
-    input_commit: safeGitHead(projectRoot),
+    input_commit: safeGitHead(projectRoot, { quiet: false }),
     input_files: [
       ...narrationPaths.map((p) => path.relative(projectRoot, p)),
       path.relative(projectRoot, bgmPath),

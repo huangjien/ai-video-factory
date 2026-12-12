@@ -114,7 +114,7 @@ export async function checkSceneAudioSync(
         level: "warn",
         check: "sceneAudioSync",
         message: `scene ${scene.id}: narration audio unreadable (${scene.audio})`,
-        fix: "Re-run `video audio` / `video make` to regenerate it.",
+        fix: "Re-run `video make` to regenerate it.",
       });
       continue;
     }
@@ -131,7 +131,7 @@ export async function checkSceneAudioSync(
         level: "error",
         check: "sceneAudioSync",
         message: `scene ${scene.id}: narration is ${audioSec.toFixed(2)}s but the scene is ${sceneSec.toFixed(2)}s`,
-        fix: "Re-run `video make` (its sync-durations step rewrites the storyboard to measured audio) or `video audio` to regenerate.",
+        fix: "Re-run `video make` (its sync-durations step rewrites the storyboard to measured audio).",
       });
     }
   }
@@ -182,7 +182,7 @@ export async function checkCaptions(
       level: "warn",
       check: "captions",
       message: "scenes declare captions but no captions/*.srt exists",
-      fix: "Run `video make` or `video audio` to write captions from the synced storyboard.",
+      fix: "Run `video make` to write captions from the synced storyboard.",
     });
     return {
       checks: {

@@ -25,14 +25,19 @@ function ctx(runId: string) {
   return { run_id: runId, actor: "human" as const };
 }
 
-export function safeGitHead(cwd: string): string {
+export function safeGitHead(
+  cwd: string,
+  options: { quiet?: boolean } = {},
+): string {
   try {
     // stderr is discarded: a project outside a git tree must not print
     // "not a git repository" into the caller's output.
     return execSync("git rev-parse HEAD", {
       cwd,
       encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
+      ...(options.quiet === false
+        ? {}
+        : { stdio: ["ignore", "pipe", "ignore"] as const }),
     }).trim();
   } catch {
     return "unknown";
@@ -198,7 +203,7 @@ export async function rollbackToCheckpoint(
   ];
   if (targetStage === "storyboard") {
     preview.push(
-      `  scene edits:      use \`video scene list\` / \`video scene restore\` for per-scene content`,
+      `  scene edits:      edit the storyboard to restore per-scene content`,
     );
   }
   if (!(await confirm(preview))) {
@@ -323,7 +328,7 @@ export async function resetProject(
     warnings,
     lines: [
       `Project reset to DRAFT / ${target}.`,
-      `next: re-run the pipeline (e.g. \`video storyboard ...\` or \`video audio ...\`)`,
+      `next: re-run the pipeline (e.g. \`video draft ...\` or \`video make ...\`)`,
     ],
   };
 }

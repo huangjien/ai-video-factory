@@ -1,4 +1,4 @@
-import { execSync, spawn } from "node:child_process";
+import { spawn } from "node:child_process";
 import {
   existsSync,
   readdirSync,
@@ -12,10 +12,15 @@ import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { Command } from "commander";
-import { formatRunId, writeRun, approveCheckpoint } from "@video/workflow";
+import {
+  safeGitHead,
+  formatRunId,
+  writeRun,
+  approveCheckpoint,
+} from "@video/workflow";
 import type { Storyboard } from "@video/vdsl";
 import { inspectFootage } from "@video/video-renderer";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { regenerateBacklogPage } from "./backlog-html.js";
 import { slugifyProjectName } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
@@ -1280,18 +1285,6 @@ async function recordRun(
     });
   } catch {
     // A run-record write must never turn a skip into a crash.
-  }
-}
-
-function safeGitHead(repoRoot: string): string {
-  try {
-    return execSync("git rev-parse HEAD", {
-      cwd: repoRoot,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-  } catch {
-    return "unknown";
   }
 }
 

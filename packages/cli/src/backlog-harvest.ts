@@ -7,7 +7,6 @@ import {
   writeFileSync,
 } from "node:fs";
 import { createHash } from "node:crypto";
-import { execSync } from "node:child_process";
 import path from "node:path";
 import type { Command } from "commander";
 import { parse as parseYaml } from "yaml";
@@ -19,9 +18,9 @@ import {
 } from "@video/llm";
 import { extractFencedYaml } from "@video/llm";
 import type { ChatMessage, Provider } from "@video/llm";
-import { formatRunId, writeRun } from "@video/workflow";
+import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
 import { regenerateBacklogPage } from "./backlog-html.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { backlogToday } from "./backlog-command.js";
 import {
   loadBacklogStore,
@@ -102,14 +101,6 @@ function providerInstance(name: string): Provider {
   if (name === "glm") return new GLMProvider();
   if (name === "minimax") return new MiniMaxProvider();
   throw new Error(`unknown provider: ${name}`);
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
 }
 
 /** Skippable by name: nav/index files describe the docs, not topics. */
@@ -705,7 +696,7 @@ export async function runBacklogHarvest(
       status: "failed",
       actor: "agent",
       tool: "video-backlog",
-      input_commit: safeGitHead(repoRoot),
+      input_commit: safeGitHead(repoRoot, { quiet: false }),
       input_files: inputFiles,
       output_files: [],
       created_at: new Date().toISOString(),
@@ -723,7 +714,7 @@ export async function runBacklogHarvest(
     status: "succeeded",
     actor: "agent",
     tool: "video-backlog",
-    input_commit: safeGitHead(repoRoot),
+    input_commit: safeGitHead(repoRoot, { quiet: false }),
     input_files: inputFiles,
     output_files: added.length > 0 ? ["backlog.yaml"] : [],
     created_at: new Date().toISOString(),

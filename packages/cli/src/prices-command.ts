@@ -11,7 +11,7 @@ import {
   type PriceEntry,
   type Staleness,
 } from "@video/llm";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 
 /**
  * `video prices` — 人工核实的模型价格表（config/model-prices.yaml）的查看、

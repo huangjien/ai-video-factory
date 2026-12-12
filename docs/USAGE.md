@@ -97,11 +97,10 @@ automatically. Two guardrails matter:
 
 - `--no-audio-plan` skips that step, giving you only the article.
 - An existing `audio-config.yaml` is **never** overwritten — hand edits win.
-  The command prints a note pointing at `video audio-plan` when it kept one.
+  Edit that file directly to change the plan.
 
 If the audio-planning LLM call fails, the draft still succeeds, because
-`article.md` is the primary artifact. The failure surfaces as a hint to run
-`video audio-plan` separately.
+`article.md` is the primary artifact. Set the audio options in `audio-config.yaml` before making the video.
 
 To start from your own idea rather than a blank topic, pass `--file <path>`
 with a text or markdown file. The LLM treats it as a **major idea and
@@ -171,13 +170,12 @@ An `LL_CONFIG` override can replace an individual route.
 - `scene_image`, `thumbnail`, and `character_sheet` handle image generation
   failures. Providers that cannot accept the supplied reference images are
   skipped. The default scene-image chain is `minimax → minimax-h3`.
-- `clips`, `clip_beats`, and `shorts` check credentials before submitting
-  a paid video request. Their default fallback lists are empty. A submitted
+- `shorts` checks credentials before submitting
+  a paid video request. The default fallback list is empty. A submitted
   request is not retried on a different provider after an API error.
 - `draft_narration` controls the provider stamped into new drafts.
   `narration` sets the default for projects without a provider and selects
-  an available provider before synthesis. The standalone `video audio`
-  command uses `routing.audio`. Synthesis retries use the same provider
+  an available provider before synthesis. Synthesis retries use the same provider
   and voice.
 
 #### Render footage in every scene
@@ -200,143 +198,6 @@ length again against the final narration timing before rendering. The source
 clips play muted. Project approval gates apply as usual. Local renders accept
 supplied clips without sidecars. Standalone validation still checks footage
 provenance.
-
-#### AI-generated clips: the per-scene clip prompts
-
-Every scene that gets a generated keyframe also gets an image-to-video brief
-at `assets/images/scene_N.clip.prompt.txt` (written by `video visuals`
-alongside the `scene_N.prompt.txt` still sidecar). The brief is an LLM
-expansion (`prompts/draft-clip-prompt.md`) anchored to the finished frame's
-own prompt and the scene's planned length, cached under
-`assets/images/.clip-prompt-cache/` — a regenerated keyframe invalidates the
-clip prompt written against it. Each brief is six labelled lines: subject
-(worded as the frame names it), a timed action timeline that fills the clip
-length, scene & light continuity, one camera move, the film's style, and a
-negative line. The action timeline targets ONE ~5s clip (the usual
-image-to-video tier — a 16-44s scene is covered by several clips of the
-same brief, not one long timeline). Feed the brief plus
-`assets/images/scene_N.jpg` (the first
-frame) to your image-to-video tool, name the result
-`assets/ai-video/scene_N.mp4`, and `video make-footage` picks it up. When the
-expansion provider fails, the sidecar falls back to a deterministic
-assembly (raw visual + hold-the-pose timeline + negative line) and the run
-log says so; scenes with a public-domain clip on disk or a borrowed archive
-frame get no clip prompt.
-
-#### Edit existing footage
-
-For shot-based productions, use `video clips <project> --scenes 8,9` to
-scaffold `production/shots.json` from the storyboard and article, then
-refine the shot coverage and references. Use stable shot IDs. A shot's
-`duration` is its planned edit length, while `generation.seconds` is the
-requested provider clip length.
-
-For a new image-to-video shot, set its `generation` object as follows:
-
-```json
-{
-  "seconds": 5,
-  "first_frame": "assets/frames/cup-start.png",
-  "action": "Lower the cup until its base rests on the table, then release the handle and move the hand slightly away.",
-  "end_state": "The cup is steady and the hand is clear of the handle, holding until the cut.",
-  "last_frame": "assets/frames/cup-end.png"
-}
-```
-
-Omit `last_frame` unless the ending needs exact framing or continuity.
-Frame paths are project-relative. The command combines the action and end
-state with any optional `generation.prompt` for camera, lighting, and style.
-It sends the last frame to supported MiniMax H3 models and records its
-path and use in the take's request receipt. For other model IDs the image
-stays available for review and is left out of the model request.
-Review the action in playback as well as the final frame. In this example,
-the cup base must contact the table before the fingers release.
-Existing `prompt` with `firstFrame` or `reference` recipes remain readable.
-
-```bash
-video clips <project> --import production/take-import.json
-video clips <project> --shots butter --generate
-video clips <project> --approve butter/<take-id> --range 0.5:5.5 --keep 1.0:3.4
-video clips <project> --compile
-video edit <project>
-```
-
-The import manifest is a version 1 object with a `takes` array. Each entry
-specifies `shot`, `id`, a project-relative `file`, `kind`
-(`generated`, `provided`, or `still`), and `status` (`candidate`,
-`approved`, `animatic`, or `rejected`). Optional `range` and `keep`
-are source seconds expressed as `{start, end}`. The command retains
-individual media files and indexes them under `assets/footage/`.
-
-`--generate` explicitly requests configured MiniMax H3 shots and records
-their task IDs. Rerunning the same recipe resumes a submitted task or reuses
-a downloaded candidate. Use `--variant <id>` to request a distinct take.
-Review a candidate before approving it. `--compile --animatic` can include
-registered placeholders and marks the result as preview-only.
-
-The shot plan can supply `soundtrack: {file, subtitles}`, with subtitles
-timed to that soundtrack and the start of the output. The compiler locks the
-picture cut durations against that timeline. Music remains a separate mix
-input. See the [shot-based workflow design](footage-editing-design.md) for
-the handoff and review criteria.
-
-`video edit <project>` produces a cut from existing clips and records each
-revision under `edit/runs/`. It reads `edit/plan.json` when present. Without
-that file, it uses the storyboard order and durations with the standard
-scene-clip paths above. Use `--plan <project-relative-file>` for alternate
-takes, a different cut order, or an excerpt from the project.
-
-```json
-{
-  "version": 1,
-  "width": 1920,
-  "height": 1080,
-  "fps": 30,
-  "cuts": [
-    {
-      "id": "pickup",
-      "brief": "Lift the bag in place with the right hand and hold it steady.",
-      "takes": [
-        {
-          "file": "assets/ai-video/scene_1.mp4",
-          "keep": { "start": 0.5, "end": 4.5 }
-        },
-        "assets/ai-video/pickup-alt.mp4"
-      ],
-      "take": 0,
-      "start": 0,
-      "end": 5
-    }
-  ]
-}
-```
-
-In and out points are source seconds. A take's `keep` range protects a
-required action or hold during revisions. Set `locked: true` to hold the
-entire cut. A cut can include `broll: {file, at, start, duration}` (in
-seconds, with `at` relative to the cut) and
-`color: {brightness, saturation}`. B-roll replaces the picture over the
-given interval while the primary audio continues. Top-level
-`music: {file, gain}` mixes a looping track. A take given as an object can
-also name a source SRT in `subtitles`. The output contains remapped captions
-as both an SRT and a selectable MP4 track.
-
-- `--index-only` records clip geometry, shot-change candidates and stills.
-  `--find <text>` searches the listed shot briefs and timed captions.
-  `--whisper-model <file>` uses an installed `whisper-cli` to transcribe
-  audio takes that lack subtitles.
-- Local review writes preview MP4s, stills, and technical QA. Supply a
-  `--feedback <file>` JSON object keyed by cut ID to apply reviewed revisions.
-  Each entry has `status`, `at` (seconds into the rendered cut),
-  `observation`, and for `revise` a `change: {take, start, end}`.
-- `--review gemini` sends the rendered motion excerpts, alternate takes,
-  and excerpts of the project context to Gemini. It supports cuts and
-  takes up to 24 seconds. The loop can trim or choose another take, with
-  up to two revisions by default. Local review remains available for
-  footage that needs a longer review window.
-- Use `video edit <project> --final edit/runs/run-…/rN` after reviewing the
-  chosen preview. The command checks the recorded EDL and source hashes
-  before exporting a separate final MP4.
 
 #### Resolving the project argument
 
@@ -415,40 +276,14 @@ full agent pipeline end with `video final`, behind the QA and review gates.
 
 ## 4. The scene-level loop
 
-The scene is the minimal editable unit, and every scene carries version
-history.
-
-| Command                                              | Effect                                           |
-| ---------------------------------------------------- | ------------------------------------------------ |
-| `video scene list <project>`                         | Versions per scene, with the approved one marked |
-| `video scene approve <project> <scene-id>`           | Persist which version you approved               |
-| `video scene restore <project> <scene-id> <version>` | Roll one scene back to an earlier version        |
-
-This is the point of the whole system: a 24-scene video where you dislike
-scene 9 costs one scene's re-render, not the whole video.
-
-### 4.1 Remotion Studio live preview
-
-`video studio <project>` opens the project in Remotion Studio — a live,
-browser-based preview with a timeline and input-props editing. The Studio
-workspace is regenerated from the storyboard on each launch, so re-run it
-after editing the storyboard to refresh the composition.
-
-The Studio server prints its URL (`Server ready - Local: http://localhost:3000`)
-and does **not** open a browser on its own — the Remotion CLI would otherwise
-open a tab in your default browser. Pass `--open` to auto-open it.
-
-The generated workspace is a real Remotion project, so anything Studio can
-do (props editing, frame scrubbing) works against the pipeline's exact
-render implementation. It is the fastest way to iterate on visuals before
-rendering any MP4.
+Edit one scene in the storyboard and run `video preview`. Per-scene caching reuses unchanged scene renders. Scene version records remain with the project.
 
 ### 4.2 Recovery
 
 | Command                          | Effect                                                                                                                                                                           |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `video resume`                   | Make-flow projects re-run the idempotent pipeline; CLI-flow projects print the state and the exact next command                                                                  |
-| `video rollback <checkpoint-id>` | Validates the id, marks downstream checkpoints invalidated, lands at `DRAFT` or the target stage. Never overwrites artifacts — content restores go through `video scene restore` |
+| `video rollback <checkpoint-id>` | Validates the id, marks downstream checkpoints invalidated, lands at `DRAFT` or the target stage. Never overwrites artifacts — edit the storyboard to restore content |
 | `video reset [stage] [--force]`  | Rewind. Marks the target checkpoint invalidated instead of faking an approval                                                                                                    |
 
 ### 4.3 About hand-editing `storyboard.yaml`
@@ -534,9 +369,7 @@ Unwired renderer and component combinations fail loudly at render time.
 surfaces a hint when an unknown name appears.
 
 Set it with `--style <name>` on `video draft`, or write it directly into
-the `style:` block. `video theme` prints the palette index with swatches,
-`video theme <name>` prints one palette, and `video theme --cwd <root>`
-resolves a project's current theme.
+the `style:` block. The available themes are listed below.
 
 <!-- BEGIN: theme-table (generated by `pnpm run docs:commands` — do not edit) -->
 
@@ -799,25 +632,9 @@ Questions cover the article's audience, language, duration, image style,
 image provider, theme, BGM, and voice. `video ask` shows the current
 question set.
 
-### 10.3 The full agent pipeline
+### 10.3 Authoring and review
 
-The fine-grained verbs still exist for projects that want each step
-separately. They are wired for back-compat and are not the recommended
-path.
-
-| Verb                | Effect                                                       |
-| ------------------- | ------------------------------------------------------------ |
-| `video research`    | Web research → `research/` artifacts with sources and claims |
-| `video script`      | The script → `script/script.<lang>.md`                       |
-| `video storyboard`  | The storyboard from research or script                       |
-| `video motion`      | Per-scene timeline animations and transitions                |
-| `video audio`       | Text-to-speech plus subtitles                                |
-| `video audio-asset` | BGM and SFX assets                                           |
-| `video mix`         | The mix step on its own                                      |
-| `video review`      | Content, visual, and technical review YAMLs                  |
-| `video revise`      | Apply the review's findings as a targeted article edit       |
-| `video qa`          | Rebuild the QA report for the current preview                |
-| `video validate`    | Validate a storyboard against the full rule set              |
+`video draft` runs authoring and audio planning. `video make` synthesizes narration and renders the film. Use `video review`, `video revise`, `video qa`, or `video validate` for focused checks and edits.
 
 ---
 
@@ -889,12 +706,7 @@ process listens for the callback. Google sets the token lifetime separately.
 
 ### Headless mode (`VIDEO_HEADLESS=1`)
 
-Two commands can put a window in front of you: `video studio` (only with
-`--open`) and `video youtube --auth`, which opens the Google consent page
-so you can approve the upload scope. `VIDEO_HEADLESS=1` turns both into
-no-ops — the Studio prints its URL, and the consent flow prints the
-consent URL instead of opening it. The flow still works; you just visit
-the URL yourself.
+`video youtube --auth` opens Google's consent page. With `VIDEO_HEADLESS=1`, it prints the consent URL for you to open.
 
 The test suite sets this globally, so `pnpm test` never opens a browser
 on your screen.
@@ -988,8 +800,7 @@ The render step is gated. Read `article.md` (mirrored into
 `video make` needs both `article.md` and `audio-config.yaml` in the project
 directory. The error surfaces a hint for each missing file. If
 `article.md` is missing, run `video draft <topic>` — it writes both files
-in one go. If only `audio-config.yaml` is missing, run `video audio-plan
-<project>`.
+in one go. If only `audio-config.yaml` is missing, create it with the voice and audio settings for the project.
 
 ### `video final` is blocked by the QA gate
 
@@ -1031,12 +842,7 @@ longer audio while the video stream ends early, and the last frames play as
 a frozen final frame. The audio-mix step reads the scene list from the
 storyboard — the authority on which scenes exist and in what order — so a
 re-draft that shrinks the video cannot leave stale audio behind. If it
-happens, re-run `video mix` after the re-draft.
-
-### Remotion cannot find a port
-
-Another process holds the port. `video studio` accepts a different one with
-`--port`.
+happens, re-run `video make` after the re-draft.
 
 ### Validation reports a missing asset
 

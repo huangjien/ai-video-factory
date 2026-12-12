@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { runDraft, type DraftOptions } from "./draft-command.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { regenerateBacklogPage } from "./backlog-html.js";
 import { ensureProject } from "./ensure-project.js";
 import { slugifyProjectName } from "./project-path.js";

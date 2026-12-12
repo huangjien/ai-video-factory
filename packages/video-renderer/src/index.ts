@@ -6,7 +6,6 @@ export {
   renderPlanToVideo,
   renderSceneToVideo,
 } from "./render.js";
-export { prepareStudioWorkspace, type StudioWorkspace } from "./studio.js";
 export {
   loadOrCompileStoryboard,
   mergeBrandConfig,

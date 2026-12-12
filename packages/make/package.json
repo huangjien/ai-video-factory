@@ -34,7 +34,6 @@
     "@video/tts": "workspace:*",
     "@video/video-renderer": "workspace:*",
     "@video/workflow": "workspace:*",
-    "yaml": "^2.9.1",
-    "@video/video-sources": "workspace:*"
+    "yaml": "^2.9.1"
   }
 }

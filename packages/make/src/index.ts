@@ -17,8 +17,6 @@ import {
   parseArticleWithRecovery,
   articleToStoryboardYaml,
   expandScenePrompt,
-  expandSceneClipPrompt,
-  fallbackClipPrompt,
   resolveImageStyle,
   stylePromptSuffix,
   characterRootFor,
@@ -107,13 +105,6 @@ import {
   resolveImageSourcesMode,
   type ImageSourcesMode,
 } from "./image-sources.js";
-import {
-  parseVideoSourcesMode,
-  resolveVideoSourcesForScenes,
-  resolveVideoSourcesMode,
-  type SceneVideoPlan,
-  type VideoSourcesMode,
-} from "./video-sources.js";
 import { loadLessonStore, promptRules, rulesDigest } from "@video/learn";
 import { mixProject, type MixProjectOptions } from "./mix.js";
 import {
@@ -187,13 +178,6 @@ export {
   type HistoricalSourceOutcome,
   type ImageSourcesMode,
 } from "./image-sources.js";
-export {
-  parseVideoSourcesMode,
-  resolveVideoSourcesForScenes,
-  resolveVideoSourcesMode,
-  type VideoSourcesMode,
-  type VideoSourcesOutcome,
-} from "./video-sources.js";
 
 /**
  * `video-progress/1` — live pipeline progress events (v0.7.1 plan).
@@ -430,7 +414,6 @@ export interface MakeOptions {
   sources?: ImageSourcesMode;
   /** Public-domain footage retrieval for scene backgrounds: "off"
    *  (default until proven) or "on". */
-  videoSources?: VideoSourcesMode;
   /** Local music library for real BGM — a directory containing
    * `{tag}.wav` (or any .wav whose name contains the tag). Without it
    * the audio-assets step writes a mock silent placeholder. */
@@ -635,9 +618,6 @@ export async function runMake(
           ),
           onEvent: emit,
           ...(opts.sources !== undefined ? { sources: opts.sources } : {}),
-          ...(opts.videoSources !== undefined
-            ? { videoSources: opts.videoSources }
-            : {}),
         }),
       );
     }
@@ -1122,7 +1102,6 @@ export type ImageProviderName = (typeof IMAGE_PROVIDER_VALUES)[number];
  *  generate ~5s clips (MiniMax Hailuo: 6s@1080P, 10s@768P); a 16-44s scene
  *  is covered by several clips of the same brief, not by one long timeline.
  *  Kept in step with the shorts path's default (`video shorts` → 5s). */
-const CLIP_TARGET_SECONDS = 5;
 
 /** Type guard — `article.md` is human-edited, so a frontmatter
  *  `image_provider:` may hold anything. Narrows without a cast. */
@@ -1344,10 +1323,8 @@ export async function generateSceneVisuals(
     /** Historical-picture retrieval: "on" (default) or "off". */
     sources?: ImageSourcesMode | undefined;
     /** Public-domain footage retrieval: "off" (default) or "on". */
-    videoSources?: VideoSourcesMode | undefined;
     /** A pre-computed video plan — the injection seam for callers that
      *  already know which scenes are footage-worthy. */
-    videoSourcesPlan?: SceneVideoPlan[] | undefined;
     /** A pre-computed source plan — the injection seam for callers that
      *  already know which scenes are historical. */
     sourcePlan?: SceneSourcePlan[] | undefined;
@@ -1405,72 +1382,6 @@ export async function generateSceneVisuals(
   // CS-12: the character bible is shared across films, so it lives at the
   // workspace root rather than inside a project.
   const characterRoot = characterRootFor(projectRoot);
-  // Public-domain footage (design: docs/plans/2026-11-21-public-domain-
-  // video-scenes-design.md): plan → retrieve → download → preprocess,
-  // BEFORE the image loop — a scene with a clip on disk skips image
-  // generation entirely (a generated jpg behind a VideoBackground is
-  // pixels nobody sees). Every step allowed to fail; the film renders
-  // exactly as before when the feature is off or the plan fails.
-  const videoSourcesMode = resolveVideoSourcesMode(
-    opts.videoSources,
-    article.frontmatter.video_sources,
-  );
-  const sceneDurations = await readSceneTimings(projectRoot).catch(() => []);
-  const video = await resolveVideoSourcesForScenes({
-    projectRoot,
-    article,
-    provider: expansionProvider,
-    mode: videoSourcesMode,
-    sceneDurationsSec: sceneDurations.map((t) => t.duration),
-    ...(opts.videoSourcesPlan !== undefined
-      ? { plan: opts.videoSourcesPlan }
-      : {}),
-  });
-  outputs.push(...video.notes);
-  const videoScenes = new Set(video.videoScenes);
-
-  // Image-to-video briefs (scene_N.clip.prompt.txt): the clip prompt is
-  // anchored to the finished frame's own prompt and the scene's planned
-  // length, cached on a content hash. Written for both a cached frame and
-  // a freshly generated one; a failure degrades to a deterministic
-  // assembly and never fails the scene's image.
-  const writeClipPrompt = async (
-    i: number,
-    scene: (typeof article.scenes)[number],
-    framePrompt: string,
-    lines: string[],
-  ): Promise<void> => {
-    if (expansionProvider === null) return;
-    // The brief's timeline targets ONE image-to-video clip, not the whole
-    // scene: models generate ~5s (Hailuo 6s@1080P, 10s@768P) while scenes
-    // run 16-44s. One gesture per clip; a longer scene is covered by
-    // several generations of the same brief.
-    const durationSec = CLIP_TARGET_SECONDS;
-    try {
-      const clip = await expandSceneClipPrompt(
-        scene,
-        expansionProvider,
-        projectRoot,
-        i + 1,
-        { durationSec, framePrompt },
-      );
-      lines.push(
-        `assets/images/scene_${i + 1}.clip.prompt.txt (LLM-expanded${clip.cacheHit ? ", cached" : ""}, style=${imageStyle})`,
-      );
-    } catch (err) {
-      const fallback = fallbackClipPrompt(scene.visual ?? "", durationSec);
-      await writeFile(
-        path.join(imageDir, `scene_${i + 1}.clip.prompt.txt`),
-        fallback,
-        "utf8",
-      );
-      lines.push(
-        `scene_${i + 1}: clip prompt expansion failed — ${(err as Error).message.slice(0, 60)}`,
-      );
-      lines.push(`assets/images/scene_${i + 1}.clip.prompt.txt (raw fallback)`);
-    }
-  };
-
   // Historical pictures: one plan for the whole article, then a retrieval
   // for the scenes the plan marked historical. Both steps are allowed to
   // fail — a picture archive being down must not fail a render.
@@ -1550,12 +1461,6 @@ export async function generateSceneVisuals(
       return { lines, generated: null };
     }
     if (selfRendered.has(i + 1)) return { lines, generated: null };
-    if (videoScenes.has(i + 1)) {
-      lines.push(
-        `scene ${i + 1}: public-domain clip on disk — image generation skipped`,
-      );
-      return { lines, generated: null };
-    }
 
     const imagePath = path.join(imageDir, `scene_${i + 1}.jpg`);
     // A borrowed historical picture is an image INPUT, so it joins the cache
@@ -1594,15 +1499,6 @@ export async function generateSceneVisuals(
         bakeDigestFor(i + 1, bakeManifest) === "";
       if (sidecar?.cacheKey === cacheKey || adoptable) {
         if (sidecar === null) writeImageCacheSidecar(imagePath, cacheKey);
-        // The frame is final here too — the clip prompt anchors to the
-        // cached sidecar so a fully cached film still gets its footage
-        // briefs (and a first rollout backfills them without re-spending
-        // on images).
-        const promptSidecar = path.join(imageDir, `scene_${i + 1}.prompt.txt`);
-        const framePrompt = existsSync(promptSidecar)
-          ? readFileSync(promptSidecar, "utf8")
-          : `${visual}\n${stylePromptSuffix(imageStyle)}`;
-        await writeClipPrompt(i, scene, framePrompt, lines);
         return { lines, generated: imagePath };
       }
       if (cast === null) await rm(imagePath, { force: true });
@@ -1762,7 +1658,6 @@ export async function generateSceneVisuals(
     // The image prompt is final here (expansion + cast anchors) — write the
     // clip prompt against it before the image is generated. Direct-borrow
     // frames returned above: the archive's picture is not ours to animate.
-    await writeClipPrompt(i, scene, promptForImage, lines);
 
     try {
       const referenceImages = isMock
@@ -2881,7 +2776,6 @@ async function collectOutputs(projectRoot: string): Promise<string[]> {
 }
 
 export { MockAudioAssetProvider };
-export { generateSceneClips, type SceneClipsOptions } from "./clip-beats.js";
 
 /** The chat call the voice-cast stage makes, bound to make's own
  *  expansion provider. */

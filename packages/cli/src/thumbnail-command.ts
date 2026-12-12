@@ -1,7 +1,7 @@
 import type { Command } from "commander";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { execFileSync, execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
 import { existsSync } from "node:fs";
@@ -11,7 +11,7 @@ import {
   generateWithChain,
   type ImageProviderName,
 } from "@video/make";
-import { formatRunId } from "@video/workflow";
+import { safeGitHead, formatRunId } from "@video/workflow";
 import {
   parseArticleWithRecovery,
   resolveImageStyle,
@@ -109,14 +109,6 @@ export function resolveThumbnailReference(opts: {
   if (!opts.autoReference || opts.providerExplicit) return null;
   const frame = path.join(opts.projectRoot, "assets", "images", "scene_1.jpg");
   return existsSync(frame) ? { path: frame, auto: true } : null;
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
 }
 
 /**
@@ -279,7 +271,7 @@ export async function generateThumbnailImage(opts: {
     status: "succeeded" as const,
     actor: "tool" as const,
     tool: providerName,
-    input_commit: safeGitHead(projectRoot),
+    input_commit: safeGitHead(projectRoot, { quiet: false }),
     input_files: [
       "youtube/thumbnail-prompt.txt",
       ...(referenceUsed !== null

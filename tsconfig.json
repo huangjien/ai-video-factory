@@ -5,9 +5,6 @@
       "path": "packages/vdsl"
     },
     {
-      "path": "packages/motion"
-    },
-    {
       "path": "packages/qa"
     },
     {
@@ -33,9 +30,6 @@
     },
     {
       "path": "packages/research"
-    },
-    {
-      "path": "packages/script"
     },
     {
       "path": "packages/tts"
@@ -78,9 +72,6 @@
     },
     {
       "path": "packages/douyin"
-    },
-    {
-      "path": "packages/video-sources"
     }
   ]
 }

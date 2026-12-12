@@ -3,14 +3,13 @@ import { Option, type Command } from "commander";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createHash } from "node:crypto";
-import { execSync } from "node:child_process";
 import path from "node:path";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { formatRunId } from "@video/workflow";
+import { safeGitHead, formatRunId } from "@video/workflow";
 import { readSceneTimings } from "@video/media";
 import { verticalFilter } from "@video/douyin";
 import { defaultModel, mediaRouting, providerChain } from "@video/llm";
@@ -124,14 +123,6 @@ async function uploadShortsToYouTube(
   } catch (err) {
     console.error(`  ! shorts upload failed: ${(err as Error).message}`);
     return 1;
-  }
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
   }
 }
 
@@ -459,7 +450,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
     status: "succeeded" as const,
     actor: "tool" as const,
     tool: runRecord.provider,
-    input_commit: safeGitHead(projectRoot),
+    input_commit: safeGitHead(projectRoot, { quiet: false }),
     input_files: runRecord.input_files,
     output_files: ["youtube/shorts.mp4"],
     created_at: new Date().toISOString(),

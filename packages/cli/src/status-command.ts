@@ -4,7 +4,7 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { loadCheckpoint, readProjectState, V01_STAGES } from "@video/workflow";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import {
   collectFacts,
   formatAge,

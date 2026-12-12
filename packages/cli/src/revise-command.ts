@@ -2,7 +2,6 @@ import type { Command } from "commander";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { execSync } from "node:child_process";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import {
   modelLabel,
@@ -31,7 +30,7 @@ import {
   type ReviewPackage,
 } from "@video/review";
 import { MiniMaxWebSearch, callResearch } from "@video/research";
-import { formatRunId, writeRun } from "@video/workflow";
+import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
 import { resolveProjectDir } from "./project-path.js";
 import { assertStageWritable } from "./stage-guard.js";
 import { collectReviewArtifacts, loadReviewPackage } from "./review-command.js";
@@ -76,14 +75,6 @@ function providerInstance(name: string): Provider {
   if (name === "glm") return new GLMProvider();
   if (name === "minimax") return new MiniMaxProvider();
   throw new Error(`unsupported provider: ${name}`);
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
 }
 
 /** The last score the draft loop recorded for this article, if any. */
@@ -514,7 +505,7 @@ export async function runRevise(opts: ReviseOptions): Promise<number> {
     status: "succeeded",
     actor: "agent",
     tool: "video-revise",
-    input_commit: safeGitHead(projectRoot),
+    input_commit: safeGitHead(projectRoot, { quiet: false }),
     input_files: ["article.md", "review/content-review.yaml"],
     output_files: ["article.md", "article-revise.yaml"],
     created_at: new Date().toISOString(),

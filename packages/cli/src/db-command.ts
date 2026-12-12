@@ -5,7 +5,7 @@ import type { Command } from "commander";
 import type { DatabaseSync } from "node:sqlite";
 import { loadLessonStore } from "@video/learn";
 import type { RunRecord } from "@video/workflow";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { loadBacklogStore, readBacklogFile } from "./backlog-store.js";
 import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
 import {

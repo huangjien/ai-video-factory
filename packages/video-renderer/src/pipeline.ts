@@ -1,6 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
 import { readFile, stat, writeFile } from "node:fs/promises";
-import { execSync } from "node:child_process";
 import path from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import {
@@ -36,6 +35,7 @@ import {
   loadCheckpoint,
   readProjectState,
   recordSceneVersion,
+  safeGitHead,
   transition,
   writeProjectState,
   writeRun,
@@ -600,7 +600,7 @@ export async function renderPreviewProject(
     actor: "tool",
     tool: "remotion",
     tool_version: "4.0.526",
-    input_commit: safeGitHead(root),
+    input_commit: safeGitHead(root, { quiet: false }),
     input_files: [
       STORYBOARD_REL,
       ...(existsSync(path.join(root, VDSL_REL)) ? [VDSL_REL] : []),
@@ -629,12 +629,4 @@ export async function renderPreviewProject(
     error: "",
     outputs: ["output/preview.mp4", "output/preview-faststart.mp4"],
   };
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
 }

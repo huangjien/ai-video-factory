@@ -26,7 +26,7 @@ import {
   type ParsedArticle,
 } from "@video/draft";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import { providerInstance } from "./draft-command.js";

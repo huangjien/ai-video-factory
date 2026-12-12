@@ -1,5 +1,4 @@
-import { selectVideoProvider } from "./video-routing.js";
-import { Option, type Command } from "commander";
+import type { Command } from "commander";
 import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
@@ -15,18 +14,7 @@ import {
   type ImageProviderName,
 } from "@video/make";
 import { buildContactSheet } from "@video/media-generators";
-import {
-  defaultModel,
-  mediaRouting,
-  providerChain,
-  MiniMaxProvider,
-} from "@video/llm";
-import {
-  CloudflareH3LiteVideoProvider,
-  MiniMaxH3VideoProvider,
-} from "@video/media-generators";
 import { parseArticleWithRecovery } from "@video/draft";
-import { generateSceneClips } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
 
 /**
@@ -47,20 +35,11 @@ export interface VisualsOptions {
   rejectScene?: number;
   reason?: string;
   cols?: number;
-  /** Generate per-scene AI clips (multi-beat, H3 flagship) after images. */
-  clipBeats?: boolean;
-  videoProvider?: "minimax-h3" | "cloudflare-h3-lite";
-  /** Restrict clip generation to these 1-based scene numbers. */
-  clipScenes?: number[];
   /** Contact-sheet runner override (tests inject a fail-fast bin). */
   pythonBin?: string;
 }
 
 export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
-  if (opts.videoProvider && !opts.clipBeats) {
-    console.error("--video-provider requires --clip-beats");
-    return 1;
-  }
   const resolved = resolveProjectDir(opts.project, opts.cwd);
   if (!resolved.ok) {
     console.error(resolved.message);
@@ -116,33 +95,6 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
     for (const o of outputs) console.log(`  · ${o}`);
   } else {
     console.log("▷ generate-visuals skipped (--fake / provider none)");
-  }
-
-  // Multi-beat AI clips (H3 flagship, keyframe as character reference).
-  // Spend-heavy: opt-in via --clip-beats, subset via --clip-scenes.
-  if (opts.clipBeats && provider !== "none") {
-    const beatProvider = new MiniMaxProvider();
-    const videoProvider = selectVideoProvider(
-      providerChain(mediaRouting("clip_beats"), opts.videoProvider),
-    );
-    const clipProvider =
-      videoProvider === "cloudflare-h3-lite"
-        ? new CloudflareH3LiteVideoProvider()
-        : new MiniMaxH3VideoProvider();
-    console.log(`▷ generate-scene-clips (${clipProvider.name}, multi-beat)`);
-    const clipLines = await generateSceneClips({
-      projectRoot,
-      article,
-      beatProvider,
-      videoProvider: clipProvider,
-      videoModel: defaultModel("video", videoProvider),
-      ...(opts.clipScenes !== undefined ? { onlyScenes: opts.clipScenes } : {}),
-      ...(article.frontmatter.image_style !== undefined
-        ? { imageStyle: article.frontmatter.image_style }
-        : {}),
-      onLog: (line) => console.error(`  ⏳ ${line}`),
-    });
-    for (const line of clipLines) console.log(`  · ${line}`);
   }
 
   // Contact sheet over whatever images exist now.
@@ -229,20 +181,6 @@ export function registerVisuals(program: Command): void {
       "--image-sources <mode>",
       "historical-picture retrieval: on (default) | off",
     )
-    .option(
-      "--clip-beats",
-      "after images, generate per-scene AI clips (multi-beat)",
-    )
-    .addOption(
-      new Option(
-        "--video-provider <name>",
-        "clip generation provider (default minimax-h3)",
-      ).choices(["minimax-h3", "cloudflare-h3-lite"]),
-    )
-    .option(
-      "--clip-scenes <n,n>",
-      "restrict --clip-beats to these scene numbers, 1-based (e.g. 1,12)",
-    )
     .option("--fake", "skip generation (contact sheet over existing images)")
     .option(
       "--reject <scene>",
@@ -269,21 +207,12 @@ export function registerVisuals(program: Command): void {
           imageProvider?: ImageProviderName;
           fake?: boolean;
           imageSources?: string;
-          clipBeats?: boolean;
-          videoProvider?: VisualsOptions["videoProvider"];
-          clipScenes?: string;
           reject?: number;
           reason?: string;
           cols?: number;
         },
       ) => {
         const sources = parseImageSourcesMode(opts.imageSources);
-        const clipScenes = opts.clipScenes
-          ? opts.clipScenes
-              .split(",")
-              .map((v) => parseInt(v.trim(), 10))
-              .filter((n) => Number.isInteger(n) && n >= 1)
-          : undefined;
         process.exitCode = await runVisualsCli({
           project,
           ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
@@ -292,13 +221,6 @@ export function registerVisuals(program: Command): void {
             : {}),
           ...(opts.fake !== undefined ? { fake: opts.fake } : {}),
           ...(sources !== undefined ? { sources } : {}),
-          ...(opts.clipBeats !== undefined
-            ? { clipBeats: opts.clipBeats }
-            : {}),
-          ...(opts.videoProvider ? { videoProvider: opts.videoProvider } : {}),
-          ...(clipScenes !== undefined && clipScenes.length > 0
-            ? { clipScenes }
-            : {}),
           ...(opts.reject !== undefined ? { rejectScene: opts.reject } : {}),
           ...(opts.reason !== undefined ? { reason: opts.reason } : {}),
           ...(opts.cols !== undefined ? { cols: opts.cols } : {}),

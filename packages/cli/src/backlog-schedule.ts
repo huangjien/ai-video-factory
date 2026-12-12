@@ -9,7 +9,7 @@ import {
 import { homedir } from "node:os";
 import path from "node:path";
 import type { Command } from "commander";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 
 export const DEFAULT_HARVEST_LABEL = "com.aivideofactory.backlog-harvest";
 export const DEFAULT_AUTO_LABEL = "com.aivideofactory.backlog-auto";

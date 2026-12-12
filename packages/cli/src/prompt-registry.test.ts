@@ -6,20 +6,17 @@ import { describe, expect, it } from "vitest";
 //   - a prompt deleted while still referenced → the import throws (and a
 //     name in the cache without a file is impossible by construction).
 // This file lives in @video/cli because only the CLI sits above every
-// consumer package (including ./retrospect-command.ts, which owns the one
-// prompt loaded from inside the CLI itself).
+// consumer package.
 import "@video/agent-storyboard";
 import "@video/audio-plan";
 import "@video/bilibili";
 import "@video/draft";
+import "@video/make";
 import "@video/douyin";
-import "@video/motion";
 import "@video/qa";
 import "@video/research";
 import "@video/review";
-import "@video/script";
 import "@video/youtube";
-import "./retrospect-command.js";
 // The eval harness lives in the CLI too and loads `evals-judge` from the
 // registry, so importing it keeps the coverage assertion below honest.
 import "./prompt-evals.js";

@@ -107,7 +107,7 @@ it("routes image brief expansion through roles.visual with its configured fallba
     await generateSceneVisuals(
       dir,
       parseArticleWithRecovery(articleMd("对比要点乙")).article,
-      { provider: "minimax", sources: "off", videoSources: "off" },
+      { provider: "minimax", sources: "off" },
     );
     expect(requests).toEqual(
       expect.arrayContaining(["scene_1:glm", "scene_2:glm", "scene_2:minimax"]),

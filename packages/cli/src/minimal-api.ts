@@ -16,12 +16,7 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
   {
     invocation: "video draft <topic>",
     purpose:
-      "write `article.md` + `audio-config.yaml` from a topic via MiniMax/GLM (research + script + storyboard + audio plan in one; `--no-audio-plan` to split; `--file <path>` to seed with your raw idea, opinions preserved; **v0.4** `--style <theme>` writes storyboard theme; **v0.4** `--no-captions` skips the caption overlay; `--from-review <project>` revises an existing project from its `video review` report — surgical, no regeneration, project frontmatter preserved)",
-  },
-  {
-    invocation: "video audio-plan <project>",
-    purpose:
-      "(optional) regenerate `audio-config.yaml` after hand-editing article.md",
+      "write `article.md` + `audio-config.yaml` from a topic via MiniMax/GLM (research + script + storyboard + audio plan in one; `--no-audio-plan` to skip audio planning; `--file <path>` to seed with your raw idea, opinions preserved; **v0.4** `--style <theme>` writes storyboard theme; **v0.4** `--no-captions` skips the caption overlay; `--from-review <project>` revises an existing project from its `video review` report — surgical, no regeneration, project frontmatter preserved)",
   },
   {
     invocation: "video make <project>",
@@ -34,19 +29,9 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
       "**v0.8** (optional) generate scene images + a Pillow contact sheet for review; `video approve visuals <project>` freezes the set and `video make` enforces it when `require_visual_approval: true` is set in article.md frontmatter",
   },
   {
-    invocation: "video retrospect <project>",
-    purpose:
-      "**v0.4** ask the LLM for 3 concrete edits to `article.md` based on the latest runs + QA report (writes `projects/<slug>/retrospect.md`); `--dry-run` shows the input without calling the LLM",
-  },
-  {
     invocation: "video status <project> / --all",
     purpose:
       "shows current workflow checkpoint + **v0.4** the latest QA finding count next to the gate + the one next command to run; `--all` lists every project in the repo with its stage marks, last run and next command",
-  },
-  {
-    invocation: "video theme [name] / --cwd <root>",
-    purpose:
-      "**v0.4** palette inspector — list every theme, print one theme's full token set, or resolve `style.theme` from a project's storyboard",
   },
   {
     invocation: "video character list / sheet / approve",
@@ -64,31 +49,16 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
  *  the banner's "Advanced verbs" line and the README back-compat paragraph. */
 export const ADVANCED_VERBS: readonly string[] = [
   // Everything wired in the CLI that the four-command path doesn't cover.
-  // audio-plan and theme are ALSO reachable as recommended-path steps, so
-  // they stay off this "back-compat" list (they used to appear in both).
-  "research",
-  "script",
-  "storyboard",
-  "motion",
-  "audio",
-  "audio-asset",
-  "mix",
-  "edit",
-  "clips",
   "thumbnail",
   "shorts",
   "youtube",
   "bilibili",
   "douyin",
-  "studio",
   "qa",
   "review",
   "revise",
   "validate",
-  "scene",
-  "learn",
   "prompts",
-  "decision",
   "character",
 ];
 
@@ -96,7 +66,6 @@ export const ADVANCED_VERBS: readonly string[] = [
  *  (require_visual_approval in article.md); the workflow stage machine is
  *  untouched (v0.8 plan D1). */
 export const APPROVAL_STAGES: readonly string[] = [
-  "storyboard",
   "review",
   "visuals (opt-in, v0.8)",
 ];

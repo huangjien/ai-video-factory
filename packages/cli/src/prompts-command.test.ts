@@ -33,9 +33,9 @@ describe("video prompts", () => {
   });
 
   it("shows a prompt body by stem", async () => {
-    const out = await run(["show", "retrospect"]);
+    const out = await run(["show", "storyboard"]);
     expect(out).toContain(
-      "You are the Retrospect Agent for the AI Video Factory.",
+      "You are the Storyboard Agent for the AI Video Factory.",
     );
   });
 

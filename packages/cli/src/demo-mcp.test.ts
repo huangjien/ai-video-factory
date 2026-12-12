@@ -16,14 +16,13 @@ import { gitInit } from "./test-git-init.js";
 import { runApprove } from "./workflow-commands.js";
 import { runPreview, runFinal } from "./render-command.js";
 import { runQa } from "./qa-command.js";
-import { runMotion } from "./motion-command.js";
 import { listSceneVersions } from "@video/workflow";
 
 /**
  * Demo 1 — MCP Explainer (plan §35/T7.2): renders the committed example
  * END TO END with real Remotion/ffmpeg renders and checks the §36 DoD
  * items that can be verified mechanically:
- *   storyboard → motion → approve gate → preview (incremental) → QA ok →
+ *   storyboard → approve gate → preview (incremental) → QA ok →
  *   approve review → QA-gated final → FINAL_APPROVED.
  * Deterministic: hand-authored storyboard, silent narration WAVs.
  */
@@ -89,12 +88,6 @@ describe("Demo 1 — MCP Explainer end to end (T7.2, plan §35)", () => {
     ]) {
       makeSilentWav(projectDir, sceneId);
     }
-
-    // Motion first (generation step, pre-approval): baseline plans motion
-    // for the scenes that don't declare animations[] (T4.2).
-    expect(
-      await runMotion({ project: "mcp-explainer", cwd, baseline: true }),
-    ).toBe(0);
 
     // Human gate: preview refuses without an approved storyboard (§36:
     // approval is persisted state).

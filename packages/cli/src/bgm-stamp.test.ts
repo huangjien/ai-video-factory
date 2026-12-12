@@ -270,7 +270,7 @@ describe("runDraft — --bgm with an existing audio-config.yaml (§11 item 7)", 
       expect(code).toBe(0);
       expect(mocks.callAudioPlan).not.toHaveBeenCalled();
       expect(errSpy).toHaveBeenCalledWith(
-        "bgm answer not applied — audio-config.yaml kept; run 'video audio-plan' to regenerate",
+        "bgm answer not applied — audio-config.yaml kept; edit audio-config.yaml to change the BGM",
       );
       // Hand-edits invariant: the file is byte-identical, always.
       expect(await readFile(existing, "utf8")).toBe("voice: keep-me\n");

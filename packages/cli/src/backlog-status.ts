@@ -5,7 +5,7 @@ import type { Command } from "commander";
 import { canonicalLanguage } from "@video/draft";
 import { listRuns, type RunRecord } from "@video/workflow";
 import { makeProgress, type MakeProgress } from "@video/make";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { slugifyProjectName } from "./project-path.js";
 import {
   isStaleDrafting,
@@ -231,7 +231,12 @@ async function entryProgress(
   const links: { lane: string; url: string }[] = [];
   const merged: Record<string, string> = {};
   if (!dirMissing) {
-    for (const kind of ["bili-zh", "yt-zh", "douyin-zh", "wechat-zh"] as const) {
+    for (const kind of [
+      "bili-zh",
+      "yt-zh",
+      "douyin-zh",
+      "wechat-zh",
+    ] as const) {
       const url = publishLink(repoRoot, slug, kind);
       if (url !== null) merged[kind] = url;
     }

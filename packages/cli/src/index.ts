@@ -8,18 +8,8 @@ installStreamGuard();
 
 import { Command } from "commander";
 import { registerNew } from "./new-command.js";
-import { registerMix } from "./mix-command.js";
-import { registerResearch } from "./research-command.js";
 import { registerDraft } from "./draft-command.js";
-import { registerAudioPlan } from "./audio-plan-command.js";
 import { registerMake } from "./make-command.js";
-import { registerEdit } from "./edit-command.js";
-import { registerClips } from "./clips-command.js";
-import { registerScript } from "./script-command.js";
-import { registerStoryboard } from "./storyboard-command.js";
-import { registerMotion } from "./motion-command.js";
-import { registerAudio } from "./audio-command.js";
-import { registerAudioAsset } from "./audio-asset-command.js";
 import { registerReview } from "./review-command.js";
 import { registerRevise } from "./revise-command.js";
 import { registerYouTube } from "./youtube-command.js";
@@ -30,17 +20,12 @@ import { registerThumbnail } from "./thumbnail-command.js";
 import { registerShorts } from "./shorts-command.js";
 import { registerValidate } from "./validate-command.js";
 import { registerStatus } from "./status-command.js";
-import { registerTheme } from "./theme-command.js";
 import { registerCharacter } from "./character-command.js";
 import { registerWorkflow } from "./workflow-commands.js";
 import { registerVisuals } from "./visuals-command.js";
 import { registerPreview } from "./render-command.js";
 import { registerQa } from "./qa-command.js";
-import { registerStudio } from "./studio-command.js";
-import { registerScene } from "./scene-command.js";
 import { registerFinal } from "./render-command.js";
-import { registerRetrospect } from "./retrospect-command.js";
-import { registerLearn } from "./learn-command.js";
 import { registerBacklog } from "./backlog-command.js";
 import { registerDb } from "./db-command.js";
 import { registerPrices } from "./prices-command.js";
@@ -48,7 +33,6 @@ import { registerAnalytics } from "./channel-analytics.js";
 import { registerVertical } from "./vertical-command.js";
 import { registerPrompts } from "./prompts-command.js";
 import { registerTranslate } from "./translate-command.js";
-import { registerDecision } from "./decision-inspect.js";
 import { buildBanner } from "./minimal-api.js";
 import { VERSION } from "./version.js";
 
@@ -70,18 +54,8 @@ program.addHelpText("before", buildBanner(shortVersion));
 // action live next to its runner in *-command.ts.
 for (const register of [
   registerNew,
-  registerMix,
-  registerResearch,
   registerDraft,
-  registerAudioPlan,
   registerMake,
-  registerEdit,
-  registerClips,
-  registerScript,
-  registerStoryboard,
-  registerMotion,
-  registerAudio,
-  registerAudioAsset,
   registerReview,
   registerRevise,
   registerYouTube,
@@ -92,17 +66,12 @@ for (const register of [
   registerShorts,
   registerValidate,
   registerStatus,
-  registerTheme,
   registerCharacter,
   registerWorkflow,
   registerVisuals,
   registerPreview,
   registerQa,
-  registerStudio,
-  registerScene,
   registerFinal,
-  registerRetrospect,
-  registerLearn,
   registerBacklog,
   registerDb,
   registerPrices,
@@ -110,7 +79,6 @@ for (const register of [
   registerVertical,
   registerPrompts,
   registerTranslate,
-  registerDecision,
 ]) {
   register(program);
 }

@@ -7,7 +7,7 @@ import { parseArticleLenient } from "@video/draft";
 import { probeVideoMetaOrNull } from "@video/media";
 import type { Command } from "commander";
 import { parse, stringify } from "yaml";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
 import { wechatCookieFile, wechatPython } from "./wechat-local.js";
 

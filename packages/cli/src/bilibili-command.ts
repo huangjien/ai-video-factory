@@ -1,7 +1,6 @@
 import type { Command } from "commander";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
@@ -10,7 +9,7 @@ import { callBilibili, renderChecklist } from "@video/bilibili";
 import { parseArticleWithRecovery } from "@video/draft";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import type { ChatMessage, Provider } from "@video/llm";
-import { formatRunId } from "@video/workflow";
+import { safeGitHead, formatRunId } from "@video/workflow";
 import { MARK_OK, MARK_RUN, brandBannerLine, channelHeader } from "./ui.js";
 
 export interface BilibiliOptions {
@@ -30,14 +29,6 @@ function sha256OfMessages(messages: ChatMessage[] | undefined): string {
     .map((m) => `${m.role}:${m.content}`)
     .join("\n\n");
   return `sha256:${createHash("sha256").update(text).digest("hex")}`;
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
 }
 
 /** Cumulative runtime from the durations the renderer actually used — the
@@ -191,7 +182,7 @@ export async function runBilibili(opts: BilibiliOptions): Promise<number> {
     status: "succeeded" as const,
     actor: "agent" as const,
     tool: "video-bilibili",
-    input_commit: safeGitHead(projectRoot),
+    input_commit: safeGitHead(projectRoot, { quiet: false }),
     input_files: ["article.md"],
     output_files: [
       "bilibili/package.yaml",

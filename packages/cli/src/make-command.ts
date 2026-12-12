@@ -4,15 +4,13 @@ import {
   computeMakeImpact,
   formatImpact,
   parseImageSourcesMode,
-  parseVideoSourcesMode,
   runMake,
   type ImageSourcesMode,
   type ImageProviderName,
-  type VideoSourcesMode,
 } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import {
   loadBacklogStore,
   novelGatesPending,
@@ -46,7 +44,6 @@ export interface MakeOptions {
   /** Historical-picture retrieval: on (default) | off. */
   sources?: ImageSourcesMode;
   /** Public-domain footage for scene backgrounds: off (default) | on. */
-  videoSources?: VideoSourcesMode;
   /** Local music library dir — BGM tags resolve to {tag}.wav inside it. */
   bgmDir?: string;
   /** Local SFX library dir — same lookup rule as bgmDir. */
@@ -153,9 +150,6 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
       ? { imageProvider: opts.imageProvider }
       : {}),
     ...(opts.sources !== undefined ? { sources: opts.sources } : {}),
-    ...(opts.videoSources !== undefined
-      ? { videoSources: opts.videoSources }
-      : {}),
     ...(opts.voiceCast !== undefined ? { voiceCast: opts.voiceCast } : {}),
     ...(opts.resume !== undefined ? { resume: opts.resume } : {}),
     ...(opts.bgmDir !== undefined ? { bgmDir: opts.bgmDir } : {}),
@@ -282,10 +276,6 @@ export function registerMake(program: Command): void {
       "historical-picture retrieval for scene images: on (default — look for a freely-licensed historical picture for the scenes that show one) | off",
     )
     .option(
-      "--video-sources <mode>",
-      "public-domain footage for scene backgrounds: on|off (default on)",
-    )
-    .option(
       "--voice-cast <mode>",
       "quoted characters get voices of their own when the voice-cast stage decides the film needs it (two speaking roles, two quoted lines): auto (default) | off (single narrator)",
     )
@@ -314,7 +304,6 @@ export function registerMake(program: Command): void {
           fake?: boolean;
           imageProvider?: ImageProviderName;
           imageSources?: string;
-          videoSources?: string;
           voiceCast?: string;
           bgmDir?: string;
           sfxDir?: string;
@@ -323,7 +312,6 @@ export function registerMake(program: Command): void {
         },
       ) => {
         const sources = parseImageSourcesMode(opts.imageSources);
-        const videoSources = parseVideoSourcesMode(opts.videoSources);
         const voiceCast = parseVoiceCastMode(opts.voiceCast);
         process.exitCode = await runMakeCli({
           project,
@@ -333,7 +321,6 @@ export function registerMake(program: Command): void {
             ? { imageProvider: opts.imageProvider }
             : {}),
           ...(sources !== undefined ? { sources } : {}),
-          ...(videoSources !== undefined ? { videoSources } : {}),
           ...(voiceCast !== undefined ? { voiceCast } : {}),
           ...(opts.bgmDir !== undefined ? { bgmDir: opts.bgmDir } : {}),
           ...(opts.sfxDir !== undefined ? { sfxDir: opts.sfxDir } : {}),

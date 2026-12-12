@@ -23,9 +23,7 @@ function warnUnknownTheme(text: string): void {
   console.error(
     `  hint: style.theme "${themeName}" is not a known theme — the renderer will fall back to ${DEFAULT_THEME_NAME}.`,
   );
-  console.error(
-    `        known themes: ${THEME_NAMES.join(", ")}. Run \`video theme\` for the palette index.`,
-  );
+  console.error(`        known themes: ${THEME_NAMES.join(", ")}.`);
 }
 
 export async function runValidate(

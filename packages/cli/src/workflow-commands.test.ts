@@ -109,7 +109,7 @@ describe("runResume — cli-flow branches", () => {
       logs.push(String(m));
     });
     expect(await runResume("wf-resume", projectsRoot)).toBe(0);
-    expect(logs.join("\n")).toContain("video audio");
+    expect(logs.join("\n")).toContain("video make");
   });
 
   it("reports nothing to resume for a FINAL_APPROVED project", async () => {

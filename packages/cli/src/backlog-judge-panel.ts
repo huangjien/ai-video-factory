@@ -39,7 +39,7 @@ import {
   writeBacklogHtml,
 } from "./backlog-html.js";
 import { evidenceExcerpt, runBacklogJudge } from "./backlog-score.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 
 /**
  * `video backlog judge` — two chat models as a panel of commissioning
@@ -343,7 +343,13 @@ export function publishedFilms(repoRoot: string): Film[] {
   if (found === null) return [];
   const rows = [...found.snapshot.rows]
     .filter((row) => row.platform === "youtube" || row.platform === "bilibili")
-    .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0));
+    .sort((a, b) =>
+      a.publishedAt < b.publishedAt
+        ? 1
+        : a.publishedAt > b.publishedAt
+          ? -1
+          : 0,
+    );
   return rows.map((row) => ({
     slug: `${row.platform}:${row.id}`,
     title: row.title.trim(),

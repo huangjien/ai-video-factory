@@ -73,9 +73,7 @@ it fails with an explicit instruction until you approve. Re-run `video make`
 after editing either file — it skips work whose outputs are newer than its
 inputs (`--dry-run` shows what it would do).
 
-The per-stage verbs (`video research`, `video script`, `video storyboard`,
-`video audio`, `video preview`, `video final`, …) still work and are
-documented below, but they are not the recommended path.
+Use the workflow commands below to approve, preview, and finalize a project.
 
 ### No API key? Render the committed demo
 
@@ -98,25 +96,6 @@ node packages/cli/dist/index.js preview --cwd projects/mcp-explainer            
 
 With an LLM key, `video draft` + `video make` renders your own topic — see
 the Quickstart above.
-
-### Remotion Studio — `video studio <project>`
-
-Opens the project's current composition in [Remotion Studio](https://www.remotion.dev/docs/studio) — a live, browser-based preview with a timeline and input-props editing:
-
-```bash
-node packages/cli/dist/index.js studio demo
-# → regenerates packages/video-renderer/.studio/<slug>/ from the storyboard
-#   and starts the Studio web server; Ctrl-C stops it
-```
-
-The Studio server prints its URL (`Server ready - Local: http://localhost:3000`).
-It does **not** open a browser by default — the Remotion CLI would otherwise
-open a tab in your default browser. Pass `--open` to auto-open it.
-
-Re-run `video studio` after editing the storyboard to refresh the composition.
-The generated workspace is a real Remotion project — anything Studio can do
-(props editing, frame scrubbing) works against the pipeline's exact render
-implementation.
 
 ### Global CLI installation
 
@@ -143,7 +122,7 @@ video draft "transformer architectures"  # writes article.md + audio-config.yaml
 #   also derives storyboard.yaml (VDSL) so video length matches audio
 #   → edit projects/.../article.md and projects/.../audio-config.yaml
 #   (--no-audio-plan skips the audio step; an existing audio-config.yaml
-#    is never overwritten — regenerate explicitly with `video audio-plan`)
+#    is never overwritten — edit it directly)
 
 # One command does everything — rendering is human-gated (doc §58):
 video approve storyboard --cwd projects/transformer-architectures
@@ -166,13 +145,10 @@ are newer than its inputs (`--dry-run` shows what it would do).
 | Command                                     | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `video new <id>`                            | scaffold a project under `projects/<id>/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `video draft <topic>`                       | write `article.md` + `audio-config.yaml` from a topic via MiniMax/GLM (research + script + storyboard + audio plan in one; `--no-audio-plan` to split; `--file <path>` to seed with your raw idea, opinions preserved; **v0.4** `--style <theme>` writes storyboard theme; **v0.4** `--no-captions` skips the caption overlay; `--from-review <project>` revises an existing project from its `video review` report — surgical, no regeneration, project frontmatter preserved)                                                     |
-| `video audio-plan <project>`                | (optional) regenerate `audio-config.yaml` after hand-editing article.md                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `video draft <topic>`                       | write `article.md` + `audio-config.yaml` from a topic via MiniMax/GLM (research + script + storyboard + audio plan in one; `--no-audio-plan` to skip audio planning; `--file <path>` to seed with your raw idea, opinions preserved; **v0.4** `--style <theme>` writes storyboard theme; **v0.4** `--no-captions` skips the caption overlay; `--from-review <project>` revises an existing project from its `video review` report — surgical, no regeneration, project frontmatter preserved)                                       |
 | `video make <project>`                      | TTS → audio assets → render → mix (`--dry-run` for a read-only impact table of what would re-run, `--fake` for offline TTS, `--image-provider mock\|minimax\|openai\|gemini\|none`, `--bgm-dir`/`--sfx-dir <dir>` to use your own music library; **v0.8** scene images are content-keyed so visual edits regenerate; **2026-12-08** every step is journaled under `projects/<slug>/runs/`, `--resume` skips the steps the journal proves are done, and the render tail is content-cached so an unchanged re-run does not re-render) |
 | `video visuals <project>`                   | **v0.8** (optional) generate scene images + a Pillow contact sheet for review; `video approve visuals <project>` freezes the set and `video make` enforces it when `require_visual_approval: true` is set in article.md frontmatter                                                                                                                                                                                                                                                                                                 |
-| `video retrospect <project>`                | **v0.4** ask the LLM for 3 concrete edits to `article.md` based on the latest runs + QA report (writes `projects/<slug>/retrospect.md`); `--dry-run` shows the input without calling the LLM                                                                                                                                                                                                                                                                                                                                        |
 | `video status <project> / --all`            | shows current workflow checkpoint + **v0.4** the latest QA finding count next to the gate + the one next command to run; `--all` lists every project in the repo with its stage marks, last run and next command                                                                                                                                                                                                                                                                                                                    |
-| `video theme [name] / --cwd <root>`         | **v0.4** palette inspector — list every theme, print one theme's full token set, or resolve `style.theme` from a project's storyboard                                                                                                                                                                                                                                                                                                                                                                                               |
 | `video character list / sheet / approve`    | manage the 角色圣经 (character bible) shared across films at `<workspace>/assets/characters/` — `list` every character, `sheet <id> <style>` generate a candidate reference sheet (`--provider mock` for offline), `approve <id> <style> <version> --by <name>` promote a candidate to the 正式角色参考 for its art style                                                                                                                                                                                                           |
 | `video prompts / show <name> / path / eval` | **v0.8** inspect the central prompt registry — every LLM prompt body lives as an editable file under `packages/prompts/prompts/`; list them, print one, or get the directory. **v0.10** `eval` runs the golden set in `packages/prompts/evals/` (structural by default, CI-safe; `--judge <provider>` adds the LLM rubric layer)                                                                                                                                                                                                    |
 
@@ -192,14 +168,12 @@ routing per-command with `--model <provider>`. The routing and every model
 id live in [`config/llm.yaml`](config/llm.yaml); `LL_CONFIG` points at a
 YAML file that overrides it.
 
-The fine-grained per-stage verbs (`video research`, `video script`, `video storyboard`, `video audio`, `video audio-asset`, `video mix`, `video motion`, `video qa`, `video scene`, `video final`, `video preview`, `video approve`/`reject`/`rollback`, `video review`, `video revise`, `video youtube`, `video thumbnail`, `video shorts`, `video bilibili`, `video douyin`, `video status`/`video resume`, `video validate`, `video studio`, `video theme`, `video learn`, `video prompts`, `video character`) remain wired for back-compat with projects created before the minimal API but are not part of the recommended path.
+Use `video --help` for current commands, including publishing, localization, and backlog automation.
 
 ### Theme presets
 
 `style.theme` (set on `video draft --style <name>` or written directly into
-`article.md` / `storyboard.yaml`) selects one of nine built-in palettes. Use
-`video theme` to print the index, `video theme <name>` for one palette, or
-`video theme --cwd <root>` to resolve a project's current theme. Unknown
+`article.md` / `storyboard.yaml`) selects one of nine built-in palettes. The table below lists the available palettes. Unknown
 values fall back to `paper-light` (the v0.4.3 default) at render time and
 `video validate` surfaces a hint when an unknown name is detected.
 
@@ -430,15 +404,6 @@ from the thumbnail with a concrete ratio for text-only requests. It is the
 balance-charging credential in its own variable is what confines recharged
 money to H3-Lite.
 
-### Full v0.2 pipeline (now complete)
-
-```
-new → research → script → storyboard → audio → review → preview → final → youtube → thumbnail → shorts
-```
-
-Each step writes files that the next step consumes, with human gates at
-every generator boundary. AI never auto-publishes; humans decide.
-
 ### What's NOT here yet (deferred — no verified spec)
 
 - **GLM image provider** — GLM Coding Plan docs don't document an image
@@ -477,7 +442,7 @@ sfx: # optional: scene-keyed SFX cues
 - SFX cue keys MUST match `scene_N` where N is 1-based.
 - CLI flags (`--bgm`, `--bgm-fade-in`, `--bgm-fade-out`, `--sfx`) override the file.
 - Files referenced in `sfx` MUST exist in `assets/audio-assets/sfx/<tag>.wav`
-  (from `video audio-asset --sfx <tag>`); the CLI gives a readable error
+ ; the CLI gives a readable error
   with the next-step hint if a cue is missing.
 
 ### `audio-assets/mix.yaml` (legacy)
@@ -498,31 +463,9 @@ schema, the fade semantics and the file layout are the same. A project
 that keeps the legacy file keeps mixing the way it did; the mixer says
 so on every run.
 
-### `video final --mix`
+### Mixing a final render
 
-After the normal final render, `video final --mix` calls `video mix` so the
-published artifact is `output/final-mixed.mp4` (narration + ducked BGM +
-SFX cues) instead of the bare narration-only mp4.
-
-```bash
-video audio "demo"               # assets/audio/scene-N.wav
-video audio-asset "demo" --bgm calm --sfx whoosh
-# declare the cues + fades in audio-config.yaml
-video final --mix --cwd projects/demo    # produces output/final-mixed.mp4
-```
-
-## Audio Mixing (v0.3.4)
-
-`video mix` combines per-scene narration TTS (`assets/audio/scene-N.wav` from
-`video audio`) with a background music track (`assets/audio-assets/bgm/*.wav`
-from `video audio-asset`) into one final-mixed mp4.
-
-```bash
-video audio "demo"           # produces assets/audio/scene-N.wav (narration)
-video audio-asset "demo" --bgm calm   # produces assets/audio-assets/bgm/calm.wav
-video mix "demo"
-# → projects/demo/output/final-mixed.mp4  (narration + ducked BGM, AAC 192k)
-```
+`video make <project>` produces `output/final-mixed.mp4`, including narration, music and SFX from `audio-config.yaml`. For an approved project with prepared narration, `video final <project> --mix` renders and mixes using the same configuration.
 
 ### How mixing works
 
@@ -546,35 +489,9 @@ speaking and floats back up between lines. Volume automation is the simple
   ducking under narration (would require a per-cue sidechaincompress
   keyed off the narration stream — v0.4+).
 
-## Audio Assets (v0.3.3)
+## Audio assets
 
-`video audio-asset` adds **background music** and **sound effects** to a
-project. Per doc §60 (Advanced Audio), this is the BGM/SFX asset layer —
-actual mixing into the final mp4 is a separate concern (v0.3.4+).
-
-```bash
-node packages/cli/dist/index.js new "demo"
-node packages/cli/dist/index.js audio-asset "demo" --bgm calm --sfx whoosh
-# → projects/demo/assets/audio-assets/bgm/calm.wav (mock placeholder by default)
-# → projects/demo/assets/audio-assets/sfx/whoosh.wav
-```
-
-### Providers
-
-- **`mock`** (default) — deterministic 1-second silent WAV placeholder. No
-  network. Useful for testing the pipeline without real audio assets.
-- **`file-based`** — looks up `{tag}.wav` (or any filename containing the
-  tag) in `--bgm-dir` / `--sfx-dir`. Pass the directories to activate.
-  Real providers (Suno, ElevenLabs, etc.) plug into the same
-  `AudioAssetProvider` interface — v0.3.3 ships the contract + two
-  implementations.
-
-### Licensing
-
-The `file-based` provider reads a sibling `{tag}.license.txt` if present
-and records the license on the run record. Otherwise the run record
-labels the asset "user-provided (no license file found)" — humans are
-responsible for verifying licensing.
+Configure music and SFX in `audio-config.yaml`. The make pipeline resolves music from the project or the curated library. To supply your own effects, place the WAV files under `assets/audio-assets/sfx/` and reference their tags in the configuration.
 
 ## YouTube Automation
 
@@ -700,8 +617,8 @@ forwards to `video` (or to `bin/video`, a thin shell wrapper).
 
 ```bash
 bin/video new "demo"
-bin/video research "AI 思维链"
-bin/video storyboard "AI 思维链" --from-research projects/.../research
+bin/video draft "AI 思维链"
+bin/video approve storyboard "AI 思维链"
 bin/video preview --cwd projects/demo
 ```
 
@@ -786,7 +703,7 @@ never have the final decision; only the human does).
 
 ### When to run
 
-Run `video review` after `video script` + `video audio` and before `video preview`. If
+Run `video review` after drafting and before final approval. If
 any section's overall is `warn` or `fail`, fix the underlying issue (the
 observations tell you what), then re-run.
 
@@ -831,159 +748,9 @@ fact-check finding the research could not verify carries the no-source rule
 ("soften the claim — do not add a citation"), so the reviser cannot invent a
 book title nobody supplied.
 
-## Voice + Subtitle (v0.2.4)
+## Voice and subtitles
 
-`video audio` synthesizes real voiceover for the video using the Edge TTS
-service (no API key needed) and writes per-scene WAVs + a captions file.
-
-```bash
-node packages/cli/dist/index.js script "AI 思维链"   # produces script/script.zh-CN.md
-node packages/cli/dist/index.js audio "AI 思维链"   # synth + srt
-# → projects/ai-思维链/assets/audio/scene-N.wav (one per scene, exact duration)
-# → projects/ai-思维链/captions/zh-CN.srt
-```
-
-### Provider abstraction
-
-- **`EdgeTTSProvider`** (default) — Microsoft Edge online TTS via a Python
-  `edge-tts` sidecar (`packages/tts/python/tts_worker.py`; the JS
-  `edge-tts-universal` transport hangs and was replaced). No API key. May
-  fail offline; gracefully errors out with the provider name + status.
-- **`FakeTTSProvider`** — silent WAV for tests + CI. Pass `--fake` to `video
-audio` to use it (no network).
-
-### Wiring audio into the preview
-
-Once `video audio` has produced per-scene WAVs, add `audio: assets/audio/scene-NN.wav`
-to the corresponding scene's `narration:` block in `storyboard.yaml`. The
-existing `video preview` picks up real audio automatically (Remotion mounts
-the `<Audio>` component for any scene with `audio` set).
-
-### Cost
-
-Edge TTS is free. There is no per-character or per-request cost.
-
-## Script Agent (v0.2.3)
-
-`video script` drafts a Chinese-language script for the video. Per doc §28,
-the script follows the 7-section narrative spine:
-
-> Hook → Problem → Explanation → Example → Comparison → Implication → Conclusion
-
-The structure is a recommended default; the agent adapts it when you pass a
-`--direction`.
-
-```bash
-export MINIMAX_API_KEY=...
-node packages/cli/dist/index.js script "AI 思维链" --duration 40 \
-  --from-research projects/ai-思维链/research
-# → projects/ai-思维链/script/script.zh-CN.md (all 7 sections)
-# → runs/<id>.yaml with provider/model/prompt_hash/tokens/cost
-```
-
-The script file is plain Markdown with one `## Section` per heading — easy
-to edit in any editor. Pass `--lang en-US` to produce `script.en-US.md`
-instead.
-
-### Wiring it into the storyboard
-
-```bash
-node packages/cli/dist/index.js storyboard "AI 思维链" \
-  --from-script projects/ai-思维链/script/script.zh-CN.md
-```
-
-The script's 7 sections appear in the storyboard prompt as supporting
-context — the Storyboard Agent still produces its own draft (mapped to
-the script's flow, but structurally free).
-
-### Full v0.2 chain
-
-```bash
-video research "<topic>"        → research/{research.md, sources.yaml, claims.yaml}
-video script "<topic>" \         → script/script.zh-CN.md (or en-US)
-  --from-research ...
-video storyboard "<topic>" \     → storyboard/storyboard.yaml
-  --from-research ... \
-  --from-script ...
-video preview / video final        → MP4
-```
-
-Each step is independently editable; the agents never overwrite a human
-edit without explicit re-invocation.
-
-## Research Agent (v0.2.2)
-
-`video research` gathers facts and source links about any topic before you draft
-the storyboard. It produces three human-reviewable files in
-`projects/<slug>/research/`:
-
-- `research.md` — narrative with `> **Fact (source: ...):** ...` and `> **Opinion:** ...` callouts
-- `sources.yaml` — provenance (url / title / accessed / snippet)
-- `claims.yaml` — each claim tagged `fact` / `opinion` / `uncertain` / `needs_human`
-
-Any `uncertain` / `needs_human` claim is surfaced at the top of
-`research.md` under `## Needs human review` so you see them first.
-
-```bash
-export MINIMAX_API_KEY=...   # required for the default GLM provider + MiniMax web search
-
-node packages/cli/dist/index.js research "AI 思维链" --duration 40
-# → projects/ai-思维链/research/{research.md, sources.yaml, claims.yaml}
-# → runs/<id>.yaml with provider/model/prompt_hash/tokens/cost
-# → next: edit, then `video storyboard --from-research projects/ai-思维链/research`
-```
-
-### Web search
-
-Enabled by default via MiniMax Coding Plan `/v1/coding_plan/search`.
-Disable with `--no-web` if you prefer the LLM's training-data-only view
-(useful for evergreen topics or when API budget is tight). If web search
-fails, the output is still produced but `meta.web_search_failed: true`
-in `runs/<id>.yaml` so the failure is visible — never silently fabricated.
-
-### Consuming research in the storyboard
-
-```bash
-node packages/cli/dist/index.js storyboard "AI 思维链" \
-  --from-research projects/ai-思维链/research
-```
-
-The research context is injected as supporting evidence; the Storyboard
-Agent still produces its own draft (it doesn't replace the researcher's
-work — it cites and weighs it).
-
-## Storyboard Agent (v0.2)
-
-`video storyboard` drafts a VDSL storyboard from a topic by calling an LLM
-(MiniMax by default, GLM as fallback). The draft lands at
-`projects/<slug>/storyboard/storyboard.yaml` for human review before
-`video preview` ever touches it.
-
-```bash
-export MINIMAX_API_KEY=...   # required for the default MiniMax provider
-export GLM_API_KEY=...        # enables fallback to GLM if MiniMax fails
-
-node packages/cli/dist/index.js storyboard "AI 思维链" --duration 40
-# → scaffolds projects/ai-思维链/, drafts storyboard.yaml, writes runs/<id>.yaml
-# → next: edit, then `video approve storyboard`, then `video preview`
-```
-
-The CLI never logs the key, never writes it to disk, and never includes
-it in `runs/<id>.yaml` (verified by an integration test that greps the
-whole project tree).
-
-### Which provider?
-
-Default from `llm.config.yaml` if present, otherwise `minimax` for
-`storyboard` role with `glm` as fallback (matches doc §6 example). Pass
-`--model minimax` or `--model glm` to override for one command.
-
-### What's intentionally NOT here yet
-
-Per doc §66 dev order, v0.2 phase 1 ships ONLY the Storyboard Agent.
-Research Agent (§55), Script Agent (§55), Voice/Subtitle (§56),
-Review Agent (§57), and Pi Extension (§58) are subsequent phases —
-each gets its own plan.
+`video make` synthesizes narration and writes captions. Hand-authored storyboards can link audio files directly; use `video approve storyboard` and `video preview` to render them.
 
 ## Benchmark
 
@@ -1028,10 +795,6 @@ caption` burns the scene's short `caption:` label instead — but that
   level findings exit 1 (existing behaviour, preserved); the latest
   count is printed under `video status` so users see the gate without
   running `video qa`.
-- **`video retrospect <project>`**: cheap LLM call that reads the last
-  few `runs/*.yaml` + `qa/render-report.json` and writes
-  `projects/<slug>/retrospect.md` with 3 specific edits to
-  `article.md` for the next render.
 - **CLI banner** (`video` / `video --help`): minimal-API quickstart appears
   above the verb list.
 

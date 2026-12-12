@@ -10,9 +10,6 @@
       "path": "../../packages/vdsl"
     },
     {
-      "path": "../../packages/motion"
-    },
-    {
       "path": "../../packages/qa"
     },
     {
@@ -47,9 +44,6 @@
     },
     {
       "path": "../../packages/make"
-    },
-    {
-      "path": "../../packages/script"
     },
     {
       "path": "../../packages/tts"

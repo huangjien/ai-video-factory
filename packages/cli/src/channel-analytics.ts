@@ -27,7 +27,7 @@ import {
   text,
   type PullDeps,
 } from "./channel-analytics-pull.js";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import { backlogPath, loadBacklogStore } from "./backlog-store.js";
 import {
   defaultClientSecretPath,

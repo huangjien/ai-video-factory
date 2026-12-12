@@ -9,7 +9,7 @@ import {
   quoteColonScalars,
 } from "@video/llm";
 import type { ChatMessage, Provider } from "@video/llm";
-import { findRepoRoot } from "./learn-command.js";
+import { findRepoRoot } from "./repo-root.js";
 import {
   loadBacklogForJudging,
   type BacklogEntry,

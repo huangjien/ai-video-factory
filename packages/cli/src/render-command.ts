@@ -1,9 +1,9 @@
 import type { Command } from "commander";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { execSync } from "node:child_process";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
 import {
+  safeGitHead,
   formatRunId,
   readProjectState,
   transition,
@@ -75,7 +75,7 @@ export interface FinalOptions {
    * `${cwd ?? "."}/projects/<slug>`. Mutually convenient with the project
    * positional arg on the CLI; cwd overrides it when both are present. */
   projectName?: string;
-  /** When true, after rendering the bare mp4, run `video mix` to replace
+  /** When true, after rendering the bare mp4, mix to replace
    * `output/final-mixed.mp4` as the published artifact (narrration + BGM + SFX
    * cues per audio-assets/mix.yaml). */
   mix?: boolean;
@@ -150,7 +150,7 @@ export async function runFinal(
         status: "failed",
         actor: "tool",
         tool: "qa-gate",
-        input_commit: safeGitHead(root),
+        input_commit: safeGitHead(root, { quiet: false }),
         input_files: [STORYBOARD_REL],
         output_files: [],
         created_at: new Date().toISOString(),
@@ -203,7 +203,7 @@ export async function runFinal(
     actor: "tool",
     tool: "remotion",
     tool_version: "4.0.526",
-    input_commit: safeGitHead(root),
+    input_commit: safeGitHead(root, { quiet: false }),
     input_files: [
       STORYBOARD_REL,
       ...(existsSync(path.join(root, VDSL_REL)) ? [VDSL_REL] : []),
@@ -234,14 +234,23 @@ export async function runFinal(
   console.log(`✓ final rendered: ${faststartOut}`);
   if (resolved.mix) {
     try {
-      const { runMix } = await import("./mix-command.js");
-      const mixCode = await runMix({ project: path.basename(root), cwd: root });
-      if (mixCode !== 0) {
+      const { loadAudioConfig, mixOptionsFromAudioConfig, mixProject } =
+        await import("@video/make");
+      const config = await loadAudioConfig(root);
+      const mix = await mixProject(
+        root,
+        await mixOptionsFromAudioConfig(root, config),
+      );
+      for (const warning of mix.warnings) console.error(`  ! ${warning}`);
+      if (!mix.ok) {
+        for (const line of mix.lines) console.error(line);
+        if (mix.error !== "") console.error(`✗ ${mix.error}`);
         console.error(
-          `final: mix step exited ${mixCode}; bare narration mp4 is still at output/final-faststart.mp4`,
+          "final: bare narration mp4 is still at output/final-faststart.mp4",
         );
-        return mixCode;
+        return 1;
       }
+      for (const line of mix.lines) console.log(line);
       console.log(
         `  audio: final-mixed.mp4 replaces narration-only mp4 as the published artifact`,
       );
@@ -251,14 +260,6 @@ export async function runFinal(
     }
   }
   return 0;
-}
-
-function safeGitHead(cwd: string): string {
-  try {
-    return execSync("git rev-parse HEAD", { cwd, encoding: "utf8" }).trim();
-  } catch {
-    return "unknown";
-  }
 }
 
 // Re-export for convenience
@@ -302,7 +303,7 @@ export function registerFinal(program: Command): void {
     .option("--cwd <dir>", "project root")
     .option(
       "--mix",
-      "after rendering, run video mix to produce final-mixed.mp4 with narration + BGM + SFX cues",
+      "after rendering, mix to produce final-mixed.mp4 with narration + BGM + SFX cues",
     )
     .option(
       "--force",

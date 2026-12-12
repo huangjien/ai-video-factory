@@ -194,7 +194,7 @@ describe("CLI pipeline integration — runPreview / runFinal / runStatus / workf
   );
 
   it(
-    "writes vdsl.yaml, caches per-scene renders, versions scenes, restores (§6/§26/Principle 1)",
+    "writes vdsl.yaml, caches per-scene renders, versions scenes (§6/§26/Principle 1)",
     async () => {
       const code = await runPreview(projectName, projectCwd);
       expect(code).toBe(0);
@@ -248,19 +248,6 @@ describe("CLI pipeline integration — runPreview / runFinal / runStatus / workf
       expect(
         (await listSceneVersions(projectDir, "scene-02")).map((v) => v.version),
       ).toEqual([1, 2]);
-
-      // Restore v1: splices the old fragment back; only scene-02 re-renders.
-      const { runSceneRestore } = await import("./scene-command.js");
-      expect(
-        await runSceneRestore(projectName, "scene-02", 1, projectCwd),
-      ).toBe(0);
-      const m1c = statSync(f1).mtimeMs;
-      expect(await runPreview(projectName, projectCwd)).toBe(0);
-      expect(statSync(f1).mtimeMs).toBe(m1c);
-      expect(statSync(f2).mtimeMs).not.toBe(m2b);
-      const restored = readFileSync(sbPath, "utf8");
-      expect(restored).toContain('text: "world"');
-      expect(restored).not.toContain("world v2");
     },
     RENDER_TIMEOUT,
   );

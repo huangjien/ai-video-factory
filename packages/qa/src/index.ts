@@ -319,7 +319,7 @@ export async function buildRenderReport(
       level: "error",
       check: "assets",
       message: `missing files: ${missing.join(", ")}`,
-      fix: "Regenerate with `video make` / `video audio`, or remove the dangling reference from the storyboard.",
+      fix: "Regenerate with `video make`, or remove the dangling reference from the storyboard.",
     });
   }
 

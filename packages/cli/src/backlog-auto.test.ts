@@ -69,6 +69,7 @@ vi.mock("./backlog-judge-panel.js", async (importOriginal) => ({
 }));
 vi.mock("@video/workflow", () => ({
   writeRun: vi.fn(async () => undefined),
+  safeGitHead: () => "unknown",
   formatRunId: (stage: string) => `${stage}-test`,
   approveCheckpoint: (...a: unknown[]) =>
     (approveMock as (...x: unknown[]) => unknown)(...a),

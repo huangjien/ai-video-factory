@@ -139,8 +139,8 @@ export async function runResume(
   // CLI-flow project: resume from the recorded state — print where we are
   // and the exact next command (§25: resume, not restart).
   const next: Record<string, string> = {
-    init: "video storyboard <topic> --cwd .  (or video script / video research first)",
-    storyboard: "video audio <project>  (then video review, video preview)",
+    init: "video draft <topic> --cwd .",
+    storyboard: "video make <project>  (after storyboard approval)",
     review: "video approve review --cwd .  (then video final)",
     final: "video youtube <project>  (publishing metadata)",
   };

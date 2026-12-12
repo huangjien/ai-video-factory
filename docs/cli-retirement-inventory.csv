@@ -1,0 +1,666 @@
+path,lines,test_file,feature_group,treatment
+packages/agent-storyboard/src/agent.test.ts,220,yes,Standalone authoring and audio verbs,retirement candidate
+packages/agent-storyboard/src/agent.ts,150,no,Standalone authoring and audio verbs,retirement candidate
+packages/agent-storyboard/src/index.ts,2,no,Standalone authoring and audio verbs,retirement candidate
+packages/agent-storyboard/src/prompt.test.ts,73,yes,Standalone authoring and audio verbs,retirement candidate
+packages/agent-storyboard/src/prompt.ts,44,no,Standalone authoring and audio verbs,retirement candidate
+packages/agent-storyboard/src/research-context.test.ts,37,yes,Standalone authoring and audio verbs,retirement candidate
+packages/agent-storyboard/src/test-fixtures.ts,44,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/audio-asset-command.ts,180,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/audio-command.ts,197,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/audio-integration.test.ts,115,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/audio-plan-command.test.ts,139,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/audio-plan-command.ts,159,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/mix-command.ts,208,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/mix-integration.test.ts,333,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/mix-narration-order.test.ts,87,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/mix-options.test.ts,82,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/motion-command.test.ts,234,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/motion-command.ts,393,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/motion-integration.test.ts,152,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/research-command.ts,192,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/research-integration.test.ts,176,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/script-command.test.ts,129,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/script-command.ts,250,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/script-integration.test.ts,102,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/storyboard-command.test.ts,138,yes,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/storyboard-command.ts,276,no,Standalone authoring and audio verbs,retirement candidate
+packages/cli/src/storyboard-integration.test.ts,198,yes,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/adapter.ts,59,no,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/agent.test.ts,96,yes,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/agent.ts,133,no,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/decision.test.ts,230,yes,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/decision.ts,232,no,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/heuristics.ts,88,no,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/index.ts,39,no,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/motion.test.ts,233,yes,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/plan.ts,172,no,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/prompt.test.ts,124,yes,Standalone authoring and audio verbs,retirement candidate
+packages/motion/src/prompt.ts,90,no,Standalone authoring and audio verbs,retirement candidate
+packages/research/src/agent.test.ts,167,yes,Retained exception,retained
+packages/research/src/agent.ts,107,no,Retained exception,retained
+packages/research/src/index.ts,24,no,Retained exception,retained
+packages/research/src/prompt.test.ts,43,yes,Retained exception,retained
+packages/research/src/prompt.ts,36,no,Retained exception,retained
+packages/research/src/schemas.test.ts,154,yes,Retained exception,retained
+packages/research/src/schemas.ts,168,no,Retained exception,retained
+packages/research/src/url.test.ts,121,yes,Retained exception,retained
+packages/research/src/urls.property.test.ts,31,yes,Retained exception,retained
+packages/research/src/web-search.test.ts,121,yes,Retained exception,retained
+packages/research/src/web-search.ts,83,no,Retained exception,retained
+packages/script/src/agent.test.ts,82,yes,Standalone authoring and audio verbs,retirement candidate
+packages/script/src/agent.ts,50,no,Standalone authoring and audio verbs,retirement candidate
+packages/script/src/index.ts,7,no,Standalone authoring and audio verbs,retirement candidate
+packages/script/src/prompt.test.ts,61,yes,Standalone authoring and audio verbs,retirement candidate
+packages/script/src/prompt.ts,43,no,Standalone authoring and audio verbs,retirement candidate
+packages/script/src/schemas.test.ts,76,yes,Standalone authoring and audio verbs,retirement candidate
+packages/script/src/schemas.ts,29,no,Standalone authoring and audio verbs,retirement candidate
+packages/audio-assets/src/index.ts,27,no,Shared / retained,shared or retained
+packages/audio-assets/src/local-library.test.ts,206,yes,Shared / retained,shared or retained
+packages/audio-assets/src/local-library.ts,213,no,Shared / retained,shared or retained
+packages/audio-assets/src/providers.test.ts,145,yes,Shared / retained,shared or retained
+packages/audio-assets/src/providers.ts,195,no,Shared / retained,shared or retained
+packages/audio-assets/src/schemas.test.ts,62,yes,Shared / retained,shared or retained
+packages/audio-assets/src/schemas.ts,65,no,Shared / retained,shared or retained
+packages/audio-mix/src/bgm-timeline.test.ts,151,yes,Shared / retained,shared or retained
+packages/audio-mix/src/bgm-timeline.ts,160,no,Shared / retained,shared or retained
+packages/audio-mix/src/index.ts,23,no,Shared / retained,shared or retained
+packages/audio-mix/src/mix-filter-graph.test.ts,93,yes,Shared / retained,shared or retained
+packages/audio-mix/src/mix-with-spec.test.ts,121,yes,Shared / retained,shared or retained
+packages/audio-mix/src/mix-yaml.test.ts,67,yes,Shared / retained,shared or retained
+packages/audio-mix/src/mix-yaml.ts,44,no,Shared / retained,shared or retained
+packages/audio-mix/src/mix.property.test.ts,64,yes,Shared / retained,shared or retained
+packages/audio-mix/src/mix.test.ts,127,yes,Shared / retained,shared or retained
+packages/audio-mix/src/mix.ts,390,no,Shared / retained,shared or retained
+packages/audio-plan/src/agent.test.ts,143,yes,Shared / retained,shared or retained
+packages/audio-plan/src/agent.ts,118,no,Shared / retained,shared or retained
+packages/audio-plan/src/index.ts,12,no,Shared / retained,shared or retained
+packages/audio-plan/src/prompt.test.ts,71,yes,Shared / retained,shared or retained
+packages/audio-plan/src/prompt.ts,58,no,Shared / retained,shared or retained
+packages/audio-plan/src/schemas.test.ts,125,yes,Shared / retained,shared or retained
+packages/audio-plan/src/schemas.ts,60,no,Shared / retained,shared or retained
+packages/cli/src/bgm-stamp.test.ts,281,yes,Shared / retained,shared or retained
+packages/cli/src/command-guards.test.ts,671,yes,Shared / retained,shared or retained
+packages/cli/src/demo-ai-concept.test.ts,127,yes,Shared / retained,shared or retained
+packages/cli/src/demo-devops.test.ts,100,yes,Shared / retained,shared or retained
+packages/cli/src/demo-mcp.test.ts,160,yes,Shared / retained,shared or retained
+packages/cli/src/draft-command.test.ts,774,yes,Shared / retained,shared or retained
+packages/cli/src/draft-command.ts,1574,no,Shared / retained,shared or retained
+packages/cli/src/draft-frontmatter.test.ts,52,yes,Shared / retained,shared or retained
+packages/cli/src/ensure-project.ts,20,no,Shared / retained,shared or retained
+packages/cli/src/headless.test.ts,32,yes,Shared / retained,shared or retained
+packages/cli/src/headless.ts,23,no,Shared / retained,shared or retained
+packages/cli/src/history-selection.property.test.ts,88,yes,Shared / retained,shared or retained
+packages/cli/src/index.ts,132,no,Shared / retained,shared or retained
+packages/cli/src/make-command.test.ts,310,yes,Shared / retained,shared or retained
+packages/cli/src/make-command.ts,356,no,Shared / retained,shared or retained
+packages/cli/src/media-integration.test.ts,182,yes,Shared / retained,shared or retained
+packages/cli/src/minimal-api.test.ts,93,yes,Shared / retained,shared or retained
+packages/cli/src/minimal-api.ts,183,no,Shared / retained,shared or retained
+packages/cli/src/new-command.ts,134,no,Shared / retained,shared or retained
+packages/cli/src/pipeline-integration.test.ts,618,yes,Shared / retained,shared or retained
+packages/cli/src/progress-ui.test.ts,85,yes,Shared / retained,shared or retained
+packages/cli/src/project-path.property.test.ts,37,yes,Shared / retained,shared or retained
+packages/cli/src/project-path.test.ts,139,yes,Shared / retained,shared or retained
+packages/cli/src/project-path.ts,201,no,Shared / retained,shared or retained
+packages/cli/src/prompt-registry.test.ts,45,yes,Shared / retained,shared or retained
+packages/cli/src/qa-command.test.ts,128,yes,Shared / retained,shared or retained
+packages/cli/src/qa-command.ts,168,no,Shared / retained,shared or retained
+packages/cli/src/render-command.ts,316,no,Shared / retained,shared or retained
+packages/cli/src/scheduling.property.test.ts,82,yes,Shared / retained,shared or retained
+packages/cli/src/stage-guard.test.ts,72,yes,Shared / retained,shared or retained
+packages/cli/src/stage-guard.ts,35,no,Shared / retained,shared or retained
+packages/cli/src/status-command.test.ts,274,yes,Shared / retained,shared or retained
+packages/cli/src/status-command.ts,255,no,Shared / retained,shared or retained
+packages/cli/src/status-overview.test.ts,196,yes,Shared / retained,shared or retained
+packages/cli/src/status-overview.ts,193,no,Shared / retained,shared or retained
+packages/cli/src/stream-guard.test.ts,59,yes,Shared / retained,shared or retained
+packages/cli/src/stream-guard.ts,54,no,Shared / retained,shared or retained
+packages/cli/src/test-git-init.ts,17,no,Shared / retained,shared or retained
+packages/cli/src/ui.ts,108,no,Shared / retained,shared or retained
+packages/cli/src/validate-command.test.ts,144,yes,Shared / retained,shared or retained
+packages/cli/src/validate-command.ts,67,no,Shared / retained,shared or retained
+packages/cli/src/version.ts,6,no,Shared / retained,shared or retained
+packages/cli/src/workflow-commands.test.ts,201,yes,Shared / retained,shared or retained
+packages/cli/src/workflow-commands.ts,298,no,Shared / retained,shared or retained
+packages/cli/src/wrapper.property.test.ts,84,yes,Shared / retained,shared or retained
+packages/draft/src/agent.test.ts,465,yes,Shared / retained,shared or retained
+packages/draft/src/agent.ts,210,no,Shared / retained,shared or retained
+packages/draft/src/animation-emitter.test.ts,41,yes,Shared / retained,shared or retained
+packages/draft/src/animation-emitter.ts,117,no,Shared / retained,shared or retained
+packages/draft/src/article-md.ts,103,no,Shared / retained,shared or retained
+packages/draft/src/channel-profile.test.ts,277,yes,Shared / retained,shared or retained
+packages/draft/src/channel-profile.ts,77,no,Shared / retained,shared or retained
+packages/draft/src/image-prompt.test.ts,540,yes,Shared / retained,shared or retained
+packages/draft/src/image-prompt.ts,468,no,Shared / retained,shared or retained
+packages/draft/src/image-style.test.ts,123,yes,Shared / retained,shared or retained
+packages/draft/src/image-style.ts,129,no,Shared / retained,shared or retained
+packages/draft/src/index.ts,206,no,Shared / retained,shared or retained
+packages/draft/src/prompt.test.ts,267,yes,Shared / retained,shared or retained
+packages/draft/src/prompt.ts,118,no,Shared / retained,shared or retained
+packages/draft/src/scene-identity.ts,70,no,Shared / retained,shared or retained
+packages/draft/src/schemas.test.ts,1034,yes,Shared / retained,shared or retained
+packages/draft/src/schemas.ts,790,no,Shared / retained,shared or retained
+packages/draft/src/storyboard.property.test.ts,108,yes,Shared / retained,shared or retained
+packages/draft/src/visual-builders.test.ts,184,yes,Shared / retained,shared or retained
+packages/draft/src/visual-builders.ts,287,no,Shared / retained,shared or retained
+packages/draft/src/visual-classifier.test.ts,42,yes,Shared / retained,shared or retained
+packages/draft/src/visual-classifier.ts,53,no,Shared / retained,shared or retained
+packages/learn/src/index.ts,31,no,Shared / retained,shared or retained
+packages/learn/src/learn.test.ts,334,yes,Shared / retained,shared or retained
+packages/learn/src/proposal.ts,64,no,Shared / retained,shared or retained
+packages/learn/src/questions.ts,114,no,Shared / retained,shared or retained
+packages/learn/src/rules.ts,60,no,Shared / retained,shared or retained
+packages/learn/src/schemas.ts,111,no,Shared / retained,shared or retained
+packages/learn/src/store.ts,177,no,Shared / retained,shared or retained
+packages/llm/smoke-structured.mjs,28,no,Shared / retained,shared or retained
+packages/llm/src/config.ts,376,no,Shared / retained,shared or retained
+packages/llm/src/decision/consult.test.ts,195,yes,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/consult.ts,200,no,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/contract.test.ts,104,yes,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/contract.ts,365,no,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/derive.test.ts,91,yes,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/derive.ts,87,no,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/google.test.ts,295,yes,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/google.ts,281,no,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/index.ts,57,no,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/minimax.test.ts,310,yes,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/minimax.ts,523,no,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/openai.test.ts,346,yes,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/openai.ts,306,no,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/runtime.test.ts,253,yes,LLM decision and advisory QA,retirement candidate
+packages/llm/src/decision/runtime.ts,241,no,LLM decision and advisory QA,retirement candidate
+packages/llm/src/fallback.property.test.ts,69,yes,Shared / retained,shared or retained
+packages/llm/src/gemini.ts,155,no,Shared / retained,shared or retained
+packages/llm/src/generator-pool.test.ts,45,yes,Shared / retained,shared or retained
+packages/llm/src/generator-pool.ts,42,no,Shared / retained,shared or retained
+packages/llm/src/glm.test.ts,242,yes,Shared / retained,shared or retained
+packages/llm/src/glm.ts,206,no,Shared / retained,shared or retained
+packages/llm/src/http.test.ts,74,yes,Shared / retained,shared or retained
+packages/llm/src/http.ts,94,no,Shared / retained,shared or retained
+packages/llm/src/index.test.ts,367,yes,Shared / retained,shared or retained
+packages/llm/src/index.ts,127,no,Shared / retained,shared or retained
+packages/llm/src/minimax.test.ts,155,yes,Shared / retained,shared or retained
+packages/llm/src/minimax.ts,174,no,Shared / retained,shared or retained
+packages/llm/src/model-config.test.ts,290,yes,Shared / retained,shared or retained
+packages/llm/src/openai-gemini.test.ts,188,yes,Shared / retained,shared or retained
+packages/llm/src/openai.ts,148,no,Shared / retained,shared or retained
+packages/llm/src/prices.test.ts,154,yes,Shared / retained,shared or retained
+packages/llm/src/prices.ts,175,no,Shared / retained,shared or retained
+packages/llm/src/provider-timeout.property.test.ts,50,yes,Shared / retained,shared or retained
+packages/llm/src/provider.ts,129,no,Shared / retained,shared or retained
+packages/llm/src/retry.test.ts,181,yes,Shared / retained,shared or retained
+packages/llm/src/retry.ts,226,no,Shared / retained,shared or retained
+packages/llm/src/stream.test.ts,245,yes,Shared / retained,shared or retained
+packages/llm/src/stream.ts,136,no,Shared / retained,shared or retained
+packages/llm/src/structured-agent.test.ts,325,yes,Shared / retained,shared or retained
+packages/llm/src/structured-agent.ts,443,no,Shared / retained,shared or retained
+packages/llm/src/structured-reply.property.test.ts,46,yes,Shared / retained,shared or retained
+packages/llm/src/timeout.ts,29,no,Shared / retained,shared or retained
+packages/make/src/audio-asset-dirs.test.ts,156,yes,Shared / retained,shared or retained
+packages/make/src/audio-config.test.ts,83,yes,Shared / retained,shared or retained
+packages/make/src/bgm-track-resolution.test.ts,102,yes,Shared / retained,shared or retained
+packages/make/src/billing-hint.test.ts,36,yes,Shared / retained,shared or retained
+packages/make/src/fake-image-default.test.ts,219,yes,Shared / retained,shared or retained
+packages/make/src/impact.test.ts,318,yes,Shared / retained,shared or retained
+packages/make/src/impact.ts,466,no,Shared / retained,shared or retained
+packages/make/src/index.ts,2984,no,Shared / retained,shared or retained
+packages/make/src/lead-in.test.ts,178,yes,Shared / retained,shared or retained
+packages/make/src/make-journal.ts,228,no,Shared / retained,shared or retained
+packages/make/src/mix.test.ts,210,yes,Shared / retained,shared or retained
+packages/make/src/mix.ts,569,no,Shared / retained,shared or retained
+packages/make/src/narration.test.ts,215,yes,Shared / retained,shared or retained
+packages/make/src/narration.ts,296,no,Shared / retained,shared or retained
+packages/make/src/preserve-motion-plan.test.ts,96,yes,Shared / retained,shared or retained
+packages/make/src/progress.test.ts,256,yes,Shared / retained,shared or retained
+packages/make/src/render-cache.test.ts,113,yes,Shared / retained,shared or retained
+packages/make/src/render-cache.ts,164,no,Shared / retained,shared or retained
+packages/make/src/run-make.test.ts,377,yes,Shared / retained,shared or retained
+packages/make/src/storyboard-sync.test.ts,154,yes,Shared / retained,shared or retained
+packages/make/src/sync-durations.test.ts,344,yes,Shared / retained,shared or retained
+packages/make/src/sync-guard.test.ts,121,yes,Shared / retained,shared or retained
+packages/make/src/text-overlay-script.test.ts,80,yes,Shared / retained,shared or retained
+packages/make/src/tts-cache.test.ts,249,yes,Shared / retained,shared or retained
+packages/make/src/tts-cache.ts,262,no,Shared / retained,shared or retained
+packages/make/src/tts-pool.test.ts,318,yes,Shared / retained,shared or retained
+packages/make/src/tts-retry.test.ts,32,yes,Shared / retained,shared or retained
+packages/make/src/visual-cache.test.ts,363,yes,Shared / retained,shared or retained
+packages/make/src/visual-cache.ts,376,no,Shared / retained,shared or retained
+packages/media-generators/python/bake_text.py,240,no,Shared / retained,shared or retained
+packages/media-generators/python/contact_sheet.py,138,no,Shared / retained,shared or retained
+packages/media-generators/python/normalize_image.py,68,no,Shared / retained,shared or retained
+packages/media-generators/python/test_contact_sheet.py,40,no,Shared / retained,shared or retained
+packages/media-generators/src/bake-text.test.ts,145,yes,Shared / retained,shared or retained
+packages/media-generators/src/bake-text.ts,134,no,Shared / retained,shared or retained
+packages/media-generators/src/cloudflare-h3-lite-video.ts,81,no,Generated video providers,retirement candidate
+packages/media-generators/src/cloudflare-minimax-h3-image.test.ts,145,yes,Shared / retained,shared or retained
+packages/media-generators/src/cloudflare-minimax-h3-image.ts,120,no,Shared / retained,shared or retained
+packages/media-generators/src/contact-sheet.test.ts,84,yes,Shared / retained,shared or retained
+packages/media-generators/src/contact-sheet.ts,106,no,Shared / retained,shared or retained
+packages/media-generators/src/gemini-image.test.ts,172,yes,Shared / retained,shared or retained
+packages/media-generators/src/gemini-image.ts,150,no,Shared / retained,shared or retained
+packages/media-generators/src/image-io.test.ts,173,yes,Shared / retained,shared or retained
+packages/media-generators/src/image-io.ts,191,no,Shared / retained,shared or retained
+packages/media-generators/src/image.ts,205,no,Shared / retained,shared or retained
+packages/media-generators/src/index.ts,62,no,Shared / retained,shared or retained
+packages/media-generators/src/media-generators.test.ts,50,yes,Shared / retained,shared or retained
+packages/media-generators/src/minimax-h3-image.test.ts,423,yes,Shared / retained,shared or retained
+packages/media-generators/src/minimax-h3-image.ts,352,no,Shared / retained,shared or retained
+packages/media-generators/src/minimax-h3-lite-video.test.ts,267,yes,Generated video providers,retirement candidate
+packages/media-generators/src/minimax-h3-lite-video.ts,276,no,Generated video providers,retirement candidate
+packages/media-generators/src/minimax-h3-video.test.ts,244,yes,Generated video providers,retirement candidate
+packages/media-generators/src/minimax-h3-video.ts,39,no,Generated video providers,retirement candidate
+packages/media-generators/src/minimax-image.test.ts,474,yes,Shared / retained,shared or retained
+packages/media-generators/src/minimax-image.ts,263,no,Shared / retained,shared or retained
+packages/media-generators/src/minimax-retry.property.test.ts,73,yes,Shared / retained,shared or retained
+packages/media-generators/src/minimax-video.test.ts,489,yes,Generated video providers,retirement candidate
+packages/media-generators/src/minimax-video.ts,195,no,Generated video providers,retirement candidate
+packages/media-generators/src/openai-image.test.ts,293,yes,Shared / retained,shared or retained
+packages/media-generators/src/openai-image.ts,284,no,Shared / retained,shared or retained
+packages/media-generators/src/video.ts,75,no,Generated video providers,retirement candidate
+packages/media/src/captions.property.test.ts,42,yes,Shared / retained,shared or retained
+packages/media/src/captions.test.ts,194,yes,Shared / retained,shared or retained
+packages/media/src/captions.ts,238,no,Shared / retained,shared or retained
+packages/media/src/convert.test.ts,120,yes,Shared / retained,shared or retained
+packages/media/src/convert.ts,90,no,Shared / retained,shared or retained
+packages/media/src/index.ts,21,no,Shared / retained,shared or retained
+packages/media/src/probe-video.test.ts,92,yes,Shared / retained,shared or retained
+packages/media/src/probe.test.ts,39,yes,Shared / retained,shared or retained
+packages/media/src/probe.ts,97,no,Shared / retained,shared or retained
+packages/media/src/sync.property.test.ts,108,yes,Shared / retained,shared or retained
+packages/media/src/sync.ts,338,no,Shared / retained,shared or retained
+packages/prompts/src/decision-policy.ts,86,no,Shared / retained,shared or retained
+packages/prompts/src/decision-questions.ts,210,no,Shared / retained,shared or retained
+packages/prompts/src/evals.test.ts,265,yes,Shared / retained,shared or retained
+packages/prompts/src/evals.ts,340,no,Shared / retained,shared or retained
+packages/prompts/src/index.test.ts,251,yes,Shared / retained,shared or retained
+packages/prompts/src/index.ts,286,no,Shared / retained,shared or retained
+packages/prompts/src/prompt-loader.ts,107,no,Shared / retained,shared or retained
+packages/qa/src/caption-decision.test.ts,283,yes,LLM decision and advisory QA,retirement candidate
+packages/qa/src/caption-decision.ts,288,no,LLM decision and advisory QA,retirement candidate
+packages/qa/src/checks.test.ts,306,yes,Shared / retained,shared or retained
+packages/qa/src/checks.ts,380,no,Shared / retained,shared or retained
+packages/qa/src/index.ts,424,no,Shared / retained,shared or retained
+packages/qa/src/qa-decision.test.ts,280,yes,LLM decision and advisory QA,retirement candidate
+packages/qa/src/qa-decision.ts,237,no,LLM decision and advisory QA,retirement candidate
+packages/qa/src/qa.test.ts,138,yes,Shared / retained,shared or retained
+packages/qa/src/severity.test.ts,95,yes,Shared / retained,shared or retained
+packages/qa/src/severity.ts,197,no,Shared / retained,shared or retained
+packages/qa/src/srt.property.test.ts,37,yes,Shared / retained,shared or retained
+packages/theme/src/index.ts,15,no,Shared / retained,shared or retained
+packages/theme/src/theme-registry.test.ts,115,yes,Shared / retained,shared or retained
+packages/theme/src/theme.ts,425,no,Shared / retained,shared or retained
+packages/tts/python/tts_worker.py,99,no,Shared / retained,shared or retained
+packages/tts/src/audio-duration.ts,22,no,Shared / retained,shared or retained
+packages/tts/src/cloudflare-minimax-tts.test.ts,47,yes,Shared / retained,shared or retained
+packages/tts/src/cloudflare-minimax-tts.ts,96,no,Shared / retained,shared or retained
+packages/tts/src/cloudflare-speech.ts,65,no,Shared / retained,shared or retained
+packages/tts/src/edge-tts-provider.test.ts,342,yes,Shared / retained,shared or retained
+packages/tts/src/edge-tts.ts,296,no,Shared / retained,shared or retained
+packages/tts/src/f5tts.test.ts,323,yes,Shared / retained,shared or retained
+packages/tts/src/f5tts.ts,323,no,Shared / retained,shared or retained
+packages/tts/src/fake.ts,86,no,Shared / retained,shared or retained
+packages/tts/src/index.ts,40,no,Shared / retained,shared or retained
+packages/tts/src/minimax-tts.test.ts,146,yes,Shared / retained,shared or retained
+packages/tts/src/minimax-tts.ts,187,no,Shared / retained,shared or retained
+packages/tts/src/provider.test.ts,18,yes,Shared / retained,shared or retained
+packages/tts/src/provider.ts,41,no,Shared / retained,shared or retained
+packages/tts/src/tts.test.ts,18,yes,Shared / retained,shared or retained
+packages/tts/src/voicebox.test.ts,737,yes,Shared / retained,shared or retained
+packages/tts/src/voicebox.ts,590,no,Shared / retained,shared or retained
+packages/vdsl/src/brand.test.ts,104,yes,Shared / retained,shared or retained
+packages/vdsl/src/compile.test.ts,257,yes,Shared / retained,shared or retained
+packages/vdsl/src/compile.ts,254,no,Shared / retained,shared or retained
+packages/vdsl/src/enum-synonyms.test.ts,221,yes,Shared / retained,shared or retained
+packages/vdsl/src/errors.ts,19,no,Shared / retained,shared or retained
+packages/vdsl/src/index.ts,32,no,Shared / retained,shared or retained
+packages/vdsl/src/parse.ts,50,no,Shared / retained,shared or retained
+packages/vdsl/src/schema.property.test.ts,33,yes,Shared / retained,shared or retained
+packages/vdsl/src/schema.test.ts,239,yes,Shared / retained,shared or retained
+packages/vdsl/src/schema.ts,915,no,Shared / retained,shared or retained
+packages/vdsl/src/slice-plan.test.ts,76,yes,Shared / retained,shared or retained
+packages/vdsl/src/test-fixtures.ts,44,no,Shared / retained,shared or retained
+packages/vdsl/src/validate-project.test.ts,594,yes,Shared / retained,shared or retained
+packages/vdsl/src/validate-project.ts,466,no,Shared / retained,shared or retained
+packages/vdsl/src/validate.ts,85,no,Shared / retained,shared or retained
+packages/video-components/src/animations.property.test.ts,33,yes,Shared / retained,shared or retained
+packages/video-components/src/animations.ts,78,no,Shared / retained,shared or retained
+packages/video-components/src/captionStyle.ts,111,no,Shared / retained,shared or retained
+packages/video-components/src/components.test.tsx,234,yes,Shared / retained,shared or retained
+packages/video-components/src/components/Background.tsx,80,no,Shared / retained,shared or retained
+packages/video-components/src/components/BrandOverlay.test.tsx,106,yes,Shared / retained,shared or retained
+packages/video-components/src/components/BrandOverlay.tsx,189,no,Shared / retained,shared or retained
+packages/video-components/src/components/CaptionsOverlay.test.tsx,222,yes,Shared / retained,shared or retained
+packages/video-components/src/components/CaptionsOverlay.tsx,150,no,Shared / retained,shared or retained
+packages/video-components/src/components/Character.tsx,145,no,Shared / retained,shared or retained
+packages/video-components/src/components/CodeBlock.tsx,222,no,Shared / retained,shared or retained
+packages/video-components/src/components/DoodleScene.tsx,126,no,Shared / retained,shared or retained
+packages/video-components/src/components/EndCard.tsx,95,no,Shared / retained,shared or retained
+packages/video-components/src/components/Image.tsx,81,no,Shared / retained,shared or retained
+packages/video-components/src/components/ImageBackground.test.tsx,106,yes,Shared / retained,shared or retained
+packages/video-components/src/components/ImageBackground.tsx,183,no,Shared / retained,shared or retained
+packages/video-components/src/components/Paragraph.tsx,80,no,Shared / retained,shared or retained
+packages/video-components/src/components/SceneBackground.tsx,94,no,Shared / retained,shared or retained
+packages/video-components/src/components/TextOverlay.test.tsx,77,yes,Shared / retained,shared or retained
+packages/video-components/src/components/TextOverlay.tsx,124,no,Shared / retained,shared or retained
+packages/video-components/src/components/Title.tsx,440,no,Shared / retained,shared or retained
+packages/video-components/src/components/VideoBackground.tsx,135,no,Shared / retained,shared or retained
+packages/video-components/src/components/doodleLogic.test.ts,156,yes,Shared / retained,shared or retained
+packages/video-components/src/components/doodleLogic.ts,236,no,Shared / retained,shared or retained
+packages/video-components/src/components/scene-defaults.property.test.ts,73,yes,Shared / retained,shared or retained
+packages/video-components/src/components/timelineTiming.test.ts,118,yes,Shared / retained,shared or retained
+packages/video-components/src/components/timelineTiming.ts,58,no,Shared / retained,shared or retained
+packages/video-components/src/index.ts,99,no,Shared / retained,shared or retained
+packages/video-components/src/registry.test.ts,46,yes,Shared / retained,shared or retained
+packages/video-components/src/registry.ts,280,no,Shared / retained,shared or retained
+packages/video-components/src/theme.test.ts,57,yes,Shared / retained,shared or retained
+packages/video-components/src/theme.ts,10,no,Shared / retained,shared or retained
+packages/video-components/src/titleFonts.ts,32,no,Shared / retained,shared or retained
+packages/video-components/src/titleStyle.test.ts,83,yes,Shared / retained,shared or retained
+packages/video-components/src/titleStyle.ts,87,no,Shared / retained,shared or retained
+packages/video-renderer/remotion.config.ts,4,no,Shared / retained,shared or retained
+packages/video-renderer/src/Root.tsx,325,no,Shared / retained,shared or retained
+packages/video-renderer/src/brand-icon-alpha.test.ts,120,yes,Shared / retained,shared or retained
+packages/video-renderer/src/brand-merge.test.ts,183,yes,Shared / retained,shared or retained
+packages/video-renderer/src/browser.test.ts,140,yes,Shared / retained,shared or retained
+packages/video-renderer/src/browser.ts,92,no,Shared / retained,shared or retained
+packages/video-renderer/src/caption-dedupe.test.ts,149,yes,Shared / retained,shared or retained
+packages/video-renderer/src/doodle-scene.test.ts,80,yes,Shared / retained,shared or retained
+packages/video-renderer/src/edge-fade.property.test.ts,29,yes,Shared / retained,shared or retained
+packages/video-renderer/src/edge-fade.test.ts,99,yes,Shared / retained,shared or retained
+packages/video-renderer/src/footage.test.ts,56,yes,Shared / retained,shared or retained
+packages/video-renderer/src/footage.ts,39,no,Shared / retained,shared or retained
+packages/video-renderer/src/index.ts,31,no,Shared / retained,shared or retained
+packages/video-renderer/src/pipeline.test.ts,143,yes,Shared / retained,shared or retained
+packages/video-renderer/src/pipeline.ts,632,no,Shared / retained,shared or retained
+packages/video-renderer/src/render.test.ts,874,yes,Shared / retained,shared or retained
+packages/video-renderer/src/render.ts,824,no,Shared / retained,shared or retained
+packages/video-renderer/src/renderer-revision.test.ts,97,yes,Shared / retained,shared or retained
+packages/video-renderer/src/root-source.test.ts,53,yes,Shared / retained,shared or retained
+packages/video-renderer/src/root-source.ts,32,no,Shared / retained,shared or retained
+packages/video-renderer/src/scene-cache.property.test.ts,62,yes,Shared / retained,shared or retained
+packages/video-renderer/src/scene-cache.test.ts,234,yes,Shared / retained,shared or retained
+packages/video-renderer/src/scene-cache.ts,265,no,Shared / retained,shared or retained
+packages/video-renderer/src/studio.test.ts,81,yes,Shared / retained,shared or retained
+packages/video-renderer/src/studio.ts,145,no,Shared / retained,shared or retained
+packages/workflow/src/commands.test.ts,135,yes,Shared / retained,shared or retained
+packages/workflow/src/commands.ts,334,no,Shared / retained,shared or retained
+packages/workflow/src/index.ts,45,no,Shared / retained,shared or retained
+packages/workflow/src/invalidation.ts,46,no,Shared / retained,shared or retained
+packages/workflow/src/machine.test.ts,245,yes,Shared / retained,shared or retained
+packages/workflow/src/machine.ts,142,no,Shared / retained,shared or retained
+packages/workflow/src/project.ts,132,no,Shared / retained,shared or retained
+packages/workflow/src/runs-v02.test.ts,78,yes,Shared / retained,shared or retained
+packages/workflow/src/runs.test.ts,116,yes,Shared / retained,shared or retained
+packages/workflow/src/runs.ts,119,no,Shared / retained,shared or retained
+packages/workflow/src/states.ts,37,no,Shared / retained,shared or retained
+packages/workflow/src/versions.test.ts,118,yes,Shared / retained,shared or retained
+packages/workflow/src/versions.ts,233,no,Shared / retained,shared or retained
+scripts/acceptance.mjs,290,no,Shared / retained,shared or retained
+scripts/acceptance.py,601,no,Shared / retained,shared or retained
+scripts/assets-wiki.mjs,190,no,Shared / retained,shared or retained
+scripts/benchmark-verify.mjs,75,no,Shared / retained,shared or retained
+scripts/build-bundle.mjs,266,no,Shared / retained,shared or retained
+scripts/build-caption-overlap-corpus.mjs,209,no,Shared / retained,shared or retained
+scripts/check-render-determinism.mjs,49,no,Shared / retained,shared or retained
+scripts/check_sheet_artifacts.py,164,no,Shared / retained,shared or retained
+scripts/clean-projects.py,127,no,Shared / retained,shared or retained
+scripts/generate-command-docs.mjs,144,no,Shared / retained,shared or retained
+scripts/make-brand-icon-transparent.py,188,no,Shared / retained,shared or retained
+scripts/measure-image-brief-expansion.mjs,124,no,Shared / retained,shared or retained
+scripts/measure-image-providers.mjs,147,no,Shared / retained,shared or retained
+scripts/pillow-text-overlay.py,711,no,Shared / retained,shared or retained
+scripts/remix-channel-sound.sh,55,no,Shared / retained,shared or retained
+scripts/render-audit-cleanup.test.mjs,85,yes,Retained exception,retained
+scripts/render-brand-smoke.mjs,139,no,Shared / retained,shared or retained
+scripts/render-visual-smoke.mjs,164,no,Shared / retained,shared or retained
+scripts/retire-project.mjs,271,no,Shared / retained,shared or retained
+scripts/retire-project.test.mjs,190,yes,Shared / retained,shared or retained
+scripts/self-check.sh,73,no,Shared / retained,shared or retained
+packages/bilibili/src/agent.test.ts,192,yes,Platform publishing,retirement candidate
+packages/bilibili/src/agent.ts,132,no,Platform publishing,retirement candidate
+packages/bilibili/src/bilibili.test.ts,303,yes,Platform publishing,retirement candidate
+packages/bilibili/src/checklist.ts,153,no,Platform publishing,retirement candidate
+packages/bilibili/src/fallback.ts,156,no,Platform publishing,retirement candidate
+packages/bilibili/src/index.ts,27,no,Platform publishing,retirement candidate
+packages/bilibili/src/prompt.ts,52,no,Platform publishing,retirement candidate
+packages/bilibili/src/schemas.ts,55,no,Platform publishing,retirement candidate
+packages/cli/src/bilibili-command.test.ts,175,yes,Platform publishing,retirement candidate
+packages/cli/src/bilibili-command.ts,253,no,Platform publishing,retirement candidate
+packages/cli/src/douyin-command.test.ts,233,yes,Platform publishing,retirement candidate
+packages/cli/src/douyin-command.ts,391,no,Platform publishing,retirement candidate
+packages/cli/src/shorts-command.test.ts,549,yes,Platform publishing,retirement candidate
+packages/cli/src/shorts-command.ts,539,no,Platform publishing,retirement candidate
+packages/cli/src/shorts-description.ts,31,no,Platform publishing,retirement candidate
+packages/cli/src/thumbnail-command.test.ts,168,yes,Platform publishing,retirement candidate
+packages/cli/src/thumbnail-command.ts,470,no,Platform publishing,retirement candidate
+packages/cli/src/thumbnail-reference.test.ts,152,yes,Platform publishing,retirement candidate
+packages/cli/src/vertical-command.test.ts,396,yes,Platform publishing,retirement candidate
+packages/cli/src/vertical-command.ts,431,no,Platform publishing,retirement candidate
+packages/cli/src/wechat-command.ts,295,no,Platform publishing,retirement candidate
+packages/cli/src/wechat-local.ts,20,no,Platform publishing,retirement candidate
+packages/cli/src/youtube-chapters.test.ts,259,yes,Platform publishing,retirement candidate
+packages/cli/src/youtube-command-branches.test.ts,588,yes,Platform publishing,retirement candidate
+packages/cli/src/youtube-command.ts,1030,no,Platform publishing,retirement candidate
+packages/cli/src/youtube-integration.test.ts,157,yes,Platform publishing,retirement candidate
+packages/cli/src/youtube-upload.test.ts,112,yes,Platform publishing,retirement candidate
+packages/douyin/src/agent.test.ts,159,yes,Platform publishing,retirement candidate
+packages/douyin/src/agent.ts,107,no,Platform publishing,retirement candidate
+packages/douyin/src/checklist.ts,135,no,Platform publishing,retirement candidate
+packages/douyin/src/cut.test.ts,149,yes,Platform publishing,retirement candidate
+packages/douyin/src/cut.ts,138,no,Platform publishing,retirement candidate
+packages/douyin/src/douyin.test.ts,261,yes,Platform publishing,retirement candidate
+packages/douyin/src/fallback.ts,144,no,Platform publishing,retirement candidate
+packages/douyin/src/index.ts,56,no,Platform publishing,retirement candidate
+packages/douyin/src/prompt.ts,52,no,Platform publishing,retirement candidate
+packages/douyin/src/schemas.ts,65,no,Platform publishing,retirement candidate
+packages/douyin/src/uploader.ts,260,no,Platform publishing,retirement candidate
+packages/youtube/src/agent.test.ts,117,yes,Platform publishing,retirement candidate
+packages/youtube/src/agent.ts,231,no,Platform publishing,retirement candidate
+packages/youtube/src/chapters.property.test.ts,54,yes,Platform publishing,retirement candidate
+packages/youtube/src/index.ts,42,no,Platform publishing,retirement candidate
+packages/youtube/src/manage.test.ts,101,yes,Platform publishing,retirement candidate
+packages/youtube/src/prompt.test.ts,69,yes,Platform publishing,retirement candidate
+packages/youtube/src/prompt.ts,84,no,Platform publishing,retirement candidate
+packages/youtube/src/schemas.ts,41,no,Platform publishing,retirement candidate
+packages/youtube/src/uploader.test.ts,305,yes,Platform publishing,retirement candidate
+packages/youtube/src/uploader.ts,496,no,Platform publishing,retirement candidate
+packages/youtube/src/youtube.test.ts,224,yes,Platform publishing,retirement candidate
+scripts/bili-mark-superseded.py,126,no,Platform publishing,retirement candidate
+scripts/bilibili-upload.py,247,no,Platform publishing,retirement candidate
+scripts/thumbnail-brand.py,150,no,Platform publishing,retirement candidate
+scripts/upload-prepared.ts,51,no,Platform publishing,retirement candidate
+scripts/wechat-upload.py,221,no,Platform publishing,retirement candidate
+scripts/zhihu-upload.py,277,no,Platform publishing,retirement candidate
+packages/cli/src/agent-ask.test.ts,675,yes,Editorial review and iterative revision,retirement candidate
+packages/cli/src/agent-ask.ts,459,no,Editorial review and iterative revision,retirement candidate
+packages/cli/src/draft-ask.test.ts,397,yes,Editorial review and iterative revision,retirement candidate
+packages/cli/src/draft-merge.test.ts,143,yes,Editorial review and iterative revision,retirement candidate
+packages/cli/src/draft-provider-pool.test.ts,87,yes,Editorial review and iterative revision,retirement candidate
+packages/cli/src/review-command.ts,443,no,Editorial review and iterative revision,retirement candidate
+packages/cli/src/review-integration.test.ts,437,yes,Editorial review and iterative revision,retirement candidate
+packages/cli/src/revise-command.test.ts,435,yes,Editorial review and iterative revision,retirement candidate
+packages/cli/src/revise-command.ts,591,no,Editorial review and iterative revision,retirement candidate
+packages/draft/src/article-patch.test.ts,142,yes,Editorial review and iterative revision,retirement candidate
+packages/draft/src/article-patch.ts,293,no,Editorial review and iterative revision,retirement candidate
+packages/draft/src/article-review-concurrency.test.ts,320,yes,Editorial review and iterative revision,retirement candidate
+packages/draft/src/article-review.test.ts,1444,yes,Editorial review and iterative revision,retirement candidate
+packages/draft/src/article-review.ts,1635,no,Editorial review and iterative revision,retirement candidate
+packages/draft/src/decision-log.test.ts,161,yes,Editorial review and iterative revision,retirement candidate
+packages/draft/src/decision-log.ts,29,no,Editorial review and iterative revision,retirement candidate
+packages/draft/src/draft-decision.test.ts,233,yes,Editorial review and iterative revision,retirement candidate
+packages/draft/src/draft-decision.ts,284,no,Editorial review and iterative revision,retirement candidate
+packages/draft/src/review-feedback.test.ts,458,yes,Editorial review and iterative revision,retirement candidate
+packages/draft/src/review-feedback.ts,742,no,Editorial review and iterative revision,retirement candidate
+packages/draft/src/revise.test.ts,164,yes,Editorial review and iterative revision,retirement candidate
+packages/draft/src/revise.ts,273,no,Editorial review and iterative revision,retirement candidate
+packages/review/src/agent.test.ts,132,yes,Editorial review and iterative revision,retirement candidate
+packages/review/src/agent.ts,79,no,Editorial review and iterative revision,retirement candidate
+packages/review/src/decision.test.ts,291,yes,Editorial review and iterative revision,retirement candidate
+packages/review/src/decision.ts,303,no,Editorial review and iterative revision,retirement candidate
+packages/review/src/index.ts,27,no,Editorial review and iterative revision,retirement candidate
+packages/review/src/prompt.ts,53,no,Editorial review and iterative revision,retirement candidate
+packages/review/src/review.test.ts,255,yes,Editorial review and iterative revision,retirement candidate
+packages/review/src/schemas.ts,124,no,Editorial review and iterative revision,retirement candidate
+packages/cli/src/backlog-auto.test.ts,1262,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-auto.ts,1351,no,Channel operations,retirement candidate
+packages/cli/src/backlog-cloud.test.ts,87,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-cloud.ts,151,no,Channel operations,retirement candidate
+packages/cli/src/backlog-command.test.ts,464,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-command.ts,634,no,Channel operations,retirement candidate
+packages/cli/src/backlog-db.test.ts,204,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-db.ts,763,no,Channel operations,retirement candidate
+packages/cli/src/backlog-draft.test.ts,330,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-draft.ts,226,no,Channel operations,retirement candidate
+packages/cli/src/backlog-harvest.test.ts,680,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-harvest.ts,764,no,Channel operations,retirement candidate
+packages/cli/src/backlog-html.test.ts,385,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-html.ts,446,no,Channel operations,retirement candidate
+packages/cli/src/backlog-judge-cache.ts,261,no,Channel operations,retirement candidate
+packages/cli/src/backlog-judge-panel.test.ts,625,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-judge-panel.ts,748,no,Channel operations,retirement candidate
+packages/cli/src/backlog-overlap.test.ts,144,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-overlap.ts,273,no,Channel operations,retirement candidate
+packages/cli/src/backlog-regressions.property.test.ts,84,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-schedule.test.ts,554,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-schedule.ts,503,no,Channel operations,retirement candidate
+packages/cli/src/backlog-score.test.ts,831,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-score.ts,619,no,Channel operations,retirement candidate
+packages/cli/src/backlog-stats.test.ts,187,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-stats.ts,183,no,Channel operations,retirement candidate
+packages/cli/src/backlog-status.test.ts,612,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-status.ts,742,no,Channel operations,retirement candidate
+packages/cli/src/backlog-store.test.ts,587,yes,Channel operations,retirement candidate
+packages/cli/src/backlog-store.ts,711,no,Channel operations,retirement candidate
+packages/cli/src/channel-analytics-analysis.ts,1180,no,Channel operations,retirement candidate
+packages/cli/src/channel-analytics-pull.ts,613,no,Channel operations,retirement candidate
+packages/cli/src/channel-analytics.test.ts,1470,yes,Channel operations,retirement candidate
+packages/cli/src/channel-analytics.ts,309,no,Channel operations,retirement candidate
+packages/cli/src/db-command.test.ts,230,yes,Channel operations,retirement candidate
+packages/cli/src/db-command.ts,320,no,Channel operations,retirement candidate
+packages/cli/src/prices-command.ts,189,no,Channel operations,retirement candidate
+packages/cli/src/sqlite.ts,46,no,Channel operations,retirement candidate
+scripts/wechat-analytics.py,124,no,Channel operations,retirement candidate
+packages/cli/src/character-command.test.ts,299,yes,Character continuity and voice casting,retirement candidate
+packages/cli/src/character-command.ts,330,no,Character continuity and voice casting,retirement candidate
+packages/draft/src/character-anchors.test.ts,183,yes,Character continuity and voice casting,retirement candidate
+packages/draft/src/character-bible.test.ts,212,yes,Character continuity and voice casting,retirement candidate
+packages/draft/src/character-bible.ts,278,no,Character continuity and voice casting,retirement candidate
+packages/draft/src/character-profile.test.ts,255,yes,Character continuity and voice casting,retirement candidate
+packages/draft/src/character-profile.ts,340,no,Character continuity and voice casting,retirement candidate
+packages/make/src/cast-block.test.ts,67,yes,Character continuity and voice casting,retirement candidate
+packages/make/src/scene-cast.test.ts,185,yes,Character continuity and voice casting,retirement candidate
+packages/make/src/scene-cast.ts,80,no,Character continuity and voice casting,retirement candidate
+packages/make/src/voice-cast-dub.test.ts,85,yes,Character continuity and voice casting,retirement candidate
+packages/make/src/voice-cast-stage.test.ts,223,yes,Character continuity and voice casting,retirement candidate
+packages/make/src/voice-cast-stage.ts,459,no,Character continuity and voice casting,retirement candidate
+packages/make/src/voice-cast.test.ts,470,yes,Character continuity and voice casting,retirement candidate
+packages/make/src/voice-cast.ts,555,no,Character continuity and voice casting,retirement candidate
+packages/cli/src/clips-command.ts,465,no,Footage editing and sourcing,retirement candidate
+packages/cli/src/clips.test.ts,344,yes,Footage editing and sourcing,retirement candidate
+packages/cli/src/edit-command.ts,401,no,Footage editing and sourcing,retirement candidate
+packages/cli/src/edit-plan.ts,313,no,Footage editing and sourcing,retirement candidate
+packages/cli/src/edit-render.ts,320,no,Footage editing and sourcing,retirement candidate
+packages/cli/src/edit-review.ts,179,no,Footage editing and sourcing,retirement candidate
+packages/cli/src/edit.test.ts,154,yes,Footage editing and sourcing,retirement candidate
+packages/cli/src/shot-catalog.ts,329,no,Footage editing and sourcing,retirement candidate
+packages/cli/src/shot-plan.ts,347,no,Footage editing and sourcing,retirement candidate
+packages/cli/src/video-routing.ts,26,no,Footage editing and sourcing,retirement candidate
+packages/draft/src/clip-beats.test.ts,86,yes,Footage editing and sourcing,retirement candidate
+packages/draft/src/clip-beats.ts,153,no,Footage editing and sourcing,retirement candidate
+packages/draft/src/clip-prompt.test.ts,161,yes,Footage editing and sourcing,retirement candidate
+packages/draft/src/clip-prompt.ts,216,no,Footage editing and sourcing,retirement candidate
+packages/make/src/clip-beats.test.ts,188,yes,Footage editing and sourcing,retirement candidate
+packages/make/src/clip-beats.ts,255,no,Footage editing and sourcing,retirement candidate
+packages/make/src/video-sources.test.ts,341,yes,Footage editing and sourcing,retirement candidate
+packages/make/src/video-sources.ts,345,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/attribution.ts,191,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/download.test.ts,117,yes,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/download.ts,57,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/index.ts,82,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/match.test.ts,181,yes,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/match.ts,119,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/plan-cache.test.ts,121,yes,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/plan-cache.ts,94,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/plan.test.ts,201,yes,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/plan.ts,170,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/preprocess.test.ts,135,yes,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/preprocess.ts,76,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/retrieve.ts,212,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/sources/commons-video.ts,175,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/types.ts,91,no,Footage editing and sourcing,retirement candidate
+packages/video-sources/src/video-sources.test.ts,319,yes,Footage editing and sourcing,retirement candidate
+scripts/build-motion-prescreen-corpus.mjs,170,no,Footage editing and sourcing,retirement candidate
+scripts/keyframes.mjs,415,no,Footage editing and sourcing,retirement candidate
+scripts/keyframes.test.mjs,84,yes,Footage editing and sourcing,retirement candidate
+scripts/place-keyframes.mjs,160,no,Footage editing and sourcing,retirement candidate
+packages/cli/src/decision-inspect.test.ts,166,yes,Operator tools,retirement candidate
+packages/cli/src/decision-inspect.ts,179,no,Operator tools,retirement candidate
+packages/cli/src/eval-decision.test.ts,131,yes,Operator tools,retirement candidate
+packages/cli/src/eval-decision.ts,125,no,Operator tools,retirement candidate
+packages/cli/src/learn-command.test.ts,233,yes,Operator tools,retirement candidate
+packages/cli/src/learn-command.ts,302,no,Operator tools,retirement candidate
+packages/cli/src/prompt-evals-judge.test.ts,102,yes,Retained exception,retained
+packages/cli/src/prompt-evals.test.ts,684,yes,Retained exception,retained
+packages/cli/src/prompt-evals.ts,949,no,Retained exception,retained
+packages/cli/src/prompts-command.test.ts,64,yes,Retained exception,retained
+packages/cli/src/prompts-command.ts,115,no,Retained exception,retained
+packages/cli/src/retrospect-command.test.ts,196,yes,Operator tools,retirement candidate
+packages/cli/src/retrospect-command.ts,265,no,Operator tools,retirement candidate
+packages/cli/src/scene-command.test.ts,331,yes,Operator tools,retirement candidate
+packages/cli/src/scene-command.ts,258,no,Operator tools,retirement candidate
+packages/cli/src/studio-command.test.ts,93,yes,Operator tools,retirement candidate
+packages/cli/src/studio-command.ts,105,no,Operator tools,retirement candidate
+packages/cli/src/studio-launch.test.ts,225,yes,Operator tools,retirement candidate
+packages/cli/src/theme-command.test.ts,163,yes,Operator tools,retirement candidate
+packages/cli/src/theme-command.ts,178,no,Operator tools,retirement candidate
+packages/cli/src/visuals-command.test.ts,275,yes,Retained exception,retained
+packages/cli/src/visuals-command.ts,308,no,Retained exception,retained
+scripts/agent-text-audit/classify.py,246,no,Retained exception,retained
+scripts/agent-text-audit/inventory.py,118,no,Retained exception,retained
+scripts/agent-text-audit/probe.mjs,35,no,Retained exception,retained
+scripts/agent-text-audit/render-judge.py,143,no,Retained exception,retained
+scripts/agent-text-audit/render-probe.mjs,234,no,Retained exception,retained
+scripts/agent-text-audit/render-report.py,232,no,Retained exception,retained
+scripts/agent-text-audit/render-run.py,378,no,Retained exception,retained
+scripts/agent-text-audit/report.py,186,no,Retained exception,retained
+scripts/build-review-verdict-corpus.mjs,146,no,Operator tools,retirement candidate
+scripts/experiment-decision-question.mjs,187,no,Operator tools,retirement candidate
+scripts/measure-judge-dimension-scores.mjs,218,no,Operator tools,retirement candidate
+packages/cli/src/translate-command.test.ts,427,yes,Localization,retirement candidate
+packages/cli/src/translate-command.ts,233,no,Localization,retirement candidate
+packages/draft/src/translate-article.test.ts,1171,yes,Localization,retirement candidate
+packages/draft/src/translate-article.ts,1278,no,Localization,retirement candidate
+scripts/translate-body.mjs,137,no,Localization,retirement candidate
+packages/image-sources/src/attribution.test.ts,364,yes,Historical images,retirement candidate
+packages/image-sources/src/attribution.ts,305,no,Historical images,retirement candidate
+packages/image-sources/src/http.test.ts,176,yes,Historical images,retirement candidate
+packages/image-sources/src/http.ts,82,no,Historical images,retirement candidate
+packages/image-sources/src/index.ts,108,no,Historical images,retirement candidate
+packages/image-sources/src/license.test.ts,58,yes,Historical images,retirement candidate
+packages/image-sources/src/license.ts,49,no,Historical images,retirement candidate
+packages/image-sources/src/match.test.ts,95,yes,Historical images,retirement candidate
+packages/image-sources/src/match.ts,119,no,Historical images,retirement candidate
+packages/image-sources/src/plan.test.ts,164,yes,Historical images,retirement candidate
+packages/image-sources/src/plan.ts,155,no,Historical images,retirement candidate
+packages/image-sources/src/retrieve.test.ts,374,yes,Historical images,retirement candidate
+packages/image-sources/src/retrieve.ts,396,no,Historical images,retirement candidate
+packages/image-sources/src/sources.ts,44,no,Historical images,retirement candidate
+packages/image-sources/src/sources/artifacts.test.ts,95,yes,Historical images,retirement candidate
+packages/image-sources/src/sources/artifacts.ts,198,no,Historical images,retirement candidate
+packages/image-sources/src/sources/commons.test.ts,84,yes,Historical images,retirement candidate
+packages/image-sources/src/sources/commons.ts,134,no,Historical images,retirement candidate
+packages/image-sources/src/sources/museum-search.test.ts,243,yes,Historical images,retirement candidate
+packages/image-sources/src/sources/museum.test.ts,142,yes,Historical images,retirement candidate
+packages/image-sources/src/sources/museum.ts,289,no,Historical images,retirement candidate
+packages/image-sources/src/sources/raster.property.test.ts,28,yes,Historical images,retirement candidate
+packages/image-sources/src/sources/raster.ts,47,no,Historical images,retirement candidate
+packages/image-sources/src/sources/wikipedia-search.test.ts,193,yes,Historical images,retirement candidate
+packages/image-sources/src/sources/wikipedia.test.ts,94,yes,Historical images,retirement candidate
+packages/image-sources/src/sources/wikipedia.ts,181,no,Historical images,retirement candidate
+packages/image-sources/src/types.ts,101,no,Historical images,retirement candidate
+packages/make/src/attribution-refresh.test.ts,135,yes,Historical images,retirement candidate
+packages/make/src/image-sources.test.ts,373,yes,Historical images,retirement candidate
+packages/make/src/image-sources.ts,318,no,Historical images,retirement candidate
+packages/make/src/source-plan-cache.test.ts,87,yes,Historical images,retirement candidate
+packages/make/src/source-plan-cache.ts,99,no,Historical images,retirement candidate

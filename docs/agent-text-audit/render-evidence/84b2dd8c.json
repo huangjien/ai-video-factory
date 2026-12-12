@@ -1,0 +1,34 @@
+{
+  "diff": "diff --git a/packages/video-renderer/src/render.test.ts b/packages/video-renderer/src/render.test.ts\n--- a/packages/video-renderer/src/render.test.ts\n+++ b/packages/video-renderer/src/render.test.ts\n@@ -623,16 +623,26 @@ describe(\"resolveVideoSources \u2014 clips copy into the bundler public dir\", () =>\n     expect(served).toHaveLength(1);\n   });\n \n-  it(\"warns and leaves the scene untouched when the clip is missing\", async () => {\n+  it(\"renders the theme and overlays when optional footage disappears\", async ({\n+    onTestFinished,\n+  }) => {\n     const root = mkdtempSync(path.join(tmpdir(), \"vf-videosrc-\"));\n+    onTestFinished(() => rmSync(root, { recursive: true, force: true }));\n     const publicDir = path.join(root, \"public\");\n+    const videoSrc = path.join(root, \"nope.mp4\");\n+    const textOverlaySrc =\n+      \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='80' height='30' fill='red'/%3E%3C/svg%3E\";\n     const plan: RenderPlan = {\n       ...samplePlan,\n+      project: { ...samplePlan.project, width: 320, height: 180, fps: 10 },\n+      totalFrames: 20,\n       scenes: [\n         {\n-          ...samplePlan.scenes[1]!,\n+          ...samplePlan.scenes[0]!,\n+          durationInFrames: 20,\n           component: \"VideoBackground\",\n-          props: { videoSrc: path.join(root, \"nope.mp4\") },\n+          props: { videoSrc, src: \"old.jpg\", textOverlaySrc },\n+          captions: { cues: [{ lines: [\"Test\"], startSec: 0.5, endSec: 1.5 }] },\n         },\n       ],\n     };\n@@ -642,8 +652,49 @@ describe(\"resolveVideoSources \u2014 clips copy into the bundler public dir\", () =>\n     );\n     expect(warnings.join(\"\\n\")).toMatch(/videoSrc not found/);\n     expect(existsSync(publicDir)).toBe(false);\n-    expect(resolved.scenes[0]?.props.videoSrc).toMatch(/nope\\.mp4$/);\n-  });\n+    expect(resolved.scenes[0]).toEqual({\n+      ...plan.scenes[0],\n+      component: \"ImageBackground\",\n+      props: { textOverlaySrc },\n+    });\n+    const output = path.join(root, \"fallback.mp4\");\n+    await expect(\n+      renderPlanToVideo(plan, output, { requireFootage: true }),\n+    ).rejects.toThrow(\n+      `scene scene-01: VideoBackground videoSrc not found: ${videoSrc}`,\n+    );\n+    await renderPlanToVideo(plan, output);\n+    const frameSize = 320 * 180 * 3;\n+    const frames = execFileSync(\n+      \"ffmpeg\",\n+      [\n+        \"-loglevel\",\n+        \"error\",\n+        \"-i\",\n+        output,\n+        \"-f\",\n+        \"rawvideo\",\n+        \"-pix_fmt\",\n+        \"rgb24\",\n+        \"-\",\n+      ],\n+      { maxBuffer: frameSize * 21 },\n+    );\n+    expect(frames.length).toBe(frameSize * plan.totalFrames);\n+    const middle = frames.subarray(10 * frameSize, 11 * frameSize);\n+    expect(middle[(10 * 320 + 10) * 3]).toBeGreaterThan(200); // red banner\n+    // Dark-tech background (#0B1220), allowing for H.264 color conversion.\n+    const pixel = (60 * 320 + 160) * 3;\n+    for (const [channel, value] of [11, 18, 32].entries()) {\n+      expect(Math.abs(middle[pixel + channel]! - value)).toBeLessThan(6);\n+    }\n+    const hasCaption = (frame: number) =>\n+      frames\n+        .subarray((frame + 0.5) * frameSize, (frame + 1) * frameSize)\n+        .some((value) => value > 150);\n+    expect(hasCaption(4)).toBe(false);\n+    expect(hasCaption(10)).toBe(true);\n+  }, 60_000);\n });\n \n describe(\"resolveImageSources \u2014 a placed clip promotes the scene to VideoBackground\", () => {\ndiff --git a/packages/video-renderer/src/render.ts b/packages/video-renderer/src/render.ts\n--- a/packages/video-renderer/src/render.ts\n+++ b/packages/video-renderer/src/render.ts\n@@ -614,7 +614,17 @@ export async function resolveVideoSources(\n           warn(\n             `scene ${scene.id}: VideoBackground videoSrc not found: ${abs} \u2014 rendering the dark background instead`,\n           );\n-          return scene;\n+          // Promoted stills can retain their original src. Clear both\n+          // picture layers so only the theme and overlays render.\n+          const fallback = {\n+            ...scene,\n+            component: \"ImageBackground\" as const,\n+            props: { ...scene.props },\n+          };\n+          delete fallback.props.videoSrc;\n+          delete fallback.props.src;\n+          delete fallback.backgroundSrc;\n+          return fallback;\n         }\n         const safeId = scene.id.replace(/[^a-zA-Z0-9_-]/g, \"_\");\n         served = `scene-video-${safeId}${path.extname(abs) || \".mp4\"}`;\n",
+  "build": true,
+  "probes": {
+    "metadata": true,
+    "fallback": true,
+    "banner": true,
+    "strict": true,
+    "valid": true,
+    "mixed": true,
+    "caption": true
+  },
+  "observedFrames": {
+    "absentSample": [11, 17, 31],
+    "fallbackStream": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "12/1",
+      "duration": "2.000000"
+    },
+    "captionBrightPixels": 32,
+    "availableSample": [0, 0, 253],
+    "mixedSample": [0, 0, 253],
+    "mixedSecondSample": [253, 253, 0],
+    "mixedStream": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "12/1",
+      "duration": "4.000000"
+    }
+  }
+}

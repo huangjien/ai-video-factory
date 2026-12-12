@@ -10,6 +10,8 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { BacklogStore } from "./backlog-store.js";
+import { openBacklogDb, readIdeas } from "./backlog-db.js";
+import { sqliteAvailable } from "./sqlite.js";
 import {
   assertTransition,
   canTransition,
@@ -452,5 +454,92 @@ describe("topEligibleScored / hasScoredEntries", () => {
     };
     expect(hasScoredEntries(store)).toBe(false);
     expect(topEligibleScored(store)).toBeUndefined();
+  });
+});
+
+describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
+  /** A database next to the store, so the mirror is in play. */
+  function mirror(): void {
+    openBacklogDb(repoRoot, { create: true }).close();
+  }
+
+  it("writes the store into the mirror", () => {
+    mirror();
+    saveBacklogStore(repoRoot, {
+      schema: "backlog/1",
+      ideas: [entry({ id: "a", status: "idea" })],
+    });
+    const db = openBacklogDb(repoRoot);
+    try {
+      expect(readIdeas(db).map((idea) => idea.id)).toEqual(["a"]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("serves the load from the mirror when the file has not moved", () => {
+    mirror();
+    saveBacklogStore(repoRoot, {
+      schema: "backlog/1",
+      ideas: [entry({ id: "a", status: "idea" })],
+    });
+    // The file is what the store was written from; the mirror now
+    // answers, and the two agree.
+    expect(loadBacklogStore(repoRoot).ideas.map((idea) => idea.id)).toEqual([
+      "a",
+    ]);
+  });
+
+  it("keeps a hand edit — the file wins and the mirror catches up", () => {
+    mirror();
+    saveBacklogStore(repoRoot, {
+      schema: "backlog/1",
+      ideas: [entry({ id: "a", status: "idea" })],
+    });
+    const file = path.join(repoRoot, "backlog.yaml");
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace("status: idea", "status: dropped"),
+      "utf8",
+    );
+    // The edit is what the commands see…
+    expect(loadBacklogStore(repoRoot).ideas[0]?.status).toBe("dropped");
+    // …and the mirror followed it, so the two agree again.
+    const db = openBacklogDb(repoRoot);
+    try {
+      expect(readIdeas(db)[0]?.status).toBe("dropped");
+    } finally {
+      db.close();
+    }
+  });
+
+  it("puts a stamped receipt into the mirror as well as the file", () => {
+    mirror();
+    saveBacklogStore(repoRoot, {
+      schema: "backlog/1",
+      ideas: [entry({ id: "a", status: "idea", project: "demo" })],
+    });
+    expect(recordProgress(repoRoot, "demo", ["make-zh"])).toBe(true);
+    const db = openBacklogDb(repoRoot);
+    try {
+      const row = db
+        .prepare("SELECT stage FROM idea_events WHERE idea_id = ?")
+        .all("a");
+      expect(row.map((event) => String(event["stage"]))).toEqual(["make-zh"]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("keeps working when the mirror cannot be opened", () => {
+    mkdirSync(path.join(repoRoot, "data"), { recursive: true });
+    writeFileSync(path.join(repoRoot, "data", "factory.db"), "not a database");
+    saveBacklogStore(repoRoot, {
+      schema: "backlog/1",
+      ideas: [entry({ id: "a", status: "idea" })],
+    });
+    expect(loadBacklogStore(repoRoot).ideas.map((idea) => idea.id)).toEqual([
+      "a",
+    ]);
   });
 });

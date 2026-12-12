@@ -1,0 +1,20 @@
+{
+  "b90475cb12f59d147b7c": [
+    [
+      "J",
+      "The review artifact helps agents and humans quickly inspect the whole video."
+    ]
+  ],
+  "36c95afd51081cc60126": [
+    [
+      "M",
+      "The proposed state machine requires the specified sequence of draft, review, render, QA, approval, and export states."
+    ]
+  ],
+  "0f79083e75a1f7d37ed9": [
+    [
+      "M",
+      "Each workflow stage writes the prescribed artifacts and recorded state."
+    ]
+  ]
+}

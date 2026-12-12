@@ -15,7 +15,7 @@ export interface VideoBackgroundProps {
    *  Unlike `ImageBackground` (data URLs painted by the headless
    *  browser), video must be served by the bundler, so this is a
    *  public-dir-relative path, never a data URL. */
-  videoSrc: string;
+  videoSrc?: string;
   /** Fit mode — cover fills the frame (may crop); contain fits
    *  without cropping. Defaults to cover. */
   fit?: "cover" | "contain";
@@ -78,17 +78,19 @@ export const VideoBackground: FC<VideoBackgroundProps> = ({
         backgroundColor: theme.colors.background,
       }}
     >
-      <OffthreadVideo
-        src={staticFile(videoSrc)}
-        muted
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: fit,
-        }}
-      />
+      {videoSrc ? (
+        <OffthreadVideo
+          src={staticFile(videoSrc)}
+          muted
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: fit,
+          }}
+        />
+      ) : null}
       {/* The Pillow key-info banner, drawn as its own layer between the
           video and the caption strip — the same stacking ImageBackground
           uses, so the two surfaces are interchangeable within a film. */}

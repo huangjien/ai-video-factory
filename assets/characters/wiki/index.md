@@ -131,6 +131,71 @@
 - 手心里的半美元硬币
 - [photoreal/v1](../messenger_boy_01/refs/photoreal/v1.jpg) · candidate
 
+## 查默斯（Carson Chalmers）
+
+`msq_chalmers` · 1907 年前后的纽约（麦迪逊广场一带，欧·亨利《The Trimmed Lamp》时代） · [角色档案](../msq_chalmers/character.yaml)
+
+- 四十上下的白人男子，方正下颌，颧骨略高，鬓角修剪得整齐；眼神审慎而克制，审视人时习惯微微眯眼
+- 身形中等偏胖，肩线平整，站得笔直；坐姿略向后靠，是常年发号施令的人的坐法
+- 深褐色短发向后梳，额前分缝清楚，鬓角修得极短
+- 剪裁考究的深炭灰三件套西装（外套、马甲、长裤同色）
+- 白浆硬领衬衫，立领丝质领结，袖口只露一线白衬衫
+- 黑色皮鞋
+- 摊开的一册旧书（书页上无字的街巷插图，开场道具）
+- 桌上的空信封与素描
+- [editorial/v1](../msq_chalmers/refs/editorial/v1.jpg) · candidate
+
+## 侍者·菲利普斯（Phillips）
+
+`msq_phillips` · 1907 年前后的纽约（欧·亨利《The Trimmed Lamp》时代） · [角色档案](../msq_phillips/character.yaml)
+
+- 五十上下的白人男子，面容一丝不乱，眼神低垂而敏捷；抬头时短促，看人一眼就收回去
+- 瘦高，站得笔直，动作轻而没有声音；端东西时手稳得像放在水平面上
+- 灰白短发梳得贴服，两鬓修得干净
+- 剪裁利落的黑色礼服外套，白浆硬领白领结
+- 白衬衫，袖口扣紧，黑手套
+- 一只银托盘，上面放着一只白瓷盘与一把银叉
+- 桌上的一盏小台灯
+- [editorial/v1](../msq_phillips/refs/editorial/v1.jpg) · candidate
+- [editorial/v2](../msq_phillips/refs/editorial/v2.jpg) · candidate
+- [editorial/v3](../msq_phillips/refs/editorial/v3.jpg) · candidate
+- [editorial/v4](../msq_phillips/refs/editorial/v4.jpg) · candidate
+- [editorial/v5](../msq_phillips/refs/editorial/v5.jpg) · candidate
+- [editorial/v6](../msq_phillips/refs/editorial/v6.jpg) · candidate
+- [editorial/v7](../msq_phillips/refs/editorial/v7.jpg) · candidate
+
+## 普卢默（Sherrard Plumer）
+
+`msq_plumer` · 1907 年前后的纽约（麦迪逊广场一带，欧·亨利《The Trimmed Lamp》时代） · [角色档案](../msq_plumer/character.yaml)
+
+- 四十到五十岁的白人男子，瘦长脸，颧骨高，眼窝深；脸上一点胡须不留：下巴和嘴唇上方光洁，只有两颊一层红棕色的短茬；脸和脖子上没有红点、伤痕、墨渍或任何印记，短茬一直盖到眼睛下方，脸因此白得像一盏快烧尽的灯；眼神倔而带讥诮，被逼到墙角却不肯低头
+- 身形清瘦，肩膀略塌，站姿重心偏一侧；进门时脚步有点僵，像很久没有被人领进过屋
+- 一头灰棕偏浅的长发，不梳不剪，结成一团贴在头顶和鬓角，像常年压着帽子的形状，发梢打绺；鬓角与额发都未修，贴在脸侧
+- 磨旧的深褐色粗呢外套，扣到领口，领口只露出一线白衬衫领
+- 袖口磨薄，外套下摆起毛
+- 一支木杆铅笔（作画时握在手里）
+- 桌上的素描纸
+- [editorial/v1](../msq_plumer/refs/editorial/v1.jpg) · candidate
+- [editorial/v2](../msq_plumer/refs/editorial/v2.jpg) · candidate
+- [editorial/v3](../msq_plumer/refs/editorial/v3.jpg) · candidate
+- [editorial/v4](../msq_plumer/refs/editorial/v4.jpg) · candidate
+- [editorial/v5](../msq_plumer/refs/editorial/v5.jpg) · candidate
+- [editorial/v6](../msq_plumer/refs/editorial/v6.jpg) · candidate
+
+## 年轻画家·雷内曼（Reineman）
+
+`msq_reineman` · 1907 年前后的纽约（欧·亨利《The Trimmed Lamp》时代） · [角色档案](../msq_reineman/character.yaml)
+
+- 二十七八岁的白人青年，脸型清瘦柔和，下颌线利落；眉眼专注，看画时会微微侧头，眼神里有一点迟疑
+- 身形清瘦高挑，肩膀略窄；看画时上身微微前倾，像在靠近一处不敢大声说话的发现
+- 深栗色短发自然分开垂下，鬓角干净，没有刻意打理
+- 简朴的深墨蓝近黑夹克，剪裁平常，一处袖口被磨亮
+- 浅色衬衫，没打领扣
+- 手里一张素描纸，纸上是一张女性面孔的炭笔速写，只看得见轮廓
+- [editorial/v1](../msq_reineman/refs/editorial/v1.jpg) · candidate
+- [editorial/v2](../msq_reineman/refs/editorial/v2.jpg) · candidate
+- [editorial/v3](../msq_reineman/refs/editorial/v3.jpg) · candidate
+
 ## 老年男性 01（灰白长须）
 
 `older_man_01` · 20 世纪初的纽约格林威治村 · [角色档案](../older_man_01/character.yaml)

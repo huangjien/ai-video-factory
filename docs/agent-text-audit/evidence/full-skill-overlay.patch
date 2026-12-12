@@ -1,0 +1,41 @@
+--- a/.agents/skills/remotion-render/SKILL.md
++++ b/.agents/skills/remotion-render/SKILL.md
+@@ -30,6 +30,15 @@
+ 
+ See https://www.remotion.dev/docs/cli/render.md#--frames for more options.
+ 
++## Render verification prompt
++
++> Restate the delivery goal in one sentence. Verify the change on the same
++> sample project. For performance changes, report before-and-after render times
++> with the same render settings and cache conditions. For visual changes,
++> attach frames at the affected timestamps. For caption or audio changes,
++> inspect the affected segment. Report the checks run, their results, and
++> anything still unverified.
++
+ ## Transparent videos
+ 
+ See [Transparent videos](./transparent-videos.md) for rendering out a video with transparency.
+--- a/.agents/skills/video/SKILL.md
++++ b/.agents/skills/video/SKILL.md
+@@ -33,6 +33,7 @@
+ - For provider selection, package boundaries, or runtime pitfalls, load [CLI and runtime reference](references/cli-and-runtime.md).
+ - When the CLI or prerequisites fail, load [setup and installation](workflows/setup-and-installation.md), then run its checker.
+ - Use `--fake` for offline/keyless pipeline checks. Do not claim a command or render succeeded unless it was run and its output inspected.
++- Use the [render and QA verification prompt](#render-and-qa-verification-prompt) when validating changes to a video or the rendering pipeline.
+ - 进度可见性（2026-12-08）：`video status <project>` 末行打印该项目的唯一 next 命令；`video status --all` 列出仓库里每个项目（阶段 ✓/○、最近一次 run、master 新鲜度、next 命令），backlog 之外手工起草的项目也在其中；`video backlog status` 额外列出项目树里的失败 run（手动 make/translate/render 的失败此前在任何 status 输出里都看不到），并按每步日志显示崩掉的 make 走到了哪一步（`make-zh ● (8 步完成 · 停在 render-preview)`，此前一律显示"未制作"）；`backlog.html` 在 add/approve/drop/record/reset 和夜间自动生产后自动重写，页面不再与选题池脱节。`video make` 把每一步写进 `projects/<slug>/runs/`（stage `make-<step>`）：被杀的进程留下 `in_progress` 记录，那就是中断痕迹；`video make --resume` 跳过日志证明已完成的步骤，渲染尾部（preview + mix）按内容哈希缓存，输入没变就不重渲。
+ - Prefer `video draft` and `video make` for the standard create-and-render path; use focused commands only when the requested stage is clear.
+ - Ask before a paid generation only when an important choice is genuinely unspecified and the ask protocol is available; otherwise honor explicit flags and project frontmatter.
+@@ -57,6 +58,12 @@
+ 9. **Cap lists at 5 items.** Longer lists split into "do now" vs "later", or "must" vs "nice to have".
+ 10. **No preamble, no recap, no closing pleasantries.** Start with the answer. End when the answer is done.
+ 
++## Render and QA verification prompt
++
++> 先用一句话复述交付目标。用同一个样片验证改动。性能改动在相同渲染设置和缓存条件下对比前后耗时。画面改动附上受影响时间点的关键帧，字幕或音频改动检查对应片段。交付时列出运行的检查、结果和仍待验证的项目。
++
++Use the QA report and contact sheet from `video qa <project>` when checking a rendered video.
++
+ ## On-demand material
+ 
+ - Procedures: [project lifecycle](workflows/project-lifecycle.md), [setup and installation](workflows/setup-and-installation.md)

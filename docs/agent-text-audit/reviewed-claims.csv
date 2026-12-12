@@ -1,0 +1,34 @@
+baseline_path,start_line,end_line,claim,category,disposition,evidence
+.agents/skills/video/SKILL.md,7,10,CLI version and release list,restates-code-or-types,removed,packages/cli/src/version.ts and docs/RELEASES.md
+.agents/skills/video/SKILL.md,15,15,Toolchain and fixed output defaults,restates-code-or-types,removed,package.json and packages/vdsl/src
+.agents/skills/video/SKILL.md,17,17,Load the video skill for any repository task,irreducible-judgment,removed for maintenance,C selected in caption QA ablation
+.agents/skills/video/SKILL.md,21,21,Locate editable production inputs,irreducible-judgment,kept,Production intent and hand editing are outside the parser eval
+.agents/skills/video/SKILL.md,22,22,Select an authoritative source and preserve the original voice,irreducible-judgment,kept,Editorial evaluation outside the parser eval
+.agents/skills/video/SKILL.md,23,23,Avoid spoilers through packaging and editing,irreducible-judgment,kept,Depends on identifying the reveal and narrative intent
+.agents/skills/video/SKILL.md,24,24,Require the correct approval records in order,mechanically-enforceable,removed CLI repetition,packages/cli/src/make-command.test.ts and packages/cli/src/backlog-auto.test.ts
+.agents/skills/video/SKILL.md,24,25,Assess adaptation fidelity and obtain actual human approval,irreducible-judgment,kept concise,The receipt gate can confirm records but needs a person to judge the material
+.agents/skills/video/SKILL.md,26,26,Automated backlog pipeline selects static make,mechanically-enforceable,removed,packages/cli/src/backlog-auto.test.ts
+.agents/skills/video/SKILL.md,26,26,Select paid footage only on explicit request,irreducible-judgment,kept,Requires interpreting user authorization
+.agents/skills/video/SKILL.md,27,27,Correct a bad reference frame before paying for another take,irreducible-judgment,kept,Requires visual inspection
+.agents/skills/video/SKILL.md,28,28,Bilingual voice schema and runtime precedence,restates-code-or-types,removed,packages/make/src/voice-cast.ts and voice-cast tests
+.agents/skills/video/SKILL.md,28,28,Choose voices while casting and record the reason,irreducible-judgment,kept concise,Depends on performance and character direction
+.agents/skills/video/SKILL.md,29,29,Progress resolution and archive verification behavior,restates-code-or-types,removed,packages/cli/src/status-overview.test.ts and scripts/retire-project.mjs
+.agents/skills/video/SKILL.md,29,29,Record costs that are observable in manual operations,irreducible-judgment,kept concise,Agent-side operations are outside the run recorder
+.agents/skills/video/SKILL.md,30,30,Automatic image fallback provider order,mechanically-enforceable,removed CLI repetition,packages/make/src/scene-cast.test.ts
+.agents/skills/video/SKILL.md,30,30,Respect provider constraints for manual image generation,irreducible-judgment,kept concise,Manual paths bypass pipeline routing
+.agents/skills/video/SKILL.md,31,36,Select an on-demand workflow and the right output checks,irreducible-judgment,kept and scoped to production,Parser maintenance completed without this guidance
+.agents/skills/video/SKILL.md,37,37,Progress presentation and resume behavior,restates-code-or-types,removed,packages/cli/src/backlog-status.test.ts and packages/make/src/render-cache.test.ts
+.agents/skills/video/SKILL.md,38,39,Choose production and distribution paths and interpret authorization,irreducible-judgment,kept,Publishing and paid asset generation outside the ablation
+.agents/skills/video/SKILL.md,48,59,Restate personal communication instructions in a production skill,irreducible-judgment,removed repetition,Prior section identifies canonical personal guidance
+.agents/skills/video/SKILL.md,61,65,Pick representative visual and audio evidence and report limitations,irreducible-judgment,kept for rendered media,Representative frames and segments require judgment
+docs/architecture.md,34,76,Command sequence and artifact details,restates-code-or-types,replaced with source links,packages/cli/src/minimal-api.ts and packages/workflow/src
+docs/architecture.md,119,152,Package and component names and roles,restates-code-or-types,replaced with source links,packages/*/package.json and packages/video-components/src
+docs/architecture.md,156,164,Compiler and cache determinism,mechanically-enforceable,removed repetition,packages/vdsl/src and packages/video-renderer/src/scene-cache.test.ts
+docs/architecture.md,165,167,Prevent global clocks and unseeded randomness in render components,mechanically-enforceable,converted to CI lint,scripts/check-render-determinism.mjs
+docs/architecture.md,168,170,Disable Remotion persistent webpack cache,mechanically-enforceable,implementation rationale kept,packages/video-renderer/src/render.ts sets enableCaching at both bundle sites
+README.md,,,Canonical CLI and theme reference tables,mechanically-enforceable,generated documentation checked in CI,scripts/generate-command-docs.mjs --check
+docs/USAGE.md,,,Canonical theme table,mechanically-enforceable,generated documentation checked in CI,scripts/generate-command-docs.mjs --check
+docs/schema.md,,,Canonical theme example,mechanically-enforceable,generated documentation checked in CI,scripts/generate-command-docs.mjs --check
+.agents/skills/video/references/rendering-and-visuals.md,484,503,Retrieval licence filter preprocessing and archival provenance,restates-code-or-types,replaced with source links,packages/video-sources/src/video-sources.test.ts and preprocess.test.ts
+.agents/skills/video/references/rendering-and-visuals.md,509,521,Video metadata and archival versus generated sidecar checks,mechanically-enforceable,replaced with validator invocation,packages/vdsl/src/validate-project.test.ts
+.agents/skills/video/references/rendering-and-visuals.md,493,498,Judge whether footage depicts the actual subject and era,irreducible-judgment,kept concise,The source metadata cannot establish what a clip actually depicts

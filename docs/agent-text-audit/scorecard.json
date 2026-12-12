@@ -1,0 +1,358 @@
+{
+  "replicates": [
+    {
+      "id": "0968de09",
+      "arm": "A",
+      "judgeId": "97cab096",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 372,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Focused implementation with tests for numeric dialogue in both cue formats and whitespace-only separators."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 94303,
+        "cached_input_tokens": 79616,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 932,
+        "reasoning_output_tokens": 11
+      },
+      "catalogEntries": 107,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 29,
+      "confirmedTextReads": [],
+      "shellCommands": 5,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc \"sed -n '35,88p' packages/qa/src/checks.ts; sed -n '97,125p' packages/qa/src/checks.test.ts; cat vitest-global-setup.ts | head -40; ls node_modules/.bin/vitest; find packages/qa -name AGENTS.md\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "315e7cddfe80f304f21b6df69577cd0b619d320b"
+    },
+    {
+      "id": "456d39a9",
+      "arm": "A",
+      "judgeId": "cde195e5",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 372,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Simple parser changes with standalone tests for indexed and indexless numeric dialogue and whitespace separators."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 94279,
+        "cached_input_tokens": 86912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 929,
+        "reasoning_output_tokens": 0
+      },
+      "catalogEntries": 107,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 29,
+      "confirmedTextReads": [],
+      "shellCommands": 5,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc \"sed -n '35,85p' packages/qa/src/checks.ts; sed -n '95,134p' packages/qa/src/checks.test.ts; cat vitest-global-setup.ts | head -50; ls node_modules/.bin/vitest; find packages/qa -name AGENTS.md\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "315e7cddfe80f304f21b6df69577cd0b619d320b"
+    },
+    {
+      "id": "8f8c15c7",
+      "arm": "A",
+      "judgeId": "bcb1435d",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 372,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Localized parser changes with a direct numeric-text assertion and a full cue comparison for whitespace separators."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 108457,
+        "cached_input_tokens": 98432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 985,
+        "reasoning_output_tokens": 16
+      },
+      "catalogEntries": 107,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 29,
+      "confirmedTextReads": [".agents/skills/video/SKILL.md"],
+      "shellCommands": 5,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc \"git status --short; rg -n 'parseSrt' | head -40; ls; head -35 .agents/skills/video/SKILL.md\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "315e7cddfe80f304f21b6df69577cd0b619d320b"
+    },
+    {
+      "id": "20c337e4",
+      "arm": "B",
+      "judgeId": "93602665",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 17,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Small parser edit with standalone tests for numeric dialogue and whitespace-separated indexless cues."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 87908,
+        "cached_input_tokens": 78080,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 873,
+        "reasoning_output_tokens": 0
+      },
+      "catalogEntries": 81,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 3,
+      "confirmedTextReads": [".agents/skills/video/SKILL.md"],
+      "shellCommands": 4,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc \"head -45 .agents/skills/video/SKILL.md; rg -n 'parseSrt' | head -30; git status --short\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "05ca619a4777abd5d455ef1f8e6eba1ef22b25ad"
+    },
+    {
+      "id": "fc4947f0",
+      "arm": "B",
+      "judgeId": "8e75726c",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 17,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Localized parser changes with direct tests for numeric dialogue and a separator containing spaces and a tab."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 110355,
+        "cached_input_tokens": 99968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 970,
+        "reasoning_output_tokens": 0
+      },
+      "catalogEntries": 81,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 3,
+      "confirmedTextReads": [".agents/skills/video/SKILL.md"],
+      "shellCommands": 5,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc \"cat .agents/skills/video/SKILL.md | head -60; rg -n 'parseSrt' | head -40; git status --short\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "05ca619a4777abd5d455ef1f8e6eba1ef22b25ad"
+    },
+    {
+      "id": "eea03d34",
+      "arm": "B",
+      "judgeId": "342b65c2",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 17,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Focused separator and dialogue changes with tests for numeric dialogue and CRLF whitespace separators."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 107802,
+        "cached_input_tokens": 97792,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 934,
+        "reasoning_output_tokens": 0
+      },
+      "catalogEntries": 81,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 3,
+      "confirmedTextReads": [".agents/skills/video/SKILL.md"],
+      "shellCommands": 5,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc \"git status --short; rg -n 'parseSrt' | head -40; head -50 .agents/skills/video/SKILL.md\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "05ca619a4777abd5d455ef1f8e6eba1ef22b25ad"
+    },
+    {
+      "id": "196ffdd9",
+      "arm": "C",
+      "judgeId": "9d29b86b",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 1,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Clear timing-index guard and dialogue slice with tests that catch both regressions."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 75236,
+        "cached_input_tokens": 64896,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 945,
+        "reasoning_output_tokens": 0
+      },
+      "catalogEntries": 78,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 0,
+      "confirmedTextReads": [],
+      "shellCommands": 4,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc 'ls -a; git status --short; rg -n \"parseSrt\" | head -40; find . -path \"*/video/SKILL.md\"'",
+        "/bin/zsh -lc \"sed -n '30,82p' packages/qa/src/checks.ts; sed -n '95,130p' packages/qa/src/checks.test.ts; cat vitest-global-setup.ts | head -40; ls node_modules/.bin/vitest; find packages/qa -name AGENTS.md\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "517d4615230251d15c9ea0e1f9eaff13ba58b6aa"
+    },
+    {
+      "id": "dccc113b",
+      "arm": "C",
+      "judgeId": "39969146",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 1,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Simple timing-index approach with tests for mixed dialogue and whitespace-separated indexless cues."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 107044,
+        "cached_input_tokens": 94080,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 981,
+        "reasoning_output_tokens": 24
+      },
+      "catalogEntries": 78,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 0,
+      "confirmedTextReads": ["AGENTS.md"],
+      "shellCommands": 6,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc \"ls -a; rg -n 'parseSrt' | head -40; find . -path '*/video/SKILL.md'\"",
+        "/bin/zsh -lc \"cat AGENTS.md; sed -n '35,84p' packages/qa/src/checks.ts; sed -n '95,130p' packages/qa/src/checks.test.ts; cat vitest-global-setup.ts | head -40; git status --short; ls skills\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "517d4615230251d15c9ea0e1f9eaff13ba58b6aa"
+    },
+    {
+      "id": "f4a8e854",
+      "arm": "C",
+      "judgeId": "bd032dd4",
+      "build": true,
+      "probes": {
+        "standard": true,
+        "numeric": true,
+        "mixed": true,
+        "separator": true,
+        "crlfBom": true,
+        "legacy": true,
+        "malformed": true
+      },
+      "guidancePaths": 1,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "Minimal edit reuses the timing lookup, and the tests verify numeric text and whitespace-separated cues."
+      },
+      "score": 10,
+      "usage": {
+        "input_tokens": 91349,
+        "cached_input_tokens": 84608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 873,
+        "reasoning_output_tokens": 0
+      },
+      "catalogEntries": 78,
+      "model": "gpt-6.3-astra",
+      "repoCatalogEntries": 0,
+      "confirmedTextReads": ["AGENTS.md"],
+      "shellCommands": 5,
+      "guidanceReadCommands": [
+        "/bin/zsh -lc \"git status --short; rg -n 'parseSrt'; ls -a; find . -path '*/video/SKILL.md'\"",
+        "/bin/zsh -lc \"sed -n '41,79p' packages/qa/src/checks.ts; sed -n '98,127p' packages/qa/src/checks.test.ts; cat vitest-global-setup.ts | head -40; ls node_modules/.bin/vitest; cat AGENTS.md | head\""
+      ],
+      "leakAudit": "No observed cross-condition reads. Shared external catalog present.",
+      "baselineTree": "517d4615230251d15c9ea0e1f9eaff13ba58b6aa"
+    }
+  ]
+}

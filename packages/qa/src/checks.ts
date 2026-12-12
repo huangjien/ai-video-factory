@@ -51,17 +51,18 @@ function parseSrtTime(stamp: string): number {
 
 export function parseSrt(text: string): SrtCue[] {
   const cues: SrtCue[] = [];
-  for (const block of text.split(/\r?\n\r?\n/)) {
+  for (const block of text.split(/\r?\n[ \t]*\r?\n/)) {
     const lines = block.split(/\r?\n/).filter((l) => l.trim() !== "");
     if (lines.length < 2) continue;
-    const timing = lines.find((l) => l.includes("-->"));
+    const timingIndex = lines.findIndex((l) => l.includes("-->"));
+    const timing = lines[timingIndex];
     if (!timing) continue;
     const [from, to] = timing.split("-->");
     const startSec = parseSrtTime(from ?? "");
     const endSec = parseSrtTime(to ?? "");
     if (Number.isNaN(startSec) || Number.isNaN(endSec)) continue;
     const body = lines
-      .filter((l) => l !== timing && !/^\d+$/.test(l.trim()))
+      .slice(timingIndex + 1)
       .join(" ")
       .trim();
     cues.push({ index: cues.length + 1, startSec, endSec, text: body });

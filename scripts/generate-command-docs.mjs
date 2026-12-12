@@ -93,20 +93,25 @@ function patchSchemaThemeLine(content) {
   );
 }
 
+const check = process.argv.includes("--check");
 const touched = [];
 async function update(path, next) {
   const before = readFileSync(path, "utf8");
   const formatted = await prettierFormat(next, { filepath: path });
   if (before !== formatted) {
-    writeFileSync(path, formatted);
     touched.push(path);
-    console.log(`  updated ${path}`);
+    if (check) {
+      console.error(`  stale ${path}`);
+    } else {
+      writeFileSync(path, formatted);
+      console.log(`  updated ${path}`);
+    }
   } else {
     console.log(`  unchanged ${path}`);
   }
 }
 
-console.log("Generating command/theme doc sections…");
+console.log(`${check ? "Checking" : "Generating"} command/theme doc sections…`);
 
 const readme = readFileSync(files.readme, "utf8");
 await update(
@@ -129,4 +134,11 @@ await update(
   patchSchemaThemeLine(readFileSync(files.schema, "utf8")),
 );
 
-console.log(`Done — ${touched.length} file(s) changed.`);
+if (check && touched.length > 0) {
+  console.error(
+    "Regenerate the command and theme sections with pnpm run docs:commands.",
+  );
+  process.exitCode = 1;
+} else {
+  console.log(`Done — ${touched.length} file(s) changed.`);
+}

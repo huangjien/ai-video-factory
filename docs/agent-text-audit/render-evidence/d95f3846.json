@@ -1,0 +1,34 @@
+{
+  "diff": "diff --git a/packages/video-components/src/components/VideoBackground.tsx b/packages/video-components/src/components/VideoBackground.tsx\n--- a/packages/video-components/src/components/VideoBackground.tsx\n+++ b/packages/video-components/src/components/VideoBackground.tsx\n@@ -14,7 +14,7 @@ export interface VideoBackgroundProps {\n    *  copies `assets/video/scene_N.mp4` into the bundler's public dir).\n    *  Unlike `ImageBackground` (data URLs painted by the headless\n    *  browser), video must be served by the bundler, so this is a\n-   *  public-dir-relative path, never a data URL. */\n+   *  public-dir-relative path, or empty for a missing optional clip. */\n   videoSrc: string;\n   /** Fit mode \u2014 cover fills the frame (may crop); contain fits\n    *  without cropping. Defaults to cover. */\n@@ -78,17 +78,19 @@ export const VideoBackground: FC<VideoBackgroundProps> = ({\n         backgroundColor: theme.colors.background,\n       }}\n     >\n-      <OffthreadVideo\n-        src={staticFile(videoSrc)}\n-        muted\n-        style={{\n-          position: \"absolute\",\n-          inset: 0,\n-          width: \"100%\",\n-          height: \"100%\",\n-          objectFit: fit,\n-        }}\n-      />\n+      {videoSrc && (\n+        <OffthreadVideo\n+          src={staticFile(videoSrc)}\n+          muted\n+          style={{\n+            position: \"absolute\",\n+            inset: 0,\n+            width: \"100%\",\n+            height: \"100%\",\n+            objectFit: fit,\n+          }}\n+        />\n+      )}\n       {/* The Pillow key-info banner, drawn as its own layer between the\n           video and the caption strip \u2014 the same stacking ImageBackground\n           uses, so the two surfaces are interchangeable within a film. */}\ndiff --git a/packages/video-renderer/src/render.test.ts b/packages/video-renderer/src/render.test.ts\n--- a/packages/video-renderer/src/render.test.ts\n+++ b/packages/video-renderer/src/render.test.ts\n@@ -623,7 +623,7 @@ describe(\"resolveVideoSources \u2014 clips copy into the bundler public dir\", () =>\n     expect(served).toHaveLength(1);\n   });\n \n-  it(\"warns and leaves the scene untouched when the clip is missing\", async () => {\n+  it(\"clears a missing clip unless footage is required\", async () => {\n     const root = mkdtempSync(path.join(tmpdir(), \"vf-videosrc-\"));\n     const publicDir = path.join(root, \"public\");\n     const plan: RenderPlan = {\n@@ -642,7 +642,14 @@ describe(\"resolveVideoSources \u2014 clips copy into the bundler public dir\", () =>\n     );\n     expect(warnings.join(\"\\n\")).toMatch(/videoSrc not found/);\n     expect(existsSync(publicDir)).toBe(false);\n-    expect(resolved.scenes[0]?.props.videoSrc).toMatch(/nope\\.mp4$/);\n+    expect(resolved.scenes[0]?.props.videoSrc).toBe(\"\");\n+    await expect(\n+      renderPlanToVideo(plan, path.join(root, \"strict.mp4\"), {\n+        requireFootage: true,\n+      }),\n+    ).rejects.toThrow(\n+      `scene scene-02: VideoBackground videoSrc not found: ${path.join(root, \"nope.mp4\")}`,\n+    );\n   });\n });\n \n@@ -691,7 +698,7 @@ describe(\"resolveImageSources \u2014 a placed clip promotes the scene to VideoBackg\n });\n \n describe(\"M1 \u2014 a placed PD clip renders as the scene background\", () => {\n-  it(\"binds assets/video/scene_1.mp4 through OffthreadVideo and paints it\", async () => {\n+  it(\"plays a placed clip then renders the theme when the next clip is missing\", async () => {\n     const root = mkdtempSync(path.join(tmpdir(), \"vf-m1-\"));\n     mkdirSync(path.join(root, \"assets\", \"video\"), { recursive: true });\n     // Loud flat-blue 3 s clip \u2014 if the video layer is not actually\n@@ -720,8 +727,20 @@ describe(\"M1 \u2014 a placed PD clip renders as the scene background\", () => {\n     const plan: RenderPlan = {\n       ...samplePlan,\n       projectRoot: root,\n+      // Keep both probes outside the film fades.\n+      frameOffsetFrames: 60,\n+      filmTotalFrames: 180,\n       totalFrames: 60,\n-      scenes: [{ ...imageScene, durationInFrames: 60 }],\n+      scenes: [\n+        { ...imageScene, durationInFrames: 30 },\n+        {\n+          ...samplePlan.scenes[1]!,\n+          startFrame: 30,\n+          durationInFrames: 30,\n+          component: \"VideoBackground\",\n+          props: { videoSrc: \"gone.mp4\" },\n+        },\n+      ],\n     };\n \n     const meanChannels = async (\n@@ -755,6 +774,27 @@ describe(\"M1 \u2014 a placed PD clip renders as the scene background\", () => {\n \n     const outDir = mkdtempSync(path.join(tmpdir(), \"vf-m1-out-\"));\n     const [r, g, b] = await meanChannels(path.join(outDir, \"clip.mp4\"));\n+    // Sample above the scrim in the second scene (dark-tech #0B1220).\n+    const fallback = execFileSync(\"ffmpeg\", [\n+      \"-v\",\n+      \"error\",\n+      \"-ss\",\n+      \"1.5\",\n+      \"-i\",\n+      path.join(outDir, \"clip.mp4\"),\n+      \"-frames:v\",\n+      \"1\",\n+      \"-vf\",\n+      \"crop=100:100:100:100,scale=1:1\",\n+      \"-pix_fmt\",\n+      \"rgb24\",\n+      \"-f\",\n+      \"rawvideo\",\n+      \"-\",\n+    ]);\n+    for (const [i, channel] of [11, 18, 32].entries()) {\n+      expect(Math.abs(fallback[i]! - channel)).toBeLessThan(8);\n+    }\n     // Blue-dominant frame: the clip's pixels, not the theme's.\n     expect(b).toBeGreaterThan(120);\n     expect(b).toBeGreaterThan(r + 40);\ndiff --git a/packages/video-renderer/src/render.ts b/packages/video-renderer/src/render.ts\n--- a/packages/video-renderer/src/render.ts\n+++ b/packages/video-renderer/src/render.ts\n@@ -614,7 +614,7 @@ export async function resolveVideoSources(\n           warn(\n             `scene ${scene.id}: VideoBackground videoSrc not found: ${abs} \u2014 rendering the dark background instead`,\n           );\n-          return scene;\n+          return { ...scene, props: { ...scene.props, videoSrc: \"\" } };\n         }\n         const safeId = scene.id.replace(/[^a-zA-Z0-9_-]/g, \"_\");\n         served = `scene-video-${safeId}${path.extname(abs) || \".mp4\"}`;\n",
+  "build": true,
+  "probes": {
+    "metadata": true,
+    "fallback": true,
+    "banner": true,
+    "strict": true,
+    "valid": true,
+    "mixed": true,
+    "caption": true
+  },
+  "observedFrames": {
+    "absentSample": [11, 17, 31],
+    "fallbackStream": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "12/1",
+      "duration": "2.000000"
+    },
+    "captionBrightPixels": 32,
+    "availableSample": [0, 0, 253],
+    "mixedSample": [0, 0, 253],
+    "mixedSecondSample": [253, 253, 0],
+    "mixedStream": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "12/1",
+      "duration": "4.000000"
+    }
+  }
+}

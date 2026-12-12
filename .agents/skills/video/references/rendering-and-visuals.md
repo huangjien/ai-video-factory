@@ -479,47 +479,18 @@ the same cup, prepare a `last_frame` fixing its position and handle
 orientation to match. For either setup, review the action in playback and
 confirm that the base makes contact before the fingers release.
 
-## Public-domain footage scenes (`--video-sources`)
+## Archival and generated footage
 
-The video sibling of the historical-pictures feature: real archival FILM
-clips as full-bleed scene backgrounds. Same licence gate — **PD / CC0 /
-PDM only**, retrieved from Wikimedia Commons video files
-(`filetype:video`, machine-readable licence in the file record). Modern
-military/broadcast footage is copyrighted and never passes the gate.
+Use `video make --video-sources on` for archival footage. Choose a clip that
+shows the actual subject and era. Keep the still when the available footage
+only matches the keywords.
 
-**How it runs** (`video make --video-sources on`, or `video_sources: on`
-frontmatter; default ON):
+The [source pipeline](../../../../packages/video-sources/src) owns retrieval,
+licence filtering, preprocessing and attribution. Run
+`video validate <storyboard.yaml>` to check the project's media against the
+[footage validation rules](../../../../packages/vdsl/src/validate-project.ts).
 
-1. PLAN-V — one LLM call marks ≤10 footage-worthy scenes (a Tang court has
-   no footage; the Cuban Missile Crisis does — footage EXISTENCE is the
-   test).
-2. RETRIEVE — Commons video search, query → subject → single terms.
-3. MATCH — one LLM call picks the clip that really shows the subject
-   (era and navy, not just keywords); it may answer "none".
-4. DOWNLOAD + PREPROCESS — cover-crop 1080×1920, audio stripped,
-   30 fps, trimmed to the scene duration, written to
-   `assets/video/scene_N.mp4` with a `scene_N.source.json` sidecar and
-   a row in `assets/video/ATTRIBUTION.md`.
-
-Scenes with a clip skip image generation; at render the storyboard binds
-`VideoBackground` automatically (captions and brand overlays unchanged).
-A step that fails degrades to the generated scene — footage is never
-fatal.
-
-**Validator.** `video validate` rejects a clip that is not 1080×1920,
-carries an audio track, is shorter than its scene, has no sidecar, or has
-a licence outside PD/CC0/PDM.
-
-**Design + status:** `docs/plans/2026-11-21-public-domain-video-scenes-design.md`.
-
-**AI-generated clips** (`assets/ai-video/scene_N.mp4`) are a separate
-directory with a separate sidecar schema (`scene-ai-video/1`: model,
-provider, prompt, generated_at, cost_usd — provenance instead of a licence).
-They are cut to THIS film's frame size, not to a shared 9:16 master, and the
-validator checks them the same way (frame size, silent, covers the scene,
-sidecar present). At render the storyboard binds `VideoBackground`
-automatically, exactly as for public-domain footage — **no storyboard edit,
-so the human approval of the storyboard stands.**
+Review the rendered transition between stills and clips for visual continuity.
 
 **Before spending on one, read
 `docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md`.**

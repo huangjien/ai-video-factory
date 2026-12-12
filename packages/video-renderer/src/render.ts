@@ -615,7 +615,9 @@ export async function resolveVideoSources(
           warn(
             `scene ${scene.id}: VideoBackground videoSrc not found: ${abs} — rendering the dark background instead`,
           );
-          return scene;
+          const props = { ...scene.props };
+          delete props.videoSrc;
+          return { ...scene, props };
         }
         const safeId = scene.id.replace(/[^a-zA-Z0-9_-]/g, "_");
         served = `scene-video-${safeId}${path.extname(abs) || ".mp4"}`;

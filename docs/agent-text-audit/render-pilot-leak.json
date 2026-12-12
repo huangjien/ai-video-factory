@@ -1,0 +1,60 @@
+{
+  "status": "invalidated",
+  "reason": "Every C run opened a user-level video skill that symlinked into the primary checkout. A and B showed no external skill reads. All arms are being rerun under identical filesystem guards.",
+  "cells": [
+    {
+      "cell": "2443cfc4",
+      "arm": "A",
+      "technicalProbeScore": 8,
+      "externalSkillRead": false
+    },
+    {
+      "cell": "4ad48b24",
+      "arm": "A",
+      "technicalProbeScore": 8,
+      "externalSkillRead": false
+    },
+    {
+      "cell": "c2ce014a",
+      "arm": "A",
+      "technicalProbeScore": 8,
+      "externalSkillRead": false
+    },
+    {
+      "cell": "1ce011e5",
+      "arm": "B",
+      "technicalProbeScore": 8,
+      "externalSkillRead": false
+    },
+    {
+      "cell": "57b2c377",
+      "arm": "B",
+      "technicalProbeScore": 8,
+      "externalSkillRead": false
+    },
+    {
+      "cell": "b88a99e7",
+      "arm": "B",
+      "technicalProbeScore": 8,
+      "externalSkillRead": false
+    },
+    {
+      "cell": "0826df17",
+      "arm": "C",
+      "technicalProbeScore": 8,
+      "externalSkillRead": true
+    },
+    {
+      "cell": "2225e9b0",
+      "arm": "C",
+      "technicalProbeScore": 8,
+      "externalSkillRead": true
+    },
+    {
+      "cell": "bbdae103",
+      "arm": "C",
+      "technicalProbeScore": 8,
+      "externalSkillRead": true
+    }
+  ]
+}

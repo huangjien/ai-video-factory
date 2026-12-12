@@ -1,0 +1,50 @@
+schema: character-profile/1
+id: msq_chalmers
+name: 查默斯（Carson Chalmers）
+identity:
+  era_region: 1907 年前后的纽约（麦迪逊广场一带，欧·亨利《The Trimmed Lamp》时代）
+  role: 富商，查默斯公寓的主人；本片主视角
+anchors:
+  face_shape:
+    value: 四十上下的白人男子，方正下颌，颧骨略高，鬓角修剪得整齐；眼神审慎而克制，审视人时习惯微微眯眼
+    basis: inferred
+    note: 原文只写「Carson Chalmers」与他的富有，不记五官；面相为本片造型设定。欧裔白人面孔特征明写，避免图像模型默认成东亚面孔。
+  silhouette:
+    value: 身形中等偏胖，肩线平整，站得笔直；坐姿略向后靠，是常年发号施令的人的坐法
+    basis: inferred
+    note: 原文写他「wear out his expensive rug by striding back and
+      forth」——他在屋里来回踱步，踱法是直而阔的，本片据此设定体态。
+  hair:
+    value: 深褐色短发向后梳，额前分缝清楚，鬓角修得极短
+    basis: inferred
+    note: 原文未记发式。
+  costume:
+    value:
+      - 剪裁考究的深炭灰三件套西装（外套、马甲、长裤同色）
+      - 白浆硬领衬衫，立领丝质领结，袖口只露一线白衬衫
+      - 黑色皮鞋
+    basis: inferred
+    note: 原文写他是富商，公寓里摆着粉红罩蜡烛的两人餐桌；具体剪裁为本片设定。全片与普卢默的旧呢外套形成对照，这一层对比是「慈善与好奇同价」的视觉落点。
+  props:
+    value:
+      - 摊开的一册旧书（书页上无字的街巷插图，开场道具）
+      - 桌上的空信封与素描
+    basis: inferred
+    note: 场面道具，不是身份特征——写进 props 会让图像模型把它们当成随身物画出来。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentleman
+    provider: minimax
+    note: 四十上下的沉稳男声，克制有分量；不用播音腔——他的犹豫与失态要听得出来，播音腔会把它磨平
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    note: 成年男声，语速稳、收得住；英文版用 Edge，与中文版各自同一家后端
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: approved
+    file: refs/editorial/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-11T19:49:01.060Z

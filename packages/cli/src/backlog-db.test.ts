@@ -1,0 +1,204 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { BacklogEntry } from "./backlog-store.js";
+import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
+import { sqliteAvailable } from "./sqlite.js";
+import {
+  BACKLOG_DB_SCHEMA_VERSION,
+  BacklogDbError,
+  importAnalyticsSnapshot,
+  openBacklogDb,
+  publishReceiptsOf,
+  readIdeas,
+  tableCounts,
+  upsertIdeas,
+  verifyStore,
+} from "./backlog-db.js";
+
+/**
+ * The database side of the backlog: the entry must survive the round
+ * trip unchanged, the nested maps must land in their fact tables, the
+ * analytics snapshots must become a time series (not six copies of one
+ * table), and a missing database must be an error rather than an empty
+ * store.
+ */
+
+const ENTRY: BacklogEntry = {
+  id: "2026-12-11-demo-1",
+  topic: "为什么停火线能冻结几十年",
+  note: "监督机制 + 利益冻结",
+  anchors: ["板门店停战协议", "克什米尔 LoC"],
+  status: "drafted",
+  project: "demo-1",
+  source: "manual",
+  created: "2026-12-11",
+  drafted_at: "2026-12-11T10:00:00.000Z",
+  links: { "yt-en": "https://youtu.be/abc" },
+  publish: {
+    "wechat-zh": {
+      title: "停火线",
+      description: "正文",
+      topics: ["历史"],
+      durationSec: 240,
+      visible: 1,
+      publishedAt: "2026-12-11T12:00:00.000Z",
+    },
+  },
+  progress: { "make-zh": "2026-12-11T09:00:00.000Z" },
+  judge: {
+    score: 88,
+    rank: 2,
+    eligible: true,
+    judged_at: "2026-12-11T08:00:00.000Z",
+  },
+};
+
+const SNAPSHOT: AnalyticsSnapshot = {
+  schema: "channel-analytics/1",
+  generatedAt: "2026-12-11T00:00:00.000Z",
+  notes: [],
+  rows: [
+    {
+      platform: "youtube",
+      id: "vid-1",
+      title: "为什么停火线能冻结几十年",
+      durationSec: 240,
+      publishedAt: "2026-12-01",
+      views: 100,
+      likes: 8,
+      comments: 2,
+    },
+  ],
+};
+
+let repoRoot: string;
+
+beforeEach(() => {
+  repoRoot = mkdtempSync(path.join(tmpdir(), "backlog-db-"));
+});
+
+afterEach(() => {
+  rmSync(repoRoot, { recursive: true, force: true });
+});
+
+describe.skipIf(!sqliteAvailable())("the backlog database", () => {
+  it("round-trips an entry unchanged", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      upsertIdeas(db, [ENTRY]);
+      const read = readIdeas(db);
+      expect(read).toHaveLength(1);
+      expect(read[0]).toEqual(ENTRY);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("writes nothing when the entry did not change", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      expect(upsertIdeas(db, [ENTRY])).toEqual({ written: 1, unchanged: 0 });
+      expect(upsertIdeas(db, [ENTRY])).toEqual({ written: 0, unchanged: 1 });
+    } finally {
+      db.close();
+    }
+  });
+
+  it("lands the nested maps in their fact tables", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      upsertIdeas(db, [ENTRY]);
+      const counts = tableCounts(db);
+      expect(counts["idea_events"]).toBe(1);
+      expect(counts["publish_receipts"]).toBe(1);
+      expect(counts["links"]).toBe(1);
+      const receipts = publishReceiptsOf(db, ENTRY.id);
+      expect(receipts).toHaveLength(1);
+      expect(receipts[0]?.lane).toBe("wechat-zh");
+      expect(receipts[0]?.title).toBe("停火线");
+    } finally {
+      db.close();
+    }
+  });
+
+  it("refuses to open a database that does not exist", () => {
+    expect(() => openBacklogDb(repoRoot)).toThrow(BacklogDbError);
+    expect(() => openBacklogDb(repoRoot)).toThrow(/video db import/);
+  });
+
+  it("turns two snapshots into a time series, not two copies", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      importAnalyticsSnapshot(db, SNAPSHOT, "2026-12-10");
+      importAnalyticsSnapshot(db, SNAPSHOT, "2026-12-11");
+      const counts = tableCounts(db);
+      expect(counts["videos"]).toBe(1);
+      expect(counts["video_metrics"]).toBe(2);
+      const days = db
+        .prepare("SELECT observed_at FROM video_metrics ORDER BY observed_at")
+        .all()
+        .map((row) => String(row["observed_at"]));
+      expect(days).toEqual(["2026-12-10", "2026-12-11"]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("reports the drift between the database and the store", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      upsertIdeas(db, [ENTRY]);
+      const store = { schema: "backlog/1", ideas: [ENTRY] };
+      expect(verifyStore(db, store)).toEqual([]);
+
+      const changed: BacklogEntry = { ...ENTRY, note: "改了" };
+      expect(
+        verifyStore(db, { schema: "backlog/1", ideas: [changed] }),
+      ).toEqual([`differs: ${ENTRY.id}`]);
+      expect(verifyStore(db, { schema: "backlog/1", ideas: [] })).toEqual([
+        `only in db: ${ENTRY.id}`,
+      ]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("keeps the schema version on the database", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      const row = db.prepare("SELECT version FROM schema_version").get();
+      expect(Number(row?.["version"])).toBe(BACKLOG_DB_SCHEMA_VERSION);
+    } finally {
+      db.close();
+    }
+  });
+});
+
+describe.skipIf(!sqliteAvailable())("the mirror keeps the file's order", () => {
+  it("serves the entries in the order the file lists them", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      const first: BacklogEntry = {
+        id: "zzz-first",
+        topic: "first",
+        status: "idea",
+        source: "manual",
+        created: "2026-12-11",
+      };
+      const second: BacklogEntry = {
+        ...first,
+        id: "aaa-second",
+        topic: "second",
+      };
+      upsertIdeas(db, [first, second]);
+      expect(readIdeas(db).map((entry) => entry.id)).toEqual([
+        "zzz-first",
+        "aaa-second",
+      ]);
+    } finally {
+      db.close();
+    }
+  });
+});

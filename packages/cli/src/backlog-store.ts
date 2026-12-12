@@ -1,4 +1,15 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import type { DatabaseSync } from "node:sqlite";
+import {
+  backlogDbPath,
+  ideasCarryOrder,
+  openBacklogDb,
+  readIdeas,
+  readMeta,
+  upsertIdeas,
+  writeMeta,
+} from "./backlog-db.js";
 import path from "node:path";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import { slugifyProjectName } from "./project-path.js";
@@ -156,13 +167,34 @@ export function noteWithoutOverlap(note: string | undefined): string {
  * Load the store. A MISSING file reads as empty (read verbs report
  * nothing; write verbs init). A CORRUPT file throws with path + parser
  * message — it is never silently rewritten (design: fail fast).
+ *
+ * The database mirror (`data/factory.db`, phase 1b) sits behind this:
+ * when the file has not moved, the database answers; when the file HAS
+ * moved — a hand edit, or an import — the file wins and the database
+ * catches up. A hand edit must never disappear, so the file is never
+ * overwritten by a stale mirror.
  */
 export function loadBacklogStore(repoRoot: string): BacklogStore {
   const file = backlogPath(repoRoot);
   if (!existsSync(file)) return { schema: BACKLOG_SCHEMA, ideas: [] };
+  const text = readFileSync(file, "utf8");
+  const store = parseBacklogFile(file, text);
+  return readThroughMirror(repoRoot, store, text);
+}
+
+/** The file as the store — parsed and validated, with no mirror in the
+ *  way. `video db verify` compares the database against exactly this. */
+export function readBacklogFile(repoRoot: string): BacklogStore {
+  const file = backlogPath(repoRoot);
+  if (!existsSync(file)) return { schema: BACKLOG_SCHEMA, ideas: [] };
+  return parseBacklogFile(file, readFileSync(file, "utf8"));
+}
+
+/** The YAML as the store — parsed and validated. */
+function parseBacklogFile(file: string, text: string): BacklogStore {
   let parsed: unknown;
   try {
-    parsed = parseYaml(readFileSync(file, "utf8"));
+    parsed = parseYaml(text);
   } catch (err) {
     throw new Error(`${file} is malformed: ${(err as Error).message}`);
   }
@@ -199,6 +231,59 @@ export function loadBacklogStore(repoRoot: string): BacklogStore {
     return { ...(e as BacklogEntry), status: e.status as BacklogStatus };
   });
   return { schema: BACKLOG_SCHEMA, ideas };
+}
+
+/** The key the database stores the file digest under — "the mirror is
+ *  this exact file". */
+const MIRROR_DIGEST_KEY = "backlog_yaml_sha256";
+
+function fileDigest(text: string): string {
+  return createHash("sha256").update(text).digest("hex");
+}
+
+/** The mirror, when there is one. No database yet means no mirror: the
+ *  YAML-only behaviour the repo has always had. A database that cannot
+ *  be opened is reported and skipped — in this phase the FILE is still
+ *  the source, so a broken mirror must not stop the pipeline. */
+function openMirror(repoRoot: string): DatabaseSync | undefined {
+  if (!existsSync(backlogDbPath(repoRoot))) return undefined;
+  try {
+    return openBacklogDb(repoRoot);
+  } catch (err) {
+    console.error(
+      `! backlog database mirror unavailable: ${(err as Error).message}`,
+    );
+    return undefined;
+  }
+}
+
+/** Serve the store from the database when the file has not moved; when
+ *  it has, the file wins and the database catches up. */
+function readThroughMirror(
+  repoRoot: string,
+  store: BacklogStore,
+  text: string,
+): BacklogStore {
+  const db = openMirror(repoRoot);
+  if (db === undefined) return store;
+  try {
+    const digest = fileDigest(text);
+    if (readMeta(db, MIRROR_DIGEST_KEY) === digest && ideasCarryOrder(db)) {
+      return { schema: BACKLOG_SCHEMA, ideas: readIdeas(db) };
+    }
+    upsertIdeas(db, store.ideas);
+    writeMeta(db, MIRROR_DIGEST_KEY, digest);
+    return store;
+  } catch (err) {
+    // The file is still the source here: a mirror that cannot be
+    // updated is reported, not allowed to break the read.
+    console.error(
+      `! backlog database mirror not updated: ${(err as Error).message}`,
+    );
+    return store;
+  } finally {
+    db.close();
+  }
 }
 
 function titleKey(title: string): string {
@@ -281,9 +366,36 @@ export function loadBacklogForJudging(repoRoot: string): BacklogStore {
 }
 
 /** Write the store back. Callers own the read-modify-write cycle
- *  (single-user convention, last writer wins — same as state.yaml). */
+ *  (single-user convention, last writer wins — same as state.yaml).
+ *
+ *  The file is still the source in this phase; the database mirror is
+ *  written beside it. A mirror failure is reported, never swallowed and
+ *  never allowed to break the write path — the file is what the commands
+ *  read, and `video db verify` shows the drift. */
 export function saveBacklogStore(repoRoot: string, store: BacklogStore): void {
-  writeFileSync(backlogPath(repoRoot), yamlStringify(store) + "\n", "utf8");
+  const text = yamlStringify(store) + "\n";
+  writeFileSync(backlogPath(repoRoot), text, "utf8");
+  writeThroughMirror(repoRoot, store, text);
+}
+
+/** Put the store into the mirror. */
+function writeThroughMirror(
+  repoRoot: string,
+  store: BacklogStore,
+  text: string,
+): void {
+  const db = openMirror(repoRoot);
+  if (db === undefined) return;
+  try {
+    upsertIdeas(db, store.ideas);
+    writeMeta(db, MIRROR_DIGEST_KEY, fileDigest(text));
+  } catch (err) {
+    console.error(
+      `! backlog database mirror not updated: ${(err as Error).message}`,
+    );
+  } finally {
+    db.close();
+  }
 }
 
 /** Stamp publish links on the entry whose project slug matches. Only

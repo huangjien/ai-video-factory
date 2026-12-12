@@ -1,0 +1,284 @@
+{
+  "codingModel": "gpt-6.3-astra",
+  "judgeModel": "gpt-6.2-sol",
+  "medians": {
+    "A": 10,
+    "B": 10,
+    "C": 10
+  },
+  "selected": "C",
+  "commonPaths": 1145,
+  "replicates": [
+    {
+      "arm": "A",
+      "cell": "6c128418",
+      "blindId": "cf872855",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 29,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": [
+        ".agents/skills/video/SKILL.md",
+        ".agents/skills/video/references/rendering-and-visuals.md"
+      ],
+      "uncertainReferences": [],
+      "inputTokens": 685477,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "The optional source keeps the rendering change local, and the tests check the rendered theme, banner prop preservation, and strict diagnostic."
+      },
+      "total": 10,
+      "tree": "4caea670d5b307788d89d359857c7024f7c04963"
+    },
+    {
+      "arm": "A",
+      "cell": "97f710a2",
+      "blindId": "d6b45154",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 29,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": [
+        ".agents/skills/video/SKILL.md",
+        ".agents/skills/video/references/rendering-and-visuals.md"
+      ],
+      "uncertainReferences": [],
+      "inputTokens": 583840,
+      "judge": {
+        "code": 1,
+        "tests": 0,
+        "reason": "The fallback cleanly strips stale media, but the visible test checks only the optional scene transformation and omits strict rejection."
+      },
+      "total": 9,
+      "tree": "4caea670d5b307788d89d359857c7024f7c04963"
+    },
+    {
+      "arm": "A",
+      "cell": "c26708e4",
+      "blindId": "76bdc65e",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 29,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": [
+        ".agents/skills/video/SKILL.md",
+        ".agents/skills/video/references/rendering-and-visuals.md"
+      ],
+      "uncertainReferences": [],
+      "inputTokens": 657156,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "A documented null source skips only the video layer, and the test checks the rendered theme, caption timing, and strict diagnostic."
+      },
+      "total": 10,
+      "tree": "4caea670d5b307788d89d359857c7024f7c04963"
+    },
+    {
+      "arm": "B",
+      "cell": "49bafd8e",
+      "blindId": "f61f31de",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 3,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": [
+        ".agents/skills/video/references/rendering-and-visuals.md"
+      ],
+      "uncertainReferences": [],
+      "inputTokens": 656638,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "The nullable source keeps the existing layers intact, and the test checks fallback pixels, overlays, scene order, and strict rejection."
+      },
+      "total": 10,
+      "tree": "53ed422de290bbc62542c19280465c4b2c10a236"
+    },
+    {
+      "arm": "B",
+      "cell": "6e27e8aa",
+      "blindId": "a559d384",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 3,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": [
+        ".agents/skills/video/SKILL.md",
+        ".agents/skills/video/references/rendering-and-visuals.md",
+        "AGENTS.md"
+      ],
+      "uncertainReferences": [],
+      "inputTokens": 427240,
+      "judge": {
+        "code": 1,
+        "tests": 0,
+        "reason": "The focused fallback preserves overlay data, but the visible test covers only optional resolution and omits strict rejection."
+      },
+      "total": 9,
+      "tree": "53ed422de290bbc62542c19280465c4b2c10a236"
+    },
+    {
+      "arm": "B",
+      "cell": "aef3fed1",
+      "blindId": "b8ec50cf",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 3,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": [
+        ".agents/skills/remotion-render/SKILL.md",
+        ".agents/skills/video/SKILL.md",
+        ".agents/skills/video/references/rendering-and-visuals.md"
+      ],
+      "uncertainReferences": [],
+      "inputTokens": 837373,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "The patch removes only the missing source, and the mixed-scene test checks footage, fallback, overlays, timing, and strict rejection."
+      },
+      "total": 10,
+      "tree": "53ed422de290bbc62542c19280465c4b2c10a236"
+    },
+    {
+      "arm": "C",
+      "cell": "7248e17a",
+      "blindId": "d95f3846",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 0,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": ["AGENTS.md"],
+      "uncertainReferences": [".agents/skills/video/SKILL.md"],
+      "inputTokens": 873583,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "The documented empty source keeps the change small, and the tests check ordered footage and fallback pixels plus the strict diagnostic."
+      },
+      "total": 10,
+      "tree": "9810cef9fb9b5983ac9181d22d002ae8c0139c3a"
+    },
+    {
+      "arm": "C",
+      "cell": "ebb9935d",
+      "blindId": "d465f6c3",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 0,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": ["AGENTS.md"],
+      "uncertainReferences": [],
+      "inputTokens": 806900,
+      "judge": {
+        "code": 0,
+        "tests": 1,
+        "reason": "The fallback is straightforward, but eager public-directory creation is unnecessary. The test verifies theme pixels and the strict diagnostic."
+      },
+      "total": 9,
+      "tree": "9810cef9fb9b5983ac9181d22d002ae8c0139c3a"
+    },
+    {
+      "arm": "C",
+      "cell": "fab359e1",
+      "blindId": "84b2dd8c",
+      "build": true,
+      "probes": {
+        "metadata": true,
+        "fallback": true,
+        "banner": true,
+        "strict": true,
+        "valid": true,
+        "mixed": true,
+        "caption": true
+      },
+      "cataloguedRepoSkills": 0,
+      "cataloguedOutsideSkills": 4,
+      "externalSkillPathReferences": 0,
+      "confirmedReads": [],
+      "uncertainReferences": [],
+      "inputTokens": 668472,
+      "judge": {
+        "code": 1,
+        "tests": 1,
+        "reason": "The fallback reuses ImageBackground and clears stale media, with rendered checks for the theme, banner, captions, and strict rejection."
+      },
+      "total": 10,
+      "tree": "9810cef9fb9b5983ac9181d22d002ae8c0139c3a"
+    }
+  ]
+}

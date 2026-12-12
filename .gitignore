@@ -64,3 +64,9 @@ runs/
 # snapshot by `video backlog html` (and by every judge run).
 backlog.html
 
+# data/ — the SQLite home for the backlog store and the analysis data
+# (docs/plans/2026-12-11-backlog-analytics-db-design.md). The database
+# is a binary index, not repo material: `video db import` rebuilds it
+# from the tracked sources, and the YAML export stays the readable copy.
+data/
+

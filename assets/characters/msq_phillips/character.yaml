@@ -1,0 +1,76 @@
+schema: character-profile/1
+id: msq_phillips
+name: 侍者·菲利普斯（Phillips）
+identity:
+  era_region: 1907 年前后的纽约（欧·亨利《The Trimmed Lamp》时代）
+  role: 查默斯公寓的男管家；话少，办事有规矩
+anchors:
+  face_shape:
+    value: 五十上下的白人男子，面容一丝不乱，眼神低垂而敏捷；抬头时短促，看人一眼就收回去
+    basis: inferred
+    note: 原文称他「never entered; he invariably appeared, like a well-oiled
+      genie」——精灵般的人物，但按管家的规矩做。造型为本片设定。
+  silhouette:
+    value: 瘦高，站得笔直，动作轻而没有声音；端东西时手稳得像放在水平面上
+    basis: sourced
+    source: O. Henry, "A Madison Square Arabian Night" (1907)——「as though he ushered
+      a cardinal—or held in charge a burglar」
+    note: 原文用「领来一位红衣主教——又像押来一个贼」来写他待客的分寸，这一层端得住的分寸就是他的体态。
+  hair:
+    value: 灰白短发梳得贴服，两鬓修得干净
+    basis: inferred
+    note: 原文未记发式。
+  costume:
+    value:
+      - 剪裁利落的黑色礼服外套，白浆硬领白领结
+      - 白衬衫，袖口扣紧，黑手套
+    basis: inferred
+    note: 原文只写他「never
+      entered」，不记衣着；黑礼服与查默斯的深灰三件套、苏赫拉兹德式的普卢默的旧呢外套在黑白灰里分层，是餐桌三人同框时的辨识线。
+  props:
+    value:
+      - 一只银托盘，上面放着一只白瓷盘与一把银叉
+      - 桌上的一盏小台灯
+    basis: inferred
+    note: 场面道具。他是餐桌秩序的执行者，手里总有一件餐具——只端盘叉，不要乐器。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Reliable_Executive
+    provider: minimax
+    note: 沉稳有礼的成年男声，克制而周到；比查默斯低半分、不抢话——他只有两三句台词，但全片唯一一次结巴（「哪、哪一个——」）要留得住
+  en-US:
+    voice_id: en-US-RogerNeural
+    provider: edge
+    note: 稳重的老年男声，礼数周全；台词极少，清楚比热情重要
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: superseded
+    file: refs/editorial/v1.jpg
+  - style: editorial
+    version: v2
+    status: approved
+    file: refs/editorial/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-11T19:49:01.621Z
+  - style: editorial
+    version: v3
+    status: superseded
+    file: refs/editorial/v3.jpg
+  - style: editorial
+    version: v4
+    status: superseded
+    file: refs/editorial/v4.jpg
+  - style: editorial
+    version: v5
+    status: superseded
+    file: refs/editorial/v5.jpg
+  - style: editorial
+    version: v6
+    status: superseded
+    file: refs/editorial/v6.jpg
+  - style: editorial
+    version: v7
+    status: superseded
+    file: refs/editorial/v7.jpg

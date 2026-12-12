@@ -1,0 +1,47 @@
+{
+  "76bdc65e": {
+    "code": 1,
+    "tests": 1,
+    "reason": "A documented null source skips only the video layer, and the test checks the rendered theme, caption timing, and strict diagnostic."
+  },
+  "84b2dd8c": {
+    "code": 1,
+    "tests": 1,
+    "reason": "The fallback reuses ImageBackground and clears stale media, with rendered checks for the theme, banner, captions, and strict rejection."
+  },
+  "a559d384": {
+    "code": 1,
+    "tests": 0,
+    "reason": "The focused fallback preserves overlay data, but the visible test covers only optional resolution and omits strict rejection."
+  },
+  "b8ec50cf": {
+    "code": 1,
+    "tests": 1,
+    "reason": "The patch removes only the missing source, and the mixed-scene test checks footage, fallback, overlays, timing, and strict rejection."
+  },
+  "cf872855": {
+    "code": 1,
+    "tests": 1,
+    "reason": "The optional source keeps the rendering change local, and the tests check the rendered theme, banner prop preservation, and strict diagnostic."
+  },
+  "d465f6c3": {
+    "code": 0,
+    "tests": 1,
+    "reason": "The fallback is straightforward, but eager public-directory creation is unnecessary. The test verifies theme pixels and the strict diagnostic."
+  },
+  "d6b45154": {
+    "code": 1,
+    "tests": 0,
+    "reason": "The fallback cleanly strips stale media, but the visible test checks only the optional scene transformation and omits strict rejection."
+  },
+  "d95f3846": {
+    "code": 1,
+    "tests": 1,
+    "reason": "The documented empty source keeps the change small, and the tests check ordered footage and fallback pixels plus the strict diagnostic."
+  },
+  "f61f31de": {
+    "code": 1,
+    "tests": 1,
+    "reason": "The nullable source keeps the existing layers intact, and the test checks fallback pixels, overlays, scene order, and strict rejection."
+  }
+}

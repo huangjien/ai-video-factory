@@ -82,6 +82,11 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+      - name: Check render determinism and generated documentation
+        run: |
+          node scripts/check-render-determinism.mjs
+          node scripts/generate-command-docs.mjs --check
+
   # Fast lane: every test that does NOT spin up a CLI subprocess, an
   # HTTP server, or ffmpeg. Most of the 1500-test suite lives here.
   # ~1-2 min on a 2-core runner. Coverage disabled to keep the v8

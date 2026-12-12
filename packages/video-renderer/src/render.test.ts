@@ -100,6 +100,55 @@ describe("renderPlanToVideo (todo 10)", () => {
       vi.unstubAllEnvs();
       rmSync(outDir, { recursive: true, force: true });
     }
+    // Two real renders through ffmpeg at 1920x1080. Alone the file
+    // finishes in ~30s, but the full suite — 276 files, 4 forks, coverage
+    // on — starves ffmpeg of CPU and the 120s budget was not enough.
+  }, 300_000);
+
+  it("renders the theme when a local video disappears unless footage is required", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "vf-missing-"));
+    const out = path.join(root, "fallback.mp4");
+    const plan: RenderPlan = {
+      ...samplePlan,
+      projectRoot: root,
+      project: { ...samplePlan.project, width: 320, height: 180 },
+      totalFrames: 60,
+      scenes: [
+        {
+          ...samplePlan.scenes[0]!,
+          durationInFrames: 60,
+          component: "VideoBackground",
+          props: { videoSrc: "gone.mp4" },
+        },
+      ],
+    };
+    try {
+      await expect(
+        renderPlanToVideo(plan, out, { requireFootage: true }),
+      ).rejects.toThrow(/scene scene-01: .*gone\.mp4/);
+      await renderPlanToVideo(plan, out);
+      // Sample above the scrim, midway through the film's fades.
+      const rgb = execFileSync("ffmpeg", [
+        "-v",
+        "error",
+        "-ss",
+        "1",
+        "-i",
+        out,
+        "-frames:v",
+        "1",
+        "-vf",
+        "format=rgb24,crop=1:1:160:45",
+        "-f",
+        "rawvideo",
+        "-",
+      ]);
+      for (const [i, channel] of [11, 18, 32].entries()) {
+        expect(Math.abs(rgb[i]! - channel)).toBeLessThan(6);
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   }, 120_000);
 
   it("paints the bound scene background behind a non-ImageBackground component", async () => {
@@ -623,7 +672,7 @@ describe("resolveVideoSources — clips copy into the bundler public dir", () =>
     expect(served).toHaveLength(1);
   });
 
-  it("warns and leaves the scene untouched when the clip is missing", async () => {
+  it("warns and removes only the video source when the clip is missing", async () => {
     const root = mkdtempSync(path.join(tmpdir(), "vf-videosrc-"));
     const publicDir = path.join(root, "public");
     const plan: RenderPlan = {
@@ -632,7 +681,10 @@ describe("resolveVideoSources — clips copy into the bundler public dir", () =>
         {
           ...samplePlan.scenes[1]!,
           component: "VideoBackground",
-          props: { videoSrc: path.join(root, "nope.mp4") },
+          props: {
+            videoSrc: path.join(root, "nope.mp4"),
+            textOverlaySrc: "banner.png",
+          },
         },
       ],
     };
@@ -642,7 +694,10 @@ describe("resolveVideoSources — clips copy into the bundler public dir", () =>
     );
     expect(warnings.join("\n")).toMatch(/videoSrc not found/);
     expect(existsSync(publicDir)).toBe(false);
-    expect(resolved.scenes[0]?.props.videoSrc).toMatch(/nope\.mp4$/);
+    expect(resolved.scenes[0]).toEqual({
+      ...plan.scenes[0],
+      props: { textOverlaySrc: "banner.png" },
+    });
   });
 });
 

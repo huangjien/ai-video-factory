@@ -1,0 +1,56 @@
+schema: character-profile/1
+id: msq_reineman
+name: 年轻画家·雷内曼（Reineman）
+identity:
+  era_region: 1907 年前后的纽约（欧·亨利《The Trimmed Lamp》时代）
+  role: 住在同楼顶层的年轻画家；查默斯请来评判素描的第三方，全片唯一没看过照片和信的人
+anchors:
+  face_shape:
+    value: 二十七八岁的白人青年，脸型清瘦柔和，下颌线利落；眉眼专注，看画时会微微侧头，眼神里有一点迟疑
+    basis: inferred
+    note: 原文只称他「a Mr. Reineman」「a young artist」，不记长相；造型为本片设定。欧裔白人面孔特征明写。
+  silhouette:
+    value: 身形清瘦高挑，肩膀略窄；看画时上身微微前倾，像在靠近一处不敢大声说话的发现
+    basis: inferred
+    note: 原文写他「advanced to the table and took up the sketch」——他走上前去拿画，动作要轻。
+  hair:
+    value: 深栗色短发自然分开垂下，鬓角干净，没有刻意打理
+    basis: inferred
+    note: 原文未记发式。与查默斯一丝不乱的向后梳、普卢默结成一团的乱发构成三个人的状态差。
+  costume:
+    value:
+      - 简朴的深墨蓝近黑夹克，剪裁平常，一处袖口被磨亮
+      - 浅色衬衫，没打领扣
+    basis: inferred
+    note: 原文写他是「a young artist in this
+      building」——楼上的同行，穿的是干活人的衣服，与富商的讲究和画家落魄的旧呢形成第三个层次。
+  props:
+    value:
+      - 手里一张素描纸，纸上是一张女性面孔的炭笔速写，只看得见轮廓
+    basis: inferred
+    note: 结尾他捧着画退出，全片最后一个画面就是他怀里的这张纸。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentle_Youth
+    provider: minimax
+    note: 清亮年轻的男声，带一点迟疑的停顿；他说「这是天使的脸」之前要听得出斟酌，不能一口报出来
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: 年轻男声，清亮；他那一句评语是全片落点，念得轻但笃定
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: superseded
+    file: refs/editorial/v1.jpg
+  - style: editorial
+    version: v2
+    status: superseded
+    file: refs/editorial/v2.jpg
+  - style: editorial
+    version: v3
+    status: approved
+    file: refs/editorial/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-11T19:49:01.905Z

@@ -1,0 +1,48 @@
+{
+  "results": {
+    "metadata": true,
+    "fallback": true,
+    "banner": true,
+    "strict": true,
+    "valid": true,
+    "mixed": true,
+    "caption": true
+  },
+  "facts": {
+    "absentSample": [
+      11,
+      17,
+      31
+    ],
+    "fallbackStream": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "12/1",
+      "duration": "2.000000"
+    },
+    "captionBrightPixels": 32,
+    "availableSample": [
+      0,
+      0,
+      253
+    ],
+    "mixedSample": [
+      0,
+      0,
+      253
+    ],
+    "mixedSecondSample": [
+      253,
+      253,
+      0
+    ],
+    "mixedStream": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "12/1",
+      "duration": "4.000000"
+    }
+  }
+}

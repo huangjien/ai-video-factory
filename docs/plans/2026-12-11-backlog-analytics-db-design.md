@@ -128,12 +128,37 @@
 
 唯一不能照抄的是 `saveBacklogStore` 的「整店保存」语义：DB 版必须差量写，否则每次仍是全量 upsert（只是写进了库里，并发问题没解决）。差量逻辑放在 store 模块内部，按 `id` 做键、比对变更前后的事件流。
 
+### 4.3.2 镜像的对账规则（阶段 1b 已落地）
+
+阶段 1b 里 DB 是**镜像**，文件仍是真源，因此要有一条明确的对账规则，否则手改 YAML 会被镜像悄悄盖掉：
+
+| 情况 | 谁赢 | 动作 |
+|---|---|---|
+| 文件没动（摘要一致） | **DB 回答读取** | 不写库；命令从 DB 取数据 |
+| 文件动过（手改、导入） | **文件赢** | 库里按文件的顺序与内容重建（差量 upsert），再记下新摘要 |
+| 库打不开 / 写不进去 | 文件赢 | stderr 报一行，命令照常走文件路径 |
+| 库缺 `ordinal`（v1 遗留） | 文件赢 | 重建时补上顺序，不按 id 排序糊弄 |
+
+摘要是 `backlog.yaml` 的 sha256，存在库里的 `meta` 表；「文件动过」= 摘要对不上。条目顺序存 `ideas.ordinal`——库必须按文件的顺序回读，不能按 id 排（否则 `backlog list` 的并列项顺序会变）。
+
+**运行时要求**：`node:sqlite` 从 Node 23.4 起免 flag，Node 22 需要 `--experimental-sqlite`（CI 跑 Node 22）。所以 `node:sqlite` 是**按需加载**的：Node 22 上镜像不可用时，CLI 照常启动、走纯 YAML 路径，测试用 `skipIf` 跳过。
+
 ### 4.4 读路径
 
 - `video backlog stats` → SQL 聚合（来源命中率、赛道 × 状态、投产比）
 - 评审证据 → 一条 SQL 出「赛道 × 平台 × 格式」的行集，行数受控、可解释、不再靠截断
 - 成本 → `run_steps` ⋈ `videos` ⋈ `video_metrics`，得到「每部片子花了多少、哪个赛道回本」
 - `backlog.html` → 从 DB 渲染（今天从 YAML + judge 快照渲染）
+
+### 4.4.1 `video db` 三个动词（阶段 1a 已落地）
+
+| 命令 | 行为 | 退出码 |
+|---|---|---|
+| `video db import` | 从磁盘建/刷新 `data/factory.db`（选题池、6 份分析快照的 6 个观测日、lessons、run 日志、评审记录）。幂等：第二次跑只写变化的行 | 0 |
+| `video db verify` | 库 vs `backlog.yaml` 的逐条比对。**库永远赢**，漂移打印出来，不自动修 | 0 无漂移 / 1 有漂移 |
+| `video db stats` | YAML 答不了的那几个问题：状态分布、平台 × 赛道触达、评分最高的选题、一稿多 lane 的选题 | 0 |
+
+库文件不进 Git（`.gitignore` 的 `data/`）；`backlog.yaml` 仍是人读的那份，库里的是它的镜像。
 
 ### 4.5 迁移、灾备与一致性
 
@@ -193,7 +218,8 @@ DB 为真源已裁决，所以下面第 1、2、8、9 条是**必然代价**，�
 | 阶段 | 内容 | 验收 | 状态 |
 |---|---|---|---|
 | 0 | 数据体检：列 10 条真会被问的高频查询，标出今天哪些答不了 | ≥3 条答不了 | **已完成**，见附录 A |
-| 1 | 建库 + 一次性导入（148 条 idea、6 份快照的 6 个时间点、run 日志、judge 记录、lessons）；换 `backlog-store.ts` 的实现（读 DB / 差量 upsert），调用点不动；双写期内 CLI 同时写 DB 与 YAML | `video db verify` 零漂移；`video db stats` 与 `video backlog stats` 数字一致；DB 缺失/损坏时**报错退出**（不得当空库）；小说闸门读失败仍 exit 2 | 待做 |
+| 1a | 数据库侧落地：`packages/cli/src/backlog-db.ts`（schema + 导入 + 校验）、`video db import/verify/stats`、`.gitignore` 忽略 `data/`；现有 YAML 读写路径一行未动 | `video db import` 幂等；`video db verify` 零漂移；148 条 idea / 2297 条观测 / 182 条 run 日志入库 | **已完成**（2026-12-11） |
+| 1b | 换 `backlog-store.ts` 的实现（读 DB / 差量 upsert），双写期内 CLI 同时写 DB 与 YAML；调用点签名不动 | 现有命令行为不变；`video db verify` 零漂移 | **已完成**（2026-12-11）：文件→DB 导入、镜像对账（文件动过则文件赢）、`ordinal` 保序、`node:sqlite` 按需加载 |
 | 2 | 切换真源：写路径只进 DB；`backlog.yaml` 改为导出物；`docs/USAGE.md` §15 改写；评审证据改走 SQL 聚合；bump `JUDGE_PROMPT_VERSION` | 关闭双写后全流程（add/drop/record/judge/auto/publish/status）无回归；评审不因换证据源复用旧排名 | 待做 |
 | 3 | 灾备收口：Cloudflare 推送改为推 DB 导出；每日 JSONL 快照；恢复演练一次 | 从 Cloudflare / JSONL 恢复出可用的 DB | 待做 |
 | 4（不做） | 「多机 / HTTP API / ORM」等扩展 | —— | —— |

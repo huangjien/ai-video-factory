@@ -109,6 +109,24 @@ describe("T6.1 extended QA checks — injected defects are caught with fixes", (
     expect(cues[1]!.endSec).toBeCloseTo(3.5);
   });
 
+  it("keeps numeric dialogue after the SRT timing line", () => {
+    expect(parseSrt("7\n00:00:00,000 --> 00:00:02,000\nYear\n1984")).toEqual([
+      { index: 1, startSec: 0, endSec: 2, text: "Year 1984" },
+    ]);
+  });
+
+  it("splits unindexed SRT cues on whitespace and skips invalid timings", () => {
+    const cues = parseSrt(
+      "00:00:00,000 --> 00:00:01,000\r\n1984\r\n  \r\n" +
+        "bad --> 00:00:02,000\r\nskip\r\n\t\r\n" +
+        "00:00:02,000 --> 00:00:03,000\r\nend",
+    );
+    expect(cues).toEqual([
+      { index: 1, startSec: 0, endSec: 1, text: "1984" },
+      { index: 2, startSec: 2, endSec: 3, text: "end" },
+    ]);
+  });
+
   it("DEFECT 1 — narration longer than its scene is an error with a fix", async () => {
     // 3s narration WAV vs a 1s scene (30 frames @30fps).
     const wav = path.join(dir, "long.wav");

@@ -1,0 +1,34 @@
+{
+  "diff": "diff --git a/packages/video-renderer/src/render.test.ts b/packages/video-renderer/src/render.test.ts\n--- a/packages/video-renderer/src/render.test.ts\n+++ b/packages/video-renderer/src/render.test.ts\n@@ -623,7 +623,7 @@ describe(\"resolveVideoSources \u2014 clips copy into the bundler public dir\", () =>\n     expect(served).toHaveLength(1);\n   });\n \n-  it(\"warns and leaves the scene untouched when the clip is missing\", async () => {\n+  it(\"keeps the banner and timed captions on a bare background for missing footage\", async () => {\n     const root = mkdtempSync(path.join(tmpdir(), \"vf-videosrc-\"));\n     const publicDir = path.join(root, \"public\");\n     const plan: RenderPlan = {\n@@ -632,7 +632,14 @@ describe(\"resolveVideoSources \u2014 clips copy into the bundler public dir\", () =>\n         {\n           ...samplePlan.scenes[1]!,\n           component: \"VideoBackground\",\n-          props: { videoSrc: path.join(root, \"nope.mp4\") },\n+          props: {\n+            videoSrc: path.join(root, \"nope.mp4\"),\n+            src: \"old-still.jpg\",\n+            textOverlaySrc: \"banner.png\",\n+          },\n+          captions: {\n+            cues: [{ lines: [\"Caption\"], startSec: 1, endSec: 2 }],\n+          },\n         },\n       ],\n     };\n@@ -642,7 +649,13 @@ describe(\"resolveVideoSources \u2014 clips copy into the bundler public dir\", () =>\n     );\n     expect(warnings.join(\"\\n\")).toMatch(/videoSrc not found/);\n     expect(existsSync(publicDir)).toBe(false);\n-    expect(resolved.scenes[0]?.props.videoSrc).toMatch(/nope\\.mp4$/);\n+    expect(resolved.scenes).toEqual([\n+      {\n+        ...plan.scenes[0],\n+        component: \"ImageBackground\",\n+        props: { textOverlaySrc: \"banner.png\" },\n+      },\n+    ]);\n   });\n });\n \ndiff --git a/packages/video-renderer/src/render.ts b/packages/video-renderer/src/render.ts\n--- a/packages/video-renderer/src/render.ts\n+++ b/packages/video-renderer/src/render.ts\n@@ -614,7 +614,11 @@ export async function resolveVideoSources(\n           warn(\n             `scene ${scene.id}: VideoBackground videoSrc not found: ${abs} \u2014 rendering the dark background instead`,\n           );\n-          return scene;\n+          // A promoted scene may still carry its original still path.\n+          const props = { ...scene.props };\n+          delete props.videoSrc;\n+          delete props.src;\n+          return { ...scene, component: \"ImageBackground\" as const, props };\n         }\n         const safeId = scene.id.replace(/[^a-zA-Z0-9_-]/g, \"_\");\n         served = `scene-video-${safeId}${path.extname(abs) || \".mp4\"}`;\n",
+  "build": true,
+  "probes": {
+    "metadata": true,
+    "fallback": true,
+    "banner": true,
+    "strict": true,
+    "valid": true,
+    "mixed": true,
+    "caption": true
+  },
+  "observedFrames": {
+    "absentSample": [11, 17, 31],
+    "fallbackStream": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "12/1",
+      "duration": "2.000000"
+    },
+    "captionBrightPixels": 32,
+    "availableSample": [0, 0, 253],
+    "mixedSample": [0, 0, 253],
+    "mixedSecondSample": [253, 253, 0],
+    "mixedStream": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "12/1",
+      "duration": "4.000000"
+    }
+  }
+}

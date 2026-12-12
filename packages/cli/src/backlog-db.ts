@@ -1,0 +1,763 @@
+import { existsSync, mkdirSync, rmSync } from "node:fs";
+import path from "node:path";
+import type { DatabaseSync, SQLOutputValue } from "node:sqlite";
+import { openSqlite } from "./sqlite.js";
+import type { RunRecord } from "@video/workflow";
+import type { Lesson } from "@video/learn";
+import type { BacklogEntry, BacklogStore } from "./backlog-store.js";
+import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
+import { isShortTitle, laneOf, langOf } from "./channel-analytics-analysis.js";
+
+/**
+ * `data/factory.db` — the SQLite home for the backlog store and the
+ * analysis data (design: `docs/plans/2026-12-11-backlog-analytics-db-design.md`).
+ *
+ * This module is the DATABASE SIDE of the backlog, not a replacement for
+ * `backlog-store.ts` yet: phase 1 lands the store, the import and the
+ * verification first, so the existing YAML read/write path keeps working
+ * unchanged while the data becomes queryable. Phase 2 flips the truth.
+ *
+ * Three rules the rest of the codebase depends on:
+ *
+ *  - **An entry's JSON payload is authoritative.** `ideas.payload` holds
+ *    the whole entry, so a round trip through the DB is lossless even
+ *    when a field is added to `BacklogEntry` tomorrow. The typed columns
+ *    beside it exist for SQL, not for reading back.
+ *  - **The nested maps are fact tables.** `progress`, `publish` and
+ *    `links` are per-lane/per-stage facts, so "which idea was published
+ *    where" is a query, not a JSON scan.
+ *  - **A missing DB is an error, never an empty store.** YAML's
+ *    "missing file reads as empty" is safe when the file is the source of
+ *    truth. Here it would silently drop 148 ideas — so `openBacklogDb`
+ *    throws unless the caller asks to create it.
+ *
+ * Engine: `node:sqlite` (built into Node; unflagged from 23.4, behind
+ * `--experimental-sqlite` on 22.5–23.3). No new dependency.
+ */
+
+export const BACKLOG_DB_DIR = "data";
+export const BACKLOG_DB_FILE = "factory.db";
+
+/** Bump when the DDL changes; `migrateBacklogDb` walks the steps up. */
+export const BACKLOG_DB_SCHEMA_VERSION = 2;
+
+/** The store schema the exported YAML keeps — the export must stay
+ *  readable by every tool that reads `backlog.yaml` today. */
+export const EXPORTED_STORE_SCHEMA = "backlog/1";
+
+export class BacklogDbError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "BacklogDbError";
+  }
+}
+
+export function backlogDbPath(repoRoot: string): string {
+  return path.join(repoRoot, BACKLOG_DB_DIR, BACKLOG_DB_FILE);
+}
+
+/** Open the database, creating it when asked. A missing file without
+ *  `create` is an error, never an empty store (see the module header).
+ *  `rebuild` replaces a database that cannot be opened — the database is
+ *  a mirror in this phase, and `video db import` can rebuild it from the
+ *  tracked sources. */
+export function openBacklogDb(
+  repoRoot: string,
+  opts: { create?: boolean; rebuild?: boolean } = {},
+): DatabaseSync {
+  const file = backlogDbPath(repoRoot);
+  if (!existsSync(file) && opts.create !== true) {
+    throw new BacklogDbError(
+      `no database at ${file} — run \`video db import\` to build it`,
+    );
+  }
+  if (opts.create === true) {
+    mkdirSync(path.dirname(file), { recursive: true });
+  }
+  try {
+    return openAndMigrate(file);
+  } catch (err) {
+    if (opts.rebuild !== true) throw err;
+    rmSync(file, { force: true });
+    return openAndMigrate(file);
+  }
+}
+
+function openAndMigrate(file: string): DatabaseSync {
+  const db = openSqlite(file);
+  // WAL keeps a reader from blocking the writer; the busy timeout turns
+  // "database is locked" into a short wait instead of an error.
+  db.exec("PRAGMA journal_mode = WAL");
+  db.exec("PRAGMA busy_timeout = 5000");
+  db.exec("PRAGMA foreign_keys = ON");
+  try {
+    migrateBacklogDb(db);
+  } catch (err) {
+    db.close();
+    throw err;
+  }
+  return db;
+}
+
+/** The DDL. Every statement is `IF NOT EXISTS`, so migrating an existing
+ *  database is a no-op and the version table says which shape it has. */
+export function migrateBacklogDb(db: DatabaseSync): void {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS schema_version (
+      version INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS ideas (
+      id TEXT PRIMARY KEY,
+      ordinal INTEGER,
+      topic TEXT NOT NULL,
+      status TEXT NOT NULL,
+      project TEXT,
+      source TEXT,
+      created TEXT,
+      judge_score INTEGER,
+      judge_rank INTEGER,
+      judge_eligible INTEGER,
+      judged_at TEXT,
+      payload TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS ideas_status ON ideas(status);
+    CREATE INDEX IF NOT EXISTS ideas_project ON ideas(project);
+    CREATE INDEX IF NOT EXISTS ideas_judge_score ON ideas(judge_score);
+
+    CREATE TABLE IF NOT EXISTS meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS idea_events (
+      idea_id TEXT NOT NULL,
+      stage TEXT NOT NULL,
+      at TEXT NOT NULL,
+      PRIMARY KEY (idea_id, stage, at)
+    );
+    CREATE INDEX IF NOT EXISTS idea_events_stage ON idea_events(stage);
+
+    CREATE TABLE IF NOT EXISTS publish_receipts (
+      idea_id TEXT NOT NULL,
+      lane TEXT NOT NULL,
+      title TEXT,
+      description TEXT,
+      topics TEXT,
+      duration_sec REAL,
+      width INTEGER,
+      height INTEGER,
+      collection TEXT,
+      visible INTEGER,
+      source TEXT,
+      published_at TEXT,
+      payload TEXT,
+      PRIMARY KEY (idea_id, lane)
+    );
+
+    CREATE TABLE IF NOT EXISTS links (
+      idea_id TEXT NOT NULL,
+      lane TEXT NOT NULL,
+      url TEXT NOT NULL,
+      PRIMARY KEY (idea_id, lane)
+    );
+
+    CREATE TABLE IF NOT EXISTS videos (
+      platform TEXT NOT NULL,
+      video_id TEXT NOT NULL,
+      title TEXT,
+      duration_sec REAL,
+      published_at TEXT,
+      lane TEXT,
+      lang TEXT,
+      is_short INTEGER,
+      PRIMARY KEY (platform, video_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS video_metrics (
+      platform TEXT NOT NULL,
+      video_id TEXT NOT NULL,
+      observed_at TEXT NOT NULL,
+      views INTEGER,
+      likes INTEGER,
+      comments INTEGER,
+      coins INTEGER,
+      favorites INTEGER,
+      shares INTEGER,
+      danmaku INTEGER,
+      retention_pct REAL,
+      subscribers_gained INTEGER,
+      PRIMARY KEY (platform, video_id, observed_at)
+    );
+    CREATE INDEX IF NOT EXISTS video_metrics_observed ON video_metrics(observed_at);
+
+    CREATE TABLE IF NOT EXISTS judge_runs (
+      run_id TEXT PRIMARY KEY,
+      schema TEXT,
+      fingerprint TEXT,
+      provider TEXT,
+      created TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS judge_rankings (
+      run_id TEXT NOT NULL,
+      idea_id TEXT NOT NULL,
+      rank INTEGER,
+      eligible INTEGER,
+      score INTEGER,
+      reason TEXT,
+      panel TEXT,
+      payload TEXT,
+      PRIMARY KEY (run_id, idea_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS lessons (
+      id TEXT PRIMARY KEY,
+      scope TEXT,
+      statement TEXT,
+      seen_count INTEGER,
+      first_seen_at TEXT,
+      last_seen_at TEXT,
+      high_confidence INTEGER,
+      payload TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS run_steps (
+      run_id TEXT PRIMARY KEY,
+      project TEXT,
+      stage TEXT,
+      status TEXT,
+      actor TEXT,
+      tool TEXT,
+      created_at TEXT,
+      duration_ms INTEGER,
+      provider TEXT,
+      model TEXT,
+      tokens_input INTEGER,
+      tokens_output INTEGER,
+      estimated_cost_usd REAL,
+      payload TEXT
+    );
+    CREATE INDEX IF NOT EXISTS run_steps_project ON run_steps(project);
+    CREATE INDEX IF NOT EXISTS run_steps_stage ON run_steps(stage);
+  `);
+
+  // v1 → v2: the entries keep their file order, so the mirror serves the
+  // same order the YAML does. A database created before this column
+  // gets it here, once.
+  const columns = db
+    .prepare("PRAGMA table_info(ideas)")
+    .all()
+    .map((row) => String(row["name"]));
+  if (!columns.includes("ordinal")) {
+    db.exec("ALTER TABLE ideas ADD COLUMN ordinal INTEGER");
+  }
+
+  const row = db.prepare("SELECT version FROM schema_version").get();
+  if (row === undefined) {
+    db.prepare("INSERT INTO schema_version (version) VALUES (?)").run(
+      BACKLOG_DB_SCHEMA_VERSION,
+    );
+  } else if (Number(row["version"]) < BACKLOG_DB_SCHEMA_VERSION) {
+    db.prepare("UPDATE schema_version SET version = ?").run(
+      BACKLOG_DB_SCHEMA_VERSION,
+    );
+  }
+}
+
+/** A value the database keeps about itself — which file digest it
+ *  mirrors, for instance. */
+export function readMeta(db: DatabaseSync, key: string): string | undefined {
+  const row = db.prepare("SELECT value FROM meta WHERE key = ?").get(key);
+  if (row === undefined) return undefined;
+  return typeof row["value"] === "string" ? row["value"] : undefined;
+}
+
+export function writeMeta(db: DatabaseSync, key: string, value: string): void {
+  db.prepare(
+    "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+  ).run(key, value);
+}
+
+/** A row comes back as `Record<string, SQLOutputValue>` — narrow the
+ *  column at the boundary instead of casting the row. */
+function rowText(
+  row: Record<string, SQLOutputValue>,
+  key: string,
+): string | undefined {
+  const value = row[key];
+  return typeof value === "string" ? value : undefined;
+}
+
+/** The entry as JSON — the authoritative copy in `ideas.payload`. */
+function entryPayload(entry: BacklogEntry): string {
+  return JSON.stringify(entry);
+}
+
+/** Write the entries, touching only the rows whose payload changed.
+ *  Unchanged entries are left alone so a re-import is a no-op and the
+ *  write does not churn the file. Entries that are gone from the list
+ *  are pruned: the list IS the store, not a patch to it. */
+export function upsertIdeas(
+  db: DatabaseSync,
+  entries: BacklogEntry[],
+): { written: number; unchanged: number } {
+  const select = db.prepare("SELECT payload, ordinal FROM ideas WHERE id = ?");
+  const write = db.prepare(`
+    INSERT INTO ideas
+      (id, ordinal, topic, status, project, source, created,
+       judge_score, judge_rank, judge_eligible, judged_at, payload)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      ordinal = excluded.ordinal,
+      topic = excluded.topic,
+      status = excluded.status,
+      project = excluded.project,
+      source = excluded.source,
+      created = excluded.created,
+      judge_score = excluded.judge_score,
+      judge_rank = excluded.judge_rank,
+      judge_eligible = excluded.judge_eligible,
+      judged_at = excluded.judged_at,
+      payload = excluded.payload
+  `);
+  const prune = db.prepare("DELETE FROM ideas WHERE id = ?");
+  const clearEvents = db.prepare("DELETE FROM idea_events WHERE idea_id = ?");
+  const writeEvent = db.prepare(
+    "INSERT OR IGNORE INTO idea_events (idea_id, stage, at) VALUES (?, ?, ?)",
+  );
+  const clearReceipts = db.prepare(
+    "DELETE FROM publish_receipts WHERE idea_id = ?",
+  );
+  const writeReceipt = db.prepare(`
+    INSERT INTO publish_receipts
+      (idea_id, lane, title, description, topics, duration_sec, width, height,
+       collection, visible, source, published_at, payload)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  const clearLinks = db.prepare("DELETE FROM links WHERE idea_id = ?");
+  const writeLink = db.prepare(
+    "INSERT INTO links (idea_id, lane, url) VALUES (?, ?, ?)",
+  );
+
+  let written = 0;
+  let unchanged = 0;
+  const keep = new Set(entries.map((entry) => entry.id));
+  db.exec("BEGIN");
+  try {
+    for (const [ordinal, entry] of entries.entries()) {
+      const payload = entryPayload(entry);
+      const existing = select.get(entry.id);
+      // The ordinal is part of the comparison: a database created before
+      // the column existed has NULL there, and those rows must be
+      // rewritten once or the mirror would serve the entries in id order
+      // instead of the file's order.
+      const sameOrdinal =
+        existing !== undefined && Number(existing["ordinal"] ?? -1) === ordinal;
+      if (
+        existing !== undefined &&
+        rowText(existing, "payload") === payload &&
+        sameOrdinal
+      ) {
+        unchanged += 1;
+        continue;
+      }
+      write.run(
+        entry.id,
+        ordinal,
+        entry.topic,
+        entry.status,
+        entry.project ?? null,
+        entry.source,
+        entry.created,
+        entry.judge?.score ?? null,
+        entry.judge?.rank ?? null,
+        entry.judge?.eligible === true ? 1 : null,
+        entry.judge?.judged_at ?? null,
+        payload,
+      );
+      // The nested maps are rewritten whole: they are small, and a
+      // receipt map with one key removed must not leave a stale row.
+      clearEvents.run(entry.id);
+      for (const [stage, at] of Object.entries(entry.progress ?? {})) {
+        writeEvent.run(entry.id, stage, at);
+      }
+      clearReceipts.run(entry.id);
+      for (const [lane, receipt] of Object.entries(entry.publish ?? {})) {
+        writeReceipt.run(
+          entry.id,
+          lane,
+          receipt.title,
+          receipt.description ?? null,
+          receipt.topics === undefined ? null : JSON.stringify(receipt.topics),
+          receipt.durationSec ?? null,
+          receipt.width ?? null,
+          receipt.height ?? null,
+          receipt.collection ?? null,
+          receipt.visible ?? null,
+          receipt.source ?? null,
+          receipt.publishedAt ?? null,
+          JSON.stringify(receipt),
+        );
+      }
+      clearLinks.run(entry.id);
+      for (const [lane, url] of Object.entries(entry.links ?? {})) {
+        writeLink.run(entry.id, lane, url);
+      }
+      written += 1;
+    }
+    // The list is the store: entries that left it are gone, receipts and
+    // all.
+    for (const row of db.prepare("SELECT id FROM ideas").all()) {
+      const id = String(row["id"]);
+      if (keep.has(id)) continue;
+      prune.run(id);
+      clearEvents.run(id);
+      clearReceipts.run(id);
+      clearLinks.run(id);
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return { written, unchanged };
+}
+
+/** Every entry, in the order the file keeps them. */
+export function readIdeas(db: DatabaseSync): BacklogEntry[] {
+  const rows = db
+    .prepare(
+      "SELECT payload FROM ideas ORDER BY COALESCE(ordinal, 2147483647), id",
+    )
+    .all();
+  return rows.map((row) => {
+    const payload = rowText(row, "payload") ?? "{}";
+    // The payload is JSON this module wrote; it round-trips the entry.
+    const entry = JSON.parse(payload) as BacklogEntry;
+    return entry;
+  });
+}
+
+/** Whether every row carries its place in the file. A database created
+ *  before the ordinal column existed answers no — and its rows must not
+ *  be served in id order while the file lists them differently. */
+export function ideasCarryOrder(db: DatabaseSync): boolean {
+  const row = db
+    .prepare("SELECT count(*) AS n FROM ideas WHERE ordinal IS NULL")
+    .get();
+  const missing = Number(row?.["n"] ?? 0);
+  return missing === 0;
+}
+
+/** The store as the YAML export would look — the shape every reader of
+ *  `backlog.yaml` expects. */
+export function exportStore(db: DatabaseSync): BacklogStore {
+  return { schema: EXPORTED_STORE_SCHEMA, ideas: readIdeas(db) };
+}
+
+/** The drift between what the DB holds and what the store on disk says.
+ *  An empty array means the two agree. Differences are reported, never
+ *  repaired — the DB wins, and the operator decides. */
+export function verifyStore(db: DatabaseSync, store: BacklogStore): string[] {
+  const drift: string[] = [];
+  const inDb = new Map(readIdeas(db).map((entry) => [entry.id, entry]));
+  const inStore = new Map(store.ideas.map((entry) => [entry.id, entry]));
+  for (const [id, entry] of inStore) {
+    const mirrored = inDb.get(id);
+    if (mirrored === undefined) {
+      drift.push(`missing in db: ${id}`);
+      continue;
+    }
+    if (entryPayload(mirrored) !== entryPayload(entry)) {
+      drift.push(`differs: ${id}`);
+    }
+  }
+  for (const id of inDb.keys()) {
+    if (!inStore.has(id)) {
+      drift.push(`only in db: ${id}`);
+    }
+  }
+  return drift;
+}
+
+/** One analytics snapshot into the time series: the video dimensions go
+ *  to `videos`, every counter becomes one observation row stamped with
+ *  the snapshot's date. Re-importing the same snapshot replaces that
+ *  day's rows instead of doubling them. A snapshot may list the same
+ *  video twice (the platform listing repeats it) — the day's last row
+ *  wins, because the counters are cumulative. */
+export function importAnalyticsSnapshot(
+  db: DatabaseSync,
+  snapshot: AnalyticsSnapshot,
+  observedAt: string,
+): { videos: number; metrics: number } {
+  const writeVideo = db.prepare(`
+    INSERT INTO videos
+      (platform, video_id, title, duration_sec, published_at, lane, lang, is_short)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(platform, video_id) DO UPDATE SET
+      title = excluded.title,
+      duration_sec = excluded.duration_sec,
+      published_at = excluded.published_at,
+      lane = excluded.lane,
+      lang = excluded.lang,
+      is_short = excluded.is_short
+  `);
+  const clearMetrics = db.prepare(
+    "DELETE FROM video_metrics WHERE platform = ? AND video_id = ? AND observed_at = ?",
+  );
+  const writeMetric = db.prepare(`
+    INSERT INTO video_metrics
+      (platform, video_id, observed_at, views, likes, comments, coins,
+       favorites, shares, danmaku, retention_pct, subscribers_gained)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  let videos = 0;
+  let metrics = 0;
+  db.exec("BEGIN");
+  try {
+    for (const row of snapshot.rows) {
+      writeVideo.run(
+        row.platform,
+        row.id,
+        row.title,
+        row.durationSec,
+        row.publishedAt,
+        laneOf(row.title),
+        langOf(row.title),
+        isShortTitle(row.title) ? 1 : 0,
+      );
+      clearMetrics.run(row.platform, row.id, observedAt);
+      writeMetric.run(
+        row.platform,
+        row.id,
+        observedAt,
+        row.views,
+        row.likes,
+        row.comments,
+        row.coins ?? null,
+        row.favorites ?? null,
+        row.shares ?? null,
+        row.danmaku ?? null,
+        row.retentionPct ?? null,
+        row.subscribersGained ?? null,
+      );
+      videos += 1;
+      metrics += 1;
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return { videos, metrics };
+}
+
+/** The lessons store into the DB. */
+export function importLessons(db: DatabaseSync, lessons: Lesson[]): number {
+  const write = db.prepare(`
+    INSERT INTO lessons
+      (id, scope, statement, seen_count, first_seen_at, last_seen_at,
+       high_confidence, payload)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      scope = excluded.scope,
+      statement = excluded.statement,
+      seen_count = excluded.seen_count,
+      first_seen_at = excluded.first_seen_at,
+      last_seen_at = excluded.last_seen_at,
+      high_confidence = excluded.high_confidence,
+      payload = excluded.payload
+  `);
+  db.exec("BEGIN");
+  try {
+    for (const lesson of lessons) {
+      write.run(
+        lesson.id,
+        lesson.scope,
+        lesson.statement,
+        lesson.seenCount,
+        lesson.firstSeenAt,
+        lesson.lastSeenAt,
+        lesson.highConfidence === true ? 1 : null,
+        JSON.stringify(lesson),
+      );
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return lessons.length;
+}
+
+/** The run logs into `run_steps`. `run_id` is the primary key, so the
+ *  same log imported twice lands on the same row. */
+export function importRunRecords(
+  db: DatabaseSync,
+  records: RunRecord[],
+  project: string,
+): number {
+  const write = db.prepare(`
+    INSERT INTO run_steps
+      (run_id, project, stage, status, actor, tool, created_at, duration_ms,
+       provider, model, tokens_input, tokens_output, estimated_cost_usd, payload)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(run_id) DO UPDATE SET
+      project = excluded.project,
+      stage = excluded.stage,
+      status = excluded.status,
+      actor = excluded.actor,
+      tool = excluded.tool,
+      created_at = excluded.created_at,
+      duration_ms = excluded.duration_ms,
+      provider = excluded.provider,
+      model = excluded.model,
+      tokens_input = excluded.tokens_input,
+      tokens_output = excluded.tokens_output,
+      estimated_cost_usd = excluded.estimated_cost_usd,
+      payload = excluded.payload
+  `);
+  db.exec("BEGIN");
+  try {
+    for (const record of records) {
+      write.run(
+        record.run_id,
+        project,
+        record.stage,
+        record.status,
+        record.actor,
+        record.tool,
+        record.created_at,
+        record.duration_ms ?? null,
+        record.provider ?? null,
+        record.model ?? null,
+        record.tokens?.input ?? null,
+        record.tokens?.output ?? null,
+        record.estimated_cost_usd ?? null,
+        JSON.stringify(record),
+      );
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return records.length;
+}
+
+/** One judge run and its ranking. The caller names the run: the panel
+ *  cache and the legacy cache can share a timestamp, and the name keeps
+ *  them apart. */
+export function importJudgeRun(
+  db: DatabaseSync,
+  runId: string,
+  record: {
+    schema: string;
+    fingerprint: string;
+    provider: string;
+    created: string;
+    ranking?: {
+      id: string;
+      rank: number;
+      reason: string;
+      eligible?: boolean;
+      score?: number;
+      panel?: unknown;
+    }[];
+  },
+): number {
+  const writeRun = db.prepare(`
+    INSERT INTO judge_runs (run_id, schema, fingerprint, provider, created)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(run_id) DO UPDATE SET
+      schema = excluded.schema,
+      fingerprint = excluded.fingerprint,
+      provider = excluded.provider,
+      created = excluded.created
+  `);
+  const writeRanking = db.prepare(`
+    INSERT INTO judge_rankings
+      (run_id, idea_id, rank, eligible, score, reason, panel, payload)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(run_id, idea_id) DO UPDATE SET
+      rank = excluded.rank,
+      eligible = excluded.eligible,
+      score = excluded.score,
+      reason = excluded.reason,
+      panel = excluded.panel,
+      payload = excluded.payload
+  `);
+  db.exec("BEGIN");
+  try {
+    writeRun.run(
+      runId,
+      record.schema,
+      record.fingerprint,
+      record.provider,
+      record.created,
+    );
+    for (const rank of record.ranking ?? []) {
+      writeRanking.run(
+        runId,
+        rank.id,
+        rank.rank,
+        rank.eligible === true ? 1 : null,
+        rank.score ?? null,
+        rank.reason,
+        rank.panel === undefined ? null : JSON.stringify(rank.panel),
+        JSON.stringify(rank),
+      );
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return (record.ranking ?? []).length;
+}
+
+/** Row counts per table — what `video db stats` prints. */
+export function tableCounts(db: DatabaseSync): Record<string, number> {
+  const tables = [
+    "ideas",
+    "idea_events",
+    "publish_receipts",
+    "links",
+    "videos",
+    "video_metrics",
+    "judge_runs",
+    "judge_rankings",
+    "lessons",
+    "run_steps",
+  ];
+  const counts: Record<string, number> = {};
+  for (const table of tables) {
+    const row = db.prepare(`SELECT count(*) AS n FROM ${table}`).get();
+    const count = row?.["n"];
+    counts[table] = typeof count === "number" ? count : 0;
+  }
+  return counts;
+}
+
+/** The publish receipts of one idea — the query the YAML could not do. */
+export function publishReceiptsOf(
+  db: DatabaseSync,
+  ideaId: string,
+): {
+  lane: string;
+  title: string | undefined;
+  publishedAt: string | undefined;
+}[] {
+  return db
+    .prepare(
+      "SELECT lane, title, published_at FROM publish_receipts WHERE idea_id = ? ORDER BY lane",
+    )
+    .all(ideaId)
+    .map((row) => ({
+      lane: rowText(row, "lane") ?? "",
+      title: rowText(row, "title"),
+      publishedAt: rowText(row, "published_at"),
+    }));
+}

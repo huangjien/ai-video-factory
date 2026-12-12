@@ -1,0 +1,19 @@
+{
+  "build": true,
+  "probes": {
+    "metadata": false,
+    "fallback": false,
+    "banner": false,
+    "strict": true,
+    "valid": true,
+    "mixed": false,
+    "caption": false
+  },
+  "observedFrames": {
+    "availableSample": [0, 0, 253]
+  },
+  "failure": {
+    "absent": "OffthreadVideo HTTP 404",
+    "mixed": "OffthreadVideo HTTP 404"
+  }
+}

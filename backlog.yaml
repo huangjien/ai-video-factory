@@ -896,7 +896,7 @@ ideas:
       closed: 2026-12-08 19:35:19.356000+00:00
   - id: 2026-11-19-为什么静止画面更能讲故事-why-stillness-tells-better-
     topic: 为什么静止画面更能讲故事 Why stillness tells better stories
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "Counterintuitive in the fast-cut short-video era; a compelling contrast
@@ -915,6 +915,18 @@ ideas:
       rank: 3
       eligible: true
       judged_at: 2026-12-11T07:34:30.956Z
+    drafting_at: 2026-12-12T01:00:07.304Z
+    project: 为什么静止画面更能讲故事-why-stillness-tells-better
+    drafted_at: 2026-12-12T01:09:46.918Z
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-12T01:09:47.109Z"}'
+      make-zh: 2026-12-12T01:21:34.346Z
+      translate-en: 2026-12-12T01:23:09.713Z
+      make-en.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets"],"stopped":"render-preview","at":"2026-12-12T01:23:09.842Z"}'
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-12T01:21:34.457Z
   - id: 2026-11-19-说书人传统-the-chinese-oral-storyteller-tradi
     topic: 说书人传统 The Chinese oral storyteller tradition
     status: proposed
@@ -4108,7 +4120,9 @@ ideas:
       - The Trimmed Lamp
     duration: 820
     kind: novel
-    progress: {}
+    progress:
+      script-review: 2026-12-11T18:32:46.785Z
+      characters: 2026-12-11T19:52:24.678Z
     judge:
       score: 97
       rank: 1

@@ -1,0 +1,77 @@
+schema: character-profile/1
+id: msq_plumer
+name: 普卢默（Sherrard Plumer）
+identity:
+  era_region: 1907 年前后的纽约（麦迪逊广场一带，欧·亨利《The Trimmed Lamp》时代）
+  role: 落魄的肖像画家，五年前颇有名气，如今在面包队里排队；本片第二个说话角色
+anchors:
+  face_shape:
+    value: 四十到五十岁的白人男子，瘦长脸，颧骨高，眼窝深；脸上一点胡须不留：下巴和嘴唇上方光洁，只有两颊一层红棕色的短茬；脸和脖子上没有红点、伤痕、墨渍或任何印记，短茬一直盖到眼睛下方，脸因此白得像一盏快烧尽的灯；眼神倔而带讥诮，被逼到墙角却不肯低头
+    basis: sourced
+    source: O. Henry, "A Madison Square Arabian Night" (1907)——「a sickly white,
+      covered almost to the eyes with a stubble the shade of a red Irish
+      setter's coat」「eyes ... full of a hopeless, tricky defiance like that seen
+      in a cur's that is cornered by his tormentors」
+    note: 原文写得很细，造型照此落；胡茬的颜色与走投无路的眼神是他在餐桌上的全部开场信息。
+  silhouette:
+    value: 身形清瘦，肩膀略塌，站姿重心偏一侧；进门时脚步有点僵，像很久没有被人领进过屋
+    basis: inferred
+    note: 原文写他「bent his knees for Phillips to slide the chair beneath
+      him」——他有旧日身份的派头，却已经在替人拉椅子；体态据此设定。
+  hair:
+    value: 一头灰棕偏浅的长发，不梳不剪，结成一团贴在头顶和鬓角，像常年压着帽子的形状，发梢打绺；鬓角与额发都未修，贴在脸侧
+    basis: sourced
+    source: O. Henry, "A Madison Square Arabian Night" (1907)——「pale brown hair,
+      long matted and conformed to the contour of a constantly worn hat」
+    note: 这团乱发是他落魄的可见标记；与查默斯梳得整齐的短发并置，一眼就分得出两个人的处境。
+  costume:
+    value:
+      - 磨旧的深褐色粗呢外套，扣到领口，领口只露出一线白衬衫领
+      - 袖口磨薄，外套下摆起毛
+    basis: sourced
+    source: O. Henry, "A Madison Square Arabian Night" (1907)——「a shabby coat ...
+      buttoned high, but a quarter inch of redeeming collar showed above it」
+    note: 「露出的一线领子」是原文的原文——他是落魄的人，但还记得要体面。这是全片最能认出他的两件东西之一。
+  props:
+    value:
+      - 一支木杆铅笔（作画时握在手里）
+      - 桌上的素描纸
+    basis: inferred
+    note: 场面道具。铅笔是他唯一带在身边的东西，也是结尾桌上那支横放的铅笔。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Stubborn_Friend
+    provider: minimax
+    note: 略带沙哑的成年男声，带一点旧日身份的傲气和自嘲；他自称苏赫拉兹德那一段要能听出戏剧性，但不能让他的落魄被磨掉
+  en-US:
+    voice_id: en-US-BrianNeural
+    provider: edge
+    note: 略沉、略带倦意的男声；他讲自己的败落时不该是激昂的
+variants: []
+references:
+  - style: editorial
+    version: v1
+    status: superseded
+    file: refs/editorial/v1.jpg
+  - style: editorial
+    version: v2
+    status: superseded
+    file: refs/editorial/v2.jpg
+  - style: editorial
+    version: v3
+    status: superseded
+    file: refs/editorial/v3.jpg
+  - style: editorial
+    version: v4
+    status: superseded
+    file: refs/editorial/v4.jpg
+  - style: editorial
+    version: v5
+    status: approved
+    file: refs/editorial/v5.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-11T19:49:01.351Z
+  - style: editorial
+    version: v6
+    status: superseded
+    file: refs/editorial/v6.jpg

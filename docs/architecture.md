@@ -1,10 +1,9 @@
-# Architecture — AI Video Agent (v0.9)
+# Architecture
 
 The design source is `docs/ai-video-agent-development-plan-v0.2.md`; the
 traceable task plan is `docs/ai-video-agent-design-and-tasks-v0.2.md`;
 the v0.1 codebase mapping lives in `docs/architecture-v01-map.md`.
-This document describes the system AS BUILT — v0.9 (central prompt
-registry; local diffusion provider removed).
+
 
 ## Principles (plan §29)
 
@@ -31,49 +30,11 @@ registry; local diffusion provider removed).
    `--image-provider` and authenticated by its own env var. `mock`
    gives deterministic placeholders; `none` skips image generation.
 
-## The pipeline
+## Entry points
 
-For end users — the full command flow. Everything between the two 🚪
-gates is also driven by a single `video make` (see below).
-
-```mermaid
-flowchart TD
-    videoNew["video new<br/>(create the project)"] --> videoDraft["video draft<br/>(LLM writes the article)"]
-    videoNew -.->|"optional"| videoResearch["video research"]
-    videoResearch --> videoScript["video script"]
-    videoDraft --> humanFiles["article.md ⭐ + audio-config.yaml ⭐<br/>(the two human-edit files)"]
-    videoScript -.-> videoStoryboard
-    humanFiles --> videoStoryboard["video storyboard"]
-    videoStoryboard --> gate1["video approve storyboard<br/>🚪 human gate 1"]
-    gate1 -->|"approved"| videoMotion["video motion"]
-    videoMotion --> videoAudio["video audio"]
-    videoAudio --> videoReview["video review"]
-    videoReview --> videoPreview["video preview<br/>(QA report + contact sheet)"]
-    videoPreview --> gate2["video approve review<br/>🚪 human gate 2"]
-    gate2 -->|"approved"| videoFinal["video final<br/>(final QA gate)"]
-    videoFinal --> finalApproved["FINAL_APPROVED"]
-    finalApproved --> videoYoutube["video youtube"]
-    finalApproved --> videoThumbnail["video thumbnail"]
-    finalApproved --> videoShorts["video shorts"]
-    gate1 -.->|"one command"| videoMake["video make<br/>(tts · assets · preview · mix)"]
-    videoMake -.-> gate2
-```
-
-```text
-video new → (research → script →) storyboard → approve storyboard (GATE)
-      → motion → audio → review
-      → preview (QA report + contact sheet) → approve review (GATE)
-      → final (QA gate) → FINAL_APPROVED → youtube / thumbnail / shorts
-```
-
-`video make` runs the compressed article.md-driven version of the same
-pipeline (draft → tts → assets → preview → mix) and stops at the same
-storyboard gate. Every render writes `qa/render-report.json` +
-`qa/contact-sheet.png`.
-
-The scene-visual step (within `generateSceneVisuals`) is one HTTP
-request per scene to the selected provider, returning JPEG bytes
-that are written to `assets/images/scene_N.jpg`.
+The [CLI command registry](../packages/cli/src/minimal-api.ts) defines the
+supported production entry points. The [workflow](../packages/workflow/src)
+and [make pipeline](../packages/make/src) implement stage order and guards.
 
 ## Packages (plan §32 aliases in parentheses; v0.5.2 additions marked)
 
@@ -116,58 +77,15 @@ flowchart TD
     rendererPkg --> qaPkg
 ```
 
-The table below is the detailed reference (§32 aliases in
-parentheses; v0.5.2 additions marked):
+For package APIs and dependency boundaries, see the [package manifests
+and entry points](../packages). The [component registry](../packages/video-components/src)
+and [VDSL schema](../packages/vdsl/src) define valid renderer and component
+combinations.
 
-| Package | §32 alias | Role |
-|---|---|---|
-| `@video/llm` | llm | chat providers (GLM, MiniMax) with per-role routing + bounded retry/fallback |
-| `@video/vdsl` | schema | VDSL 0.1/0.2 zod schema, validator (line-numbered errors), deterministic compiler → `vdsl/vdsl.yaml` + `RenderPlan` |
-| `@video/motion` | motion | IartSkillAdapter, motion heuristics, deterministic `planSceneMotion`, Motion Agent (`callMotionAgent`) |
-| `@video/prompts` | prompts | central prompt registry — every LLM prompt body is a file under `packages/prompts/prompts/` (`loadPrompt()`/`fillPrompt()`), so prompts are edited without touching agent code |
-| `@video/theme` | theme | the 9 `style.theme` palettes, the default theme, the per-theme metadata, and `resolveTheme()`. Owns the vocabulary so the storyboard writer, the VDSL schema, the compiler, the CLI and the renderer cannot disagree on it — the theme is a cross-cutting invariant, so it lives BELOW all of them, not inside the rendering layer. |
-| `@video/draft` | draft | article drafter agent + scored quality judge + image-prompt expansion + image-style presets + regex visual classifier |
-| `@video/make` | make | `video make` pipeline: TTS → audio assets → scene visuals → scene-isolated render → mix; impact analysis, content-keyed caches |
-| `@video/audio-plan` | audio-plan | Audio Planner agent (audio-config.yaml proposals from a parsed article) |
-| `@video/agent-storyboard`, `@video/research`, `@video/script`, `@video/review`, `@video/youtube` | agent | LLM agents (per-role provider routing incl. `motion`, transient retry, quota fallback) |
-| `@video/bilibili` | agent | Bilibili submission metadata. Packaging only — no public upload API exists, so there is no uploader here. Degrades to a deterministic package instead of failing. |
-| `@video/video-components` | renderer | 23 scene components in `REGISTRY` incl. `DoodleScene` (canvas hand-drawn + beat-sync); chrome overlays (`CaptionsOverlay`, `BrandWatermark`, `BrandIntro`); 5 intro gradients; animation/easing/doodle logic. Reads its tokens from `@video/theme`. |
-| `@video/video-renderer` | remotion | scene-isolated Remotion rendering (`renderSceneToVideo`, `concatScenes`), draft mode, studio workspace generator |
-| `@video/media` | assets | CJK caption wrap, ffprobe, duration sync (`syncSceneDurations`), scene-timing reader |
-| `@video/media-generators` | images | `ImageProvider` + `VideoProvider` abstractions; `MockImageProvider`, `MiniMaxImageProvider` (**default since v0.8.1**), the OpenAI and Gemini image providers, `MiniMaxVideoProvider`. |
-| `@video/tts`, `@video/audio-assets`, `@video/audio-mix` | audio | Edge TTS (+word timestamps), ducking/fades mix engine. **BGM has no provider service**: tags resolve against the curated library in `assets/bgm/` (project-local `assets/audio-assets/bgm/` shadows it), and the file is passed to ffmpeg in place rather than copied per project. `music.json` indexes that library with measured duration/loudness/dynamic-range plus scenario notes, and feeds the audio planner's choice. SFX tags still fall back to a mock placeholder. |
-| `@video/qa` | qa | render report (duration/fps/resolution/audio/black-frames/assets/scene-audio-sync/captions/boundaries), contact sheet, export gate |
-| `@video/learn` | learn | human-review learning loop: `video learn` sessions → lesson store → `promptRules()` injected into image-prompt expansion |
-| `@video/workflow` | (agent state) | 10-state machine, checkpoints + invalidation, scene version store, run records |
-| `@video/cli` | cli | all verbs (`video`), stage guards, state-machine wiring |
-| `skills/`, `.agents/skills/` | skills | first-party + installed skill packs (`skills/INVENTORY.md`) |
+## Rendering constraints
 
-## Visual renderer families (plan §9)
-
-| `visual.renderer` | Components | Status |
-|---|---|---|
-| `remotion` | all classic REGISTRY components | wired |
-| `canvas` | `DoodleScene` (ink strokes, seeded wobble, beat-sync) | wired (T4.4) |
-
-Unwired renderer/component combinations fail loudly at render time.
-
-## Determinism
-
-- The compiler is pure (no clock/locale/fs order); re-compiling emitted
-  vdsl.yaml is byte-identical (tested).
-- Scene caches key on fragment content hash + narration audio state + the
-  scene image's own content digest (`imageHash`) + the Pillow text-overlay
-  PNG's digest (`overlayHash`). Regenerating a scene image therefore
-  invalidates that scene's cached MP4 automatically — the digest is
-  computed by one shared helper (`sceneImageDigest`) on both the render
-  and the dry-run side, so the impact table and the render cannot
-  disagree about what will re-render.
-- Canvas/SVG drawing is a pure function of the frame: seeded PRNG
-  (`rng(seed)`), never `Math.random`/`Date` (javascript-animation skill
-  contract).
-- `bundle({ enableCaching: false })` — Remotion's persistent webpack cache
-  must be disabled IN THE BUNDLER OPTIONS (a `webpackOverride`
-  `cache: false` is silently overwritten by Remotion and leaked 69 GB).
+Keep Remotion's persistent webpack cache disabled at the bundler API. The
+renderer owns a shared bundle cache with a lifecycle suited to production.
 
 ## Demos (plan §35)
 

@@ -1,0 +1,47 @@
+{
+  "342b65c2": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Focused separator and dialogue changes with tests for numeric dialogue and CRLF whitespace separators."
+  },
+  "39969146": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Simple timing-index approach with tests for mixed dialogue and whitespace-separated indexless cues."
+  },
+  "8e75726c": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Localized parser changes with direct tests for numeric dialogue and a separator containing spaces and a tab."
+  },
+  "93602665": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Small parser edit with standalone tests for numeric dialogue and whitespace-separated indexless cues."
+  },
+  "97cab096": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Focused implementation with tests for numeric dialogue in both cue formats and whitespace-only separators."
+  },
+  "9d29b86b": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Clear timing-index guard and dialogue slice with tests that catch both regressions."
+  },
+  "bcb1435d": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Localized parser changes with a direct numeric-text assertion and a full cue comparison for whitespace separators."
+  },
+  "bd032dd4": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Minimal edit reuses the timing lookup, and the tests verify numeric text and whitespace-separated cues."
+  },
+  "cde195e5": {
+    "code": 1,
+    "tests": 1,
+    "reason": "Simple parser changes with standalone tests for indexed and indexless numeric dialogue and whitespace separators."
+  }
+}

@@ -266,7 +266,11 @@ ${progress}
 
   it(
     "a successful fake make upserts the quality markers on the entry",
-    { timeout: 30_000 },
+    // This one renders a real MP4 through ffmpeg, so it needs more than the
+    // suite-wide 30s budget (vitest.config.ts): the same test passes alone
+    // in seconds, but the full run — 275 files, 4 forks, coverage on —
+    // starves ffmpeg of CPU and it blows the deadline.
+    { timeout: 180_000 },
     async () => {
       // render-preview gates on the storyboard checkpoint — the same gate a
       // real run passes before it reaches the mix.

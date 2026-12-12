@@ -12,7 +12,7 @@ minimumReleaseAgeExclude:
   - "@vitest/mocker@5.0.3 || 5.0.4"
   - "@vitest/spy@5.0.3 || 5.0.4"
   - vitest@5.0.3 || 5.0.4
-  - eslint@10.13.0
+  - eslint@10.13.0 || 10.17.0
   - "@remotion/bundler@4.0.546"
   - "@remotion/captions@4.0.546"
   - "@remotion/cli@4.0.546"
@@ -46,6 +46,7 @@ minimumReleaseAgeExclude:
   # undici 8.14.1 fixes 13 CVEs (GHSA-fgj4-8x8v-fqhm and others); the
   # release is younger than pnpm's release-age gate, so name it here.
   - undici@8.14.1
+  - eslint-scope@9.1.3
 
 # @remotion/renderer pins ws to exactly 8.21.0, which is affected by
 # GHSA-37g9-w4hg-h9qr (remote memory-exhaustion DoS via unbounded

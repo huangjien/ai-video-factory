@@ -102,11 +102,9 @@ jobs:
   #     it (audio-mix, make/sync-durations, video-renderer), and the
   #     runner image ships no ffmpeg → `spawnSync ffmpeg ENOENT` at
   #     import time.
-  #   - the two files that cannot run here are excluded: the renderer
-  #     integration file (needs the cached Remotion browser and the
-  #     300 s per-test budget → it lives in the render lane) and the
-  #     scripts/ suite (it imports the data-API policy from the sibling
-  #     website/ checkout, which CI does not have).
+  #   - real-video suites run in the render lane, which builds the
+  #     workspace packages and provisions the Remotion browser.
+  #     The scripts/ suite needs the sibling website/ checkout.
   unit-fast:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -140,6 +138,12 @@ jobs:
         # at import with `spawnSync ffmpeg ENOENT` (2026-12-12).
         run: sudo apt-get install -y -qq ffmpeg && ffmpeg -version
 
+      - name: Install Python overlay test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/overlay-tests"
+          "$RUNNER_TEMP/overlay-tests/bin/python" -m pip install Pillow PyYAML
+          echo "$RUNNER_TEMP/overlay-tests/bin" >> "$GITHUB_PATH"
+
       - name: Non-cli tests
         # Run every test file that is NOT in packages/cli/. The cli
         # package has its own lane because every test file in it spins
@@ -150,6 +154,7 @@ jobs:
           --coverage.enabled=false
           --exclude 'packages/cli/**'
           --exclude 'packages/video-renderer/src/render.test.ts'
+          --exclude 'packages/video-renderer/src/doodle-scene.test.ts'
           --exclude 'scripts/**'
 
   # Slow lane: every cli test. cli has 43 test files; each one
@@ -286,6 +291,7 @@ jobs:
           packages/cli/src/demo-ai-concept.test.ts
           packages/cli/src/demo-devops.test.ts
           packages/video-renderer/src/render.test.ts
+          packages/video-renderer/src/doodle-scene.test.ts
           --no-file-parallelism
           --coverage.enabled=false
           --testTimeout=300000

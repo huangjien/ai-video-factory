@@ -147,10 +147,8 @@ describe("f5ttsStatus", () => {
   it("reports unavailable when the package import fails", async () => {
     const { ref } = setupDir(join(import.meta.dirname, ".tmp-f5-status"));
     const s = await f5ttsStatus({
-      // must exist — the static checks run before the import probe
-      pythonPath:
-        process.env.F5TTS_PYTHON ??
-        join(process.env.HOME ?? "", ".venvs/f5tts/bin/python"),
+      // The path must exist. The injected runner handles the probe.
+      pythonPath: process.execPath,
       refAudioPath: ref,
       run: async () => {
         throw new Error("import probe exit 1: ModuleNotFoundError");

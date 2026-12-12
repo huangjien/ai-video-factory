@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   dedupe,
@@ -321,6 +322,43 @@ describe("resolutionAsFrame", () => {
       note: "reference picture",
     };
     expect(resolutionAsFrame(resolution)).toBe(resolution);
+  });
+
+  it("promotes a generated reference only when it is eligible to become the frame", () => {
+    fc.assert(
+      fc.property(
+        fc.nat(),
+        fc.nat(),
+        fc.boolean(),
+        (scene, pictureId, directEligible) => {
+          const photo = candidate({
+            digestKey: "picture-" + pictureId,
+            title: "Picture " + pictureId,
+            directEligible,
+          });
+          const reference = {
+            scene,
+            mode: "reference" as const,
+            candidate: photo,
+            digest: "ref:" + pictureId,
+            note: "reference",
+          };
+          const result = resolutionAsFrame(reference);
+          if (directEligible) {
+            expect(result).toMatchObject({
+              scene,
+              mode: "direct",
+              candidate: photo,
+            });
+            expect(result.digest).toMatch(/^direct:[0-9a-f]{64}$/);
+            expect(result.note).toContain(photo.title);
+            expect(resolutionAsFrame(result)).toEqual(result);
+          } else {
+            expect(result).toBe(reference);
+          }
+        },
+      ),
+    );
   });
 
   it("leaves a scene without a picture alone", () => {

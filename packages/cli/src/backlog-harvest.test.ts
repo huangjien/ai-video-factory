@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -151,19 +152,45 @@ describe("runBacklogHarvest — happy path", () => {
     expect(chatMock).toHaveBeenCalledTimes(1);
   });
 
-  it("regenerates the backlog page when it adds entries", async () => {
-    const root = mkFixture();
-    chatMock.mockResolvedValue({
-      content: reply([
-        { topic: "为什么停火线能冻结几十年", why: "机制反直觉" },
-      ]),
-    });
+  it("regenerates the backlog page with every generated addition", async () => {
     captureConsole();
-    expect(existsSync(path.join(root, "backlog.html"))).toBe(false);
-    await runBacklogHarvest({ cwd: root });
-    const page = path.join(root, "backlog.html");
-    expect(existsSync(page)).toBe(true);
-    expect(readFileSync(page, "utf8")).toContain("为什么停火线能冻结几十年");
+    await fc.assert(
+      fc.asyncProperty(
+        fc.shuffledSubarray(
+          [
+            "Glacier",
+            "Octopus",
+            "Telegram",
+            "Silk road",
+            "Monsoon",
+            "Telescope",
+            "Ceramics",
+          ],
+          { minLength: 1, maxLength: 5 },
+        ),
+        async (topics) => {
+          const root = mkFixture();
+          try {
+            chatMock.mockResolvedValue({
+              content: reply(
+                topics.map((topic) => ({ topic, why: "机制反直觉" })),
+              ),
+            });
+            const page = path.join(root, "backlog.html");
+            expect(existsSync(page)).toBe(false);
+            expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+            const html = readFileSync(page, "utf8");
+            for (const topic of topics) expect(html).toContain(topic);
+            expect(loadStore(root).ideas.map(({ topic }) => topic)).toEqual(
+              topics,
+            );
+          } finally {
+            rmSync(root, { recursive: true, force: true });
+          }
+        },
+      ),
+      { numRuns: 20 },
+    );
   });
 
   it("reads a note that carries prose instead of dropping the candidate", async () => {

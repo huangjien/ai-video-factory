@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { ChatMessage, ChatResponse, Provider } from "@video/llm";
 import { callResearch, ResearchError } from "./agent.js";
@@ -145,4 +146,22 @@ describe("callResearch (todo 3) — §55", () => {
     expect(r.output.meta.web_search_used).toBe(true);
     expect(p.calls).toBe(1);
   });
+});
+
+it("preserves the reported model ID independently of the provider name", async () => {
+  await fc.assert(
+    fc.asyncProperty(fc.nat(), async (version) => {
+      const model = "MiniMax-test-" + version;
+      const provider = new CannedProvider([
+        "```yaml\n" + goodYaml.replace("MiniMax-M3", model) + "\n```",
+      ]);
+      const result = await callResearch(
+        { topic: "t", audience: "a", language: "zh-CN", duration: 40 },
+        provider,
+        { web: null },
+      );
+      expect(result.output.meta).toMatchObject({ provider: "minimax", model });
+    }),
+    { numRuns: 40 },
+  );
 });

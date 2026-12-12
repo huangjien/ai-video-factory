@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -301,4 +302,29 @@ describe("runDraftFromBacklog — the loop", () => {
       existsSync(path.join(repoRoot, "projects", "为什么停火线能冻结几十年")),
     ).toBe(true);
   });
+});
+
+it("resumes drafts regardless of when the previous attempt was stamped", async () => {
+  await fc.assert(
+    fc.asyncProperty(
+      fc.date({
+        min: new Date("2020-01-01"),
+        max: new Date("2030-01-01"),
+        noInvalidDate: true,
+      }),
+      async (startedAt) => {
+        saveBacklogStore(repoRoot, { schema: "backlog/1", ideas: [] });
+        seed({ status: "drafting", drafting_at: startedAt.toISOString() });
+        runDraft.mockResolvedValue(0);
+        expect(
+          await runDraftFromBacklog({
+            id: "2026-11-18-停火线",
+            draft: DRAFT(),
+          }),
+        ).toBe(0);
+        expect(loadBacklogStore(repoRoot).ideas[0]?.status).toBe("drafted");
+      },
+    ),
+    { numRuns: 35 },
+  );
 });

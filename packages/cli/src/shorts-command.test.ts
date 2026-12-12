@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { execFileSync } from "node:child_process";
 import {
@@ -199,6 +200,71 @@ describe("runShorts", () => {
     const code = await runShorts({ project: "demo", cwd: root });
     expect(code).toBe(1);
     expect(errors.join("\n")).toContain("missing final mp4");
+  });
+
+  it("selects the preferred available master across generated file combinations", async () => {
+    const outDir = path.join(project, "output");
+    await mkdir(outDir);
+    const master = path.join(root, "fixture.mp4");
+    execFileSync(
+      "ffmpeg",
+      [
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=size=48x64:duration=1",
+        "-c:v",
+        "libx264",
+        master,
+      ],
+      { stdio: "ignore" },
+    );
+    const video = await readFile(master);
+    await fc.assert(
+      fc.asyncProperty(
+        fc.boolean(),
+        fc.boolean(),
+        async (hasFaststart, hasMixed) => {
+          const faststart = path.join(outDir, "final-faststart.mp4");
+          const mixed = path.join(outDir, "final-mixed.mp4");
+          await rm(path.join(project, "runs"), {
+            recursive: true,
+            force: true,
+          });
+          await Promise.all([
+            hasFaststart
+              ? writeFile(faststart, video)
+              : rm(faststart, { force: true }),
+            hasMixed ? writeFile(mixed, video) : rm(mixed, { force: true }),
+          ]);
+          const code = await runShorts({ project: "demo", cwd: root });
+          if (!hasFaststart && !hasMixed) {
+            expect(code).toBe(1);
+            return;
+          }
+          expect(code).toBe(0);
+          const runs = path.join(project, "runs");
+          const entries = await readdir(runs);
+          const run = entries.find((name) => name.startsWith("shorts-"));
+          expect(run).toBeDefined();
+          if (run === undefined) throw new Error("Missing Shorts run receipt");
+          expect(await readFile(path.join(runs, run), "utf8")).toContain(
+            "output/" +
+              (hasFaststart ? "final-faststart.mp4" : "final-mixed.mp4"),
+          );
+        },
+      ),
+      {
+        numRuns: 4,
+        examples: [
+          [false, false],
+          [true, false],
+          [false, true],
+          [true, true],
+        ],
+      },
+    );
   });
 
   it("uploads the clip as a private Short when --upload is passed", async () => {

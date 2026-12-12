@@ -82,7 +82,7 @@ export interface SceneCacheMeta {
  * Same contract as `IMAGE_PROMPT_REVISION` in @video/draft, and deliberately
  * manual: hashing the source tree would re-render on every comment edit.
  */
-export const RENDERER_REVISION = "19";
+export const RENDERER_REVISION = "20";
 // 2: caption type + halo + no-plate overlay
 // 3: the title card preserves inter-word spaces — each glyph is its own flex
 // item, so a bare space collapsed to zero width and headlines rendered run-on.
@@ -118,6 +118,7 @@ export const RENDERER_REVISION = "19";
 // read as a still frame; it is now a share of the frame (3% of the
 // width at k=0.12), and a still (k=0) emits no transform at all.
 // 19: image backgrounds use the 12% push when no scale was specified.
+// 20: a one-frame film tail ends on black instead of calculating NaN.
 
 /** Cache directory for a project — final renders in `scenes/`, draft-mode
  *  (960x540@15) renders in `scenes-draft/`. */

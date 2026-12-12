@@ -155,11 +155,14 @@ export function edgeFadeOpacity(
   // fades out — and nothing in between does.
   const head =
     absoluteStartFrame === 0 ? clamp(1 - localFrame / fadeFrames) : 0;
+  // A one-frame tail makes only the last frame black. Keep a denominator
+  // of one so even the lowest supported frame rate has a finite opacity.
+  const tailFrames = Math.max(2, fadeFrames);
   const tail =
     absoluteEndFrame >= filmTotalFrames && sceneDurationInFrames > 1
       ? clamp(
-          (localFrame - (sceneDurationInFrames - fadeFrames)) /
-            (fadeFrames - 1),
+          (localFrame - (sceneDurationInFrames - tailFrames)) /
+            (tailFrames - 1),
         )
       : 0;
   return clamp(Math.max(head, tail));

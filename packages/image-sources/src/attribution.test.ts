@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -269,4 +270,95 @@ describe("writeHistoricalSummaryFile", () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+});
+
+it("counts generated historical pictures by sidecar mode and does not credit failed downloads", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "historical-property-"));
+  const candidate = {
+    source: "commons",
+    title: "Planned picture",
+    pageUrl: record.pageUrl,
+    fileUrl: record.fileUrl,
+    localPath: null,
+    author: record.author,
+    license: record.license,
+    licenseUrl: record.licenseUrl,
+    width: 100,
+    height: 100,
+    digestKey: "planned",
+    query: "picture",
+    owned: false,
+    directEligible: true,
+  } as const;
+  try {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.array(
+          fc.constantFrom(
+            "frame",
+            "reference",
+            "picture failed",
+            "no picture",
+            "unplanned",
+          ),
+          { minLength: 1, maxLength: 12 },
+        ),
+        async (outcomes) => {
+          const plan = outcomes.map((outcome, index) => ({
+            scene: index + 1,
+            historical: outcome !== "unplanned",
+            subject: "subject " + index,
+            query: "picture",
+            mode: "direct" as const,
+            reason: "a historical frame",
+          }));
+          const sidecars = outcomes.flatMap((outcome, index) =>
+            outcome === "frame" || outcome === "reference"
+              ? [
+                  {
+                    scene: index + 1,
+                    record: {
+                      ...record,
+                      mode:
+                        outcome === "frame"
+                          ? ("direct" as const)
+                          : ("reference" as const),
+                    },
+                  },
+                ]
+              : [],
+          );
+          const resolutions = new Map(
+            outcomes.map((outcome, index) => [
+              index + 1,
+              {
+                scene: index + 1,
+                mode: "direct" as const,
+                candidate: outcome === "no picture" ? null : candidate,
+                digest: "planned",
+                note: "planned",
+              },
+            ]),
+          );
+          const summary = await readFile(
+            writeHistoricalSummaryFile(dir, { plan, sidecars, resolutions }),
+            "utf8",
+          );
+          expect(summary).toContain(
+            "scenes with a picture: " + sidecars.length + "\n",
+          );
+          const rows = summary
+            .split("\n")
+            .filter((line) => /^\| [0-9]+ \|/.test(line));
+          expect(rows.map((line) => line.split("|")[5]?.trim())).toEqual(
+            outcomes.filter((outcome) => outcome !== "unplanned"),
+          );
+          expect(summary).not.toContain(candidate.title);
+        },
+      ),
+      { numRuns: 45 },
+    );
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

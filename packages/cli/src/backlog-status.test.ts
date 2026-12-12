@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import fc from "fast-check";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   mkdirSync,
   mkdtempSync,
@@ -89,6 +90,49 @@ describe("runBacklogStatus", () => {
     });
     releaseAutoLock(repoRoot);
     expect(out.join("\n")).toMatch(/RUNNING \(pid/);
+  });
+
+  it("reports generated lock owners according to the liveness probe", async () => {
+    const runs = path.join(repoRoot, "runs");
+    mkdirSync(runs);
+    const probe = vi.spyOn(process, "kill");
+    try {
+      await fc.assert(
+        fc.asyncProperty(
+          fc.integer({ min: 2, max: 1_000_000 }),
+          fc.boolean(),
+          async (pid, alive) => {
+            out.length = 0;
+            probe.mockReset().mockImplementation((_pid, signal) => {
+              expect(signal).toBe(0);
+              if (!alive) throw new Error("ESRCH");
+              return true;
+            });
+            writeFileSync(
+              path.join(runs, "backlog-auto.lock"),
+              "pid: " + pid + "\n",
+            );
+            expect(
+              await runBacklogStatus({
+                cwd: repoRoot,
+                plistDir: path.join(repoRoot, "LA"),
+                runLaunchctl: async () => 0,
+              }),
+            ).toBe(0);
+            expect(probe).toHaveBeenCalledWith(pid, 0);
+            const line = out.find((text) => text.startsWith("auto run:"));
+            expect(line).toContain(
+              alive
+                ? "RUNNING (pid " + pid + ")"
+                : "owner pid " + pid + " is DEAD",
+            );
+          },
+        ),
+        { numRuns: 30 },
+      );
+    } finally {
+      probe.mockRestore();
+    }
   });
 
   it("reads the stage checklist from the store's progress receipts first", async () => {

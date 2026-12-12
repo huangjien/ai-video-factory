@@ -1,3 +1,5 @@
+import fc from "fast-check";
+import { stringify } from "yaml";
 import { describe, expect, it } from "vitest";
 import type { ChatRequest, ChatResponse, Provider } from "@video/llm";
 
@@ -135,6 +137,37 @@ describe("callBilibili", () => {
     );
     expect(result.source).toBe("agent");
     expect(result.bilibili.tags).toEqual(["比较神话", "阎罗"]);
+  });
+
+  it("drops generated overlength tags while preserving accepted tags in order", async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.array(fc.integer({ min: 2, max: 35 }), {
+          minLength: 1,
+          maxLength: 7,
+        }),
+        async (lengths) => {
+          const tags = lengths.map(
+            (length, index) => String(index) + "字".repeat(length - 1),
+          );
+          const payload = stringify({
+            title: "标题",
+            description: "简介",
+            tags,
+            suggested_category: "知识",
+            cover_prompt: "cover",
+          });
+          const result = await callBilibili(
+            { article },
+            fakeProvider(() => payload),
+          );
+          expect(result.source).toBe("agent");
+          expect(result.bilibili.tags).toEqual(
+            tags.filter((tag) => tag.length <= 20),
+          );
+        },
+      ),
+    );
   });
 
   it("fails over to the second provider when the first is rate-limited", async () => {

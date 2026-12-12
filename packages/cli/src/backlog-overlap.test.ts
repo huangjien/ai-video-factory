@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -119,4 +120,25 @@ describe("nearDuplicateOf — reworded twins", () => {
     ]);
     expect(twin).toBe("Shadow mode: how AI earns the right to act");
   });
+});
+
+it("evaluates generated keyword pairs per article rather than over the whole corpus", () => {
+  const word = fc.integer({ min: 100, max: 999 }).map((n) => "x" + n);
+  fc.assert(
+    fc.property(
+      fc.uniqueArray(word, { minLength: 2, maxLength: 2 }),
+      (words) => {
+        const [first, second] = words;
+        addArticle("first", "# Topic\n\n" + first);
+        addArticle("second", "# Topic\n\n" + second);
+        addArticle("both", "# Topic\n\n" + words.join(" "));
+        expect(
+          scanOverlap(repoRoot, { topic: words.join(" ") }).map(
+            (hit) => hit.project,
+          ),
+        ).toEqual(["both"]);
+      },
+    ),
+    { numRuns: 50 },
+  );
 });

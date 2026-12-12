@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -10,6 +11,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArticle } from "@video/draft";
+import { loadCheckpoint } from "@video/workflow";
 
 const draftChat = vi.fn();
 vi.mock("./draft-command.js", () => ({
@@ -304,27 +306,46 @@ describe("runVertical", () => {
   });
 
   it("trims a master that lands over the 180s cap instead of failing", async () => {
-    // 190s measured, 179s after the trim — the TTS can outrun the script.
-    probeMock.mockResolvedValueOnce(190).mockResolvedValue(179);
-    const proj = path.join(repoRoot, "projects", "demo-film");
-    const vRoot = verticalRootFor(proj);
-    mkdirSync(path.join(vRoot, "output"), { recursive: true });
-    writeFileSync(path.join(vRoot, "output", "final-mixed.mp4"), "mp4");
+    await fc.assert(
+      fc.asyncProperty(
+        fc.integer({ min: 181, max: 240 }),
+        async (masterSeconds) => {
+          probeMock
+            .mockReset()
+            .mockResolvedValueOnce(masterSeconds)
+            .mockResolvedValue(179);
+          execFileMock.mockClear();
+          const proj = path.join(repoRoot, "projects", "demo-film");
+          const vRoot = verticalRootFor(proj);
+          mkdirSync(path.join(vRoot, "output"), { recursive: true });
+          writeFileSync(path.join(vRoot, "output", "final-mixed.mp4"), "mp4");
 
-    const code = await runVertical({
-      project: "demo-film",
-      cwd: repoRoot,
-      force: true,
-    });
+          makeMock.mockImplementation(
+            async ({ project }: { project: string }) => {
+              expect(await loadCheckpoint(project, "storyboard")).toMatchObject(
+                { status: "approved" },
+              );
+              return 0;
+            },
+          );
+          const code = await runVertical({
+            project: "demo-film",
+            cwd: repoRoot,
+            force: true,
+          });
 
-    expect(code).toBe(0);
-    expect(execFileMock).toHaveBeenCalledTimes(1);
-    const args = execFileMock.mock.calls[0]?.[1] as string[];
-    const tIndex = args.indexOf("-t");
-    expect(tIndex).toBeGreaterThan(-1);
-    // last scene boundary that fits, capped one second under 180
-    expect(Number(args[tIndex + 1])).toBeLessThanOrEqual(179);
-    expect(Number(args[tIndex + 1])).toBeGreaterThan(0);
+          expect(code).toBe(0);
+          expect(execFileMock).toHaveBeenCalledTimes(1);
+          const args = execFileMock.mock.calls[0]?.[1] as string[];
+          const tIndex = args.indexOf("-t");
+          expect(tIndex).toBeGreaterThan(-1);
+          // last scene boundary that fits, capped one second under 180
+          expect(Number(args[tIndex + 1])).toBeLessThanOrEqual(179);
+          expect(Number(args[tIndex + 1])).toBeGreaterThan(0);
+        },
+      ),
+      { numRuns: 20, examples: [[190]] },
+    );
   });
 
   it("trims only the tail when the TTS outran the scripted scene durations", async () => {

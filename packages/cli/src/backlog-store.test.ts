@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   existsSync,
@@ -266,6 +267,47 @@ describe("recordPublish — the publish receipt in the store", () => {
       loadBacklogEntry(repoRoot, "2026-11-18-demo")?.publish?.["wechat-zh"]
         ?.title,
     ).toBe("第一次");
+  });
+
+  it("preserves the first generated publication receipt independently for each lane", () => {
+    const lane = fc.constantFrom("wechat-zh", "bilibili-zh", "youtube-en");
+    const receipt = fc.record({
+      title: fc.stringMatching(/^[A-Za-z0-9]{1,35}$/),
+      width: fc.integer({ min: 100, max: 4000 }),
+      height: fc.integer({ min: 100, max: 4000 }),
+    });
+    fc.assert(
+      fc.property(
+        fc.array(fc.tuple(lane, receipt), { minLength: 1, maxLength: 12 }),
+        fc.boolean(),
+        (attempts, byProject) => {
+          saveBacklogStore(repoRoot, {
+            schema: "backlog/1",
+            ideas: [entry({ project: "demo-film" })],
+          });
+          const firstByLane = new Map<
+            string,
+            { title: string; width: number; height: number }
+          >();
+          for (const [platform, payload] of attempts) {
+            const first = !firstByLane.has(platform);
+            expect(
+              recordPublish(
+                repoRoot,
+                byProject ? "demo-film" : "2026-11-18-demo",
+                platform,
+                payload,
+              ),
+            ).toBe(first);
+            if (first) firstByLane.set(platform, payload);
+          }
+          expect(
+            loadBacklogEntry(repoRoot, "2026-11-18-demo")?.publish,
+          ).toEqual(Object.fromEntries(firstByLane));
+        },
+      ),
+      { numRuns: 60 },
+    );
   });
 
   it("matches an entry id and reports a miss", () => {

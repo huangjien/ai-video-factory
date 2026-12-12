@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 
 const openBrowserMock = vi.hoisted(() => vi.fn());
@@ -91,4 +92,49 @@ describe("createBrowserPool", () => {
     await expect(pool.get()).resolves.toBe(browser);
     expect(opens).toBe(2);
   });
+});
+
+it("coalesces concurrent acquisitions after arbitrary failed launches and invalidations", async () => {
+  await fc.assert(
+    fc.asyncProperty(
+      fc.array(
+        fc.record({
+          fails: fc.boolean(),
+          clients: fc.integer({ min: 2, max: 12 }),
+          invalidate: fc.boolean(),
+        }),
+        { minLength: 1, maxLength: 8 },
+      ),
+      async (cycles) => {
+        let opens = 0;
+        let fail = false;
+        const pool = createBrowserPool(async () => {
+          opens += 1;
+          if (fail) throw new Error("launch failed");
+          return fakeBrowser().browser as never;
+        });
+        for (const [index, cycle] of cycles.entries()) {
+          fail = cycle.fails;
+          const acquisitions = Array.from({ length: cycle.clients }, () =>
+            pool.get(),
+          );
+          const results = await Promise.allSettled(acquisitions);
+          expect(opens).toBe(index + 1);
+          if (cycle.fails) {
+            expect(
+              results.every((result) => result.status === "rejected"),
+            ).toBe(true);
+          } else {
+            const browser = await pool.get();
+            expect(results).toEqual(
+              acquisitions.map(() => ({ status: "fulfilled", value: browser })),
+            );
+          }
+          if (cycle.invalidate) pool.invalidate();
+          else await pool.close();
+        }
+      },
+    ),
+    { numRuns: 50 },
+  );
 });

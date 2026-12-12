@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { execFileSync } from "node:child_process";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -620,6 +621,39 @@ describe("runBacklogAuto — the pipeline", () => {
       false,
     );
     expect(consoleErrors.join("\n")).toMatch(/stage make-zh failed/);
+  });
+
+  it("never renders a language whose storyboard approval was refused", async () => {
+    const original = repoRoot;
+    await fc.assert(
+      fc.asyncProperty(fc.constantFrom("zh", "en"), async (refused) => {
+        repoRoot = mkdtempSync(path.join(tmpdir(), "video-approval-"));
+        try {
+          makeMock.mockClear();
+          consoleErrors.length = 0;
+          approveMock.mockReset().mockImplementation(async (root: string) => {
+            const language = root.includes(path.join("l10n", "en-US"))
+              ? "en"
+              : "zh";
+            return language === refused
+              ? { ok: false, error: "refused" }
+              : { ok: true };
+          });
+          expect(await runBacklogAuto(readyToFire())).toBe(1);
+          expect(makeMock).toHaveBeenCalledTimes(refused === "zh" ? 0 : 1);
+          expect(consoleErrors.join("\n")).toContain(
+            "stage approve-storyboard-" + refused + " failed",
+          );
+          expect(
+            existsSync(path.join(repoRoot, "runs", "backlog-auto.lock")),
+          ).toBe(false);
+        } finally {
+          rmSync(repoRoot, { recursive: true, force: true });
+          repoRoot = original;
+        }
+      }),
+      { numRuns: 2, examples: [["zh"], ["en"]] },
+    );
   });
 
   it("a live lock blocks the run", async () => {

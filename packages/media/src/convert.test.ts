@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { execFile } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -82,4 +83,38 @@ describe("mp3ToWav — the min-duration floor must not inject silence", () => {
   it("defaults to a 2s tolerance", () => {
     expect(MAX_TOP_UP_SEC).toBe(2);
   });
+});
+
+it("preserves generated narration lengths and pads only to a plausible floor", async () => {
+  await fc.assert(
+    fc.asyncProperty(
+      fc.integer({ min: 5, max: 24 }),
+      fc.constantFrom("shorter", "within-tolerance", "stale"),
+      async (quarterSeconds, relationship) => {
+        const speechSeconds = quarterSeconds / 4;
+        const estimate =
+          speechSeconds +
+          (relationship === "shorter"
+            ? -1
+            : relationship === "within-tolerance"
+              ? 1
+              : 3);
+        const measured = await wavSeconds(
+          await mp3ToWav(await silentMp3(speechSeconds), estimate),
+        );
+        expect(measured).toBeCloseTo(
+          relationship === "within-tolerance" ? estimate : speechSeconds,
+          1,
+        );
+      },
+    ),
+    {
+      numRuns: 9,
+      examples: [
+        [5, "shorter"],
+        [8, "within-tolerance"],
+        [12, "stale"],
+      ],
+    },
+  );
 });

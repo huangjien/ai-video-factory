@@ -1,3 +1,4 @@
+import fc from "fast-check";
 /**
  * Regression tests for narration ordering in the mix (2026-10-16 bug:
  * "audio has nothing to do with images and subtitle"). `pickNarrations`
@@ -57,4 +58,30 @@ describe("pickNarrations ordering", () => {
     const picked = pickNarrations(dir).map((p) => path.basename(p));
     expect(picked).toEqual(["scene_1.wav", "scene_2.wav"]);
   });
+});
+
+it("uses the generated storyboard order and drops stale WAVs", async () => {
+  const ids = fc.uniqueArray(fc.integer({ min: 1, max: 30 }), {
+    minLength: 2,
+    maxLength: 8,
+  });
+  await fc.assert(
+    fc.asyncProperty(ids, async (scenes) => {
+      const names = scenes.map((id) => "scene_" + id + ".wav");
+      const dir = await mkProjectDir(
+        [...names].reverse().concat("scene_31.wav", "noise.wav"),
+      );
+      await mkdir(path.join(dir, "storyboard"));
+      await writeFile(
+        path.join(dir, "storyboard", "storyboard.yaml"),
+        JSON.stringify({
+          scenes: scenes.map((id) => ({ id: "scene-" + id })),
+        }),
+      );
+      expect(pickNarrations(dir).map((file) => path.basename(file))).toEqual(
+        names,
+      );
+    }),
+    { numRuns: 35 },
+  );
 });

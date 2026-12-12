@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { loadPrompt } from "@video/prompts";
 import {
@@ -696,66 +697,77 @@ scenes:
     // reason for 250k chars and never close its <think> block — the
     // answer came back empty and the translation failed. The ask must
     // be split: one call per batch of scenes.
-    const root = await makeProjectWithScenes(20);
-    const long = (n: number) =>
-      `In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records, part ${n}.`;
-    const batches: string[][] = [];
-    let translateCalls = 0;
-    const provider: Provider = {
-      name: "fake",
-      chat: async ({ messages }) => {
-        const prompt = messages.map((m) => m.content).join("\n");
-        if (prompt.includes("Condense translated narration")) {
-          const asked = [...prompt.matchAll(/^(scene_\d+):/gm)].map(
-            (m) => m[1]!,
-          );
-          batches.push(asked);
-          return {
-            content: asked
-              .map(
-                (id) =>
-                  `${id}: Employment for people aged twenty-two to twenty-five runs nineteen percent below trend, per US payroll research, part ${id.slice(-2)}.`,
-              )
-              .join("\n"),
-            usage: { input: 1, output: 1 },
-          };
-        }
-        if (prompt.includes("Rewrite translated narration")) {
-          return {
-            content: echoAskedNarrations(prompt),
-            usage: { input: 1, output: 1 },
-          };
-        }
-        translateCalls += 1;
-        return {
-          content: translatedWithScenes(20, long),
-          usage: { input: 1, output: 1 },
+    await fc.assert(
+      fc.asyncProperty(fc.integer({ min: 9, max: 30 }), async (sceneCount) => {
+        const root = await makeProjectWithScenes(sceneCount);
+        const long = (n: number) =>
+          `In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records, part ${n}.`;
+        const batches: string[][] = [];
+        let translateCalls = 0;
+        const provider: Provider = {
+          name: "fake",
+          chat: async ({ messages }) => {
+            const prompt = messages.map((m) => m.content).join("\n");
+            if (prompt.includes("Condense translated narration")) {
+              const asked = [...prompt.matchAll(/^(scene_\d+):/gm)].map(
+                (m) => m[1]!,
+              );
+              batches.push(asked);
+              return {
+                content: asked
+                  .map(
+                    (id) =>
+                      `${id}: Employment for people aged twenty-two to twenty-five runs nineteen percent below trend, per US payroll research, part ${id.slice(-2)}.`,
+                  )
+                  .join("\n"),
+                usage: { input: 1, output: 1 },
+              };
+            }
+            if (prompt.includes("Rewrite translated narration")) {
+              return {
+                content: echoAskedNarrations(prompt),
+                usage: { input: 1, output: 1 },
+              };
+            }
+            translateCalls += 1;
+            return {
+              content: translatedWithScenes(sceneCount, long),
+              usage: { input: 1, output: 1 },
+            };
+          },
         };
-      },
-    };
-    try {
-      const res = await translateArticle({
-        projectRoot: root,
-        targetLang: "en-US",
-        provider,
-        voice: "en-US-ChristopherNeural",
-        maxAttempts: 1,
-      });
-      expect(translateCalls).toBe(1);
-      // 20 scenes / batch size 8 → 3 condensation calls, each asking for
-      // at most 8 scenes (the ask must stay small enough to answer).
-      expect(batches.length).toBe(3);
-      expect(batches.map((b) => b.length)).toEqual([8, 8, 4]);
-      const article = readFileSync(res.articlePath, "utf8");
-      expect(article).toContain(
-        "Employment for people aged twenty-two to twenty-five runs nineteen percent below trend",
-      );
-      expect(article).not.toContain(
-        "according to research based on United States payroll records",
-      );
-    } finally {
-      await rm(root, { recursive: true, force: true });
-    }
+        try {
+          const res = await translateArticle({
+            projectRoot: root,
+            targetLang: "en-US",
+            provider,
+            voice: "en-US-ChristopherNeural",
+            maxAttempts: 1,
+          });
+          expect(translateCalls).toBe(1);
+          expect(batches).toHaveLength(Math.ceil(sceneCount / 8));
+          expect(
+            batches.every((batch) => batch.length > 0 && batch.length <= 8),
+          ).toBe(true);
+          expect(batches.flat()).toEqual(
+            Array.from(
+              { length: sceneCount },
+              (_, index) => "scene_" + (index + 1),
+            ),
+          );
+          const article = readFileSync(res.articlePath, "utf8");
+          expect(article).toContain(
+            "Employment for people aged twenty-two to twenty-five runs nineteen percent below trend",
+          );
+          expect(article).not.toContain(
+            "according to research based on United States payroll records",
+          );
+        } finally {
+          await rm(root, { recursive: true, force: true });
+        }
+      }),
+      { numRuns: 20, examples: [[20]] },
+    );
   });
 
   it("re-asks a scene in a smaller batch when the first condensation call comes back empty", async () => {

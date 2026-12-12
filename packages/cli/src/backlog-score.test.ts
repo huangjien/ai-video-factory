@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -11,6 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { ChatRequest, ChatResponse } from "@video/llm";
+import { judgeCachePath, readJudgeCache } from "./backlog-judge-cache.js";
 import type * as LlmModule from "@video/llm";
 
 // The provider classes are the network seam: both fakes delegate to one
@@ -498,6 +500,61 @@ describe("runBacklogJudge — viewing-data evidence", () => {
     expect(retry[2]!.content).toContain("n: 1");
     expect(retry[3]!.content).toBe(
       'That reply was rejected: ranking lists "2026-11-01-alpha" twice and missing ids: 2026-11-02-beta. Answer again in the SAME yaml shape. List all 2 entries: every number n from 1 to 2 EXACTLY once, and each rank from 1 to 2 exactly once.',
+    );
+  });
+
+  it("retries generated invalid position rankings once before accepting a complete reply", async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.integer({ min: 2, max: 7 }),
+        fc.boolean(),
+        async (size, duplicate) => {
+          rmSync(judgeCachePath(repoRoot), { force: true });
+          saveBacklogStore(repoRoot, { schema: "backlog/1", ideas: [] });
+          const topics = [
+            "Glacier",
+            "Octopus",
+            "Telegram",
+            "Silk",
+            "Monsoon",
+            "Telescope",
+            "Ceramics",
+          ];
+          const entries = topics
+            .slice(0, size)
+            .map((topic, index) =>
+              seedEntry({ id: "2026-11-01-topic-" + index, topic }),
+            );
+          const ranking = entries.map((_, index) => ({
+            n: index + 1,
+            rank: index + 1,
+            reason: "a valid reason",
+          }));
+          const bad = duplicate
+            ? ranking.map((row, index) =>
+                index === size - 1 ? { ...row, n: 1 } : row,
+              )
+            : ranking.slice(0, -1);
+          chatMock.mockReset();
+          chatMock
+            .mockResolvedValueOnce({
+              content: judgeYaml(bad),
+              usage: { input: 1, output: 1 },
+            })
+            .mockResolvedValueOnce({
+              content: judgeYaml(ranking),
+              usage: { input: 1, output: 1 },
+            });
+          expect(await runBacklogJudge({ model: "glm", cwd: repoRoot })).toBe(
+            0,
+          );
+          expect(chatMock).toHaveBeenCalledTimes(2);
+          expect(
+            readJudgeCache(repoRoot)?.ranking?.map(({ id }) => id),
+          ).toEqual(entries.map(({ id }) => id));
+        },
+      ),
+      { numRuns: 30 },
     );
   });
 

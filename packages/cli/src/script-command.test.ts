@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -58,6 +59,24 @@ describe("runScript", () => {
     });
     expect(code).toBe(1);
     expect(errors.join("\n")).toContain("missing research.md");
+  });
+
+  it("names the generated topic in the recovery command when research.md is missing", async () => {
+    await fc.assert(
+      fc.asyncProperty(fc.nat(), async (id) => {
+        const topic = "topic " + id;
+        const missing = path.join(cwd, "missing " + id);
+        errors.length = 0;
+        const before = callScript.mock.calls.length;
+        expect(await runScript({ topic, cwd, fromResearch: missing })).toBe(1);
+        expect(errors).toEqual([
+          expect.stringContaining(missing),
+          expect.stringContaining('video research "' + topic + '"'),
+        ]);
+        expect(callScript).toHaveBeenCalledTimes(before);
+      }),
+      { numRuns: 35 },
+    );
   });
 
   it("reports an agent failure", async () => {

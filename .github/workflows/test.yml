@@ -128,7 +128,6 @@ jobs:
         run: >-
           pnpm exec vitest run
           --coverage.enabled=false
-          --dir packages
           --exclude 'packages/cli/**'
 
   # Slow lane: every cli test. cli has 43 test files; each one

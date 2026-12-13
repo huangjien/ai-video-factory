@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildCastBlock, IMAGE_PROMPT_BUDGET } from "./index.js";
+import { attachedCastReferences, buildCastBlock, IMAGE_PROMPT_BUDGET } from "./index.js";
 import type { SceneIdentity } from "@video/draft";
 
 const identity = (id: string, name: string): SceneIdentity => ({
@@ -63,5 +63,41 @@ describe("buildCastBlock", () => {
     const block = buildCastBlock([identity("roads_dodson", "多德森")], 10);
     expect(block).toContain("Reference image 1 is 多德森 (roads_dodson)");
     expect(block).not.toContain("face_shape:");
+  });
+});
+
+describe("attachedCastReferences", () => {
+  // 2026-12-12: sceneJob passed every cast reference to the chain and let
+  // generateWithChain's cap filter silently drop the only provider — every
+  // 2+-character scene failed with "no reference-capable image provider
+  // available" (39 of 64 scenes on the Madison Square film). The cap must
+  // be applied by the caller: attach the scene's first listed characters,
+  // let the rest ride on the anchors already in the brief.
+  it("caps at the provider's max reference count", () => {
+    expect(
+      attachedCastReferences([
+        { provider: { supportsReferences: true, maxReferenceImages: 1 } },
+      ]),
+    ).toBe(1);
+  });
+
+  it("counts only reference-capable providers", () => {
+    expect(
+      attachedCastReferences([
+        { provider: { supportsReferences: false } },
+      ]),
+    ).toBe(0);
+  });
+
+  it("a provider without a cap takes every reference", () => {
+    expect(
+      attachedCastReferences([
+        { provider: { supportsReferences: true } },
+      ]),
+    ).toBe(Number.POSITIVE_INFINITY);
+  });
+
+  it("an empty chain attaches nothing", () => {
+    expect(attachedCastReferences([])).toBe(0);
   });
 });

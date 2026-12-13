@@ -70,22 +70,36 @@ describe("config/llm.yaml — the single source of model ids", () => {
     expect(loadProviderConfig()).toEqual(roles);
   });
 
-  it("keeps image-01 as the sole default with or without references", () => {
+  it("image-01 serves by default; reference chains add H3-Image", () => {
     expect(defaultModel("image", "minimax")).toBe("image-01");
     for (const role of [
       "scene_image",
       "thumbnail",
       "character_sheet",
     ] as const) {
-      for (const reference of [false, true]) {
-        expect(providerChain(mediaRouting(role), undefined, reference)).toEqual(
-          ["minimax"],
-        );
-      }
+      // Plain scenes: image-01 first, Cloudflare H3-Image on failure
+      // (the fallback must stay reference-capable — never a
+      // reference-blind model).
+      expect(providerChain(mediaRouting(role), undefined, false)).toEqual(
+        ["minimax", "cloudflare-minimax-h3"],
+      );
     }
+    // 2026-12-12 rule: a scene with more than one cast reference needs a
+    // multi-reference model — image-01 caps at a single subject reference,
+    // H3-Image's edit endpoint takes 1–16.
+    expect(
+      providerChain(mediaRouting("scene_image"), undefined, true),
+    ).toEqual(["minimax", "minimax-h3", "cloudflare-minimax-h3"]);
+    // Thumbnail and character sheets keep their pre-existing chains.
+    expect(
+      providerChain(mediaRouting("thumbnail"), undefined, true),
+    ).toEqual(["minimax", "cloudflare-minimax-h3"]);
+    expect(
+      providerChain(mediaRouting("character_sheet"), undefined, true),
+    ).toEqual(["minimax", "cloudflare-minimax-h3"]);
   });
 
-  it.each(["minimax-h3", "cloudflare-minimax-h3", "openai", "gemini"])(
+  it.each(["openai", "gemini"])(
     "rejects disabled image fallback %s",
     (name) => {
       override(

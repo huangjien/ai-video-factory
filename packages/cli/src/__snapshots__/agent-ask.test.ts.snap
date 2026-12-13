@@ -115,6 +115,122 @@ exports[`emitQuestionsDoc > emits the full video-ask/1 envelope (snapshot) 1`] =
           "note": "graphite pencil drawing; loose contour, hatching, paper white",
           "value": "sketch",
         },
+        {
+          "note": "modular arrangements and mechanical subjects",
+          "value": "bauhaus",
+        },
+        {
+          "note": "rectilinear abstraction and spatial relationships",
+          "value": "de-stijl",
+        },
+        {
+          "note": "clean visual hierarchy and restrained editorial layouts",
+          "value": "swiss-style",
+        },
+        {
+          "note": "single objects and stripped-down compositions",
+          "value": "minimalism",
+        },
+        {
+          "note": "period interiors and warm design-led scenes",
+          "value": "mid-century-modern",
+        },
+        {
+          "note": "product close-ups and legible mechanisms",
+          "value": "functional-industrial",
+        },
+        {
+          "note": "botanical, romantic and decorative narratives",
+          "value": "art-nouveau",
+        },
+        {
+          "note": "geometric grandeur and period architecture",
+          "value": "art-deco",
+        },
+        {
+          "note": "everyday objects and media-culture motifs",
+          "value": "pop-art",
+        },
+        {
+          "note": "optical perception and geometric tension",
+          "value": "op-art",
+        },
+        {
+          "note": "playful products and energetic graphic scenes",
+          "value": "memphis",
+        },
+        {
+          "note": "altered perception and dreamlike energy",
+          "value": "psychedelic",
+        },
+        {
+          "note": "fleeting light, weather and outdoor activity",
+          "value": "impressionism",
+        },
+        {
+          "note": "psychological tension and heightened emotion",
+          "value": "expressionism",
+        },
+        {
+          "note": "multiple viewpoints and fragmented geometry",
+          "value": "cubism",
+        },
+        {
+          "note": "machinery and visible movement",
+          "value": "futurism",
+        },
+        {
+          "note": "satire and absurd collage",
+          "value": "dada",
+        },
+        {
+          "note": "dream logic and impossible visual metaphors",
+          "value": "surrealism",
+        },
+        {
+          "note": "print-like city life, landscapes and decisive silhouettes",
+          "value": "ukiyo-e",
+        },
+        {
+          "note": "seasonal nature motifs and ornamental compositions",
+          "value": "rinpa",
+        },
+        {
+          "note": "court scenes and densely observed miniature painting",
+          "value": "mughal-miniature",
+        },
+        {
+          "note": "architectural ornament and repeating geometric systems",
+          "value": "islamic-geometric",
+        },
+        {
+          "note": "psychological sets and uneasy spatial distortion",
+          "value": "german-expressionist-film",
+        },
+        {
+          "note": "urban suspense and shadow-led photography",
+          "value": "film-noir",
+        },
+        {
+          "note": "everyday labor and grounded location drama",
+          "value": "italian-neorealism",
+        },
+        {
+          "note": "spontaneous street portraits and unstaged moments",
+          "value": "french-new-wave",
+        },
+        {
+          "note": "African and diasporic speculative worlds grounded in the brief",
+          "value": "afrofuturism",
+        },
+        {
+          "note": "technological inequality and dense future cities",
+          "value": "cyberpunk",
+        },
+        {
+          "note": "ecological futures and community infrastructure",
+          "value": "solarpunk",
+        },
       ],
       "default": "flat-vector",
       "flag": "--image-style",

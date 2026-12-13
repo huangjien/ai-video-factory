@@ -51,7 +51,13 @@ const ROLE_NAMES = [
   "review",
 ] as const satisfies readonly Role[];
 
-const imageProvider = z.enum(["minimax", "mock", "none"]);
+const imageProvider = z.enum([
+  "minimax",
+  "minimax-h3",
+  "cloudflare-minimax-h3",
+  "mock",
+  "none",
+]);
 const clipProvider = z.enum(["minimax-h3", "cloudflare-h3-lite"]);
 const shortsProvider = z.enum([
   "mock",

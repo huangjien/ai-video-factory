@@ -111,9 +111,7 @@ export interface DraftOptions {
   style?: string;
   /** v0.6: image-style preset for generated scene visuals — written into the
    *  article.md frontmatter (`image_style:`) so `video make` picks it
-   *  up. flat-vector (default), photoreal, watercolor, ink-wash, clay-3d,
-   *  manga, genki-anime, medieval, editorial, whiteboard, isometric,
-   *  paper-cut, gongbi, terminal, ghibli, woodcut, sketch. Also a
+   *  up. See image-styles.yaml for the presets. Also a
    *  video-ask/1 knob (v0.7): passing it explicitly marks the
    *  image_style question as specified for the agent-ask gate
    *  (docs/v0.7-agent-ask-protocol-plan.md §5–§6). */
@@ -1421,7 +1419,7 @@ export function registerDraft(program: Command): void {
     )
     .option(
       "--image-style <style>",
-      "scene-image style preset — flat-vector | photoreal | watercolor | ink-wash | clay-3d | manga | genki-anime | medieval | editorial | whiteboard | isometric | paper-cut | gongbi | ghibli | woodcut | sketch (default: flat-vector); see video prompts show image-styles.yaml for use cases",
+      "scene-image style preset (default: flat-vector). List presets with video prompts show image-styles.yaml",
     )
     .option(
       "--image-provider <provider>",

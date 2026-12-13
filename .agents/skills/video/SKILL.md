@@ -20,8 +20,10 @@ metadata:
 - 只有用户或操作员明确要求制作 footage 时才调用 `video make-footage`。
 - 首帧即真相：图生视频 take 从关键帧继承一切——画面里不该出现的人/物必须先从关键帧里去掉，只改生成提示词拦不住参考帧；修 take 前先目检首帧，首帧有错就先重出关键帧、再重出 take（2026-12-05《毛大福》scene-14b：清朝官服只改提示词重出一次无效，重出首帧后才修掉）。
 - 定妆时同步选定有台词角色的中英文音色，并记录选声依据。
+- 新项目未指定图片风格时，按[图片风格选用](references/rendering-and-visuals.md#图片风格选用)比较不同预设，多试近期少用且适合题材的风格。
 - 用 `video status` 和 run 日志核对进度。在生产日志里补记 CLI 未捕获的操作、用量、耗时和可核实的费用。
 - 首选 MiniMax。手工出图时，先实际尝试主服务。备用服务必须支持场景所需的参考图，以保留角色身份。使用 OpenAI 需要明确选择。
+- 场景角色多于 1 个时用 H3-Image（2026-12-12 用户规则）：image-01 只收 1 张 subject reference，装不下多角色；`routing.scene_image.reference_fallback` 已把多 reference 场景路由到 `minimax-h3`（edit 端点 1–16 张 reference，每人挂定妆图）。单角色场景仍走 image-01，多张 reference 不再砍成 1 张。
 - For end-to-end creation, follow [the project lifecycle](workflows/project-lifecycle.md). Load it when operating commands or handling draft/review/revise.
 - If a user asks about visuals, image generation, captions, or rendering behavior, load [rendering and visuals](references/rendering-and-visuals.md).
 - For provider selection, package boundaries, or runtime pitfalls, load [CLI and runtime reference](references/cli-and-runtime.md).
@@ -32,7 +34,7 @@ metadata:
 - Ask before a paid generation only when an important choice is genuinely unspecified and the ask protocol is available; otherwise honor explicit flags and project frontmatter.
 - 视频发布时，中文和英文横屏完整版都上传 YouTube，默认设为私有，由用户在 Studio 改为公开。中文完整版投 B 站时也照常上传 YouTube，无需再确认（2026-11-30 用户明确要求）。
 - 新生成的中文成片进入发布阶段时，同步通过微信视频号内部 API 发布，默认所有人可见，不显示位置。欧·亨利中文作品发布后加入「欧亨利短篇」。按[视频号发布规则](workflows/project-lifecycle.md#微信视频号发布规则)核对回执和合集。
-- B 站默认只投稿中文成片。英文版按需手动投稿，先用 `video bilibili projects/<id>/l10n/en-US` 准备文案，再到 B 站创作中心上传。
+- B 站默认只投稿中文成片，且**自动投稿已实现**：`python3 scripts/bilibili-upload.py <项目名> [--dry-run]`（biliup 非官方接口；项目名不带 projects/ 前缀；Cookie 在 ~/.config/secrets/biliup-cookies.json，约 30 天过期，过期后 `--login` 重扫；分区表内置，人文历史=228）。英文版按需手动投稿，先用 `video bilibili projects/<id>/l10n/en-US` 准备文案，再到 B 站创作中心上传。
 - 中文视频投稿 bilibili 时，同步出一份 zhihu 手动上传包（知乎无公开 API）：复用 `bilibili/package.yaml` 的标题/简介/标签/封面与 `output/final-mixed.mp4`，投稿完成后提醒人工传 zhihu.com 创作中心；英文视频不做这一步（用户未要求）。⚠️ 脚本自动化已于 2026-11-15 尝试并搁置：Playwright 能过登录/选文件/拿到 oauth token 与上传权限（rights is_pass=true），但知乎上传器始终静默不发上传请求 — 真实 Chrome、隐藏 webdriver、headed 均无效，无报错可修（取证在 projects/<id>/bilibili/zhihu-debug/）。`scripts/zhihu-upload.py` 保留作参考但不可用。
 - Shorts 是发布的缺省一环，**不要问，直接出**（2026-11-26 用户明确要求：shorts 是缺省应该出的，以后不要问）。每次发布都出 zh + en 两条竖版 Short 并上传 YouTube（私有，人工改公开）：`video vertical <project>` → `video shorts <vertical project> --upload`。`--upload` 需要 YouTube 凭据；无凭据时 clip 仍留在磁盘上，返回非零。
 

@@ -390,6 +390,12 @@ export async function expandScenePrompt(
   // must not keep serving briefs that were written by the previous wording.
   cacheKey.update("|");
   cacheKey.update(IMAGE_PROMPT_REVISION);
+  // The reserved characters change how much of the brief can be cached.
+  const reserve = opts.trailingBlockReserve ?? 0;
+  if (reserve !== 0) {
+    cacheKey.update("|reserve:");
+    cacheKey.update(String(reserve));
+  }
   const key = cacheKey.digest("hex").slice(0, 16);
 
   const cachePath = path.join(
@@ -438,6 +444,14 @@ export async function expandScenePrompt(
       setting: opts.setting,
       identities,
       ...(opts.identities !== undefined ? { format: opts.format } : {}),
+      // 2026-12-12: the rebuild below used to drop these two. The dropped
+      // reserve let the brief fill the whole 1500-char ceiling, so the
+      // caller's cast block pushed every cast scene past the MiniMax cap
+      // and the image call was rejected before it left the machine. The
+      // dropped referenceNote kept the borrowed picture out of the brief
+      // the model actually saw, while the cache key still hashed it.
+      trailingBlockReserve: opts.trailingBlockReserve,
+      referenceNote: opts.referenceNote,
     },
     opts.fallbackProvider,
   );

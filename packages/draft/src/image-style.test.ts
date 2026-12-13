@@ -11,6 +11,7 @@ import {
 } from "./image-style.js";
 import { expandScenePrompt } from "./image-prompt.js";
 import type { ChatRequest, ChatResponse, Provider } from "@video/llm";
+import { loadImageStylePresets } from "@video/prompts";
 
 class FakeExpander implements Provider {
   readonly name = "fake-expander";
@@ -52,6 +53,12 @@ describe("resolveImageStyle", () => {
 });
 
 describe("style presets", () => {
+  it("exposes every prompt preset as a selectable image style", () => {
+    expect([...IMAGE_STYLES].sort()).toEqual(
+      Object.keys(loadImageStylePresets()).sort(),
+    );
+  });
+
   it("every style has a distinct non-empty system block and suffix", () => {
     const blocks = IMAGE_STYLES.map((s) => styleSystemBlock(s));
     const suffixes = IMAGE_STYLES.map((s) => stylePromptSuffix(s));
@@ -109,10 +116,10 @@ describe("expandScenePrompt style injection", () => {
       style: "flat-vector",
     });
     const other = await expandScenePrompt(scene, provider, dir, 2, {
-      style: "whiteboard",
+      style: "art-deco",
     });
     expect(other.cacheHit).toBe(false);
-    expect(other.prompt.endsWith(stylePromptSuffix("whiteboard"))).toBe(true);
+    expect(other.prompt.endsWith(stylePromptSuffix("art-deco"))).toBe(true);
     const again = await expandScenePrompt(scene, provider, dir, 2, {
       style: "flat-vector",
     });

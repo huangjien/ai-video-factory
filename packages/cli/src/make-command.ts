@@ -269,7 +269,7 @@ export function registerMake(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "scene-image provider: minimax (image-01), mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
+      "scene-image provider: minimax (image-01), minimax-h3, cloudflare-minimax-h3, mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
     )
     .option(
       "--image-sources <mode>",

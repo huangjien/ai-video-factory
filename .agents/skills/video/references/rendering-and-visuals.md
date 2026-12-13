@@ -29,6 +29,14 @@ The Remotion registry also supports `Paragraph`, `CodeBlock`, `Image`,
 `video make` regenerates the article-derived storyboard, so edit
 `article.md` to change the shot.
 
+### 图片风格选用
+
+新项目未指定 `image_style` 时，先用 `video prompts show image-styles.yaml` 浏览预设。根据题材、时代和情绪，选两到三个画面语言差异明显的候选，其中至少一个近期少用。比如都市悬疑可比较 `film-noir` 与 `german-expressionist-film`，生态未来题材可比较 `solarpunk` 与 `mid-century-modern`。
+
+有试图环节时，用同一代表性镜头比较候选，保持主体、构图、参考图和模型相同。对照人物辨识度、氛围和字幕区，再把选中的风格写进 `article.md` 的 `image_style`。正片沿用选定风格，让不同项目之间有变化，同一部片内保持连贯。
+
+新增风格参考[《42 种艺术风格图鉴》](https://vault-studio-psi.vercel.app/md/wiki/sources/42-art-styles)。文人画可从现有 `ink-wash` 入手，工笔用 `gongbi`。苏联蒙太奇主要靠镜头之间的剪辑关系表达。第 33–42 项适用于写作和叙事。
+
 ### How a `visual:` line becomes an image prompt
 
 `Title` and `ImageBackground` use scene images. When the pipeline needs
@@ -207,10 +215,24 @@ that page rather than trusting this table if you change the provider:
 | Fact | Consequence here |
 |---|---|
 | `prompt_optimizer: boolean`, default `false` | Sent **explicitly** as `false`. The brief's palette lock and reserved overlay zone are the whole point; a server-side rewrite discards them. Opt in with `new MiniMaxImageProvider({ promptOptimizer: true })` to A/B the two modes on one scene. |
-| `prompt` max **1500 characters** | Longest real prompt is brief (700) + longest suffix (333) = 1033, so this is headroom. `MiniMaxImageProvider` throws locally rather than spending a request on a 400. |
+| `prompt` max **1500 characters** | The assembled prompt is brief (reserve-trimmed) + style suffix + cast block; `expandScenePrompt` reserves room for the cast block via `trailingBlockReserve`, and `MiniMaxImageProvider` throws locally rather than spending a request on a 400. |
 | 8 aspect ratios only: `1:1 16:9 4:3 3:2 2:3 3:4 9:16 21:9` | `aspect_ratio` wins over raw `width`/`height`, so the provider maps to the nearest supported ratio. 1920×1080 → `16:9`. Pinned by test, not memory. |
-| **No `subject_reference` field** | MiniMax's text-to-image endpoint takes no reference image, despite the parameter appearing in MiniMax's own skills scripts. There is no conditioning path for scene backgrounds — cross-scene consistency is textual (locked palettes), not reference-based. |
+| **One `subject_reference`** (added after the 2026-10-17 read; f7fb8eb) | image-01 takes exactly **one** character reference and rejects the request locally when a scene carries more — see the routing rule below. |
 | **No `aigc_watermark` field** | A provider watermark cannot be suppressed via the API. The prompt-level `no watermark` rule is the only lever. |
+
+### Scene-image provider routing by reference count (2026-12-12 rule)
+
+Scene images route by how many cast references they carry:
+
+| Scene | Provider | Why |
+|---|---|---|
+| no cast, 1 cast reference | `minimax` image-01 | one subject_reference slot is enough |
+| **2+ cast references** | `minimax-h3` H3-Image (edit endpoint) | image-01 caps at 1; H3 takes **1–16** reference images, so every character keeps their approved likeness — do not slice references to fit |
+| image-01/H3 failure | `cloudflare-minimax-h3` | same model billed via Cloudflare; also the generic availability fallback |
+
+The mechanism is declarative: `routing.scene_image.reference_fallback` (llm.yaml) lists H3-Image behind image-01, and `generateWithChain` filters providers by `referenceCount <= maxReferenceImages` — a 3-reference scene silently drops image-01 and lands on H3-Image. `attachedCastReferences(chain)` returns the cap the caller slices to; with H3-Image in the chain the cap is unbounded, so nothing is sliced. The cast block names every attached reference image; characters beyond the cap keep their anchors in the brief only.
+
+Two failure modes this replaces (both hit one film on 2026-12-12): `expandScenePrompt` dropping `trailingBlockReserve` (brief + cast block crossed the 1500-char cap; every cast scene rejected locally), and the reference cap filtering out the only provider ("no reference-capable image provider available" on every multi-character scene).
 
 **Iterating on a bad image.** Change one instruction at a time, then
 `video make <project> --dry-run` to see which scene images that change would

@@ -65,7 +65,13 @@ describe("resolveImageProvider", () => {
   });
 
   it("honors an explicit provider, including under --fake", () => {
-    for (const explicit of ["minimax", "mock", "none"] as const) {
+    for (const explicit of [
+      "minimax",
+      "minimax-h3",
+      "cloudflare-minimax-h3",
+      "mock",
+      "none",
+    ] as const) {
       expect(resolveImageProvider(undefined, explicit)).toBe(explicit);
       expect(resolveImageProvider(true, explicit)).toBe(explicit);
     }
@@ -80,12 +86,24 @@ describe("resolveImageProvider", () => {
     expect(resolveImageProvider(false, undefined, "mock")).toBe("mock");
   });
 
-  it.each(["minimax-h3", "cloudflare-minimax-h3", "openai", "gemini"])(
+  it.each(["openai", "gemini"])(
     "ignores disabled project provider %s",
     (name) => {
       expect(resolveImageProvider(false, undefined, name)).toBe("minimax");
     },
   );
+
+  it("honors a project-declared H3-Image provider", () => {
+    // 2026-12-12: minimax-h3 / cloudflare-minimax-h3 are first-class scene
+    // providers again (multi-reference rule), so a frontmatter stamp is
+    // honored, not ignored.
+    expect(resolveImageProvider(false, undefined, "minimax-h3")).toBe(
+      "minimax-h3",
+    );
+    expect(
+      resolveImageProvider(false, undefined, "cloudflare-minimax-h3"),
+    ).toBe("cloudflare-minimax-h3");
+  });
 
   it("precedence: flag > --fake > frontmatter > default", () => {
     // A hand-typed frontmatter typo must not brick the pipeline.

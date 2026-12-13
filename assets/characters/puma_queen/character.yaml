@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: puma_queen
+name: 王后（何塞法之母）
+identity:
+  era_region: 1900 年代前后的德克萨斯南部努埃塞斯河草原（欧·亨利原著年代）
+  role: 牛王本·奥唐奈的妻子，拉雷多来的墨西哥姑娘；何塞法之母。性情温和，能压住丈夫的嗓门；发财后仍在门廊上编灯心草席。全片无台词
+anchors:
+  face_shape:
+    value: 温和沉静的墨西哥中年妇人面孔，眉眼低顺，肤色偏暖
+    basis: sourced
+    source: 原文 "a mild, fine-dressed Mexican woman"；改编稿 scene_4
+      visual「深发的墨西哥女人……抬眼看向站在门边的本」
+  hair:
+    value: 乌黑光滑的深色头发，向后拢起盘低髻，额前无碎发
+    basis: sourced
+    source: 原文 "smooth, black hair"；改编稿 scene_5 visual「王后低着乌黑光滑的头发」
+  silhouette:
+    value: 身形适中，坐姿端正，双手常摊在膝上活计里
+    basis: inferred
+    note: 编席坐姿为 scene_5 visual 场景推定
+  costume:
+    value: 素色棉布长裙、米色棉袖，家常装束；只容一枚小银耳环
+    basis: sourced
+    source: 改编稿 scene_4 visual「米色棉袖」
+  props:
+    value: 手里编到一半的灯心草席；廊上后来多出的软垫椅与客厅圆桌
+    basis: sourced
+    source: 改编稿 scene_5 visual「编一张灯心草席……木车刚卸下软垫椅」
+variants: []
+references:
+  - style: woodcut
+    version: v1
+    status: approved
+    file: refs/woodcut/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-13T05:55:30.575Z

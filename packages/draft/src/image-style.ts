@@ -13,29 +13,7 @@
  *   2. `promptSuffix` — appended verbatim to the final prompt, so the
  *      image model sees the style contract even when the LLM drifts.
  *
- * Supported styles:
- *   flat-vector  — default. Clean geometry → composes with the vector
- *                  REGISTRY components; highest cross-scene consistency.
- *   photoreal   — recognizable people, products, and real-world settings.
- *   watercolor  — painterly landscapes; keep central people foregrounded.
- *   ink-wash    — poetic atmosphere; central figures remain readable.
- *   clay-3d     — playful stop-motion scenes with defined faces and forms.
- *   manga       — dramatic ink and screentone, without comic-page furniture.
- *   genki-anime — upbeat, character-led 2D scenes.
- *   medieval    — historically grounded illuminated-miniature scenes.
- *   editorial    — narrative/metaphor mode for history & abstract topics.
- *   whiteboard   — teaching mode. Marker line-art on white; NOT the
- *                  DoodleScene canvas renderer.
- *   isometric   — fixed-camera axonometric scenes for systems and processes.
- *   paper-cut   — layered tactile collage for narrative scenes.
- *   gongbi      — restrained fine ink linework with low-saturation
- *                  layered washes; historical dress, one full-frame scene.
- *   terminal    — dark CRT console with phosphor-green and cyan glow.
- *   ghibli      — hand-painted cel animation: painted backgrounds,
- *                  inked characters, warm diffused light.
- *   woodcut     — carved relief print: bold key lines, flat color areas,
- *                  shading from hatching.
- *   sketch      — graphite drawing: loose contour, hatching, paper white.
+ * Preset contracts live in packages/prompts/prompts/image-styles.yaml.
  *
  * Cross-scene consistency comes from these shared contracts — reusing
  * the same palette and camera vocabulary across scenes — not from any
@@ -61,6 +39,35 @@ export const IMAGE_STYLES = [
   "ghibli",
   "woodcut",
   "sketch",
+  "bauhaus",
+  "de-stijl",
+  "swiss-style",
+  "minimalism",
+  "mid-century-modern",
+  "functional-industrial",
+  "art-nouveau",
+  "art-deco",
+  "pop-art",
+  "op-art",
+  "memphis",
+  "psychedelic",
+  "impressionism",
+  "expressionism",
+  "cubism",
+  "futurism",
+  "dada",
+  "surrealism",
+  "ukiyo-e",
+  "rinpa",
+  "mughal-miniature",
+  "islamic-geometric",
+  "german-expressionist-film",
+  "film-noir",
+  "italian-neorealism",
+  "french-new-wave",
+  "afrofuturism",
+  "cyberpunk",
+  "solarpunk",
 ] as const;
 
 export type ImageStyle = (typeof IMAGE_STYLES)[number];

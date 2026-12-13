@@ -294,6 +294,20 @@ describe("segmentsFor", () => {
     expect(segs.map((s) => s.text)).toEqual(["He said,", "Take it."]);
     expect(segs.every((s) => !/["“”]/.test(s.text))).toBe(true);
   });
+
+  // 2026-12-12: Edge TTS returns NO audio for a curly apostrophe (’)
+  // — it accepts a straight one. Dialogue kept close to the original
+  // O. Henry prose is full of them (God’s, can’t, ’em), and one such
+  // segment failed the whole dub pass.
+  it("normalizes curly apostrophes to straight ones for Edge", () => {
+    const segs = segmentsFor(
+      'It’s the work of a master — bold and fine and true.',
+      {},
+    );
+    expect(segs).toHaveLength(1);
+    expect(segs[0]!.text).toContain("It's the work");
+    expect(segs.every((s) => !/’/.test(s.text))).toBe(true);
+  });
 });
 
 describe("analyzeVoiceCast", () => {

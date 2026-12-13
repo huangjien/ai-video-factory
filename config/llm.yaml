@@ -33,13 +33,33 @@ draft:
 routing:
   scene_image:
     default: minimax
-    fallback: {}
+    fallback:
+      minimax: [cloudflare-minimax-h3]
+      minimax-h3: [cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax-h3]
+    # 2026-12-12 规则：场景角色多于 1 个时用 H3-Image。image-01 只收 1 张
+    # subject reference；多角色场景需要每人都挂上定妆图，而 H3-Image 的
+    # edit 端点接受 1–16 张 reference。generateWithChain 按张数过滤：
+    # 1 张时 image-01 自己就够，>1 张时落到这条链。
+    reference_fallback:
+      minimax: [minimax-h3, cloudflare-minimax-h3]
+      minimax-h3: [cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax-h3]
   thumbnail:
     default: minimax
-    fallback: {}
+    fallback:
+      minimax: [cloudflare-minimax-h3]
+      minimax-h3: [cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax-h3]
+    reference_fallback:
+      minimax-h3: [cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax-h3]
   character_sheet:
     default: minimax
-    fallback: {}
+    fallback:
+      minimax: [cloudflare-minimax-h3]
+      minimax-h3: [cloudflare-minimax-h3]
+      cloudflare-minimax-h3: [minimax-h3]
   clips:
     default: minimax-h3
     fallback: {}
@@ -80,6 +100,10 @@ models:
     minimax: MiniMax-M3
   image:
     minimax: image-01
+    minimax-h3: MiniMax-H3-Image
+    # Cloudflare 托管的 H3-Image——同一个模型，走 CLOUDFLARE_ACCOUNT_ID /
+    # CLOUDFLARE_API_TOKEN 计费，支持 reference（1–16 张）。
+    cloudflare-minimax-h3: minimax/h3-image
   video:
     # H3-Lite is the only model the account balance may pay for — its
     # provider reads MINIMAX_VIDEO_API_KEY, not MINIMAX_API_KEY.

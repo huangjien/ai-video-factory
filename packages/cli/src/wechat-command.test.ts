@@ -14,9 +14,12 @@ import { parse as parseYaml } from "yaml";
 
 // probeVideoMetaOrNull shells out to ffprobe — mock it (keeping every other
 // @video/media export intact: @video/draft re-exports constants from there).
-const { probeMock, execFileMock, qaState } = vi.hoisted(() => ({
+const { probeMock, execFileMock, execState, qaState } = vi.hoisted(() => ({
   probeMock: vi.fn(),
   execFileMock: vi.fn(),
+  execState: {
+    failure: undefined as (Error & { stderr?: string }) | undefined,
+  },
   qaState: { findings: [] as { level: string; message: string }[] },
 }));
 
@@ -92,14 +95,15 @@ beforeEach(() => {
     hasAudio: true,
   });
   execFileMock.mockReset();
+  execState.failure = undefined;
   execFileMock.mockImplementation(
     (file: string, _args: string[], _opts: unknown, cb: unknown) => {
       const callback = cb as (
-        err: { stderr?: string } | null,
+        err: Error | null,
         out: { stdout: string | Buffer; stderr: string },
       ) => void;
-      if (execFileMock.execFailure !== undefined) {
-        callback(execFileMock.execFailure as { stderr?: string }, {
+      if (execState.failure !== undefined) {
+        callback(execState.failure, {
           stdout: "",
           stderr: "",
         });
@@ -409,9 +413,7 @@ describe("publishWechat", () => {
     writeYouTubeCover(proj);
     stubCookie(true);
     vi.stubEnv("WECHAT_PYTHON", "python3");
-    (
-      execFileMock as unknown as { execFailure: { stderr?: string } }
-    ).execFailure = Object.assign(new Error("exit 1"), {
+    execState.failure = Object.assign(new Error("exit 1"), {
       stderr: "内容列表核对失败",
     });
     await expect(publishWechat("demo", { cwd: root })).rejects.toThrow(
@@ -424,9 +426,7 @@ describe("publishWechat", () => {
     writeYouTubeCover(proj);
     stubCookie(true);
     vi.stubEnv("WECHAT_PYTHON", "python3");
-    (
-      execFileMock as unknown as { execFailure: { stderr?: string } }
-    ).execFailure = new Error("exit 1");
+    execState.failure = new Error("exit 1");
     await expect(publishWechat("demo", { cwd: root })).rejects.toThrow(
       /发布进程未完成/,
     );

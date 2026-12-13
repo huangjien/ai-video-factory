@@ -503,6 +503,35 @@ describe("prompt fits the provider ceiling", () => {
     );
     expect(prompt).toContain("isometric illustration");
   });
+
+  // 2026-12-12: expandScenePrompt dropped trailingBlockReserve when it
+  // rebuilt the context for expandSceneBrief, so every cast scene's brief
+  // was trimmed with reserve 0 — the caller then appended the cast block
+  // on top and the assembled prompt crossed MiniMax's hard 1500-char cap
+  // (58 of 61 scenes rejected locally on one film). The option must reach
+  // the trim through the wrapper, not just through the pure half.
+  it("forwards trailingBlockReserve so brief + suffix + cast block fits", async () => {
+    const provider = fakeProvider(() => "S".repeat(5000));
+    const reserve = 300;
+    const scene = { ...SCENE, visual: "cast scene with a reference image" };
+    const full = await expandScenePrompt(scene, provider, dir, 91, {
+      style: "editorial",
+    });
+    expect(full.prompt.length).toBe(1500);
+
+    const r = await expandScenePrompt(scene, provider, dir, 91, {
+      style: "editorial",
+      trailingBlockReserve: reserve,
+    });
+    expect(r.prompt.length).toBeLessThanOrEqual(1500 - reserve);
+
+    const cached = await expandScenePrompt(scene, provider, dir, 91, {
+      style: "editorial",
+      trailingBlockReserve: reserve,
+    });
+    expect(cached.cacheHit).toBe(true);
+    expect(cached.prompt).toBe(r.prompt);
+  });
 });
 
 // v0.10.4: the A/B verdict, pinned. Against the proposed alternative text,

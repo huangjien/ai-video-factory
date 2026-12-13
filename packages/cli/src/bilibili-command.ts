@@ -121,10 +121,10 @@ export async function runBilibili(opts: BilibiliOptions): Promise<number> {
         : undefined;
 
   console.log(brandBannerLine());
-  console.log(channelHeader(opts.project, "bilibili · packaging only"));
+  console.log(channelHeader(opts.project, "bilibili · packaging + upload"));
   console.log("");
   console.log(
-    `${MARK_RUN} bilibili package (no upload — Bilibili has no public API)`,
+    `${MARK_RUN} bilibili package (auto-upload via scripts/bilibili-upload.py — needs ~/.venvs/biliup + cookies)`,
   );
 
   const result = await callBilibili(
@@ -221,7 +221,7 @@ export async function runBilibili(opts: BilibiliOptions): Promise<number> {
   console.log("");
   console.log(`  → open bilibili/CHECKLIST.md for the manual upload steps`);
   console.log(
-    `  → Bilibili exposes no public upload API, so the final step is by hand.`,
+    `  → auto-upload: python3 scripts/bilibili-upload.py <项目名>（cookie 过期则 --login 重扫）`,
   );
   return 0;
 }
@@ -231,7 +231,7 @@ export function registerBilibili(program: Command): void {
     .command("bilibili")
     .argument("[project]", "project to package: topic, folder name, or path")
     .description(
-      "Bilibili submission metadata (packaging only — Bilibili has no public upload API)",
+      "Bilibili submission metadata + auto-upload via scripts/bilibili-upload.py (needs ~/.venvs/biliup + cookies; without them, packaging only)",
     )
     .option("--cwd <dir>", "base directory for the project")
     .option(

@@ -27,6 +27,7 @@ import {
 import {
   GeminiProvider,
   GLMProvider,
+  chatWithFallback,
   loadProviderConfig,
   MiniMaxProvider,
   OpenAIProvider,
@@ -74,6 +75,8 @@ import {
   type AudioAssetProvider,
 } from "@video/audio-assets";
 import {
+  CloudflareMinimaxH3ImageProvider,
+  MiniMaxH3ImageProvider,
   MiniMaxImageProvider,
   MockImageProvider,
   type ImageProvider,
@@ -652,6 +655,11 @@ export async function runMake(
       opts.fake === true || opts.imageProvider === "mock"
         ? null
         : new MiniMaxProvider();
+    // The cast ADVISOR must survive a dry primary: openai answers when the
+    // MiniMax plan is out (the cast binding itself lives in the character
+    // bible, not in the advisor's output).
+    const voiceCastFallback =
+      voiceCastModel === null ? undefined : new OpenAIProvider();
     let voiceCast: VoiceCastStageResult | undefined;
     await step("voice-cast", async () => {
       voiceCast = await runVoiceCast({
@@ -663,7 +671,10 @@ export async function runMake(
           provider: narration.provider?.name ?? "",
           voice: narration.voice ?? "",
         },
-        chat: voiceCastModel === null ? null : voiceCastChat(voiceCastModel),
+        chat:
+          voiceCastModel === null
+            ? null
+            : voiceCastChat(voiceCastModel, voiceCastFallback),
         synthesize: null,
       });
       return voiceCast.lines;
@@ -1082,7 +1093,13 @@ export async function syncStoryboardFromArticle(
   return sync.notes;
 }
 
-const IMAGE_PROVIDER_VALUES = ["minimax", "mock", "none"] as const;
+const IMAGE_PROVIDER_VALUES = [
+  "minimax",
+  "minimax-h3",
+  "cloudflare-minimax-h3",
+  "mock",
+  "none",
+] as const;
 export type ImageProviderName = (typeof IMAGE_PROVIDER_VALUES)[number];
 
 /** Target length of ONE image-to-video clip, in seconds — the timeline a
@@ -1122,7 +1139,7 @@ export function resolveImageProvider(
   if (explicit !== undefined) {
     if (!isKnownImageProvider(explicit))
       throw new Error(
-        `Disabled image provider: ${explicit}. Use minimax, mock or none.`,
+        `Disabled image provider: ${explicit}. Use minimax, minimax-h3, cloudflare-minimax-h3, mock or none.`,
       );
     return explicit;
   }
@@ -1174,11 +1191,19 @@ export function createImageChain(
       if (name === "none") return [];
       if (name === "mock")
         return [{ name, provider: new MockImageProvider(mockSize) }];
-      if (name !== "minimax")
-        throw new Error(
-          `Disabled image provider: ${name}. Only minimax image-01 is enabled.`,
-        );
-      return [{ name, provider: new MiniMaxImageProvider() }];
+      if (name === "minimax")
+        return [{ name, provider: new MiniMaxImageProvider() }];
+      // H3-Image: generation AND reference-image editing. The reference
+      // endpoint takes 1–16 data-URI images, so a scene with several
+      // characters keeps every likeness instead of collapsing to one —
+      // image-01 caps at a single subject reference (2026-12-12 rule:
+      // scenes with more than one cast reference route here through
+      // routing.scene_image.reference_fallback).
+      if (name === "minimax-h3")
+        return [{ name, provider: new MiniMaxH3ImageProvider() }];
+      if (name === "cloudflare-minimax-h3")
+        return [{ name, provider: new CloudflareMinimaxH3ImageProvider() }];
+      throw new Error(`Disabled image provider: ${name}.`);
     },
   );
 }
@@ -1231,6 +1256,33 @@ export async function generateWithChain(
  *  that ceiling minus a margin, and it bounds the CAST block only — the
  *  brief the expander wrote is the scene's own text. */
 export const IMAGE_PROMPT_BUDGET = 1450;
+
+/** How many cast reference images the reference-capable chain accepts.
+ *
+ *  The caller (sceneJob) must slice the scene's references to this cap —
+ *  generateWithChain filters providers by `referenceCount <=
+ *  maxReferenceImages`, so handing it three references against MiniMax's
+ *  cap of one silently removed the only provider and failed the scene
+ *  with "no reference-capable image provider available" (2026-12-12:
+ *  every 2+-character scene of one film failed this way). The scene's
+ *  FIRST listed characters are the attached ones; the rest keep their
+ *  likeness through the anchors already written into the brief.
+ *  0 ⇒ attach no references (text anchors only); Infinity ⇒ no cap. */
+export function attachedCastReferences(
+  chain: readonly {
+    provider: {
+      supportsReferences?: boolean;
+      maxReferenceImages?: number;
+    };
+  }[],
+): number {
+  let cap = 0;
+  for (const { provider } of chain) {
+    if (provider.supportsReferences !== true) continue;
+    cap = Math.max(cap, provider.maxReferenceImages ?? Number.POSITIVE_INFINITY);
+  }
+  return cap;
+}
 
 /**
  * The cast block: which reference image is which person.
@@ -1441,6 +1493,19 @@ export async function generateSceneVisuals(
     // key exactly like the visual line does. A different picture means a
     // different image.
     const cast = resolveSceneCast(projectRoot, article, i);
+    // Attach at most as many character references as the provider chain
+    // accepts (MiniMax image-01: one). The scene's first listed characters
+    // get their reference image; the rest ride on the anchors in the brief.
+    // Passing more than the cap let generateWithChain's filter silently
+    // drop the only provider and fail the whole scene.
+    const castCap = cast === null ? 0 : attachedCastReferences(referenceChain);
+    const attachedCast =
+      cast === null || castCap <= 0
+        ? null
+        : {
+            identities: cast.identities.slice(0, castCap),
+            references: cast.references.slice(0, castCap),
+          };
     const resolution = cast === null ? sourceResolutions.get(i + 1) : undefined;
     let sourceDigest = resolution?.digest ?? "";
     const cacheKeyFor = (digest: string): string =>
@@ -1564,12 +1629,13 @@ export async function generateSceneVisuals(
             // Reserve room for the cast block this caller appends after the
             // brief (buildCastBlock below). Without the reservation the
             // assembled prompt overflowed MiniMax's 1500 characters and the
-            // scene silently lost its cheapest provider.
-            ...(cast === null
+            // scene silently lost its cheapest provider. Only the attached
+            // subset gets a block — the block names reference images.
+            ...(attachedCast === null
               ? {}
               : {
                   trailingBlockReserve: buildCastBlock(
-                    cast.identities,
+                    attachedCast.identities,
                     IMAGE_PROMPT_BUDGET,
                   ).length,
                 }),
@@ -1597,18 +1663,20 @@ export async function generateSceneVisuals(
       }
     }
 
-    if (cast !== null) {
+    if (attachedCast !== null) {
       // MiniMax's image API caps the prompt at 1500 characters, and a
       // scene with three characters overflows it when the full anchors are
       // repeated here — the expander already wrote them into the brief
       // (and image-prompt.ts is explicit that anchors must not be
       // duplicated). So this block carries what only it can carry: WHICH
-      // reference image is which person. The anchor digest is a short
-      // redundancy net, added only while it fits the budget.
+      // reference image is which person — for the attached subset only;
+      // the unattached characters have no reference image to name. The
+      // anchor digest is a short redundancy net, added only while it fits
+      // the budget.
       promptForImage +=
         "\n" +
         buildCastBlock(
-          cast.identities,
+          attachedCast.identities,
           IMAGE_PROMPT_BUDGET - promptForImage.length,
         );
     }
@@ -1636,7 +1704,7 @@ export async function generateSceneVisuals(
     try {
       const referenceImages = isMock
         ? undefined
-        : (cast?.references ??
+        : (attachedCast?.references ??
           (borrowed !== null && resolution?.mode === "reference"
             ? [
                 {
@@ -2753,7 +2821,7 @@ export { MockAudioAssetProvider };
 
 /** The chat call the voice-cast stage makes, bound to make's own
  *  expansion provider. */
-function voiceCastChat(provider: Provider): VoiceCastChat {
+function voiceCastChat(provider: Provider, fallback?: Provider): VoiceCastChat {
   // No hidden reasoning: the answer is a small JSON object, and thinking
   // only adds minutes (the judge measured the same trade-off).
   //
@@ -2762,21 +2830,34 @@ function voiceCastChat(provider: Provider): VoiceCastChat {
   // parameter"), and the analysis catches every error — so one flaky
   // answer silently demoted the whole film to a single narrator, with
   // the characters' own voices never heard.
+  //
+  // 2026-12-12: a quota-exhausted primary (2056, 429) did exactly that —
+  // the analysis came back null and the film lost its cast voices without
+  // a word of warning. The fallback (OpenAI) takes the advisory call so
+  // the characters keep the timbre the character bible decided.
   return async (messages) =>
     stripReasoning(
       (
-        await withRetry(() =>
-          provider.chat({
+        await chatWithFallback(
+          provider,
+          fallback ?? null,
+          {
             messages,
-            temperature: 0,
+            // No explicit temperature: the advisor only attributes quoted
+            // lines, and gpt-6.2-sol (the quota fallback) rejects a custom
+            // temperature outright — a 400 here silently demoted the film
+            // to a single narrator (2026-12-12).
             thinking: "disabled",
             // A bounded request: the shared LLM timeout is 40 minutes
             // (a full draft needs it), which would turn one unanswered
             // request into a 40-minute stall in the middle of a render.
             timeoutMs: 120_000,
-          }),
+          },
+          // One quick primary retry — a plan-quota wall will not lift in
+          // seconds, so long backoff would only stall the render.
+          { sleeps: [2_000] },
         )
-      ).content,
+      ).response.content,
     );
 }
 

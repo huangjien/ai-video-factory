@@ -14,7 +14,9 @@ import path from "node:path";
 // Stub the package so the happy path runs without a network, an API key,
 // or an ffmpeg call.
 const callDouyin = vi.fn();
-const renderChecklist = vi.fn(() => "## 手动上传\n1. 打开创作者中心\n");
+const renderChecklist = vi.fn<typeof import("@video/douyin").renderChecklist>(
+  () => "## 手动上传\n1. 打开创作者中心\n",
+);
 const cutVertical = vi.fn(async (opts: { out: string }) => {
   writeFileSync(opts.out, "vertical video");
   return opts.out;
@@ -313,12 +315,9 @@ describe("runDouyin — video and cover overrides", () => {
     expect(code).toBe(0);
     expect(cutVertical).not.toHaveBeenCalled();
     // The checklist names the supplied files, resolved to absolute paths.
-    const checklistArgs = renderChecklist.mock.calls[0]?.[0] as {
-      videoPath: string;
-      coverPath: string;
-    };
-    expect(checklistArgs.videoPath).toBe(path.resolve(sideVideo));
-    expect(checklistArgs.coverPath).toBe(path.resolve(sideCover));
+    const checklistArgs = renderChecklist.mock.calls[0]?.[0];
+    expect(checklistArgs?.videoPath).toBe(path.resolve(sideVideo));
+    expect(checklistArgs?.coverPath).toBe(path.resolve(sideCover));
     expect(consoleOutput.join("\n")).toMatch(/side-master\.mp4/);
   });
 
@@ -333,10 +332,8 @@ describe("runDouyin — video and cover overrides", () => {
     });
     expect(code).toBe(0);
     expect(cutVertical).not.toHaveBeenCalled();
-    const checklistArgs = renderChecklist.mock.calls[0]?.[0] as {
-      videoPath: string;
-    };
-    expect(checklistArgs.videoPath).toBe(
+    const checklistArgs = renderChecklist.mock.calls[0]?.[0];
+    expect(checklistArgs?.videoPath).toBe(
       path.join(proj, "output", "final-mixed.mp4"),
     );
     expect(consoleOutput.join("\n")).toMatch(
@@ -365,10 +362,8 @@ describe("runDouyin — video and cover overrides", () => {
     callDouyin.mockResolvedValue(FAKE_RESULT);
     captureConsole();
     await runDouyin({ project: "demo", cwd: root });
-    const checklistArgs = renderChecklist.mock.calls[0]?.[0] as {
-      coverPath: string;
-    };
-    expect(checklistArgs.coverPath).toBe(
+    const checklistArgs = renderChecklist.mock.calls[0]?.[0];
+    expect(checklistArgs?.coverPath).toBe(
       path.join(proj, "youtube", "thumbnail-vertical.jpg"),
     );
   });

@@ -114,27 +114,9 @@ describe("image brief expander", () => {
 });
 
 describe("structured prompt files", () => {
-  it("image-styles.yaml has the seventeen styles with non-empty blocks", () => {
+  it("image-styles.yaml has non-empty style blocks and text-free suffixes", () => {
     const presets = loadImageStylePresets();
-    expect(Object.keys(presets).sort()).toEqual([
-      "clay-3d",
-      "editorial",
-      "flat-vector",
-      "genki-anime",
-      "ghibli",
-      "gongbi",
-      "ink-wash",
-      "isometric",
-      "manga",
-      "medieval",
-      "paper-cut",
-      "photoreal",
-      "sketch",
-      "terminal",
-      "watercolor",
-      "whiteboard",
-      "woodcut",
-    ]);
+    expect(presets).toHaveProperty("flat-vector");
     for (const preset of Object.values(presets)) {
       expect(preset.systemBlock.length).toBeGreaterThan(0);
       expect(preset.promptSuffix).toMatch(/no text|no letters|no labels/);

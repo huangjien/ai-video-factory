@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: puma_lion
+name: 美洲狮「缺耳魔王」（老比尔）
+identity:
+  era_region: 1900 年代前后的德克萨斯南部努埃塞斯河草原（欧·亨利原著年代）
+  role: 雄性美洲狮，约一百磅重。牧场传闻的「缺耳魔王」——咬死马丁先生的牧羊人冈萨雷斯（左耳缺口即他的砍刀所留），还在萨拉多牧场咬死过约五十头牛犊。在白马渡口扑向何塞法时被吉文斯先开枪打死，随后被吉文斯谎称为营地的宠物「老比尔」
+anchors:
+  face_shape:
+    value: 猫科猛兽面孔，一双琥珀色的眼睛，饿得发亮；毛皮为浅褐色（土黄与赭石色调；绝不上红色、不带虎纹、不带山猫耳簇毛），短毛与干草几乎一色
+    basis: sourced
+    source: 改编稿 scene_18 visual「琥珀色的眼睛，饿得发亮」「浅褐毛皮」
+  silhouette:
+    value: 一百磅的大型美洲狮，肩背绷紧，扑势前半身压低、后半身一摇一摇
+    basis: sourced
+    source: 原文 "a hundred-pound lion"；改编稿 scene_19 visual「后半身开始一摇一摇」
+  tail:
+    value: 长尾扑前绷得笔直，像指猎犬的尾巴
+    basis: sourced
+    source: 原文 "his tail stiff and straight, like that of a pointer"；改编稿 scene_19
+  ear:
+    value: 左耳上一块旧缺口（砍刀削的）——仅在揭晓之后（scene_62 起的回望镜）允许入画；此前所有镜头必须双耳完整，不得先露缺口
+    basis: sourced
+    source: 原文/改编稿 scene_63「左耳缺了一块……老冈萨雷斯拿砍刀削下来的」；scene_62
+      visual「左耳上有一块旧缺口……作为此刻才插入的短暂回望」
+  paws:
+    value: 宽大的兽爪，爪垫粗厚
+    basis: sourced
+    source: 改编稿 scene_46 visual「宽大的兽爪」
+variants: []
+references:
+  - style: woodcut
+    version: v1
+    status: approved
+    file: refs/woodcut/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-13T05:55:31.283Z

@@ -306,10 +306,16 @@ export function dubProviderFor(opts: {
 }
 
 /** Spoken text: no quote marks (curly or straight — a dangling one makes
- *  Edge TTS return no audio), single spaces. Apostrophes stay: they are
- *  letters, not quotation. */
+ *  Edge TTS return no audio), no curly apostrophes (Edge returns NO audio
+ *  for ’ but accepts the straight form — 2026-12-12, an O. Henry-verbatim
+ *  English dub failed on every “God’s”/“can’t”), single spaces. The
+ *  straight apostrophe stays: it is letters, not quotation. */
 function cleanSpeech(text: string): string {
-  return text.replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
+  return text
+    .replace(/[“”"]/g, "")
+    .replace(/’/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /** One narration → the segments the synthesizer voices one by one.

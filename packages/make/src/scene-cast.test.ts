@@ -120,7 +120,7 @@ it("routes one or multiple cast references without dropping any", async () => {
   expect(plain).not.toHaveBeenCalled();
 });
 
-it("does not fall back on quota failure, even with Cloudflare credentials", async () => {
+it("falls back to the same model on Cloudflare when the primary quota fails", async () => {
   vi.stubEnv("MINIMAX_API_KEY", "minimax");
   vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "account");
   vi.stubEnv("CLOUDFLARE_API_TOKEN", "token");
@@ -131,21 +131,21 @@ it("does not fall back on quota failure, even with Cloudflare credentials", asyn
   vi.stubGlobal("fetch", fetchMock);
   try {
     const chain = createImageChain(providerChain(mediaRouting("scene_image")));
+    // Both providers fail on the stubbed 429; the aggregate error names each.
     await expect(
       generateWithChain(chain, {
         prompt: "Park in May",
         width: 1920,
         height: 1080,
       }),
-    ).rejects.toThrow(/minimax:/);
-    expect(fetchMock).toHaveBeenCalled();
-    for (const [url, init] of fetchMock.mock.calls) {
-      expect(url).not.toContain("cloudflare.com");
-      expect(JSON.parse(String(init?.body)).model).toBe("image-01");
-    }
+    ).rejects.toThrow(/minimax.*cloudflare-minimax-h3/s);
+    // The fallback is the SAME model on Cloudflare (no house-style drift):
+    // exactly one image-01 call, then one h3-image call.
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls[0]).toContain("api.minimax.io");
+    expect(urls[1]).toContain("cloudflare.com");
     for (const name of [
-      "minimax-h3",
-      "cloudflare-minimax-h3",
       "gemini",
       "openai",
     ]) {

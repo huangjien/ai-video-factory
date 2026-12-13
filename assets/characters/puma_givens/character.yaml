@@ -1,0 +1,48 @@
+schema: character-profile/1
+id: puma_givens
+name: 里普利·吉文斯
+identity:
+  era_region: 1900 年代前后的德克萨斯南部努埃塞斯河草原（欧·亨利原著年代）
+  role: 埃斯皮诺萨牧场领班；在努埃塞斯河一带讨生活的骑手。见了公主便想「同王室结亲」；白马渡口把扑向何塞法的美洲狮打死后，谎称它是营地的宠物「老比尔」
+anchors:
+  face_shape:
+    value: 二十来岁骑手面孔，深棕色鬈发（不是金色），晒出浅浅的胡茬，笑起来带点不好意思
+    basis: sourced
+    source: 改编稿 scene_38「褐色鬈发」、scene_42「黄褐色的鬈发」
+  hair:
+    value: 深棕色卷发，帽下蓬乱，被帽子压出檐痕；斯泰森帽不离头（压在狮身下的两镜除外）
+    basis: sourced
+    source: 改编稿 scene_38/42 visual「鬈发」
+  silhouette:
+    value: 中等偏高的瘦长骑手，长腿，动作快而慌——冲起来衣摆都带风
+    basis: sourced
+    source: 改编稿 scene_20 visual「粗棉衫衣摆扬起来」
+  costume:
+    value: 旧粗棉衬衫，袖口磨白；粗布长裤；旧皮靴
+    basis: sourced
+    source: 改编稿 scene_47 visual「磨白的袖口」、scene_16「旧皮靴」
+  props:
+    value: 斯泰森毡帽（全片被压皱、歪戴，几乎正不了）；颈间红蓝小方巾；牛皮枪带；磨旧的套索
+    basis: sourced
+    source: 改编稿 scene_51 visual「斯泰森毡帽」、scene_10「磨旧的套索」、scene_16「牛皮枪带」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Unrestrained_Young_Man
+    provider: minimax
+    note: 洒脱随性的年轻男声，收不住的牛崽子劲儿——正对得上「跟狮子摔跤」还要编「老比尔」故事的嘴；沿用《命运之路》Tidball 的成对音色
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    note: 温暖随和的年轻男声，说谎话也听着诚恳；与旁白 GuyNeural、牛王 RogerNeural 三者错开
+variants: []
+references:
+  - style: woodcut
+    version: v1
+    status: superseded
+    file: refs/woodcut/v1.jpg
+  - style: woodcut
+    version: v2
+    status: approved
+    file: refs/woodcut/v2.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-13T05:55:31.057Z

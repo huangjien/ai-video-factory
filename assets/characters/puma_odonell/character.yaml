@@ -1,0 +1,46 @@
+schema: character-profile/1
+id: puma_odonell
+name: 本·奥唐奈（牛王）
+identity:
+  era_region: 1900 年代前后的德克萨斯南部努埃塞斯河草原（欧·亨利原著年代）
+  role: 埃斯皮诺萨牧场主人，五万英亩地和数不清的牛的「牛王」；何塞法的父亲。嗓门极大，一开嗓响尾蛇都回洞——从前「悄声本」的外号是反话
+anchors:
+  face_shape:
+    value: 年过五十的粗犷老牧场主面孔，晒成深褐色，眉骨突出，皱纹深，灰白络腮短须，不笑时带凶相
+    basis: sourced
+    source: 改编稿 scene_1「吓人的老头」；原著 "a frightful old man"
+    note: 五官细节为本片造型设定
+  silhouette:
+    value: 壮实高大，惯于一手叉腰站门廊正中，重心压在靴跟
+    basis: sourced
+    source: 改编稿 scene_1 visual「老牧场主一手叉腰站在门廊正中」
+  hair:
+    value: 灰白短发藏在帽子下，毡帽压得很低，帽檐盖到眉
+    basis: inferred
+    note: 原文未记发色；压帽为 scene_1 visual 所记
+  costume:
+    value: 洗旧的棉布衬衣，粗布长裤，厚底旧皮靴
+    basis: sourced
+    source: 改编稿 scene_1 visual「洗旧的棉布衬衣」
+  props:
+    value: 皱边毡帽；腰间皮枪套插六响枪；靴后马刺
+    basis: sourced
+    source: 原文 "with a six-shooter at his belt, and spurs on his boots"；改编稿 scene_1
+      visual「皱边毡帽、皮枪套、马刺」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Stubborn_Friend
+    provider: minimax
+    note: 桀骜固执的成年男声，硬、冲、说一不二——正对得上「一开嗓响尾蛇回洞」的牛王嗓门；与旁白（Male_Announcer）音色错开
+  en-US:
+    voice_id: en-US-RogerNeural
+    provider: edge
+    note: 低沉带砂的成熟男声；避开英文旁白的 GuyNeural，父子（Roger/Andrew 与何塞法对手戏）与旁白三者互不撞音
+variants: []
+references:
+  - style: woodcut
+    version: v1
+    status: approved
+    file: refs/woodcut/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-13T05:55:30.349Z

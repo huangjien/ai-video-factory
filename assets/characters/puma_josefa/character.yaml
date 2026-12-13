@@ -1,0 +1,61 @@
+schema: character-profile/1
+id: puma_josefa
+name: 何塞法·奥唐奈（公主）
+identity:
+  era_region: 1900 年代前后的德克萨斯南部努埃塞斯河草原（欧·亨利原著年代）
+  role: 牛王唯一在世的女儿，牧场公主。骑飞马能打中绳上晃的番茄罐头（六发五中），心里能算一千五百四十五头两岁牛的账，给白猫做好几件可笑的小衣裳；在白马渡口一枪打死「缺耳魔王」
+anchors:
+  face_shape:
+    value: 年轻英气的面孔，一对黑眼睛，健康的小麦色肤色（自然均匀，无色块、无涂鸦感），眉梢嘴角都藏得住笑
+    basis: sourced
+    source: 改编稿 scene_6「晒暖的脸和沉静的眼睛」、scene_19「黑眼睛里也带笑」、scene_47「橄榄色脸颊」
+  hair:
+    value: 深色（黑）长发编成两条粗辫，垂在胸前背后；骑马时辫梢压在领口
+    basis: sourced
+    source: 改编稿 scene_63/64 visual「深色发辫」、scene_6「深发的何塞法」
+  silhouette:
+    value: 挺拔利落的年轻身形，直背骑姿，动作干脆
+    basis: sourced
+    source: 改编稿 scene_7 visual「何塞法直背坐在跑动的小马背上」
+  costume:
+    value: 粗棉骑装（衬衫式骑装、长裤配皮靴）——骑马与出门的缺省装束
+    basis: sourced
+    source: 改编稿 scene_6 visual「粗棉骑装」、scene_57「骑装的棉袖」
+  props:
+    value: 三八口径步枪；侧鞍小马；她那只白猫
+    basis: sourced
+    source: 原文 ".38 calibre" 与 "her virgin-pony... sidesaddle"；改编稿 scene_16/22/58
+      visual「侧鞍」、scene_63「三八口径」、scene_8 白猫
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Crisp_Girl
+    provider: minimax
+    note: 清脆利落的年轻女声，亮而不软——神枪手的爽利与公主的娇俏各占一半；沿用《装饰门厅》Marian 的成对音色
+  en-US:
+    voice_id: en-US-JennyNeural
+    provider: edge
+    note: 明快清晰的年轻女声，与中文 Crisp_Girl 同气质；英文版旁白为 GuyNeural，不撞音
+variants:
+  - id: puma_josefa__skirt
+    label: 潭边长裙
+    period: 同主身份
+    anchors:
+      costume:
+        value: 浅色棉布长裙、朴素棉袖（白马渡口潭边场景）
+        basis: sourced
+        source: 改编稿 scene_31「棉布裙摆」、scene_40「浅色裙边」、scene_52「浅色裙边」
+  - id: puma_josefa__night
+    label: 深夜睡衣
+    period: 同主身份
+    anchors:
+      costume:
+        value: 浅色棉布睡衣、赤脚（深夜走廊）
+        basis: sourced
+        source: 改编稿 scene_62-64 visual「浅色棉布睡衣」
+references:
+  - style: woodcut
+    version: v1
+    status: approved
+    file: refs/woodcut/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-13T05:55:30.828Z

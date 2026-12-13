@@ -202,3 +202,209 @@ terminal:
     - Lighting: the screen IS the light source. No external sun, no fill, no shadow beyond soft glow against the surrounding void.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
   promptSuffix: terminal console illustration, dark CRT screen with phosphor-green and soft cyan glow, ASCII box borders and command-prompt motifs, subtle scan-line texture and faint vignette, ascii arrows and file-tree hints, locked palette of deep screen black phosphor green soft cyan dim grey and surrounding void, generous negative space, quiet lower third, no text, no readable letters, no words, no labels, no signs, no captions, no UI chrome
+
+# Image-friendly adaptations of the visual entries in the linked 42-style guide.
+# https://vault-studio-psi.vercel.app/md/wiki/sources/42-art-styles
+bauhaus:
+  systemBlock: |-
+    Style: BAUHAUS.
+    - Construct the scene from circles, triangles and straight bars on an asymmetric grid. Give each shape a clear structural purpose and let overlap suggest depth.
+    - Locked palette: paper cream #F2E9D7, charcoal #252323, vermilion #C94536, and cobalt #2D58A1. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Bauhaus, geometric primary forms and asymmetric grid, palette of paper cream, charcoal, vermilion, and cobalt, quiet lower third, no text, no letters, no logos
+de-stijl:
+  systemBlock: |-
+    Style: DE STIJL.
+    - Reduce the subject to vertical and horizontal black divisions and a few unequal rectangular color fields. Use off-center balance and generous white planes. Keep edges strictly orthogonal.
+    - Locked palette: white #F6F4ED, black #242423, red #CE3937, blue #234A98, and yellow #F0CC44. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: De Stijl, orthogonal black divisions and asymmetric primary-color planes, palette of white, black, red, blue, and yellow, quiet lower third, no text, no letters, no logos
+swiss-style:
+  systemBlock: |-
+    Style: SWISS INTERNATIONAL STYLE.
+    - Align clean photographic silhouettes and flat graphic fields on a modular grid. Use an asymmetric crop and generous negative space. Convey hierarchy through scale and alignment.
+    - Locked palette: paper white #F1F1E9, charcoal #262626, cool gray #8F969D, and signal red #D63238. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Swiss International Style, asymmetric modular grid and cropped monochrome photography, palette of paper white, charcoal, cool gray, and signal red, quiet lower third, no text, no letters, no logos
+minimalism:
+  systemBlock: |-
+    Style: MINIMALISM.
+    - Isolate one simple object or a few repeated modules in a generous field. Let scale, interval and precise edges carry the composition. Use subtle shadows to reveal volume.
+    - Locked palette: chalk #F3F0E7, warm gray #ACA9A2, charcoal #323534, and muted ochre #AE8654. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Minimalism, sparse geometry, repeated modules and generous negative space, palette of chalk, warm gray, charcoal, and muted ochre, quiet lower third, no text, no letters, no logos
+mid-century-modern:
+  systemBlock: |-
+    Style: MID-CENTURY MODERN.
+    - Use low horizontal silhouettes, tapered forms, warm wood and softly irregular shapes. Build a clear foreground, daylight plane and restrained background around the subject.
+    - Locked palette: walnut #6B4C3D, olive #777D4C, ochre #CD993F, and warm ivory #F2E6CF. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Mid-Century Modern, warm wood, low profiles and organic geometric shapes, palette of walnut, olive, ochre, and warm ivory, quiet lower third, no text, no letters, no logos
+functional-industrial:
+  systemBlock: |-
+    Style: FUNCTIONAL INDUSTRIAL DESIGN.
+    - Make the object's use legible through visible controls, precise seams and a clear hierarchy of modular parts. Use matte materials, a plain backdrop and one restrained functional accent.
+    - Locked palette: warm white #EDEDE6, graphite #303437, aluminum gray #9DA4A6, and amber #D68D37. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Functional Industrial Design, modular product forms, precise seams and matte surfaces, palette of warm white, graphite, aluminum gray, and amber, quiet lower third, no text, no letters, no logos
+art-nouveau:
+  systemBlock: |-
+    Style: ART NOUVEAU.
+    - Draw elegant, tapering contours and plant-like curves that follow the subject's gesture. Use shallow decorative depth and place botanical accents away from the face and subtitle area.
+    - Locked palette: parchment #EEE2C5, sage #73886A, muted mauve #9D6680, and dark umber #4D3D36. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Art Nouveau, flowing botanical contours and shallow ornamental planes, palette of parchment, sage, muted mauve, and dark umber, quiet lower third, no text, no letters, no logos
+art-deco:
+  systemBlock: |-
+    Style: ART DECO.
+    - Set a strong central axis with stepped silhouettes, sunburst accents and precisely fitted geometric planes. Use matte stone and restrained metallic details to clarify depth.
+    - Locked palette: midnight #26333C, brass #B49656, jade #447773, and ivory #E8DECA. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Art Deco, stepped geometry, axial composition and restrained metallic detail, palette of midnight, brass, jade, and ivory, quiet lower third, no text, no letters, no logos
+pop-art:
+  systemBlock: |-
+    Style: POP ART.
+    - Enlarge a familiar object or gesture into a simple graphic silhouette. Use bold key lines, flat color blocks and coarse halftone accents that survive resizing.
+    - Locked palette: navy black #222844, tomato #E84845, cyan #399BB4, and yellow #F0CB55. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Pop Art, bold outlines, bright color blocks and coarse halftones, palette of navy black, tomato, cyan, and yellow, quiet lower third, no text, no letters, no logos
+op-art:
+  systemBlock: |-
+    Style: OP ART.
+    - Use static alternating stripes or expanding modules with controlled spacing to create an optical illusion behind a stable focal shape. Keep the high-frequency pattern out of the lower third.
+    - Locked palette: ink black #212228, ivory #F0EFE5, and muted steel #66808C. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Op Art, static optical geometry and controlled stripe spacing, palette of ink black, ivory, and muted steel, quiet lower third, no text, no letters, no logos
+memphis:
+  systemBlock: |-
+    Style: MEMPHIS.
+    - Stack playful zigzags, squiggles and angled geometric solids with deliberately mismatched scales. Use small terrazzo patches and keep the main silhouette simple.
+    - Locked palette: lemon #E5C64E, lilac #9980BD, coral #E37877, and midnight #272840. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Memphis, playful zigzags, terrazzo accents and skewed geometric solids, palette of lemon, lilac, coral, and midnight, quiet lower third, no text, no letters, no logos
+psychedelic:
+  systemBlock: |-
+    Style: PSYCHEDELIC ART.
+    - Curve color bands around a clear subject. Use smoothly warped outlines and concentric shapes with a controlled focal center. Preserve the subject's silhouette against the densest patterns.
+    - Locked palette: plum #492A68, hot coral #E56A78, acid lime #C7D352, and aqua #4AA6A3. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Psychedelic Art, sinuous contour bands and concentric color fields, palette of plum, hot coral, acid lime, and aqua, quiet lower third, no text, no letters, no logos
+impressionism:
+  systemBlock: |-
+    Style: IMPRESSIONISM.
+    - Lay down small, distinct strokes of broken color where light meets surfaces. Tie the palette to a fleeting daylight condition and give the focal subject firmer edges.
+    - Locked palette: soft violet #8F86AD, straw #E1C774, blue green #649892, and warm white #F2E9CF. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Impressionism, broken-color brushwork and fleeting outdoor light, palette of soft violet, straw, blue green, and warm white, quiet lower third, no text, no letters, no logos
+expressionism:
+  systemBlock: |-
+    Style: EXPRESSIONISM.
+    - Distort proportions and use directional strokes to externalize the scene's emotional pressure. Concentrate the strongest color clash around a readable figure or gesture.
+    - Locked palette: charcoal #2C2B31, rust #B4493F, sickly yellow #CCB55A, and blue violet #57558D. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Expressionism, distorted proportions, angular brushwork and emotional color contrast, palette of charcoal, rust, sickly yellow, and blue violet, quiet lower third, no text, no letters, no logos
+cubism:
+  systemBlock: |-
+    Style: CUBISM.
+    - Build one continuous image from intersecting angular planes that show selected aspects of the subject from different viewpoints. Keep a few recognizable contours and anchor the planes around one focal cluster.
+    - Locked palette: ochre #B49461, olive gray #777D62, slate #536475, and bone #E6D9BB. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Cubism, intersecting facets and simultaneous viewpoints, palette of ochre, olive gray, slate, and bone, quiet lower third, no text, no letters, no logos
+futurism:
+  systemBlock: |-
+    Style: FUTURISM.
+    - Repeat portions of a moving outline along one directional axis. Use diagonals, interleaved facets and rhythmic intervals to suggest speed in a still image.
+    - Locked palette: steel #597185, soot #2C3138, orange #CC733E, and pale stone #E1D9CA. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Futurism, repeated movement contours, diagonals and interleaved facets, palette of steel, soot, orange, and pale stone, quiet lower third, no text, no letters, no logos
+dada:
+  systemBlock: |-
+    Style: DADA COLLAGE.
+    - Assemble unexpected cutouts from matte photographic scraps and torn colored paper. Use changes of scale and off-axis seams to create one legible absurd juxtaposition. Keep scraps blank where writing would appear.
+    - Locked palette: newsprint beige #E1D4B7, charcoal #383236, faded red #AE524D, and gray blue #798C94. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Dada Collage, torn photomontage, off-axis seams and abrupt scale shifts, palette of newsprint beige, charcoal, faded red, and gray blue, quiet lower third, no text, no letters, no logos
+surrealism:
+  systemBlock: |-
+    Style: SURREALISM.
+    - Put one impossible object relationship inside a coherent space with tangible materials, a consistent perspective and believable shadows. Use empty space to make the contradiction unmistakable.
+    - Locked palette: sand #DDB985, dusk blue #586A84, umber #5A3F3A, and pale turquoise #9DBDB2. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Surrealism, dreamlike juxtaposition rendered with convincing light and materials, palette of sand, dusk blue, umber, and pale turquoise, quiet lower third, no text, no letters, no logos
+ukiyo-e:
+  systemBlock: |-
+    Style: UKIYO-E.
+    - Use clean carved outlines and flat registered color fields. Crop the foreground boldly and make shallow spatial layers with contour, overlap and patterned garments. Represent the setting and dress specific to the scene.
+    - Locked palette: indigo #304D70, vermilion #BC5043, reed #92966E, and warm paper #EDE0C6. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Ukiyo-e, registered woodblock colors, clean outlines and bold cropping, palette of indigo, vermilion, reed, and warm paper, quiet lower third, no text, no letters, no logos
+rinpa:
+  systemBlock: |-
+    Style: RINPA.
+    - Arrange simplified plants, waves or birds in a rhythmic asymmetric grouping against broad areas of muted gold leaf. Pool color within selected shapes and let the gold ground provide breathing room.
+    - Locked palette: antique gold #B49A58, malachite #456D59, ink #302E30, and shell white #E8E2CD. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Rinpa, muted gold leaf, rhythmic nature motifs and pooled washes, palette of antique gold, malachite, ink, and shell white, quiet lower third, no text, no letters, no logos
+mughal-miniature:
+  systemBlock: |-
+    Style: MUGHAL MINIATURE.
+    - Build a compact scene in layered terraces with finely controlled outlines, opaque color and small floral ornaments. Keep recurring faces readable and use architecture and dress appropriate to the depicted court or setting.
+    - Locked palette: lapis #365982, madder #A85049, leaf green #5C7A58, and ivory #EEE0BA. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Mughal Miniature, fine opaque brushwork, layered terraces and restrained floral details, palette of lapis, madder, leaf green, and ivory, quiet lower third, no text, no letters, no logos
+islamic-geometric:
+  systemBlock: |-
+    Style: ISLAMIC GEOMETRIC ORNAMENT.
+    - Construct a consistent pattern from a compass grid of interlaced polygons and repeating stars. Keep joins coherent and give the central subject a quieter field. Use architectural materials appropriate to the setting.
+    - Locked palette: lapis #244D76, turquoise #468F87, terracotta #B06E4F, and chalk #F0E6CC. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Islamic Geometric Ornament, interlaced stars and polygons on a coherent compass grid, palette of lapis, turquoise, terracotta, and chalk, quiet lower third, no text, no letters, no logos
+german-expressionist-film:
+  systemBlock: |-
+    Style: GERMAN EXPRESSIONIST FILM.
+    - Stage the subject inside skewed architectural forms and exaggerated forced perspective. Make hard, angular shadows part of the set's geometry and show the person's pose in silhouette.
+    - Locked palette: near black #23232A, soot gray #484852, silver #93939B, and chalk #E7E4DE. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: German Expressionist Film, skewed sets, forced perspective and angular hard shadows, palette of near black, soot gray, silver, and chalk, quiet lower third, no text, no letters, no logos
+film-noir:
+  systemBlock: |-
+    Style: FILM NOIR.
+    - Frame a grounded urban moment under a single low-key practical light. Shape the scene with deep occlusion, narrow highlights and selective wet reflections; keep the main face or gesture readable.
+    - Locked palette: ink #222426, charcoal #44484C, silver #9A9DA0, and pale gray #DEDBD3. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Film Noir, low-key monochrome, urban occlusion and selective reflections, palette of ink, charcoal, silver, and pale gray, quiet lower third, no text, no letters, no logos
+italian-neorealism:
+  systemBlock: |-
+    Style: ITALIAN NEOREALISM.
+    - Observe an ordinary gesture in a lived-in location with worn materials, available light and understated eye-level framing. Let background activity support the subject.
+    - Locked palette: charcoal #30302E, warm gray #66635E, pewter #A6A39C, and off-white #E9E5DA. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Italian Neorealism, lived-in locations, available light and naturalistic framing, palette of charcoal, warm gray, pewter, and off-white, quiet lower third, no text, no letters, no logos
+french-new-wave:
+  systemBlock: |-
+    Style: FRENCH NEW WAVE.
+    - Capture a candid street moment with off-center framing and a close, mobile-camera feel. Use available light and fine film grain. Let the crop suggest action just beyond the frame.
+    - Locked palette: ink #282A2E, gray blue #727D86, cream #E5E0D3, and dusty red #A65349. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: French New Wave, candid handheld-style framing, street daylight and fine film grain, palette of ink, gray blue, cream, and dusty red, quiet lower third, no text, no letters, no logos
+afrofuturism:
+  systemBlock: |-
+    Style: AFROFUTURISM.
+    - Choose grounded cultural details for the specific people and place, then connect them to a clear speculative technology or built environment. Give the characters agency in the scene. Repeat a material motif across costumes or architecture with a clear contextual reason.
+    - Locked palette: midnight indigo #27274F, copper #B16E48, violet #8266A8, and cream #ECDDBD. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Afrofuturism, culturally grounded speculative design and coherent material motifs, palette of midnight indigo, copper, violet, and cream, quiet lower third, no text, no letters, no logos
+cyberpunk:
+  systemBlock: |-
+    Style: CYBERPUNK.
+    - Place advanced interfaces and infrastructure beside repaired everyday objects in a dense lived-in environment. Pick one light source or bright reflection to separate the subject from the street.
+    - Locked palette: blue black #1D2635, steel #62788D, cyan #4FABB5, and magenta #AC4B80. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Cyberpunk, weathered high technology, dense urban layers and restrained neon, palette of blue black, steel, cyan, and magenta, quiet lower third, no text, no letters, no logos
+solarpunk:
+  systemBlock: |-
+    Style: SOLARPUNK.
+    - Show usable low-carbon infrastructure integrated into a lived-in place. Include visible signs of maintenance or collective use, with vegetation and daylight arranged around the subject.
+    - Locked palette: leaf #648459, sunlit cream #EFE1B7, terracotta #BD7555, and sky blue #719EAF. Reuse this palette across scenes.
+    - Keep the lower third and outer edges quiet for overlays.
+  promptSuffix: Solarpunk, daylit civic spaces, integrated greenery and repairable technology, palette of leaf, sunlit cream, terracotta, and sky blue, quiet lower third, no text, no letters, no logos

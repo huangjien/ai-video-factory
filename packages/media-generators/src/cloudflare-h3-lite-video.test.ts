@@ -210,10 +210,10 @@ describe("CloudflareH3LiteVideoProvider", () => {
       ).mockResolvedValueOnce(new Response("expired", { status: 403 })),
     );
     const provider = new CloudflareH3LiteVideoProvider();
-    const err = await provider
-      .generate(REQUEST)
-      .catch((e: unknown) => e as Error);
-    expect(err).toBeInstanceOf(ImageGenerationError);
-    expect(err.message).toMatch(/Cloudflare H3-Lite video download 403/);
+    const generation = provider.generate(REQUEST);
+    await expect(generation).rejects.toBeInstanceOf(ImageGenerationError);
+    await expect(generation).rejects.toThrow(
+      /Cloudflare H3-Lite video download 403/,
+    );
   });
 });

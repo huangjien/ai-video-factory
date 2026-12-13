@@ -1007,7 +1007,8 @@ the article frontmatter. The command-line flag takes precedence.
 
 ### Voice cast — one narrator or one voice per character
 
-`video make` runs a voice-cast stage after TTS. A model reads the narration
+`video make` runs a voice-cast stage before the storyboard sync and
+before TTS. A model reads the narration
 and reports which quoted lines belong to a character (not to the narrator
 quoting an inscription), and a deterministic rule decides: two speaking roles
 with at least two quoted lines between them go multi-voice, anything else

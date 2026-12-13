@@ -9,7 +9,7 @@ Everything needed to get the AI Video Factory running on a machine.
 This document covers: requirements, installation, provider keys and secrets,
 verification, the optional local components, and the agent-harness adapters.
 
-Current version: **v0.12.0** (see `package.json`).
+Current version: **v1.0.0** (see `package.json`).
 
 ---
 

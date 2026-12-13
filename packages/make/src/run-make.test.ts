@@ -49,11 +49,14 @@ scenes:
 const AUDIO_CONFIG = "voice: zh-CN-YunjianNeural\nbgm: calm\n";
 
 const STEP_ORDER = [
+  // PR 07: the voice-cast stage (which may rewrite article.md) runs
+  // BEFORE the storyboard sync and BEFORE any synthesis — the build
+  // synthesizes the CONFIRMED text exactly once.
+  "voice-cast",
   "sync-storyboard",
   "generate-visuals",
   "text-overlay",
   "tts",
-  "voice-cast",
   "sync-durations",
   "captions",
   "audio-assets",
@@ -336,7 +339,7 @@ describe("runMake — --resume (2026-12-08)", () => {
   });
 
   it(
-    "skips the steps the journal proves are done and reports where it stopped",
+    "resume judges by current input — unchanged scenes synthesize 0 times",
     { timeout: 30_000 },
     async () => {
       const boom: MakeDeps = {
@@ -362,16 +365,47 @@ describe("runMake — --resume (2026-12-08)", () => {
         { projectRoot: dir, fake: true, resume: true },
         deps,
       );
-      // The run stopped at the render last time.
+      // The run stopped at the render last time — still diagnosed.
       expect(resumed.resume?.stoppedAt).toBe("make-render-preview");
-      // The steps that finished and left their files are not redone.
-      const tts = resumed.steps.find((s) => s.name === "tts");
-      expect(tts?.status).toBe("skip");
-      // The failed step runs again.
+      // TTS reruns its per-scene cache: unchanged scenes synthesize 0 times.
+      expect(resumed.tts?.synthesized).toEqual([]);
+      expect(resumed.tts?.cached).toEqual(["scene_1", "scene_2"]);
+      // The failed step runs again (its own input judgment decides reuse).
       expect(
         resumed.steps.find((s) => s.name === "render-preview")?.status,
       ).toBe("ran");
-      expect(calls).toEqual(["render", "mix"]);
+    },
+  );
+
+  it(
+    "resume re-synthesizes exactly the scene whose narration changed",
+    { timeout: 30_000 },
+    async () => {
+      const boom: MakeDeps = {
+        renderPreview: async () => {
+          throw new Error("remotion exploded");
+        },
+        mix: async () => [],
+      };
+      await runMake({ projectRoot: dir, fake: true }, boom);
+
+      // Old artifacts still on disk; one scene's narration changed.
+      await writeFile(
+        path.join(dir, "article.md"),
+        ARTICLE.replace("第二场的话。", "第二场的旁白改过了。"),
+        "utf8",
+      );
+
+      const deps: MakeDeps = {
+        renderPreview: async () => ["output/preview.mp4"],
+        mix: async () => ["output/final-mixed.mp4"],
+      };
+      const resumed = await runMake(
+        { projectRoot: dir, fake: true, resume: true },
+        deps,
+      );
+      expect(resumed.tts?.synthesized).toEqual(["scene_2"]);
+      expect(resumed.tts?.cached).toEqual(["scene_1"]);
     },
   );
 });

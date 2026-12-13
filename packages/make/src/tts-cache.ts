@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import type { ParsedArticle } from "@video/draft";
 import { defaultModel, mediaRouting } from "@video/llm";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
 import { defaultVoiceForProvider, edgeSystemVoice } from "@video/tts";
 
 /**
@@ -82,6 +84,9 @@ export function ttsCacheProviderName(
   if (frontmatterTtsProvider === "cloudflare-minimax")
     return "cloudflare-minimax-tts";
   if (frontmatterTtsProvider === "minimax") return "minimax-tts";
+  // Fake runs key their sidecars under "fake" — the table must use the
+  // same name or it reports re-synthesis for scenes the run cached.
+  if (frontmatterTtsProvider === "fake") return "fake";
   return "edge";
 }
 
@@ -259,4 +264,101 @@ export function ttsCacheKey(input: TtsCacheKeyInput): string {
       )
       .digest("hex")
   );
+}
+
+/** Per-scene TTS cache verdict — the ONE judgment both the dry-run
+ *  impact table and the synthesis run consume (PR 04). */
+export type TtsCacheVerdict =
+  | "cached" // trusted identity: key matches, byte size matches
+  | "synthesize" // no WAV on disk
+  | "resynth" // WAV exists but its identity is stale (key or size mismatch)
+  | "undetermined"; // key matches but the sidecar carries no byte count (pre-PR 03)
+
+export interface TtsSceneJudgment {
+  sceneId: string;
+  verdict: TtsCacheVerdict;
+  /** Where the WAV lives — the execution path needs it for pending work. */
+  wavPath: string;
+  /** The cache key the judgment used. */
+  cacheKey: string;
+}
+
+export interface TtsCacheJudgeInput {
+  scene: TtsScene;
+  /** Resolved voice (frontmatter wins, else the provider's language default). */
+  voice: string;
+  /** Cache-provider name — mirrors the providers' `name` fields. */
+  providerName: string;
+  language: string;
+  pauseSec?: number | undefined;
+  voiceboxSpeed?: number | undefined;
+  voiceboxSentencePauseSec?: number | undefined;
+  /** Directory holding `<scene.id>.wav` (+ `.json` sidecar). */
+  audioDir: string;
+}
+
+/**
+ * Judge one scene's TTS cache from current inputs. The key derivation,
+ * the sidecar comparison, and the byte-size trust check live HERE and
+ * nowhere else — the impact table and the synthesis run cannot disagree
+ * about identity again (they did: the table trusted the key alone while
+ * the execution also required the recorded byte size).
+ *
+ * Synchronous on purpose: the dry-run impact table is sync.
+ */
+export function judgeTtsSceneCache(
+  input: TtsCacheJudgeInput,
+): TtsSceneJudgment {
+  const wavPath = path.join(input.audioDir, `${input.scene.id}.wav`);
+  const cacheKey = ttsCacheKey(
+    ttsCacheInputsFor(input.scene, {
+      voice: input.voice,
+      pauseSec: input.pauseSec,
+      providerName: input.providerName,
+      language: input.language,
+      voiceboxSpeed: input.voiceboxSpeed,
+      voiceboxSentencePauseSec: input.voiceboxSentencePauseSec,
+      model: ttsCacheModelFor(input.providerName),
+    }),
+  );
+  if (!existsSync(wavPath)) {
+    return {
+      sceneId: input.scene.id,
+      verdict: "synthesize",
+      wavPath,
+      cacheKey,
+    };
+  }
+  let meta: { cacheKey?: string; bytes?: number } | null = null;
+  try {
+    meta = JSON.parse(readFileSync(`${wavPath}.json`, "utf8")) as {
+      cacheKey?: string;
+      bytes?: number;
+    };
+  } catch {
+    meta = null;
+  }
+  if (meta === null || meta.cacheKey !== cacheKey) {
+    return { sceneId: input.scene.id, verdict: "resynth", wavPath, cacheKey };
+  }
+  if (typeof meta.bytes !== "number") {
+    return {
+      sceneId: input.scene.id,
+      verdict: "undetermined",
+      wavPath,
+      cacheKey,
+    };
+  }
+  let sizeMatches = false;
+  try {
+    sizeMatches = statSync(wavPath).size === meta.bytes;
+  } catch {
+    sizeMatches = false;
+  }
+  return {
+    sceneId: input.scene.id,
+    verdict: sizeMatches ? "cached" : "resynth",
+    wavPath,
+    cacheKey,
+  };
 }

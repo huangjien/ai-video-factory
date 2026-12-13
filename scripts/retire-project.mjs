@@ -30,7 +30,7 @@ import {
   isMediaSidecar,
   projectMediaType,
   validSegment,
-} from "../../website/services/data-api/policy.mjs";
+} from "./project-sync-policy.mjs";
 
 /**
  * @param {string} options.slug The project slug under projects/.

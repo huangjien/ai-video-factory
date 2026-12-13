@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { Buffer } from "node:buffer";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
   readSceneCacheMeta,
@@ -10,6 +11,7 @@ import {
   sceneCacheUsable,
   sceneClipPath,
   sceneImageDigest,
+  sceneRenderTerms,
   writeSceneCacheMeta,
 } from "./scene-cache.js";
 
@@ -230,5 +232,40 @@ describe("sceneClipPath — a clip is found in either directory", () => {
   it("returns null when the scene carries no clip", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "vf-clippath-none-"));
     expect(sceneClipPath(dir, "scene-03", 2)).toBeNull();
+  });
+});
+
+// PR 06 regression: compiled plans embed scene images as data: URIs, and
+// the builder must hash the DECODED bytes — not treat the URI as a
+// project-relative path (which made the renderer write sidecars without
+// an imageHash while the dry-run table hashed the real file, so the
+// table forever predicted re-render for scenes the renderer cached).
+describe("sceneRenderTerms — data: URI image sources", () => {
+  it("hashes a data: URI to the same digest as its file", () => {
+    const jpg = Buffer.from("jpeg-bytes-for-the-data-uri-test");
+    const uri = `data:image/jpeg;base64,${jpg.toString("base64")}`;
+    const terms = sceneRenderTerms({
+      projectRoot: "/tmp/whatever",
+      storyboardText: "scenes: []",
+      sceneIndex: 0,
+      sceneId: "scene-01",
+      imageSrc: uri,
+      overlaySrc: null,
+    });
+    const expected = `sha256:${createHash("sha256").update(jpg).digest("hex").slice(0, 16)}`;
+    expect(terms.imageHash).toBe(expected);
+  });
+
+  it("resolves a relative file path against the project root", () => {
+    const terms = sceneRenderTerms({
+      projectRoot: "/tmp/proj",
+      storyboardText: "scenes: []",
+      sceneIndex: 0,
+      sceneId: "scene-01",
+      imageSrc: "assets/images/scene_1.jpg",
+      overlaySrc: null,
+    });
+    // The file does not exist here: the term is skipped (null), never guessed.
+    expect(terms.imageHash).toBeUndefined(); // omitted terms stay skipped, never guessed
   });
 });

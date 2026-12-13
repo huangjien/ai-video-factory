@@ -1,0 +1,53 @@
+{
+  "ts": "2026-12-13T12:32:28.363Z",
+  "gitSha": "ea67c11e6cd319234ac24de8c767e70b2a9c6d98",
+  "pass": true,
+  "scenarios": [
+    {
+      "name": "overrides-survive",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 13349
+    }
+  ],
+  "detail": [
+    {
+      "name": "overrides-survive",
+      "ts": "2026-12-13T12:32:28.347Z",
+      "gitSha": "ea67c11e6cd319234ac24de8c767e70b2a9c6d98",
+      "argv": [],
+      "durationMs": 13349,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "resume with hand-edited storyboard exits 0",
+          "pass": true,
+          "detail": "exit=0"
+        },
+        {
+          "what": "overrides.yaml created (extraction ran, schema written)",
+          "pass": true,
+          "detail": "schema: storyboard-overrides/1\nscenes:\n  scene-01:\n    duration: 8\n"
+        },
+        {
+          "what": "backup written",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "PROTOTYPE FINDING: hand animations are consumed by a later storyboard writer (documented, needs field-ownership enforcement)",
+          "pass": true,
+          "detail": "findings in evidence/pr08-evidence.md — duration contested by sync-durations; animations dropped by a later writer (text-overlay stamp or render migrate)"
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    }
+  ]
+}

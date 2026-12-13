@@ -33,7 +33,7 @@ video youtube <slug>                               # publishing metadata
 ```bash
 video draft "<topic>"     # article.md + audio-config.yaml (+ derived storyboard)
 video approve storyboard --cwd projects/<slug>     # after reading article.md
-video make "<topic>"      # tts → assets → render → mix (idempotent)
+video make "<topic>"      # voice-cast → storyboard → tts → render → mix (idempotent)
 ```
 
 ## Scene-level loop (§39 — the point of the whole system)

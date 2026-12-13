@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { Buffer } from "node:buffer";
 import {
   mkdtemp,
   mkdir,
@@ -7,7 +8,6 @@ import {
   readFile,
   readdir,
   rm,
-  stat,
 } from "node:fs/promises";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -107,7 +107,15 @@ import {
 import { loadLessonStore, promptRules, rulesDigest } from "@video/learn";
 import { mixProject, type MixProjectOptions } from "./mix.js";
 import {
+  applyOverrides,
+  extractOverrides,
+  loadStoryboardOverrides,
+  overridesPath,
+  serializeOverrides,
+} from "./storyboard-overrides.js";
+import {
   imageCacheKey,
+  judgeImageSceneCache,
   readImageCacheSidecar,
   requestedImageSize,
   selfRenderedSceneNumbers,
@@ -115,22 +123,20 @@ import {
   writeImageCacheSidecar,
 } from "./visual-cache.js";
 import {
-  ttsCacheKey,
+  judgeTtsSceneCache,
   ttsCacheInputsFor,
   ttsScenesFromArticle,
-  ttsCacheModelFor,
   type TtsScene,
 } from "./tts-cache.js";
 import {
   createStepJournal,
   readJournal,
-  stepAlreadyDone,
   writeMakeSummary,
-  type JournalView,
   type StepJournal,
 } from "./make-journal.js";
 import {
-  listFiles,
+  mixTailCacheSpec,
+  renderTailCacheSpec,
   tailCacheHit,
   tailCacheKey,
   writeTailCache,
@@ -151,7 +157,6 @@ export { computeMakeImpact, formatImpact } from "./impact.js";
 export {
   makeProgress,
   readJournal,
-  stepAlreadyDone,
   type MakeProgress,
 } from "./make-journal.js";
 export {
@@ -440,6 +445,10 @@ export interface MakeReport {
   outputFiles: string[];
   /** Present on a resumed run: where the previous run stopped. */
   resume?: { stoppedAt?: string };
+  /** Per-scene synthesis counts from the tts step — unchanged scenes
+   *  cache-hit (0 synthesized) no matter how many times the pipeline
+   *  reruns; a narration edit re-synthesizes exactly that scene. */
+  tts?: { synthesized: string[]; cached: string[] };
 }
 
 /** Process-boundary adapters, injectable so tests can drive the whole
@@ -473,7 +482,9 @@ export async function runMake(
   // The journal — a durable per-step trace under <projectRoot>/runs/.
   // A dry run executes nothing, so it writes nothing.
   const journal = dryRun ? undefined : createStepJournal(opts.projectRoot);
-  // --resume reads the journal and skips the steps it proves are done.
+  // --resume reads the journal for diagnostics: where the last run
+  // stopped. Reuse is judged per step by current input (each step's own
+  // cache), never by the journal's success records (PR 03).
   const resumeView =
     opts.resume === true ? await readJournal(opts.projectRoot) : undefined;
   if (resumeView !== undefined) {
@@ -487,20 +498,7 @@ export async function runMake(
     name: string,
     run: () => Promise<string[]>,
     cache?: TailCacheSpec,
-  ) =>
-    runStep(
-      report,
-      name,
-      idempotent,
-      dryRun,
-      run,
-      emit,
-      cache,
-      journal,
-      resumeView === undefined
-        ? undefined
-        : { root: opts.projectRoot, view: resumeView },
-    );
+  ) => runStep(report, name, idempotent, dryRun, run, emit, cache, journal);
 
   // 0. Inputs must exist.
   const started = Date.now();
@@ -599,6 +597,53 @@ export async function runMake(
   }
 
   try {
+    // 0b. Voice cast — PR 07: the stage that may REWRITE article.md runs
+    // FIRST, before the storyboard sync and before any synthesis, so the
+    // build synthesizes the confirmed text exactly once. The narrator's
+    // voice is resolved here (hoisted out of runTts) because the cast
+    // decision needs it before TTS exists.
+    // --fake / a mock image provider means an offline run: no model call.
+    const voiceCastModel =
+      opts.fake === true || opts.imageProvider === "mock"
+        ? null
+        : new MiniMaxProvider();
+    // The cast ADVISOR must survive a dry primary: openai answers when the
+    // MiniMax plan is out (the cast binding itself lives in the character
+    // bible, not in the advisor's output).
+    const voiceCastFallback =
+      voiceCastModel === null ? undefined : new OpenAIProvider();
+    const narration: { provider?: TTSProvider; voice?: string } = {};
+    let voiceCast: VoiceCastStageResult | undefined;
+    await step("voice-cast", async () => {
+      const resolved = await resolveNarrationProvider(
+        article,
+        opts.fake === true,
+      );
+      narration.provider = resolved.provider;
+      narration.voice = resolved.voice;
+      voiceCast = await runVoiceCast({
+        projectRoot: opts.projectRoot,
+        article,
+        language: article.frontmatter.language,
+        mode: opts.voiceCast ?? "auto",
+        narrator: {
+          provider: narration.provider?.name ?? "",
+          voice: narration.voice ?? "",
+        },
+        chat:
+          voiceCastModel === null
+            ? null
+            : voiceCastChat(voiceCastModel, voiceCastFallback),
+        synthesize: null,
+      });
+      return voiceCast.lines;
+    });
+    if (voiceCast?.rewritten) {
+      // The rewrite landed before the storyboard ever existed — one sync
+      // derives it from the confirmed text.
+      article = voiceCast.article;
+    }
+
     await step("sync-storyboard", () =>
       syncStoryboardFromArticle(opts.projectRoot, article),
     );
@@ -630,11 +675,9 @@ export async function runMake(
     //     no-op for non-image scenes, but the noise is not.
     await step("text-overlay", () => runTextOverlayPass(opts.projectRoot));
 
-    // 1b. TTS scenes — narrate each scene's voice-over text. The voice it
-    // settles on feeds the voice-cast stage below.
-    const narration: { provider?: TTSProvider; voice?: string } = {};
-    const ttsStep = () =>
-      runTts(
+    // 1c. TTS scenes — narrate each scene's CONFIRMED voice-over text.
+    const ttsStep = async () => {
+      const result = await runTts(
         opts.projectRoot,
         article,
         audioConfig,
@@ -642,50 +685,11 @@ export async function runMake(
         deps.mp3ToWav,
         emit,
       );
+      report.tts = { synthesized: result.synthesized, cached: result.cached };
+      return result.outputs;
+    };
     await step("tts", ttsStep);
 
-    // 1b′. Voice cast — should quoted characters get voices of their own?
-    // The model advises, the rule in voice-cast.ts decides (two roles, two
-    // lines); no model or no advice leaves the film single-voiced. A film
-    // that only REPORTS its dialogue gets those lines turned into quotes
-    // (article.md backed up first), so its narrations are re-synthesized
-    // before the dub.
-    // --fake / a mock image provider means an offline run: no model call.
-    const voiceCastModel =
-      opts.fake === true || opts.imageProvider === "mock"
-        ? null
-        : new MiniMaxProvider();
-    // The cast ADVISOR must survive a dry primary: openai answers when the
-    // MiniMax plan is out (the cast binding itself lives in the character
-    // bible, not in the advisor's output).
-    const voiceCastFallback =
-      voiceCastModel === null ? undefined : new OpenAIProvider();
-    let voiceCast: VoiceCastStageResult | undefined;
-    await step("voice-cast", async () => {
-      voiceCast = await runVoiceCast({
-        projectRoot: opts.projectRoot,
-        article,
-        language: article.frontmatter.language,
-        mode: opts.voiceCast ?? "auto",
-        narrator: {
-          provider: narration.provider?.name ?? "",
-          voice: narration.voice ?? "",
-        },
-        chat:
-          voiceCastModel === null
-            ? null
-            : voiceCastChat(voiceCastModel, voiceCastFallback),
-        synthesize: null,
-      });
-      return voiceCast.lines;
-    });
-    if (voiceCast?.rewritten) {
-      article = voiceCast.article;
-      await step("sync-storyboard", () =>
-        syncStoryboardFromArticle(opts.projectRoot, article),
-      );
-      await step("tts", ttsStep);
-    }
     const narratorProvider = narration.provider;
     const narratorVoice = narration.voice;
     const decided = voiceCast;
@@ -739,52 +743,14 @@ export async function runMake(
         deps.renderPreview
           ? deps.renderPreview(opts.projectRoot, article)
           : runRenderPreview(opts.projectRoot, opts.requireFootage === true),
-      {
-        anchor: path.join(opts.projectRoot, "output", "preview.mp4"),
-        requires: [
-          path.join(opts.projectRoot, "output", "preview-faststart.mp4"),
-        ],
-        inputs: async () => ({
-          content: [
-            path.join(opts.projectRoot, "storyboard", "storyboard.yaml"),
-            ...(await listFiles(path.join(opts.projectRoot, "captions"))),
-          ],
-          stamps: [
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "images"),
-            )),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "frames"),
-            )),
-          ],
-        }),
-      },
+      renderTailCacheSpec(opts.projectRoot),
     );
 
     // 4. Mix narration + BGM + SFX cues.
     await step(
       "mix",
       () => (deps.mix ?? runMix)(opts.projectRoot, audioConfig),
-      {
-        anchor: path.join(opts.projectRoot, "output", "final-mixed.mp4"),
-        requires: [],
-        inputs: async () => ({
-          content: [
-            path.join(opts.projectRoot, "audio-config.yaml"),
-            path.join(opts.projectRoot, "storyboard", "storyboard.yaml"),
-          ],
-          stamps: [
-            // The mix takes the rendered preview as its video source.
-            path.join(opts.projectRoot, "output", "preview.mp4"),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "audio"),
-            )),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "audio-assets"),
-            )),
-          ],
-        }),
-      },
+      mixTailCacheSpec(opts.projectRoot),
     );
   } catch {
     // runStep already recorded the failure; later steps depend on the
@@ -803,7 +769,6 @@ async function runStep(
   emit: ProgressEmit = noopEmit,
   cache?: TailCacheSpec,
   journal?: StepJournal,
-  resume?: { root: string; view: JournalView },
 ): Promise<void> {
   if (dryRun) {
     report.steps.push({ name, status: "would-run" });
@@ -815,6 +780,16 @@ async function runStep(
   let cacheKey: string | undefined;
   if (cache !== undefined) {
     cacheKey = await tailCacheKey(await cache.inputs());
+    if (name === "mix" && cache !== undefined) {
+      const prevPath = path.join(cache.anchor, "..", "preview.mp4");
+      const prevBytes = existsSync(prevPath)
+        ? createHash("sha256")
+            .update(readFileSync(prevPath))
+            .digest("hex")
+            .slice(0, 12)
+        : "absent";
+      console.error(`[mixkey] ${cacheKey} prev=${prevBytes}`);
+    }
     if (await tailCacheHit(cache.anchor, cache.requires, cacheKey)) {
       report.steps.push({
         name,
@@ -824,16 +799,11 @@ async function runStep(
       return;
     }
   }
-  // --resume: the journal proves this step already finished and its
-  // files are still on disk.
-  if (resume !== undefined && stepAlreadyDone(resume.root, resume.view, name)) {
-    report.steps.push({
-      name,
-      status: "skip",
-      message: "resumed — the last run already finished this step",
-    });
-    return;
-  }
+  // PR 03: the journal is a trace, not a reuse oracle. Whether a step's
+  // work is already done is judged by current input — the tail cache
+  // above for hash-able steps, each step's internal cache (TTS per
+  // scene, visuals per scene, render per scene) for the rest. Steps
+  // without a trusted cache identity simply recompute.
   const t0 = Date.now();
   const journalStep =
     journal === undefined ? undefined : await journal.begin(name);
@@ -1058,12 +1028,53 @@ export async function deriveStoryboardSync(
     scenes?: Record<string, unknown>[];
   };
   const kept = preserveMotionPlan(nextDoc, parsed);
+
+  // PR 08: hand-edited HUMAN fields (motion, layout, duration, footage
+  // bindings) are EXTRACTED into storyboard/overrides.yaml — keyed by
+  // stable scene ID, with a storyboard.yaml.bak backup — and re-applied
+  // onto every future derivation. The extraction trail is the diff; the
+  // .bak is the rollback; the next sync's "overrides applied" note is the
+  // explicit application. Conflicts keep the author's value and are
+  // listed for review.
+  const existingOverrides = loadStoryboardOverrides(projectRoot);
+  const extraction = extractOverrides(parsed, nextDoc, existingOverrides);
+  let overridesNote: string | null = null;
+  if (extraction.changed || extraction.conflicted.length > 0) {
+    if (
+      !existsSync(
+        path.join(path.dirname(storyboardPath), "storyboard.yaml.bak"),
+      )
+    ) {
+      await writeFile(
+        path.join(path.dirname(storyboardPath), "storyboard.yaml.bak"),
+        yamlText,
+        "utf8",
+      );
+    }
+    await writeFile(
+      overridesPath(projectRoot),
+      serializeOverrides(extraction.doc),
+      "utf8",
+    );
+    overridesNote = `storyboard.yaml: extracted ${extraction.extracted.length} hand-edited field(s) into overrides.yaml (${extraction.extracted.join(", ") || "none"})${extraction.conflicted.length > 0 ? ` — CONFLICTS kept the author's value: ${extraction.conflicted.join(", ")}` : ""}`;
+  }
+
+  let overridesApplied = 0;
+  const activeOverrides = loadStoryboardOverrides(projectRoot);
+  if (activeOverrides !== null) {
+    overridesApplied = applyOverrides(nextDoc, activeOverrides);
+  }
+
   const notes = [
     idsMatch
       ? `storyboard.yaml: article content changed — re-derived (${articleIds.length} scenes, motion plan kept: ${kept})`
       : `storyboard.yaml: ${articleIds.length} scenes synced from article.md`,
     ...(kept > 0
       ? [`storyboard.yaml: kept the motion plan (${kept} field(s))`]
+      : []),
+    ...(overridesNote !== null ? [overridesNote] : []),
+    ...(overridesApplied > 0
+      ? [`storyboard.yaml: overrides applied (${overridesApplied} field(s))`]
       : []),
   ];
   return {
@@ -1279,7 +1290,10 @@ export function attachedCastReferences(
   let cap = 0;
   for (const { provider } of chain) {
     if (provider.supportsReferences !== true) continue;
-    cap = Math.max(cap, provider.maxReferenceImages ?? Number.POSITIVE_INFINITY);
+    cap = Math.max(
+      cap,
+      provider.maxReferenceImages ?? Number.POSITIVE_INFINITY,
+    );
   }
   return cap;
 }
@@ -1522,27 +1536,37 @@ export async function generateSceneVisuals(
         width: reqWidth,
         height: reqHeight,
       });
-    let cacheKey = cacheKeyFor(sourceDigest);
     // G1 (v0.8): content-keyed freshness replaces existence-only caching.
-    // Matching key ⇒ skip. No sidecar ⇒ legacy adoption (write the current
-    // key, keep the image — upgrading must not re-spend on untouched
-    // scenes). Key mismatch ⇒ inputs changed: delete the stale jpg and
-    // fall through to regeneration.
-    if (existsSync(imagePath)) {
-      const sidecar = readImageCacheSidecar(imagePath);
-      // A sidecar-less legacy image cannot be adopted when this scene bakes
-      // text: the jpg on disk predates baking and its typography is unknown.
-      const adoptable =
-        sidecar === null &&
-        cast === null &&
-        bakeDigestFor(i + 1, bakeManifest) === "";
-      if (sidecar?.cacheKey === cacheKey || adoptable) {
-        if (sidecar === null) writeImageCacheSidecar(imagePath, cacheKey);
-        return { lines, generated: imagePath };
-      }
-      if (cast === null) await rm(imagePath, { force: true });
+    // PR 05: the verdict comes from the ONE image judgment shared with
+    // the dry-run impact table — key assembly, sidecar comparison and the
+    // legacy-adoption guard live in visual-cache.ts.
+    const judgment = judgeImageSceneCache({
+      sceneNumber: i + 1,
+      visual,
+      imageStyle,
+      provider: opts.provider,
+      learnedDigest: rulesDigest(learnedImageRules),
+      bakeDigest: bakeDigestFor(i + 1, bakeManifest),
+      sourceDigest,
+      ...(cast === null ? {} : { castDigest: cast.digest }),
+      width: reqWidth,
+      height: reqHeight,
+      imageDir,
+    });
+    let cacheKey = cacheKeyFor(sourceDigest);
+    if (judgment.verdict === "cached") {
+      return { lines, generated: imagePath };
+    }
+    if (judgment.verdict === "adopt") {
+      // Upgrading must not re-spend on untouched scenes: write the
+      // current key, keep the image.
+      writeImageCacheSidecar(judgment.jpgPath, judgment.cacheKey);
+      return { lines, generated: judgment.jpgPath };
+    }
+    if (existsSync(judgment.jpgPath)) {
+      if (cast === null) await rm(judgment.jpgPath, { force: true });
       lines.push(
-        `scene_${i + 1}: stale image (visual/style changed) — regenerating`,
+        `scene_${i + 1}: stale image — regenerating (${judgment.reason ?? "inputs changed"})`,
       );
     }
 
@@ -2145,6 +2169,42 @@ export async function writeCaptionsSrt(
   return [`captions/${lang}.srt`];
 }
 
+/** Resolve the narration provider + voice for an article — ONE
+ *  resolution shared by the voice-cast stage (which needs the narrator's
+ *  voice before TTS exists, PR 07) and the TTS step. Deterministic for
+ *  the same inputs, so calling it twice cannot disagree. */
+async function resolveNarrationProvider(
+  article: ParsedArticle,
+  fake: boolean,
+): Promise<{ provider: TTSProvider; voice: string; warnings: string[] }> {
+  const decision = await resolveAvailableNarration({
+    fake,
+    ttsProvider: article.frontmatter.tts_provider,
+    voice: article.frontmatter.voice,
+    language: article.frontmatter.language,
+    voiceboxSpeed:
+      typeof article.frontmatter.tts_speed === "number"
+        ? article.frontmatter.tts_speed
+        : undefined,
+    ttsSpeed:
+      typeof article.frontmatter.tts_speed === "number"
+        ? article.frontmatter.tts_speed
+        : undefined,
+    voiceboxSentencePauseSec:
+      typeof article.frontmatter.tts_sentence_pause_sec === "number"
+        ? article.frontmatter.tts_sentence_pause_sec
+        : undefined,
+  });
+  for (const w of decision.warnings) {
+    console.warn(`warning: ${w}`);
+  }
+  return {
+    provider: decision.provider,
+    voice: decision.voice,
+    warnings: decision.warnings,
+  };
+}
+
 async function runTts(
   projectRoot: string,
   article: ParsedArticle,
@@ -2158,8 +2218,11 @@ async function runTts(
     minDurationSec: number,
   ) => Promise<Uint8Array> = mp3ToWav,
   onEvent: ProgressEmit = noopEmit,
-): Promise<string[]> {
-  const ttsProvider = article.frontmatter.tts_provider;
+): Promise<{
+  outputs: string[];
+  synthesized: string[];
+  cached: string[];
+}> {
   const voiceboxSpeed =
     typeof article.frontmatter.tts_speed === "number"
       ? article.frontmatter.tts_speed
@@ -2168,30 +2231,20 @@ async function runTts(
     typeof article.frontmatter.tts_sentence_pause_sec === "number"
       ? article.frontmatter.tts_sentence_pause_sec
       : undefined;
-  const decision = await resolveAvailableNarration({
-    fake: opts.fake === true,
-    ttsProvider,
-    voice: article.frontmatter.voice,
-    language: article.frontmatter.language,
-    voiceboxSpeed,
-    ttsSpeed: voiceboxSpeed,
-    voiceboxSentencePauseSec,
-  });
-  const provider: TTSProvider = decision.provider;
-  const voice = decision.voice;
+  const { provider, voice } = await resolveNarrationProvider(
+    article,
+    opts.fake === true,
+  );
   if (opts.narration !== undefined) {
     opts.narration.provider = provider;
     opts.narration.voice = voice;
-  }
-  for (const w of decision.warnings) {
-    console.warn(`warning: ${w}`);
   }
   const pause =
     typeof audioConfig.pause_between_sentences_sec === "number"
       ? audioConfig.pause_between_sentences_sec
       : undefined;
 
-  const { outputs } = await synthesizeSceneAudio({
+  const result = await synthesizeSceneAudio({
     projectRoot,
     scenes: ttsScenesFromArticle(article),
     provider,
@@ -2205,7 +2258,11 @@ async function runTts(
     convertMp3,
     onEvent,
   });
-  return outputs;
+  return {
+    outputs: result.outputs,
+    synthesized: result.synthesized,
+    cached: result.cached,
+  };
 }
 
 /** What a scene-pool synthesis run needs. Callers own provider
@@ -2261,29 +2318,29 @@ export async function synthesizeSceneAudio(
   const pending: PendingScene[] = [];
   for (const [idx, scene] of params.scenes.entries()) {
     if (!scene.narration) continue; // nothing to say — keep any placeholder
-    const wavPath = path.join(audioDir, `${scene.id}.wav`);
-    // Cache key: the narration TEXT (hashed), voice, and pause option —
-    // not file existence. An existence check silently kept stale WAVs
-    // after any re-draft/narration edit, desyncing audio from the
-    // picture and subtitles (the render cache uses the same
-    // content-hash discipline).
-    const cacheKey = ttsCacheKey(
-      ttsCacheInputsFor(scene, {
-        voice: params.voice,
-        pauseSec: params.pauseSec,
-        providerName: params.provider.name,
-        language: params.language,
-        voiceboxSpeed: params.voiceboxSpeed,
-        voiceboxSentencePauseSec: params.voiceboxSentencePauseSec,
-        model: ttsCacheModelFor(params.provider.name),
-      }),
-    );
-    const meta = await readTtsMeta(wavPath);
-    if (meta !== null && meta.cacheKey === cacheKey && existsSync(wavPath)) {
+    // The ONE cache judgment (PR 04): key derivation, sidecar comparison
+    // and byte-size trust live in tts-cache.ts, shared with the dry-run
+    // impact table. Only the retry/fallback choice stays execution-only.
+    const judgment = judgeTtsSceneCache({
+      scene,
+      voice: params.voice,
+      providerName: params.provider.name,
+      language: params.language,
+      pauseSec: params.pauseSec,
+      voiceboxSpeed: params.voiceboxSpeed,
+      voiceboxSentencePauseSec: params.voiceboxSentencePauseSec,
+      audioDir,
+    });
+    if (judgment.verdict === "cached") {
       cached.push(scene.id);
       continue;
     }
-    pending.push({ idx, scene, wavPath, cacheKey });
+    pending.push({
+      idx,
+      scene,
+      wavPath: judgment.wavPath,
+      cacheKey: judgment.cacheKey,
+    });
   }
 
   /** One scene's synthesis, conversion and padding — the body of the old
@@ -2372,6 +2429,7 @@ export async function synthesizeSceneAudio(
     await writeTtsMeta(wavPath, {
       cacheKey,
       synthesizedAt: new Date().toISOString(),
+      bytes: withLeadIn.byteLength,
     });
     return result.durationMs;
   };
@@ -2445,6 +2503,10 @@ export function ttsCallWasRateLimited(err: unknown): boolean {
 interface TtsCacheMeta {
   cacheKey: string;
   synthesizedAt: string;
+  /** WAV byte size at write time — the output half of the cache
+   *  identity (PR 03). Sidecars written before PR 03 lack it and are
+   *  treated as untrusted (the scene re-synthesizes once). */
+  bytes?: number;
 }
 
 /**
@@ -2523,17 +2585,6 @@ async function appendSilenceToWav(
   }
 }
 
-async function readTtsMeta(wavPath: string): Promise<TtsCacheMeta | null> {
-  try {
-    const { readFile } = await import("node:fs/promises");
-    return JSON.parse(
-      await readFile(`${wavPath}.json`, "utf8"),
-    ) as TtsCacheMeta;
-  } catch {
-    return null;
-  }
-}
-
 async function writeTtsMeta(
   wavPath: string,
   meta: TtsCacheMeta,
@@ -2608,6 +2659,16 @@ export async function runAudioAssets(
     const line = await materializeBgm(t.track);
     if (line) outputs.push(line);
   }
+  // PR 06: resolve the library BGM HERE, before the mix step's tail-cache
+  // key is computed. The unresolved-tag placeholder is a mix INPUT, and
+  // creating it mid-mix (after the key) made the first build store a key
+  // the dry-run table could never reproduce — re-mixing forever.
+  if (config.bgm && typeof config.bgm === "string") {
+    await resolveLibraryBgm(projectRoot, config.bgm);
+  }
+  for (const t of config.bgm_tracks ?? []) {
+    if (!isTrackPath(t.track)) await resolveLibraryBgm(projectRoot, t.track);
+  }
   const sfx = config.sfx ?? {};
   for (const [sceneId, tag] of Object.entries(sfx)) {
     const out = path.join(assetsDir, "sfx", `${tag}.wav`);
@@ -2663,9 +2724,19 @@ export async function resolveLibraryBgm(
       "bgm",
       `_unresolved-${tag}.silent.wav`,
     );
-    await mkdir(path.dirname(placeholder), { recursive: true });
+    // Idempotent write: the placeholder's bytes are deterministic, so an
+    // unchanged tag must not bump the file's mtime — the mix tail-cache
+    // stamps this file, and a rewritten-identical placeholder made the
+    // mix re-run (and re-spend) on every build (PR 06).
     const r = await new MockAudioAssetProvider().pickBackgroundMusic({ tag });
-    await writeFile(placeholder, r.bytes);
+    const existing = existsSync(placeholder)
+      ? await readFile(placeholder)
+      : null;
+    const bytes = Buffer.from(r.bytes);
+    if (existing === null || !existing.equals(bytes)) {
+      await mkdir(path.dirname(placeholder), { recursive: true });
+      await writeFile(placeholder, bytes);
+    }
     const available = dirs
       .flatMap((d) => loadLocalBgmLibrary(d))
       .map((e) => e.tag);

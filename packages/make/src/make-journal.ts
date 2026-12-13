@@ -155,22 +155,6 @@ export async function readJournal(projectRoot: string): Promise<JournalView> {
   return { steps, stoppedAt: stopped };
 }
 
-/** True when the journal proves a step is done: its newest record says
- *  succeeded AND the files it produced are still on disk. */
-export function stepAlreadyDone(
-  projectRoot: string,
-  view: JournalView,
-  step: string,
-): boolean {
-  const record = view.steps.get(stageForStep(step));
-  if (record === undefined) return false;
-  if (record.status !== "succeeded") return false;
-  if (record.output_files.length === 0) return false;
-  return record.output_files.every((file) =>
-    existsSync(path.isAbsolute(file) ? file : path.join(projectRoot, file)),
-  );
-}
-
 /** How far the last make got, per the per-step journal.
  *
  *  A make that crashed after the images were generated left no receipt:

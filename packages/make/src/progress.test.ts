@@ -52,6 +52,7 @@ scenes:
 const AUDIO_CONFIG = "voice: zh-CN-YunjianNeural\nbgm: calm\n";
 
 const STEP_ORDER = [
+  "voice-cast",
   "sync-storyboard",
   "generate-visuals",
   "text-overlay",
@@ -108,13 +109,13 @@ describe("runMake progress events (video-progress/1)", () => {
       .filter((e) => e.kind === "done")
       .map((e) => e.label);
     expect(doneLabels).toEqual([
+      "voice-cast",
       "sync-storyboard",
       "generate-visuals",
       "text-overlay",
       "tts scene_1",
       "tts scene_2",
       "tts",
-      "voice-cast",
       "sync-durations",
       "captions",
       "audio-assets",

@@ -43,7 +43,7 @@ describe("thumbnail style reference (2026-12-07)", () => {
     rmSync(path.dirname(project), { recursive: true, force: true });
   });
 
-  it("keeps image-01 when a scene frame exists", async () => {
+  it("keeps image-01 first with an H3 fallback when a scene frame exists", async () => {
     const frame = path.join(project, "assets", "images", "scene_1.jpg");
     mkdirSync(path.dirname(frame), { recursive: true });
     writeFileSync(frame, "frame-bytes");
@@ -51,7 +51,10 @@ describe("thumbnail style reference (2026-12-07)", () => {
       projectRoot: project,
       projectLabel: "demo",
     });
-    expect(createImageChain.mock.calls[0]![0]).toEqual(["minimax"]);
+    expect(createImageChain.mock.calls[0]![0]).toEqual([
+      "minimax",
+      "cloudflare-minimax-h3",
+    ]);
     const req = generateWithChain.mock.calls[0]![1] as {
       prompt: string;
       referenceImages?: unknown;

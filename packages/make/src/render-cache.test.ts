@@ -6,6 +6,7 @@ import {
   listFiles,
   readTailCache,
   tailCacheHit,
+  renderTailCacheSpec,
   tailCacheKey,
   writeTailCache,
 } from "./render-cache.js";
@@ -109,5 +110,53 @@ describe("tail cache", () => {
     const files = await listFiles(path.join(root, "assets", "images"));
     expect(files).toHaveLength(2);
     expect(await listFiles(path.join(root, "nope"))).toEqual([]);
+  });
+});
+
+// PR 06 — footage clips are render inputs: replacing a clip must change
+// the render tail-cache key even though storyboard and captions are
+// untouched (otherwise the step skips runRenderPreview and the scene
+// cache that would catch the clip change never runs).
+describe("renderTailCacheSpec — clip content identity", () => {
+  it("the key changes when a footage clip file changes", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "render-cache-clip-"));
+    try {
+      await mkdir(path.join(dir, "storyboard"), { recursive: true });
+      await mkdir(path.join(dir, "captions"), { recursive: true });
+      await mkdir(path.join(dir, "assets", "video"), { recursive: true });
+      await writeFile(
+        path.join(dir, "storyboard", "storyboard.yaml"),
+        "scenes: []\n",
+        "utf8",
+      );
+      await writeFile(
+        path.join(dir, "captions", "zh-CN.srt"),
+        "1\n00:00:00,000 --> 00:00:01,000\nx\n",
+        "utf8",
+      );
+      await writeFile(
+        path.join(dir, "assets", "video", "scene_1.mp4"),
+        Buffer.from("clip-v1"),
+        "utf8",
+      );
+      const spec = renderTailCacheSpec(dir);
+      const before = await tailCacheKey(await spec.inputs());
+      await writeFile(
+        path.join(dir, "assets", "video", "scene_1.mp4"),
+        Buffer.from("clip-v2 entirely different bytes"),
+        "utf8",
+      );
+      const after = await tailCacheKey(await spec.inputs());
+      expect(after).not.toBe(before);
+      // An absent clip dir contributes nothing rather than throwing.
+      await rm(path.join(dir, "assets", "video"), {
+        recursive: true,
+        force: true,
+      });
+      const withoutDir = await tailCacheKey(await spec.inputs());
+      expect(typeof withoutDir).toBe("string");
+    } finally {
+      await rm(dir, { recursive: true, force: true }).catch(() => {});
+    }
   });
 });

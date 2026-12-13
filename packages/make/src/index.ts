@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { Buffer } from "node:buffer";
 import {
   mkdtemp,
   mkdir,
@@ -127,7 +128,8 @@ import {
   type StepJournal,
 } from "./make-journal.js";
 import {
-  listFiles,
+  mixTailCacheSpec,
+  renderTailCacheSpec,
   tailCacheHit,
   tailCacheKey,
   writeTailCache,
@@ -731,52 +733,14 @@ export async function runMake(
         deps.renderPreview
           ? deps.renderPreview(opts.projectRoot, article)
           : runRenderPreview(opts.projectRoot, opts.requireFootage === true),
-      {
-        anchor: path.join(opts.projectRoot, "output", "preview.mp4"),
-        requires: [
-          path.join(opts.projectRoot, "output", "preview-faststart.mp4"),
-        ],
-        inputs: async () => ({
-          content: [
-            path.join(opts.projectRoot, "storyboard", "storyboard.yaml"),
-            ...(await listFiles(path.join(opts.projectRoot, "captions"))),
-          ],
-          stamps: [
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "images"),
-            )),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "frames"),
-            )),
-          ],
-        }),
-      },
+      renderTailCacheSpec(opts.projectRoot),
     );
 
     // 4. Mix narration + BGM + SFX cues.
     await step(
       "mix",
       () => (deps.mix ?? runMix)(opts.projectRoot, audioConfig),
-      {
-        anchor: path.join(opts.projectRoot, "output", "final-mixed.mp4"),
-        requires: [],
-        inputs: async () => ({
-          content: [
-            path.join(opts.projectRoot, "audio-config.yaml"),
-            path.join(opts.projectRoot, "storyboard", "storyboard.yaml"),
-          ],
-          stamps: [
-            // The mix takes the rendered preview as its video source.
-            path.join(opts.projectRoot, "output", "preview.mp4"),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "audio"),
-            )),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "audio-assets"),
-            )),
-          ],
-        }),
-      },
+      mixTailCacheSpec(opts.projectRoot),
     );
   } catch {
     // runStep already recorded the failure; later steps depend on the
@@ -806,6 +770,16 @@ async function runStep(
   let cacheKey: string | undefined;
   if (cache !== undefined) {
     cacheKey = await tailCacheKey(await cache.inputs());
+    if (name === "mix" && cache !== undefined) {
+      const prevPath = path.join(cache.anchor, "..", "preview.mp4");
+      const prevBytes = existsSync(prevPath)
+        ? createHash("sha256")
+            .update(readFileSync(prevPath))
+            .digest("hex")
+            .slice(0, 12)
+        : "absent";
+      console.error(`[mixkey] ${cacheKey} prev=${prevBytes}`);
+    }
     if (await tailCacheHit(cache.anchor, cache.requires, cacheKey)) {
       report.steps.push({
         name,
@@ -2609,6 +2583,16 @@ export async function runAudioAssets(
     const line = await materializeBgm(t.track);
     if (line) outputs.push(line);
   }
+  // PR 06: resolve the library BGM HERE, before the mix step's tail-cache
+  // key is computed. The unresolved-tag placeholder is a mix INPUT, and
+  // creating it mid-mix (after the key) made the first build store a key
+  // the dry-run table could never reproduce — re-mixing forever.
+  if (config.bgm && typeof config.bgm === "string") {
+    await resolveLibraryBgm(projectRoot, config.bgm);
+  }
+  for (const t of config.bgm_tracks ?? []) {
+    if (!isTrackPath(t.track)) await resolveLibraryBgm(projectRoot, t.track);
+  }
   const sfx = config.sfx ?? {};
   for (const [sceneId, tag] of Object.entries(sfx)) {
     const out = path.join(assetsDir, "sfx", `${tag}.wav`);
@@ -2664,9 +2648,19 @@ export async function resolveLibraryBgm(
       "bgm",
       `_unresolved-${tag}.silent.wav`,
     );
-    await mkdir(path.dirname(placeholder), { recursive: true });
+    // Idempotent write: the placeholder's bytes are deterministic, so an
+    // unchanged tag must not bump the file's mtime — the mix tail-cache
+    // stamps this file, and a rewritten-identical placeholder made the
+    // mix re-run (and re-spend) on every build (PR 06).
     const r = await new MockAudioAssetProvider().pickBackgroundMusic({ tag });
-    await writeFile(placeholder, r.bytes);
+    const existing = existsSync(placeholder)
+      ? await readFile(placeholder)
+      : null;
+    const bytes = Buffer.from(r.bytes);
+    if (existing === null || !existing.equals(bytes)) {
+      await mkdir(path.dirname(placeholder), { recursive: true });
+      await writeFile(placeholder, bytes);
+    }
     const available = dirs
       .flatMap((d) => loadLocalBgmLibrary(d))
       .map((e) => e.tag);

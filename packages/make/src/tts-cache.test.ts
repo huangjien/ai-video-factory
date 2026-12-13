@@ -387,7 +387,7 @@ describe("equivalence — impact table agrees with execution", () => {
     await runMake({ projectRoot: project, fake: true });
     // The table judges the on-disk state; the next run consumes the same
     // state — so its per-scene spend must match the prediction exactly.
-    const impact = computeMakeImpact(project);
+    const impact = await computeMakeImpact(project);
     const second = await runMake({
       projectRoot: project,
       fake: true,
@@ -404,7 +404,7 @@ describe("equivalence — impact table agrees with execution", () => {
     const project = path.join(dir, "projects", "tts-judge");
     const wav1 = path.join(project, "assets", "audio", "scene_1.wav");
     await truncate(wav1, 0);
-    const impact = computeMakeImpact(project);
+    const impact = await computeMakeImpact(project);
     expect(impact.ttsResynth).toEqual(["scene_1"]);
     expect(impact.ttsCached).toEqual(["scene_2"]);
 

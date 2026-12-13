@@ -177,7 +177,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   // visuals gate, storyboard drift). Read-only: no provider constructed.
   if (opts.dryRun === true && !opts.requireFootage) {
     try {
-      const impact = computeMakeImpact(projectRoot, {
+      const impact = await computeMakeImpact(projectRoot, {
         ...(opts.imageProvider !== undefined
           ? { imageProvider: opts.imageProvider }
           : {}),

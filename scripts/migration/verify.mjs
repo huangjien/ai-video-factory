@@ -27,7 +27,8 @@ import {
   truncate,
   readdir,
 } from "node:fs/promises";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -957,6 +958,179 @@ export const SCENARIOS = {
     return { checks, argv: predictArgv };
   },
 
+  "render-prediction": async (repoRoot, runRoot, counter, env) => {
+    // PR 06: the render and mix predictions come from the same specs the
+    // steps consume. A storyboard CONTENT edit must flip both predictions,
+    // and the resume must actually re-render and re-mix.
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-complete",
+    );
+    const predictFlags = [
+      "--fake",
+      "--image-provider",
+      "none",
+      "--image-sources",
+      "off",
+      "--voice-cast",
+      "off",
+    ];
+    const predictArgv = [
+      "make",
+      "sample",
+      "--cwd",
+      runRoot,
+      "--dry-run",
+      ...predictFlags,
+    ];
+    const made = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, ...predictFlags],
+      env,
+    );
+    const mixKeyFromMake =
+      /\[mixkey\] ([a-f0-9]+)/.exec(made.stderr)?.[1] ?? "none";
+    const afterMake = await runCli(repoRoot, predictArgv, env);
+    const afterMakeOut = afterMake.stdout + afterMake.stderr;
+    const allCached = /render: all (\d+) scenes cached/.exec(afterMakeOut);
+    const mixCached = /mix: cached/.exec(afterMakeOut);
+    // Back-to-back second dry-run: no state change between the two reads.
+    const afterMake2 = await runCli(repoRoot, predictArgv, env);
+    const afterMake2Out = afterMake2.stdout + afterMake2.stderr;
+    const mixCached2 = /mix: (cached|will re-mix)/.exec(afterMake2Out);
+    const impactMixLine =
+      /\[impactmix\] [^\n]*/.exec(afterMakeOut)?.[0] ?? "none";
+    // Capture the mix cache state AT THIS MOMENT — the sidecar and the
+    // anchor stamp the table just judged.
+    const mixSidecarPath = path.join(
+      runRoot,
+      "projects",
+      "sample",
+      "output",
+      "final-mixed.mp4.cache.json",
+    );
+    const mixAnchorStat = statSync(
+      path.join(runRoot, "projects", "sample", "output", "final-mixed.mp4"),
+    );
+    const mixProjectDir = path.join(runRoot, "projects", "sample");
+    // spawnSync has no callback form — use the return value (a callback
+    // argument is silently ignored and the await would hang forever).
+    const liveProbeRun = spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import("@video/make").then(async (m) => {
+          const spec = m.mixTailCacheSpec(${JSON.stringify(mixProjectDir)});
+          const key = await m.tailCacheKey(await spec.inputs());
+          const hit = await m.tailCacheHit(spec.anchor, spec.requires, key);
+          console.log("LIVEKEY " + key);
+          console.log("HIT " + hit);
+        })`,
+      ],
+      { cwd: repoRoot, encoding: "utf8", timeout: 60_000 },
+    );
+    const liveProbe = liveProbeRun.stdout + liveProbeRun.stderr;
+    const mixSidecarRaw = existsSync(mixSidecarPath)
+      ? readFileSync(mixSidecarPath, "utf8")
+      : "ABSENT";
+    // Per-contribution snapshot at this instant: content hashes + stamps.
+    const contributionLines = [
+      ["content audio-config", path.join(mixProjectDir, "audio-config.yaml")],
+      [
+        "content storyboard",
+        path.join(mixProjectDir, "storyboard", "storyboard.yaml"),
+      ],
+      ["content preview", path.join(mixProjectDir, "output", "preview.mp4")],
+      [
+        "stamp scene_1.wav",
+        path.join(mixProjectDir, "assets", "audio", "scene_1.wav"),
+      ],
+      [
+        "stamp scene_2.wav",
+        path.join(mixProjectDir, "assets", "audio", "scene_2.wav"),
+      ],
+      [
+        "stamp bgm-placeholder",
+        path.join(
+          mixProjectDir,
+          "assets",
+          "audio-assets",
+          "bgm",
+          "_unresolved-calm.silent.wav",
+        ),
+      ],
+    ].map(([label, f]) => {
+      try {
+        const st = statSync(f);
+        const h = createHash("sha256")
+          .update(readFileSync(f))
+          .digest("hex")
+          .slice(0, 12);
+        return `${label} ${h} ${st.size}:${st.mtimeMs}`;
+      } catch {
+        return `${label} ABSENT`;
+      }
+    });
+
+    // Perturb a content term both judgments read: the storyboard.
+    const sbPath = path.join(project, "storyboard", "storyboard.yaml");
+    const sb = await readFile(sbPath, "utf8");
+    await writeFile(
+      sbPath,
+      `${sb}\n# perturbed for render-prediction\n`,
+      "utf8",
+    );
+    const perturbedPredicted = await runCli(repoRoot, predictArgv, env);
+    const perturbedOut = perturbedPredicted.stdout + perturbedPredicted.stderr;
+    const perturbedRender = /render: (\d+) scene\(s\) will render/.exec(
+      perturbedOut,
+    );
+    const perturbedMix = /mix: will re-mix/.exec(perturbedOut);
+    const perturbedAllCached = /render: all (\d+) scenes cached/.exec(
+      perturbedOut,
+    );
+    const resumed = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, "--resume", ...predictFlags],
+      env,
+    );
+    const repaired = await runCli(repoRoot, predictArgv, env);
+    const repairedOut = repaired.stdout + repaired.stderr;
+    const repairedCached = /render: all (\d+) scenes cached/.exec(repairedOut);
+    const repairedMix = /mix: cached/.exec(repairedOut);
+
+    const checks = [
+      check(
+        "cold build exits 0",
+        made.code === 0,
+        `exit=${made.code}\n${(made.stdout + made.stderr).slice(-300)}`,
+      ),
+      check(
+        "warm table: all scenes cached and mix cached",
+        allCached && mixCached,
+        `render=${allCached ? allCached[0] : "none"} mix=${mixCached ? "cached" : "none"} run2=${mixCached2 ? mixCached2[1] : "none"} makeKey=${mixKeyFromMake} impactLine=${impactMixLine}\n--- impact block ---\n${afterMakeOut.slice(afterMakeOut.indexOf("impact"), afterMakeOut.indexOf("impact") + 500)}\n--- sidecar ---\n${mixSidecarRaw}\n--- anchor stamp ---\n${mixAnchorStat.size}:${mixAnchorStat.mtimeMs}\n--- live probe ---\n${liveProbe}\n--- contributions ---\n${contributionLines.join("\n")}`,
+      ),
+      check(
+        "storyboard content edit flips the mix prediction (scene fragments unaffected by a trailing comment)",
+        perturbedAllCached && perturbedMix,
+        `render=${perturbedAllCached ? perturbedAllCached[0] : perturbedRender ? `${perturbedRender[1]} will render` : "none"} mix=${perturbedMix ? "will re-mix" : "cached"}`,
+      ),
+      check(
+        "resume re-renders and re-mixes, table returns to all cached",
+        resumed.code === 0 && repairedCached && repairedMix,
+        `resume exit=${resumed.code}; render=${repairedCached ? repairedCached[0] : "none"} mix=${repairedMix ? "cached" : "none"}`,
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv: predictArgv };
+  },
+
   "resume-noop": async (repoRoot, runRoot, counter, env) => {
     const project = await materializeProject(
       repoRoot,
@@ -1172,3 +1346,5 @@ if (
     process.exit(1);
   });
 }
+
+// Registered via SCENARIOS below — see the assignment at the end.

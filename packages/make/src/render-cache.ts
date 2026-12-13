@@ -67,6 +67,14 @@ export async function tailCacheKey(inputs: TailCacheInputs): Promise<string> {
   for (const file of [...inputs.stamps].sort()) {
     hash.update(`\u0000stamp\u0000${file}\u0000${await hashStamp(file)}`);
   }
+  if (process.env["TAIL_KEY_TRACE"] === "1") {
+    for (const file of [...inputs.content].sort()) {
+      console.error(`[tailtrace] content ${file} ${await hashContent(file)}`);
+    }
+    for (const file of [...inputs.stamps].sort()) {
+      console.error(`[tailtrace] stamp ${file} ${await hashStamp(file)}`);
+    }
+  }
   return hash.digest("hex");
 }
 
@@ -161,4 +169,56 @@ export async function listFiles(dir: string): Promise<string[]> {
   }
   await walk(dir);
   return out.sort();
+}
+
+/** The render-preview step's tail-cache spec: what the preview depends
+ *  on and which outputs must exist. ONE definition — the make step and
+ *  the dry-run impact table judge the same inputs from it. */
+export function renderTailCacheSpec(projectRoot: string): TailCacheSpec {
+  return {
+    anchor: path.join(projectRoot, "output", "preview.mp4"),
+    requires: [path.join(projectRoot, "output", "preview-faststart.mp4")],
+    inputs: async () => ({
+      content: [
+        path.join(projectRoot, "storyboard", "storyboard.yaml"),
+        ...(await listFiles(path.join(projectRoot, "captions"))),
+      ],
+      stamps: [
+        ...(await listFiles(path.join(projectRoot, "assets", "images"))),
+        ...(await listFiles(path.join(projectRoot, "assets", "frames"))),
+        // Footage clips are scene inputs too (VideoBackground): a
+        // replaced clip must invalidate the preview even though the
+        // storyboard and captions are unchanged.
+        ...(await listFiles(path.join(projectRoot, "assets", "video"))),
+        ...(await listFiles(path.join(projectRoot, "assets", "ai-video"))),
+        // Footage clips are scene inputs too (VideoBackground): a
+        // replaced clip must invalidate the preview even though the
+        // storyboard and captions are unchanged.
+      ],
+    }),
+  };
+}
+
+/** The mix step's tail-cache spec: narration + BGM + SFX + the rendered
+ *  preview, against the final mix. ONE definition for step and table. */
+export function mixTailCacheSpec(projectRoot: string): TailCacheSpec {
+  return {
+    anchor: path.join(projectRoot, "output", "final-mixed.mp4"),
+    requires: [],
+    inputs: async () => ({
+      content: [
+        path.join(projectRoot, "audio-config.yaml"),
+        path.join(projectRoot, "storyboard", "storyboard.yaml"),
+        // The mix takes the rendered preview as its video source. Content
+        // identity, not a stamp: the concat rewrites the file on every
+        // render step run (same bytes, new mtime), and a stamp here made
+        // the mix re-run forever (PR 06).
+        path.join(projectRoot, "output", "preview.mp4"),
+      ],
+      stamps: [
+        ...(await listFiles(path.join(projectRoot, "assets", "audio"))),
+        ...(await listFiles(path.join(projectRoot, "assets", "audio-assets"))),
+      ],
+    }),
+  };
 }

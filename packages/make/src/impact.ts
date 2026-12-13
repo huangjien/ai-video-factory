@@ -1,10 +1,10 @@
 import type { ImageProviderName } from "./index.js";
 import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { bakeDigestFor, loadBakeManifestSync } from "@video/media-generators";
 import { readSceneSource } from "@video/image-sources";
 import { parse as parseYaml } from "yaml";
-import { extractSceneFragment, hashSceneFragment } from "@video/workflow";
 import {
   parseArticleWithRecovery,
   resolveImageStyle,
@@ -15,9 +15,8 @@ import {
   readSceneCacheMeta,
   sceneCacheFile,
   sceneCacheIsFresh,
-  sceneImageDigest,
+  sceneRenderTerms,
   scenesDirFor,
-  RENDERER_REVISION,
 } from "@video/video-renderer";
 import {
   judgeImageSceneCache,
@@ -34,6 +33,11 @@ import {
   ttsScenesFromArticle,
 } from "./tts-cache.js";
 import { resolveImageProvider, workspaceRootFor } from "./index.js";
+import {
+  mixTailCacheSpec,
+  tailCacheHit,
+  tailCacheKey,
+} from "./render-cache.js";
 import { resolveSceneCast } from "./scene-cast.js";
 
 /**
@@ -68,6 +72,9 @@ export interface MakeImpact {
   /** Key matches but the sidecar predates the byte-size trust check —
    *  execution re-synthesizes these once; the table cannot promise. */
   ttsUndetermined: string[];
+  /** Tail-cache verdict for the mix step: true = inputs changed, the
+   *  next build re-mixes. Judged by the same spec the step consumes. */
+  mixRemix: boolean;
   /** Scene ids the renderer will re-render (fragment hash vs sidecar). */
   scenesRender: string[];
   scenesCached: string[];
@@ -93,10 +100,10 @@ function readTextSafe(p: string): string | null {
   }
 }
 
-export function computeMakeImpact(
+export async function computeMakeImpact(
   projectRoot: string,
   opts: ImpactOptions = {},
-): MakeImpact {
+): Promise<MakeImpact> {
   const warnings: string[] = [];
   const articlePath = path.join(projectRoot, "article.md");
   const articleMd = readTextSafe(articlePath);
@@ -288,62 +295,51 @@ export function computeMakeImpact(
       const sidecar = readSceneCacheMeta(
         sceneCacheFile(scenesDirFor(projectRoot, false), i, sbId),
       );
-      const frag = extractSceneFragment(storyboardText, sbId);
-      const sceneHash = frag === null ? null : hashSceneFragment(frag);
-      // The dry-run's terms are the offline SUBSET of the renderer's:
-      // fragment hash, renderer revision, image content digest. The terms
-      // it cannot compute without compiling (projectHash, captions, audio)
-      // are omitted, so the table can only under-predict work — but every
-      // term it DOES pass runs through the same sceneCacheIsFresh the
-      // renderer calls, so the two sides cannot drift apart again (the
-      // "lying dry-run" class: 2026-10-17 captions, 2026-10-24 image
-      // bytes — both needed hand parity patches before this).
-      // The Pillow overlay PNG is a render input too — a regenerated
-      // banner must predict "render", not "cached" (2026-10-24).
-      const overlaySrc = overlaySrcs.get(sbId);
-      const overlayDigest =
-        overlaySrc === undefined
-          ? null
-          : sceneImageDigest(
-              path.isAbsolute(overlaySrc)
-                ? overlaySrc
-                : path.join(projectRoot, overlaySrc),
-            );
-      const src = imageSrcs.get(sbId);
-      const digest =
-        src === undefined
-          ? null
-          : sceneImageDigest(
-              path.isAbsolute(src) ? src : path.join(projectRoot, src),
-            );
-      // The clip's CONTENT is offline-derivable (file digest) — same
-      // honesty rule as the image bytes (2026-11-21).
-      const clipNum = sbId.match(/scene[-_]?(\d+)/)?.[1];
-      const clipFile = clipNum
-        ? path.join(
-            projectRoot,
-            "assets",
-            "video",
-            `scene_${parseInt(clipNum, 10)}.mp4`,
-          )
-        : null;
-      const clipDigest =
-        clipFile !== null && existsSync(clipFile)
-          ? sceneImageDigest(clipFile)
-          : null;
+      // PR 06: the terms come from the ONE builder the renderer uses
+      // (sceneRenderTerms). The dry-run's inputs are the offline SUBSET:
+      // fragment hash, renderer revision, image/overlay/clip content
+      // digests. The compiled-plan terms (projectHash, captions, audio)
+      // are omitted, so the table can only under-predict work — but
+      // every term it DOES pass runs through the same sceneCacheIsFresh,
+      // and the clip path comes from sceneClipPath's convention instead
+      // of a regex guess.
+      const overlaySrc = overlaySrcs.get(sbId) ?? null;
+      const src = imageSrcs.get(sbId) ?? null;
+      const terms = sceneRenderTerms({
+        projectRoot,
+        storyboardText,
+        sceneIndex: i,
+        sceneId: sbId,
+        imageSrc: src,
+        overlaySrc,
+      });
       const fresh =
-        src !== undefined && digest === null
+        src !== null && terms.imageHash == null
           ? false // image declared but unreadable — never report "cached"
-          : sceneCacheIsFresh(sidecar, {
-              sceneHash,
-              rendererRevision: RENDERER_REVISION,
-              ...(digest !== null ? { imageHash: digest } : {}),
-              ...(overlayDigest !== null ? { overlayHash: overlayDigest } : {}),
-              ...(clipDigest !== null ? { clipHash: clipDigest } : {}),
-            });
+          : sceneCacheIsFresh(sidecar, terms);
       if (fresh) scenesCached.push(scene.id);
       else scenesRender.push(scene.id);
     });
+  }
+
+  // ── Mix (tail cache — the same spec the mix step consumes) ──────────
+  const mixSpec = mixTailCacheSpec(projectRoot);
+  const mixKey = await tailCacheKey(await mixSpec.inputs());
+  const mixRemix = !(await tailCacheHit(
+    mixSpec.anchor,
+    mixSpec.requires,
+    mixKey,
+  ));
+  try {
+    const previewDigestTerm = createHash("sha256")
+      .update(readFileSync(path.join(projectRoot, "output", "preview.mp4")))
+      .digest("hex")
+      .slice(0, 12);
+    console.error(
+      `[impactmix] key=${mixKey} prev=${previewDigestTerm} stored=${readFileSync(mixSpec.anchor + ".cache.json", "utf8").slice(0, 120)}`,
+    );
+  } catch {
+    console.error("[impactmix] key=" + mixKey + " stored=ABSENT");
   }
 
   // ── Visuals gate (G4) — visualsGateState is the single source of truth
@@ -389,6 +385,7 @@ export function computeMakeImpact(
     ttsResynth,
     ttsCached,
     ttsUndetermined,
+    mixRemix,
     scenesRender,
     scenesCached,
     visualsGate,
@@ -430,6 +427,7 @@ export function formatImpact(impact: MakeImpact): string[] {
           ? `, ${impact.ttsUndetermined.length} undetermined`
           : "");
   lines.push(tts);
+  lines.push(impact.mixRemix ? "mix: will re-mix" : "mix: cached");
   if (impact.ttsResynth.length > 0)
     lines.push(`  re-synth: ${impact.ttsResynth.join(", ")}`);
   const scenes =

@@ -1131,6 +1131,55 @@ export const SCENARIOS = {
     return { checks, argv: predictArgv };
   },
 
+  "voice-cast-order": async (repoRoot, runRoot, counter, env) => {
+    // PR 07: the voice-cast stage runs BEFORE the storyboard sync and
+    // BEFORE synthesis — exactly one tts step, and the resume never
+    // re-synthesizes rewritten text.
+    await materializeProject(repoRoot, runRoot, "approvals-complete");
+    const made = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
+      env,
+    );
+    const madeOut = made.stdout + made.stderr;
+    const vcIdx = madeOut.indexOf("voice-cast");
+    const ttsFirst = madeOut.indexOf("▷ tts");
+    const ttsCount = (madeOut.match(/▷ tts/g) ?? []).length;
+    const resume = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, "--resume", ...OFFLINE_PLAN_FLAGS],
+      env,
+    );
+    const resumeOut = resume.stdout + resume.stderr;
+    const resumeTts = /tts: (\d+) cached, (\d+) synthesized/.exec(resumeOut);
+    const checks = [
+      check(
+        "voice-cast step runs before tts",
+        made.code === 0 && vcIdx !== -1 && ttsFirst !== -1 && vcIdx < ttsFirst,
+        `exit=${made.code} voice-cast@${vcIdx} first-tts@${ttsFirst}`,
+      ),
+      check(
+        "exactly one tts step (no rewrite re-synthesis loop)",
+        ttsCount === 1,
+        `tts step count=${ttsCount}`,
+      ),
+      check(
+        "resume reuses all narration (2 cached, 0 synthesized)",
+        resume.code === 0 &&
+          resumeTts &&
+          Number(resumeTts[1]) === 2 &&
+          Number(resumeTts[2]) === 0,
+        `exit=${resume.code} ${resumeTts ? resumeTts[0] : "none"}`,
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv: makeArgv(repoRoot, runRoot) };
+  },
+
   "resume-noop": async (repoRoot, runRoot, counter, env) => {
     const project = await materializeProject(
       repoRoot,

@@ -590,6 +590,53 @@ export async function runMake(
   }
 
   try {
+    // 0b. Voice cast — PR 07: the stage that may REWRITE article.md runs
+    // FIRST, before the storyboard sync and before any synthesis, so the
+    // build synthesizes the confirmed text exactly once. The narrator's
+    // voice is resolved here (hoisted out of runTts) because the cast
+    // decision needs it before TTS exists.
+    // --fake / a mock image provider means an offline run: no model call.
+    const voiceCastModel =
+      opts.fake === true || opts.imageProvider === "mock"
+        ? null
+        : new MiniMaxProvider();
+    // The cast ADVISOR must survive a dry primary: openai answers when the
+    // MiniMax plan is out (the cast binding itself lives in the character
+    // bible, not in the advisor's output).
+    const voiceCastFallback =
+      voiceCastModel === null ? undefined : new OpenAIProvider();
+    const narration: { provider?: TTSProvider; voice?: string } = {};
+    let voiceCast: VoiceCastStageResult | undefined;
+    await step("voice-cast", async () => {
+      const resolved = await resolveNarrationProvider(
+        article,
+        opts.fake === true,
+      );
+      narration.provider = resolved.provider;
+      narration.voice = resolved.voice;
+      voiceCast = await runVoiceCast({
+        projectRoot: opts.projectRoot,
+        article,
+        language: article.frontmatter.language,
+        mode: opts.voiceCast ?? "auto",
+        narrator: {
+          provider: narration.provider?.name ?? "",
+          voice: narration.voice ?? "",
+        },
+        chat:
+          voiceCastModel === null
+            ? null
+            : voiceCastChat(voiceCastModel, voiceCastFallback),
+        synthesize: null,
+      });
+      return voiceCast.lines;
+    });
+    if (voiceCast?.rewritten) {
+      // The rewrite landed before the storyboard ever existed — one sync
+      // derives it from the confirmed text.
+      article = voiceCast.article;
+    }
+
     await step("sync-storyboard", () =>
       syncStoryboardFromArticle(opts.projectRoot, article),
     );
@@ -621,9 +668,7 @@ export async function runMake(
     //     no-op for non-image scenes, but the noise is not.
     await step("text-overlay", () => runTextOverlayPass(opts.projectRoot));
 
-    // 1b. TTS scenes — narrate each scene's voice-over text. The voice it
-    // settles on feeds the voice-cast stage below.
-    const narration: { provider?: TTSProvider; voice?: string } = {};
+    // 1c. TTS scenes — narrate each scene's CONFIRMED voice-over text.
     const ttsStep = async () => {
       const result = await runTts(
         opts.projectRoot,
@@ -638,48 +683,6 @@ export async function runMake(
     };
     await step("tts", ttsStep);
 
-    // 1b′. Voice cast — should quoted characters get voices of their own?
-    // The model advises, the rule in voice-cast.ts decides (two roles, two
-    // lines); no model or no advice leaves the film single-voiced. A film
-    // that only REPORTS its dialogue gets those lines turned into quotes
-    // (article.md backed up first), so its narrations are re-synthesized
-    // before the dub.
-    // --fake / a mock image provider means an offline run: no model call.
-    const voiceCastModel =
-      opts.fake === true || opts.imageProvider === "mock"
-        ? null
-        : new MiniMaxProvider();
-    // The cast ADVISOR must survive a dry primary: openai answers when the
-    // MiniMax plan is out (the cast binding itself lives in the character
-    // bible, not in the advisor's output).
-    const voiceCastFallback =
-      voiceCastModel === null ? undefined : new OpenAIProvider();
-    let voiceCast: VoiceCastStageResult | undefined;
-    await step("voice-cast", async () => {
-      voiceCast = await runVoiceCast({
-        projectRoot: opts.projectRoot,
-        article,
-        language: article.frontmatter.language,
-        mode: opts.voiceCast ?? "auto",
-        narrator: {
-          provider: narration.provider?.name ?? "",
-          voice: narration.voice ?? "",
-        },
-        chat:
-          voiceCastModel === null
-            ? null
-            : voiceCastChat(voiceCastModel, voiceCastFallback),
-        synthesize: null,
-      });
-      return voiceCast.lines;
-    });
-    if (voiceCast?.rewritten) {
-      article = voiceCast.article;
-      await step("sync-storyboard", () =>
-        syncStoryboardFromArticle(opts.projectRoot, article),
-      );
-      await step("tts", ttsStep);
-    }
     const narratorProvider = narration.provider;
     const narratorVoice = narration.voice;
     const decided = voiceCast;
@@ -2118,6 +2121,42 @@ export async function writeCaptionsSrt(
   return [`captions/${lang}.srt`];
 }
 
+/** Resolve the narration provider + voice for an article — ONE
+ *  resolution shared by the voice-cast stage (which needs the narrator's
+ *  voice before TTS exists, PR 07) and the TTS step. Deterministic for
+ *  the same inputs, so calling it twice cannot disagree. */
+async function resolveNarrationProvider(
+  article: ParsedArticle,
+  fake: boolean,
+): Promise<{ provider: TTSProvider; voice: string; warnings: string[] }> {
+  const decision = await resolveAvailableNarration({
+    fake,
+    ttsProvider: article.frontmatter.tts_provider,
+    voice: article.frontmatter.voice,
+    language: article.frontmatter.language,
+    voiceboxSpeed:
+      typeof article.frontmatter.tts_speed === "number"
+        ? article.frontmatter.tts_speed
+        : undefined,
+    ttsSpeed:
+      typeof article.frontmatter.tts_speed === "number"
+        ? article.frontmatter.tts_speed
+        : undefined,
+    voiceboxSentencePauseSec:
+      typeof article.frontmatter.tts_sentence_pause_sec === "number"
+        ? article.frontmatter.tts_sentence_pause_sec
+        : undefined,
+  });
+  for (const w of decision.warnings) {
+    console.warn(`warning: ${w}`);
+  }
+  return {
+    provider: decision.provider,
+    voice: decision.voice,
+    warnings: decision.warnings,
+  };
+}
+
 async function runTts(
   projectRoot: string,
   article: ParsedArticle,
@@ -2136,7 +2175,6 @@ async function runTts(
   synthesized: string[];
   cached: string[];
 }> {
-  const ttsProvider = article.frontmatter.tts_provider;
   const voiceboxSpeed =
     typeof article.frontmatter.tts_speed === "number"
       ? article.frontmatter.tts_speed
@@ -2145,23 +2183,13 @@ async function runTts(
     typeof article.frontmatter.tts_sentence_pause_sec === "number"
       ? article.frontmatter.tts_sentence_pause_sec
       : undefined;
-  const decision = await resolveAvailableNarration({
-    fake: opts.fake === true,
-    ttsProvider,
-    voice: article.frontmatter.voice,
-    language: article.frontmatter.language,
-    voiceboxSpeed,
-    ttsSpeed: voiceboxSpeed,
-    voiceboxSentencePauseSec,
-  });
-  const provider: TTSProvider = decision.provider;
-  const voice = decision.voice;
+  const { provider, voice } = await resolveNarrationProvider(
+    article,
+    opts.fake === true,
+  );
   if (opts.narration !== undefined) {
     opts.narration.provider = provider;
     opts.narration.voice = voice;
-  }
-  for (const w of decision.warnings) {
-    console.warn(`warning: ${w}`);
   }
   const pause =
     typeof audioConfig.pause_between_sentences_sec === "number"

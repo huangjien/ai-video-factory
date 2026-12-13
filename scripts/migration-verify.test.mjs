@@ -191,6 +191,7 @@ describe("scenario registry", () => {
       "dry-run-prediction",
       "image-prediction",
       "render-prediction",
+      "voice-cast-order",
     ]) {
       expect(typeof SCENARIOS[name]).toBe("function");
     }

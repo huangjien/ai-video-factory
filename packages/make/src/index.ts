@@ -107,6 +107,13 @@ import {
 import { loadLessonStore, promptRules, rulesDigest } from "@video/learn";
 import { mixProject, type MixProjectOptions } from "./mix.js";
 import {
+  applyOverrides,
+  extractOverrides,
+  loadStoryboardOverrides,
+  overridesPath,
+  serializeOverrides,
+} from "./storyboard-overrides.js";
+import {
   imageCacheKey,
   judgeImageSceneCache,
   readImageCacheSidecar,
@@ -1021,12 +1028,53 @@ export async function deriveStoryboardSync(
     scenes?: Record<string, unknown>[];
   };
   const kept = preserveMotionPlan(nextDoc, parsed);
+
+  // PR 08: hand-edited HUMAN fields (motion, layout, duration, footage
+  // bindings) are EXTRACTED into storyboard/overrides.yaml — keyed by
+  // stable scene ID, with a storyboard.yaml.bak backup — and re-applied
+  // onto every future derivation. The extraction trail is the diff; the
+  // .bak is the rollback; the next sync's "overrides applied" note is the
+  // explicit application. Conflicts keep the author's value and are
+  // listed for review.
+  const existingOverrides = loadStoryboardOverrides(projectRoot);
+  const extraction = extractOverrides(parsed, nextDoc, existingOverrides);
+  let overridesNote: string | null = null;
+  if (extraction.changed || extraction.conflicted.length > 0) {
+    if (
+      !existsSync(
+        path.join(path.dirname(storyboardPath), "storyboard.yaml.bak"),
+      )
+    ) {
+      await writeFile(
+        path.join(path.dirname(storyboardPath), "storyboard.yaml.bak"),
+        yamlText,
+        "utf8",
+      );
+    }
+    await writeFile(
+      overridesPath(projectRoot),
+      serializeOverrides(extraction.doc),
+      "utf8",
+    );
+    overridesNote = `storyboard.yaml: extracted ${extraction.extracted.length} hand-edited field(s) into overrides.yaml (${extraction.extracted.join(", ") || "none"})${extraction.conflicted.length > 0 ? ` — CONFLICTS kept the author's value: ${extraction.conflicted.join(", ")}` : ""}`;
+  }
+
+  let overridesApplied = 0;
+  const activeOverrides = loadStoryboardOverrides(projectRoot);
+  if (activeOverrides !== null) {
+    overridesApplied = applyOverrides(nextDoc, activeOverrides);
+  }
+
   const notes = [
     idsMatch
       ? `storyboard.yaml: article content changed — re-derived (${articleIds.length} scenes, motion plan kept: ${kept})`
       : `storyboard.yaml: ${articleIds.length} scenes synced from article.md`,
     ...(kept > 0
       ? [`storyboard.yaml: kept the motion plan (${kept} field(s))`]
+      : []),
+    ...(overridesNote !== null ? [overridesNote] : []),
+    ...(overridesApplied > 0
+      ? [`storyboard.yaml: overrides applied (${overridesApplied} field(s))`]
       : []),
   ];
   return {

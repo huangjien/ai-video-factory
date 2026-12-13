@@ -192,6 +192,7 @@ describe("scenario registry", () => {
       "image-prediction",
       "render-prediction",
       "voice-cast-order",
+      "overrides-survive",
     ]) {
       expect(typeof SCENARIOS[name]).toBe("function");
     }

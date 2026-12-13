@@ -7,7 +7,6 @@ import {
   readFile,
   readdir,
   rm,
-  stat,
 } from "node:fs/promises";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -115,10 +114,9 @@ import {
   writeImageCacheSidecar,
 } from "./visual-cache.js";
 import {
-  ttsCacheKey,
+  judgeTtsSceneCache,
   ttsCacheInputsFor,
   ttsScenesFromArticle,
-  ttsCacheModelFor,
   type TtsScene,
 } from "./tts-cache.js";
 import {
@@ -2259,43 +2257,29 @@ export async function synthesizeSceneAudio(
   const pending: PendingScene[] = [];
   for (const [idx, scene] of params.scenes.entries()) {
     if (!scene.narration) continue; // nothing to say — keep any placeholder
-    const wavPath = path.join(audioDir, `${scene.id}.wav`);
-    // Cache key: the narration TEXT (hashed), voice, and pause option —
-    // not file existence. An existence check silently kept stale WAVs
-    // after any re-draft/narration edit, desyncing audio from the
-    // picture and subtitles (the render cache uses the same
-    // content-hash discipline).
-    const cacheKey = ttsCacheKey(
-      ttsCacheInputsFor(scene, {
-        voice: params.voice,
-        pauseSec: params.pauseSec,
-        providerName: params.provider.name,
-        language: params.language,
-        voiceboxSpeed: params.voiceboxSpeed,
-        voiceboxSentencePauseSec: params.voiceboxSentencePauseSec,
-        model: ttsCacheModelFor(params.provider.name),
-      }),
-    );
-    const meta = await readTtsMeta(wavPath);
-    // Trusted cache identity: the sidecar's input hash AND the output's
-    // byte size recorded at write time. A truncated or replaced WAV whose
-    // inputs did not change would otherwise pass an existence check and
-    // put dead audio under the scene (observed in PR 01's missing-asset
-    // baseline). Sidecars without a byte count predate PR 03 — recompute
-    // once, then the identity is trusted again.
-    let sizeTrusted = false;
-    if (meta !== null && typeof meta.bytes === "number") {
-      try {
-        sizeTrusted = (await stat(wavPath)).size === meta.bytes;
-      } catch {
-        sizeTrusted = false;
-      }
-    }
-    if (meta !== null && meta.cacheKey === cacheKey && sizeTrusted) {
+    // The ONE cache judgment (PR 04): key derivation, sidecar comparison
+    // and byte-size trust live in tts-cache.ts, shared with the dry-run
+    // impact table. Only the retry/fallback choice stays execution-only.
+    const judgment = judgeTtsSceneCache({
+      scene,
+      voice: params.voice,
+      providerName: params.provider.name,
+      language: params.language,
+      pauseSec: params.pauseSec,
+      voiceboxSpeed: params.voiceboxSpeed,
+      voiceboxSentencePauseSec: params.voiceboxSentencePauseSec,
+      audioDir,
+    });
+    if (judgment.verdict === "cached") {
       cached.push(scene.id);
       continue;
     }
-    pending.push({ idx, scene, wavPath, cacheKey });
+    pending.push({
+      idx,
+      scene,
+      wavPath: judgment.wavPath,
+      cacheKey: judgment.cacheKey,
+    });
   }
 
   /** One scene's synthesis, conversion and padding — the body of the old
@@ -2537,17 +2521,6 @@ async function appendSilenceToWav(
     return new Uint8Array(await readFile(out));
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => {});
-  }
-}
-
-async function readTtsMeta(wavPath: string): Promise<TtsCacheMeta | null> {
-  try {
-    const { readFile } = await import("node:fs/promises");
-    return JSON.parse(
-      await readFile(`${wavPath}.json`, "utf8"),
-    ) as TtsCacheMeta;
-  } catch {
-    return null;
   }
 }
 

@@ -2478,7 +2478,7 @@ ideas:
         publishedAt: 2026-12-11T01:18:21Z
   - id: 2026-11-20-how-a-22-year-old-prince-won-the-wars-th
     topic: How a 22-year-old prince won the wars that built the Tang
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-20
     note: "The road to the coup: battlefield genius created a political problem that
@@ -2497,6 +2497,31 @@ ideas:
       rank: 2
       eligible: true
       judged_at: 2026-12-11T07:34:30.956Z
+    drafting_at: 2026-12-13T11:00:06.741Z
+    project: how-a-22-year-old-prince-won-the-wars-th
+    drafted_at: 2026-12-13T11:02:33.845Z
+    progress:
+      make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-13T11:02:35.728Z"}'
+      make-zh: 2026-12-13T11:23:01.563Z
+      translate-en: 2026-12-13T11:25:23.143Z
+      publish-wechat-zh: 2026-12-13T11:26:23.751Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-13T11:23:01.665Z
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AUHx7svDu
+    publish:
+      wechat-zh:
+        title: 二十二岁的秦王从虎牢到洛阳
+        source: how-a-22-year-old-prince-won-the-wars-th
+        description: 公元六二一年，按一种常见的生年推算，李世民二十二岁。洛阳还没拿下，一支援军又从河北赶来。等到洛阳开门，两位称帝称王的对手都成了唐军的俘虏。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 360.533333
+        visible: 1
+        publishedAt: 2026-12-13T11:26:17Z
   - id: 2026-11-20-why-the-winning-brother-couldn-t-inherit
     topic: "Why the winning brother couldn't inherit: birthright vs merit"
     status: dropped

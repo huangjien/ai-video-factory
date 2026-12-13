@@ -162,3 +162,49 @@ export async function listFiles(dir: string): Promise<string[]> {
   await walk(dir);
   return out.sort();
 }
+
+/** The render-preview step's tail-cache spec: what the preview depends
+ *  on and which outputs must exist. ONE definition — the make step and
+ *  the dry-run impact table judge the same inputs from it. */
+export function renderTailCacheSpec(projectRoot: string): TailCacheSpec {
+  return {
+    anchor: path.join(projectRoot, "output", "preview.mp4"),
+    requires: [path.join(projectRoot, "output", "preview-faststart.mp4")],
+    inputs: async () => ({
+      content: [
+        path.join(projectRoot, "storyboard", "storyboard.yaml"),
+        ...(await listFiles(path.join(projectRoot, "captions"))),
+      ],
+      stamps: [
+        ...(await listFiles(path.join(projectRoot, "assets", "images"))),
+        ...(await listFiles(path.join(projectRoot, "assets", "frames"))),
+        // Footage clips are scene inputs too (VideoBackground): a
+        // replaced clip must invalidate the preview even though the
+        // storyboard and captions are unchanged.
+        ...(await listFiles(path.join(projectRoot, "assets", "video"))),
+        ...(await listFiles(path.join(projectRoot, "assets", "ai-video"))),
+      ],
+    }),
+  };
+}
+
+/** The mix step's tail-cache spec: narration + BGM + SFX + the rendered
+ *  preview, against the final mix. ONE definition for step and table. */
+export function mixTailCacheSpec(projectRoot: string): TailCacheSpec {
+  return {
+    anchor: path.join(projectRoot, "output", "final-mixed.mp4"),
+    requires: [],
+    inputs: async () => ({
+      content: [
+        path.join(projectRoot, "audio-config.yaml"),
+        path.join(projectRoot, "storyboard", "storyboard.yaml"),
+      ],
+      stamps: [
+        // The mix takes the rendered preview as its video source.
+        path.join(projectRoot, "output", "preview.mp4"),
+        ...(await listFiles(path.join(projectRoot, "assets", "audio"))),
+        ...(await listFiles(path.join(projectRoot, "assets", "audio-assets"))),
+      ],
+    }),
+  };
+}

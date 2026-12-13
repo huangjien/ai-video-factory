@@ -127,7 +127,8 @@ import {
   type StepJournal,
 } from "./make-journal.js";
 import {
-  listFiles,
+  mixTailCacheSpec,
+  renderTailCacheSpec,
   tailCacheHit,
   tailCacheKey,
   writeTailCache,
@@ -725,58 +726,18 @@ export async function runMake(
     );
 
     // 3. Render preview (compile article → VDSL → mp4).
-    await step(
-      "render-preview",
-      () =>
-        deps.renderPreview
-          ? deps.renderPreview(opts.projectRoot, article)
-          : runRenderPreview(opts.projectRoot, opts.requireFootage === true),
-      {
-        anchor: path.join(opts.projectRoot, "output", "preview.mp4"),
-        requires: [
-          path.join(opts.projectRoot, "output", "preview-faststart.mp4"),
-        ],
-        inputs: async () => ({
-          content: [
-            path.join(opts.projectRoot, "storyboard", "storyboard.yaml"),
-            ...(await listFiles(path.join(opts.projectRoot, "captions"))),
-          ],
-          stamps: [
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "images"),
-            )),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "frames"),
-            )),
-          ],
-        }),
-      },
+    await step("render-preview", () =>
+      deps.renderPreview
+        ? deps.renderPreview(opts.projectRoot, article)
+        : runRenderPreview(opts.projectRoot, opts.requireFootage === true),
+      renderTailCacheSpec(opts.projectRoot),
     );
 
     // 4. Mix narration + BGM + SFX cues.
     await step(
       "mix",
       () => (deps.mix ?? runMix)(opts.projectRoot, audioConfig),
-      {
-        anchor: path.join(opts.projectRoot, "output", "final-mixed.mp4"),
-        requires: [],
-        inputs: async () => ({
-          content: [
-            path.join(opts.projectRoot, "audio-config.yaml"),
-            path.join(opts.projectRoot, "storyboard", "storyboard.yaml"),
-          ],
-          stamps: [
-            // The mix takes the rendered preview as its video source.
-            path.join(opts.projectRoot, "output", "preview.mp4"),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "audio"),
-            )),
-            ...(await listFiles(
-              path.join(opts.projectRoot, "assets", "audio-assets"),
-            )),
-          ],
-        }),
-      },
+      mixTailCacheSpec(opts.projectRoot),
     );
   } catch {
     // runStep already recorded the failure; later steps depend on the

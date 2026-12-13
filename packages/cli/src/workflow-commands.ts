@@ -2,6 +2,7 @@ import type { Command } from "commander";
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
+import { enforceProductionGates } from "./production-gates.js";
 import {
   approveCheckpoint,
   lastSuccessfulStage,
@@ -114,6 +115,16 @@ export async function runResume(
   // not restart). Human gates still apply: the render step stops at the
   // approve gate and prints the approve command.
   if (existsSync(path.join(root, "article.md"))) {
+    // Production approval entry (PR 02): the standalone resume of an
+    // article project clears the same gates as `make` before any paid
+    // pipeline work. Exit 2 = pending human action, nothing spent.
+    const gate = enforceProductionGates({
+      projectSlug: path.basename(root),
+      ...(projectName !== undefined ? { projectArg: projectName } : {}),
+      cwd,
+      command: "resume",
+    });
+    if (gate !== null) return gate;
     console.log(
       `resume: make-flow project (last successful stage: ${last ?? "none"}, status ${state.status}) — re-running the idempotent pipeline`,
     );

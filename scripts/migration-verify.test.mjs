@@ -175,7 +175,7 @@ describe("fault injection", () => {
 });
 
 describe("scenario registry", () => {
-  it("registers the seven PR 01 scenarios", () => {
+  it("registers the ten PR 01+02 scenarios", () => {
     for (const name of [
       "dry-run-fresh",
       "make-complete",
@@ -184,6 +184,9 @@ describe("scenario registry", () => {
       "missing-asset",
       "resume-interrupt",
       "resume-noop",
+      "resume-standalone-blocked",
+      "resume-standalone-warm-blocked",
+      "resume-standalone-ok",
     ]) {
       expect(typeof SCENARIOS[name]).toBe("function");
     }

@@ -261,9 +261,15 @@ export function runCliUntil(
     child.on("exit", (code, signal) => {
       clearInterval(poll);
       clearTimeout(timer);
+      // Node's default SIGINT handler exits 130; when the signal lands
+      // outside that handler the process reports the signal instead. Both
+      // are the same interrupt — normalize to the shell convention.
+      const sigCode =
+        signal === "SIGINT" ? 130 : signal === "SIGKILL" ? 137 : null;
+      const killed = sigCode !== null || code === 130 || code === 137;
       resolve({
-        code: signal ? -1 : (code ?? 1),
-        killed: signal === "SIGINT" || signal === "SIGKILL",
+        code: killed ? (sigCode ?? code) : signal ? -1 : (code ?? 1),
+        killed,
         durationMs: Math.round(performance.now() - started),
         stdout: out,
         stderr: errOut,
@@ -566,6 +572,124 @@ export const SCENARIOS = {
       argv,
       ffprobe: probe && { duration: probe.format?.duration },
     };
+  },
+
+  "resume-standalone-blocked": async (repoRoot, runRoot, counter, env) => {
+    await materializeProject(repoRoot, runRoot, "approvals-complete");
+    // PR 02: standalone `resume` of an article project clears the same
+    // production gates as `make`. The store lives at the run root (the
+    // repo root make/resume resolve from --cwd).
+    await writeFile(
+      path.join(runRoot, "backlog.yaml"),
+      ":\n  - [unclosed\n",
+      "utf8",
+    );
+    const argv = ["resume", "sample", "--cwd", runRoot];
+    const r = await runCli(repoRoot, argv, env);
+    const project = path.join(runRoot, "projects", "sample");
+    const journal = await readdir(path.join(project, "runs")).catch(() => []);
+    const outputs = await readdir(path.join(project, "output")).catch(() => []);
+    const checks = [
+      check(
+        "resume blocked with exit 2 on corrupt backlog",
+        r.code === 2,
+        `exit=${r.code}\n${(r.stdout + r.stderr).slice(-300)}`,
+      ),
+      check(
+        "fail-closed message present",
+        /backlog.yaml 无法解析/.test(r.stdout + r.stderr),
+        "",
+      ),
+      check(
+        "pipeline never started (no journal entries, no outputs)",
+        !journal.some((f) => f.startsWith("make-")) &&
+          !outputs.some((f) => f.endsWith(".mp4")),
+        `journal=${journal.join(",")} output=${outputs.join(",")}`,
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
+  },
+
+  "resume-standalone-warm-blocked": async (repoRoot, runRoot, counter, env) => {
+    await materializeProject(repoRoot, runRoot, "approvals-complete");
+    const warm = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
+      env,
+    );
+    if (warm.code !== 0)
+      return {
+        checks: [check("warm-up make exits 0", false, `exit=${warm.code}`)],
+      };
+    // Warm cache must NOT skip the approval entry (plan PR 02 real-CLI box).
+    await writeFile(
+      path.join(runRoot, "backlog.yaml"),
+      ":\n  - [unclosed\n",
+      "utf8",
+    );
+    const argv = ["resume", "sample", "--cwd", runRoot];
+    const r = await runCli(repoRoot, argv, env);
+    const checks = [
+      check(
+        "warm-cache resume still gated (exit 2)",
+        r.code === 2,
+        `exit=${r.code}`,
+      ),
+      check(
+        "fail-closed message present",
+        /backlog.yaml 无法解析/.test(r.stdout + r.stderr),
+        "",
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
+  },
+
+  "resume-standalone-ok": async (repoRoot, runRoot, counter, env) => {
+    await materializeProject(repoRoot, runRoot, "approvals-complete");
+    const warm = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
+      env,
+    );
+    if (warm.code !== 0)
+      return {
+        checks: [check("warm-up make exits 0", false, `exit=${warm.code}`)],
+      };
+    const argv = ["resume", "sample", "--cwd", runRoot];
+    const r = await runCli(repoRoot, argv, env);
+    const final = path.join(
+      runRoot,
+      "projects",
+      "sample",
+      "output",
+      "final-mixed.mp4",
+    );
+    const checks = [
+      // Observed baseline (PR 02): a clean store lets standalone resume
+      // enter the idempotent pipeline; the warm project completes offline.
+      check(
+        "resume with clean store enters the pipeline (exit 0)",
+        r.code === 0,
+        `exit=${r.code}\n${(r.stdout + r.stderr).slice(-300)}`,
+      ),
+      check("final still present", existsSync(final), final),
+      check(
+        "external calls = 0 (idempotent, nothing re-spent)",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
   },
 
   "resume-noop": async (repoRoot, runRoot, counter, env) => {

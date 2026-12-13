@@ -242,6 +242,7 @@ describe("computeMakeImpact", () => {
               leadInSec: scene.lead_in_sec,
               model: undefined,
             }),
+            bytes: 4, // the RIFF stub written above — sidecars record size since PR 03
           }),
           "utf8",
         );
@@ -285,6 +286,7 @@ describe("computeMakeImpact", () => {
               leadInSec: scene.lead_in_sec,
               model: undefined,
             }),
+            bytes: 4, // the RIFF stub written above — sidecars record size since PR 03
           }),
           "utf8",
         );

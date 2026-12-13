@@ -22,6 +22,7 @@ import {
   mkdir,
   rm,
   writeFile,
+  readFile,
   copyFile,
   truncate,
   readdir,
@@ -160,19 +161,23 @@ export async function materializeProject(
   repoRoot,
   runRoot,
   state = "approvals-missing",
+  opts = {},
 ) {
   const env = sanitizeEnv(null);
-  const project = path.join(runRoot, "projects", "sample");
+  const id = opts.id ?? "sample";
+  const project = path.join(runRoot, "projects", id);
   await mkdir(path.join(runRoot, "projects"), { recursive: true });
 
-  const r = await runCli(repoRoot, ["new", "sample", "--cwd", runRoot], env);
+  const newArgs = ["new", id, "--cwd", runRoot];
+  if (opts.format === "vertical") newArgs.push("--format", "vertical");
+  const r = await runCli(repoRoot, newArgs, env);
   if (r.code !== 0)
     throw new Error(`video new failed (${r.code}): ${r.stderr}`);
 
-  await copyFile(
-    path.join(FIXTURE_DIR, "article.md"),
-    path.join(project, "article.md"),
-  );
+  const article = (
+    await readFile(path.join(FIXTURE_DIR, "article.md"), "utf8")
+  ).replace("project: sample", `project: ${id}`);
+  await writeFile(path.join(project, "article.md"), article, "utf8");
   await copyFile(
     path.join(FIXTURE_DIR, "audio-config.yaml"),
     path.join(project, "audio-config.yaml"),
@@ -197,7 +202,7 @@ export async function materializeProject(
     );
     const a = await runCli(
       repoRoot,
-      ["approve", "storyboard", "sample", "--cwd", runRoot],
+      ["approve", "storyboard", id, "--cwd", runRoot],
       env,
     );
     if (a.code !== 0)
@@ -205,7 +210,7 @@ export async function materializeProject(
   } else if (state === "approvals-complete") {
     const a = await runCli(
       repoRoot,
-      ["approve", "storyboard", "sample", "--cwd", runRoot],
+      ["approve", "storyboard", id, "--cwd", runRoot],
       env,
     );
     if (a.code !== 0)
@@ -285,6 +290,23 @@ const OFFLINE_PLAN_FLAGS = [
   "off",
   "--voice-cast",
   "off",
+];
+
+const makeArgv = (repoRoot, runRoot) => [
+  "make",
+  "sample",
+  "--cwd",
+  runRoot,
+  ...OFFLINE_PLAN_FLAGS,
+];
+
+const resumeArgv = (repoRoot, runRoot) => [
+  "make",
+  "sample",
+  "--cwd",
+  runRoot,
+  "--resume",
+  ...OFFLINE_PLAN_FLAGS,
 ];
 
 function check(name, pass, detail) {
@@ -712,6 +734,141 @@ export const SCENARIOS = {
       ),
     ];
     return { checks, argv };
+  },
+
+  "vertical-reuse": async (repoRoot, runRoot, counter, env) => {
+    // PR 04 real-CLI box: the vertical variant reuses narration identically
+    // (the TTS path is format-independent). English/ fed-video fixtures
+    // need `video translate` (a live model) and land with PR 07/08.
+    await materializeProject(repoRoot, runRoot, "approvals-complete", {
+      id: "sample-v",
+      format: "vertical",
+    });
+    const argv = [
+      "make",
+      "sample-v",
+      "--cwd",
+      runRoot,
+      "--resume",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    const warm = await runCli(
+      repoRoot,
+      ["make", "sample-v", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
+      env,
+    );
+    if (warm.code !== 0)
+      return {
+        checks: [
+          check(
+            "warm-up vertical make exits 0",
+            false,
+            `exit=${warm.code}\n${(warm.stdout + warm.stderr).slice(-300)}`,
+          ),
+        ],
+      };
+    const r = await runCli(repoRoot, argv, env);
+    const checks = [
+      check(
+        "vertical make completes (1080x1920)",
+        warm.code === 0,
+        `exit=${warm.code}`,
+      ),
+      check(
+        "resume reuses all narration (2 cached, 0 synthesized)",
+        /tts: 2 cached, 0 synthesized/.test(r.stdout + r.stderr),
+        `exit=${r.code}`,
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
+  },
+
+  "dry-run-prediction": async (repoRoot, runRoot, counter, env) => {
+    // PR 04: the impact table and the execution consume the same judgment,
+    // so the dry-run prediction must match what the build then does.
+    const ttsPrediction = (output) => {
+      const all = /tts: all (\d+) cached/.exec(output);
+      if (all) return { spend: 0, cached: Number(all[1]) };
+      const m =
+        /tts: (\d+) synthesize, (\d+) re-synth, (\d+) cached(?:, (\d+) undetermined)?/.exec(
+          output,
+        );
+      if (!m) return null;
+      return {
+        spend: Number(m[1]) + Number(m[2]) + Number(m[4] ?? 0),
+        cached: Number(m[3]),
+      };
+    };
+    const ttsSpend = (output) => {
+      const m = /tts: (\d+) cached, (\d+) synthesized/.exec(output);
+      return m ? { cached: Number(m[1]), synthesized: Number(m[2]) } : null;
+    };
+    await materializeProject(repoRoot, runRoot, "approvals-complete");
+    const predictArgv = [
+      "make",
+      "sample",
+      "--cwd",
+      runRoot,
+      "--dry-run",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    const predicted = ttsPrediction(
+      await runCli(repoRoot, predictArgv, env).then((r) => r.stdout + r.stderr),
+    );
+    if (!predicted)
+      return {
+        checks: [
+          check("dry-run prints a tts prediction", false, "no tts line"),
+        ],
+      };
+
+    const made = ttsSpend(
+      await runCli(repoRoot, makeArgv(repoRoot, runRoot), env).then(
+        (r) => r.stdout + r.stderr,
+      ),
+    );
+    if (!made)
+      return {
+        checks: [check("make prints tts spend counts", false, "no tts line")],
+      };
+
+    // Warm state: the table must predict the resume's spend too.
+    const warmPredicted = ttsPrediction(
+      await runCli(repoRoot, predictArgv, env).then((r) => r.stdout + r.stderr),
+    );
+    const resumed = ttsSpend(
+      await runCli(repoRoot, resumeArgv(repoRoot, runRoot), env).then(
+        (r) => r.stdout + r.stderr,
+      ),
+    );
+    const checks = [
+      check(
+        "cold prediction matches build (spend == synthesized)",
+        predicted.spend === made.synthesized &&
+          predicted.cached === 0 &&
+          made.cached === 0,
+        `predicted spend=${predicted.spend} cached=${predicted.cached}; built cached=${made.cached} synthesized=${made.synthesized}`,
+      ),
+      check(
+        "warm prediction matches resume",
+        warmPredicted &&
+          resumed &&
+          warmPredicted.cached === resumed.cached &&
+          warmPredicted.spend === resumed.synthesized,
+        `predicted=${JSON.stringify(warmPredicted)}; resumed=${JSON.stringify(resumed)}`,
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv: predictArgv };
   },
 
   "resume-noop": async (repoRoot, runRoot, counter, env) => {

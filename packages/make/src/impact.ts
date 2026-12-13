@@ -29,9 +29,7 @@ import {
 } from "./visual-cache.js";
 import {
   effectiveTtsVoice,
-  ttsCacheInputsFor,
-  ttsCacheKey,
-  ttsCacheModelFor,
+  judgeTtsSceneCache,
   ttsCacheProviderName,
   ttsScenesFromArticle,
 } from "./tts-cache.js";
@@ -67,6 +65,9 @@ export interface MakeImpact {
   ttsSynthesize: string[];
   ttsResynth: string[];
   ttsCached: string[];
+  /** Key matches but the sidecar predates the byte-size trust check —
+   *  execution re-synthesizes these once; the table cannot promise. */
+  ttsUndetermined: string[];
   /** Scene ids the renderer will re-render (fragment hash vs sidecar). */
   scenesRender: string[];
   scenesCached: string[];
@@ -173,6 +174,7 @@ export function computeMakeImpact(
   const ttsSynthesize: string[] = [];
   const ttsResynth: string[] = [];
   const ttsCached: string[] = [];
+  const ttsUndetermined: string[] = [];
   const audioDir = path.join(projectRoot, "assets", "audio");
   const audioCfgText = readTextSafe(
     path.join(projectRoot, "audio-config.yaml"),
@@ -188,60 +190,49 @@ export function computeMakeImpact(
       warnings.push("audio-config.yaml unreadable — TTS impact approximate");
     }
   }
-  // Same resolution order as runTts: frontmatter.voice, else the language
-  // default. (This used to read audio-config.yaml's `voice:`, which make
-  // ignores on the synthesis path — the table lied whenever the two files
-  // disagreed.)
+  // Voice resolution mirrors runTts: frontmatter wins, else the language
+  // default for the resolved backend. Under --fake the run synthesizes in
+  // the fake namespace, so the table judges under the same name.
   const effectiveVoice = effectiveTtsVoice(
     article.frontmatter.voice,
     article.frontmatter.language,
-    article.frontmatter.tts_provider,
+    opts.fake === true ? "fake" : article.frontmatter.tts_provider,
   );
-  // --fake runs synthesize under the "fake" provider namespace; the impact
-  // report has no fake flag, so it can over-report resynthesis there.
-  const effectiveTtsProvider = ttsCacheProviderName(
-    article.frontmatter.tts_provider,
-  );
-  ttsScenesFromArticle(article).forEach((scene) => {
-    const wav = path.join(audioDir, `${scene.id}.wav`);
-    if (!existsSync(wav)) {
-      ttsSynthesize.push(scene.id);
-      return;
-    }
-    const meta = readTextSafe(`${wav}.json`);
-    // The SAME key the render computes — same inputs, same function. The
-    // table used to drop the scene's lead-in, so it reported a
-    // re-synthesis the render never made.
-    const key = ttsCacheKey(
-      ttsCacheInputsFor(scene, {
-        voice: effectiveVoice,
-        pauseSec,
-        providerName: effectiveTtsProvider,
-        language: article.frontmatter.language,
-        voiceboxSpeed:
-          typeof article.frontmatter.tts_speed === "number"
-            ? article.frontmatter.tts_speed
-            : undefined,
-        voiceboxSentencePauseSec:
-          typeof article.frontmatter.tts_sentence_pause_sec === "number"
-            ? article.frontmatter.tts_sentence_pause_sec
-            : undefined,
-        model: ttsCacheModelFor(effectiveTtsProvider),
-      }),
-    );
-    if (meta !== null) {
-      try {
-        const m = JSON.parse(meta) as { cacheKey?: string };
-        if (m.cacheKey === key) {
-          ttsCached.push(scene.id);
-          return;
-        }
-      } catch {
-        /* fall through to resynth */
-      }
-    }
-    ttsResynth.push(scene.id);
-  });
+  // --fake runs synthesize under the "fake" provider namespace — the
+  // table must key its judgment there too, or it reports re-synthesis
+  // for scenes the run cached (the old divergence PR 04 removed).
+  const effectiveTtsProvider =
+    opts.fake === true
+      ? "fake"
+      : ttsCacheProviderName(article.frontmatter.tts_provider);
+  // The ONE cache judgment (PR 04) — same key derivation, sidecar
+  // comparison and byte-size trust the synthesis run uses. The table
+  // feeds its best static resolution of provider/voice; when the runtime
+  // degradation chain picks a different backend, the keys differ and the
+  // table over-reports re-synthesis (documented, safe direction).
+  for (const scene of ttsScenesFromArticle(article)) {
+    const judgment = judgeTtsSceneCache({
+      scene,
+      voice: effectiveVoice,
+      providerName: effectiveTtsProvider,
+      language: article.frontmatter.language,
+      pauseSec,
+      voiceboxSpeed:
+        typeof article.frontmatter.tts_speed === "number"
+          ? article.frontmatter.tts_speed
+          : undefined,
+      voiceboxSentencePauseSec:
+        typeof article.frontmatter.tts_sentence_pause_sec === "number"
+          ? article.frontmatter.tts_sentence_pause_sec
+          : undefined,
+      audioDir,
+    });
+    if (judgment.verdict === "cached") ttsCached.push(judgment.sceneId);
+    else if (judgment.verdict === "synthesize")
+      ttsSynthesize.push(judgment.sceneId);
+    else if (judgment.verdict === "resynth") ttsResynth.push(judgment.sceneId);
+    else ttsUndetermined.push(judgment.sceneId);
+  }
 
   // ── Scene renders (fragment hash vs renderer cache sidecar) ─────────
   const scenesRender: string[] = [];
@@ -399,6 +390,7 @@ export function computeMakeImpact(
     ttsSynthesize,
     ttsResynth,
     ttsCached,
+    ttsUndetermined,
     scenesRender,
     scenesCached,
     visualsGate,
@@ -429,11 +421,16 @@ export function formatImpact(impact: MakeImpact): string[] {
       `  generate: ${impact.imageGenerate.map((n) => `scene_${n}`).join(", ")}`,
     );
   const tts =
-    impact.ttsSynthesize.length === 0 && impact.ttsResynth.length === 0
+    impact.ttsSynthesize.length === 0 &&
+    impact.ttsResynth.length === 0 &&
+    impact.ttsUndetermined.length === 0
       ? `tts: all ${impact.ttsCached.length} cached`
       : `tts: ${impact.ttsSynthesize.length} synthesize, ` +
         `${impact.ttsResynth.length} re-synth, ` +
-        `${impact.ttsCached.length} cached`;
+        `${impact.ttsCached.length} cached` +
+        (impact.ttsUndetermined.length > 0
+          ? `, ${impact.ttsUndetermined.length} undetermined`
+          : "");
   lines.push(tts);
   if (impact.ttsResynth.length > 0)
     lines.push(`  re-synth: ${impact.ttsResynth.join(", ")}`);

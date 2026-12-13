@@ -67,6 +67,14 @@ export async function tailCacheKey(inputs: TailCacheInputs): Promise<string> {
   for (const file of [...inputs.stamps].sort()) {
     hash.update(`\u0000stamp\u0000${file}\u0000${await hashStamp(file)}`);
   }
+  if (process.env["TAIL_KEY_TRACE"] === "1") {
+    for (const file of [...inputs.content].sort()) {
+      console.error(`[tailtrace] content ${file} ${await hashContent(file)}`);
+    }
+    for (const file of [...inputs.stamps].sort()) {
+      console.error(`[tailtrace] stamp ${file} ${await hashStamp(file)}`);
+    }
+  }
   return hash.digest("hex");
 }
 
@@ -201,10 +209,13 @@ export function mixTailCacheSpec(projectRoot: string): TailCacheSpec {
       content: [
         path.join(projectRoot, "audio-config.yaml"),
         path.join(projectRoot, "storyboard", "storyboard.yaml"),
+        // The mix takes the rendered preview as its video source. Content
+        // identity, not a stamp: the concat rewrites the file on every
+        // render step run (same bytes, new mtime), and a stamp here made
+        // the mix re-run forever (PR 06).
+        path.join(projectRoot, "output", "preview.mp4"),
       ],
       stamps: [
-        // The mix takes the rendered preview as its video source.
-        path.join(projectRoot, "output", "preview.mp4"),
         ...(await listFiles(path.join(projectRoot, "assets", "audio"))),
         ...(await listFiles(path.join(projectRoot, "assets", "audio-assets"))),
       ],

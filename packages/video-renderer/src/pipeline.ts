@@ -21,7 +21,7 @@ import {
   readSceneCacheMeta,
   sceneCacheFile,
   sceneCacheUsable,
-  sceneClipPath,
+  sceneRenderTerms,
   sceneImageDigest,
   scenesDirFor,
   writeSceneCacheMeta,
@@ -293,8 +293,6 @@ async function renderScenesIncrementally(
   for (const [index, scene] of renderPlan.scenes.entries()) {
     const file = sceneCacheFile(scenesDir, scene.index, scene.id);
     result.sceneFiles[index] = file;
-    const frag = extractSceneFragment(storyboardText, scene.id);
-    const sceneHash = frag === null ? null : hashSceneFragment(frag);
     // Compiled caption cues are a render input the fragment cannot see
     // (split + wrap run at compile time) — fold them into the sidecar so a
     // cue/width change regenerates the scene instead of replaying old
@@ -314,7 +312,6 @@ async function renderScenesIncrementally(
       typeof scene.props?.src === "string"
         ? (scene.props as { src: string }).src
         : null;
-    const imageHash = imageSrc === null ? null : sceneImageDigest(imageSrc);
     // The Pillow text-overlay PNG is composited INTO the frame at render
     // time, so its content is a render input too (2026-10-24: banners
     // re-rendered with a CJK font while cached scene mp4s kept the old
@@ -323,30 +320,25 @@ async function renderScenesIncrementally(
       typeof scene.props?.textOverlaySrc === "string"
         ? (scene.props as { textOverlaySrc: string }).textOverlaySrc
         : null;
-    const overlayHash =
-      overlaySrc === null ? null : sceneImageDigest(overlaySrc);
-    // A public-domain clip (assets/video/scene_N.mp4, rendered as
-    // VideoBackground) is a render input the same way: placing or
-    // replacing one must invalidate the cached scene mp4 (2026-11-21).
-    const clipPath = sceneClipPath(root, scene.id, index);
-    const clipHash = clipPath === null ? null : sceneImageDigest(clipPath);
     const sidecar = readSceneCacheMeta(file);
-    // The sidecar says the INPUTS are unchanged; the file itself says
-    // whether the pixels are still there. A sidecar without its mp4 (a
-    // disk cleaned of renders, a truncated copy, a deleted cache) must
-    // NOT count as fresh — the concat would then fail on a missing file.
-    if (
-      sceneCacheUsable(file, sidecar, {
-        sceneHash,
-        projectHash,
-        rendererRevision: RENDERER_REVISION,
-        captionsHash,
-        imageHash,
-        overlayHash,
-        ...(clipHash !== null ? { clipHash } : {}),
-        audio: { path: audioPath, mtimeMs: audioM },
-      })
-    ) {
+    // PR 06: the terms come from the ONE builder shared with the dry-run
+    // impact table (which omits the compiled-plan terms). The sidecar
+    // says the INPUTS are unchanged; the file itself says whether the
+    // pixels are still there — a sidecar without its mp4 must NOT count
+    // as fresh (the concat would fail on the missing file).
+    const terms = sceneRenderTerms({
+      projectRoot: root,
+      storyboardText,
+      sceneIndex: index,
+      sceneId: scene.id,
+      imageSrc,
+      overlaySrc,
+      projectHash,
+      captionsHash,
+      audioPath,
+      audioMtimeMs: audioM,
+    });
+    if (sceneCacheUsable(file, sidecar, terms)) {
       log(`  scene ${scene.id}: cached`);
       result.cachedSceneIds.push(scene.id);
       continue;
@@ -357,12 +349,14 @@ async function renderScenesIncrementally(
       sceneId: scene.id,
       file,
       meta: {
-        sceneHash: sceneHash ?? "",
+        sceneHash: terms.sceneHash ?? "",
         projectHash,
         ...(captionsHash !== null ? { captionsHash } : {}),
-        ...(imageHash !== null ? { imageHash } : {}),
-        ...(overlayHash !== null ? { overlayHash } : {}),
-        ...(clipHash !== null ? { clipHash } : {}),
+        ...(terms.imageHash != null ? { imageHash: terms.imageHash } : {}),
+        ...(terms.overlayHash != null
+          ? { overlayHash: terms.overlayHash }
+          : {}),
+        ...(terms.clipHash != null ? { clipHash: terms.clipHash } : {}),
         rendererRevision: RENDERER_REVISION,
         ...(audioPath !== null ? { audioPath, audioMtimeMs: audioM } : {}),
         renderedAt: new Date().toISOString(),

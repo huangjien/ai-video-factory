@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { extractSceneFragment, hashSceneFragment } from "@video/workflow";
 import { createHash } from "node:crypto";
 import path from "node:path";
 
@@ -262,4 +263,77 @@ export function readSceneCacheMeta(file: string): SceneCacheMeta | null {
 
 export function writeSceneCacheMeta(file: string, meta: SceneCacheMeta): void {
   writeFileSync(`${file}.json`, JSON.stringify(meta, null, 2), "utf8");
+}
+
+export interface SceneRenderTermInputs {
+  projectRoot: string;
+  /** The storyboard text — the fragment hash reads it. */
+  storyboardText: string;
+  /** 0-based scene index (file naming + clip fallback). */
+  sceneIndex: number;
+  /** The storyboard's own scene id. */
+  sceneId: string;
+  /** Resolved ImageBackground src (absolute or project-relative), or null. */
+  imageSrc: string | null;
+  /** Resolved Pillow overlay PNG src, or null. */
+  overlaySrc: string | null;
+  /** The compiled render plan's terms — the dry-run omits these. */
+  projectHash?: string;
+  captionsHash?: string | null;
+  audioPath?: string | null;
+  audioMtimeMs?: number;
+}
+
+/**
+ * Assemble the per-scene freshness terms — ONE definition of "which
+ * files feed which term", shared by the renderer and the dry-run
+ * impact table. Before this, the two sides maintained parallel
+ * assemblies and drifted by hand (captions 2026-10-17, image bytes
+ * 2026-10-24, clip paths until PR 06: the table guessed the clip file
+ * with a regex while the renderer used sceneClipPath's two-directory
+ * convention). Omitted terms stay skipped, never guessed.
+ */
+export function sceneRenderTerms(
+  inputs: SceneRenderTermInputs,
+): SceneCacheTerms {
+  const frag = extractSceneFragment(inputs.storyboardText, inputs.sceneId);
+  // Compiled plans embed scene images as data: URIs — they must reach
+  // sceneImageDigest untouched (it hashes the decoded bytes); only file
+  // paths get project-relative resolution.
+  const resolve = (src: string): string =>
+    src.startsWith("data:")
+      ? src
+      : path.isAbsolute(src)
+        ? src
+        : path.join(inputs.projectRoot, src);
+  const imageHash =
+    inputs.imageSrc === null
+      ? null
+      : sceneImageDigest(resolve(inputs.imageSrc));
+  const overlayHash =
+    inputs.overlaySrc === null
+      ? null
+      : sceneImageDigest(resolve(inputs.overlaySrc));
+  const clipFile = sceneClipPath(
+    inputs.projectRoot,
+    inputs.sceneId,
+    inputs.sceneIndex,
+  );
+  const clipHash = clipFile === null ? null : sceneImageDigest(clipFile);
+  return {
+    sceneHash: frag === null ? null : hashSceneFragment(frag),
+    rendererRevision: RENDERER_REVISION,
+    ...(inputs.projectHash !== undefined
+      ? { projectHash: inputs.projectHash }
+      : {}),
+    ...(inputs.captionsHash !== undefined
+      ? { captionsHash: inputs.captionsHash }
+      : {}),
+    ...(imageHash !== null ? { imageHash } : {}),
+    ...(overlayHash !== null ? { overlayHash } : {}),
+    ...(clipHash !== null ? { clipHash } : {}),
+    ...(inputs.audioPath !== undefined
+      ? { audio: { path: inputs.audioPath, mtimeMs: inputs.audioMtimeMs ?? 0 } }
+      : {}),
+  };
 }

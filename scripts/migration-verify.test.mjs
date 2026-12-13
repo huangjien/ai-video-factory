@@ -175,7 +175,7 @@ describe("fault injection", () => {
 });
 
 describe("scenario registry", () => {
-  it("registers the ten PR 01+02 scenarios", () => {
+  it("registers every scenario", () => {
     for (const name of [
       "dry-run-fresh",
       "make-complete",
@@ -187,6 +187,9 @@ describe("scenario registry", () => {
       "resume-standalone-blocked",
       "resume-standalone-warm-blocked",
       "resume-standalone-ok",
+      "vertical-reuse",
+      "dry-run-prediction",
+      "image-prediction",
     ]) {
       expect(typeof SCENARIOS[name]).toBe("function");
     }

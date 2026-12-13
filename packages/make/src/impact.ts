@@ -20,7 +20,7 @@ import {
   RENDERER_REVISION,
 } from "@video/video-renderer";
 import {
-  imageCacheKey,
+  judgeImageSceneCache,
   readImageCacheSidecar,
   requestedImageSize,
   selfRenderedSceneNumbers,
@@ -145,28 +145,26 @@ export function computeMakeImpact(
       // sidecar, without re-running the retrieval.
       const sourceDigest =
         cast === null ? (readSceneSource(imageDir, n)?.digest ?? "") : "";
-      const key = imageCacheKey({
+      // The ONE image judgment (PR 05) — key assembly, sidecar comparison
+      // and the legacy-adoption guard (a sidecar-less jpg under a
+      // text-baking scene is NOT adoptable) shared with the execution run.
+      const judgment = judgeImageSceneCache({
         sceneNumber: n,
         visual,
         imageStyle,
         provider,
         learnedDigest,
-        promptRevision: IMAGE_PROMPT_REVISION,
         bakeDigest: bakeDigestFor(n, bakeManifest),
         sourceDigest,
         ...(cast === null ? {} : { castDigest: cast.digest }),
         width: reqWidth,
         height: reqHeight,
+        imageDir,
       });
-      const jpg = path.join(imageDir, `scene_${n}.jpg`);
-      if (!existsSync(jpg)) {
-        imageGenerate.push(n);
-        return;
-      }
-      const sidecar = readImageCacheSidecar(jpg);
-      if (sidecar === null && cast === null) imageAdopt.push(n);
-      else if (sidecar?.cacheKey === key) imageCached.push(n);
-      else imageRegenerate.push(n);
+      if (judgment.verdict === "generate") imageGenerate.push(n);
+      else if (judgment.verdict === "regenerate") imageRegenerate.push(n);
+      else if (judgment.verdict === "adopt") imageAdopt.push(n);
+      else imageCached.push(n);
     });
   }
 

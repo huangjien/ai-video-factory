@@ -871,6 +871,92 @@ export const SCENARIOS = {
     return { checks, argv: predictArgv };
   },
 
+  "image-prediction": async (repoRoot, runRoot, counter, env) => {
+    // PR 05 real-CLI box: the image table predicts what the mock run does.
+    // Mock is offline (tiny rasters), so the full cold → warm cycle runs
+    // under interception.
+    await materializeProject(repoRoot, runRoot, "approvals-complete");
+    const predictFlags = [
+      "--fake",
+      "--image-provider",
+      "mock",
+      "--image-sources",
+      "off",
+      "--voice-cast",
+      "off",
+    ];
+    const imagesLine = (output) => {
+      const all = /images: all (\d+) cached/.exec(output);
+      if (all) return { spend: 0, cached: Number(all[1]) };
+      const m =
+        /images: (\d+) generate, (\d+) regenerate \(stale\), (\d+) adopt \(legacy\), (\d+) cached/.exec(
+          output,
+        );
+      if (!m) return null;
+      return {
+        generate: Number(m[1]),
+        regenerate: Number(m[2]),
+        adopt: Number(m[3]),
+        cached: Number(m[4]),
+      };
+    };
+    const predictArgv = [
+      "make",
+      "sample",
+      "--cwd",
+      runRoot,
+      "--dry-run",
+      ...predictFlags,
+    ];
+    const coldPredicted = imagesLine(
+      await runCli(repoRoot, predictArgv, env).then((r) => r.stdout + r.stderr),
+    );
+    if (!coldPredicted)
+      return {
+        checks: [
+          check("dry-run prints an images prediction", false, "no images line"),
+        ],
+      };
+    const made = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, ...predictFlags],
+      env,
+    );
+    const warmPredicted = imagesLine(
+      await runCli(repoRoot, predictArgv, env).then((r) => r.stdout + r.stderr),
+    );
+    const resumed = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, "--resume", ...predictFlags],
+      env,
+    );
+    const checks = [
+      check(
+        "cold table predicts adopt for both shipped legacy jpgs (no spend)",
+        coldPredicted.generate === 0 &&
+          coldPredicted.regenerate === 0 &&
+          coldPredicted.adopt === 2,
+        JSON.stringify(coldPredicted),
+      ),
+      check("cold mock build exits 0", made.code === 0, `exit=${made.code}`),
+      check(
+        "warm table predicts all cached, resume regenerates nothing",
+        warmPredicted &&
+          warmPredicted.spend === 0 &&
+          warmPredicted.cached === 2 &&
+          resumed.code === 0 &&
+          !/stale image|regenerating/.test(resumed.stdout + resumed.stderr),
+        `predicted=${JSON.stringify(warmPredicted)}; resume exit=${resumed.code}`,
+      ),
+      check(
+        "external calls = 0 (mock stays offline)",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv: predictArgv };
+  },
+
   "resume-noop": async (repoRoot, runRoot, counter, env) => {
     const project = await materializeProject(
       repoRoot,

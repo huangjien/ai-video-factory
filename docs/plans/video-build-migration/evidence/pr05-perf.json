@@ -1,0 +1,20 @@
+{
+  "ts": "2026-12-13T10:28:51.843Z",
+  "gitSha": "9682abd8f08237afe63f999240b48d6feb14f658",
+  "runs": 5,
+  "times": [
+    255,
+    255,
+    255,
+    265,
+    266
+  ],
+  "medianMs": 255,
+  "compare": {
+    "baselineMs": 233,
+    "baselineSha": "19291f867beff433c726df2b2e08db2fc3b3a85d",
+    "budgetMs": 100,
+    "deltaMs": 22,
+    "withinBudget": true
+  }
+}

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, beforeAll, afterAll } from "vitest";
 import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, rm, writeFile, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -359,5 +359,132 @@ describe("the title card is an image component", () => {
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  });
+});
+
+// PR 05 — the ONE image cache judgment: verdict mapping, then the
+// equivalence harness proving the dry-run table predicts the next run.
+import { judgeImageSceneCache } from "./visual-cache.js";
+import { computeMakeImpact } from "./index.js";
+
+const IMG_ARTICLE = `---
+project: img-judge
+language: zh-CN
+duration_target_sec: 12
+voice: zh-CN-YunjianNeural
+image_provider: mock
+---
+
+# 标题
+
+## Scenes
+
+\`\`\`yaml
+scenes:
+  - id: scene_1
+    duration: 5
+    caption: 一
+    visual: 列表要点甲
+    narration: 第一句。
+  - id: scene_2
+    duration: 5
+    caption: 二
+    visual: 列表要点乙
+    narration: 第二句。
+\`\`\`
+`;
+
+describe("judgeImageSceneCache — verdict mapping and table equivalence", () => {
+  let dir: string;
+  let project: string;
+  const imageDirOf = () => path.join(project, "assets", "images");
+  const judgeScene1 = () =>
+    judgeImageSceneCache({
+      sceneNumber: 1,
+      visual: "列表要点甲",
+      imageStyle: "flat-vector",
+      provider: "mock",
+      learnedDigest: "",
+      bakeDigest: "",
+      sourceDigest: "",
+      width: 64,
+      height: 36,
+      imageDir: imageDirOf(),
+    });
+
+  beforeAll(async () => {
+    dir = await mkProject();
+    project = dir;
+    await writeFile(path.join(project, "article.md"), IMG_ARTICLE, "utf8");
+    await writeFile(
+      path.join(project, "audio-config.yaml"),
+      "voice: zh-CN-YunjianNeural\nbgm: calm\n",
+      "utf8",
+    );
+  });
+
+  afterAll(async () => {
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it("generate → cached, then regenerate on a visual edit", async () => {
+    const impact = computeMakeImpact(project, { imageProvider: "mock" });
+    expect(impact.imageGenerate).toEqual([1, 2]);
+
+    await generateSceneVisuals(
+      project,
+      parseArticleWithRecovery(IMG_ARTICLE).article,
+      {
+        provider: "mock",
+      },
+    );
+    // Mock writes real sidecars: the judge now says cached.
+    expect(judgeScene1().verdict).toBe("cached");
+    const after = computeMakeImpact(project, { imageProvider: "mock" });
+    expect(after.imageCached).toEqual([1, 2]);
+    expect(after.imageGenerate).toEqual([]);
+
+    // A visual edit: the table predicts regeneration and the run regenerates.
+    const edited = IMG_ARTICLE.replace("列表要点乙", "列表要点改");
+    await writeFile(path.join(project, "article.md"), edited, "utf8");
+    const editedImpact = computeMakeImpact(project, { imageProvider: "mock" });
+    expect(editedImpact.imageRegenerate).toEqual([2]);
+    expect(editedImpact.imageCached).toEqual([1]);
+    await generateSceneVisuals(
+      project,
+      parseArticleWithRecovery(edited).article,
+      { provider: "mock" },
+    );
+    const repaired = computeMakeImpact(project, { imageProvider: "mock" });
+    expect(repaired.imageCached).toEqual([1, 2]);
+  });
+
+  it("a sidecar-less legacy jpg is adopted only when the scene bakes no text", async () => {
+    // Delete scene_1's sidecar: legacy jpg, no bake → adopt.
+    await rm(path.join(imageDirOf(), "scene_1.cache.json"), { force: true });
+    expect(judgeScene1().verdict).toBe("adopt");
+
+    // With baked text on the scene, the same legacy jpg is NOT adoptable —
+    // its on-disk typography predates baking. (The old table missed this
+    // guard; the run regenerated while the table said adopt.)
+    const baked = judgeImageSceneCache({
+      sceneNumber: 1,
+      visual: "列表要点甲",
+      imageStyle: "flat-vector",
+      provider: "mock",
+      learnedDigest: "",
+      bakeDigest: "abc123",
+      sourceDigest: "",
+      width: 64,
+      height: 36,
+      imageDir: imageDirOf(),
+    });
+    expect(baked.verdict).toBe("regenerate");
+    expect(baked.reason).toContain("no sidecar");
+  });
+
+  it("a missing jpg reports generate", async () => {
+    await rm(path.join(imageDirOf(), "scene_1.jpg"), { force: true });
+    expect(judgeScene1().verdict).toBe("generate");
   });
 });

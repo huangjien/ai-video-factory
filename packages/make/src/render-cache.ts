@@ -183,6 +183,9 @@ export function renderTailCacheSpec(projectRoot: string): TailCacheSpec {
         // storyboard and captions are unchanged.
         ...(await listFiles(path.join(projectRoot, "assets", "video"))),
         ...(await listFiles(path.join(projectRoot, "assets", "ai-video"))),
+        // Footage clips are scene inputs too (VideoBackground): a
+        // replaced clip must invalidate the preview even though the
+        // storyboard and captions are unchanged.
       ],
     }),
   };

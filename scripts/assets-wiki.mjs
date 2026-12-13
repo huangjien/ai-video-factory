@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
 import { readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../assets/", import.meta.url);
@@ -157,15 +158,21 @@ async function sync(entries, wiki, target) {
 
 const [, , mode = "update", target, ...extra] = process.argv;
 if (mode === "project") {
-  const projectSync = new URL(
-    "../../website/services/data-api/sync.mjs",
-    import.meta.url,
-  );
-  execFileSync(
-    process.execPath,
-    [fileURLToPath(projectSync), ".", ...process.argv.slice(2)],
-    { stdio: "inherit" },
-  );
+  const factoryRoot = fileURLToPath(new URL("../", import.meta.url));
+  const syncPath = "website/services/data-api/sync.mjs";
+  let projectSync = resolve(factoryRoot, "..", syncPath);
+  if (!existsSync(projectSync)) {
+    // Linked worktrees can live elsewhere. Look beside the main checkout.
+    const gitDir = execFileSync(
+      "git",
+      ["rev-parse", "--path-format=absolute", "--git-common-dir"],
+      { cwd: factoryRoot, encoding: "utf8" },
+    ).trim();
+    projectSync = resolve(dirname(gitDir), "..", syncPath);
+  }
+  execFileSync(process.execPath, [projectSync, ".", ...process.argv.slice(2)], {
+    stdio: "inherit",
+  });
   process.exit(0);
 }
 if (

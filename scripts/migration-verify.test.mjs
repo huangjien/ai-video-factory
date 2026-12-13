@@ -190,6 +190,7 @@ describe("scenario registry", () => {
       "vertical-reuse",
       "dry-run-prediction",
       "image-prediction",
+      "render-prediction",
     ]) {
       expect(typeof SCENARIOS[name]).toBe("function");
     }

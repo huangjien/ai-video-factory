@@ -17,6 +17,7 @@ export {
   readSceneCacheMeta,
   sceneCacheFile,
   sceneCacheIsFresh,
+  sceneRenderTerms,
   sceneCacheUsable,
   sceneFileName,
   sceneImageDigest,

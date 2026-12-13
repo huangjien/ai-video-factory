@@ -124,16 +124,35 @@ describe("renderTailCacheSpec — clip content identity", () => {
       await mkdir(path.join(dir, "storyboard"), { recursive: true });
       await mkdir(path.join(dir, "captions"), { recursive: true });
       await mkdir(path.join(dir, "assets", "video"), { recursive: true });
-      await writeFile(path.join(dir, "storyboard", "storyboard.yaml"), "scenes: []\n", "utf8");
-      await writeFile(path.join(dir, "captions", "zh-CN.srt"), "1\n00:00:00,000 --> 00:00:01,000\nx\n", "utf8");
-      await writeFile(path.join(dir, "assets", "video", "scene_1.mp4"), Buffer.from("clip-v1"), "utf8");
+      await writeFile(
+        path.join(dir, "storyboard", "storyboard.yaml"),
+        "scenes: []\n",
+        "utf8",
+      );
+      await writeFile(
+        path.join(dir, "captions", "zh-CN.srt"),
+        "1\n00:00:00,000 --> 00:00:01,000\nx\n",
+        "utf8",
+      );
+      await writeFile(
+        path.join(dir, "assets", "video", "scene_1.mp4"),
+        Buffer.from("clip-v1"),
+        "utf8",
+      );
       const spec = renderTailCacheSpec(dir);
       const before = await tailCacheKey(await spec.inputs());
-      await writeFile(path.join(dir, "assets", "video", "scene_1.mp4"), Buffer.from("clip-v2 entirely different bytes"), "utf8");
+      await writeFile(
+        path.join(dir, "assets", "video", "scene_1.mp4"),
+        Buffer.from("clip-v2 entirely different bytes"),
+        "utf8",
+      );
       const after = await tailCacheKey(await spec.inputs());
       expect(after).not.toBe(before);
       // An absent clip dir contributes nothing rather than throwing.
-      await rm(path.join(dir, "assets", "video"), { recursive: true, force: true });
+      await rm(path.join(dir, "assets", "video"), {
+        recursive: true,
+        force: true,
+      });
       const withoutDir = await tailCacheKey(await spec.inputs());
       expect(typeof withoutDir).toBe("string");
     } finally {

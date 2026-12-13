@@ -428,7 +428,7 @@ describe("judgeImageSceneCache — verdict mapping and table equivalence", () =>
   });
 
   it("generate → cached, then regenerate on a visual edit", async () => {
-    const impact = computeMakeImpact(project, { imageProvider: "mock" });
+    const impact = await computeMakeImpact(project, { imageProvider: "mock" });
     expect(impact.imageGenerate).toEqual([1, 2]);
 
     await generateSceneVisuals(
@@ -440,14 +440,16 @@ describe("judgeImageSceneCache — verdict mapping and table equivalence", () =>
     );
     // Mock writes real sidecars: the judge now says cached.
     expect(judgeScene1().verdict).toBe("cached");
-    const after = computeMakeImpact(project, { imageProvider: "mock" });
+    const after = await computeMakeImpact(project, { imageProvider: "mock" });
     expect(after.imageCached).toEqual([1, 2]);
     expect(after.imageGenerate).toEqual([]);
 
     // A visual edit: the table predicts regeneration and the run regenerates.
     const edited = IMG_ARTICLE.replace("列表要点乙", "列表要点改");
     await writeFile(path.join(project, "article.md"), edited, "utf8");
-    const editedImpact = computeMakeImpact(project, { imageProvider: "mock" });
+    const editedImpact = await computeMakeImpact(project, {
+      imageProvider: "mock",
+    });
     expect(editedImpact.imageRegenerate).toEqual([2]);
     expect(editedImpact.imageCached).toEqual([1]);
     await generateSceneVisuals(
@@ -455,7 +457,9 @@ describe("judgeImageSceneCache — verdict mapping and table equivalence", () =>
       parseArticleWithRecovery(edited).article,
       { provider: "mock" },
     );
-    const repaired = computeMakeImpact(project, { imageProvider: "mock" });
+    const repaired = await computeMakeImpact(project, {
+      imageProvider: "mock",
+    });
     expect(repaired.imageCached).toEqual([1, 2]);
   });
 

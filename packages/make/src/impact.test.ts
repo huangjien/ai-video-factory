@@ -98,7 +98,7 @@ describe("computeMakeImpact", () => {
         "utf8",
       );
 
-      const fresh = computeMakeImpact(dir, { imageProvider: "mock" });
+      const fresh = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(fresh.scenesRender).toEqual([]);
       expect(fresh.scenesCached).toContain("scene_1");
       expect(fresh.scenesCached).toContain("scene_2");
@@ -106,7 +106,7 @@ describe("computeMakeImpact", () => {
       // regenerate the jpg in place (same path, same prompt, new bytes)
       // → the dry-run must predict render for exactly that scene
       await writeFile(path.join(dir, "assets", "images", "scene_1.jpg"), "v2");
-      const impact = computeMakeImpact(dir, { imageProvider: "mock" });
+      const impact = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(impact.scenesRender).toEqual(["scene_1"]);
       expect(impact.scenesCached).toEqual(["scene_2"]);
     } finally {
@@ -117,7 +117,7 @@ describe("computeMakeImpact", () => {
   it("fresh project: everything generates/synthesizes/renders", async () => {
     const dir = await mkProject();
     try {
-      const impact = computeMakeImpact(dir, { imageProvider: "mock" });
+      const impact = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(impact.imageGenerate).toEqual([1, 2]);
       expect(impact.ttsSynthesize).toEqual(["scene_1", "scene_2"]);
       expect(impact.scenesRender[0]).toContain("no storyboard");
@@ -134,13 +134,13 @@ describe("computeMakeImpact", () => {
         parseArticleWithRecovery(ARTICLE).article,
         { provider: "mock" },
       );
-      const clean = computeMakeImpact(dir, { imageProvider: "mock" });
+      const clean = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(clean.imageCached).toEqual([1, 2]);
       expect([...clean.imageGenerate, ...clean.imageRegenerate]).toEqual([]);
 
       const edited = ARTICLE.replace("对比要点乙", "对比要点乙（改）");
       await writeFile(path.join(dir, "article.md"), edited, "utf8");
-      const impact = computeMakeImpact(dir, { imageProvider: "mock" });
+      const impact = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(impact.imageRegenerate).toEqual([2]);
       expect(impact.imageCached).toEqual([1]);
     } finally {
@@ -169,7 +169,7 @@ describe("computeMakeImpact", () => {
 
       // No checkpoint yet → gate blocks with the fix hint.
       expect(
-        computeMakeImpact(dir, { imageProvider: "mock" }).visualsGate,
+        (await computeMakeImpact(dir, { imageProvider: "mock" })).visualsGate,
       ).toEqual({
         required: true,
         state: "missing-checkpoint",
@@ -195,7 +195,7 @@ describe("computeMakeImpact", () => {
         "utf8",
       );
       expect(
-        computeMakeImpact(dir, { imageProvider: "mock" }).visualsGate,
+        (await computeMakeImpact(dir, { imageProvider: "mock" })).visualsGate,
       ).toEqual({ required: true, state: "ok", staleScenes: [] });
 
       // Tamper with one image (e.g. manual edit) → gate reports it stale.
@@ -204,7 +204,7 @@ describe("computeMakeImpact", () => {
         Buffer.from("tampered"),
       );
       expect(
-        computeMakeImpact(dir, { imageProvider: "mock" }).visualsGate,
+        (await computeMakeImpact(dir, { imageProvider: "mock" })).visualsGate,
       ).toEqual({ required: true, state: "stale", staleScenes: [2] });
     } finally {
       await rm(dir, { recursive: true, force: true });
@@ -247,7 +247,7 @@ describe("computeMakeImpact", () => {
           "utf8",
         );
       }
-      const impact = computeMakeImpact(dir, { imageProvider: "mock" });
+      const impact = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(impact.ttsSynthesize).toEqual([]);
       expect(impact.ttsCached).toEqual(["scene-01", "scene-02"]);
     } finally {
@@ -291,7 +291,7 @@ describe("computeMakeImpact", () => {
           "utf8",
         );
       }
-      const impact = computeMakeImpact(dir, { imageProvider: "mock" });
+      const impact = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(impact.ttsResynth).toEqual([]);
       expect(impact.ttsCached).toEqual(["scene_1", "scene_2"]);
     } finally {
@@ -308,7 +308,7 @@ describe("computeMakeImpact", () => {
         `scenes:\n  - id: scene-01\n    narration:\n      text: |\n        旧的第一句。\n  - id: scene-02\n    narration:\n      text: |\n        第二句。\n`,
         "utf8",
       );
-      const impact = computeMakeImpact(dir, { imageProvider: "mock" });
+      const impact = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(impact.storyboardDrift).toEqual(["scene_1"]);
       expect(formatImpact(impact).join("\n")).toContain(
         "storyboard drift: scene_1",

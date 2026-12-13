@@ -124,9 +124,7 @@ import {
 import {
   createStepJournal,
   readJournal,
-  stepAlreadyDone,
   writeMakeSummary,
-  type JournalView,
   type StepJournal,
 } from "./make-journal.js";
 import {
@@ -151,7 +149,6 @@ export { computeMakeImpact, formatImpact } from "./impact.js";
 export {
   makeProgress,
   readJournal,
-  stepAlreadyDone,
   type MakeProgress,
 } from "./make-journal.js";
 export {
@@ -440,6 +437,10 @@ export interface MakeReport {
   outputFiles: string[];
   /** Present on a resumed run: where the previous run stopped. */
   resume?: { stoppedAt?: string };
+  /** Per-scene synthesis counts from the tts step — unchanged scenes
+   *  cache-hit (0 synthesized) no matter how many times the pipeline
+   *  reruns; a narration edit re-synthesizes exactly that scene. */
+  tts?: { synthesized: string[]; cached: string[] };
 }
 
 /** Process-boundary adapters, injectable so tests can drive the whole
@@ -473,7 +474,9 @@ export async function runMake(
   // The journal — a durable per-step trace under <projectRoot>/runs/.
   // A dry run executes nothing, so it writes nothing.
   const journal = dryRun ? undefined : createStepJournal(opts.projectRoot);
-  // --resume reads the journal and skips the steps it proves are done.
+  // --resume reads the journal for diagnostics: where the last run
+  // stopped. Reuse is judged per step by current input (each step's own
+  // cache), never by the journal's success records (PR 03).
   const resumeView =
     opts.resume === true ? await readJournal(opts.projectRoot) : undefined;
   if (resumeView !== undefined) {
@@ -487,20 +490,7 @@ export async function runMake(
     name: string,
     run: () => Promise<string[]>,
     cache?: TailCacheSpec,
-  ) =>
-    runStep(
-      report,
-      name,
-      idempotent,
-      dryRun,
-      run,
-      emit,
-      cache,
-      journal,
-      resumeView === undefined
-        ? undefined
-        : { root: opts.projectRoot, view: resumeView },
-    );
+  ) => runStep(report, name, idempotent, dryRun, run, emit, cache, journal);
 
   // 0. Inputs must exist.
   const started = Date.now();
@@ -633,8 +623,8 @@ export async function runMake(
     // 1b. TTS scenes — narrate each scene's voice-over text. The voice it
     // settles on feeds the voice-cast stage below.
     const narration: { provider?: TTSProvider; voice?: string } = {};
-    const ttsStep = () =>
-      runTts(
+    const ttsStep = async () => {
+      const result = await runTts(
         opts.projectRoot,
         article,
         audioConfig,
@@ -642,6 +632,9 @@ export async function runMake(
         deps.mp3ToWav,
         emit,
       );
+      report.tts = { synthesized: result.synthesized, cached: result.cached };
+      return result.outputs;
+    };
     await step("tts", ttsStep);
 
     // 1b′. Voice cast — should quoted characters get voices of their own?
@@ -803,7 +796,6 @@ async function runStep(
   emit: ProgressEmit = noopEmit,
   cache?: TailCacheSpec,
   journal?: StepJournal,
-  resume?: { root: string; view: JournalView },
 ): Promise<void> {
   if (dryRun) {
     report.steps.push({ name, status: "would-run" });
@@ -824,16 +816,11 @@ async function runStep(
       return;
     }
   }
-  // --resume: the journal proves this step already finished and its
-  // files are still on disk.
-  if (resume !== undefined && stepAlreadyDone(resume.root, resume.view, name)) {
-    report.steps.push({
-      name,
-      status: "skip",
-      message: "resumed — the last run already finished this step",
-    });
-    return;
-  }
+  // PR 03: the journal is a trace, not a reuse oracle. Whether a step's
+  // work is already done is judged by current input — the tail cache
+  // above for hash-able steps, each step's internal cache (TTS per
+  // scene, visuals per scene, render per scene) for the rest. Steps
+  // without a trusted cache identity simply recompute.
   const t0 = Date.now();
   const journalStep =
     journal === undefined ? undefined : await journal.begin(name);
@@ -1279,7 +1266,10 @@ export function attachedCastReferences(
   let cap = 0;
   for (const { provider } of chain) {
     if (provider.supportsReferences !== true) continue;
-    cap = Math.max(cap, provider.maxReferenceImages ?? Number.POSITIVE_INFINITY);
+    cap = Math.max(
+      cap,
+      provider.maxReferenceImages ?? Number.POSITIVE_INFINITY,
+    );
   }
   return cap;
 }
@@ -2158,7 +2148,11 @@ async function runTts(
     minDurationSec: number,
   ) => Promise<Uint8Array> = mp3ToWav,
   onEvent: ProgressEmit = noopEmit,
-): Promise<string[]> {
+): Promise<{
+  outputs: string[];
+  synthesized: string[];
+  cached: string[];
+}> {
   const ttsProvider = article.frontmatter.tts_provider;
   const voiceboxSpeed =
     typeof article.frontmatter.tts_speed === "number"
@@ -2191,7 +2185,7 @@ async function runTts(
       ? audioConfig.pause_between_sentences_sec
       : undefined;
 
-  const { outputs } = await synthesizeSceneAudio({
+  const result = await synthesizeSceneAudio({
     projectRoot,
     scenes: ttsScenesFromArticle(article),
     provider,
@@ -2205,7 +2199,11 @@ async function runTts(
     convertMp3,
     onEvent,
   });
-  return outputs;
+  return {
+    outputs: result.outputs,
+    synthesized: result.synthesized,
+    cached: result.cached,
+  };
 }
 
 /** What a scene-pool synthesis run needs. Callers own provider
@@ -2279,7 +2277,21 @@ export async function synthesizeSceneAudio(
       }),
     );
     const meta = await readTtsMeta(wavPath);
-    if (meta !== null && meta.cacheKey === cacheKey && existsSync(wavPath)) {
+    // Trusted cache identity: the sidecar's input hash AND the output's
+    // byte size recorded at write time. A truncated or replaced WAV whose
+    // inputs did not change would otherwise pass an existence check and
+    // put dead audio under the scene (observed in PR 01's missing-asset
+    // baseline). Sidecars without a byte count predate PR 03 — recompute
+    // once, then the identity is trusted again.
+    let sizeTrusted = false;
+    if (meta !== null && typeof meta.bytes === "number") {
+      try {
+        sizeTrusted = (await stat(wavPath)).size === meta.bytes;
+      } catch {
+        sizeTrusted = false;
+      }
+    }
+    if (meta !== null && meta.cacheKey === cacheKey && sizeTrusted) {
       cached.push(scene.id);
       continue;
     }
@@ -2372,6 +2384,7 @@ export async function synthesizeSceneAudio(
     await writeTtsMeta(wavPath, {
       cacheKey,
       synthesizedAt: new Date().toISOString(),
+      bytes: withLeadIn.byteLength,
     });
     return result.durationMs;
   };
@@ -2445,6 +2458,10 @@ export function ttsCallWasRateLimited(err: unknown): boolean {
 interface TtsCacheMeta {
   cacheKey: string;
   synthesizedAt: string;
+  /** WAV byte size at write time — the output half of the cache
+   *  identity (PR 03). Sidecars written before PR 03 lack it and are
+   *  treated as untrusted (the scene re-synthesizes once). */
+  bytes?: number;
 }
 
 /**

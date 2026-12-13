@@ -1,0 +1,503 @@
+{
+  "ts": "2026-12-13T09:53:14.016Z",
+  "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+  "pass": true,
+  "scenarios": [
+    {
+      "name": "dry-run-fresh",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 499
+    },
+    {
+      "name": "make-complete",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 6631
+    },
+    {
+      "name": "missing-approval",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 714
+    },
+    {
+      "name": "corrupt-backlog",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 634
+    },
+    {
+      "name": "missing-asset",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 8160
+    },
+    {
+      "name": "resume-interrupt",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 8032
+    },
+    {
+      "name": "resume-standalone-blocked",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 588
+    },
+    {
+      "name": "resume-standalone-warm-blocked",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 7223
+    },
+    {
+      "name": "resume-standalone-ok",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 12177
+    },
+    {
+      "name": "resume-noop",
+      "pass": true,
+      "externalCalls": 0,
+      "durationMs": 8385
+    }
+  ],
+  "detail": [
+    {
+      "name": "dry-run-fresh",
+      "ts": "2026-12-13T09:52:21.429Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "make",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-Va6q20",
+        "--dry-run",
+        "--fake",
+        "--image-provider",
+        "none",
+        "--image-sources",
+        "off",
+        "--voice-cast",
+        "off"
+      ],
+      "durationMs": 499,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "dry-run exits 0",
+          "pass": true,
+          "detail": "exit=0"
+        },
+        {
+          "what": "no pipeline outputs materialized",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    },
+    {
+      "name": "make-complete",
+      "ts": "2026-12-13T09:52:28.060Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "make",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-igEQzQ",
+        "--fake",
+        "--image-provider",
+        "none",
+        "--image-sources",
+        "off",
+        "--voice-cast",
+        "off"
+      ],
+      "durationMs": 6631,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "make exits 0",
+          "pass": true,
+          "detail": "exit=0\n2nvnrld80000gn/T/vf-migration-igEQzQ/projects/sample/assets/images/text\n  ✓ tts\n      assets/audio/scene_1.wav\n      assets/audio/scene_2.wav\n  ✓ voice-cast\n      voice-cast: off (--voice-cast off)\n  ✓ sync-durations\n  ✓ captions\n      captions/zh-CN.srt\n  ✓ audio-assets\n  ✓ render-preview\n      output/preview.mp4\n      output/preview-faststart.mp4\n  ✓ mix\n      output/final-mixed.mp4\n\nmake: done\n"
+        },
+        {
+          "what": "final-mixed.mp4 exists",
+          "pass": true,
+          "detail": "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-igEQzQ/projects/sample/output/final-mixed.mp4"
+        },
+        {
+          "what": "ffprobe: h264 1920x1080",
+          "pass": true,
+          "detail": "[\"aac \",\"h264 19201080\"]"
+        },
+        {
+          "what": "ffprobe: aac audio stream",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": {
+        "duration": "10.000000",
+        "streams": [
+          {
+            "type": "audio",
+            "codec": "aac"
+          },
+          {
+            "type": "video",
+            "codec": "h264",
+            "w": 1920,
+            "h": 1080
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "missing-approval",
+      "ts": "2026-12-13T09:52:28.781Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "make",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-26w9zc",
+        "--fake",
+        "--image-provider",
+        "none",
+        "--image-sources",
+        "off",
+        "--voice-cast",
+        "off"
+      ],
+      "durationMs": 714,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "make exits non-zero when storyboard unapproved",
+          "pass": true,
+          "detail": "exit=1"
+        },
+        {
+          "what": "unapproved message present",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "no mp4 produced",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    },
+    {
+      "name": "corrupt-backlog",
+      "ts": "2026-12-13T09:52:29.416Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "make",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-Em3kjl",
+        "--dry-run",
+        "--fake",
+        "--image-provider",
+        "none",
+        "--image-sources",
+        "off",
+        "--voice-cast",
+        "off"
+      ],
+      "durationMs": 634,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "malformed backlog fails closed with exit 2",
+          "pass": true,
+          "detail": "exit=2"
+        },
+        {
+          "what": "fail-closed message present",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    },
+    {
+      "name": "missing-asset",
+      "ts": "2026-12-13T09:52:37.578Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "make",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-PYOtnv",
+        "--fake",
+        "--image-provider",
+        "none",
+        "--image-sources",
+        "off",
+        "--voice-cast",
+        "off"
+      ],
+      "durationMs": 8160,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "rerun with truncated WAV exits non-zero",
+          "pass": true,
+          "detail": "exit=1"
+        },
+        {
+          "what": "mix failure reported (journal skipped the dead WAV)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "WAV still truncated (no regeneration)",
+          "pass": {},
+          "detail": ""
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    },
+    {
+      "name": "resume-interrupt",
+      "ts": "2026-12-13T09:52:45.614Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "make",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-gLSgMg",
+        "--resume",
+        "--fake",
+        "--image-provider",
+        "none",
+        "--image-sources",
+        "off",
+        "--voice-cast",
+        "off"
+      ],
+      "durationMs": 8032,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "interrupted by SIGINT (exit 130)",
+          "pass": true,
+          "detail": "exit=130 firstRunMs=607\n  ✓ text-overlay  0s\n  ▷ tts\n  ▷ [1/2] tts scene_1\n  ▷ [2/2] tts scene_2\n  ✓ [1/2] tts scene_1  0s\n  ✓ [2/2] tts scene_2  0s\n  ✓ tts  0s\n  ▷ voice-cast\n  ✓ voice-cast  0s\n  ▷ sync-durations\n  ✓ sync-durations  0s\n  ▷ captions\n  ✓ captions  0s\n  ▷ audio-assets\n  ✓ audio-assets  0s\n  ▷ render-preview\n"
+        },
+        {
+          "what": "trigger fired: render-preview step started",
+          "pass": true,
+          "detail": "audio-mix-2026-12-13T09:52:45Z-012.yaml,make-2026-12-13T09:52:45Z-013.yaml,make-audio-assets-2026-12-13T09:52:38Z-008.yaml,make-audio-assets-2026-12-13T09:52:39Z-008.yaml,make-captions-2026-12-13T09:52:38Z-007.yaml,make-captions-2026-12-13T09:52:39Z-007.yaml,make-generate-visuals-2026-12-13T09:52:38Z-002.yaml,make-mix-2026-12-13T09:52:45Z-011.yaml,make-render-preview-2026-12-13T09:52:38Z-009.yaml,make-render-preview-2026-12-13T09:52:39Z-009.yaml,make-sync-durations-2026-12-13T09:52:38Z-006.yaml,make-sync-durations-2026-12-13T09:52:39Z-006.yaml,make-sync-storyboard-2026-12-13T09:52:38Z-001.yaml,make-text-overlay-2026-12-13T09:52:38Z-003.yaml,make-tts-2026-12-13T09:52:38Z-004.yaml,make-tts-2026-12-13T09:52:39Z-004.yaml,make-voice-cast-2026-12-13T09:52:38Z-005.yaml,make-voice-cast-2026-12-13T09:52:39Z-005.yaml,render-2026-12-13T09:52:45Z-010.yaml"
+        },
+        {
+          "what": "resume exits 0",
+          "pass": true,
+          "detail": "exit=0\nrojects/sample/assets/images/text\n  ✓ tts\n  ✓ voice-cast\n      voice-cast: off (--voice-cast off)\n  ✓ sync-durations\n  ✓ captions\n      captions/zh-CN.srt\n  ✓ audio-assets\n  ✓ render-preview\n      output/preview.mp4\n      output/preview-faststart.mp4\n  ✓ mix\n      output/final-mixed.mp4\n\nmake: done\n"
+        },
+        {
+          "what": "resumed final-mixed.mp4 valid (h264 1920x1080)",
+          "pass": true,
+          "detail": "[\"aac \",\"h264 19201080\"]"
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": {
+        "duration": "10.000000"
+      },
+      "pass": true
+    },
+    {
+      "name": "resume-standalone-blocked",
+      "ts": "2026-12-13T09:52:46.209Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "resume",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-v1mx9P"
+      ],
+      "durationMs": 588,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "resume blocked with exit 2 on corrupt backlog",
+          "pass": true,
+          "detail": "exit=2\nume 不执行，未产生任何花费\n  原因：/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-v1mx9P/backlog.yaml is malformed: Flow sequence in block collection must be sufficiently indented and end with a ] at line 3, column 1:\n\n  - [unclosed\n\n^\n\n  修复：修复 backlog.yaml（使其可被 YAML 解析）后重新运行 `video resume sample`\n"
+        },
+        {
+          "what": "fail-closed message present",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "pipeline never started (no journal entries, no outputs)",
+          "pass": true,
+          "detail": "journal= output="
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    },
+    {
+      "name": "resume-standalone-warm-blocked",
+      "ts": "2026-12-13T09:52:53.432Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "resume",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-Gw6Qrv"
+      ],
+      "durationMs": 7223,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "warm-cache resume still gated (exit 2)",
+          "pass": true,
+          "detail": "exit=2"
+        },
+        {
+          "what": "fail-closed message present",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "what": "external calls = 0",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    },
+    {
+      "name": "resume-standalone-ok",
+      "ts": "2026-12-13T09:53:05.613Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "resume",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-CW2QHi"
+      ],
+      "durationMs": 12177,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "resume with clean store enters the pipeline (exit 0)",
+          "pass": true,
+          "detail": "exit=0\nlare-aura does not support zh-CN — falling back to edge\nfatal: not a git repository (or any of the parent directories): .git\n  ! bgm tag \"calm\" not found — mixing silence. Add it to assets/bgm/,\n    or pick one of: <library empty>\nfatal: not a git repository (or any of the parent directories): .git\n"
+        },
+        {
+          "what": "final still present",
+          "pass": true,
+          "detail": "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-CW2QHi/projects/sample/output/final-mixed.mp4"
+        },
+        {
+          "what": "external calls = 0 (idempotent, nothing re-spent)",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    },
+    {
+      "name": "resume-noop",
+      "ts": "2026-12-13T09:53:14.004Z",
+      "gitSha": "9ed73e05a9f1f0ab59c5474b2423edd2c8a87be3",
+      "argv": [
+        "make",
+        "sample",
+        "--cwd",
+        "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-TDkie2",
+        "--resume",
+        "--fake",
+        "--image-provider",
+        "none",
+        "--image-sources",
+        "off",
+        "--voice-cast",
+        "off"
+      ],
+      "durationMs": 8385,
+      "externalCalls": 0,
+      "externalCallCap": 0,
+      "checks": [
+        {
+          "what": "no-op resume exits 0",
+          "pass": true,
+          "detail": "exit=0"
+        },
+        {
+          "what": "final still present",
+          "pass": true,
+          "detail": "/var/folders/4v/jr5_1thd3pzft4mg2nvnrld80000gn/T/vf-migration-TDkie2/projects/sample/output/final-mixed.mp4"
+        },
+        {
+          "what": "paid generation calls = 0 (plan first acceptance)",
+          "pass": true,
+          "detail": "calls=0"
+        }
+      ],
+      "ffprobe": null,
+      "pass": true
+    }
+  ]
+}

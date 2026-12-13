@@ -12,13 +12,11 @@ import { resolveProjectDir } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
 import { findRepoRoot } from "./repo-root.js";
 import {
-  loadBacklogStore,
-  novelGatesPending,
   recordMakePartial,
   recordProgress,
   recordQuality,
-  type BacklogEntry,
 } from "./backlog-store.js";
+import { enforceProductionGates } from "./production-gates.js";
 import { makeProgress } from "@video/make";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import {
@@ -96,40 +94,16 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     }
   }
 
-  // Novel gates (2026-12-07 operator mandate): a fiction adaptation must
-  // carry both human-approval receipts — the beat-by-beat original-text
-  // comparison, then the character designs — before any paid render.
-  // Exit 2 like the draft ask gate: pending human action, nothing spent.
-  const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
-  let entry: BacklogEntry | undefined;
-  try {
-    entry = loadBacklogStore(repoRoot).ideas.find(
-      (candidate) => candidate.project === path.basename(resolvedProject.root),
-    );
-  } catch (err) {
-    // FAIL CLOSED (2026-12-08): a malformed backlog.yaml cannot prove
-    // the project is not a novel, and a novel needs its approval
-    // receipts before any paid render. An unreadable store is not
-    // evidence of "no gates pending" — so stop here, spend nothing.
-    console.error(
-      `✗ backlog.yaml 无法解析（backlog store unreadable）— make 不执行，未产生任何花费`,
-    );
-    console.error(`  原因：${(err as Error).message}`);
-    console.error(
-      `  修复：修复 backlog.yaml（使其可被 YAML 解析）后重新运行 \`video ${command} ${opts.project}\``,
-    );
-    return 2;
-  }
-  const missing = entry === undefined ? [] : novelGatesPending(entry);
-  if (missing.length > 0) {
-    console.error(
-      `✗ 小说改编未过审批门（缺 ${missing.join(" + ")}）— make 不执行，未产生任何花费`,
-    );
-    console.error(
-      `  顺序：原文对照（逐节拍对照表）→ 人物定妆；每道经用户裁决后 video backlog record ${path.basename(resolvedProject.root)} ${missing.join(" ")}`,
-    );
-    return 2;
-  }
+  // Novel gates (2026-12-07 operator mandate) + fail-closed backlog store
+  // (2026-12-08) — the same production approval entry the standalone
+  // `resume` article-flow command now shares (see production-gates.ts).
+  const gate = enforceProductionGates({
+    projectSlug: path.basename(resolvedProject.root),
+    projectArg: opts.project,
+    cwd: opts.cwd,
+    command,
+  });
+  if (gate !== null) return gate;
 
   // Banner BEFORE the run: the first live progress lines arrive with
   // project context, and watchers (agents polling output) know which
@@ -170,6 +144,11 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     const line = `  ${tag} ${s.name}` + (s.message ? `: ${s.message}` : "");
     console.log(line);
     for (const o of s.outputs ?? []) console.log(`      ${o}`);
+  }
+  if (report.tts !== undefined) {
+    console.log(
+      `  tts: ${report.tts.cached.length} cached, ${report.tts.synthesized.length} synthesized`,
+    );
   }
   const failed = report.steps.filter((s) => s.status === "fail");
   // The PARTIAL state goes into the store whether the run succeeded or

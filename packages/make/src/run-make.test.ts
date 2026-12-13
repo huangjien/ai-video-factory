@@ -49,11 +49,14 @@ scenes:
 const AUDIO_CONFIG = "voice: zh-CN-YunjianNeural\nbgm: calm\n";
 
 const STEP_ORDER = [
+  // PR 07: the voice-cast stage (which may rewrite article.md) runs
+  // BEFORE the storyboard sync and BEFORE any synthesis — the build
+  // synthesizes the CONFIRMED text exactly once.
+  "voice-cast",
   "sync-storyboard",
   "generate-visuals",
   "text-overlay",
   "tts",
-  "voice-cast",
   "sync-durations",
   "captions",
   "audio-assets",

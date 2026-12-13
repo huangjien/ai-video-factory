@@ -4509,6 +4509,9 @@ ideas:
       storyboard-frames: 2026-12-13T08:29:10.948Z
       make-zh.partial: '{"done":["sync-storyboard","generate-visuals","text-overlay","tts","voice-cast","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-13T08:37:51.168Z"}'
       make-zh: 2026-12-13T08:52:44.181Z
+      publish-yt-zh: 2026-12-13T09:09:59.212Z
+      vertical-zh: 2026-12-13T09:17:58.220Z
+      shorts-zh: 2026-12-13T09:23:42.006Z
     judge:
       score: 89
       rank: 6

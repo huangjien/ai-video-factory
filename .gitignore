@@ -70,3 +70,7 @@ backlog.html
 # from the tracked sources, and the YAML export stays the readable copy.
 data/
 
+
+# migration verify runner outputs (committed copies live under docs/plans/video-build-migration/evidence/)
+/migration-summary.json
+/migration-perf.json

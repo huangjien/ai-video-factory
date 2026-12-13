@@ -107,6 +107,7 @@ import { loadLessonStore, promptRules, rulesDigest } from "@video/learn";
 import { mixProject, type MixProjectOptions } from "./mix.js";
 import {
   imageCacheKey,
+  judgeImageSceneCache,
   readImageCacheSidecar,
   requestedImageSize,
   selfRenderedSceneNumbers,
@@ -1510,27 +1511,37 @@ export async function generateSceneVisuals(
         width: reqWidth,
         height: reqHeight,
       });
-    let cacheKey = cacheKeyFor(sourceDigest);
     // G1 (v0.8): content-keyed freshness replaces existence-only caching.
-    // Matching key ⇒ skip. No sidecar ⇒ legacy adoption (write the current
-    // key, keep the image — upgrading must not re-spend on untouched
-    // scenes). Key mismatch ⇒ inputs changed: delete the stale jpg and
-    // fall through to regeneration.
-    if (existsSync(imagePath)) {
-      const sidecar = readImageCacheSidecar(imagePath);
-      // A sidecar-less legacy image cannot be adopted when this scene bakes
-      // text: the jpg on disk predates baking and its typography is unknown.
-      const adoptable =
-        sidecar === null &&
-        cast === null &&
-        bakeDigestFor(i + 1, bakeManifest) === "";
-      if (sidecar?.cacheKey === cacheKey || adoptable) {
-        if (sidecar === null) writeImageCacheSidecar(imagePath, cacheKey);
-        return { lines, generated: imagePath };
-      }
-      if (cast === null) await rm(imagePath, { force: true });
+    // PR 05: the verdict comes from the ONE image judgment shared with
+    // the dry-run impact table — key assembly, sidecar comparison and the
+    // legacy-adoption guard live in visual-cache.ts.
+    const judgment = judgeImageSceneCache({
+      sceneNumber: i + 1,
+      visual,
+      imageStyle,
+      provider: opts.provider,
+      learnedDigest: rulesDigest(learnedImageRules),
+      bakeDigest: bakeDigestFor(i + 1, bakeManifest),
+      sourceDigest,
+      ...(cast === null ? {} : { castDigest: cast.digest }),
+      width: reqWidth,
+      height: reqHeight,
+      imageDir,
+    });
+    let cacheKey = cacheKeyFor(sourceDigest);
+    if (judgment.verdict === "cached") {
+      return { lines, generated: imagePath };
+    }
+    if (judgment.verdict === "adopt") {
+      // Upgrading must not re-spend on untouched scenes: write the
+      // current key, keep the image.
+      writeImageCacheSidecar(judgment.jpgPath, judgment.cacheKey);
+      return { lines, generated: judgment.jpgPath };
+    }
+    if (existsSync(judgment.jpgPath)) {
+      if (cast === null) await rm(judgment.jpgPath, { force: true });
       lines.push(
-        `scene_${i + 1}: stale image (visual/style changed) — regenerating`,
+        `scene_${i + 1}: stale image — regenerating (${judgment.reason ?? "inputs changed"})`,
       );
     }
 

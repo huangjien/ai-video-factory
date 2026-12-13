@@ -8,6 +8,8 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
+import { IMAGE_PROMPT_REVISION } from "@video/draft";
+import type { ImageProviderName } from "./index.js";
 
 /**
  * Storyboard scene order + component map (shared by generateSceneVisuals
@@ -373,4 +375,109 @@ export function visualsGateState(projectRoot: string): {
     }
   }
   return { state: stale.length === 0 ? "ok" : "stale", staleScenes: stale };
+}
+
+/** Per-scene image cache verdict — the ONE judgment both the dry-run
+ *  impact table and generateSceneVisuals consume (PR 05). */
+export type ImageCacheVerdict =
+  | "cached" // sidecar key matches the current inputs
+  | "generate" // no jpg on disk
+  | "regenerate" // jpg exists but its identity is stale or untrusted
+  | "adopt"; // legacy jpg without a sidecar — kept, key written, no spend
+
+export interface ImageSceneJudgment {
+  sceneNumber: number;
+  verdict: ImageCacheVerdict;
+  jpgPath: string;
+  cacheKey: string;
+  /** Why the verdict fell where it did ("no sidecar", "key mismatch"). */
+  reason?: string;
+}
+
+export interface ImageCacheJudgeInput {
+  sceneNumber: number;
+  visual: string;
+  imageStyle: string;
+  provider: ImageProviderName;
+  learnedDigest: string;
+  bakeDigest: string;
+  sourceDigest: string;
+  castDigest?: string;
+  width: number;
+  height: number;
+  imageDir: string;
+}
+
+/**
+ * Judge one scene's image cache from current inputs — key assembly,
+ * sidecar comparison, and the legacy-adoption guard live HERE and
+ * nowhere else. The table used to miss the bake guard: a sidecar-less
+ * image under a text-baking scene was reported adoptable while the run
+ * regenerated it (its on-disk typography predates baking).
+ *
+ * Synchronous on purpose: the dry-run impact table is sync. Empty
+ * visuals and self-rendered scenes are the CALLER's skip, not a verdict.
+ */
+export function judgeImageSceneCache(
+  input: ImageCacheJudgeInput,
+): ImageSceneJudgment {
+  const jpgPath = path.join(input.imageDir, `scene_${input.sceneNumber}.jpg`);
+  const cacheKey = imageCacheKey({
+    sceneNumber: input.sceneNumber,
+    visual: input.visual,
+    imageStyle: input.imageStyle,
+    provider: input.provider,
+    learnedDigest: input.learnedDigest,
+    promptRevision: IMAGE_PROMPT_REVISION,
+    bakeDigest: input.bakeDigest,
+    sourceDigest: input.sourceDigest,
+    ...(input.castDigest === undefined ? {} : { castDigest: input.castDigest }),
+    width: input.width,
+    height: input.height,
+  });
+  if (!existsSync(jpgPath)) {
+    return {
+      sceneNumber: input.sceneNumber,
+      verdict: "generate",
+      jpgPath,
+      cacheKey,
+    };
+  }
+  const sidecar = readImageCacheSidecar(jpgPath);
+  if (sidecar !== null && sidecar.cacheKey === cacheKey) {
+    return {
+      sceneNumber: input.sceneNumber,
+      verdict: "cached",
+      jpgPath,
+      cacheKey,
+    };
+  }
+  if (sidecar === null) {
+    // A sidecar-less legacy image cannot be adopted when this scene bakes
+    // text: the jpg on disk predates baking and its typography is unknown.
+    const adoptable = input.castDigest === undefined && input.bakeDigest === "";
+    if (adoptable) {
+      return {
+        sceneNumber: input.sceneNumber,
+        verdict: "adopt",
+        jpgPath,
+        cacheKey,
+        reason: "legacy jpg, no sidecar",
+      };
+    }
+    return {
+      sceneNumber: input.sceneNumber,
+      verdict: "regenerate",
+      jpgPath,
+      cacheKey,
+      reason: "no sidecar, scene bakes text",
+    };
+  }
+  return {
+    sceneNumber: input.sceneNumber,
+    verdict: "regenerate",
+    jpgPath,
+    cacheKey,
+    reason: "key mismatch (visual/style/size changed)",
+  };
 }

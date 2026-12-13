@@ -147,6 +147,17 @@
 | [characters/older_woman_01/character.yaml](../characters/older_woman_01/character.yaml) | `26ccadebed9e79e562c24a7a9282f827fe5012565fa4ea2224a15dd21dc6696c` |
 | [characters/older_woman_01/refs/manga/v1.jpg](../characters/older_woman_01/refs/manga/v1.jpg) | `ee83492eb5aaa307a9fcdc443f75370703e1d3ba2336af1323e72f441f9b839d` |
 | [characters/older_woman_01/refs/watercolor/v1.jpg](../characters/older_woman_01/refs/watercolor/v1.jpg) | `96f07959e37dc56737b77f9b33bc1bf3f842eb6428ae487645614ee485872421` |
+| [characters/puma_givens/character.yaml](../characters/puma_givens/character.yaml) | `a7c6435b822d10aa9a0b3d34e30e78cfe8fe26b8f4cda29a9e156b86ecbb4045` |
+| [characters/puma_givens/refs/woodcut/v1.jpg](../characters/puma_givens/refs/woodcut/v1.jpg) | `1674128b41dafa281e1773e94969f441b6d47d85dc315e537a6920a27f44002a` |
+| [characters/puma_givens/refs/woodcut/v2.jpg](../characters/puma_givens/refs/woodcut/v2.jpg) | `604b9e967607fad5fdc0bef94808bf52fd002c4c5dbdc82fda5737ab739b08ae` |
+| [characters/puma_josefa/character.yaml](../characters/puma_josefa/character.yaml) | `a733dd5ec3b14445e0b2ee16b97103893a71f713d60de70c6cd3c2f10087249e` |
+| [characters/puma_josefa/refs/woodcut/v1.jpg](../characters/puma_josefa/refs/woodcut/v1.jpg) | `6f28fd3d6b243ad8adb917d9a28691cd8878e8a58a3d032c6b64ce325fe3bff6` |
+| [characters/puma_lion/character.yaml](../characters/puma_lion/character.yaml) | `93ca251a3d26595be865fefb54eb51fa8336bbaf4c5e8398bb6f16e9d248dcaa` |
+| [characters/puma_lion/refs/woodcut/v1.jpg](../characters/puma_lion/refs/woodcut/v1.jpg) | `65ffc033a7395c5b1fe71e78dfe2564caca8fdc0bf7b58ddbbe87687140b9f62` |
+| [characters/puma_odonell/character.yaml](../characters/puma_odonell/character.yaml) | `94ef26f1ff8c28d6e77a09b1b044b55c07252c0017bbfcd5c6f9f63b1ab55710` |
+| [characters/puma_odonell/refs/woodcut/v1.jpg](../characters/puma_odonell/refs/woodcut/v1.jpg) | `a24ed55de547b8442a523ec5ba6932b80f03f4c9970f5b63d056a4d209da4065` |
+| [characters/puma_queen/character.yaml](../characters/puma_queen/character.yaml) | `56ee3167036bb4d046073b0d70d13fb9ff8929fcffea6e71bd75fe6ecdf446f2` |
+| [characters/puma_queen/refs/woodcut/v1.jpg](../characters/puma_queen/refs/woodcut/v1.jpg) | `7c364143d78bb5d4c8aba43a150ea707e3b95335f0dfeb5d0385e82fbe920165` |
 | [characters/red_chief_bill/character.yaml](../characters/red_chief_bill/character.yaml) | `339ed0861ed9c0fafaec7b9b3e637f5e43ea0ce4bf69158ea2024e82d04300b9` |
 | [characters/red_chief_bill/refs/flat-vector/v1.jpg](../characters/red_chief_bill/refs/flat-vector/v1.jpg) | `207ecbfea575f236c84d01c66f475550fad7f191be41c0ee1ca29732fe08c2e4` |
 | [characters/red_chief_dorset/character.yaml](../characters/red_chief_dorset/character.yaml) | `9093331b4124a3a7bb934ba9cc195b9a71114208304c87cf85a47f92effd1370` |

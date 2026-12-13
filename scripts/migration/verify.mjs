@@ -24,7 +24,6 @@ import {
   writeFile,
   copyFile,
   truncate,
-  stat,
   readdir,
 } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
@@ -469,35 +468,58 @@ export const SCENARIOS = {
         checks: [check("warm-up make exits 0", false, `exit=${first.code}`)],
       };
     await truncate(path.join(project, "assets", "audio", "scene_1.wav"), 0);
-    const argv = ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS];
+    const argv = [
+      "make",
+      "sample",
+      "--cwd",
+      runRoot,
+      "--resume",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
     const r = await runCli(repoRoot, argv, env);
-    // Observed baseline (PR 01): the journal marks tts done, the dead WAV is
-    // NOT regenerated, and mix fails at ffmpeg. PR 03 red-tests this.
+    const final = path.join(project, "output", "final-mixed.mp4");
+    const probe = existsSync(final) ? ffprobeJson(final) : null;
+    const streams = probe?.streams ?? [];
+    // PR 03 contract: the journal no longer skips the tts step. The
+    // truncated WAV fails the size-trust check (sidecar bytes ≠ file
+    // size), so scene_1 re-synthesizes and the build completes instead
+    // of mixing dead audio. (PR 01 baseline: journal skip, mix failed.)
     const checks = [
       check(
-        "rerun with truncated WAV exits non-zero",
-        r.code !== 0,
-        `exit=${r.code}`,
+        "resume with truncated WAV exits 0 (WAV re-synthesized)",
+        r.code === 0,
+        `exit=${r.code}\n${(r.stdout + r.stderr).slice(-400)}`,
       ),
       check(
-        "mix failure reported (journal skipped the dead WAV)",
-        /audio mix failed|✗\s+mix/.test(r.stdout + r.stderr),
+        "scene_1 re-synthesized (1 cached, 1 synthesized)",
+        /1 cached, 1 synthesized/.test(r.stdout + r.stderr),
         "",
       ),
       check(
-        "WAV still truncated (no regeneration)",
-        stat(path.join(project, "assets", "audio", "scene_1.wav")).then(
-          (s) => s.size === 0,
+        "final-mixed.mp4 valid after repair",
+        streams.some(
+          (s) =>
+            s.codec_type === "video" &&
+            s.codec_name === "h264" &&
+            s.width === 1920,
         ),
-        "",
+        JSON.stringify(
+          streams.map(
+            (s) => `${s.codec_name} ${s.width ?? ""}${s.height ?? ""}`,
+          ),
+        ),
       ),
       check(
-        "external calls = 0",
+        "external calls = 0 (fake synthesis stays offline)",
         counter.count() === EXTERNAL_CALL_CAP,
         `calls=${counter.count()}`,
       ),
     ];
-    return { checks, argv };
+    return {
+      checks,
+      argv,
+      ffprobe: probe && { duration: probe.format?.duration },
+    };
   },
 
   "resume-interrupt": async (repoRoot, runRoot, counter, env) => {

@@ -145,6 +145,11 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     console.log(line);
     for (const o of s.outputs ?? []) console.log(`      ${o}`);
   }
+  if (report.tts !== undefined) {
+    console.log(
+      `  tts: ${report.tts.cached.length} cached, ${report.tts.synthesized.length} synthesized`,
+    );
+  }
   const failed = report.steps.filter((s) => s.status === "fail");
   // The PARTIAL state goes into the store whether the run succeeded or
   // failed — that is the whole point of it: a crashed make is exactly

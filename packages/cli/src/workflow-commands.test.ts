@@ -199,3 +199,98 @@ describe("registerWorkflow — commander one-argument forms", () => {
     await rm(root, { recursive: true, force: true }).catch(() => {});
   });
 });
+
+// PR 02 (video-build-migration): standalone `resume` for article projects
+// must clear the same production approval gates as `make` before any paid
+// pipeline work. runMake is mocked so the test pins the boundary (gate
+// before pipeline) without spending or rendering.
+vi.mock("@video/make", () => ({
+  runMake: vi.fn(async () => ({ steps: [], outputFiles: [] })),
+}));
+
+import { runMake } from "@video/make";
+
+describe("runResume — article-flow production gates", () => {
+  let gateRoot: string;
+  const corruptStore = ":\n  - [unclosed\n";
+
+  const ARTICLE = `---
+project: wf-gate
+language: zh-CN
+duration_target_sec: 12
+voice: zh-CN-YunjianNeural
+---
+
+# 标题
+
+> **Hook** (≤12s): 开场。
+
+## Scenes
+
+\`\`\`yaml
+scenes:
+  - id: scene_1
+    duration: 5
+    caption: 一
+    visual: 列表要点
+    narration: 第一场的话。
+\`\`\`
+`;
+
+  beforeAll(async () => {
+    gateRoot = await mkdtemp(path.join(tmpdir(), "vf-wf-gates-"));
+    const proj = path.join(gateRoot, "projects", "wf-gate");
+    await mkdir(path.join(proj, "storyboard"), { recursive: true });
+    await writeProjectState(proj, initState("wf-gate"));
+    await writeFile(path.join(proj, "article.md"), ARTICLE, "utf8");
+  });
+
+  afterAll(async () => {
+    await rm(gateRoot, { recursive: true, force: true }).catch(() => {});
+  });
+
+  it("exits 2 on a corrupt backlog store and never reaches the pipeline", async () => {
+    await writeFile(path.join(gateRoot, "backlog.yaml"), corruptStore, "utf8");
+    const err = vi
+      .spyOn(console, "error")
+      .mockImplementation((m?: unknown) => void String(m));
+    try {
+      const code = await runResume("wf-gate", gateRoot);
+      expect(code).toBe(2);
+      expect(err.mock.calls.flat().join(" ")).toContain(
+        "backlog.yaml 无法解析",
+      );
+      expect(vi.mocked(runMake)).not.toHaveBeenCalled();
+    } finally {
+      err.mockRestore();
+      await rm(path.join(gateRoot, "backlog.yaml"), { force: true });
+    }
+  });
+
+  it("exits 2 when a novel entry is missing gate receipts", async () => {
+    await writeFile(
+      path.join(gateRoot, "backlog.yaml"),
+      `schema: backlog/1\nideas:\n  - id: "2026-12-13-novel-gate"\n    topic: 测试小说\n    kind: novel\n    status: drafting\n    source: manual\n    created: "2026-12-13"\n    project: wf-gate\n`,
+      "utf8",
+    );
+    const err = vi
+      .spyOn(console, "error")
+      .mockImplementation((m?: unknown) => void String(m));
+    try {
+      const code = await runResume("wf-gate", gateRoot);
+      expect(code).toBe(2);
+      expect(err.mock.calls.flat().join(" ")).toContain("小说改编未过审批门");
+      expect(vi.mocked(runMake)).not.toHaveBeenCalled();
+    } finally {
+      err.mockRestore();
+      await rm(path.join(gateRoot, "backlog.yaml"), { force: true });
+    }
+  });
+
+  it("proceeds into the pipeline when no backlog entry matches (compat)", async () => {
+    vi.mocked(runMake).mockClear();
+    const code = await runResume("wf-gate", gateRoot);
+    expect(code).toBe(0);
+    expect(vi.mocked(runMake)).toHaveBeenCalledTimes(1);
+  });
+});

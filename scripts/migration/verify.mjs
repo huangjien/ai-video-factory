@@ -1,0 +1,785 @@
+#!/usr/bin/env node
+/**
+ * Migration verification runner (video-build-migration plan PR 01).
+ *
+ * Drives the REAL CLI (`bin/video` → packages/cli/dist/index.js) against
+ * disposable fixture projects. Every scenario runs with sanitized env: API
+ * credentials stripped, all provider endpoints redirected to a local counter
+ * server that blocks and counts requests. Production external-call cap is 0.
+ *
+ * Usage:
+ *   node scripts/migration/verify.mjs all [--repo <path>] [--keep]
+ *   node scripts/migration/verify.mjs <scenario>   (one of SCENARIOS names)
+ *   node scripts/migration/verify.mjs perf [--runs 5] [--compare <perf.json>]
+ *
+ * Exit 0 when every executed check passes; 1 otherwise. Per-scenario evidence
+ * lands in <runRoot>/evidence/<scenario>.json (plus summary.json for `all`).
+ */
+import { spawn, spawnSync, execFile } from "node:child_process";
+import { createServer } from "node:http";
+import {
+  mkdtemp,
+  mkdir,
+  rm,
+  writeFile,
+  copyFile,
+  truncate,
+  stat,
+  readdir,
+} from "node:fs/promises";
+import { existsSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const FIXTURE_DIR = path.join(SCRIPT_DIR, "fixtures", "sample");
+
+/** Any env var matching these patterns is stripped before the CLI runs. */
+const CRED_PATTERN =
+  /(API_KEY|API_TOKEN|_TOKEN$|_SECRET|ACCESS_KEY|SESSION_COOKIE)/i;
+/** Any env var matching these patterns is redirected to the counter server. */
+const ENDPOINT_PATTERN = /(^VOICEBOX_URL$|BASE_URL$|API_HOST$)/i;
+/** External-call cap for every scenario: the runner must be fully offline. */
+export const EXTERNAL_CALL_CAP = 0;
+
+/**
+ * Build a sanitized child env. Credentials gone (API keys come from env,
+ * not the tracked config/llm.yaml), provider endpoints pointed at
+ * `counterUrl` (any request is intercepted and answered with an error).
+ */
+export function sanitizeEnv(counterUrl) {
+  const env = {};
+  for (const [k, v] of Object.entries(process.env)) {
+    if (CRED_PATTERN.test(k) || ENDPOINT_PATTERN.test(k)) continue;
+    env[k] = v;
+  }
+  for (const [k, v] of Object.entries(
+    counterUrl
+      ? {
+          VOICEBOX_URL: counterUrl,
+          NO_PROXY: "127.0.0.1,localhost",
+          VIDEO_HEADLESS: "1",
+        }
+      : { VIDEO_HEADLESS: "1" },
+  )) {
+    env[k] = v;
+  }
+  if (counterUrl) {
+    // Redirect every provider that follows the *_BASE_URL / *_API_HOST
+    // convention (GLM_BASE_URL, OPENAI_BASE_URL, GEMINI_BASE_URL,
+    // MINIMAX_API_HOST, ...) without hardcoding an allowlist.
+    env["GLM_BASE_URL"] = counterUrl;
+    env["OPENAI_BASE_URL"] = counterUrl;
+    env["GEMINI_BASE_URL"] = counterUrl;
+    env["MINIMAX_API_HOST"] = counterUrl;
+  }
+  return env;
+}
+
+/**
+ * Start the call counter. Every HTTP request is counted and answered with a
+ * 500 so a leaked external call fails the CLI instead of silently passing.
+ * Returns { url, count, reset, close }.
+ */
+export function startCallCounter() {
+  let count = 0;
+  const server = createServer((req, res) => {
+    count += 1;
+    res.writeHead(500, { "content-type": "application/json" });
+    res.end(
+      JSON.stringify({ error: "migration-verify: external call blocked" }),
+    );
+  });
+  return new Promise((resolve, reject) => {
+    server.listen(0, "127.0.0.1", () => {
+      resolve({
+        url: `http://127.0.0.1:${server.address().port}`,
+        count: () => count,
+        reset: () => {
+          count = 0;
+        },
+        close: () => new Promise((r) => server.close(r)),
+      });
+    });
+    server.on("error", reject);
+  });
+}
+
+/**
+ * Spawn the real CLI. Resolves { code, durationMs, stdout, stderr }.
+ * Uses bin/video (the wrapper a human uses), not a direct dist import.
+ */
+export function runCli(repoRoot, args, env) {
+  const bin = path.join(repoRoot, "bin", "video");
+  const started = performance.now();
+  return new Promise((resolve) => {
+    execFile(
+      "/bin/bash",
+      [bin, ...args],
+      { env, cwd: repoRoot, maxBuffer: 16 << 20 },
+      (err, stdout, stderr) => {
+        resolve({
+          // The wrapper exits 1 with "not built" when dist is missing; err.code
+          // is null on signal kills, so map signals to a negative sentinel.
+          code: err ? (err.code ?? (err.signal ? -1 : 1)) : 0,
+          durationMs: Math.round(performance.now() - started),
+          stdout: String(stdout ?? ""),
+          stderr: String(stderr ?? ""),
+        });
+      },
+    );
+  });
+}
+
+/** ffprobe a media file; returns parsed JSON or null when ffprobe fails. */
+export function ffprobeJson(file) {
+  const r = spawnSync(
+    "ffprobe",
+    ["-v", "error", "-show_streams", "-show_format", "-of", "json", file],
+    { maxBuffer: 4 << 20 },
+  );
+  if (r.status !== 0) return null;
+  try {
+    return JSON.parse(r.stdout);
+  } catch {
+    return null;
+  }
+}
+
+function gitSha(repoRoot) {
+  const r = spawnSync("git", ["rev-parse", "HEAD"], { cwd: repoRoot });
+  return r.status === 0 ? String(r.stdout).trim() : "unknown";
+}
+
+/**
+ * Materialize a fresh fixture project at <runRoot>/projects/sample.
+ * states: base | approvals-complete | approvals-missing | backlog-corrupted
+ * Returns the project root.
+ */
+export async function materializeProject(
+  repoRoot,
+  runRoot,
+  state = "approvals-missing",
+) {
+  const env = sanitizeEnv(null);
+  const project = path.join(runRoot, "projects", "sample");
+  await mkdir(path.join(runRoot, "projects"), { recursive: true });
+
+  const r = await runCli(repoRoot, ["new", "sample", "--cwd", runRoot], env);
+  if (r.code !== 0)
+    throw new Error(`video new failed (${r.code}): ${r.stderr}`);
+
+  await copyFile(
+    path.join(FIXTURE_DIR, "article.md"),
+    path.join(project, "article.md"),
+  );
+  await copyFile(
+    path.join(FIXTURE_DIR, "audio-config.yaml"),
+    path.join(project, "audio-config.yaml"),
+  );
+  await mkdir(path.join(project, "assets", "images"), { recursive: true });
+  await copyFile(
+    path.join(FIXTURE_DIR, "scene.jpg"),
+    path.join(project, "assets", "images", "scene_1.jpg"),
+  );
+  await copyFile(
+    path.join(FIXTURE_DIR, "scene.jpg"),
+    path.join(project, "assets", "images", "scene_2.jpg"),
+  );
+
+  if (state === "backlog-corrupted") {
+    // make resolves its repo root from --cwd (no pnpm-workspace.yaml above a
+    // temp dir), so the store it fail-closes on is <runRoot>/backlog.yaml.
+    await writeFile(
+      path.join(runRoot, "backlog.yaml"),
+      ":\n  - [unclosed\n",
+      "utf8",
+    );
+    const a = await runCli(
+      repoRoot,
+      ["approve", "storyboard", "sample", "--cwd", runRoot],
+      env,
+    );
+    if (a.code !== 0)
+      throw new Error(`approve failed (${a.code}): ${a.stdout} ${a.stderr}`);
+  } else if (state === "approvals-complete") {
+    const a = await runCli(
+      repoRoot,
+      ["approve", "storyboard", "sample", "--cwd", runRoot],
+      env,
+    );
+    if (a.code !== 0)
+      throw new Error(`approve failed (${a.code}): ${a.stdout} ${a.stderr}`);
+  }
+  return project;
+}
+
+/**
+ * Spawn `cmd` (default: the repo's bin/video wrapper) with SIGINT once
+ * `trigger()` fires (polled every 200 ms) or after `timeoutMs`. Resolves
+ * like runCli plus `killed`.
+ */
+export function runCliUntil(
+  repoRoot,
+  args,
+  env,
+  trigger,
+  timeoutMs = 60_000,
+  cmd = null,
+) {
+  const bin = cmd ?? path.join(repoRoot, "bin", "video");
+  const started = performance.now();
+  return new Promise((resolve) => {
+    const child = cmd
+      ? spawn(cmd, args, { env, cwd: repoRoot })
+      : spawn("/bin/bash", [bin, ...args], { env, cwd: repoRoot });
+    let out = "",
+      errOut = "";
+    child.stdout.on("data", (d) => {
+      out += d;
+    });
+    child.stderr.on("data", (d) => {
+      errOut += d;
+    });
+    const poll = setInterval(async () => {
+      let fire;
+      try {
+        fire = await trigger();
+      } catch {
+        fire = false;
+      }
+      if (fire) {
+        clearInterval(poll);
+        child.kill("SIGINT");
+      }
+    }, 200);
+    const timer = setTimeout(() => {
+      clearInterval(poll);
+      child.kill("SIGKILL");
+    }, timeoutMs);
+    child.on("exit", (code, signal) => {
+      clearInterval(poll);
+      clearTimeout(timer);
+      resolve({
+        code: signal ? -1 : (code ?? 1),
+        killed: signal === "SIGINT" || signal === "SIGKILL",
+        durationMs: Math.round(performance.now() - started),
+        stdout: out,
+        stderr: errOut,
+      });
+    });
+  });
+}
+
+const OFFLINE_PLAN_FLAGS = [
+  "--fake",
+  "--image-provider",
+  "none",
+  "--image-sources",
+  "off",
+  "--voice-cast",
+  "off",
+];
+
+function check(name, pass, detail) {
+  return { what: name, pass, detail };
+}
+
+/**
+ * Scenario definitions. Each is a function (repoRoot, runRoot, counter, env)
+ * → { checks, ffprobe?, argv? }. Expectations encode OBSERVED baseline
+ * behavior captured in PR 01 (see evidence/); later PRs red-test semantics
+ * they intentionally change.
+ */
+export const SCENARIOS = {
+  "dry-run-fresh": async (repoRoot, runRoot, counter, env) => {
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-missing",
+    );
+    const argv = [
+      "make",
+      "sample",
+      "--cwd",
+      runRoot,
+      "--dry-run",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    const r = await runCli(repoRoot, argv, env);
+    const filesAfter = await readdir(project, { recursive: true });
+    const checks = [
+      check("dry-run exits 0", r.code === 0, `exit=${r.code}`),
+      check(
+        "no pipeline outputs materialized",
+        !filesAfter.some((f) => /\.(mp4|wav|srt)$/.test(f)),
+        filesAfter.filter((f) => /\.(mp4|wav|srt)$/.test(f)).join(","),
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
+  },
+
+  "make-complete": async (repoRoot, runRoot, counter, env) => {
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-complete",
+    );
+    const argv = ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS];
+    const r = await runCli(repoRoot, argv, env);
+    const final = path.join(project, "output", "final-mixed.mp4");
+    const probe = existsSync(final) ? ffprobeJson(final) : null;
+    const streams = probe?.streams ?? [];
+    const checks = [
+      check(
+        "make exits 0",
+        r.code === 0,
+        `exit=${r.code}\n${r.stdout.slice(-400)}`,
+      ),
+      check("final-mixed.mp4 exists", existsSync(final), final),
+      check(
+        "ffprobe: h264 1920x1080",
+        streams.some(
+          (s) =>
+            s.codec_type === "video" &&
+            s.codec_name === "h264" &&
+            s.width === 1920 &&
+            s.height === 1080,
+        ),
+        JSON.stringify(
+          streams.map(
+            (s) => `${s.codec_name} ${s.width ?? ""}${s.height ?? ""}`,
+          ),
+        ),
+      ),
+      check(
+        "ffprobe: aac audio stream",
+        streams.some((s) => s.codec_type === "audio" && s.codec_name === "aac"),
+        "",
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return {
+      checks,
+      argv,
+      ffprobe: probe && {
+        duration: probe.format?.duration,
+        streams: streams.map((s) => ({
+          type: s.codec_type,
+          codec: s.codec_name,
+          w: s.width,
+          h: s.height,
+        })),
+      },
+    };
+  },
+
+  "missing-approval": async (repoRoot, runRoot, counter, env) => {
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-missing",
+    );
+    const argv = ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS];
+    const r = await runCli(repoRoot, argv, env);
+    const mp4s = await readdir(project, { recursive: true }).then((f) =>
+      f.filter((x) => x.endsWith(".mp4")),
+    );
+    const checks = [
+      check(
+        "make exits non-zero when storyboard unapproved",
+        r.code !== 0,
+        `exit=${r.code}`,
+      ),
+      check(
+        "unapproved message present",
+        /not approved yet/.test(r.stdout + r.stderr),
+        "",
+      ),
+      check("no mp4 produced", mp4s.length === 0, mp4s.join(",")),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
+  },
+
+  "corrupt-backlog": async (repoRoot, runRoot, counter, env) => {
+    await materializeProject(repoRoot, runRoot, "backlog-corrupted");
+    const argv = [
+      "make",
+      "sample",
+      "--cwd",
+      runRoot,
+      "--dry-run",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    const r = await runCli(repoRoot, argv, env);
+    const checks = [
+      check(
+        "malformed backlog fails closed with exit 2",
+        r.code === 2,
+        `exit=${r.code}`,
+      ),
+      check(
+        "fail-closed message present",
+        /backlog.yaml 无法解析|unreadable/.test(r.stdout + r.stderr),
+        "",
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
+  },
+
+  "missing-asset": async (repoRoot, runRoot, counter, env) => {
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-complete",
+    );
+    const first = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
+      env,
+    );
+    if (first.code !== 0)
+      return {
+        checks: [check("warm-up make exits 0", false, `exit=${first.code}`)],
+      };
+    await truncate(path.join(project, "assets", "audio", "scene_1.wav"), 0);
+    const argv = ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS];
+    const r = await runCli(repoRoot, argv, env);
+    // Observed baseline (PR 01): the journal marks tts done, the dead WAV is
+    // NOT regenerated, and mix fails at ffmpeg. PR 03 red-tests this.
+    const checks = [
+      check(
+        "rerun with truncated WAV exits non-zero",
+        r.code !== 0,
+        `exit=${r.code}`,
+      ),
+      check(
+        "mix failure reported (journal skipped the dead WAV)",
+        /audio mix failed|✗\s+mix/.test(r.stdout + r.stderr),
+        "",
+      ),
+      check(
+        "WAV still truncated (no regeneration)",
+        stat(path.join(project, "assets", "audio", "scene_1.wav")).then(
+          (s) => s.size === 0,
+        ),
+        "",
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
+  },
+
+  "resume-interrupt": async (repoRoot, runRoot, counter, env) => {
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-complete",
+    );
+    const runsDir = path.join(project, "runs");
+    // Kill mid-render: the render-preview journal entry appears when the step starts.
+    const first = await runCliUntil(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
+      env,
+      async () =>
+        (await readdir(runsDir).catch(() => [])).some((f) =>
+          f.startsWith("make-render-preview-"),
+        ),
+    );
+    const argv = [
+      "make",
+      "sample",
+      "--cwd",
+      runRoot,
+      "--resume",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    const r = await runCli(repoRoot, argv, env);
+    const final = path.join(project, "output", "final-mixed.mp4");
+    const probe = existsSync(final) ? ffprobeJson(final) : null;
+    const streams = probe?.streams ?? [];
+    const runsList = await readdir(runsDir).catch(() => []);
+    const checks = [
+      check(
+        "interrupted by SIGINT (exit 130)",
+        first.code === 130,
+        `exit=${first.code} firstRunMs=${first.durationMs}\n${(first.stdout + first.stderr).slice(-300)}`,
+      ),
+      check(
+        "trigger fired: render-preview step started",
+        runsList.some((f) => f.startsWith("make-render-preview-")),
+        runsList.join(","),
+      ),
+      check(
+        "resume exits 0",
+        r.code === 0,
+        `exit=${r.code}\n${r.stdout.slice(-300)}`,
+      ),
+      check(
+        "resumed final-mixed.mp4 valid (h264 1920x1080)",
+        streams.some(
+          (s) =>
+            s.codec_type === "video" &&
+            s.codec_name === "h264" &&
+            s.width === 1920 &&
+            s.height === 1080,
+        ),
+        JSON.stringify(
+          streams.map(
+            (s) => `${s.codec_name} ${s.width ?? ""}${s.height ?? ""}`,
+          ),
+        ),
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return {
+      checks,
+      argv,
+      ffprobe: probe && { duration: probe.format?.duration },
+    };
+  },
+
+  "resume-noop": async (repoRoot, runRoot, counter, env) => {
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-complete",
+    );
+    const warm = await runCli(
+      repoRoot,
+      ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
+      env,
+    );
+    if (warm.code !== 0)
+      return {
+        checks: [check("warm-up make exits 0", false, `exit=${warm.code}`)],
+      };
+    counter.reset();
+    const argv = [
+      "make",
+      "sample",
+      "--cwd",
+      runRoot,
+      "--resume",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    const r = await runCli(repoRoot, argv, env);
+    const final = path.join(project, "output", "final-mixed.mp4");
+    const checks = [
+      check("no-op resume exits 0", r.code === 0, `exit=${r.code}`),
+      check("final still present", existsSync(final), final),
+      check(
+        "paid generation calls = 0 (plan first acceptance)",
+        counter.count() === EXTERNAL_CALL_CAP,
+        `calls=${counter.count()}`,
+      ),
+    ];
+    return { checks, argv };
+  },
+};
+
+async function runOneScenario(repoRoot, name) {
+  const counter = await startCallCounter();
+  const runRoot = await mkdtemp(path.join(tmpdir(), "vf-migration-"));
+  const env = sanitizeEnv(counter.url);
+  let evidence;
+  try {
+    const fn = SCENARIOS[name];
+    if (!fn) throw new Error(`unknown scenario: ${name}`);
+    const t0 = performance.now();
+    const { checks, argv, ffprobe } = await fn(repoRoot, runRoot, counter, env);
+    evidence = {
+      name,
+      ts: new Date().toISOString(),
+      gitSha: gitSha(repoRoot),
+      argv,
+      durationMs: Math.round(performance.now() - t0),
+      externalCalls: counter.count(),
+      externalCallCap: EXTERNAL_CALL_CAP,
+      checks,
+      ffprobe: ffprobe ?? null,
+      pass: checks.every((c) => c.pass),
+    };
+  } catch (e) {
+    evidence = {
+      name,
+      ts: new Date().toISOString(),
+      gitSha: gitSha(repoRoot),
+      pass: false,
+      error: String(e),
+    };
+  } finally {
+    await counter.close();
+  }
+  const evDir = path.join(runRoot, "evidence");
+  await mkdir(evDir, { recursive: true });
+  await writeFile(
+    path.join(evDir, `${name}.json`),
+    JSON.stringify(evidence, null, 2) + "\n",
+  );
+  if (!process.argv.includes("--keep"))
+    await rm(runRoot, { recursive: true, force: true }).catch(() => {});
+  return { evidence, runRoot };
+}
+
+/** Perf probe: median of N direct dry-run invocations (no counter hop). */
+export async function perf(repoRoot, { runs = 5, compare } = {}) {
+  const env = sanitizeEnv(null);
+  const fixtureRoot = await mkdtemp(path.join(tmpdir(), "vf-perf-"));
+  const times = [];
+  try {
+    await materializeProject(repoRoot, fixtureRoot, "approvals-missing");
+    const argv = [
+      "make",
+      "sample",
+      "--cwd",
+      fixtureRoot,
+      "--dry-run",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    for (let i = 0; i < runs; i++) {
+      const r = await runCli(repoRoot, argv, env);
+      if (r.code !== 0) throw new Error(`perf dry-run failed: exit=${r.code}`);
+      times.push(r.durationMs);
+    }
+  } finally {
+    await rm(fixtureRoot, { recursive: true, force: true }).catch(() => {});
+  }
+  times.sort((a, b) => a - b);
+  const median = times[Math.floor(times.length / 2)];
+  const result = {
+    ts: new Date().toISOString(),
+    gitSha: gitSha(repoRoot),
+    runs,
+    times,
+    medianMs: median,
+  };
+  if (compare) {
+    const base = JSON.parse(readFileSync(compare, "utf8"));
+    const budget = Math.max(100, base.medianMs * 0.15);
+    result.compare = {
+      baselineMs: base.medianMs,
+      baselineSha: base.gitSha ?? "unknown",
+      budgetMs: Math.round(budget),
+      deltaMs: median - base.medianMs,
+      withinBudget: median - base.medianMs <= budget,
+    };
+  }
+  return result;
+}
+
+function parseArgs(argv) {
+  const opts = {
+    _: [],
+    repo: process.cwd(),
+    keep: false,
+    runs: 5,
+    compare: undefined,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--repo") opts.repo = argv[++i];
+    else if (a === "--keep") opts.keep = true;
+    else if (a === "--runs") opts.runs = Number(argv[++i]);
+    else if (a === "--compare") opts.compare = argv[++i];
+    else opts._.push(a);
+  }
+  return opts;
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  const repoRoot = path.resolve(opts.repo);
+  const [cmd] = opts._;
+  if (!cmd || cmd === "-h" || cmd === "--help") {
+    console.log(
+      `usage: node scripts/migration/verify.mjs <all|${Object.keys(SCENARIOS).join("|")}|perf> [--repo <path>] [--keep] [--runs N] [--compare perf.json]`,
+    );
+    process.exit(cmd ? 0 : 1);
+  }
+
+  if (cmd === "perf") {
+    const result = await perf(repoRoot, {
+      runs: opts.runs,
+      compare: opts.compare,
+    });
+    const out = path.resolve("migration-perf.json");
+    await writeFile(out, JSON.stringify(result, null, 2) + "\n");
+    console.log(JSON.stringify(result, null, 2));
+    console.log(`saved: ${out}`);
+    process.exit(result.compare && !result.compare.withinBudget ? 1 : 0);
+  }
+
+  const names = cmd === "all" ? Object.keys(SCENARIOS) : opts._;
+  const results = [];
+  for (const name of names) {
+    process.stdout.write(`scenario ${name} ... `);
+    const { evidence, runRoot } = await runOneScenario(repoRoot, name);
+    console.log(evidence.pass ? "PASS" : "FAIL");
+    for (const c of evidence.checks ?? []) {
+      if (!c.pass)
+        console.log(`  ✗ ${c.what}\n    ${String(c.detail).slice(0, 400)}`);
+    }
+    if (process.argv.includes("--keep"))
+      console.log(`  run root kept: ${runRoot}`);
+    results.push(evidence);
+  }
+  const summary = {
+    ts: new Date().toISOString(),
+    gitSha: gitSha(repoRoot),
+    pass: results.every((r) => r.pass),
+    scenarios: results.map((r) => ({
+      name: r.name,
+      pass: r.pass,
+      externalCalls: r.externalCalls,
+      durationMs: r.durationMs,
+    })),
+  };
+  console.log(
+    `\nsummary: ${summary.pass ? "ALL PASS" : "FAILURES PRESENT"} (${results.filter((r) => r.pass).length}/${results.length})`,
+  );
+  await writeFile(
+    "migration-summary.json",
+    JSON.stringify({ ...summary, detail: results }, null, 2) + "\n",
+  );
+  process.exit(summary.pass ? 0 : 1);
+}
+
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

@@ -111,10 +111,10 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 
 **改什么**
 
-- `packages/cli/src/db-command.ts`：新增 `video db export --jsonl` 与 `video db export --sqlite`。
-- `packages/cli/src/db-command.ts`：新增 `video db restore <file>`。
-- 备份推送：DB 导出走 Cloudflare data API 的 `assets/<path>`（实测 `backlog` 命名空间只放一个 YAML 文档，`assets/` 放任意文件，25 MB 上限，DB 导出 1.4 MB 在限内）。
-- 恢复演练：一次从空目录恢复到可用 DB。
+- `packages/cli/src/backlog-db.ts`：新增 `exportRows`（一行一个 JSON 对象：表名 + 该行的列）、`restoreRows`（把导出写回库里）、`backupDatabase`（`node:sqlite` 的 `backup()` 快照）。`tableCounts` 现在也数 `meta`——导出的行数与各表行数之和因此相等。
+- `packages/cli/src/db-command.ts`：新增 `video db export --jsonl|--sqlite [--out <file>] [--push]` 与 `video db restore <file>`。
+- `packages/cli/src/backlog-cloud.ts`：抽出 `syncFileToCloudflare`（`backlog.yaml` 的推送与 DB 导出的推送共用同一套 API 形状），新增 `syncDatabaseExportToCloudflare`——导出走 `assets/db/factory-<日期>.*`（`backlog` 命名空间只放一个 YAML 文档，`assets/` 放任意文件，25 MB 上限，DB 导出 1.4 MB 在限内）。
+- 恢复演练：一次从「库没了」恢复到可用 DB。
 
 **验收**
 
@@ -125,6 +125,8 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 **规模** 中（1 个文件 + 推送接线 + 演练脚本）
 
 **依赖** DB-03（恢复后要用 verify 证明收敛）
+
+**与原计划的偏离**（2026-12-14 实测后改，见本文件末尾裁决记录）
 
 ---
 
@@ -272,6 +274,33 @@ json_patch('{}',              '{"a":[null,1]}')    →  {"a":[null,1]}   ← 数
 那 106 行 `run_steps` 是设计 §2.3 已记录的孤儿（`projects/<slug>/runs/` 目录早没了，行还在库里）——收敛规则正是为它们写的。
 
 **顺带钉住的一条**：`ideas` 仍按 payload 比（逐行逐字段），其余表按身份比。所以「文件里少了一个字段」这种漂移仍会被抓到，而「表里多了一行没有源的行」现在也会。
+
+### DB-04（2026-12-14）：演练的形状是「库没了」，不是「目录空了」
+
+**偏离一：演练的落点是「库没了」，不是「目录空了」。**
+
+原计划的验收写「在空目录里从一份导出恢复，恢复后 `video db verify` 零漂移」。实测：真·空目录里恢复后 verify 报 201 处差异并 exit 1——因为源（`backlog.yaml`、快照、run 日志）都不在那儿，库里的 151 条 idea 与 2,832 行观测在磁盘上没有对应物。**verify 说「库里有的、磁盘上没有」是正确的**，不是漂移。
+
+真正要证明的是灾难场景：**库没了，源还在（源在 Git 里）**。实测这一步：
+
+```
+[1] 先收敛（video db import 清掉 4 行陈旧观测 + 106 行孤儿 run_steps）→ verify exit 0
+[2] 导出：jsonl 4,441 行 == 各表行数之和 4,441
+[3] 删掉 data/factory.db（模拟库没了）
+[4] 从 jsonl 恢复 → 各表计数逐项相等，verify exit 0（✓ no drift）
+    从 sqlite 字节副本恢复 → 同样，integrity_check = ok，备份 1,425,408 字节
+```
+
+空目录那一步也实测了：恢复成功（表都在），verify 如实报出「磁盘上什么都没有」。
+
+**偏离二：`restore` 认两种文件，靠文件头分辨。**
+
+`video db restore <file>` 一个参数：文件头是 `SQLite format 3` 就是字节副本（直接拷，旧库的 `-wal`/`-shm` 一并删掉——那不是副本的日志），否则按 JSONL 逐行写回。
+
+**顺带钉住的两条**：
+
+- 导出行数 == 各表行数之和：`meta` 表（YAML 摘要）也算进去，所以 `tableCounts` 现在也数它。
+- 恢复会覆盖旧库，所以旧库留一份 `data/factory.db.bak`——拿错导出物不该赔上原来那个库。
 
 ### 其余待回填
 

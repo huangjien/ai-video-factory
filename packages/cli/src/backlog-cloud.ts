@@ -30,12 +30,14 @@ function sha256(bytes: Uint8Array): string {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
-/** Push backlog.yaml to the data API when its content differs from the
- *  remote copy. Never throws — every outcome is a result, so callers can
- *  record first and sync second without a network failure eating the
- *  record. */
-export async function syncBacklogToCloudflare(
-  repoRoot: string,
+/** Push a file to the data API, when its content differs from the
+ *  remote copy. Never throws — every outcome is a result, so callers
+ *  can record first and sync second without a network failure eating
+ *  the record. */
+export async function syncFileToCloudflare(
+  file: string,
+  remotePath: string,
+  contentType: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<CloudSyncResult> {
   const token = (process.env["DATA_API_TOKEN"] ?? "").trim();
@@ -44,13 +46,13 @@ export async function syncBacklogToCloudflare(
   }
   const endpoint = new URL(process.env["DATA_API_URL"] ?? DEFAULT_ENDPOINT);
   if (!endpoint.pathname.endsWith("/")) endpoint.pathname += "/";
-  const bytes = new Uint8Array(readFileSync(backlogPath(repoRoot)));
+  const bytes = new Uint8Array(readFileSync(file));
   const digest = createHash("sha256").update(bytes).digest("hex");
   const headers = { Authorization: `Bearer ${token}` };
 
   let remoteSha: string | null = null;
   try {
-    const res = await fetchImpl(new URL(REMOTE_PATH, endpoint), {
+    const res = await fetchImpl(new URL(remotePath, endpoint), {
       headers,
       redirect: "error",
       signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -70,22 +72,22 @@ export async function syncBacklogToCloudflare(
     } else {
       return {
         status: "failed",
-        detail: `GET ${REMOTE_PATH}: HTTP ${res.status}`,
+        detail: `GET ${remotePath}: HTTP ${res.status}`,
       };
     }
   } catch (err) {
     return {
       status: "failed",
-      detail: `GET ${REMOTE_PATH}: ${(err as Error).message}`,
+      detail: `GET ${remotePath}: ${(err as Error).message}`,
     };
   }
 
   try {
-    const res = await fetchImpl(new URL(REMOTE_PATH, endpoint), {
+    const res = await fetchImpl(new URL(remotePath, endpoint), {
       method: "PUT",
       headers: {
         ...headers,
-        "Content-Type": "application/yaml",
+        "Content-Type": contentType,
         "X-Content-SHA256": digest,
       },
       body: bytes,
@@ -95,7 +97,7 @@ export async function syncBacklogToCloudflare(
     if (!res.ok) {
       return {
         status: "failed",
-        detail: `PUT ${REMOTE_PATH}: HTTP ${res.status} ${(await res.text()).slice(0, 160)}`,
+        detail: `PUT ${remotePath}: HTTP ${res.status} ${(await res.text()).slice(0, 160)}`,
       };
     }
     void remoteSha;
@@ -106,9 +108,38 @@ export async function syncBacklogToCloudflare(
   } catch (err) {
     return {
       status: "failed",
-      detail: `PUT ${REMOTE_PATH}: ${(err as Error).message}`,
+      detail: `PUT ${remotePath}: ${(err as Error).message}`,
     };
   }
+}
+
+/** Push backlog.yaml to the data API when its content differs from the
+ *  remote copy. */
+export async function syncBacklogToCloudflare(
+  repoRoot: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<CloudSyncResult> {
+  return syncFileToCloudflare(
+    backlogPath(repoRoot),
+    REMOTE_PATH,
+    "application/yaml",
+    fetchImpl,
+  );
+}
+
+/** The database's export to the data API's assets namespace. The
+ *  `backlog` namespace holds one YAML document; the assets namespace
+ *  holds any file, so the export goes there — the remote copy is the
+ *  record the disaster recovery starts from. */
+export async function syncDatabaseExportToCloudflare(
+  file: string,
+  remotePath: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<CloudSyncResult> {
+  const contentType = remotePath.endsWith(".jsonl")
+    ? "application/x-ndjson"
+    : "application/vnd.sqlite3";
+  return syncFileToCloudflare(file, remotePath, contentType, fetchImpl);
 }
 
 /** Fire-and-forget sync for pipeline call sites: a failed push is one

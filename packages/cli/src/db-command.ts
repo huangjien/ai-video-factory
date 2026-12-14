@@ -1,4 +1,13 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { Command } from "commander";
@@ -6,17 +15,21 @@ import type { DatabaseSync } from "node:sqlite";
 import { loadLessonStore } from "@video/learn";
 import type { RunRecord } from "@video/workflow";
 import { findRepoRoot } from "./repo-root.js";
+import { syncDatabaseExportToCloudflare } from "./backlog-cloud.js";
 import type { BacklogStore } from "./backlog-store.js";
 import { loadBacklogStore, readBacklogFile } from "./backlog-store.js";
 import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
 import {
   backlogDbPath,
+  backupDatabase,
+  exportRows,
   importAnalyticsSnapshot,
   importJudgeRun,
   importLessons,
   importRunRecords,
   openBacklogDb,
   pruneTables,
+  restoreRows,
   publishReceiptsOf,
   tableCounts,
   tableKey,
@@ -281,6 +294,117 @@ export async function runDbImport(
   }
 }
 
+/** Export the database. `--jsonl` writes one JSON object per row — a
+ *  diff reads it and a grep finds things in it; `--sqlite` writes a
+ *  byte copy that stands on its own. */
+export async function runDbExport(opts: {
+  cwd?: string | undefined;
+  jsonl?: boolean | undefined;
+  sqlite?: boolean | undefined;
+  out?: string | undefined;
+  push?: boolean | undefined;
+  fetchImpl?: typeof fetch | undefined;
+}): Promise<number> {
+  const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+  let handle: DatabaseSync;
+  try {
+    handle = openBacklogDb(repoRoot);
+  } catch (err) {
+    console.error(`✗ ${(err as Error).message}`);
+    return 1;
+  }
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    if (opts.sqlite === true) {
+      const file = opts.out ?? path.join(repoRoot, "data", `factory-${day}.db`);
+      mkdirSync(path.dirname(file), { recursive: true });
+      await backupDatabase(handle, file);
+      const { size } = statSync(file);
+      console.log(`✓ ${file} (${size} bytes)`);
+      if (opts.push === true) {
+        const pushed = await syncDatabaseExportToCloudflare(
+          file,
+          `assets/db/factory-${day}.db`,
+          opts.fetchImpl,
+        );
+        console.log(`✓ ${pushed.status} — assets/db/factory-${day}.db`);
+      }
+      return 0;
+    }
+    const lines = exportRows(handle);
+    const text = `${lines.join("\n")}\n`;
+    if (opts.out !== undefined) {
+      mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
+      writeFileSync(opts.out, text, "utf8");
+      console.log(`✓ ${opts.out} (${lines.length} row(s))`);
+    } else {
+      process.stdout.write(text);
+    }
+    if (opts.push === true) {
+      // The push needs a file to send: the export goes to disk first,
+      // then to the backup channel.
+      const file =
+        opts.out ?? path.join(repoRoot, "data", `factory-${day}.jsonl`);
+      if (opts.out === undefined) {
+        mkdirSync(path.dirname(file), { recursive: true });
+        writeFileSync(file, text, "utf8");
+      }
+      const pushed = await syncDatabaseExportToCloudflare(
+        file,
+        `assets/db/factory-${day}.jsonl`,
+        opts.fetchImpl,
+      );
+      console.log(`✓ ${pushed.status} — assets/db/factory-${day}.jsonl`);
+    }
+    return 0;
+  } finally {
+    handle.close();
+  }
+}
+
+/** Rebuild the database from an export: a JSONL file (one row per
+ *  line) or a SQLite backup. The file it replaces is kept beside the
+ *  new one — a restore that turns out to be the wrong export must not
+ *  cost the old one. */
+export async function runDbRestore(opts: {
+  cwd?: string | undefined;
+  file: string;
+}): Promise<number> {
+  const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+  const source = path.resolve(opts.file);
+  if (!existsSync(source)) {
+    console.error(`✗ no such export: ${source}`);
+    return 1;
+  }
+  const target = backlogDbPath(repoRoot);
+  try {
+    mkdirSync(path.dirname(target), { recursive: true });
+    if (existsSync(target)) copyFileSync(target, `${target}.bak`);
+    const head = readFileSync(source).subarray(0, 16).toString("utf8");
+    if (head.startsWith("SQLite format 3")) {
+      // A byte copy stands on its own: the write-ahead log of the
+      // database it replaces would not belong to the copy.
+      rmSync(`${target}-wal`, { force: true });
+      rmSync(`${target}-shm`, { force: true });
+      copyFileSync(source, target);
+      console.log(`✓ restored ${source} → ${target}`);
+      return 0;
+    }
+    const lines = readFileSync(source, "utf8").split("\n").filter(Boolean);
+    const handle = openBacklogDb(repoRoot, { create: true, rebuild: true });
+    try {
+      const written = restoreRows(handle, lines);
+      console.log(`✓ restored ${written} row(s) → ${target}`);
+    } finally {
+      handle.close();
+    }
+    return 0;
+  } catch (err) {
+    console.error(`✗ ${(err as Error).message}`);
+    return 1;
+  }
+}
+
 /** Compare the database with `backlog.yaml`. The database wins; the
  *  drift is printed, never silently repaired. Exit 1 when they differ. */
 export function runDbVerify(opts: { cwd?: string | undefined } = {}): number {
@@ -468,5 +592,40 @@ export function registerDb(program: Command): void {
     )
     .action((opts: { cwd?: string }) => {
       process.exitCode = runDbStats({ cwd: opts.cwd });
+    });
+
+  db.command("export")
+    .description(
+      "export the database: --jsonl for diffing, --sqlite for a copy",
+    )
+    .option("--jsonl", "one JSON object per row (default)")
+    .option("--sqlite", "a byte copy that stands on its own")
+    .option("--out <file>", "write here instead of stdout (--sqlite only)")
+    .option("--push", "push the export to the data API's assets namespace")
+    .option(
+      "--cwd <dir>",
+      "repo root (default: walk up to pnpm-workspace.yaml)",
+    )
+    .action(
+      async (opts: {
+        cwd?: string;
+        jsonl?: boolean;
+        sqlite?: boolean;
+        out?: string;
+        push?: boolean;
+      }) => {
+        process.exitCode = await runDbExport(opts);
+      },
+    );
+
+  db.command("restore")
+    .description("rebuild the database from an export (JSONL or a SQLite copy)")
+    .argument("<file>", "the export to restore")
+    .option(
+      "--cwd <dir>",
+      "repo root (default: walk up to pnpm-workspace.yaml)",
+    )
+    .action(async (opts: { cwd?: string }, file: string) => {
+      process.exitCode = await runDbRestore({ cwd: opts.cwd, file });
     });
 }

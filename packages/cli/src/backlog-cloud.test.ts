@@ -1,10 +1,13 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { syncBacklogToCloudflare } from "./backlog-cloud.js";
+import {
+  syncBacklogToCloudflare,
+  syncDatabaseExportToCloudflare,
+} from "./backlog-cloud.js";
 import { initBacklogStore } from "./backlog-store.js";
 
 let repoRoot: string;
@@ -83,5 +86,42 @@ describe("syncBacklogToCloudflare", () => {
     );
     expect(result.status).toBe("failed");
     expect(result.detail).toContain("403");
+  });
+});
+
+describe("syncDatabaseExportToCloudflare", () => {
+  it("puts the export in the assets namespace", async () => {
+    const file = path.join(repoRoot, "export.jsonl");
+    writeFileSync(file, '{"table":"ideas","row":{}}\n', "utf8");
+    const puts: { url: string; init?: RequestInit }[] = [];
+    const result = await syncDatabaseExportToCloudflare(
+      file,
+      "assets/db/factory-2026-12-14.jsonl",
+      fetchReturning(async (url, init) => {
+        if (init?.method === "PUT") {
+          puts.push({ url: String(url), init });
+          return jsonResponse("{}", 201);
+        }
+        return jsonResponse("not_found", 404);
+      }),
+    );
+    expect(result.status).toBe("synced");
+    expect(puts[0]?.url).toBe(
+      "https://data.example.com/api/v1/assets/db/factory-2026-12-14.jsonl",
+    );
+    const headers = new Headers(puts[0]?.init?.headers);
+    expect(headers.get("Content-Type")).toBe("application/x-ndjson");
+    expect(headers.get("X-Content-SHA256")).toMatch(/^[a-f0-9]{64}$/);
+  });
+
+  it("skips without a token", async () => {
+    vi.stubEnv("DATA_API_TOKEN", "");
+    const file = path.join(repoRoot, "export.db");
+    writeFileSync(file, "not a database", "utf8");
+    const result = await syncDatabaseExportToCloudflare(
+      file,
+      "assets/db/factory-2026-12-14.db",
+    );
+    expect(result.status).toBe("skipped");
   });
 });

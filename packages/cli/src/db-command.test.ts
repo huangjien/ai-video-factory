@@ -1,14 +1,22 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { runDbImport, runDbStats, runDbVerify } from "./db-command.js";
+import {
+  runDbExport,
+  runDbImport,
+  runDbRestore,
+  runDbStats,
+  runDbVerify,
+} from "./db-command.js";
 import { sqliteAvailable } from "./sqlite.js";
 import { openBacklogDb, tableCounts } from "./backlog-db.js";
 
@@ -277,5 +285,205 @@ describe.skipIf(!sqliteAvailable())("video db stats", () => {
     expect(runDbStats({ cwd: repoRoot })).toBe(1);
     expect(consoleErrors.join("\n")).toContain("no database at");
     expect(existsSync(path.join(repoRoot, "data"))).toBe(false);
+  });
+});
+
+describe.skipIf(!sqliteAvailable())("video db export and restore", () => {
+  it("writes one line per row, and the lines are the tables' rows", async () => {
+    await runDbImport({ cwd: repoRoot });
+    const out = path.join(repoRoot, "export.jsonl");
+    expect(await runDbExport({ cwd: repoRoot, jsonl: true, out })).toBe(0);
+    const lines = readFileSync(out, "utf8").split("\n").filter(Boolean);
+    const db = openBacklogDb(repoRoot);
+    try {
+      const counts = tableCounts(db);
+      expect(lines.length).toBe(
+        Object.values(counts).reduce((sum, n) => sum + n, 0),
+      );
+      expect(lines[0]).toContain('"table":"ideas"');
+    } finally {
+      db.close();
+    }
+  });
+
+  it("writes the rows to stdout when no file is named", async () => {
+    await runDbImport({ cwd: repoRoot });
+    const written: string[] = [];
+    const spy = vi
+      .spyOn(process.stdout, "write")
+      .mockImplementation((chunk: unknown) => {
+        written.push(String(chunk));
+        return true;
+      });
+    try {
+      expect(await runDbExport({ cwd: repoRoot, jsonl: true })).toBe(0);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(written.join("")).toContain('"table":"ideas"');
+  });
+
+  it("rebuilds the database from the export", async () => {
+    await runDbImport({ cwd: repoRoot });
+    const out = path.join(repoRoot, "export.jsonl");
+    await runDbExport({ cwd: repoRoot, jsonl: true, out });
+    const before = tableCounts(openBacklogDb(repoRoot));
+    rmSync(path.join(repoRoot, "data", "factory.db"));
+    rmSync(path.join(repoRoot, "data", "factory.db-wal"), { force: true });
+    rmSync(path.join(repoRoot, "data", "factory.db-shm"), { force: true });
+
+    expect(await runDbRestore({ cwd: repoRoot, file: out })).toBe(0);
+    const after = tableCounts(openBacklogDb(repoRoot));
+    expect(after).toEqual(before);
+    consoleOutput = [];
+    expect(runDbVerify({ cwd: repoRoot })).toBe(0);
+    expect(consoleOutput.join("\n")).toContain("no drift");
+  });
+
+  it("rebuilds the database from a byte copy", async () => {
+    await runDbImport({ cwd: repoRoot });
+    const out = path.join(repoRoot, "backup.db");
+    expect(await runDbExport({ cwd: repoRoot, sqlite: true, out })).toBe(0);
+    const before = tableCounts(openBacklogDb(repoRoot));
+    rmSync(path.join(repoRoot, "data", "factory.db"));
+
+    expect(await runDbRestore({ cwd: repoRoot, file: out })).toBe(0);
+    expect(tableCounts(openBacklogDb(repoRoot))).toEqual(before);
+    const db = openBacklogDb(repoRoot);
+    try {
+      expect(
+        db.prepare("PRAGMA integrity_check").get()?.["integrity_check"],
+      ).toBe("ok");
+    } finally {
+      db.close();
+    }
+  });
+
+  it("keeps the database it replaces beside the new one", async () => {
+    await runDbImport({ cwd: repoRoot });
+    const out = path.join(repoRoot, "export.jsonl");
+    await runDbExport({ cwd: repoRoot, jsonl: true, out });
+    expect(await runDbRestore({ cwd: repoRoot, file: out })).toBe(0);
+    expect(existsSync(path.join(repoRoot, "data", "factory.db.bak"))).toBe(
+      true,
+    );
+  });
+
+  it("says so when the export is not there", async () => {
+    consoleErrors = [];
+    expect(
+      await runDbRestore({ cwd: repoRoot, file: path.join(repoRoot, "nope") }),
+    ).toBe(1);
+    expect(consoleErrors.join("\n")).toContain("no such export");
+  });
+});
+
+describe.skipIf(!sqliteAvailable())(
+  "the export reaches the backup channel",
+  () => {
+    it("pushes the export to the assets namespace", async () => {
+      await runDbImport({ cwd: repoRoot });
+      vi.stubEnv("DATA_API_TOKEN", "test-token");
+      vi.stubEnv("DATA_API_URL", "https://data.example.com/api/v1/");
+      const puts: string[] = [];
+      const fetchImpl = (async (url: URL | string, init?: RequestInit) => {
+        if (init?.method === "PUT") {
+          puts.push(String(url));
+          return new Response("{}", { status: 201 });
+        }
+        return new Response("not_found", { status: 404 });
+      }) as typeof fetch;
+      try {
+        expect(
+          await runDbExport({
+            cwd: repoRoot,
+            jsonl: true,
+            out: path.join(repoRoot, "export.jsonl"),
+            push: true,
+            fetchImpl,
+          }),
+        ).toBe(0);
+      } finally {
+        vi.unstubAllEnvs();
+      }
+      expect(puts).toHaveLength(1);
+      expect(puts[0]).toContain("/api/v1/assets/db/factory-");
+    });
+  },
+);
+
+describe.skipIf(!sqliteAvailable())("the export and restore edges", () => {
+  it("says so when there is no database to export", async () => {
+    consoleErrors = [];
+    expect(await runDbExport({ cwd: repoRoot, jsonl: true })).toBe(1);
+    expect(consoleErrors.join("\n")).toContain("video db import");
+  });
+
+  it("pushes the byte copy when asked", async () => {
+    await runDbImport({ cwd: repoRoot });
+    vi.stubEnv("DATA_API_TOKEN", "test-token");
+    vi.stubEnv("DATA_API_URL", "https://data.example.com/api/v1/");
+    const puts: string[] = [];
+    const fetchImpl = (async (url: URL | string, init?: RequestInit) => {
+      if (init?.method === "PUT") {
+        puts.push(String(url));
+        return new Response("{}", { status: 201 });
+      }
+      return new Response("not_found", { status: 404 });
+    }) as typeof fetch;
+    try {
+      expect(
+        await runDbExport({
+          cwd: repoRoot,
+          sqlite: true,
+          out: path.join(repoRoot, "backup.db"),
+          push: true,
+          fetchImpl,
+        }),
+      ).toBe(0);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect(puts[0]).toContain("/api/v1/assets/db/factory-");
+    expect(puts[0]).toContain(".db");
+  });
+
+  it("writes the export to disk before it pushes it", async () => {
+    await runDbImport({ cwd: repoRoot });
+    vi.stubEnv("DATA_API_TOKEN", "test-token");
+    vi.stubEnv("DATA_API_URL", "https://data.example.com/api/v1/");
+    const fetchImpl = (async (url: URL | string, init?: RequestInit) => {
+      if (init?.method === "PUT") return new Response("{}", { status: 201 });
+      return new Response("not_found", { status: 404 });
+    }) as typeof fetch;
+    const spy = vi
+      .spyOn(process.stdout, "write")
+      .mockImplementation(() => true);
+    try {
+      expect(
+        await runDbExport({
+          cwd: repoRoot,
+          jsonl: true,
+          push: true,
+          fetchImpl,
+        }),
+      ).toBe(0);
+    } finally {
+      spy.mockRestore();
+      vi.unstubAllEnvs();
+    }
+    const written = readdirSync(path.join(repoRoot, "data")).filter((name) =>
+      name.endsWith(".jsonl"),
+    );
+    expect(written).toHaveLength(1);
+  });
+
+  it("says so when the export is not one", async () => {
+    await runDbImport({ cwd: repoRoot });
+    const file = path.join(repoRoot, "broken.jsonl");
+    writeFileSync(file, '{"nope": 1}\n', "utf8");
+    consoleErrors = [];
+    expect(await runDbRestore({ cwd: repoRoot, file })).toBe(1);
+    expect(consoleErrors.join("\n")).toContain("not an export line");
   });
 });

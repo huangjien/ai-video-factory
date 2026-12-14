@@ -6,6 +6,7 @@ import type {
   SQLOutputValue,
   StatementSync,
 } from "node:sqlite";
+import { backup } from "node:sqlite";
 import { openSqlite } from "./sqlite.js";
 import type { RunRecord } from "@video/workflow";
 import type { Lesson } from "@video/learn";
@@ -1173,7 +1174,9 @@ export function importJudgeRun(
   return (record.ranking ?? []).length;
 }
 
-/** Row counts per table — what `video db stats` prints. */
+/** Row counts per table — what `video db stats` prints. Every table the
+ *  export carries is counted, so the counts add up to the export's
+ *  lines. */
 export function tableCounts(db: DatabaseSync): Record<string, number> {
   const tables = [
     "ideas",
@@ -1186,6 +1189,7 @@ export function tableCounts(db: DatabaseSync): Record<string, number> {
     "judge_rankings",
     "lessons",
     "run_steps",
+    "meta",
   ];
   const counts: Record<string, number> = {};
   for (const table of tables) {
@@ -1194,6 +1198,82 @@ export function tableCounts(db: DatabaseSync): Record<string, number> {
     counts[table] = typeof count === "number" ? count : 0;
   }
   return counts;
+}
+
+/** The tables the export carries, in the order it writes them. The
+ *  `ideas` come first and in the store's order: the export is read by
+ *  people as often as by machines. */
+const EXPORT_TABLES = [
+  "ideas",
+  "idea_events",
+  "publish_receipts",
+  "links",
+  "videos",
+  "video_metrics",
+  "judge_runs",
+  "judge_rankings",
+  "lessons",
+  "run_steps",
+  "meta",
+];
+
+/** Every row of the database, one JSON object per line: the table
+ *  named, the row's columns as they are. A diff reads it, a grep
+ *  finds things in it, and a restore puts it back. */
+export function exportRows(db: DatabaseSync): string[] {
+  const lines: string[] = [];
+  for (const table of EXPORT_TABLES) {
+    const order = table === "ideas" ? " ORDER BY ordinal, id" : "";
+    for (const row of db.prepare(`SELECT * FROM ${table}${order}`).all()) {
+      lines.push(JSON.stringify({ table, row }));
+    }
+  }
+  return lines;
+}
+
+/** Rebuild a database from an export: one JSON object per line, the
+ *  table named, the row's columns as they are. Returns how many rows
+ *  went in. */
+export function restoreRows(db: DatabaseSync, lines: string[]): number {
+  let written = 0;
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const line of lines) {
+      const parsed = JSON.parse(line) as {
+        table?: unknown;
+        row?: Record<string, unknown>;
+      };
+      const table = parsed.table;
+      const row = parsed.row;
+      if (
+        typeof table !== "string" ||
+        typeof row !== "object" ||
+        row === null
+      ) {
+        throw new BacklogDbError(`not an export line: ${line.slice(0, 80)}`);
+      }
+      const columns = Object.keys(row);
+      const placeholders = columns.map(() => "?").join(", ");
+      db.prepare(
+        `INSERT OR REPLACE INTO ${table} (${columns.join(", ")}) VALUES (${placeholders})`,
+      ).run(...columns.map((column) => (row[column] ?? null) as SQLInputValue));
+      written += 1;
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return written;
+}
+
+/** A copy of the database that stands on its own: the snapshot is
+ *  taken while other processes may be writing. */
+export async function backupDatabase(
+  db: DatabaseSync,
+  file: string,
+): Promise<void> {
+  await backup(db, file);
 }
 
 /** The publish receipts of one idea — the query the YAML could not do. */

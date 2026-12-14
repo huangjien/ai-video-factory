@@ -1,10 +1,11 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
-import type { DatabaseSync, SQLOutputValue } from "node:sqlite";
+import type { DatabaseSync, SQLOutputValue, StatementSync } from "node:sqlite";
 import { openSqlite } from "./sqlite.js";
 import type { RunRecord } from "@video/workflow";
 import type { Lesson } from "@video/learn";
 import type { BacklogEntry, BacklogStore } from "./backlog-store.js";
+import type { MergeDocument } from "./backlog-patch.js";
 import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
 import { isShortTitle, laneOf, langOf } from "./channel-analytics-analysis.js";
 import { publishRefOf } from "./publish-ref.js";
@@ -327,11 +328,10 @@ function backfillLinkIds(db: DatabaseSync): void {
     const ref = publishRefOf(url);
     const receiptId = row["receipt_video_id"];
     update.run(
-      ref?.platform ?? (typeof row["platform"] === "string" ? row["platform"] : null),
+      ref?.platform ??
+        (typeof row["platform"] === "string" ? row["platform"] : null),
       ref?.videoId ??
-        (typeof receiptId === "string" && receiptId !== ""
-          ? receiptId
-          : null),
+        (typeof receiptId === "string" && receiptId !== "" ? receiptId : null),
       String(row["idea_id"]),
       String(row["lane"]),
     );
@@ -367,17 +367,10 @@ function entryPayload(entry: BacklogEntry): string {
   return JSON.stringify(entry);
 }
 
-/** Write the entries, touching only the rows whose payload changed.
- *  Unchanged entries are left alone so a re-import is a no-op and the
- *  write does not churn the file. Entries that are gone from the list
- *  are pruned: the list IS the store, not a patch to it. */
-export function upsertIdeas(
-  db: DatabaseSync,
-  entries: BacklogEntry[],
-  yamlDigest?: string,
-): { written: number; unchanged: number } {
-  const select = db.prepare("SELECT payload, ordinal FROM ideas WHERE id = ?");
-  const write = db.prepare(`
+/** The statement that writes one entry's row: the columns the queries
+ *  read beside the payload. */
+function ideaRowWriter(db: DatabaseSync): StatementSync {
+  return db.prepare(`
     INSERT INTO ideas
       (id, ordinal, topic, status, project, source, created,
        judge_score, judge_rank, judge_eligible, judged_at, payload)
@@ -395,24 +388,123 @@ export function upsertIdeas(
       judged_at = excluded.judged_at,
       payload = excluded.payload
   `);
+}
+
+/** The statements that write the nested maps of one entry: the stage
+ *  receipts, the publish receipts and the links. */
+interface ChildWriters {
+  clearEvents: StatementSync;
+  writeEvent: StatementSync;
+  clearReceipts: StatementSync;
+  writeReceipt: StatementSync;
+  clearLinks: StatementSync;
+  writeLink: StatementSync;
+}
+
+function childWriters(db: DatabaseSync): ChildWriters {
+  return {
+    clearEvents: db.prepare("DELETE FROM idea_events WHERE idea_id = ?"),
+    writeEvent: db.prepare(
+      "INSERT OR IGNORE INTO idea_events (idea_id, stage, at) VALUES (?, ?, ?)",
+    ),
+    clearReceipts: db.prepare("DELETE FROM publish_receipts WHERE idea_id = ?"),
+    writeReceipt: db.prepare(`
+      INSERT INTO publish_receipts
+        (idea_id, lane, title, description, topics, duration_sec, width, height,
+         collection, visible, source, published_at, payload)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `),
+    clearLinks: db.prepare("DELETE FROM links WHERE idea_id = ?"),
+    writeLink: db.prepare(
+      "INSERT INTO links (idea_id, lane, url, platform, video_id) VALUES (?, ?, ?, ?, ?)",
+    ),
+  };
+}
+
+/** Write one entry's row: the columns beside the payload, and the
+ *  payload itself — the authoritative copy of the entry. */
+function writeIdeaRow(
+  row: StatementSync,
+  entry: BacklogEntry,
+  ordinal: number,
+  payload: string,
+): void {
+  row.run(
+    entry.id,
+    ordinal,
+    entry.topic,
+    entry.status,
+    entry.project ?? null,
+    entry.source,
+    entry.created,
+    entry.judge?.score ?? null,
+    entry.judge?.rank ?? null,
+    entry.judge?.eligible === true ? 1 : null,
+    entry.judge?.judged_at ?? null,
+    payload,
+  );
+}
+
+/** The nested maps as the database keeps them. They are rewritten whole:
+ *  they are small, and a receipt map with one key removed must not leave
+ *  a stale row. */
+function writeChildRows(writers: ChildWriters, entry: BacklogEntry): void {
+  writers.clearEvents.run(entry.id);
+  for (const [stage, at] of Object.entries(entry.progress ?? {})) {
+    writers.writeEvent.run(entry.id, stage, at);
+  }
+  writers.clearReceipts.run(entry.id);
+  for (const [lane, receipt] of Object.entries(entry.publish ?? {})) {
+    writers.writeReceipt.run(
+      entry.id,
+      lane,
+      receipt.title,
+      receipt.description ?? null,
+      receipt.topics === undefined ? null : JSON.stringify(receipt.topics),
+      receipt.durationSec ?? null,
+      receipt.width ?? null,
+      receipt.height ?? null,
+      receipt.collection ?? null,
+      receipt.visible ?? null,
+      receipt.source ?? null,
+      receipt.publishedAt ?? null,
+      JSON.stringify(receipt),
+    );
+  }
+  writers.clearLinks.run(entry.id);
+  for (const [lane, url] of Object.entries(entry.links ?? {})) {
+    const ref = publishRefOf(url);
+    // A wechat link is a short share code and carries no platform
+    // id; the publish receipt for the same lane does. One fact,
+    // one home: the receipt is where the publisher recorded it.
+    const receipt = entry.publish?.[lane];
+    writers.writeLink.run(
+      entry.id,
+      lane,
+      url,
+      ref?.platform ?? null,
+      ref?.videoId ?? receipt?.videoId ?? null,
+    );
+  }
+}
+
+/** Write the entries, touching only the rows whose payload changed.
+ *  Unchanged entries are left alone so a re-import is a no-op and the
+ *  write does not churn the file. Entries that are gone from the list
+ *  are pruned: the list IS the store, not a patch to it.
+ *
+ *  This is the AUTHORITATIVE write: the list is the whole store, so a
+ *  row is replaced, not merged. The incremental write — one writer's
+ *  changed fields — is `patchIdeas`. */
+export function upsertIdeas(
+  db: DatabaseSync,
+  entries: BacklogEntry[],
+  yamlDigest?: string,
+): { written: number; unchanged: number } {
+  const select = db.prepare("SELECT payload, ordinal FROM ideas WHERE id = ?");
+  const write = ideaRowWriter(db);
+  const children = childWriters(db);
   const prune = db.prepare("DELETE FROM ideas WHERE id = ?");
-  const clearEvents = db.prepare("DELETE FROM idea_events WHERE idea_id = ?");
-  const writeEvent = db.prepare(
-    "INSERT OR IGNORE INTO idea_events (idea_id, stage, at) VALUES (?, ?, ?)",
-  );
-  const clearReceipts = db.prepare(
-    "DELETE FROM publish_receipts WHERE idea_id = ?",
-  );
-  const writeReceipt = db.prepare(`
-    INSERT INTO publish_receipts
-      (idea_id, lane, title, description, topics, duration_sec, width, height,
-       collection, visible, source, published_at, payload)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-  const clearLinks = db.prepare("DELETE FROM links WHERE idea_id = ?");
-  const writeLink = db.prepare(
-    "INSERT INTO links (idea_id, lane, url, platform, video_id) VALUES (?, ?, ?, ?, ?)",
-  );
 
   let written = 0;
   let unchanged = 0;
@@ -436,59 +528,8 @@ export function upsertIdeas(
         unchanged += 1;
         continue;
       }
-      write.run(
-        entry.id,
-        ordinal,
-        entry.topic,
-        entry.status,
-        entry.project ?? null,
-        entry.source,
-        entry.created,
-        entry.judge?.score ?? null,
-        entry.judge?.rank ?? null,
-        entry.judge?.eligible === true ? 1 : null,
-        entry.judge?.judged_at ?? null,
-        payload,
-      );
-      // The nested maps are rewritten whole: they are small, and a
-      // receipt map with one key removed must not leave a stale row.
-      clearEvents.run(entry.id);
-      for (const [stage, at] of Object.entries(entry.progress ?? {})) {
-        writeEvent.run(entry.id, stage, at);
-      }
-      clearReceipts.run(entry.id);
-      for (const [lane, receipt] of Object.entries(entry.publish ?? {})) {
-        writeReceipt.run(
-          entry.id,
-          lane,
-          receipt.title,
-          receipt.description ?? null,
-          receipt.topics === undefined ? null : JSON.stringify(receipt.topics),
-          receipt.durationSec ?? null,
-          receipt.width ?? null,
-          receipt.height ?? null,
-          receipt.collection ?? null,
-          receipt.visible ?? null,
-          receipt.source ?? null,
-          receipt.publishedAt ?? null,
-          JSON.stringify(receipt),
-        );
-      }
-      clearLinks.run(entry.id);
-      for (const [lane, url] of Object.entries(entry.links ?? {})) {
-        const ref = publishRefOf(url);
-        // A wechat link is a short share code and carries no platform
-        // id; the publish receipt for the same lane does. One fact,
-        // one home: the receipt is where the publisher recorded it.
-        const receipt = entry.publish?.[lane];
-        writeLink.run(
-          entry.id,
-          lane,
-          url,
-          ref?.platform ?? null,
-          ref?.videoId ?? receipt?.videoId ?? null,
-        );
-      }
+      writeIdeaRow(write, entry, ordinal, payload);
+      writeChildRows(children, entry);
       written += 1;
     }
     // The list is the store: entries that left it are gone, receipts and
@@ -499,9 +540,9 @@ export function upsertIdeas(
       if (keep.has(id)) continue;
       prune.run(id);
       pruned = true;
-      clearEvents.run(id);
-      clearReceipts.run(id);
-      clearLinks.run(id);
+      children.clearEvents.run(id);
+      children.clearReceipts.run(id);
+      children.clearLinks.run(id);
     }
     if (yamlDigest !== undefined) {
       if (readMeta(db, MIRROR_DIGEST_KEY) !== yamlDigest) {
@@ -516,6 +557,137 @@ export function upsertIdeas(
     throw err;
   }
   return { written, unchanged };
+}
+
+/** A field-level change for one entry: the fields this writer touched,
+ *  as an RFC 7396 merge document, and the entry's place in the store. */
+export interface IdeaPatch {
+  /** the entry */
+  id: string;
+  /** the fields this writer changed — an RFC 7396 merge document */
+  fields: MergeDocument;
+  /** the entry's place in the store */
+  ordinal: number;
+}
+
+/** Apply field-level changes to the rows.
+ *
+ *  Each document merges into the row's payload (SQLite's `json_patch`,
+ *  which is RFC 7396), so two writers that changed different fields of
+ *  the same entry both survive: the second write carries only its own
+ *  field, and the merge leaves the first writer's field alone. A field
+ *  set to `null` in a document is removed.
+ *
+ *  The rows this writer did not touch are left alone: the mirror is a
+ *  copy of the store, and a writer that changed one entry has no news
+ *  about the others. */
+export function patchIdeas(
+  db: DatabaseSync,
+  patches: IdeaPatch[],
+): { written: number; unchanged: number } {
+  if (patches.length === 0) return { written: 0, unchanged: 0 };
+  const select = db.prepare("SELECT payload, ordinal FROM ideas WHERE id = ?");
+  const merge = db.prepare(
+    "SELECT json_patch(payload, ?) AS merged FROM ideas WHERE id = ?",
+  );
+  const mergeIntoNothing = db.prepare("SELECT json_patch('{}', ?) AS merged");
+  const write = ideaRowWriter(db);
+  const children = childWriters(db);
+
+  let written = 0;
+  let unchanged = 0;
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const patch of patches) {
+      const document = JSON.stringify(patch.fields);
+      const existing = select.get(patch.id);
+      const mergedRow =
+        existing === undefined
+          ? mergeIntoNothing.get(document)
+          : merge.get(document, patch.id);
+      const merged = rowText(mergedRow ?? {}, "merged") ?? "{}";
+      const entry = JSON.parse(merged) as BacklogEntry;
+      // The ordinal is part of the comparison: a row without one must be
+      // rewritten once or the mirror would serve the entries in id order
+      // instead of the file's order.
+      const sameOrdinal =
+        existing !== undefined &&
+        Number(existing["ordinal"] ?? -1) === patch.ordinal;
+      if (
+        existing !== undefined &&
+        rowText(existing, "payload") === merged &&
+        sameOrdinal
+      ) {
+        unchanged += 1;
+        continue;
+      }
+      writeIdeaRow(write, entry, patch.ordinal, merged);
+      writeChildRows(children, entry);
+      written += 1;
+    }
+    if (written > 0) {
+      // The file is still the source in this phase: the mirror must
+      // catch up on the next read rather than claim it is in sync.
+      db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return { written, unchanged };
+}
+
+/** Drop the entries that left the store, receipts and all. */
+export function removeIdeas(db: DatabaseSync, ids: string[]): number {
+  if (ids.length === 0) return 0;
+  const drop = db.prepare("DELETE FROM ideas WHERE id = ?");
+  const children = childWriters(db);
+  let removed = 0;
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const id of ids) {
+      drop.run(id);
+      children.clearEvents.run(id);
+      children.clearReceipts.run(id);
+      children.clearLinks.run(id);
+      removed += 1;
+    }
+    db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return removed;
+}
+
+/** Drop the rows the store no longer lists. The list is the store: an
+ *  entry that left it is gone, receipts and all. */
+export function pruneIdeas(db: DatabaseSync, keep: Set<string>): number {
+  const drop = db.prepare("DELETE FROM ideas WHERE id = ?");
+  const children = childWriters(db);
+  let pruned = 0;
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const row of db.prepare("SELECT id FROM ideas").all()) {
+      const id = String(row["id"]);
+      if (keep.has(id)) continue;
+      drop.run(id);
+      children.clearEvents.run(id);
+      children.clearReceipts.run(id);
+      children.clearLinks.run(id);
+      pruned += 1;
+    }
+    if (pruned > 0) {
+      db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return pruned;
 }
 
 /** Every entry, in the order the file keeps them. */

@@ -584,4 +584,155 @@ describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
       "a",
     ]);
   });
+
+  it("drops the entry that left the store, receipts and all", () => {
+    mirror();
+    const store = loadBacklogStore(repoRoot);
+    store.ideas.push(entry({ id: "a", status: "idea" }));
+    saveBacklogStore(repoRoot, store);
+    const writer = loadBacklogStore(repoRoot);
+    writer.ideas = writer.ideas.filter((idea) => idea.id !== "a");
+    saveBacklogStore(repoRoot, writer);
+    expect(loadBacklogStore(repoRoot).ideas).toEqual([]);
+    const db = openBacklogDb(repoRoot);
+    try {
+      expect(readIdeas(db)).toEqual([]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("drops the row the file no longer lists", () => {
+    mirror();
+    saveBacklogStore(repoRoot, {
+      schema: "backlog/1",
+      ideas: [entry({ id: "a", status: "idea" })],
+    });
+    // A row the file does not list — an entry the file lost.
+    const db = openBacklogDb(repoRoot);
+    try {
+      db.prepare(
+        "INSERT INTO ideas (id, ordinal, topic, status, source, created, payload) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      ).run(
+        "gone",
+        9,
+        "gone",
+        "idea",
+        "manual",
+        "2026-11-18",
+        JSON.stringify({ id: "gone", topic: "gone", status: "idea" }),
+      );
+    } finally {
+      db.close();
+    }
+    const writer = loadBacklogStore(repoRoot);
+    writer.ideas[0]!.topic = "renamed";
+    saveBacklogStore(repoRoot, writer);
+    const after = openBacklogDb(repoRoot);
+    try {
+      expect(readIdeas(after).map((idea) => idea.id)).toEqual(["a"]);
+    } finally {
+      after.close();
+    }
+  });
+});
+
+describe("two writers on one entry", () => {
+  /** One entry in the store, written the way a command writes it. */
+  function seed(): void {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(entry({ id: "a", topic: "first", status: "idea" }));
+    saveBacklogStore(repoRoot, store);
+  }
+
+  it("keeps both changes when the writers touched different fields", () => {
+    seed();
+    const first = loadBacklogStore(repoRoot);
+    const second = loadBacklogStore(repoRoot);
+    first.ideas[0]!.topic = "renamed";
+    second.ideas[0]!.status = "dropped";
+    saveBacklogStore(repoRoot, first);
+    saveBacklogStore(repoRoot, second);
+    const written = loadBacklogStore(repoRoot).ideas[0]!;
+    expect(written.topic).toBe("renamed");
+    expect(written.status).toBe("dropped");
+  });
+
+  it("lets the later write win on the same field", () => {
+    seed();
+    const first = loadBacklogStore(repoRoot);
+    const second = loadBacklogStore(repoRoot);
+    first.ideas[0]!.topic = "the first writer";
+    second.ideas[0]!.topic = "the second writer";
+    saveBacklogStore(repoRoot, first);
+    saveBacklogStore(repoRoot, second);
+    expect(loadBacklogStore(repoRoot).ideas[0]!.topic).toBe(
+      "the second writer",
+    );
+  });
+
+  it("keeps both changes in the mirror as well", () => {
+    openBacklogDb(repoRoot, { create: true }).close();
+    seed();
+    const first = loadBacklogStore(repoRoot);
+    const second = loadBacklogStore(repoRoot);
+    first.ideas[0]!.topic = "renamed";
+    second.ideas[0]!.status = "dropped";
+    saveBacklogStore(repoRoot, first);
+    saveBacklogStore(repoRoot, second);
+    const db = openBacklogDb(repoRoot);
+    try {
+      const mirrored = readIdeas(db)[0]!;
+      expect(mirrored.topic).toBe("renamed");
+      expect(mirrored.status).toBe("dropped");
+    } finally {
+      db.close();
+    }
+  });
+
+  it("keeps a hand edit the other writer made in the meantime", () => {
+    seed();
+    const writer = loadBacklogStore(repoRoot);
+    const file = path.join(repoRoot, "backlog.yaml");
+    writeFileSync(
+      file,
+      readFileSync(file, "utf8").replace("status: idea", "status: dropped"),
+      "utf8",
+    );
+    writer.ideas[0]!.topic = "renamed";
+    saveBacklogStore(repoRoot, writer);
+    const written = loadBacklogStore(repoRoot).ideas[0]!;
+    expect(written.topic).toBe("renamed");
+    expect(written.status).toBe("dropped");
+  });
+
+  it("merges into the file the other writer moved", () => {
+    seed();
+    const other = loadBacklogStore(repoRoot);
+    const writer = loadBacklogStore(repoRoot);
+    // The other writer renames the entry and adds one of its own.
+    other.ideas[0]!.topic = "renamed by the other writer";
+    other.ideas.push(entry({ id: "b", topic: "added by the other writer" }));
+    saveBacklogStore(repoRoot, other);
+    // This writer drops the entry the other writer kept, and adds one.
+    writer.ideas = writer.ideas.filter((idea) => idea.id !== "a");
+    writer.ideas.push(entry({ id: "c", topic: "added by this writer" }));
+    saveBacklogStore(repoRoot, writer);
+    const written = loadBacklogStore(repoRoot).ideas;
+    // The entry the other writer added is untouched by this writer, and
+    // the entry this writer added is there too.
+    expect(written.map((idea) => idea.id)).toEqual(["b", "c"]);
+    expect(written[0]!.topic).toBe("added by the other writer");
+    expect(written[1]!.topic).toBe("added by this writer");
+  });
+
+  it("leaves the mirror alone when the file dropped the entry", () => {
+    seed();
+    const writer = loadBacklogStore(repoRoot);
+    const file = path.join(repoRoot, "backlog.yaml");
+    writeFileSync(file, "schema: backlog/1\nideas: []\n", "utf8");
+    writer.ideas[0]!.topic = "renamed";
+    saveBacklogStore(repoRoot, writer);
+    expect(loadBacklogStore(repoRoot).ideas).toEqual([]);
+  });
 });

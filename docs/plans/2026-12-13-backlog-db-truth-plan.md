@@ -61,8 +61,17 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 
 **改什么**
 
-- `packages/cli/src/backlog-db.ts`：`upsertIdeas` 的冲突规则从 `payload = excluded.payload` 改为按字段合并（`json_set` 或等价做法）。
-- `packages/cli/src/backlog-store.ts`：`saveBacklogStore` 从「整店 payload 覆盖」改为「只写调用方真正改过的字段」。
+- `packages/cli/src/backlog-patch.ts`（新）：字段级差量的词汇表——`diffRecords`（两版之间变了什么）与 `applyMerge`（把差量落到记录上）。纯函数，无 I/O，可单测。
+- `packages/cli/src/backlog-db.ts`：新增 `patchIdeas`（按字段合并写入）+ `removeIdeas`/`pruneIdeas`。`upsertIdeas` 仍是**权威写**（整份替换），职责不变。
+- `packages/cli/src/backlog-store.ts`：`saveBacklogStore` 从「整店 payload 覆盖」改为「只写调用方真正改过的字段」——加载时记住调用方看到的那一版，保存时算出差量，落到**文件当前内容**与数据库行上。
+
+**与原计划的偏离**（2026-12-14 实测后改，见本文件末尾裁决记录）
+
+| 原计划 | 实测后改成 | 为什么 |
+|---|---|---|
+| 改 `upsertIdeas` 的冲突规则为按字段合并 | 新增 `patchIdeas` 走按字段合并，`upsertIdeas` 仍是整份替换 | `upsertIdeas` 同时是**权威写**（`video db import` 与文件追平）：那里「文件就是全部」，字段被文件删掉就必须跟着消失。改成合并会让 `judge --refresh` 清掉的评分留在库里，导出也不再与文件逐字节相同（DB-01 的契约） |
+| 只改 `saveBacklogStore` 的写库一侧 | 文件一侧也走差量 | 阶段 1b 真源是文件：只改库那一侧是假绿——下次读会把库按文件重建，文件里丢的字段照样丢 |
+| 2 个文件 | 3 个源文件 + 2 个测试文件 | 差量词汇表（纯函数）与数据库层分开，才能拿属性测试把「文件侧的合并」与「库侧的合并」钉成同一条规则 |
 
 **验收**
 
@@ -70,7 +79,7 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 - 同字段后写覆盖仍然成立（与 `state.yaml` 既有约定一致，不追求更强语义）。
 - 现有 `backlog-store.test.ts` 全绿（基线：49 个测试通过，`vitest run --coverage.enabled=false` 三个文件）。
 
-**规模** 中（2 个文件 + 字段级 diff 逻辑 + 并发单测）
+**规模** 中（3 个文件 + 字段级 diff 逻辑 + 并发单测）
 
 **依赖** DB-01（`links` 的两列写入也要走同一条按字段的路）
 
@@ -188,6 +197,44 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 **前提三（实测为假）：概要设计 §附录 A 的问题 6/7 数字。** 「0.759 USD → 2,502 播放」「minimax 1.727 USD / 9 部 / 1,653 播放」是扇出造成的假数（0.759 = 0.1265 × 6 部；2,502 = 278 × 9）。按「一个视频在一个项目里只算一次」重算，真实值是 0.1265 USD / 278 播放。**概要设计的这些数字作废。**
 
 **顺带修掉的一个真 bug**：`providerPerformance` 一行里，费用原本按该 provider 的全部步骤算，播放却只算能连上视频的那批项目——一行混了两批项目（1.3073 USD 里有 1.2281 USD 花在没发布视频的项目上）。现在每行只描述能连上视频的那批项目，另一半单列成「花出去但连不上视频的钱」；两张表相加等于总账（实测 0.2252 + 2.0699 = 2.2951 USD）。
+
+### DB-02（2026-12-14）：差量的粒度是字段，写入要落在两个地方
+
+**偏离一：`upsertIdeas` 的冲突规则不动，按字段合并是新增的 `patchIdeas`。**
+
+原计划写「`upsertIdeas` 的冲突规则从 `payload = excluded.payload` 改为按字段合并」。实测这条改不成立：`upsertIdeas` 不只是写库那条路，还是**权威写**——`video db import` 与文件追平都走它，那里「文件就是全部」，文件删掉的字段必须跟着消失。改成合并，`video backlog judge --refresh` 清掉的评分会留在库里（库里多一份事实），导出也不再与文件逐字节相同（DB-01 的契约实测是 `BYTE-IDENTICAL: true`）。**合并规则落在新函数 `patchIdeas` 上**：它只带调用方改过的字段，走 `json_patch` 合并进行。
+
+**偏离二：文件一侧也要走差量，不只是写库那一侧。**
+
+原计划只提「`saveBacklogStore` 改为只写调用方真正改过的字段」，没说文件怎么写。阶段 1b 真源是文件，所以文件的写也必须是「当前内容 + 调用方改过的字段」：只改库那一侧是假绿——下次读会按文件把库重建，文件里丢掉的字段照样丢。实测（设计 §3.3 的复现脚本，真实 151 条的 `backlog.yaml`）：
+
+```
+writer A 改 topic、writer B 改 status，两个写者各自 load → mutate → save
+file  -> topic: A 的新题目 | status: dropped        ← 两个改动都在
+db->yaml bytes: 328884   file bytes: 328884
+BYTE-IDENTICAL: true                                    ← DB-01 的契约没破
+```
+
+同一次写入的 `diff backlog.yaml` 只有 5 行（那一条 idea 的 topic 与 status），其余 150 条的排版一字未动——差量写不会重排文件。
+
+**前提（实测为假）：调用方「改了哪些字段」不用调用方声明。**
+
+原计划的形状是「一次写入只声明它要改的字段」（`updateIdea(db, id, { status: "dropped" })`）。仓库里 16 个写点没有一处声明，改 `saveBacklogStore` 的签名也不在 DB-02 的范围内（DB-05 的验收写死了「签名一行不动」）。所以差量只能由**加载时的那一版**推出来：加载时记住调用方看到的那一版（按 store 对象记，WeakMap），保存时两版相减。代价是每次加载多一次深拷贝（实测 151 条 0.3ms，对比加载本身 2.2ms）。
+
+**实测：SQLite 的 `json_patch` 不是严格的 RFC 7396。**
+
+RFC 7396 说「patch 的值是对象、目标的对应值也是对象时才递归合并」，否则整份替换。SQLite 实际是「patch 的值是对象就递归，目标那边不是对象就用空对象当底」——于是 patch 里嵌套的 null 也会被当成删除：
+
+```
+json_patch('{}',              '{"a":{"b":null}}')  →  {"a":{}}
+json_patch('{"a":1}',         '{"a":{"b":null}}')  →  {"a":{}}
+json_patch('{"a":{"c":1}}',   '{"a":{"b":null}}')  →  {"a":{"c":1}}
+json_patch('{}',              '{"a":[null,1]}')    →  {"a":[null,1]}   ← 数组里的 null 不删
+```
+
+文件侧是 TypeScript 自己合并的，库侧是 `json_patch` 合并的——两边不一致就是「文件说 A、库说 B」。所以 TS 侧照 SQLite 的规则写，并拿属性测试（200 组随机 JSON，200 组随机差量）把两边钉在一起；第一次跑就抓到上面这条差异。另一条实测差异是 SQLite 的 JSONB 把「像整数的键」排在前面（存储细节，不是合并规则）——store 的键是字段名、阶段名、lane 名，不会是整数，所以测试里把这种键排除掉。
+
+**顺带钉住的一条**：`judge --refresh` 清掉的评分不会留在库里（权威写整份替换，`patchIdeas` 的差量里字段消失即 null = 删除）。
 
 ### 其余待回填
 

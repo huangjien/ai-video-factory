@@ -10,6 +10,7 @@ import {
   BacklogDbError,
   importAnalyticsSnapshot,
   openBacklogDb,
+  patchIdeas,
   publishReceiptsOf,
   readIdeas,
   tableCounts,
@@ -273,3 +274,120 @@ describe.skipIf(!sqliteAvailable())("the mirror keeps the file's order", () => {
     }
   });
 });
+
+describe.skipIf(!sqliteAvailable())(
+  "patchIdeas — one writer's changed fields",
+  () => {
+    it("merges the changed fields instead of replacing the row", () => {
+      const db = openBacklogDb(repoRoot, { create: true });
+      try {
+        upsertIdeas(db, [ENTRY]);
+        patchIdeas(db, [
+          { id: ENTRY.id, fields: { topic: "renamed" }, ordinal: 0 },
+        ]);
+        patchIdeas(db, [
+          { id: ENTRY.id, fields: { status: "dropped" }, ordinal: 0 },
+        ]);
+        const row = readIdeas(db)[0]!;
+        expect(row.topic).toBe("renamed");
+        expect(row.status).toBe("dropped");
+      } finally {
+        db.close();
+      }
+    });
+
+    it("merges into a nested map instead of replacing it", () => {
+      const db = openBacklogDb(repoRoot, { create: true });
+      try {
+        upsertIdeas(db, [
+          { ...ENTRY, quality: { sfx: "mock", at: "2026-12-11" } },
+        ]);
+        patchIdeas(db, [
+          { id: ENTRY.id, fields: { quality: { sfx: "real" } }, ordinal: 0 },
+        ]);
+        expect(readIdeas(db)[0]?.quality).toEqual({
+          sfx: "real",
+          at: "2026-12-11",
+        });
+      } finally {
+        db.close();
+      }
+    });
+
+    it("removes the field a null names", () => {
+      const db = openBacklogDb(repoRoot, { create: true });
+      try {
+        upsertIdeas(db, [ENTRY]);
+        patchIdeas(db, [{ id: ENTRY.id, fields: { note: null }, ordinal: 0 }]);
+        expect(readIdeas(db)[0]?.note).toBeUndefined();
+      } finally {
+        db.close();
+      }
+    });
+
+    it("writes an entry that is not in the rows yet", () => {
+      const db = openBacklogDb(repoRoot, { create: true });
+      try {
+        patchIdeas(db, [{ id: ENTRY.id, fields: { ...ENTRY }, ordinal: 0 }]);
+        expect(readIdeas(db)[0]?.id).toBe(ENTRY.id);
+      } finally {
+        db.close();
+      }
+    });
+
+    it("leaves the rows it was not told about alone", () => {
+      const db = openBacklogDb(repoRoot, { create: true });
+      try {
+        upsertIdeas(db, [ENTRY, { ...ENTRY, id: "other" }]);
+        patchIdeas(db, [
+          { id: ENTRY.id, fields: { topic: "renamed" }, ordinal: 0 },
+        ]);
+        expect(readIdeas(db).map((entry) => entry.id)).toEqual([
+          ENTRY.id,
+          "other",
+        ]);
+        expect(readIdeas(db)[1]?.topic).toBe(ENTRY.topic);
+      } finally {
+        db.close();
+      }
+    });
+
+    it("writes the link's platform and video id on the same path", () => {
+      const db = openBacklogDb(repoRoot, { create: true });
+      try {
+        upsertIdeas(db, [ENTRY]);
+        patchIdeas(db, [
+          {
+            id: ENTRY.id,
+            fields: { links: { "yt-en": "https://youtu.be/dQw4w9WgXcQ" } },
+            ordinal: 0,
+          },
+        ]);
+        expect(
+          db.prepare("SELECT lane, platform, video_id FROM links").all(),
+        ).toEqual([
+          { lane: "yt-en", platform: "youtube", video_id: "dQw4w9WgXcQ" },
+        ]);
+      } finally {
+        db.close();
+      }
+    });
+  },
+);
+
+describe.skipIf(!sqliteAvailable())(
+  "upsertIdeas — the authoritative write",
+  () => {
+    it("replaces the row, so a field the file dropped is gone", () => {
+      const db = openBacklogDb(repoRoot, { create: true });
+      try {
+        const { note: _note, ...withoutNote } = ENTRY;
+        upsertIdeas(db, [ENTRY]);
+        upsertIdeas(db, [withoutNote]);
+        expect(readIdeas(db)[0]?.note).toBeUndefined();
+      } finally {
+        db.close();
+      }
+    });
+  },
+);

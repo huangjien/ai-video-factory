@@ -6,10 +6,20 @@ import {
   MIRROR_DIGEST_KEY,
   ideasCarryOrder,
   openBacklogDb,
+  patchIdeas,
+  pruneIdeas,
   readIdeas,
   readMeta,
+  removeIdeas,
   upsertIdeas,
+  type IdeaPatch,
 } from "./backlog-db.js";
+import {
+  applyMerge,
+  asMergeDocument,
+  diffStore,
+  type StoreIntent,
+} from "./backlog-patch.js";
 import path from "node:path";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import { slugifyProjectName } from "./project-path.js";
@@ -181,9 +191,34 @@ export function noteWithoutOverlap(note: string | undefined): string {
  */
 export function loadBacklogStore(repoRoot: string): BacklogStore {
   const file = backlogPath(repoRoot);
-  if (!existsSync(file)) return { schema: BACKLOG_SCHEMA, ideas: [] };
+  if (!existsSync(file)) {
+    return remember({ schema: BACKLOG_SCHEMA, ideas: [] }, undefined);
+  }
   const text = readFileSync(file, "utf8");
-  return readThroughMirror(repoRoot, file, text);
+  return remember(readThroughMirror(repoRoot, file, text), fileDigest(text));
+}
+
+/** What the writer saw when it loaded the store. The store object is
+ *  the key: a writer mutates the store in place and saves that same
+ *  object, so the object it holds is the only place the "before" state
+ *  can live. */
+interface Baseline {
+  /** the file's digest when the writer loaded it — the file has not
+   *  moved when the digest still matches */
+  digest: string | undefined;
+  /** the entries as they were then */
+  entries: BacklogEntry[];
+}
+
+const baselines = new WeakMap<BacklogStore, Baseline>();
+
+/** Remember what the writer saw, so the save can say what it changed. */
+function remember(
+  store: BacklogStore,
+  digest: string | undefined,
+): BacklogStore {
+  baselines.set(store, { digest, entries: structuredClone(store.ideas) });
+  return store;
 }
 
 /** The file as the store — parsed and validated, with no mirror in the
@@ -380,18 +415,116 @@ export function loadBacklogForJudging(repoRoot: string): BacklogStore {
 /** Write the store back. Callers own the read-modify-write cycle
  *  (single-user convention, last writer wins — same as state.yaml).
  *
+ *  The write says what the writer CHANGED, not what it happens to hold:
+ *  the store it holds is the store as it was when it loaded, plus its
+ *  own edits, and writing that whole copy would drop a field another
+ *  writer changed in between. So the write lands on the file's current
+ *  content — field by field — and two writers that changed different
+ *  fields of the same entry both survive. The same field is still
+ *  last writer wins: the later write says what that field is now.
+ *
  *  The file is still the source in this phase; the database mirror is
  *  written beside it. A mirror failure is reported, never swallowed and
  *  never allowed to break the write path — the file is what the commands
  *  read, and `video db verify` shows the drift. */
 export function saveBacklogStore(repoRoot: string, store: BacklogStore): void {
-  const text = yamlStringify(store) + "\n";
-  writeFileSync(backlogPath(repoRoot), text, "utf8");
-  writeThroughMirror(repoRoot, store);
+  const file = backlogPath(repoRoot);
+  const baseline = baselines.get(store);
+  if (baseline === undefined || !existsSync(file)) {
+    // Nobody loaded this store, or the file is gone: the store in hand
+    // is the whole truth, and it is written as it is.
+    const text = yamlStringify(store) + "\n";
+    writeFileSync(file, text, "utf8");
+    writeWholeStore(repoRoot, store);
+    remember(store, fileDigest(text));
+    return;
+  }
+  const intent = diffStore(baseline.entries, store.ideas);
+  // The file has not moved since the writer loaded it: the store in
+  // hand IS the file plus this writer's changes, and it is written as
+  // it is — the same bytes as before, byte for byte. When it HAS moved,
+  // the write lands on the file's current content, so a change another
+  // writer made to a different field survives.
+  const moved = fileDigest(readFileSync(file, "utf8")) !== baseline.digest;
+  const merged = moved ? mergeIntoFile(file, intent) : store;
+  const text = yamlStringify(merged) + "\n";
+  writeFileSync(file, text, "utf8");
+  writeMirrorPatch(repoRoot, intent, merged);
+  remember(store, fileDigest(text));
 }
 
-/** Put the store into the mirror. */
-function writeThroughMirror(repoRoot: string, store: BacklogStore): void {
+/** The file as it stands now, with this writer's changes merged onto it.
+ *  An entry the file no longer has stays gone; an entry this writer
+ *  added is appended. */
+function mergeIntoFile(
+  file: string,
+  intent: StoreIntent<BacklogEntry>,
+): BacklogStore {
+  const onDisk = parseBacklogFile(file, readFileSync(file, "utf8"));
+  const removed = new Set(intent.removed);
+  const merged: BacklogEntry[] = [];
+  for (const entry of onDisk.ideas) {
+    if (removed.has(entry.id)) continue;
+    const fields = intent.changed.get(entry.id);
+    if (fields === undefined) {
+      merged.push(entry);
+      continue;
+    }
+    const patched = structuredClone(entry);
+    applyMerge(patched as unknown as Record<string, unknown>, fields);
+    merged.push(patched);
+  }
+  for (const entry of intent.added) {
+    if (merged.some((present) => present.id === entry.id)) continue;
+    merged.push(structuredClone(entry));
+  }
+  return { schema: BACKLOG_SCHEMA, ideas: merged };
+}
+
+/** Put this writer's changes into the mirror — field by field, so a
+ *  change another writer made to a different field of the same entry
+ *  survives there too. */
+function writeMirrorPatch(
+  repoRoot: string,
+  intent: StoreIntent<BacklogEntry>,
+  merged: BacklogStore,
+): void {
+  const db = openMirror(repoRoot);
+  if (db === undefined) return;
+  try {
+    const ordinals = new Map(
+      merged.ideas.map((entry, index) => [entry.id, index]),
+    );
+    const patches: IdeaPatch[] = [];
+    for (const [id, fields] of intent.changed) {
+      const ordinal = ordinals.get(id);
+      // The file dropped this entry in the meantime: the file won.
+      if (ordinal === undefined) continue;
+      patches.push({ id, fields, ordinal });
+    }
+    for (const entry of intent.added) {
+      // An entry this writer added is in the merged file by construction.
+      patches.push({
+        id: entry.id,
+        fields: asMergeDocument(entry as unknown as Record<string, unknown>),
+        ordinal: ordinals.get(entry.id)!,
+      });
+    }
+    patchIdeas(db, patches);
+    removeIdeas(db, intent.removed);
+    pruneIdeas(db, new Set(merged.ideas.map((entry) => entry.id)));
+  } catch (err) {
+    console.error(
+      `! backlog database mirror not updated: ${(err as Error).message}`,
+    );
+  } finally {
+    db.close();
+  }
+}
+
+/** Put the whole store into the mirror — the store in hand is the whole
+ *  truth, because nobody loaded it or the file is gone. */
+function writeWholeStore(repoRoot: string, store: BacklogStore): void {
   const db = openMirror(repoRoot);
   if (db === undefined) return;
   try {

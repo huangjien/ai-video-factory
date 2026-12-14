@@ -918,7 +918,14 @@ API (`DATA_API_TOKEN`, same endpoint as `pnpm data:sync`). A deleted
 `projects/<id>/` directory is not re-derived from disk — the record stands,
 and `backlog status` names the recovery instead of advising a make that
 cannot run. `video backlog sync` pushes the store by hand; without
-`DATA_API_TOKEN` the push is skipped, never a failure.
+`DATA_API_TOKEN` the push is skipped, never a failure. `video db push`
+pushes the database's rows to the data API's *factory mirror* — the D1
+copy the website's admin backlog tab reads (the mirror lives in the
+website repo, `services/data-api`). The mirror's manifest decides the
+shape: the CLI exports exactly the manifest's tables and columns, and the
+import replaces each one. It needs `DATA_API_TOKEN` (write scope);
+without it the push fails instead of skipping — a silent skip would tell
+the website the mirror is fresh when it is not.
 
 If the database is lost, `video db restore <export>` rebuilds it from a
 backup (`video db export --jsonl` writes one line per row; `--sqlite` writes

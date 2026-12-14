@@ -23,7 +23,8 @@ export interface CloudSyncResult {
   detail: string;
 }
 
-const DEFAULT_ENDPOINT = "https://data.huangjien.com/api/v1/";
+/** The data API's base URL, shared by every push path. */
+export const DEFAULT_ENDPOINT = "https://data.huangjien.com/api/v1/";
 const REMOTE_PATH = "backlog";
 const TIMEOUT_MS = 30_000;
 
@@ -153,7 +154,12 @@ export async function syncBacklogToCloudflare(
       detail: `no backlog database: ${(err as Error).message}`,
     };
   }
-  return syncBytesToCloudflare(bytes, REMOTE_PATH, "application/yaml", fetchImpl);
+  return syncBytesToCloudflare(
+    bytes,
+    REMOTE_PATH,
+    "application/yaml",
+    fetchImpl,
+  );
 }
 
 /** The database's export to the data API's assets namespace. The

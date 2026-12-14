@@ -627,8 +627,7 @@ export function patchIdeas(
       // rewritten once or the mirror would serve the entries in id order
       // instead of the file's order.
       const sameOrdinal =
-        existing !== undefined &&
-        Number(existing["ordinal"] ?? -1) === ordinal;
+        existing !== undefined && Number(existing["ordinal"] ?? -1) === ordinal;
       if (
         existing !== undefined &&
         rowText(existing, "payload") === merged &&
@@ -1236,6 +1235,30 @@ export function exportRows(db: DatabaseSync): string[] {
     const order = table === "ideas" ? " ORDER BY ordinal, id" : "";
     for (const row of db.prepare(`SELECT * FROM ${table}${order}`).all()) {
       lines.push(JSON.stringify({ table, row }));
+    }
+  }
+  return lines;
+}
+
+/** Export exactly the mirror manifest's tables, with exactly its
+ *  columns — the mirror accepts no others, so the manifest, not
+ *  `SELECT *`, decides the shape. One JSON object per line, the
+ *  manifest's table key named, ordered by the key columns so the same
+ *  database always yields the same body. */
+export function exportManifestRows(
+  db: DatabaseSync,
+  tables: Record<string, { source: string; columns: string[]; key: string[] }>,
+): string[] {
+  const lines: string[] = [];
+  for (const [key, spec] of Object.entries(tables)) {
+    const order = spec.key.length > 0 ? ` ORDER BY ${spec.key.join(", ")}` : "";
+    const rows = db
+      .prepare(
+        `SELECT ${spec.columns.map((c) => `"${c}"`).join(", ")} FROM "${spec.source}"${order}`,
+      )
+      .all();
+    for (const row of rows) {
+      lines.push(JSON.stringify({ table: key, row }));
     }
   }
   return lines;

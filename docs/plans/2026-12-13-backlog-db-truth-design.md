@@ -71,13 +71,17 @@ lessons: 6   run_steps: 203
 
 **但换一条接法就通**：`links.url` 里带平台视频号。解析后 162/162 条 youtube 与 bilibili 链接命中 `videos` 行（69 bilibili + 93 youtube 全中）；wechat 35 条不中，因为 `videos` 里 wechat 的 id 是 `export/...`，而链接是 `weixin.qq.com/sph/...` 短链，两者没有共同键。
 
-用这条接法，概要设计 §附录 A 的问题 5/6/7 全部能答：
+用这条接法，概要设计 §附录 A 的问题 5/6/7 全部能答（2026-12-14 在本机按 §3.2 的接法复测）：
 
 ```
-问题 5 发布后第 1–3 天的播放     → 163 行
-问题 6 每部片子花了多少           → 2 个项目：0.759 USD → 2,502 播放；0.296 USD → 1,368 播放
-问题 7 哪个 provider 表现更好      → minimax 1.727 USD / 9 部 / 1,653 播放；openai 0.846 USD / 9 部 / 1,368 播放
+问题 5 发布后第 1–3 天的播放     → 163 个观测行，101 个视频
+问题 6 每部片子花了多少           → 2 个项目：0.1265 USD → 6 部 / 278 播放；0.0987 USD → 3 部 / 171 播放
+问题 7 哪个 provider 表现更好      → 4 行 provider
 ```
+
+**这里修正概要设计的两个数字**（2026-12-14 实测）：上面的「0.759 USD → 2,502 播放」「minimax 1.727 USD / 9 部 / 1,653 播放」是**扇出**造成的假数——同一个视频被多个 idea 连到时，费用与播放被重复累加。0.759 = 0.1265 × 6（影片数），2,502 = 278 × 9（provider 数）。按「一个视频在一个项目里只算一次」重算，真实值是 0.1265 USD / 278 播放。**所以**：概要设计 §附录 A 的问题 6/7 数字全部作废，以本节为准。
+
+**provider 一行里的数必须同源**（2026-12-14 实测后修正）：费用与播放如果一个按「该 provider 全部步骤」算、另一个按「能连上视频的项目」算，一行里就混了两批项目。代价 1.3073 USD 里有 1.2281 USD 花在没发布任何视频的项目上，而播放只算能连上的那部分。现在的取法是**每行只描述能连上视频的那批项目**，另一半单列成「花出去但连不上视频的钱」——`packages/cli/src/db-payoff.ts` 的 `providerPerformance` 与 `unattributedSpend` 两张表相加等于总账（实测：能连上的 0.2252 + 连不上的 2.0699 = 全部 2.2951 USD）。
 
 **所以**：阶段 2 真正缺的不是「DB 当真源」，是**一条 idea 到视频的连接键**。这一条不补，切真源之后这三条查询照样是 0 行。
 
@@ -124,31 +128,32 @@ lessons: 6   run_steps: 203
 
 **当前的三张表各自说一半的事**：`links(idea_id, lane, url)` 有 idea 和平台但没有平台视频号；`publish_receipts(idea_id, lane, source)` 有 idea 但 `source` 一列两义；`videos(platform, video_id, ...)` 有视频但没有 idea。
 
-**目标**：一张 `publications` 事实表，一行一次发布。
+**目标**：给 `links` 加两列，让一条链接自己说清「发到了哪个平台、平台自己的视频号是什么」。
 
 ```
-publications(
+links(
   idea_id      TEXT NOT NULL,
-  platform     TEXT NOT NULL,   -- 'youtube' | 'bilibili' | 'wechat' | 'douyin'
-  video_id     TEXT NOT NULL,   -- 平台自己的视频号
   lane         TEXT NOT NULL,   -- 'yt-zh' | 'bili-zh' | 'wechat-short-zh' ...
-  url          TEXT,            -- 人读的外链
-  published_at TEXT,
-  PRIMARY KEY (idea_id, platform, video_id)
+  url          TEXT NOT NULL,
+  platform     TEXT,            -- 'youtube' | 'bilibili' | 'wechat' | 'douyin'
+  video_id     TEXT,            -- 平台自己的视频号；反解不出时为 NULL
+  PRIMARY KEY (idea_id, lane)
 )
 ```
 
-`PRIMARY KEY` 不含 `lane`：lane 记的是「在哪个渠道发布」，视频号记的是「发布了哪个视频」，两者不是一回事。实测 162 条可解析的链接里，**同一个 `(idea_id, platform, video_id)` 从未出现在两个 lane 上**（`GROUP BY idea_id, platform, video_id HAVING count(DISTINCT lane) > 1` 返回 0 行）。但 55 条 idea 有两个以上 lane，所以 lane 必须留在表里，只是降为普通列，不进主键。
+**为什么不新建 `publications` 表**（2026-12-14 实测后修正）：`links` 已经就是「一次发布」的表——主键 `(idea_id, lane)` 就是发布粒度，URL 也在里面。再建一张表装同一件事，就是同一个事实两个家（仓库自己的原则：Model the Domain / Separate Before Serializing Shared State）。两条实测理由：
+
+1. **新表的键装不下这个缺口。** 主键若含 `video_id`，那 35 条反解不出视频号的 wechat 短链就**一条都进不去**（`video_id` 非空），缺口会从表里消失。留在 `links` 里、`video_id` 可空，缺口就是一句 `WHERE video_id IS NULL`——可数、可查、不会消失。
+2. **计划自己的验收口径就是对着 `links` 写的**（「`SELECT count(*) FROM links = 197`，能反解出 `(platform, video_id)` 的 = 162」）。沿用 `links` 列，验收语句不必改写。
 
 **视频号从哪来**：发布那一刻就有，不用事后猜。
 
-- youtube：`projects/<slug>/youtube/upload.json` 的 `videoId`（`backlog-auto.ts:497` 已读它，只是只取 URL）
-- bilibili：`projects/<slug>/bilibili/bvid.txt`
-- wechat：`projects/<slug>/wechat/upload.json` 的 `objectId`（`scripts/wechat-upload.py:187` 写的就是它）
+- youtube / bilibili：URL 自带。`https://youtu.be/<11 位>`、`https://www.bilibili.com/video/BV<10 位>` 里就是平台自己的视频号（实测 162/162 条全部命中 `videos` 行，youtube 93 + bilibili 69）。**不用再读一遍 `upload.json` 与 `bvid.txt`**——那两个文件本来就是 URL 的来源，读成第二份就成了同一个事实两个家。
+- wechat：短链 `https://weixin.qq.com/sph/<短码>` 不带视频号。它只存在于发布收据里，所以收据多带一列（`PublishReceipt.videoId`），由 `wechatReceipt()` 从 `upload.json` 的 `objectId` 抄进来。
 
-**wechat 的 ID 冲突要单独处理**：`videos` 里 wechat 的 id 是 `export/...`，而 `upload.json` 的 `objectId` 是裸值。两者要统一到同一个键，否则 wechat 仍然接不上。做法：`importAnalyticsSnapshot` 写 wechat 行时用 `export/<objectId>` 归一化（实测 snapshots 里 wechat id 全部是 `export/` 前缀，79 条），发布侧写入同一个前缀形式。
+**wechat 的 ID 冲突不存在**（2026-12-14 实测推翻）：本节原写「`videos` 里 wechat 的 id 是 `export/...`，而 `upload.json` 的 `objectId` 是裸值」，并要求把 wechat 行归一化成 `export/<objectId>`。实测：`output/` 下 50 个 `upload.json` 的 `objectId` **全部已经是 `export/` 前缀**（50/50），`videos` 里 wechat 的 79 条也全部是 `export/` 前缀，两边**本来就在同一个键空间**。真按原设计加一层前缀，反而会变成 `export/export/...`，把本来能连上的 38 条连不上。所以**不做归一化**。
 
-**回填**：现有 197 条 `links` 里 162 条能从 URL 反解出平台视频号（youtube 93 + bilibili 69，全部命中 `videos`）。剩下 35 条 wechat 链接是短链，反解不出——**这 35 条只能靠 wechat 的发布记录回填，而那些记录已经随 `projects/` 一起没了**。这是历史数据永久缺口，计划里如实标注，不假装能补。
+**回填**：现有 203 条 `links` 里 166 条能从 URL 反解出平台视频号（youtube 95 + bilibili 71），其中 162 条命中 `videos` 行。剩下 37 条 wechat 链接是短链，URL 反解不出——**这 37 条只能靠 wechat 的发布记录回填，而那些记录已经随 `projects/` 一起没了**（实测 `projects/` 下 `upload.json` 数量为 0）。这是历史数据永久缺口，计划里如实标注，不假装能补。
 
 ### 3.3 写路径：从整店重写改成按行 UPSERT
 
@@ -256,7 +261,7 @@ bilibili / 其他          57 部   均播 31.6  均赞 1.1
 | 评审证据改造与切真源同阶段 | 拆开。评审证据改造可独立做，不依赖切真源 | 证据来自 DB 的 analytics 表，与 ideas 表权威无关 |
 | 差量 upsert 按 id 比对 | 差量粒度必须是**字段** | 同 id 不同字段的并发写实测丢失 |
 | 阶段 2 = 切真源 + 换导出 | 阶段 2 加一件事：**先建重建路径** | 新克隆实测重建出 0 条视频/观测/run/评审 |
-| 未提 idea→视频连接键 | 新增 `publications` 事实表 | 原设计的三表连接实测返回 0 行 |
+| 未提 idea→视频连接键 | 给 `links` 加 `platform` / `video_id` 两列（2026-12-14 实测后由「新增 `publications` 表」改来，见 §3.2） | 原设计的三表连接实测返回 0 行 |
 
 **唯一与裁决冲突的一条**：概要设计 §3 选「DB 为真源」，本文保留这个目标，只调整**顺序**——先补连接键与重建路径，再切真源。原因是实测：新克隆重建出 148 条 idea、0 条其余数据。在这个状态下切真源，等于把「磁盘上没备份的东西」提升为唯一权威。
 
@@ -278,7 +283,7 @@ bilibili / 其他          57 部   均播 31.6  均赞 1.1
 1. `video db verify` 覆盖**全部 10 张表**，不只是 `ideas`。实测当前清空 analytics/judge/run 后仍输出「✓ no drift」且 exit 0，这个假绿必须消失
 2. `video db import` 是**收敛**的：删掉一份 snapshot 后重跑，相关行消失。当前只删 `ideas` 的孤儿，其余表只增不减
 3. 并发写不同字段不再丢写。复现脚本见 §3.3
-4. `links` / `publish_receipts` / `videos` 能用 `publications` 一条 SQL 连起来，产出 §2.2 的问题 5/6/7 三个答案
+4. `links` / `publish_receipts` / `videos` 能用一条 SQL 连起来，产出 §2.2 的问题 5/6/7 三个答案（连接键在 `links` 上，见 §3.2）
 5. DB 缺失或损坏时 CLI **报错退出**，不落空库
 6. 从备份导出在空目录恢复，`video db verify` 零漂移，`video db stats` 计数逐项相等
 7. 评审证据换成 SQL 行集后，`judgeFingerprint` 覆盖新证据源，`JUDGE_PROMPT_VERSION` 为 `"3"`

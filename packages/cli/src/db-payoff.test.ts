@@ -8,7 +8,6 @@ import {
   publishReach,
   unattributedSpend,
   unresolvedLanes,
-  unresolvedLinks,
 } from "./db-payoff.js";
 import { migrateBacklogDb } from "./backlog-db.js";
 import { openSqlite, sqliteAvailable } from "./sqlite.js";
@@ -130,14 +129,6 @@ describe.skipIf(!sqliteAvailable())("the payoff queries", () => {
     seed();
     expect(unresolvedLanes(db)).toEqual([
       { platform: "wechat", lane: "wechat-zh", count: 1 },
-    ]);
-    expect(unresolvedLinks(db)).toEqual([
-      {
-        idea_id: "idea-c",
-        lane: "wechat-zh",
-        platform: "wechat",
-        video_id: null,
-      },
     ]);
   });
 });

@@ -102,8 +102,3 @@ export function publishRefOf(url: string): PublishRef | null {
   }
   return null;
 }
-
-/** The platform a link was published to, when the link says so. */
-export function platformOf(url: string): PublishPlatform | null {
-  return publishRefOf(url)?.platform ?? null;
-}

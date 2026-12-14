@@ -298,9 +298,13 @@ export function runDbStats(opts: { cwd?: string | undefined } = {}): number {
         console.log(`  ${row.project}: ${String(row.cost)} USD`);
       }
       for (const row of unattributed.providers) {
-        console.log(
-          `  ${row.provider}: ${String(row.cost)} USD over ${String(row.steps)} 步`,
-        );
+        // A provider's steps that ran on no project carry no cost at
+        // all — say that, do not print a zero.
+        const cost =
+          row.cost === null
+            ? "成本未记录"
+            : `${String(row.cost)} USD`;
+        console.log(`  ${row.provider}: ${cost}，${String(row.steps)} 步`);
       }
     }
 

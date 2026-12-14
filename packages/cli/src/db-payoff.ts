@@ -23,14 +23,6 @@ import type { DatabaseSync } from "node:sqlite";
  *    fallback: a title changes, an id does not.
  */
 
-/** The connection key: the platform and the platform's own video id. */
-export interface LinkRef {
-  idea_id: string;
-  lane: string;
-  platform: string | null;
-  video_id: string | null;
-}
-
 /** Question 5 — how much a published video played in its first days. */
 export interface ReachWindow {
   /** Observation rows in the window. */
@@ -227,24 +219,6 @@ export function unresolvedLanes(db: DatabaseSync): UnresolvedLane[] {
     platform: typeof row["platform"] === "string" ? row["platform"] : null,
     lane: text(row["lane"]),
     count: num(row["count"]),
-  }));
-}
-
-/** Every unresolved link, one row each — the gap list itself. */
-export function unresolvedLinks(db: DatabaseSync): LinkRef[] {
-  const rows = db
-    .prepare(
-      `SELECT idea_id, lane, platform, video_id
-       FROM links
-       WHERE video_id IS NULL
-       ORDER BY lane, idea_id`,
-    )
-    .all();
-  return rows.map((row) => ({
-    idea_id: text(row["idea_id"]),
-    lane: text(row["lane"]),
-    platform: typeof row["platform"] === "string" ? row["platform"] : null,
-    video_id: null,
   }));
 }
 

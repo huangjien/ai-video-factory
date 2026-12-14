@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { platformOf, publishRefOf } from "./publish-ref.js";
+import { publishRefOf } from "./publish-ref.js";
 
 describe("the platform video id a link carries", () => {
   it("reads the youtube id out of a short link", () => {
@@ -50,7 +50,6 @@ describe("the platform video id a link carries", () => {
 
   it("yields nothing for a link this repo did not publish", () => {
     expect(publishRefOf("https://example.com/watch/abc")).toBeNull();
-    expect(platformOf("https://example.com/watch/abc")).toBeNull();
   });
 
   it("yields nothing for a string that is not a link", () => {

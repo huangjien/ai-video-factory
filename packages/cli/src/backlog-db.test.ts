@@ -123,6 +123,77 @@ describe.skipIf(!sqliteAvailable())("the backlog database", () => {
     }
   });
 
+  it("gives a link the platform and the platform's own video id", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      upsertIdeas(db, [
+        {
+          ...ENTRY,
+          links: {
+            "yt-en": "https://youtu.be/dQw4w9WgXcQ",
+            "bili-zh": "https://www.bilibili.com/video/BV11TCyztEqA",
+          },
+        },
+      ]);
+      const rows = db
+        .prepare("SELECT lane, platform, video_id FROM links ORDER BY lane")
+        .all();
+      expect(rows).toEqual([
+        {
+          lane: "bili-zh",
+          platform: "bilibili",
+          video_id: "BV11TCyztEqA",
+        },
+        {
+          lane: "yt-en",
+          platform: "youtube",
+          video_id: "dQw4w9WgXcQ",
+        },
+      ]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("takes a wechat link's video id from the publish receipt", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      // A wechat link is a short share code and carries no id; the
+      // receipt for the same lane is where the publisher recorded it.
+      upsertIdeas(db, [
+        {
+          ...ENTRY,
+          links: { "wechat-zh": "https://weixin.qq.com/sph/A367pKcyX" },
+          publish: {
+            "wechat-zh": { title: "停火线", videoId: "export/abc123" },
+          },
+        },
+      ]);
+      const row = db.prepare("SELECT platform, video_id FROM links").get();
+      expect(row).toEqual({ platform: "wechat", video_id: "export/abc123" });
+    } finally {
+      db.close();
+    }
+  });
+
+  it("leaves a link's video id empty when nothing knows it", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      upsertIdeas(db, [
+        {
+          ...ENTRY,
+          links: { "wechat-zh": "https://weixin.qq.com/sph/A367pKcyX" },
+          publish: { "wechat-zh": { title: "停火线" } },
+        },
+      ]);
+      const row = db.prepare("SELECT platform, video_id FROM links").get();
+      // The platform is known; the id is not. The gap stays countable.
+      expect(row).toEqual({ platform: "wechat", video_id: null });
+    } finally {
+      db.close();
+    }
+  });
+
   it("refuses to open a database that does not exist", () => {
     expect(() => openBacklogDb(repoRoot)).toThrow(BacklogDbError);
     expect(() => openBacklogDb(repoRoot)).toThrow(/video db import/);

@@ -7,7 +7,7 @@
 ## 顺序与依赖
 
 ```
-DB-01 连接键 publications 表
+DB-01 连接键（`links` 加两列）
    │
    ├─→ DB-02 差量写：按字段，不按 payload
    │
@@ -20,28 +20,38 @@ DB-05 切真源：写只进 DB，YAML 由 DB 生成
 DB-06 评审证据换源（指纹 + 版本号）
 ```
 
-DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01（证据行集来自 `videos`/`video_metrics`，而 wechat 的连接键要先有 `publications` 才能保证行集完整），但**不依赖 DB-05**，可以插在 DB-03 之后先做。
+DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01（证据行集来自 `videos`/`video_metrics`，而 wechat 的连接键要先落到 `links` 上才能保证行集完整），但**不依赖 DB-05**，可以插在 DB-03 之后先做。
 
 ---
 
-## DB-01 · `publications` 连接键
+## DB-01 · 连接键（`links` 加两列）
 
 **改什么**
 
-- `packages/cli/src/backlog-db.ts`：新建 `publications` 表，列与主键见设计 §3.2。主键 `(idea_id, platform, video_id)`，`lane` 是普通列。
-- `packages/cli/src/backlog-db.ts`：`importAnalyticsSnapshot` 写 wechat 行时，视频号统一成 `export/<objectId>` 形式（实测 snapshots 里 79 条 wechat id 全是这个前缀）。
-- `packages/cli/src/backlog-store.ts`：`recordLinks` / `recordPublish` 落库时，多写一行 `publications`，`video_id` 从发布收据取：
-  - youtube → `projects/<slug>/youtube/upload.json` 的 `videoId`
-  - bilibili → `projects/<slug>/bilibili/bvid.txt`
-  - wechat → `projects/<slug>/wechat/upload.json` 的 `objectId`
-- 回填：导入时从既有 `links.url` 反解平台视频号。实测 162/162 条 youtube 与 bilibili 命中 `videos`。
+- `packages/cli/src/publish-ref.ts`（新）：从链接 URL 反解平台与平台自己的视频号——纯函数，无 I/O。youtube `youtu.be/<11 位>` 与 `bilibili.com/video/BV<10 位>` 能反解，wechat 短链与 douyin 分享链接反解不出（平台知道，视频号不知道）。
+- `packages/cli/src/backlog-db.ts`：`links` 加 `platform` 与 `video_id` 两列（可空），schema v2 → v3；迁移用 `ALTER TABLE` 补列，再回填既有行。
+- `packages/cli/src/backlog-db.ts`：`upsertIdeas` 写 `links` 行时，两列一并写入——URL 反解优先，反解不出时取同一 lane 的发布收据里的 `videoId`。
+- `packages/cli/src/backlog-store.ts`：`PublishReceipt` 加可选的 `videoId`——「这条发布在平台那边的视频号」。
+- `packages/cli/src/backlog-auto.ts`：`wechatReceipt()` 把 `upload.json` 的 `objectId` 抄进收据的 `videoId`。**这是唯一需要的发布侧捕获**：youtube/bilibili 的视频号 URL 自带，再读一遍 `upload.json`/`bvid.txt` 就是同一个事实两个家。
+- `packages/cli/src/db-payoff.ts`（新）：§2.2 的三个查询 + 缺口清单，纯函数，跑在 `DatabaseSync` 上。
+- `packages/cli/src/db-command.ts`：`video db stats` 打印上面这一节。
+
+**与原计划的偏离**（2026-12-14 实测后改，见设计 §3.2 与本文件末尾裁决记录）
+
+| 原计划 | 实测后改成 | 为什么 |
+|---|---|---|
+| 新建 `publications` 表 | `links` 加两列 | `links` 主键 `(idea_id, lane)` 就是发布粒度；新表装不下 37 条没有视频号的 wechat 行（`video_id` 非空 → 缺口从表里消失）；验收口径本来就是对着 `links` 写的 |
+| wechat 视频号归一化成 `export/<objectId>` | **不做归一化** | `upload.json` 的 `objectId` 本来就是 `export/` 前缀（实测 50/50），`videos` 里也是；再加一层会变成 `export/export/...` |
+| youtube/bilibili 从 `upload.json`/`bvid.txt` 取号 | 从 URL 反解 | URL 就是那两个文件的产物；结果一致（162/162 全中），但只有一个家 |
+| 只改 3 个文件 | 6 个文件 + 单测 | 反解是纯函数，查询要能被单测覆盖 |
 
 **验收**
 
-- 实测口径：`SELECT count(*) FROM links` = 197，能反解出 `(platform, video_id)` 的 = 162，其中命中 `videos` 行的 = 162（全部命中）。剩下 35 条 wechat 短链反解不出，**如实留在缺口清单里，不假装能补**。
-- 实测口径：设计 §2.2 的三个查询各能出数——问题 5 得 163 行，问题 6 得 2 个项目，问题 7 得 4 行 provider。
+- 实测口径（2026-12-14）：`SELECT count(*) FROM links` = 203，能反解出 `(platform, video_id)` 的 = 166，其中命中 `videos` 行的 = 162。剩下 37 条 wechat 短链反解不出，**如实留在缺口清单里，不假装能补**。（原口径 197/162/162 是 2026-12-13 的数；这两天新发了 6 条链接，4 条能反解、2 条是 wechat 短链。）
+- 实测口径：设计 §2.2 的三个查询各能出数——问题 5 得 163 个观测行（101 个视频），问题 6 得 2 个项目，问题 7 得 4 行 provider。
+- 实测口径：DB 导出的 `backlog.yaml` 与磁盘上的文件逐字节相同（315,699 = 315,699，`BYTE-IDENTICAL: true`）。
 
-**规模** 中（3 个文件 + 迁移 + 回填脚本 + 单测）
+**规模** 中（6 个文件 + 迁移 + 回填 + 单测）
 
 **依赖** 无
 
@@ -62,7 +72,7 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 
 **规模** 中（2 个文件 + 字段级 diff 逻辑 + 并发单测）
 
-**依赖** DB-01（`publications` 的写入也要走同一条按字段的路）
+**依赖** DB-01（`links` 的两列写入也要走同一条按字段的路）
 
 ---
 
@@ -81,7 +91,7 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 
 **规模** 中（2 个文件 + 逐表对账逻辑 + 单测）
 
-**依赖** DB-01（`publications` 要进 verify 的比较范围）
+**依赖** DB-01（`links` 的两列要进 verify 的比较范围）
 
 ---
 
@@ -147,7 +157,7 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 
 **规模** 中（4 个文件 + 指纹与版本号 + 单测）
 
-**依赖** DB-01（`publications` 到位后证据行集才完整）。**不依赖 DB-05**，可提前
+**依赖** DB-01（连接键到位后证据行集才完整）。**不依赖 DB-05**，可提前
 
 ---
 
@@ -161,7 +171,25 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 
 ## 裁决记录
 
-（空——待回填。）
+### DB-01（2026-12-14）：形状改了，两条前提实测为假
+
+**偏离一：不新建 `publications` 表，给 `links` 加两列。**
+
+理由（都带实测）：
+
+1. `links` 的主键 `(idea_id, lane)` 就是发布粒度，URL 也在里面。再建一张表装同一件事，就是同一个事实两个家——仓库自己的原则是 Model the Domain / Separate Before Serializing Shared State。
+2. 新表的键装不下缺口：主键含 `video_id`（非空）的话，37 条反解不出视频号的 wechat 短链一条都进不去，缺口会从表里消失。留在 `links` 里、`video_id` 可空，缺口就是一句 `WHERE video_id IS NULL`。
+3. 验收口径本来就对着 `links` 写（「`SELECT count(*) FROM links = 197`」），沿用 `links` 列，验收语句不必改写。
+
+**前提一（实测为假）：wechat 的视频号要归一化成 `export/<objectId>`。** 原写「`videos` 里是 `export/...`，`upload.json` 的 `objectId` 是裸值」。实测：`output/` 下 50 个 `upload.json` 的 `objectId` **全部已是 `export/` 前缀**（50/50），`videos` 里 wechat 的 79 条也全是。两边本来同键空间，再加一层前缀会变成 `export/export/...`，把本来能连上的 38 条连不上。**不做归一化。**
+
+**前提二（实测为假）：youtube/bilibili 的视频号要去 `upload.json`/`bvid.txt` 取。** 那两个文件本来就是 URL 的来源（`publishLink()` 读它们拼出 URL），URL 里已经带着平台自己的视频号（实测 162/162 全部命中 `videos`）。再读一遍就是同一个事实两个家。**改为从 URL 反解，纯函数，可单测。**
+
+**前提三（实测为假）：概要设计 §附录 A 的问题 6/7 数字。** 「0.759 USD → 2,502 播放」「minimax 1.727 USD / 9 部 / 1,653 播放」是扇出造成的假数（0.759 = 0.1265 × 6 部；2,502 = 278 × 9）。按「一个视频在一个项目里只算一次」重算，真实值是 0.1265 USD / 278 播放。**概要设计的这些数字作废。**
+
+**顺带修掉的一个真 bug**：`providerPerformance` 一行里，费用原本按该 provider 的全部步骤算，播放却只算能连上视频的那批项目——一行混了两批项目（1.3073 USD 里有 1.2281 USD 花在没发布视频的项目上）。现在每行只描述能连上视频的那批项目，另一半单列成「花出去但连不上视频的钱」；两张表相加等于总账（实测 0.2252 + 2.0699 = 2.2951 USD）。
+
+### 其余待回填
 
 已知待拍板的三条（概要设计 §8）与本文的处理：
 

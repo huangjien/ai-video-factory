@@ -4,8 +4,8 @@ about to be synthesized. Decide which quoted lines are spoken by CHARACTERS
 voiced separately from the narrator.
 
 You get the narration language and every scene's narration. Each quoted span
-(a pair of “ ” or " ") is listed with its index in that scene. Read the words
-BEFORE each span to see who is speaking.
+(a pair of “ ” or " " or 「 」 or 『 』) is listed with its index in that scene.
+Read the words BEFORE each span to see who is speaking.
 
 Rules:
 - A quote belongs to a character only when a person or personified thing in the

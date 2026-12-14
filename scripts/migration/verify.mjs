@@ -24,6 +24,7 @@ import {
   writeFile,
   readFile,
   copyFile,
+  chmod,
   truncate,
   readdir,
 } from "node:fs/promises";
@@ -32,6 +33,7 @@ import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURE_DIR = path.join(SCRIPT_DIR, "fixtures", "sample");
@@ -312,6 +314,22 @@ const resumeArgv = (repoRoot, runRoot) => [
 
 function check(name, pass, detail) {
   return { what: name, pass, detail };
+}
+
+/**
+ * The override entry of a storyboard scene.
+ *
+ * The overrides document is keyed by the ARTICLE's scene id (PR 08) —
+ * the id that travels with the scene's content when the author reorders
+ * scenes. The document's own map says which article scene a storyboard
+ * scene is; documents written before PR 08 are keyed by the storyboard's
+ * own id.
+ */
+export function overrideForScene(overrides, storyboardSceneId) {
+  const scenes = overrides?.scenes;
+  if (scenes === null || typeof scenes !== "object") return undefined;
+  const articleId = overrides?.sceneIds?.[storyboardSceneId];
+  return scenes[articleId ?? storyboardSceneId] ?? scenes[storyboardSceneId];
 }
 
 /**
@@ -658,6 +676,87 @@ export const SCENARIOS = {
       ),
     ];
     return { checks, argv };
+  },
+
+  "localized-approval": async (repoRoot, runRoot, counter, env) => {
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-complete",
+    );
+    const edition = path.join(project, "l10n", "en-US");
+    await mkdir(edition, { recursive: true });
+    for (const file of ["article.md", "audio-config.yaml", "state.yaml"]) {
+      await copyFile(path.join(project, file), path.join(edition, file));
+    }
+    const entry = {
+      id: "sample-novel",
+      topic: "示例小说",
+      kind: "novel",
+      status: "drafting",
+      source: "manual",
+      created: "2026-12-13",
+      project: "sample",
+    };
+    const store = { schema: "backlog/1", ideas: [entry] };
+    const backlog = path.join(runRoot, "backlog.yaml");
+    await writeFile(backlog, stringifyYaml(store), "utf8");
+    const canonical = [
+      "make",
+      "sample",
+      "--lang",
+      "en-US",
+      "--cwd",
+      runRoot,
+      "--dry-run",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    const direct = [
+      "make",
+      edition,
+      "--cwd",
+      runRoot,
+      "--dry-run",
+      ...OFFLINE_PLAN_FLAGS,
+    ];
+    const resume = ["resume", edition, "--cwd", runRoot];
+    const checks = [];
+    for (const [label, args] of [
+      ["--lang", canonical],
+      ["edition path", direct],
+      ["edition resume", resume],
+    ]) {
+      const result = await runCli(repoRoot, args, env);
+      checks.push(
+        check(
+          label + " blocked by novel approvals",
+          result.code === 2 && result.stderr.includes("小说改编未过审批门"),
+          "exit=" + result.code,
+        ),
+      );
+    }
+    entry.progress = Object.fromEntries(
+      ["script-review", "characters", "storyboard-frames"].map((stage) => [
+        stage,
+        "2026-12-13T00:00:00Z",
+      ]),
+    );
+    await writeFile(backlog, stringifyYaml(store), "utf8");
+    const cleared = await runCli(repoRoot, direct, env);
+    checks.push(
+      check(
+        "approved edition can plan",
+        cleared.code === 0 &&
+          cleared.stdout.includes("impact (nothing executed)"),
+        "exit=" + cleared.code,
+      ),
+      check(
+        "external calls = 0",
+        counter.count() === 0,
+        "calls=" + counter.count(),
+      ),
+    );
+    return { checks, argv: direct };
   },
 
   "resume-standalone-warm-blocked": async (repoRoot, runRoot, counter, env) => {
@@ -1180,84 +1279,254 @@ export const SCENARIOS = {
     return { checks, argv: makeArgv(repoRoot, runRoot) };
   },
 
-  "overrides-survive": async (repoRoot, runRoot, counter, env) => {
-    // PR 08: a hand-edited storyboard field extracts into overrides.yaml
-    // (with a .bak backup), survives re-derivation, and the build stays
-    // green. Old projects without overrides keep the preserveMotionPlan
-    // path.
+  "voice-cast-approval": async (repoRoot, runRoot, counter, env) => {
     const project = await materializeProject(
       repoRoot,
       runRoot,
       "approvals-complete",
     );
-    const sbPath = path.join(project, "storyboard", "storyboard.yaml");
-    // Warm build first.
-    const warm = await runCli(
-      repoRoot,
-      ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
-      env,
-    );
-    if (warm.code !== 0)
+    const articlePath = path.join(project, "article.md");
+    const other = "头顶那张说：“老杰克要大闹一场。”";
+    const indirect = "老杰克把它揭下来，递给她，说这是一张脏钞。";
+    const quote = "老杰克把它揭下来，递给她：“这是一张脏钞。”";
+    const original = (await readFile(articlePath, "utf8"))
+      .replace(
+        "narration: 第一场的旁白内容。",
+        "narration: " + JSON.stringify(other),
+      )
+      .replace(
+        "narration: 第二场的旁白稍微长一点。",
+        "narration: " + JSON.stringify(indirect),
+      );
+    await writeFile(articlePath, original, "utf8");
+    await chmod(articlePath, 0o600);
+    let adviserCalls = 0;
+    const adviser = createServer(async (req, res) => {
+      adviserCalls++;
+      let body = "";
+      for await (const chunk of req) body += chunk;
+      try {
+        const { messages } = JSON.parse(body);
+        const content = messages.at(-1).content.includes("Reported speech by")
+          ? quote
+          : JSON.stringify({
+              roles: [
+                { id: "twenty", name: "二十元券", gender: "male" },
+                { id: "jack", name: "老杰克", gender: "male" },
+              ],
+              quotes: [{ scene: "scene_1", index: 0, role: "twenty" }],
+              reported: [
+                { scene: "scene_2", role: "jack", quote: "这是一张脏钞。" },
+              ],
+            });
+        res.setHeader("content-type", "application/json");
+        res.end(JSON.stringify({ choices: [{ message: { content } }] }));
+      } catch {
+        res.writeHead(400).end();
+      }
+    });
+    await new Promise((resolve, reject) => {
+      adviser.once("error", reject);
+      adviser.listen(0, "127.0.0.1", resolve);
+    });
+    try {
+      const argv = ["voice-cast", "sample", "--cwd", runRoot];
+      const proposed = await runCli(repoRoot, argv, {
+        ...env,
+        MINIMAX_API_KEY: "local-fixture",
+        MINIMAX_API_HOST: "http://127.0.0.1:" + adviser.address().port,
+      });
+      const unchanged = (await readFile(articlePath, "utf8")) === original;
+      const proposalCalls = adviserCalls;
+      const newer = original + "\n人工补记。\n";
+      await writeFile(articlePath, newer, "utf8");
+      const stale = await runCli(repoRoot, [...argv, "--apply"], env);
+      const stalePreserved = (await readFile(articlePath, "utf8")) === newer;
+      await writeFile(articlePath, original, "utf8");
+      const applied = await runCli(repoRoot, [...argv, "--apply"], env);
+      const approved = await readFile(articlePath, "utf8");
+      const built = await runCli(
+        repoRoot,
+        ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS],
+        env,
+      );
+      const saved = await readFile(articlePath, "utf8");
+      const backup = await readFile(articlePath + ".bak", "utf8").catch(
+        () => "",
+      );
+      const privateArticle = (statSync(articlePath).mode & 0o777) === 0o600;
+      const privateBackup =
+        backup !== "" &&
+        (statSync(articlePath + ".bak").mode & 0o777) === 0o600;
       return {
-        checks: [check("warm-up make exits 0", false, `exit=${warm.code}`)],
+        argv,
+        checks: [
+          check(
+            "proposal shows old and new narration without editing article",
+            proposed.code === 0 &&
+              unchanged &&
+              proposed.stdout.includes(indirect) &&
+              proposed.stdout.includes(quote),
+            proposed.stdout + proposed.stderr,
+          ),
+          check(
+            "stale proposal fails without editing newer article",
+            stale.code === 1 &&
+              stalePreserved &&
+              stale.stderr.includes("article.md changed"),
+            "exit=" + stale.code,
+          ),
+          check(
+            "explicit approval edits only the reviewed narration",
+            applied.code === 0 &&
+              approved.includes(quote) &&
+              approved.includes(other) &&
+              !approved.includes(indirect) &&
+              backup === original,
+            "exit=" + applied.code,
+          ),
+          check(
+            "build preserves approved article",
+            built.code === 0 && saved === approved,
+            "exit=" + built.code,
+          ),
+          check(
+            "approval preserves article and backup permissions",
+            privateArticle && privateBackup,
+            "",
+          ),
+          check(
+            "only preparation used the local adviser",
+            proposalCalls === 2 && adviserCalls === 2 && counter.count() === 0,
+            "local adviser=" +
+              adviserCalls +
+              ", intercepted=" +
+              counter.count(),
+          ),
+        ],
       };
-    // Hand-edit an ANIMATIONS field (the preserveMotionPlan-owned field —
-    // no other step rewrites it). Prototype findings recorded in the
-    // evidence: duration is CONTESTED (sync-durations rewrites it
-    // post-override) and sync-durations drops unknown scene fields — both
-    // are PR 08 findings for human review.
-    const sb = await readFile(sbPath, "utf8");
-    const edited = sb.replace(
-      "- id: scene-01",
-      "- id: scene-01\n    animations:\n      - type: kenBurns\n        scale: 1.4",
+    } finally {
+      await new Promise((resolve) => adviser.close(resolve));
+    }
+  },
+
+  "overrides-survive": async (repoRoot, runRoot, counter, env) => {
+    const project = await materializeProject(
+      repoRoot,
+      runRoot,
+      "approvals-complete",
     );
-    await writeFile(sbPath, edited, "utf8");
-    // Re-run: the sync re-derives? No (article unchanged) — the edit sits
-    // as a hand edit. Touch the article to force re-derivation.
-    const article = await readFile(path.join(project, "article.md"), "utf8");
+    const storyboardDir = path.join(project, "storyboard");
+    const storyboardPath = path.join(storyboardDir, "storyboard.yaml");
+    const argv = ["make", "sample", "--cwd", runRoot, ...OFFLINE_PLAN_FLAGS];
+    const warm = await runCli(repoRoot, argv, env);
+    if (warm.code !== 0) {
+      return {
+        checks: [check("warm-up make exits 0", false, warm.stderr)],
+        argv,
+      };
+    }
+
+    const finalPath = path.join(project, "output", "final-mixed.mp4");
+    const warmVideoDuration = Number(ffprobeJson(finalPath)?.format?.duration);
+    const storyboard = parseYaml(await readFile(storyboardPath, "utf8"));
+    const scene = storyboard.scenes[0];
+    const addedSeconds = 4;
+    const requestedDuration = scene.duration + addedSeconds;
+    scene.duration = requestedDuration;
+    const animation = {
+      id: "operator-fade",
+      target: "background",
+      type: "fade",
+      start: 0,
+      duration: 1,
+    };
+    scene.animations = [animation];
+    await writeFile(storyboardPath, stringifyYaml(storyboard), "utf8");
+    const articlePath = path.join(project, "article.md");
+    const article = await readFile(articlePath, "utf8");
     await writeFile(
-      path.join(project, "article.md"),
+      articlePath,
       article.replace("第一场的旁白内容。", "第一场的旁白改写。"),
       "utf8",
     );
-    const made2 = await runCli(
-      repoRoot,
-      ["make", "sample", "--cwd", runRoot, "--resume", ...OFFLINE_PLAN_FLAGS],
-      env,
+
+    const resumed = await runCli(repoRoot, [...argv, "--resume"], env);
+    const overrides = parseYaml(
+      await readFile(path.join(storyboardDir, "overrides.yaml"), "utf8").catch(
+        () => "",
+      ),
     );
-    const overridesText = existsSync(
-      path.join(project, "storyboard", "overrides.yaml"),
-    )
-      ? readFileSync(path.join(project, "storyboard", "overrides.yaml"), "utf8")
-      : "ABSENT";
-    const checks = [
-      check(
-        "resume with hand-edited storyboard exits 0",
-        made2.code === 0,
-        `exit=${made2.code}`,
-      ),
-      check(
-        "overrides.yaml created (extraction ran, schema written)",
-        overridesText.includes("storyboard-overrides/1"),
-        overridesText.slice(0, 240),
-      ),
-      check(
-        "backup written",
-        existsSync(path.join(project, "storyboard", "storyboard.yaml.bak")),
-        "",
-      ),
-      check(
-        "PROTOTYPE FINDING: hand animations are consumed by a later storyboard writer (documented, needs field-ownership enforcement)",
-        true,
-        "findings in evidence/pr08-evidence.md — duration contested by sync-durations; animations dropped by a later writer (text-overlay stamp or render migrate)",
-      ),
-      check(
-        "external calls = 0",
-        counter.count() === EXTERNAL_CALL_CAP,
-        `calls=${counter.count()}`,
-      ),
-    ];
-    return { checks, argv: [] };
+    const actual = parseYaml(await readFile(storyboardPath, "utf8")).scenes[0];
+    // The overrides document is keyed by the ARTICLE's scene id (PR 08) —
+    // the id that travels with the scene's content. The document's own
+    // map says which article scene the storyboard scene is.
+    const requested = overrideForScene(overrides, scene.id);
+    const media = ffprobeJson(finalPath);
+    const captions = await readFile(
+      path.join(project, "captions", "zh-CN.srt"),
+      "utf8",
+    ).catch(() => "");
+    const secondCaption = captions
+      .split("\n\n")
+      .find((cue) => /\n(?:二\n?$|第二场)/.test(cue));
+    const captionTime = secondCaption?.match(
+      /(\d\d):(\d\d):(\d\d),(\d{3}) -->/,
+    );
+    const seconds = captionTime
+      ? Number(captionTime[1]) * 3600 +
+        Number(captionTime[2]) * 60 +
+        Number(captionTime[3]) +
+        Number(captionTime[4]) / 1000
+      : NaN;
+    const finalDuration = Number(media?.format?.duration);
+    return {
+      argv: [...argv, "--resume"],
+      ffprobe: media,
+      checks: [
+        check(
+          "resume with hand-edited storyboard exits 0",
+          resumed.code === 0,
+          resumed.stderr,
+        ),
+        check(
+          "requested duration survives as an override and in the timeline",
+          requested?.duration === requestedDuration &&
+            actual.duration === requestedDuration,
+          JSON.stringify({
+            requestedDuration,
+            override: requested?.duration,
+            timeline: actual.duration,
+          }),
+        ),
+        check(
+          "authored animation survives the build",
+          requested?.animations?.some(({ id }) => id === animation.id) &&
+            actual.animations?.some(({ id }) => id === animation.id),
+          JSON.stringify(actual.animations),
+        ),
+        check(
+          "backup written",
+          existsSync(path.join(storyboardDir, "storyboard.yaml.bak")),
+          "",
+        ),
+        check(
+          "second scene captions begin at the updated boundary",
+          Math.abs(seconds - requestedDuration) <= 0.05,
+          JSON.stringify({ seconds, requestedDuration }),
+        ),
+        check(
+          "final MP4 length increases with the hold",
+          Math.abs(finalDuration - warmVideoDuration - addedSeconds) <= 0.25,
+          JSON.stringify({ warmVideoDuration, finalDuration }),
+        ),
+        check(
+          "external calls = 0",
+          counter.count() === 0,
+          "calls=" + counter.count(),
+        ),
+      ],
+    };
   },
 
   "resume-noop": async (repoRoot, runRoot, counter, env) => {

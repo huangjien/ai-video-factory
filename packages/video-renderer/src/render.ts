@@ -23,7 +23,7 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import { isTitleStyle, TITLE_FONTS } from "@video/video-components";
 import { sharedBrowser, type BrowserPool } from "./browser.js";
 import { resolveRootSourcePath } from "./root-source.js";
-import { RENDERER_REVISION, sceneClipPath } from "./scene-cache.js";
+import { RENDERER_REVISION, sceneClipPath, scenePicturePath } from "./scene-cache.js";
 import {
   slicePlanScene,
   type RenderPlan,
@@ -712,26 +712,20 @@ async function bindSceneBackground(
   return { ...scene, backgroundSrc: await toDataUrl(file) };
 }
 
-/** The generated art for a scene, by the naming convention `video make`
- *  writes (`assets/images/scene_N.jpg`). Null when the project has no
- *  image for this scene — hand-authored projects legitimately have none. */
+/**
+ * The generated art for a scene, by the naming convention `video make`
+ * writes (`assets/images/scene_N.jpg`). Null when the project has no
+ * image for this scene — hand-authored projects legitimately have none.
+ *
+ * The convention lives in scene-cache.ts — the scene cache hashes the
+ * same file as a render input, so the two must not drift.
+ */
 function findSceneImage(
   plan: RenderPlan,
   scene: RenderPlanScene,
 ): string | null {
   if (!plan.projectRoot) return null;
-  const idNum = scene.id.match(/scene[-_]?(\d+)/)?.[1];
-  const n = String(idNum ? parseInt(idNum, 10) : scene.index + 1);
-  for (const ext of [".jpg", ".jpeg", ".png", ".webp"]) {
-    const file = path.join(
-      plan.projectRoot,
-      "assets",
-      "images",
-      `scene_${n}${ext}`,
-    );
-    if (existsSync(file)) return file;
-  }
-  return null;
+  return scenePicturePath(plan.projectRoot, scene.id, scene.index);
 }
 
 /**

@@ -37,6 +37,7 @@ metadata:
 - B 站默认只投稿中文成片，且**自动投稿已实现**：`python3 scripts/bilibili-upload.py <项目名> [--dry-run]`（biliup 非官方接口；项目名不带 projects/ 前缀；Cookie 在 ~/.config/secrets/biliup-cookies.json，约 30 天过期，过期后 `--login` 重扫；分区表内置，人文历史=228）。英文版按需手动投稿，先用 `video bilibili projects/<id>/l10n/en-US` 准备文案，再到 B 站创作中心上传。
 - 中文视频投稿 bilibili 时，同步出一份 zhihu 手动上传包（知乎无公开 API）：复用 `bilibili/package.yaml` 的标题/简介/标签/封面与 `output/final-mixed.mp4`，投稿完成后提醒人工传 zhihu.com 创作中心；英文视频不做这一步（用户未要求）。⚠️ 脚本自动化已于 2026-11-15 尝试并搁置：Playwright 能过登录/选文件/拿到 oauth token 与上传权限（rights is_pass=true），但知乎上传器始终静默不发上传请求 — 真实 Chrome、隐藏 webdriver、headed 均无效，无报错可修（取证在 projects/<id>/bilibili/zhihu-debug/）。`scripts/zhihu-upload.py` 保留作参考但不可用。
 - Shorts 是发布的缺省一环，**不要问，直接出**（2026-11-26 用户明确要求：shorts 是缺省应该出的，以后不要问）。每次发布都出 zh + en 两条竖版 Short 并上传 YouTube（私有，人工改公开）：`video vertical <project>` → `video shorts <vertical project> --upload`。`--upload` 需要 YouTube 凭据；无凭据时 clip 仍留在磁盘上，返回非零。
+- 发布完成即收尾清理（2026-12-13 用户明确要求，已加入发布流程）：全部渠道上传完、backlog 回执与链接齐备并 sync 到 Cloudflare 后，删除 `projects/<id>/` 本地目录，不保留 master。步骤与老项目补记录规则见[发布收尾](workflows/project-lifecycle.md#发布收尾回执入账--清理项目目录2026-12-13)。
 
 ## Render and QA verification prompt
 

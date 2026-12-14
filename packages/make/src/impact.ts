@@ -1,16 +1,8 @@
 import type { ImageProviderName } from "./index.js";
 import { existsSync, readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 import path from "node:path";
-import { bakeDigestFor, loadBakeManifestSync } from "@video/media-generators";
-import { readSceneSource } from "@video/image-sources";
 import { parse as parseYaml } from "yaml";
-import {
-  parseArticleWithRecovery,
-  resolveImageStyle,
-  IMAGE_PROMPT_REVISION,
-} from "@video/draft";
-import { loadLessonStore, promptRules, rulesDigest } from "@video/learn";
+import { parseArticleWithRecovery } from "@video/draft";
 import {
   readSceneCacheMeta,
   sceneCacheFile,
@@ -19,10 +11,7 @@ import {
   scenesDirFor,
 } from "@video/video-renderer";
 import {
-  judgeImageSceneCache,
   readImageCacheSidecar,
-  requestedImageSize,
-  selfRenderedSceneNumbers,
   storyboardSceneComponents,
   visualsGateState,
 } from "./visual-cache.js";
@@ -32,13 +21,13 @@ import {
   ttsCacheProviderName,
   ttsScenesFromArticle,
 } from "./tts-cache.js";
-import { resolveImageProvider, workspaceRootFor } from "./index.js";
+import { resolveImageProvider } from "./index.js";
 import {
   mixTailCacheSpec,
   tailCacheHit,
   tailCacheKey,
 } from "./render-cache.js";
-import { resolveSceneCast } from "./scene-cast.js";
+import { planImageScenes } from "./image-plan.js";
 
 /**
  * Read-only impact report for `video make --dry-run` (v0.8 plan G2).
@@ -117,63 +106,27 @@ export async function computeMakeImpact(
   const imageRegenerate: number[] = [];
   const imageAdopt: number[] = [];
   const imageCached: number[] = [];
-  const imageDir = path.join(projectRoot, "assets", "images");
   const provider = resolveImageProvider(
     opts.fake,
     opts.imageProvider,
     article.frontmatter.image_provider,
   );
-  if (provider !== "none") {
-    const selfRendered = selfRenderedSceneNumbers(projectRoot);
-    const reqSize = requestedImageSize(provider, article.frontmatter.format);
-    const reqWidth = reqSize.width;
-    const reqHeight = reqSize.height;
-    const imageStyle = resolveImageStyle(article.frontmatter.image_style);
-    // Same lookup as generateSceneVisuals, or the table predicts spend
-    // the render never makes: shared resolver, shared root detection.
-    const wsRoot = workspaceRootFor(projectRoot);
-    const learnedDigest = rulesDigest(
-      wsRoot === null
-        ? ""
-        : promptRules(loadLessonStore(wsRoot), "image-prompt"),
-    );
-    // Baked scene text is an image input here too: the impact table must
-    // count an edited title as a regeneration, not a no-op.
-    const bakeManifest = loadBakeManifestSync(
-      path.join(projectRoot, "assets", "images"),
-    );
-    article.scenes.forEach((scene, i) => {
-      const n = i + 1;
-      const visual = scene.visual ?? "";
-      if (!visual.trim() || selfRendered.has(n)) return;
-      const cast = resolveSceneCast(projectRoot, article, i);
-      // A borrowed historical picture is an image input, so the table must
-      // read the digest the LAST run recorded — offline, from the source
-      // sidecar, without re-running the retrieval.
-      const sourceDigest =
-        cast === null ? (readSceneSource(imageDir, n)?.digest ?? "") : "";
-      // The ONE image judgment (PR 05) — key assembly, sidecar comparison
-      // and the legacy-adoption guard (a sidecar-less jpg under a
-      // text-baking scene is NOT adoptable) shared with the execution run.
-      const judgment = judgeImageSceneCache({
-        sceneNumber: n,
-        visual,
-        imageStyle,
-        provider,
-        learnedDigest,
-        bakeDigest: bakeDigestFor(n, bakeManifest),
-        sourceDigest,
-        ...(cast === null ? {} : { castDigest: cast.digest }),
-        width: reqWidth,
-        height: reqHeight,
-        imageDir,
-      });
-      if (judgment.verdict === "generate") imageGenerate.push(n);
-      else if (judgment.verdict === "regenerate") imageRegenerate.push(n);
-      else if (judgment.verdict === "adopt") imageAdopt.push(n);
-      else imageCached.push(n);
-    });
+  // The ONE image plan (PR 05): key assembly, sidecar comparison and the
+  // legacy-adoption guard live in one place — the dry-run table, the
+  // visuals gate and the generation step read the same verdicts.
+  const imagePlan = planImageScenes({ projectRoot, article, provider });
+  for (const entry of imagePlan) {
+    if (entry.verdict === "generate") imageGenerate.push(entry.sceneNumber);
+    else if (entry.verdict === "regenerate")
+      imageRegenerate.push(entry.sceneNumber);
+    else if (entry.verdict === "adopt") imageAdopt.push(entry.sceneNumber);
+    else imageCached.push(entry.sceneNumber);
   }
+  // The scenes whose picture bytes will CHANGE (created or replaced).
+  const pictureChangeNumbers = new Set<number>([
+    ...imageGenerate,
+    ...imageRegenerate,
+  ]);
 
   // ── TTS (content-keyed cache sidecars) ───────────────────────────────
   const ttsSynthesize: string[] = [];
@@ -215,6 +168,10 @@ export async function computeMakeImpact(
   // feeds its best static resolution of provider/voice; when the runtime
   // degradation chain picks a different backend, the keys differ and the
   // table over-reports re-synthesis (documented, safe direction).
+  // The verdict per scene, in the ARTICLE's order — the render plan needs
+  // it: a scene whose narration will be re-synthesized gets new audio
+  // bytes, so its cached frame no longer matches the film (PR 06).
+  const ttsVerdictByIndex: string[] = [];
   for (const scene of ttsScenesFromArticle(article)) {
     const judgment = judgeTtsSceneCache({
       scene,
@@ -232,6 +189,7 @@ export async function computeMakeImpact(
           : undefined,
       audioDir,
     });
+    ttsVerdictByIndex.push(judgment.verdict);
     if (judgment.verdict === "cached") ttsCached.push(judgment.sceneId);
     else if (judgment.verdict === "synthesize")
       ttsSynthesize.push(judgment.sceneId);
@@ -257,6 +215,7 @@ export async function computeMakeImpact(
     // so a regenerated jpg is reported as "will render", never "cached".
     const imageSrcs = new Map<string, string>();
     const overlaySrcs = new Map<string, string>();
+    const components = new Map<string, string>();
     try {
       const sbDoc = parseYaml(storyboardText) as {
         scenes?: Array<{
@@ -269,6 +228,9 @@ export async function computeMakeImpact(
       };
       for (const s of sbDoc.scenes ?? []) {
         const src = s.visual?.props?.src;
+        if (s.id && typeof s.visual?.component === "string") {
+          components.set(s.id, s.visual.component);
+        }
         if (
           s.id &&
           s.visual?.component === "ImageBackground" &&
@@ -305,6 +267,7 @@ export async function computeMakeImpact(
       // of a regex guess.
       const overlaySrc = overlaySrcs.get(sbId) ?? null;
       const src = imageSrcs.get(sbId) ?? null;
+      const component = components.get(sbId);
       const terms = sceneRenderTerms({
         projectRoot,
         storyboardText,
@@ -312,12 +275,23 @@ export async function computeMakeImpact(
         sceneId: sbId,
         imageSrc: src,
         overlaySrc,
+        ...(component === undefined ? {} : { component }),
       });
       const fresh =
         src !== null && terms.imageHash == null
           ? false // image declared but unreadable — never report "cached"
           : sceneCacheIsFresh(sidecar, terms);
-      if (fresh) scenesCached.push(scene.id);
+      // PR 06: the table must not UNDER-predict. Two inputs change the
+      // pixels WITHOUT touching the sidecar's terms: a narration that
+      // will be re-synthesized (new audio bytes) and a picture that will
+      // be regenerated (new image bytes). Both make the cached frame
+      // wrong, so the scene will render.
+      const narrationChanges =
+        ttsVerdictByIndex[i] !== undefined &&
+        ttsVerdictByIndex[i] !== "cached";
+      const pictureChanges = pictureChangeNumbers.has(i + 1);
+      if (fresh && !narrationChanges && !pictureChanges)
+        scenesCached.push(scene.id);
       else scenesRender.push(scene.id);
     });
   }
@@ -325,29 +299,31 @@ export async function computeMakeImpact(
   // ── Mix (tail cache — the same spec the mix step consumes) ──────────
   const mixSpec = mixTailCacheSpec(projectRoot);
   const mixKey = await tailCacheKey(await mixSpec.inputs());
-  const mixRemix = !(await tailCacheHit(
+  const mixCached = await tailCacheHit(
     mixSpec.anchor,
     mixSpec.requires,
     mixKey,
-  ));
-  try {
-    const previewDigestTerm = createHash("sha256")
-      .update(readFileSync(path.join(projectRoot, "output", "preview.mp4")))
-      .digest("hex")
-      .slice(0, 12);
-    console.error(
-      `[impactmix] key=${mixKey} prev=${previewDigestTerm} stored=${readFileSync(mixSpec.anchor + ".cache.json", "utf8").slice(0, 120)}`,
-    );
-  } catch {
-    console.error("[impactmix] key=" + mixKey + " stored=ABSENT");
-  }
+  );
+  // PR 06: the mix reads the rendered preview and the narration audio.
+  // When a scene re-renders or a narration re-synthesizes, the mix's
+  // inputs change AFTER this table reads them — so the table must not
+  // promise a cached mix the run will replace.
+  const mixRemix =
+    !mixCached ||
+    scenesRender.length > 0 ||
+    ttsVerdictByIndex.some((v) => v !== "cached");
 
   // ── Visuals gate (G4) — visualsGateState is the single source of truth
-  // (the make-time gate reads the same function).
+  // (the make-time gate reads the same function). The gate is judged
+  // against the picture set the run WILL produce: an approved picture
+  // that is about to be replaced makes the approval stale BEFORE the
+  // spend, not after (PR 05).
   const requiresGate = article.frontmatter["require_visual_approval"] === true;
   let visualsGate: MakeImpact["visualsGate"] = { required: false };
   if (requiresGate) {
-    const g = visualsGateState(projectRoot);
+    const g = visualsGateState(projectRoot, {
+      pending: imageRegenerate,
+    });
     visualsGate = { required: true, ...g };
   }
 

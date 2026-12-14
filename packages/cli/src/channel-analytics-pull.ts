@@ -322,15 +322,18 @@ export async function pullYouTube(
   }
 
   const notes: string[] = [];
-  const retention = await pullRetention(token, deps);
+  const retention = await pullRetention(
+    token,
+    rows.map((row) => row.id),
+    deps,
+  );
   if (typeof retention === "string") {
-    notes.push(`完播率/订阅转化不可用：${retention}`);
+    notes.push(`完播率不可用：${retention}`);
   } else {
     for (const row of rows) {
       const found = retention.get(row.id);
       if (found === undefined) continue;
       row.retentionPct = found.retentionPct;
-      row.subscribersGained = found.subscribersGained;
     }
   }
   return { rows, notes };
@@ -342,62 +345,77 @@ export async function pullYouTube(
  * off by default, so a failure here is a NOTE on the report, never a
  * failed pull — everything else stands without retention.
  */
+/** Parallel per-video analytics requests (the v2 API has no
+ * channel-level video breakdown). */
+const ANALYTICS_PULL_CONCURRENCY = 6;
+
 async function pullRetention(
   token: string,
+  videoIds: readonly string[],
   deps: PullDeps,
-): Promise<
-  Map<string, { retentionPct: number; subscribersGained: number }> | string
-> {
+): Promise<Map<string, { retentionPct: number }> | string> {
   const now = deps.now?.() ?? Date.now();
   // The API cannot report today.
   const end = new Date(now - 24 * 60 * 60 * 1000);
   const start = new Date(
     end.getTime() - ANALYTICS_WINDOW_DAYS * 24 * 60 * 60 * 1000,
   );
-  const out = new Map<
-    string,
-    { retentionPct: number; subscribersGained: number }
-  >();
+  const out = new Map<string, { retentionPct: number }>();
   try {
-    for (let startIndex = 1; ; startIndex += ANALYTICS_ROWS_PER_CALL) {
-      const url = `${YOUTUBE_ANALYTICS}?${new URLSearchParams({
-        ids: "channel==MINE",
-        startDate: localDate(start.toISOString()),
-        endDate: localDate(end.toISOString()),
-        metrics: "averageViewPercentage,subscribersGained",
-        dimensions: "video",
-        maxResults: String(ANALYTICS_ROWS_PER_CALL),
-        startIndex: String(startIndex),
-      })}`;
-      const report = record(
-        await fetchJson(
-          url,
-          { headers: { Authorization: `Bearer ${token}` } },
-          deps.fetchImpl,
-        ),
-      );
-      const headers = list(at(report, "columnHeaders")).map((header) =>
-        text(at(header, "name")),
-      );
-      const column = (name: string): number => headers.indexOf(name);
-      const idAt = column("video");
-      const retentionAt = column("averageViewPercentage");
-      const subsAt = column("subscribersGained");
-      const rows = list(at(report, "rows"));
-      if (idAt < 0 || retentionAt < 0) {
-        return "YouTube Analytics API 的回复缺少 video/averageViewPercentage 列";
+    // v2 reports: a channel-level `dimensions=video` query answers 400
+    // “query is not supported” (2026-12-13, verified live) — per-video
+    // retention is only reachable one video at a time via
+    // filters=video==ID. A single video failing is skipped; only when
+    // EVERY request fails (API disabled, token useless) does the pull
+    // report an error at all.
+    const failed: string[] = [];
+    let cursor = 0;
+    const worker = async (): Promise<void> => {
+      for (;;) {
+        const index = cursor++;
+        if (index >= videoIds.length) return;
+        const id = videoIds[index]!;
+        const url = `${YOUTUBE_ANALYTICS}?${new URLSearchParams({
+          ids: "channel==MINE",
+          startDate: localDate(start.toISOString()),
+          endDate: localDate(end.toISOString()),
+          metrics: "averageViewPercentage",
+          filters: `video==${id}`,
+        })}`;
+        let report: unknown;
+        try {
+          report = record(
+            await fetchJson(
+              url,
+              { headers: { Authorization: `Bearer ${token}` } },
+              deps.fetchImpl,
+            ),
+          );
+        } catch (err) {
+          failed.push((err as Error).message);
+          continue;
+        }
+        const rows = list(at(report, "rows"));
+        for (const row of rows) {
+          const cells = list(row);
+          const pct = count(cells[0]);
+          if (pct !== undefined) out.set(id, { retentionPct: pct });
+        }
       }
-      for (const row of rows) {
-        const cells = list(row);
-        const id = text(cells[idAt]);
-        const retentionPct = count(cells[retentionAt]);
-        if (id === undefined || retentionPct === undefined) continue;
-        out.set(id, {
-          retentionPct,
-          subscribersGained: subsAt < 0 ? 0 : (count(cells[subsAt]) ?? 0),
-        });
-      }
-      if (rows.length < ANALYTICS_ROWS_PER_CALL) break;
+    };
+    await Promise.all(
+      Array.from({ length: ANALYTICS_PULL_CONCURRENCY }, () => worker()),
+    );
+    if (out.size === 0 && failed.length > 0) {
+      // Every request failing with accessNotConfigured means the API is
+      // still disabled at the project level — surface that one message
+      // verbatim (it carries the console enable link). Mixed/other
+      // failures get a count instead of a 363-line dump.
+      const notEnabled = failed.filter((m) =>
+        /has not been used in project/i.test(m),
+      );
+      if (notEnabled.length === failed.length) return notEnabled[0]!;
+      return `${failed.length}/${videoIds.length} per-video retention call(s) failed — first: ${failed[0]!.slice(0, 120)}`;
     }
     return out;
   } catch (err) {
@@ -405,12 +423,7 @@ async function pullRetention(
       err instanceof ChannelAnalyticsError
         ? err.message
         : `unexpected reply: ${(err as Error).message}`;
-    // The one failure every fresh project hits, said once and briefly.
-    if (/has not been used in project/i.test(message)) {
-      const link = /https:\/\/\S+/.exec(message)?.[0] ?? "";
-      return `YouTube Analytics API 未在此项目启用，启用后自动出现${link ? `：${link}` : ""}`;
-    }
-    return message.length > 220 ? `${message.slice(0, 220)}…` : message;
+    return message;
   }
 }
 

@@ -58,6 +58,11 @@ export interface PublishReceipt {
   source?: string;
   /** When it went live (ISO). */
   publishedAt?: string;
+  /** The platform's own id for THIS post — the key that joins the
+   *  publication to a row in `videos`. Only platforms whose link does
+   *  not carry the id need it (wechat's link is a short share code);
+   *  for the others the id is read from the link. */
+  videoId?: string;
 }
 
 export interface BacklogEntry {

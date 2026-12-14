@@ -1,0 +1,11 @@
+ts	phase	decision	why	evidence	result
+2026-12-14T00:34:25Z	start	固定验收快照 6feb192 加补丁 ac3b8ef…	隔离本地并行改动，父版与候选版可比较	production-acceptance-results.json#candidate	构建通过
+2026-12-14T00:34:25Z	archive	从归档恢复五个生产项目和一个旧基准	本地项目已清理，发布副本可补成片验证	production-acceptance-results.json#archive	1306 files; originals unavailable
+2026-12-14T00:34:25Z	verify	对真实小说归档逐项移除审批回执再恢复	验证所有变体路径共用实际审批	production-acceptance-results.json#gateMatrix	13 项通过
+2026-12-14T00:34:25Z	verify	将普通背景图、混音与 Title 图片分开验证	Title 隐式读取 JPG，常规背景图通过不能覆盖它	production-acceptance-results.json#titleImageCache	Title 复用旧图，失败
+2026-12-14T00:34:25Z	verify	核对视觉审批及 dry-run 与真实执行的差异	资产审批依赖实际输出，供稿时长需要提前判定	production-acceptance-results.json#visualApprovalMutation	失败
+2026-12-14T00:34:25Z	verify	分别追踪配音顾问次数和文章场景 ID	确认暖缓存支出与人工覆盖的所有者	production-acceptance-results.json#sceneReorder	配音暖调用和场景绑定失败
+2026-12-14T00:34:25Z	verify	对已有发布回执的副本重复执行两次上传	验证零重复上传条件并确保请求留在 stub	production-acceptance-results.json#repeatPublish	两次均发送一次上传
+2026-12-14T00:34:25Z	performance	在同一机器交替测基线和候选，每侧五次	两组预热独立且有相同输入和输出	production-acceptance-results.json#performance	五项在预算以内
+2026-12-14T00:34:25Z	result	完成回归与生产验收，保留失败证据	离线工具通过与计划通过分别判定	production-acceptance.md	18 离线场景通过，整份计划未验收通过
+2026-12-14T00:35:16Z	review	同模型独立复核并校正动画及上传样本表述	以实际归档和 stub 测试记录区分取证范围	production-acceptance.md#逐项判定	数字和失败结论保持

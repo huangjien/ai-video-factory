@@ -3,8 +3,11 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { initState, writeProjectState } from "@video/workflow";
+import { writeResolvedDurations } from "@video/media";
 import { slugifyProjectName } from "./project-path.js";
 import { MARK_OK, brandBannerLine } from "./ui.js";
+
+const PLACEHOLDER_DURATION = 8;
 
 const STORYBOARD_TEMPLATE = (
   projectId: string,
@@ -24,7 +27,7 @@ style:
 
 scenes:
   - id: scene-01
-    duration: 8
+    duration: ${PLACEHOLDER_DURATION}
     narration:
       text: "第一段讲解"
     visual:
@@ -81,6 +84,7 @@ export async function runNew(opts: NewOptions): Promise<number> {
     STORYBOARD_TEMPLATE(projectId, width, height),
     "utf8",
   );
+  await writeResolvedDurations(root, { "scene-01": PLACEHOLDER_DURATION });
   // vdsl/vdsl.yaml is NOT scaffolded: it is the compiled artifact, written
   // by `video preview`/`video final` from the storyboard (plan §6). Seeding it
   // with an empty stub would make the freshness check prefer the stub.

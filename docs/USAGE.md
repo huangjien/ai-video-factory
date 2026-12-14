@@ -288,29 +288,23 @@ Edit one scene in the storyboard and run `video preview`. Per-scene caching reus
 
 ### 4.3 About hand-editing `storyboard.yaml`
 
-`storyboard.yaml` is derived from `article.md` and is refreshed on every
-`video draft` run. `video make` also rewrites each scene's `duration:` field
-after text-to-speech, to match the actual measured audio length — without
-that, the renderer would use the article's planned duration and freeze on a
-still frame when audio played past it.
+`storyboard.yaml` is the timeline derived from `article.md`. Make writes
+the resolved durations after measuring narration audio. To hold a shot
+longer, set its `duration` in `storyboard/overrides.yaml` under its scene ID.
+A hand-edited duration in `storyboard.yaml` is also imported on the next
+make. The requested duration is a minimum. A scene can extend to fit its
+narration or authored motion, and the next scene's audio and captions start
+at the resolved boundary.
 
-So if you hand-edit `storyboard.yaml` (swapping to the `Image` component,
-tweaking props):
+Use `article.md` for script edits and `storyboard/overrides.yaml` for
+authored timeline settings. For example:
 
-- Per-scene `duration:` and other `video draft`-derived fields are
-  overwritten on the next `video draft`.
-- The per-scene `duration:` is also overwritten on the next `video make`,
-  since it re-measures audio.
-- Everything else survives — component choice, props, subtext — because the
-  duration sync only touches the `duration:` line.
-
-Two supported flows:
-
-- **Editorial tweaks** → edit `article.md`, then `video draft` regenerates
-  `storyboard.yaml` cleanly.
-- **Pixel-level art direction** → hand-edit `storyboard.yaml`, then run
-  `video make` directly. Do **not** re-run `video draft` until you are ready
-  to lose those tweaks.
+```yaml
+schema: storyboard-overrides/1
+scenes:
+  scene-01:
+    duration: 12
+```
 
 ---
 
@@ -1018,12 +1012,16 @@ narrator keeps its own voice), and the scenes that carry a character line
 are rebuilt from per-speaker segments with a short pause at each speaker
 change. The decision is recorded in `voice-cast.json`.
 
-A script that only REPORTS its dialogue gets those lines turned into quotes
-first (the original is kept as `article.md.bak`), so a film whose dialogue
-is all indirect speech can still be voiced per character. `--voice-cast off`
-skips the stage; `--voice-cast auto` is the default. The stage never fails a
-render: no model, no usable answer, or a rewrite that does not validate all
-leave the film with a single narrator.
+For reported dialogue, run `video voice-cast <project>` to propose direct
+quotes. Review the printed changes or `voice-cast-proposal.json`, then run
+`video voice-cast <project> --apply` to approve them. Applying costs no
+model calls and keeps the first original in `article.md.bak`. If
+`article.md` changed since the proposal, generate a fresh proposal and review
+it again. Run this preparation before finalizing the storyboard.
+
+`video make` reads the approved article and leaves it intact. Use
+`--voice-cast off` for one narrator. The default `--voice-cast auto` uses one
+narrator when the adviser is unavailable or provides no usable cast.
 
 ### Backlog judge
 

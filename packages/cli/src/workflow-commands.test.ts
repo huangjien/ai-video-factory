@@ -293,4 +293,25 @@ scenes:
     expect(code).toBe(0);
     expect(vi.mocked(runMake)).toHaveBeenCalledTimes(1);
   });
+
+  it("resolves approval back to the master when resuming an edition", async () => {
+    const edition = path.join(gateRoot, "projects", "wf-gate", "l10n", "en-US");
+    await mkdir(edition, { recursive: true });
+    await writeProjectState(edition, initState("wf-gate"));
+    await writeFile(path.join(edition, "article.md"), ARTICLE, "utf8");
+    await writeFile(
+      path.join(gateRoot, "backlog.yaml"),
+      `schema: backlog/1\nideas:\n  - id: "2026-12-13-novel-gate"\n    topic: 测试小说\n    kind: novel\n    status: drafting\n    source: manual\n    created: "2026-12-13"\n    project: wf-gate\n`,
+      "utf8",
+    );
+    vi.mocked(runMake).mockClear();
+    try {
+      const byPath = await runResume(edition, projectsRoot);
+      const byCwd = await runResume(undefined, edition);
+      expect([byPath, byCwd]).toEqual([2, 2]);
+      expect(vi.mocked(runMake)).not.toHaveBeenCalled();
+    } finally {
+      await rm(path.join(gateRoot, "backlog.yaml"), { force: true });
+    }
+  });
 });

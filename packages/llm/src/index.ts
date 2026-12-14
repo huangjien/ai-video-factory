@@ -45,6 +45,16 @@ export {
   type Usage,
 } from "./provider.js";
 export { withRetry, chatWithFallback, isQuotaError, sleep } from "./retry.js";
+export {
+  CooldownActiveError,
+  DEFAULT_COOLDOWN_MS,
+  clearAllCooldowns,
+  cooldownRemainingMs,
+  isRateLimitError,
+  noteRateLimited,
+  parseRetryHintMs,
+  resetRateLimit,
+} from "./cooldown.js";
 export { LLM_TIMEOUT_MS } from "./timeout.js";
 export { closeLlmHttp, llmFetch } from "./http.js";
 export { stripReasoning, chatStream, isHeadersTimeout } from "./stream.js";

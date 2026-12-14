@@ -1,0 +1,78 @@
+import path from "node:path";
+import { mediaRouting } from "@video/llm";
+
+/**
+ * The image provider's resolution and the workspace root — in their own
+ * module so the image plan (which judges every scene's picture) does
+ * not have to import the whole make pipeline.
+ */
+
+export const IMAGE_PROVIDER_VALUES = [
+  "minimax",
+  "minimax-h3",
+  "cloudflare-minimax-h3",
+  "openai",
+  "mock",
+  "none",
+] as const;
+
+export type ImageProviderName = (typeof IMAGE_PROVIDER_VALUES)[number];
+
+/** Type guard — `article.md` is human-edited, so a frontmatter
+ *  `image_provider:` may hold anything. Narrows without a cast. */
+export function isKnownImageProvider(
+  value: string | undefined,
+): value is ImageProviderName {
+  return (
+    value !== undefined &&
+    (IMAGE_PROVIDER_VALUES as readonly string[]).includes(value)
+  );
+}
+
+/**
+ * The `--image-provider` default in one place — `video make`,
+ * `video visuals`, and the read-only `video make --dry-run` impact table
+ * must agree or the impact table predicts spend the render never makes.
+ *
+ * Precedence: explicit flag > `--fake` (⇒ "none") > the project's
+ * `article.md` frontmatter `image_provider:` > the global default.
+ *
+ * `--fake` resolves to "none" rather than "mock": mock placeholders are
+ * 64×36, and switching scenes to `ImageBackground` left long videos with
+ * blank frames after the title card (v0.3.6).
+ */
+export function resolveImageProvider(
+  fake: boolean | undefined,
+  explicit: ImageProviderName | undefined,
+  articleDefault?: string,
+): ImageProviderName {
+  if (explicit !== undefined) {
+    if (!isKnownImageProvider(explicit))
+      throw new Error(
+        `Disabled image provider: ${explicit}. Use minimax, minimax-h3, cloudflare-minimax-h3, mock or none.`,
+      );
+    return explicit;
+  }
+  if (fake) return "none";
+  // `article.md` is the source of truth for durable project config: a
+  // `video draft --image-provider` answer is stamped into the frontmatter
+  // and read back here. Unknown values fall through to the default.
+  if (isKnownImageProvider(articleDefault)) return articleDefault;
+  return mediaRouting("scene_image").default;
+}
+
+/**
+ * The workspace root of a project — the dir that CONTAINS `projects/`.
+ * Depth-tolerant on purpose: derived workdirs (projects/<id>/l10n/<lang>/
+ * — see `video translate`) must resolve to the same workspace root as
+ * their canonical project, or shared inputs (learn lessons, brand.yaml,
+ * BGM library) silently vanish and cache keys shift.
+ */
+export function workspaceRootFor(projectRoot: string): string | null {
+  let dir = path.dirname(projectRoot);
+  for (let hops = 0; hops < 8 && dir !== path.dirname(dir); hops++) {
+    if (path.basename(dir) === "projects") return path.dirname(dir);
+    dir = path.dirname(dir);
+  }
+  return null;
+}

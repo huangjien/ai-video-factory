@@ -2,6 +2,7 @@ import { sha256OfMessages } from "@video/prompts";
 import type { Command } from "commander";
 import { mkdir, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import http from "node:http";
 import path from "node:path";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
@@ -25,6 +26,7 @@ import {
   deleteVideo,
   exchangeCodeForTokens,
   refreshAccessToken,
+  YOUTUBE_ANALYTICS_SCOPE,
   setVideoPrivacy,
   parseClientSecret,
   uploadPreparedProject,
@@ -44,6 +46,64 @@ import {
   brandBannerLine,
   channelHeader,
 } from "./ui.js";
+
+/** The sha256 of a file's bytes — the identity of the file that was
+ *  published (PR 09). Null when the file cannot be read. */
+function fileSha256(filePath: string): string | null {
+  try {
+    return createHash("sha256").update(readFileSync(filePath)).digest("hex");
+  } catch {
+    return null;
+  }
+}
+
+/** The upload receipt of a project — the record of what was published.
+ *  Null when there is no receipt (or it cannot be read). */
+interface UploadReceipt {
+  videoId: string;
+  watchUrl: string;
+  /** The digest of the published file — absent in older receipts. */
+  fileSha256?: string;
+}
+
+function readUploadReceipt(receiptPath: string): UploadReceipt | null {
+  try {
+    const raw = JSON.parse(readFileSync(receiptPath, "utf8")) as {
+      videoId?: unknown;
+      watchUrl?: unknown;
+      fileSha256?: unknown;
+    };
+    if (typeof raw.videoId !== "string" || typeof raw.watchUrl !== "string") {
+      return null;
+    }
+    return {
+      videoId: raw.videoId,
+      watchUrl: raw.watchUrl,
+      ...(typeof raw.fileSha256 === "string"
+        ? { fileSha256: raw.fileSha256 }
+        : {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** The receipt of a film that is ALREADY published — the receipt's
+ *  digest must be the digest of the file on disk. Null when the film was
+ *  never published, or when the file changed since (a new cut is a new
+ *  film and must be published again). */
+export function publishedReceipt(
+  projectRoot: string,
+): UploadReceipt | null {
+  const digest = fileSha256(
+    path.join(projectRoot, "output", "final-mixed.mp4"),
+  );
+  if (digest === null) return null;
+  const receipt = readUploadReceipt(
+    path.join(projectRoot, "youtube", "upload.json"),
+  );
+  return receipt?.fileSha256 === digest ? receipt : null;
+}
 
 export interface YouTubeOptions {
   project: string;
@@ -213,7 +273,10 @@ export async function runYouTubeAuth(
           redirectUri,
           ...(scope === "manage"
             ? {
-                scope: `${YOUTUBE_UPLOAD_SCOPE} ${YOUTUBE_MANAGE_SCOPE}`,
+                // 2026-12-13: the analytics pull (audience retention) needs
+                // yt-analytics.readonly — the plain `youtube` scope does not
+                // cover the youtubeAnalytics reports endpoint.
+                scope: `${YOUTUBE_UPLOAD_SCOPE} ${YOUTUBE_MANAGE_SCOPE} ${YOUTUBE_ANALYTICS_SCOPE}`,
               }
             : {}),
         });
@@ -525,6 +588,18 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
     throw err;
   }
   const privacy = opts.privacy ?? "private";
+  // PR 09: publishing the SAME file twice is one upload. The receipt
+  // records the digest of the file that was uploaded, so a repeat run
+  // finds the receipt and skips the upload (0 provider calls) instead of
+  // publishing the film twice.
+  const uploadReceiptPath = path.join(projectRoot, "youtube", "upload.json");
+  const published = publishedReceipt(projectRoot);
+  if (published !== null) {
+    console.log(
+      `${MARK_OK} already published — ${published.watchUrl} (same file, no upload)`,
+    );
+    return 0;
+  }
   // v0.9.2: the thumbnail is part of publishing, not a separate step. If
   // `youtube/thumbnail.{jpg,png}` is missing, generate it here so
   // `--upload` publishes a finished video. A hand-made thumbnail on disk
@@ -572,13 +647,18 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
     // the yt links vanish from the board.
     await mkdir(path.join(projectRoot, "youtube"), { recursive: true });
     await writeFile(
-      path.join(projectRoot, "youtube", "upload.json"),
+      uploadReceiptPath,
       JSON.stringify(
         {
           videoId: uploaded.videoId,
           watchUrl: uploaded.watchUrl,
           privacy,
           thumbnailSet: uploaded.thumbnailSet,
+          // The digest of the file that was published — the receipt's
+          // identity for "this film is already on the platform" (PR 09).
+          fileSha256: fileSha256(
+            path.join(projectRoot, "output", "final-mixed.mp4"),
+          ),
           uploadedAt: new Date().toISOString(),
         },
         null,

@@ -25,10 +25,13 @@ import {
   type SceneIdentity,
 } from "@video/draft";
 import {
+  cooldownRemainingMs,
   GeminiProvider,
   GLMProvider,
   chatWithFallback,
+  isRateLimitError,
   loadProviderConfig,
+  noteRateLimited,
   MiniMaxProvider,
   OpenAIProvider,
   mediaRouting,
@@ -59,7 +62,11 @@ export { resolveAvailableNarration } from "./narration.js";
 import { resolveSceneCast } from "./scene-cast.js";
 import {
   buildCaptionCues,
+  loadStoryboardOverrides,
+  measureSceneAudio,
   mp3ToWav,
+  overridesPath,
+  readResolvedDurations,
   readSceneTimings,
   syncSceneDurations,
   probeAudioDuration,
@@ -79,6 +86,7 @@ import {
   MiniMaxH3ImageProvider,
   MiniMaxImageProvider,
   MockImageProvider,
+  OpenAIImageProvider,
   type ImageProvider,
   type ImageResult,
   loadBakeManifest,
@@ -109,10 +117,17 @@ import { mixProject, type MixProjectOptions } from "./mix.js";
 import {
   applyOverrides,
   extractOverrides,
-  loadStoryboardOverrides,
-  overridesPath,
+  isFootageSrc,
   serializeOverrides,
 } from "./storyboard-overrides.js";
+import { planImageScenes, replacedSceneNumbers } from "./image-plan.js";
+import {
+  isKnownImageProvider,
+  resolveImageProvider,
+  workspaceRootFor,
+  type ImageProviderName,
+} from "./image-provider.js";
+import { inspectFootage } from "@video/video-renderer";
 import {
   imageCacheKey,
   judgeImageSceneCache,
@@ -154,6 +169,24 @@ export {
   type TtsSettings,
 } from "./tts-cache.js";
 export { computeMakeImpact, formatImpact } from "./impact.js";
+export {
+  isKnownImageProvider,
+  resolveImageProvider,
+  workspaceRootFor,
+  type ImageProviderName,
+} from "./image-provider.js";
+export {
+  planOverridesMigration,
+  type MigrationEntry,
+  type StoryboardMigrationPlan,
+} from "./overrides-migration.js";
+export {
+  isLegacySceneKey,
+  legacySceneKey,
+  serializeOverrides,
+} from "./storyboard-overrides.js";
+export { proposeVoiceCastRewrites } from "./voice-cast-stage.js";
+export { applyVoiceCastRewrite } from "./voice-cast.js";
 export {
   makeProgress,
   readJournal,
@@ -468,6 +501,59 @@ export interface MakeDeps {
   ) => Promise<Uint8Array>;
 }
 
+/**
+ * The durations the RENDER will use, in scene order.
+ *
+ * The footage coverage check compares a clip's length against the scene
+ * it fills, so it must judge against the duration the scene will
+ * actually have:
+ *  - the MEASURED narration (the WAV on disk — the truth the sync
+ *    step turns into the render plan's duration), or
+ *  - the article's declared duration, when the narration has not been
+ *    synthesized yet.
+ *
+ * The storyboard's own duration is the placeholder the sync replaces
+ * (and the resolved-durations file still holds it when no narration
+ * exists) — judging a clip against it would refuse a build that
+ * renders fine.
+ */
+async function sceneRenderDurations(
+  projectRoot: string,
+  scenes: readonly { id: string; duration?: number }[],
+): Promise<(number | undefined)[]> {
+  // The SAME measurement the sync step uses — the numbers the render
+  // plan's durations come from.
+  const measured = await measureSceneAudio(projectRoot);
+  const resolved = await readResolvedDurations(projectRoot);
+  const durations: (number | undefined)[] = [];
+  for (const [index, scene] of scenes.entries()) {
+    const sceneNumber = String(index + 1);
+    const measuredSec = measured.get(sceneNumber);
+    if (measuredSec !== undefined) {
+      durations.push(measuredSec);
+      continue;
+    }
+    // The narration exists but carries no usable length (a stub): the
+    // resolved duration is what the last sync wrote.
+    const wav = path.join(projectRoot, "assets", "audio", `${scene.id}.wav`);
+    if (existsSync(wav)) {
+      const resolvedSec =
+        resolved[`scene-${String(index + 1).padStart(2, "0")}`] ??
+        resolved[scene.id];
+      if (typeof resolvedSec === "number" && resolvedSec > 0) {
+        durations.push(resolvedSec);
+        continue;
+      }
+    }
+    durations.push(
+      scene.duration !== undefined && scene.duration > 0
+        ? scene.duration
+        : undefined,
+    );
+  }
+  return durations;
+}
+
 /** Run the make pipeline against an article.md + audio-config.yaml project. */
 export async function runMake(
   opts: MakeOptions,
@@ -554,12 +640,29 @@ export async function runMake(
     return finish();
   }
   if (opts.requireFootage) {
-    const { inspectFootage } = await import("@video/video-renderer");
+    // PR 06: the coverage check needs the scene's DURATION — a clip
+    // shorter than the scene it fills is a build failure. Without the
+    // duration the check silently passed here and only the render step
+    // failed, so the dry-run promised a build the run refused.
+    //
+    // The duration must be the one the RENDER will use: the resolved
+    // duration (the measured narration) when the project has one, else
+    // the article's declared duration. The storyboard's own duration is
+    // the placeholder the sync replaces — judging the clip against it
+    // would refuse a build that renders.
+    const durations = await sceneRenderDurations(
+      opts.projectRoot,
+      article.scenes,
+    );
     const coverage = await inspectFootage(
       opts.projectRoot,
-      article.scenes.map((_, index) => ({
-        id: `scene-${String(index + 1).padStart(2, "0")}`,
-      })),
+      article.scenes.map((_scene, index) => {
+        const duration = durations[index];
+        return {
+          id: `scene-${String(index + 1).padStart(2, "0")}`,
+          ...(duration === undefined ? {} : { duration }),
+        };
+      }),
     );
     report.steps.push({
       name: "footage-coverage",
@@ -577,8 +680,25 @@ export async function runMake(
   // true` in article.md frontmatter. make refuses to render unless the
   // on-disk image set matches an approved visuals checkpoint. In --dry-run
   // the impact table reports gate state instead (this block is skipped).
+  //
+  // PR 05: the gate is judged against the picture set the run WILL
+  // produce. A picture that is about to be regenerated makes the
+  // approval stale BEFORE the spend — otherwise the run replaced an
+  // approved picture behind the gate's back and only the NEXT run
+  // noticed the receipt was stale.
   if (article.frontmatter["require_visual_approval"] === true && !dryRun) {
-    const gate = visualsGateState(opts.projectRoot);
+    const pending = replacedSceneNumbers(
+      planImageScenes({
+        projectRoot: opts.projectRoot,
+        article,
+        provider: resolveImageProvider(
+          opts.fake,
+          opts.imageProvider,
+          article.frontmatter.image_provider,
+        ),
+      }),
+    );
+    const gate = visualsGateState(opts.projectRoot, { pending });
     if (gate.state !== "ok") {
       failStep(
         report,
@@ -597,21 +717,6 @@ export async function runMake(
   }
 
   try {
-    // 0b. Voice cast — PR 07: the stage that may REWRITE article.md runs
-    // FIRST, before the storyboard sync and before any synthesis, so the
-    // build synthesizes the confirmed text exactly once. The narrator's
-    // voice is resolved here (hoisted out of runTts) because the cast
-    // decision needs it before TTS exists.
-    // --fake / a mock image provider means an offline run: no model call.
-    const voiceCastModel =
-      opts.fake === true || opts.imageProvider === "mock"
-        ? null
-        : new MiniMaxProvider();
-    // The cast ADVISOR must survive a dry primary: openai answers when the
-    // MiniMax plan is out (the cast binding itself lives in the character
-    // bible, not in the advisor's output).
-    const voiceCastFallback =
-      voiceCastModel === null ? undefined : new OpenAIProvider();
     const narration: { provider?: TTSProvider; voice?: string } = {};
     let voiceCast: VoiceCastStageResult | undefined;
     await step("voice-cast", async () => {
@@ -631,18 +736,15 @@ export async function runMake(
           voice: narration.voice ?? "",
         },
         chat:
-          voiceCastModel === null
+          opts.fake === true ||
+          opts.imageProvider === "mock" ||
+          opts.voiceCast === "off"
             ? null
-            : voiceCastChat(voiceCastModel, voiceCastFallback),
+            : createVoiceCastChat(),
         synthesize: null,
       });
       return voiceCast.lines;
     });
-    if (voiceCast?.rewritten) {
-      // The rewrite landed before the storyboard ever existed — one sync
-      // derives it from the confirmed text.
-      article = voiceCast.article;
-    }
 
     await step("sync-storyboard", () =>
       syncStoryboardFromArticle(opts.projectRoot, article),
@@ -919,6 +1021,8 @@ export interface StoryboardSync {
   notes: string[];
   /** How many motion-plan fields were carried over. */
   kept: number;
+  /** Project files to write only when syncing, never when previewing the derivation. */
+  overridesUpdate?: { backup: string; yaml: string };
 }
 
 /**
@@ -978,9 +1082,21 @@ export async function deriveStoryboardSync(
   const storedHash = existsSync(hashPath)
     ? readFileSync(hashPath, "utf8").trim()
     : null;
+  const existingOverrides = loadStoryboardOverrides(projectRoot);
+  // The ARTICLE's scene ids — the ids that travel with the scene's
+  // content when the author reorders scenes. The overrides document is
+  // keyed by them (PR 08): the storyboard's own ids are positional, so
+  // an override keyed by them follows the POSITION, not the scene.
+  const articleSceneIds = article.scenes.map((s) => s.id);
   if (!existsSync(storyboardPath)) {
+    let yaml = articleToStoryboardYaml(article);
+    if (existingOverrides !== null) {
+      const derived = parseYaml(yaml) as { scenes?: Record<string, unknown>[] };
+      applyOverrides(derived, existingOverrides, new Set(), articleSceneIds);
+      yaml = yamlStringify(derived);
+    }
     return {
-      yaml: articleToStoryboardYaml(article),
+      yaml,
       stale: true,
       hash: derivedHash,
       notes: ["storyboard.yaml: created from article.md"],
@@ -1013,76 +1129,102 @@ export async function deriveStoryboardSync(
     articleIds.length === storyboardIds.length &&
     articleIds.every((id, i) => id === storyboardIds[i]);
 
-  if (idsMatch && storedHash === derivedHash) {
-    return {
-      yaml: yamlText,
-      stale: false,
-      hash: derivedHash,
-      notes: [],
-      kept: 0,
-    };
-  }
-
-  const derived = articleToStoryboardYaml(article);
-  const nextDoc = parseYaml(derived) as {
+  const articleChanged = !idsMatch || storedHash !== derivedHash;
+  const nextDoc = parseYaml(articleToStoryboardYaml(article)) as {
     scenes?: Record<string, unknown>[];
   };
-  const kept = preserveMotionPlan(nextDoc, parsed);
-
-  // PR 08: hand-edited HUMAN fields (motion, layout, duration, footage
-  // bindings) are EXTRACTED into storyboard/overrides.yaml — keyed by
-  // stable scene ID, with a storyboard.yaml.bak backup — and re-applied
-  // onto every future derivation. The extraction trail is the diff; the
-  // .bak is the rollback; the next sync's "overrides applied" note is the
-  // explicit application. Conflicts keep the author's value and are
-  // listed for review.
-  const existingOverrides = loadStoryboardOverrides(projectRoot);
-  const extraction = extractOverrides(parsed, nextDoc, existingOverrides);
-  let overridesNote: string | null = null;
-  if (extraction.changed || extraction.conflicted.length > 0) {
-    if (
-      !existsSync(
-        path.join(path.dirname(storyboardPath), "storyboard.yaml.bak"),
-      )
-    ) {
-      await writeFile(
-        path.join(path.dirname(storyboardPath), "storyboard.yaml.bak"),
-        yamlText,
-        "utf8",
-      );
-    }
-    await writeFile(
-      overridesPath(projectRoot),
-      serializeOverrides(extraction.doc),
+  const resolvedDurations = await readResolvedDurations(projectRoot);
+  if (Object.keys(resolvedDurations).length === 0) {
+    // Older projects can recover the last timeline from the compiled
+    // VDSL. If it is unavailable, measure the previous WAVs before TTS
+    // replaces them.
+    const compiled = await readFile(
+      path.join(projectRoot, "vdsl", "vdsl.yaml"),
       "utf8",
-    );
-    overridesNote = `storyboard.yaml: extracted ${extraction.extracted.length} hand-edited field(s) into overrides.yaml (${extraction.extracted.join(", ") || "none"})${extraction.conflicted.length > 0 ? ` — CONFLICTS kept the author's value: ${extraction.conflicted.join(", ")}` : ""}`;
+    ).catch(() => "");
+    try {
+      const previous = parseYaml(compiled) as {
+        scenes?: { id?: string; duration?: number }[];
+      } | null;
+      for (const scene of previous?.scenes ?? []) {
+        if (
+          typeof scene.id === "string" &&
+          typeof scene.duration === "number" &&
+          Number.isFinite(scene.duration) &&
+          scene.duration > 0
+        ) {
+          resolvedDurations[scene.id] = scene.duration;
+        }
+      }
+    } catch {
+      // Older VDSL may be a stub or incomplete.
+    }
+    if (Object.keys(resolvedDurations).length === 0) {
+      const measured = await measureSceneAudio(projectRoot);
+      for (const scene of parsed.scenes ?? []) {
+        const number = scene.id?.match(/^scene[-_]?(\d+)$/)?.[1];
+        if (scene.id === undefined || number === undefined) continue;
+        const duration = measured.get(String(Number(number)));
+        if (duration !== undefined)
+          resolvedDurations[scene.id] = Number(duration.toFixed(2));
+      }
+    }
   }
 
-  let overridesApplied = 0;
-  const activeOverrides = loadStoryboardOverrides(projectRoot);
-  if (activeOverrides !== null) {
-    overridesApplied = applyOverrides(nextDoc, activeOverrides);
-  }
+  const extraction = extractOverrides(
+    parsed,
+    nextDoc,
+    existingOverrides,
+    resolvedDurations,
+    articleSceneIds,
+  );
+  const kept = articleChanged ? preserveMotionPlan(nextDoc, parsed) : 0;
+  const target = articleChanged ? nextDoc : parsed;
+  const before = JSON.stringify(target);
+  // Keep the existing timeline on an unchanged build until duration sync
+  // can resolve author minimums against the current narration after TTS.
+  const overridesApplied = applyOverrides(
+    target,
+    extraction.doc,
+    articleChanged ? undefined : new Set(Object.keys(resolvedDurations)),
+    articleSceneIds,
+  );
+  const stale = articleChanged || JSON.stringify(target) !== before;
 
   const notes = [
-    idsMatch
-      ? `storyboard.yaml: article content changed — re-derived (${articleIds.length} scenes, motion plan kept: ${kept})`
-      : `storyboard.yaml: ${articleIds.length} scenes synced from article.md`,
+    ...(!articleChanged
+      ? []
+      : [
+          idsMatch
+            ? `storyboard.yaml: article content changed — re-derived (${articleIds.length} scenes, motion plan kept: ${kept})`
+            : `storyboard.yaml: ${articleIds.length} scenes synced from article.md`,
+        ]),
     ...(kept > 0
       ? [`storyboard.yaml: kept the motion plan (${kept} field(s))`]
       : []),
-    ...(overridesNote !== null ? [overridesNote] : []),
-    ...(overridesApplied > 0
+    ...(extraction.changed || extraction.conflicted.length > 0
+      ? [
+          `storyboard.yaml: extracted ${extraction.extracted.length} hand-edited field(s) into overrides.yaml (${extraction.extracted.join(", ") || "none"})${extraction.conflicted.length > 0 ? ` — CONFLICTS kept the author's value: ${extraction.conflicted.join(", ")}` : ""}`,
+        ]
+      : []),
+    ...(stale && overridesApplied > 0
       ? [`storyboard.yaml: overrides applied (${overridesApplied} field(s))`]
       : []),
   ];
   return {
-    yaml: yamlStringify(nextDoc),
-    stale: true,
+    yaml: stale ? yamlStringify(target) : yamlText,
+    stale,
     hash: derivedHash,
     notes,
     kept,
+    ...(extraction.changed
+      ? {
+          overridesUpdate: {
+            backup: yamlText,
+            yaml: serializeOverrides(extraction.doc),
+          },
+        }
+      : {}),
   };
 }
 
@@ -1097,21 +1239,34 @@ export async function syncStoryboardFromArticle(
   );
   const hashPath = path.join(path.dirname(storyboardPath), ".derived-hash");
   const sync = await deriveStoryboardSync(projectRoot, article);
-  if (!sync.stale) return [];
+  if (sync.overridesUpdate !== undefined) {
+    const backupPath = path.join(
+      path.dirname(storyboardPath),
+      "storyboard.yaml.bak",
+    );
+    if (!existsSync(backupPath))
+      await writeFile(backupPath, sync.overridesUpdate.backup, "utf8");
+    await writeFile(
+      overridesPath(projectRoot),
+      sync.overridesUpdate.yaml,
+      "utf8",
+    );
+  }
+  if (!sync.stale) return sync.notes;
   await mkdir(path.dirname(storyboardPath), { recursive: true });
+  // Keep the storyboard this one replaces: a legacy overrides document
+  // is keyed by POSITION, and only the replaced storyboard still says
+  // which scene each position held (PR 08's migration reads it).
+  await writeFile(
+    path.join(path.dirname(storyboardPath), ".previous-storyboard.yaml"),
+    await readFile(storyboardPath, "utf8").catch(() => ""),
+    "utf8",
+  );
   await writeFile(storyboardPath, sync.yaml, "utf8");
   await writeFile(hashPath, sync.hash, "utf8");
   return sync.notes;
 }
 
-const IMAGE_PROVIDER_VALUES = [
-  "minimax",
-  "minimax-h3",
-  "cloudflare-minimax-h3",
-  "mock",
-  "none",
-] as const;
-export type ImageProviderName = (typeof IMAGE_PROVIDER_VALUES)[number];
 
 /** Target length of ONE image-to-video clip, in seconds — the timeline a
  *  `scene_N.clip.prompt.txt` brief must fill. Image-to-video models
@@ -1119,48 +1274,6 @@ export type ImageProviderName = (typeof IMAGE_PROVIDER_VALUES)[number];
  *  is covered by several clips of the same brief, not by one long timeline.
  *  Kept in step with the shorts path's default (`video shorts` → 5s). */
 
-/** Type guard — `article.md` is human-edited, so a frontmatter
- *  `image_provider:` may hold anything. Narrows without a cast. */
-function isKnownImageProvider(
-  value: string | undefined,
-): value is ImageProviderName {
-  return (
-    value !== undefined &&
-    (IMAGE_PROVIDER_VALUES as readonly string[]).includes(value)
-  );
-}
-
-/**
- * The `--image-provider` default in one place — `video make`,
- * `video visuals`, and the read-only `video make --dry-run` impact table
- * must agree or the impact table predicts spend the render never makes.
- *
- * Precedence: explicit flag > `--fake` (⇒ "none") > the project's
- * `article.md` frontmatter `image_provider:` > the global default.
- *
- * `--fake` resolves to "none" rather than "mock": mock placeholders are
- * 64×36, and switching scenes to `ImageBackground` left long videos with
- * blank frames after the title card (v0.3.6).
- */
-export function resolveImageProvider(
-  fake: boolean | undefined,
-  explicit: ImageProviderName | undefined,
-  articleDefault?: string,
-): ImageProviderName {
-  if (explicit !== undefined) {
-    if (!isKnownImageProvider(explicit))
-      throw new Error(
-        `Disabled image provider: ${explicit}. Use minimax, minimax-h3, cloudflare-minimax-h3, mock or none.`,
-      );
-    return explicit;
-  }
-  if (fake) return "none";
-  // `article.md` is the source of truth for durable project config: a
-  // `video draft --image-provider` answer is stamped into the frontmatter
-  // and read back here. Unknown values fall through to the default.
-  if (isKnownImageProvider(articleDefault)) return articleDefault;
-  return mediaRouting("scene_image").default;
-}
 
 /**
  * Generate an AI image for each scene's `visual:` description and save
@@ -1204,6 +1317,8 @@ export function createImageChain(
         return [{ name, provider: new MockImageProvider(mockSize) }];
       if (name === "minimax")
         return [{ name, provider: new MiniMaxImageProvider() }];
+      if (name === "openai")
+        return [{ name, provider: new OpenAIImageProvider() }];
       // H3-Image: generation AND reference-image editing. The reference
       // endpoint takes 1–16 data-URI images, so a scene with several
       // characters keeps every likeness instead of collapsing to one —
@@ -1247,10 +1362,23 @@ export async function generateWithChain(
     : chain;
   const errors: string[] = [];
   for (const { name, provider } of usable) {
+    // Rate-limit cooldown (2026-12-13): a provider that just answered
+    // 429/quota stays out of the pool for its full window instead of
+    // re-absorbing a generate call (and its 20-second envelope sleeps)
+    // every scene. Skipped entries cost nothing; the aggregate error
+    // names each cooldown so the operator sees WHY a chain ran dry.
+    const cooling = cooldownRemainingMs(name);
+    if (cooling > 0) {
+      errors.push(
+        `${name}: rate-limit cooldown, ${Math.ceil(cooling / 60_000)} min left`,
+      );
+      continue;
+    }
     try {
       const result = await provider.generate(req);
       return { ...result, servedBy: name };
     } catch (err) {
+      if (isRateLimitError(err)) noteRateLimited(name, err);
       errors.push(`${name}: ${(err as Error).message}`);
     }
   }
@@ -1390,9 +1518,12 @@ export async function generateSceneVisuals(
 
   const isMock = opts.provider === "mock";
   const route = mediaRouting("scene_image");
-  const chain = createImageChain(providerChain(route, opts.provider));
+  // `openai` is a chain-of-one: it has no entry in routing.scene_image's
+  // fallback tables, so providerChain must not narrow the preference away.
+  const preferred = opts.provider as typeof route.default;
+  const chain = createImageChain(providerChain(route, preferred));
   const referenceChain = createImageChain(
-    providerChain(route, opts.provider, true),
+    providerChain(route, preferred, true),
   );
   const reqSize = requestedImageSize(opts.provider, article.frontmatter.format);
   const reqWidth = reqSize.width;
@@ -1988,23 +2119,25 @@ function updateStoryboardForImages(
       );
     const imageExists = existsSync(imagePath);
     const previousComponent = scene.visual.component;
-    // CS-09: a still-first channel expresses its motion in
-    // visual.props.kenBurnsScale. Keep that motion when binding the image.
-    const prevKenBurns =
-      typeof scene.visual.props?.kenBurnsScale === "number"
-        ? (scene.visual.props.kenBurnsScale as number)
-        : undefined;
-    const prevFit =
-      scene.visual.props?.fit === "cover" ||
-      scene.visual.props?.fit === "contain"
-        ? scene.visual.props.fit
-        : undefined;
+    const previous = scene.visual.props ?? {};
+    const props =
+      previousComponent === "ImageBackground"
+        ? { ...previous }
+        : {
+            ...(previous["fit"] === "cover" || previous["fit"] === "contain"
+              ? { fit: previous["fit"] }
+              : {}),
+            ...(typeof previous["kenBurnsScale"] === "number"
+              ? { kenBurnsScale: previous["kenBurnsScale"] }
+              : {}),
+            ...(isFootageSrc(previous["src"]) ? { src: previous["src"] } : {}),
+          };
+    if (!isFootageSrc(props["src"])) {
+      if (imageExists) props["src"] = imagePath;
+      else delete props["src"];
+    }
     scene.visual.component = "ImageBackground";
-    scene.visual.props = {
-      ...(imageExists ? { src: imagePath } : {}),
-      ...(prevFit !== undefined ? { fit: prevFit } : {}),
-      ...(prevKenBurns !== undefined ? { kenBurnsScale: prevKenBurns } : {}),
-    };
+    scene.visual.props = props;
     if (previousComponent === "AnimatedIllustration") switched++;
     changed = true;
   }
@@ -2802,22 +2935,6 @@ function isTrackPath(track: string): boolean {
   return /[\\/]/.test(track) || /\.(wav|mp3|m4a|ogg|flac)$/i.test(track);
 }
 
-/** `<anywhere>/projects/<slug>` → `<anywhere>`; null otherwise. Shared
- * branding resources (brand.yaml, assets/brand/) live at the workspace
- * root and every project references them. */
-export function workspaceRootFor(projectRoot: string): string | null {
-  // Walk up to the dir that CONTAINS `projects/`. Depth-tolerant on
-  // purpose: derived workdirs (projects/<id>/l10n/<lang>/ — see
-  // `video translate`) must resolve to the same workspace root as their
-  // canonical project, or shared inputs (learn lessons, brand.yaml, BGM
-  // library) silently vanish and cache keys shift.
-  let dir = path.dirname(projectRoot);
-  for (let hops = 0; hops < 8 && dir !== path.dirname(dir); hops++) {
-    if (path.basename(dir) === "projects") return path.dirname(dir);
-    dir = path.dirname(dir);
-  }
-  return null;
-}
 
 /**
  * Resolve ONE `bgm_tracks` window to a real audio file.
@@ -2892,7 +3009,9 @@ export { MockAudioAssetProvider };
 
 /** The chat call the voice-cast stage makes, bound to make's own
  *  expansion provider. */
-function voiceCastChat(provider: Provider, fallback?: Provider): VoiceCastChat {
+export function createVoiceCastChat(): VoiceCastChat {
+  const provider = new MiniMaxProvider();
+  const fallback = new OpenAIProvider();
   // No hidden reasoning: the answer is a small JSON object, and thinking
   // only adds minutes (the judge measured the same trade-off).
   //
@@ -2911,7 +3030,7 @@ function voiceCastChat(provider: Provider, fallback?: Provider): VoiceCastChat {
       (
         await chatWithFallback(
           provider,
-          fallback ?? null,
+          fallback,
           {
             messages,
             // No explicit temperature: the advisor only attributes quoted

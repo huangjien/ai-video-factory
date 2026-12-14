@@ -354,10 +354,19 @@ function toVisualsCheckpointYaml(cp: VisualsCheckpoint): string {
   ].join("\n");
 }
 
-/** G4 gate evaluation: compare the approved checkpoint against the current
- * image set. Only scenes WITH an image on disk participate (missing images
- * are the generator's business, not the approval gate's). */
-export function visualsGateState(projectRoot: string): {
+/** G4 gate evaluation: compare the approved checkpoint against the image
+ *  set the run WILL have. Only scenes WITH an image on disk participate
+ *  (missing images are the generator's business, not the approval gate's).
+ *
+ *  `pending` lists the scenes whose picture the run will REPLACE — the
+ *  approved picture is about to be swapped for a new one, so the approval
+ *  no longer describes what the film will show. Judging the gate on the
+ *  CURRENT files alone let the run replace an approved picture behind
+ *  the gate's back (PR 05). */
+export function visualsGateState(
+  projectRoot: string,
+  opts?: { pending?: readonly number[] },
+): {
   state: "ok" | "missing-checkpoint" | "stale";
   staleScenes: number[];
 } {
@@ -366,15 +375,26 @@ export function visualsGateState(projectRoot: string): {
     return { state: "missing-checkpoint", staleScenes: [] };
   }
   const imageDir = path.join(projectRoot, "assets", "images");
+  const onDisk = imageSceneNumbers(projectRoot);
   const stale: number[] = [];
-  for (const n of imageSceneNumbers(projectRoot)) {
+  for (const n of onDisk) {
     const hash = fileSha256(path.join(imageDir, `scene_${n}.jpg`));
     const approved = checkpoint.scenes[`scene_${n}`];
     if (!approved || approved.hash !== hash || approved.status === "rejected") {
       stale.push(n);
     }
   }
-  return { state: stale.length === 0 ? "ok" : "stale", staleScenes: stale };
+  for (const n of opts?.pending ?? []) {
+    // A scene whose picture is about to be replaced is stale even when
+    // the file on disk still matches the receipt.
+    if (!stale.includes(n) && onDisk.includes(n)) {
+      stale.push(n);
+    }
+  }
+  return {
+    state: stale.length === 0 ? "ok" : "stale",
+    staleScenes: stale.sort((a, b) => a - b),
+  };
 }
 
 /** Per-scene image cache verdict — the ONE judgment both the dry-run

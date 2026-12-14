@@ -21,6 +21,7 @@ export {
 } from "./prompt.js";
 export {
   YouTubeUploadError,
+  YOUTUBE_ANALYTICS_SCOPE,
   YOUTUBE_MANAGE_SCOPE,
   YOUTUBE_UPLOAD_SCOPE,
   buildAuthUrl,

@@ -2,7 +2,10 @@ import type { Command } from "commander";
 import path from "node:path";
 import { existsSync } from "node:fs";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
-import { enforceProductionGates } from "./production-gates.js";
+import {
+  enforceProductionGates,
+  productionProjectContext,
+} from "./production-gates.js";
 import {
   approveCheckpoint,
   lastSuccessfulStage,
@@ -119,9 +122,8 @@ export async function runResume(
     // article project clears the same gates as `make` before any paid
     // pipeline work. Exit 2 = pending human action, nothing spent.
     const gate = enforceProductionGates({
-      projectSlug: path.basename(root),
+      ...productionProjectContext(root, cwd),
       ...(projectName !== undefined ? { projectArg: projectName } : {}),
-      cwd,
       command: "resume",
     });
     if (gate !== null) return gate;

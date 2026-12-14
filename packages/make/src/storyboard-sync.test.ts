@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, mkdir, rm, writeFile, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArticleWithRecovery } from "@video/draft";
-import { deriveStoryboardSync, syncStoryboardFromArticle } from "./index.js";
+import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
+import {
+  deriveStoryboardSync,
+  syncStoryboardDurations,
+  syncStoryboardFromArticle,
+} from "./index.js";
 
 /**
  * Content-aware storyboard sync (2026-10-24): ids matching is not enough —
@@ -54,6 +60,98 @@ async function mkProject(): Promise<{
   await syncStoryboardFromArticle(dir, parsed.article);
   return { dir, article: parsed.article };
 }
+
+describe("rendered storyboard timing overrides", () => {
+  it("keeps measured duration out of overrides and preserves a later hand edit", async () => {
+    const { dir, article } = await mkProject();
+    try {
+      const storyboard = path.join(dir, "storyboard", "storyboard.yaml");
+      const overrides = path.join(dir, "storyboard", "overrides.yaml");
+      const audio = path.join(dir, "assets", "audio");
+      await mkdir(audio, { recursive: true });
+      execFileSync("ffmpeg", [
+        "-v",
+        "error",
+        "-f",
+        "lavfi",
+        "-i",
+        "anullsrc=r=44100:cl=mono",
+        "-t",
+        "8",
+        path.join(audio, "scene_1.wav"),
+      ]);
+      await syncStoryboardDurations(dir);
+      const updated = parseArticleWithRecovery(
+        ARTICLE.replace("第一句。", "新的第一句。"),
+      ).article;
+      await syncStoryboardFromArticle(dir, updated);
+      await syncStoryboardDurations(dir);
+      expect(existsSync(overrides)).toBe(false);
+
+      const authored = parseYaml(await readFile(storyboard, "utf8"));
+      authored.scenes[0].duration = 12;
+      authored.scenes[0].editorNote = "保留这段留白";
+      const animation = {
+        id: "late",
+        target: "scene",
+        type: "fade",
+        start: 9,
+        duration: 1,
+        easing: "linear",
+      };
+      authored.scenes[0].animations = [animation];
+      await writeFile(storyboard, stringifyYaml(authored), "utf8");
+      await syncStoryboardFromArticle(dir, article);
+      await syncStoryboardDurations(dir);
+      await syncStoryboardDurations(dir);
+      expect(
+        parseYaml(await readFile(storyboard, "utf8")).scenes[0],
+      ).toMatchObject({
+        duration: 12,
+        editorNote: "保留这段留白",
+        animations: [animation],
+        captions: { speech_sec: 8 },
+      });
+      // The overrides are keyed by the ARTICLE's scene id (PR 08) — the
+      // id that travels with the scene's content; the document says
+      // which storyboard scene each entry belongs to.
+      expect(
+        parseYaml(await readFile(overrides, "utf8")).scenes["scene_1"],
+      ).toMatchObject({
+        duration: 12,
+        editorNote: "保留这段留白",
+        animations: [animation],
+      });
+
+      execFileSync("ffmpeg", [
+        "-y",
+        "-v",
+        "error",
+        "-f",
+        "lavfi",
+        "-i",
+        "anullsrc=r=44100:cl=mono",
+        "-t",
+        "14",
+        path.join(audio, "scene_1.wav"),
+      ]);
+      await syncStoryboardDurations(dir);
+      expect(
+        parseYaml(await readFile(storyboard, "utf8")).scenes[0],
+      ).toMatchObject({
+        duration: 14,
+        animations: [animation],
+        captions: { speech_sec: 14 },
+      });
+      expect(
+        parseYaml(await readFile(overrides, "utf8")).scenes["scene_1"]
+          .duration,
+      ).toBe(12);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});
 
 describe("content-aware storyboard sync", () => {
   it("unchanged article: sync is a no-op (hand edits preserved)", async () => {
@@ -183,7 +281,7 @@ describe("deriveStoryboardSync — overrides extraction and application", () => 
         path.join(dir, "storyboard", "overrides.yaml"),
         "utf8",
       );
-      expect(overridesText).toContain("storyboard-overrides/1");
+      expect(overridesText).toContain("storyboard-overrides/2");
       const backup = await readFile(
         path.join(dir, "storyboard", "storyboard.yaml.bak"),
         "utf8",
@@ -296,6 +394,68 @@ describe("deriveStoryboardSync — overrides extraction and application", () => 
       // outcomes keep the plan, which is the compat contract.
       expect(notes.length).toBeGreaterThanOrEqual(0);
       void overridesExists;
+    } finally {
+      await rm(dir, { recursive: true, force: true }).catch(() => {});
+    }
+  });
+});
+
+// PR 08 (production acceptance): the overrides document was keyed by
+// the storyboard's positional id, so an override followed the POSITION.
+// After the author swapped the first two scenes, the first scene's
+// hand-edited duration and animation landed on the other scene.
+describe("an override follows its scene, not its position", () => {
+  it("keeps the duration and the animation with the scene they were written for", async () => {
+    const { dir, article } = await mkProject();
+    try {
+      const sbPath = path.join(dir, "storyboard", "storyboard.yaml");
+      // Hand-edit the FIRST scene: a longer duration and an animation.
+      const edited = (await readFile(sbPath, "utf8")).replace(
+        /(- id: scene-01\n    duration: )5/,
+        "$112",
+      );
+      await writeFile(sbPath, edited, "utf8");
+      await syncStoryboardFromArticle(dir, article);
+      const overrides = parseYaml(
+        await readFile(path.join(dir, "storyboard", "overrides.yaml"), "utf8"),
+      );
+      // Keyed by the ARTICLE's scene id — the id that travels with the
+      // scene's content.
+      expect(overrides.scenes["scene_1"].duration).toBe(12);
+
+      // The author swaps the two scenes in the article — the whole
+      // blocks, so each scene keeps its id and travels with its content.
+      const block1 = `  - id: scene_1
+    duration: 5
+    caption: 一
+    visual: 一只茶壶放在木桌上
+    narration: 第一句。`;
+      const block2 = `  - id: scene_2
+    duration: 5
+    caption: 二
+    visual: 一杯茶冒着热气
+    narration: 第二句。`;
+      const swapped = ARTICLE.replace(
+        `${block1}\n${block2}`,
+        `${block2}\n${block1}`,
+      );
+      const swappedArticle = parseArticleWithRecovery(swapped).article;
+      await syncStoryboardFromArticle(dir, swappedArticle);
+
+      // The scene that still says 第一句。 keeps the hand edit — the
+      // override travelled with the content.
+      const after = parseYaml(await readFile(sbPath, "utf8"));
+      const first = after.scenes.find(
+        (scene: { narration: { text?: string } }) =>
+          (scene.narration?.text ?? "").includes("第一句。"),
+      );
+      expect(first.duration).toBe(12);
+      // The other scene keeps the article's own duration.
+      const second = after.scenes.find(
+        (scene: { narration: { text?: string } }) =>
+          (scene.narration?.text ?? "").includes("第二句。"),
+      );
+      expect(second.duration).not.toBe(12);
     } finally {
       await rm(dir, { recursive: true, force: true }).catch(() => {});
     }

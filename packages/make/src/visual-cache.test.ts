@@ -4,7 +4,12 @@ import { mkdtemp, mkdir, rm, writeFile, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { generateSceneVisuals } from "./index.js";
-import { imageCacheKey } from "./visual-cache.js";
+import {
+  fileSha256,
+  imageCacheKey,
+  visualsGateState,
+  writeVisualsCheckpoint,
+} from "./visual-cache.js";
 import { parseArticleWithRecovery } from "@video/draft";
 import { GLMProvider, MiniMaxProvider } from "@video/llm";
 import { MiniMaxImageProvider } from "@video/media-generators";
@@ -490,5 +495,31 @@ describe("judgeImageSceneCache — verdict mapping and table equivalence", () =>
   it("a missing jpg reports generate", async () => {
     await rm(path.join(imageDirOf(), "scene_1.jpg"), { force: true });
     expect(judgeScene1().verdict).toBe("generate");
+  });
+});
+
+// PR 05 (production acceptance): the gate was judged on the files on
+// disk. A picture the run was ABOUT to replace still matched the
+// approved receipt, so the run replaced an approved picture behind the
+// gate's back and only the NEXT dry-run reported the receipt stale.
+describe("the visuals gate judges the picture set the run WILL have", () => {
+  it("a picture the run will replace makes the approval stale", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "gate-pending-"));
+    try {
+      const imageDir = path.join(dir, "assets", "images");
+      await mkdir(imageDir, { recursive: true });
+      await writeFile(path.join(imageDir, "scene_1.jpg"), "art-v1");
+      // The receipt covers the picture that is on disk.
+      writeVisualsCheckpoint(dir);
+      // The files on disk still match the receipt.
+      expect(visualsGateState(dir).state).toBe("ok");
+      // The run will replace scene 1's picture → the approval no longer
+      // describes what the film will show.
+      const gate = visualsGateState(dir, { pending: [1] });
+      expect(gate.state).toBe("stale");
+      expect(gate.staleScenes).toEqual([1]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });

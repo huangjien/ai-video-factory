@@ -7,6 +7,7 @@ import type { Lesson } from "@video/learn";
 import type { BacklogEntry, BacklogStore } from "./backlog-store.js";
 import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
 import { isShortTitle, laneOf, langOf } from "./channel-analytics-analysis.js";
+import { publishRefOf } from "./publish-ref.js";
 
 /**
  * `data/factory.db` — the SQLite home for the backlog store and the
@@ -39,7 +40,7 @@ export const BACKLOG_DB_DIR = "data";
 export const BACKLOG_DB_FILE = "factory.db";
 
 /** Bump when the DDL changes; `migrateBacklogDb` walks the steps up. */
-export const BACKLOG_DB_SCHEMA_VERSION = 2;
+export const BACKLOG_DB_SCHEMA_VERSION = 3;
 
 /** The store schema the exported YAML keeps — the export must stay
  *  readable by every tool that reads `backlog.yaml` today. */
@@ -161,6 +162,11 @@ export function migrateBacklogDb(db: DatabaseSync): void {
       idea_id TEXT NOT NULL,
       lane TEXT NOT NULL,
       url TEXT NOT NULL,
+      -- The platform's own video id: the key that joins an idea to a
+      -- row in videos. NULL when the link carries no id (a wechat
+      -- short link); the gap is countable, never silent.
+      platform TEXT,
+      video_id TEXT,
       PRIMARY KEY (idea_id, lane)
     );
 
@@ -255,6 +261,25 @@ export function migrateBacklogDb(db: DatabaseSync): void {
     db.exec("ALTER TABLE ideas ADD COLUMN ordinal INTEGER");
   }
 
+  // v2 → v3: `links` learns the platform's own video id, so an idea
+  // joins to its published video. A database created before these
+  // columns gets them here, once, and the existing rows are backfilled
+  // from the URLs they already carry.
+  const linkColumns = db
+    .prepare("PRAGMA table_info(links)")
+    .all()
+    .map((row) => String(row["name"]));
+  const addedPlatform = !linkColumns.includes("platform");
+  if (addedPlatform) {
+    db.exec("ALTER TABLE links ADD COLUMN platform TEXT");
+  }
+  if (!linkColumns.includes("video_id")) {
+    db.exec("ALTER TABLE links ADD COLUMN video_id TEXT");
+  }
+  // The rows an older database holds were written before the columns
+  // existed, so they carry no id yet. Fill them once, here.
+  if (addedPlatform) backfillLinkIds(db);
+
   const row = db.prepare("SELECT version FROM schema_version").get();
   if (row === undefined) {
     db.prepare("INSERT INTO schema_version (version) VALUES (?)").run(
@@ -263,6 +288,30 @@ export function migrateBacklogDb(db: DatabaseSync): void {
   } else if (Number(row["version"]) < BACKLOG_DB_SCHEMA_VERSION) {
     db.prepare("UPDATE schema_version SET version = ?").run(
       BACKLOG_DB_SCHEMA_VERSION,
+    );
+  }
+}
+
+/**
+ * Give every link the platform's own video id, derived from its URL.
+ *
+ * A pure function of the URL, so re-running it changes nothing: the
+ * same link always resolves to the same id. Rows whose URL carries no
+ * id (a wechat short link) keep NULL — the gap stays countable.
+ */
+function backfillLinkIds(db: DatabaseSync): void {
+  const rows = db.prepare("SELECT idea_id, lane, url FROM links").all();
+  const update = db.prepare(
+    "UPDATE links SET platform = ?, video_id = ? WHERE idea_id = ? AND lane = ?",
+  );
+  for (const row of rows) {
+    const url = typeof row["url"] === "string" ? row["url"] : "";
+    const ref = publishRefOf(url);
+    update.run(
+      ref?.platform ?? null,
+      ref?.videoId ?? null,
+      String(row["idea_id"]),
+      String(row["lane"]),
     );
   }
 }
@@ -340,7 +389,7 @@ export function upsertIdeas(
   `);
   const clearLinks = db.prepare("DELETE FROM links WHERE idea_id = ?");
   const writeLink = db.prepare(
-    "INSERT INTO links (idea_id, lane, url) VALUES (?, ?, ?)",
+    "INSERT INTO links (idea_id, lane, url, platform, video_id) VALUES (?, ?, ?, ?, ?)",
   );
 
   let written = 0;

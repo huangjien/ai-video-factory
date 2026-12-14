@@ -1,14 +1,8 @@
-/** The voice-cast STAGE: one place that decides, rewrites if needed, and
- *  re-voices a film's scenes. `voice-cast.ts` holds the pure rule; this
- *  module is the I/O around it — the model call, article.md, the scene
- *  WAVs and their TTS sidecars.
- *
- *  Like the rest of the decision layer it never fails a render: no model,
- *  no advice, or a rewrite that does not validate all leave the film
- *  single-voiced, exactly as it would have been without this stage. */
+/** Assign voices to authored dialogue and synthesize the resulting segments. */
 
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -21,10 +15,10 @@ import {
 
 import {
   analyzeVoiceCast,
-  applyVoiceCastRewrite,
   decideVoiceCast,
   rewriteReportedSpeech,
   segmentsFor,
+  type CastVoice,
   type DeclaredVoice,
   type NarratorVoice,
   type VoiceCastChat,
@@ -52,10 +46,205 @@ export type SynthesizeSegment = (
 export interface VoiceCastStageResult {
   decision: VoiceCastDecision;
   lines: string[];
-  /** True when article.md was rewritten (reported speech → quotes). */
-  rewritten: boolean;
-  /** The article as it now reads — `opts.article` when nothing changed. */
-  article: ParsedArticle;
+}
+
+/** The casting record on disk (`voice-cast.json`): the decision, the
+ *  digest of the inputs it was made from, and the dub state. */
+interface VoiceCastRecord {
+  schema: "voice-cast/2";
+  decidedAt: string;
+  language: string;
+  mode: "single" | "multi";
+  reason: string;
+  narrator: NarratorVoice;
+  cast: VoiceCastDecision["cast"];
+  dialogue: VoiceCastDecision["dialogue"];
+  /** The digest of the inputs the decision was made from — the warm
+   *  cache's key. A changed narration, cast or narrator invalidates it. */
+  digest: string;
+  /** Per scene: the dub that was applied to its WAV. */
+  dubbed?: Record<string, { segments: number; voices: number }>;
+}
+
+/** One cast voice, read from the record file. Null when the shape is not
+ *  what a voice is — an unreadable record must not reach the mixer. */
+function readCastVoice(value: unknown): CastVoice | null {
+  if (value === null || typeof value !== "object") return null;
+  if (!("voice" in value)) return null;
+  const voice = value.voice;
+  if (typeof voice !== "string" || voice === "") return null;
+  const rate = "rate" in value ? value.rate : undefined;
+  const provider = "provider" in value ? value.provider : undefined;
+  return {
+    voice,
+    rate: typeof rate === "string" ? rate : "",
+    ...(typeof provider === "string" ? { provider } : {}),
+  };
+}
+
+/**
+ * The dub state of a scene's WAV, when it already carries this dub.
+ *
+ * Null when the WAV is missing or its sidecar does not record a dub of
+ * the same shape — then the scene must be dubbed again.
+ */
+async function alreadyDubbed(
+  target: string,
+  segmentCount: number,
+): Promise<{ segments: number; voices: number } | null> {
+  try {
+    await stat(target);
+  } catch {
+    return null;
+  }
+  const sidecar = await readFile(`${target}.json`, "utf8")
+    .then((text) => JSON.parse(text) as unknown)
+    .catch(() => null);
+  if (sidecar === null || typeof sidecar !== "object") return null;
+  if (!("voiceCast" in sidecar)) return null;
+  const state = sidecar.voiceCast;
+  if (state === null || typeof state !== "object") return null;
+  if (!("multi" in state) || state.multi !== true) return null;
+  if (!("segments" in state) || state.segments !== segmentCount) return null;
+  const voices = "voices" in state ? state.voices : 0;
+  return {
+    segments: segmentCount,
+    voices: typeof voices === "number" ? voices : 0,
+  };
+}
+
+/** The narrator's own voice, read from the record file. */
+function readNarrator(raw: object): NarratorVoice {
+  if (!("narrator" in raw)) return { provider: "", voice: "" };
+  const narrator = raw.narrator;
+  if (narrator === null || typeof narrator !== "object") {
+    return { provider: "", voice: "" };
+  }
+  const voice = "voice" in narrator ? narrator.voice : "";
+  const provider = "provider" in narrator ? narrator.provider : "";
+  return {
+    voice: typeof voice === "string" ? voice : "",
+    provider: typeof provider === "string" ? provider : "",
+  };
+}
+
+/**
+ * The digest of the decision's inputs: the narration text, the language,
+ * the declared cast and the narrator's voice.
+ *
+ * Two runs with the same digest have the same casting question, so the
+ * second run reuses the first run's answer instead of paying the adviser
+ * again (PR 07: an unchanged rebuild still asked the adviser once).
+ */
+export function voiceCastDigest(opts: {
+  scenes: readonly { id: string; narration: string }[];
+  language: string;
+  declared: readonly DeclaredVoice[];
+  narrator: NarratorVoice;
+}): string {
+  return createHash("sha256")
+    .update(
+      JSON.stringify({
+        language: opts.language,
+        scenes: opts.scenes.map((s) => [s.id, s.narration]),
+        declared: opts.declared.map((d) => [
+          d.id,
+          d.voice?.voice ?? "",
+          d.voice?.provider ?? "",
+        ]),
+        narrator: opts.narrator,
+      }),
+    )
+    .digest("hex")
+    .slice(0, 32);
+}
+
+/** The stored decision, when it was made from the same inputs. Null when
+ *  there is no record, or when the record is from other inputs. */
+export async function readVoiceCastRecord(
+  projectRoot: string,
+  digest: string,
+): Promise<VoiceCastRecord | null> {
+  try {
+    const raw = JSON.parse(
+      await readFile(path.join(projectRoot, "voice-cast.json"), "utf8"),
+    ) as unknown;
+    if (raw === null || typeof raw !== "object") return null;
+    if (!("digest" in raw) || raw.digest !== digest) return null;
+    const mode = "mode" in raw ? raw.mode : undefined;
+    if (mode !== "single" && mode !== "multi") return null;
+    const cast: VoiceCastDecision["cast"] = {};
+    if ("cast" in raw && raw.cast !== null && typeof raw.cast === "object") {
+      for (const [role, value] of Object.entries(raw.cast)) {
+        const voice = readCastVoice(value);
+        if (voice !== null) cast[role] = voice;
+      }
+    }
+    const dialogue: VoiceCastDecision["dialogue"] = {};
+    if (
+      "dialogue" in raw &&
+      raw.dialogue !== null &&
+      typeof raw.dialogue === "object"
+    ) {
+      for (const [scene, quotes] of Object.entries(raw.dialogue)) {
+        if (quotes === null || typeof quotes !== "object") continue;
+        const perQuote: Record<number, string> = {};
+        for (const [index, role] of Object.entries(quotes)) {
+          const n = Number(index);
+          if (Number.isInteger(n) && typeof role === "string")
+            perQuote[n] = role;
+        }
+        dialogue[scene] = perQuote;
+      }
+    }
+    return {
+      schema: "voice-cast/2",
+      decidedAt:
+        "decidedAt" in raw && typeof raw.decidedAt === "string"
+          ? raw.decidedAt
+          : "",
+      language:
+        "language" in raw && typeof raw.language === "string"
+          ? raw.language
+          : "",
+      mode,
+      reason:
+        "reason" in raw && typeof raw.reason === "string" ? raw.reason : "",
+      narrator: readNarrator(raw),
+      cast,
+      dialogue,
+      digest,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Write the casting record — the decision, its digest, and the dub
+ *  state of the scenes that were dubbed. */
+export async function writeVoiceCastRecord(
+  projectRoot: string,
+  record: Omit<VoiceCastRecord, "schema" | "decidedAt"> & {
+    decidedAt?: string;
+  },
+): Promise<void> {
+  const payload: VoiceCastRecord = {
+    schema: "voice-cast/2",
+    decidedAt: record.decidedAt ?? new Date().toISOString(),
+    language: record.language,
+    mode: record.mode,
+    reason: record.reason,
+    narrator: record.narrator,
+    cast: record.cast,
+    dialogue: record.dialogue,
+    digest: record.digest,
+    ...(record.dubbed === undefined ? {} : { dubbed: record.dubbed }),
+  };
+  await writeFile(
+    path.join(projectRoot, "voice-cast.json"),
+    `${JSON.stringify(payload, null, 2)}\n`,
+    "utf8",
+  );
 }
 
 function singleDecision(
@@ -225,6 +414,33 @@ async function revoiceScene(opts: {
   };
 }
 
+/** Suggest narration edits. Only the explicit editorial command calls this. */
+export async function proposeVoiceCastRewrites(
+  projectRoot: string,
+  article: ParsedArticle,
+  chat: VoiceCastChat,
+): Promise<Record<string, string>> {
+  const language = article.frontmatter.language;
+  const scenes = article.scenes.map(({ id, narration }) => ({ id, narration }));
+  const analysis = await analyzeVoiceCast({
+    scenes,
+    language,
+    chat,
+    declared: declaredVoices({ article, projectRoot, language }),
+  });
+  if (analysis === null)
+    throw new Error("Voice cast adviser returned no usable analysis");
+  const rewrites = await rewriteReportedSpeech({
+    scenes,
+    language,
+    chat,
+    reported: analysis.reported,
+  });
+  return Object.fromEntries(
+    Object.entries(rewrites).map(([id, rewrite]) => [id, rewrite.narration]),
+  );
+}
+
 export async function runVoiceCast(opts: {
   projectRoot: string;
   article: ParsedArticle;
@@ -233,18 +449,20 @@ export async function runVoiceCast(opts: {
   narrator: NarratorVoice;
   /** Null when the run has no chat provider (`--fake`): the stage is skipped. */
   chat: VoiceCastChat | null;
-  /** Null to decide (and rewrite) without touching audio. */
+  /** Null to decide without touching audio. */
   synthesize: SynthesizeSegment | null;
   dryRun?: boolean | undefined;
 }): Promise<VoiceCastStageResult> {
-  const scenesOf = (a: ParsedArticle): VoiceCastScene[] =>
-    a.scenes.map(({ id, narration }) => ({ id, narration }));
+  const scenes: VoiceCastScene[] = opts.article.scenes.map(
+    ({ id, narration }) => ({
+      id,
+      narration,
+    }),
+  );
   const keep = (
     decision: VoiceCastDecision,
     lines: string[],
-    article: ParsedArticle = opts.article,
-    rewritten = false,
-  ): VoiceCastStageResult => ({ decision, lines, article, rewritten });
+  ): VoiceCastStageResult => ({ decision, lines });
 
   if (opts.mode === "off") {
     return keep(singleDecision(opts.narrator, "switched off"), [
@@ -257,7 +475,6 @@ export async function runVoiceCast(opts: {
     ]);
   }
 
-  let article = opts.article;
   const lines: string[] = [];
   // The `cast:` frontmatter binds roles to 角色圣经 entries whose profiles
   // carry the casting decided together with the face. Empty without
@@ -272,8 +489,33 @@ export async function runVoiceCast(opts: {
       `voice-cast: bible cast — ${declared.map((d) => d.id).join(", ")}`,
     );
   }
+  const digest = voiceCastDigest({
+    scenes,
+    language: opts.language,
+    declared,
+    narrator: opts.narrator,
+  });
+  // PR 07: the adviser answers ONE question — who speaks which quoted
+  // line. An unchanged rebuild asks the same question again and paid for
+  // the same answer. The record on disk carries the answer and the
+  // digest of the inputs it was made from: same digest, no call.
+  const stored = await readVoiceCastRecord(opts.projectRoot, digest);
+  if (stored !== null) {
+    const decision: VoiceCastDecision = {
+      mode: stored.mode,
+      reason: stored.reason,
+      narrator: stored.narrator,
+      cast: stored.cast,
+      dialogue: stored.dialogue,
+      roles: [],
+    };
+    return keep(decision, [
+      `voice-cast: ${stored.mode} — cached decision (adviser not called)`,
+      ...lines,
+    ]);
+  }
   const analysis = await analyzeVoiceCast({
-    scenes: scenesOf(article),
+    scenes,
     language: opts.language,
     chat: opts.chat,
     declared,
@@ -283,95 +525,63 @@ export async function runVoiceCast(opts: {
       "voice-cast: single — the model gave no usable advice",
     ]);
   }
-  let decision = decideVoiceCast({
-    scenes: scenesOf(article),
+  const decision = decideVoiceCast({
+    scenes,
     analysis,
     language: opts.language,
     narrator: opts.narrator,
     declared,
   });
-  let rewritten = false;
-
-  // Reported speech is the only thing a quote-less script lacks. Rewrite
-  // it, then decide again on the article as it now reads.
-  if (
-    decision.mode === "single" &&
-    analysis.reported.length > 0 &&
-    opts.dryRun !== true
-  ) {
-    const rewrites = await rewriteReportedSpeech({
-      scenes: scenesOf(article),
-      reported: analysis.reported,
-      language: opts.language,
-      chat: opts.chat,
-    });
-    const ids = Object.keys(rewrites);
-    if (ids.length > 0) {
-      article = {
-        ...article,
-        scenes: await applyVoiceCastRewrite(opts.projectRoot, rewrites),
-      };
-      decision = decideVoiceCast({
-        scenes: scenesOf(article),
-        analysis: {
-          ...analysis,
-          quotes: [
-            ...analysis.quotes,
-            ...ids.map((scene) => ({
-              scene,
-              index: rewrites[scene]!.index,
-              role: rewrites[scene]!.role,
-            })),
-          ],
-        },
-        language: opts.language,
-        narrator: opts.narrator,
-        declared,
-      });
-      rewritten = true;
-      lines.push(
-        `article.md: ${ids.length} reported line(s) turned into quotes (original kept as article.md.bak)`,
-      );
-    }
-  }
-
   if (decision.mode === "single") {
-    return keep(
-      decision,
-      [`voice-cast: single — ${decision.reason}`, ...lines],
-      article,
-      rewritten,
-    );
+    if (!opts.dryRun) {
+      await writeVoiceCastRecord(opts.projectRoot, {
+        language: opts.language,
+        mode: decision.mode,
+        reason: decision.reason,
+        narrator: decision.narrator,
+        cast: decision.cast,
+        dialogue: decision.dialogue,
+        digest,
+      });
+    }
+    return keep(decision, [
+      `voice-cast: single — ${decision.reason}`,
+      ...lines,
+    ]);
   }
   if (opts.dryRun === true) {
-    return keep(
-      decision,
-      [`voice-cast (dry-run): multi — ${decision.reason}`, ...lines],
-      article,
-      rewritten,
-    );
+    return keep(decision, [
+      `voice-cast (dry-run): multi — ${decision.reason}`,
+      ...lines,
+    ]);
   }
 
   if (opts.synthesize === null) {
-    return keep(
-      decision,
-      [`voice-cast: multi — ${decision.reason}`, ...lines],
-      article,
-      rewritten,
-    );
+    // The decision is made; the dub is another stage. Record it so the
+    // next rebuild reads the answer instead of asking again (PR 07).
+    await writeVoiceCastRecord(opts.projectRoot, {
+      language: opts.language,
+      mode: decision.mode,
+      reason: decision.reason,
+      narrator: decision.narrator,
+      cast: decision.cast,
+      dialogue: decision.dialogue,
+      digest,
+    });
+    return keep(decision, [`voice-cast: multi — ${decision.reason}`, ...lines]);
   }
   lines.unshift(`voice-cast: multi — ${decision.reason}`);
   lines.push(
     ...(await applyVoiceCast({
       projectRoot: opts.projectRoot,
-      article,
+      article: opts.article,
       decision,
       language: opts.language,
       narrator: opts.narrator,
       synthesize: opts.synthesize,
     })),
   );
-  return keep(decision, lines, article, rewritten);
+  return keep(decision, lines);
 }
 
 /** The dub half, on its own: rebuild the WAVs of every scene that carries
@@ -391,13 +601,25 @@ export async function applyVoiceCast(opts: {
   }
   const audioDir = path.join(opts.projectRoot, "assets", "audio");
   await mkdir(audioDir, { recursive: true });
+  const dubbed: Record<string, { segments: number; voices: number }> = {};
   const workDir = await mkdtemp(path.join(tmpdir(), "voice-cast-"));
   try {
     for (const { id, narration } of opts.article.scenes) {
       if (opts.decision.dialogue[id] === undefined) continue;
+      const roles = opts.decision.dialogue[id] ?? {};
+      const target = path.join(audioDir, `${id}.wav`);
+      const segmentCount = segmentsFor(narration, roles).length;
+      // PR 07: a scene whose WAV already carries this dub is left alone.
+      // Re-dubbing it re-synthesizes the same segments — spend the
+      // provider calls zero times on an unchanged rebuild.
+      const already = await alreadyDubbed(target, segmentCount);
+      if (already !== null) {
+        dubbed[id] = already;
+        lines.push(`  ${id}: already dubbed — skipped`);
+        continue;
+      }
       const sceneDir = path.join(workDir, id);
       await mkdir(sceneDir);
-      const target = path.join(audioDir, `${id}.wav`);
       const done = await revoiceScene({
         scene: { id, narration },
         decision: opts.decision,
@@ -431,6 +653,7 @@ export async function applyVoiceCast(opts: {
         )}\n`,
         "utf8",
       );
+      dubbed[id] = { segments: done.segments, voices: done.voices };
       lines.push(
         `  ${id}: ${done.segments} segment(s), ${done.voices} voice(s) → ${path.relative(opts.projectRoot, target)}`,
       );
@@ -438,22 +661,29 @@ export async function applyVoiceCast(opts: {
   } finally {
     await rm(workDir, { recursive: true, force: true });
   }
-  await writeFile(
-    path.join(opts.projectRoot, "voice-cast.json"),
-    `${JSON.stringify(
-      {
-        decidedAt: new Date().toISOString(),
-        language: opts.language,
-        mode: opts.decision.mode,
-        reason: opts.decision.reason,
-        narrator: opts.narrator,
-        cast: opts.decision.cast,
-        dialogue: opts.decision.dialogue,
-      },
-      null,
-      2,
-    )}\n`,
-    "utf8",
-  );
+  const scenes = opts.article.scenes.map(({ id, narration }) => ({
+    id,
+    narration,
+  }));
+  const digest = voiceCastDigest({
+    scenes,
+    language: opts.language,
+    declared: declaredVoices({
+      article: opts.article,
+      projectRoot: opts.projectRoot,
+      language: opts.language,
+    }),
+    narrator: opts.narrator,
+  });
+  await writeVoiceCastRecord(opts.projectRoot, {
+    language: opts.language,
+    mode: opts.decision.mode,
+    reason: opts.decision.reason,
+    narrator: opts.narrator,
+    cast: opts.decision.cast,
+    dialogue: opts.decision.dialogue,
+    digest,
+    dubbed,
+  });
   return lines;
 }

@@ -204,8 +204,15 @@ def run(directory, cookie_path, request):
             write_json(receipt, {**result, "collection": request["collection"]})
         print(url)
     except Exception as error:
-        # Upstream exceptions may contain credentials or raw response payloads.
-        raise RuntimeError(f"微信视频号阶段 {client.step} 未完成（{type(error).__name__}）。") from None
+        # Upstream exceptions may contain credentials or raw response payloads,
+        # but callers need the platform error code to tell a content-filter
+        # reject (300002 → trim the copy and retry) from a rate window.
+        code = None
+        match = re.search(r"errCode['\"]?[:\s]+(-?\d+)", str(error))
+        if match:
+            code = match.group(1)
+        suffix = f"，errCode={code}" if code else ""
+        raise RuntimeError(f"微信视频号阶段 {client.step} 未完成（{type(error).__name__}{suffix}）。") from None
 
 
 if __name__ == "__main__":

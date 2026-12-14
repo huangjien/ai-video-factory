@@ -5,13 +5,15 @@ import path from "node:path";
  *  and vertical/ subroots resolve to the same film slug (their basenames
  *  are a language tag or the literal "vertical", not the film). */
 export function slugForProjectRoot(root: string): string {
+  return path.basename(projectRootUnderProjects(root) ?? path.resolve(root));
+}
+
+/** Locate the master directory that owns an edition under projects/. */
+export function projectRootUnderProjects(root: string): string | undefined {
   let cur = path.resolve(root);
-  const fallback = path.basename(cur);
   for (; path.dirname(cur) !== cur; cur = path.dirname(cur)) {
-    if (path.basename(path.dirname(cur)) === "projects")
-      return path.basename(cur);
+    if (path.basename(path.dirname(cur)) === "projects") return cur;
   }
-  return fallback;
 }
 
 /** Canonical slugify for a project directory name — used by `video new`,

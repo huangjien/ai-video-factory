@@ -154,7 +154,7 @@ describe("runVoiceCast", () => {
     expect(record.cast.mike.voice).toBe("zh-CN-YunyangNeural");
   });
 
-  it("rewrites reported speech into a quote when that is what keeps the film single-voiced", async () => {
+  it("leaves reported speech in article.md until an explicit edit", async () => {
     const dir = await project({
       scene_1: "头顶那张说：“老杰克要大闹一场。”",
       scene_2: "老杰克把它揭下来，递给她，说这是一张脏钞。",
@@ -177,26 +177,19 @@ describe("runVoiceCast", () => {
     };
     const spoken: string[] = [];
 
+    const articlePath = path.join(dir, "article.md");
+    const original = await readFile(articlePath, "utf8");
     const result = await runVoiceCast({
       ...base,
       projectRoot: dir,
-      article: parseArticle(
-        await readFile(path.join(dir, "article.md"), "utf8"),
-      ),
+      article: parseArticle(original),
       chat,
       synthesize: fakeSynth(spoken),
     });
 
-    expect(result.decision.mode).toBe("multi");
-    expect(result.rewritten).toBe(true);
-    expect(result.article.scenes.map((s) => s.narration.trim())).toEqual([
-      "头顶那张说：“老杰克要大闹一场。”",
-      "老杰克把它揭下来，递给她：“这是一张脏钞。”",
-    ]);
-    expect(await readFile(path.join(dir, "article.md.bak"), "utf8")).toMatch(
-      /说这是一张脏钞/,
-    );
-    expect(spoken).toContain("old_jack");
+    expect(await readFile(articlePath, "utf8")).toBe(original);
+    expect(result.decision.mode).toBe("single");
+    expect(spoken).toEqual([]);
   });
 
   it("stays single-voiced and touches nothing when the model gives no usable advice", async () => {
@@ -219,5 +212,97 @@ describe("runVoiceCast", () => {
     expect(result.decision.mode).toBe("single");
     expect(spoken).toEqual([]);
     expect(result.lines.join("\n")).toMatch(/voice-cast: single/);
+  });
+});
+
+// PR 07 (production acceptance): an unchanged rebuild asked the adviser
+// again — the same casting question, paid for twice. The record on disk
+// carries the answer and the digest of the inputs it was made from.
+describe("the adviser's answer is cached across rebuilds", () => {
+  it("does not call the adviser when nothing changed", async () => {
+    const dir = await project({
+      scene_1: "头顶那张说：“老杰克要大闹一场。”",
+      scene_2: "迈克说：“收。”",
+    });
+    const article = parseArticle(
+      await readFile(path.join(dir, "article.md"), "utf8"),
+    );
+    let calls = 0;
+    const chat: VoiceCastChat = async () => {
+      calls += 1;
+      return JSON.stringify({
+        roles: [
+          { id: "twenty", name: "二十元券", gender: "male", tone: "steady" },
+          { id: "mike", name: "迈克", gender: "male", tone: "gruff" },
+        ],
+        quotes: [
+          { scene: "scene_1", index: 0, role: "twenty" },
+          { scene: "scene_2", index: 0, role: "mike" },
+        ],
+        reported: [],
+      });
+    };
+    const first = await runVoiceCast({
+      ...base,
+      projectRoot: dir,
+      article,
+      chat,
+      synthesize: null,
+    });
+    expect(first.decision.mode).toBe("multi");
+    expect(calls).toBe(1);
+
+    const second = await runVoiceCast({
+      ...base,
+      projectRoot: dir,
+      article,
+      chat,
+      synthesize: null,
+    });
+    expect(second.decision.mode).toBe("multi");
+    expect(second.lines.join("\n")).toMatch(/cached decision/);
+    expect(calls).toBe(1);
+  });
+
+  it("asks again when the narration changed", async () => {
+    const dir = await project({
+      scene_1: "头顶那张说：“老杰克要大闹一场。”",
+      scene_2: "迈克说：“收。”",
+    });
+    const article = parseArticle(
+      await readFile(path.join(dir, "article.md"), "utf8"),
+    );
+    let calls = 0;
+    const chat: VoiceCastChat = async () => {
+      calls += 1;
+      return JSON.stringify({
+        roles: [
+          { id: "twenty", name: "二十元券", gender: "male", tone: "steady" },
+          { id: "mike", name: "迈克", gender: "male", tone: "gruff" },
+        ],
+        quotes: [
+          { scene: "scene_1", index: 0, role: "twenty" },
+          { scene: "scene_2", index: 0, role: "mike" },
+        ],
+        reported: [],
+      });
+    };
+    await runVoiceCast({ ...base, projectRoot: dir, article, chat, synthesize: null });
+    expect(calls).toBe(1);
+    const changed = {
+      ...article,
+      scenes: article.scenes.map((scene) => ({
+        ...scene,
+        narration: `${scene.narration}（改过了）`,
+      })),
+    };
+    await runVoiceCast({
+      ...base,
+      projectRoot: dir,
+      article: changed,
+      chat,
+      synthesize: null,
+    });
+    expect(calls).toBe(2);
   });
 });

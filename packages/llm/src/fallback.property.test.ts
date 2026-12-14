@@ -1,12 +1,19 @@
 import fc from "fast-check";
 import { expect, it, vi } from "vitest";
 import { chatWithFallback } from "./retry.js";
+import { clearAllCooldowns } from "./cooldown.js";
 import type { ChatRequest } from "./provider.js";
 
 const response = { content: "ok", usage: { input: 1, output: 1 } };
 
 // caf339c, f3833ba: retries are bounded, and a fallback uses its own model.
 it("dispatches transient, quota, and permanent failures with the right retry and fallback budget", async () => {
+  // The cooldown registry persists across processes (state file in tmp)
+  // AND across the property's own cases: the fixed provider name means a
+  // 429 case opens a window that would gate the 400/500 cases after it.
+  // A per-run state file isolates both directions.
+  process.env["LLM_COOLDOWN_FILE"] = `/tmp/llm-cooldown-fallback-${Date.now()}-${Math.random()}.json`;
+  clearAllCooldowns();
   vi.useFakeTimers();
   try {
     await fc.assert(
@@ -17,6 +24,9 @@ it("dispatches transient, quota, and permanent failures with the right retry and
         fc.integer({ min: 64, max: 4096 }),
         fc.integer({ min: 1000, max: 10000 }),
         async (status, sleeps, thinking, maxTokens, timeoutMs) => {
+          // Cases share the "primary"/"backup" names and the registry is
+          // process-wide by design, so each case resets it.
+          clearAllCooldowns();
           const failure = Object.assign(new Error("provider failed"), {
             status,
           });
@@ -65,5 +75,6 @@ it("dispatches transient, quota, and permanent failures with the right retry and
     );
   } finally {
     vi.useRealTimers();
+    clearAllCooldowns();
   }
 });

@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
+import { loadStoryboardOverrides, readSceneTimings } from "@video/media";
 import {
   mixTracks,
   mixTracksWithSpec,
@@ -464,12 +465,32 @@ export async function mixProject(
     return fail((err as Error).message, [`✗ ${(err as Error).message}`]);
   }
   let sfxCues: { atSec: number; path: string }[];
+  let narrationMinimumDurationsSec: (number | undefined)[] | undefined;
   try {
+    const overrides = loadStoryboardOverrides(projectRoot);
+    if (
+      overrides !== null &&
+      Object.values(overrides.scenes).some(
+        (scene) =>
+          typeof scene["duration"] === "number" ||
+          Array.isArray(scene["animations"]),
+      )
+    ) {
+      const timings = await readSceneTimings(projectRoot);
+      const byNumber = new Map(
+        timings.map((scene) => [Number(scene.id.match(/\d+$/)?.[0]), scene]),
+      );
+      narrationMinimumDurationsSec = narrationPaths.map(
+        (file) => byNumber.get(sceneWavNumber(path.basename(file)))?.duration,
+      );
+    }
     // Durations are only needed to place SFX cues — probe (and fail loudly
     // on error) only when the spec actually defines cues.
     const narrationDurationsSec =
       Object.keys(sfxSpec).length > 0
-        ? await probeTotalDuration(narrationPaths)
+        ? (await probeTotalDuration(narrationPaths)).map((measured, index) =>
+            Math.max(measured, narrationMinimumDurationsSec?.[index] ?? 0),
+          )
         : [];
     sfxCues = resolveSfxCues(
       sfxSpec,
@@ -491,6 +512,9 @@ export async function mixProject(
     if (sfxCues.length > 0 || fadeIn > 0 || fadeOut > 0) {
       await mixTracksWithSpec({
         narrationPaths,
+        ...(narrationMinimumDurationsSec === undefined
+          ? {}
+          : { narrationMinimumDurationsSec }),
         bgmPath,
         outPath,
         ...(videoPath !== undefined ? { videoPath } : {}),
@@ -504,6 +528,9 @@ export async function mixProject(
     } else {
       await mixTracks({
         narrationPaths,
+        ...(narrationMinimumDurationsSec === undefined
+          ? {}
+          : { narrationMinimumDurationsSec }),
         bgmPath,
         outPath,
         ...(videoPath !== undefined ? { videoPath } : {}),

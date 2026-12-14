@@ -304,14 +304,14 @@ async function renderScenesIncrementally(
         : hashSceneFragment(JSON.stringify(scene.captions.cues));
     const audioPath = scene.audio ? path.join(root, scene.audio) : null;
     const audioM = audioPath ? await mtimeOrZero(audioPath) : 0;
-    // P1 (2026-10-24): the image's CONTENT is a render input for
-    // ImageBackground scenes — a same-prompt regeneration changes bytes,
-    // not the fragment hash, and the cache used to replay old pixels.
-    const imageSrc =
-      scene.component === "ImageBackground" &&
-      typeof scene.props?.src === "string"
-        ? (scene.props as { src: string }).src
-        : null;
+    // P1 (2026-10-24): the image's CONTENT is a render input — a
+    // same-prompt regeneration changes bytes, not the fragment hash, and
+    // the cache used to replay old pixels. WHICH picture that is depends
+    // on the component: a Title card paints the scene's own picture
+    // (`assets/images/scene_N.jpg`) without naming it in a prop, so
+    // sceneRenderTerms resolves the file (PR 03/PR 06).
+    const rawSrc = scene.props?.src;
+    const imageSrc = typeof rawSrc === "string" ? rawSrc : null;
     // The Pillow text-overlay PNG is composited INTO the frame at render
     // time, so its content is a render input too (2026-10-24: banners
     // re-rendered with a CJK font while cached scene mp4s kept the old
@@ -333,6 +333,7 @@ async function renderScenesIncrementally(
       sceneId: scene.id,
       imageSrc,
       overlaySrc,
+      component: scene.component,
       projectHash,
       captionsHash,
       audioPath,

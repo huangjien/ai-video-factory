@@ -34,6 +34,14 @@ export const YOUTUBE_UPLOAD_SCOPE =
  * uploaded video needed exactly these two calls). */
 export const YOUTUBE_MANAGE_SCOPE = "https://www.googleapis.com/auth/youtube";
 
+/** Read-only YouTube Analytics (audience retention / watch time). The
+ * channel analytics pull needs this — the plain `youtube` scope does NOT
+ * cover the youtubeAnalytics.googleapis.com reports endpoint (2026-12-13:
+ * the analytics pull kept answering “API not enabled”-then-403 because no
+ * minted token ever carried this scope). */
+export const YOUTUBE_ANALYTICS_SCOPE =
+  "https://www.googleapis.com/auth/yt-analytics.readonly";
+
 export type FetchImpl = typeof fetch;
 
 export interface YouTubeCredentials {

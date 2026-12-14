@@ -269,3 +269,55 @@ describe("sceneRenderTerms — data: URI image sources", () => {
     expect(terms.imageHash).toBeUndefined(); // omitted terms stay skipped, never guessed
   });
 });
+
+// PR 03 (production acceptance): a Title card paints the scene's own
+// picture — the file the naming convention writes — without naming it
+// in a prop. The picture was therefore no render input, so a
+// regenerated title art replayed the OLD pixels from the cache.
+describe("sceneRenderTerms — the Title card's own picture is a render input", () => {
+  it("hashes the scene's picture by the naming convention", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "title-picture-"));
+    mkdirSync(path.join(dir, "assets", "images"), { recursive: true });
+    const jpg = path.join(dir, "assets", "images", "scene_2.jpg");
+    writeFileSync(jpg, "title-art-v1");
+    const terms = sceneRenderTerms({
+      projectRoot: dir,
+      storyboardText: "scenes: []",
+      sceneIndex: 1,
+      sceneId: "scene-02",
+      imageSrc: null,
+      overlaySrc: null,
+      component: "Title",
+    });
+    const expected = `sha256:${createHash("sha256").update("title-art-v1").digest("hex").slice(0, 16)}`;
+    expect(terms.imageHash).toBe(expected);
+    // The regenerated art is different bytes: the cached frame is stale.
+    writeFileSync(jpg, "title-art-v2");
+    const after = sceneRenderTerms({
+      projectRoot: dir,
+      storyboardText: "scenes: []",
+      sceneIndex: 1,
+      sceneId: "scene-02",
+      imageSrc: null,
+      overlaySrc: null,
+      component: "Title",
+    });
+    expect(after.imageHash).not.toBe(terms.imageHash);
+  });
+
+  it("a VideoBackground scene has no picture term — the still is not painted", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "video-picture-"));
+    mkdirSync(path.join(dir, "assets", "images"), { recursive: true });
+    writeFileSync(path.join(dir, "assets", "images", "scene_1.jpg"), "still");
+    const terms = sceneRenderTerms({
+      projectRoot: dir,
+      storyboardText: "scenes: []",
+      sceneIndex: 0,
+      sceneId: "scene-01",
+      imageSrc: "assets/images/scene_1.jpg",
+      overlaySrc: null,
+      component: "VideoBackground",
+    });
+    expect(terms.imageHash).toBeUndefined();
+  });
+});

@@ -5,39 +5,26 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { probeAudioDuration } from "./probe.js";
+import {
+  loadStoryboardOverrides,
+  overrideForScene,
+  readResolvedDurations,
+  writeResolvedDurations,
+} from "./storyboard-timing.js";
 
 const execFileAsync = promisify(execFile);
 
-/**
- * Probe each scene's TTS WAV and rewrite storyboard.yaml so its
- * `duration:` field matches the actual audio length. Without this, the
- * renderer's frame count comes from the LLM-estimated duration — which
- * the LLM consistently underestimates — so the video freezes at the
- * planned length while the audio continues.
- *
- * Regex-based line replacement rather than a yaml round-trip: that would
- * lose comments and reformat the file.
- *
- * Home: @video/media so both `video make` and `video preview` can sync before
- * validating (validation hard-fails audio longer than the scene).
- */
-export async function syncSceneDurations(
+/** Measure the narration files by scene number. */
+export async function measureSceneAudio(
   projectRoot: string,
-): Promise<string[]> {
+): Promise<Map<string, number>> {
   const audioDir = path.join(projectRoot, "assets", "audio");
-  const storyboardPath = path.join(
-    projectRoot,
-    "storyboard",
-    "storyboard.yaml",
-  );
-  if (!existsSync(audioDir) || !existsSync(storyboardPath)) return [];
+  const durations = new Map<string, number>();
+  if (!existsSync(audioDir)) return durations;
 
   const wavs = (await readdir(audioDir))
     .filter((f) => /^scene[-_]?(\d+)\.wav$/.test(f))
     .sort();
-  if (wavs.length === 0) return [];
-
-  const durations = new Map<string, number>();
   for (const w of wavs) {
     const m = w.match(/^scene[-_]?(\d+)\.wav$/);
     if (!m) continue;
@@ -55,9 +42,25 @@ export async function syncSceneDurations(
       // ignore unprobeable files
     }
   }
-  if (durations.size === 0) return [];
+  return durations;
+}
+
+/** Resolve the timeline from measured narration and authored minimums. */
+export async function syncSceneDurations(
+  projectRoot: string,
+): Promise<string[]> {
+  const storyboardPath = path.join(
+    projectRoot,
+    "storyboard",
+    "storyboard.yaml",
+  );
+  if (!existsSync(storyboardPath)) return [];
+  const durations = await measureSceneAudio(projectRoot);
 
   const yaml = await readFile(storyboardPath, "utf8");
+  const overridesDoc = loadStoryboardOverrides(projectRoot);
+  const priorResolved = await readResolvedDurations(projectRoot);
+  const resolved: Record<string, number> = Object.create(null);
   const lines = yaml.split("\n");
   const outputs: string[] = [];
   const dropRanges: Array<[number, number]> = [];
@@ -67,32 +70,71 @@ export async function syncSceneDurations(
   // one scene's window to the previous scene's captions block.
   const speechWindows: { at: number; line: string }[] = [];
   for (let i = 0; i < lines.length; i++) {
-    const idMatch = lines[i]!.match(/^\s*-\s*id:\s*scene[-_]?(\d+)\s*$/);
+    const idMatch = lines[i]!.match(/^\s*-\s*id:\s*(scene[-_]?(\d+))\s*$/);
     if (!idMatch) continue;
     // YAML ids may be zero-padded (scene-01 …); the Map is keyed by the
     // parseInt-normalized scene number, so "01" and "1" both hit.
-    const sceneKey = String(parseInt(idMatch[1]!, 10));
+    const sceneKey = String(parseInt(idMatch[2]!, 10));
     const measured = durations.get(sceneKey);
-    if (measured === undefined) continue;
+    const id = idMatch[1]!;
+    // The overrides are keyed by the article's scene id (PR 08) — the
+    // document says which article scene each storyboard scene is.
+    const authored = overrideForScene(overridesDoc, id);
+    const requested =
+      typeof authored?.duration === "number" &&
+      Number.isFinite(authored.duration)
+        ? authored.duration
+        : 0;
+    const motionEnd = Array.isArray(authored?.animations)
+      ? authored.animations.reduce((end, animation) => {
+          if (
+            typeof animation?.start !== "number" ||
+            typeof animation?.duration !== "number"
+          )
+            return end;
+          const at = animation.start + animation.duration;
+          return Number.isFinite(at) ? Math.max(end, at) : end;
+        }, 0)
+      : 0;
+    const floor = Math.max(requested, motionEnd);
     for (let j = i + 1; j < Math.min(lines.length, i + 6); j++) {
       const durMatch = lines[j]!.match(/^(\s*)duration:\s*(\d+(?:\.\d+)?)\s*$/);
       if (durMatch) {
-        const newSec = measured.toFixed(2);
+        const previous = parseFloat(durMatch[2]!);
+        // Fake narration and scenes with no usable audio still have a
+        // generated timeline. Record it for the next edit comparison.
+        const length =
+          floor > 0
+            ? Math.ceil(Math.max(measured ?? 0, floor) * 100 - 1e-8) / 100
+            : measured === undefined
+              ? previous
+              : Number(measured.toFixed(2));
+        const newSec = length.toFixed(2);
+        resolved[id] = length;
         // Skip when the value wouldn't change: rewriting unconditionally
         // bumps the storyboard mtime on every preview and makes the
         // per-scene render cache look stale forever.
-        if (Math.abs(parseFloat(durMatch[2]!) - measured) < 0.005) break;
-        lines[j] = `${durMatch[1]}duration: ${newSec}`;
-        outputs.push(`storyboard.yaml: scene_${sceneKey} duration=${newSec}s`);
-        clampAnimations(lines, i, measured, sceneKey, outputs, dropRanges);
-        collectSpeechWindow(
-          lines,
-          i,
-          measured,
-          sceneKey,
-          outputs,
-          speechWindows,
-        );
+        const changed = Math.abs(previous - length) >= 0.005;
+        if (changed) {
+          lines[j] = `${durMatch[1]}duration: ${newSec}`;
+          outputs.push(
+            `storyboard.yaml: scene_${sceneKey} duration=${newSec}s`,
+          );
+          if (!Array.isArray(authored?.animations)) {
+            clampAnimations(lines, i, length, sceneKey, outputs, dropRanges);
+          }
+        }
+        if (measured !== undefined && (changed || floor > 0)) {
+          collectSpeechWindow(
+            lines,
+            i,
+            measured,
+            sceneKey,
+            outputs,
+            speechWindows,
+            length - measured,
+          );
+        }
         break;
       }
     }
@@ -100,7 +142,11 @@ export async function syncSceneDurations(
   // Nothing changed → don't touch the file. Rewriting unconditionally
   // would bump the storyboard mtime on every preview and make the
   // per-scene render cache look stale forever.
-  if (outputs.length === 0) return [];
+  if (
+    outputs.length === 0 &&
+    JSON.stringify(resolved) === JSON.stringify(priorResolved)
+  )
+    return [];
   // ONE descending pass over BOTH edit kinds. The drops and the
   // speech-window inserts are collected against the ORIGINAL line
   // numbers, so applying the inserts first shifted every later index
@@ -132,7 +178,11 @@ export async function syncSceneDurations(
     }
   }
   await mkdir(path.dirname(storyboardPath), { recursive: true });
-  await writeFile(storyboardPath, lines.join("\n"), "utf8");
+  if (outputs.length > 0)
+    await writeFile(storyboardPath, lines.join("\n"), "utf8");
+  if (JSON.stringify(resolved) !== JSON.stringify(priorResolved)) {
+    await writeResolvedDurations(projectRoot, resolved);
+  }
   return outputs;
 }
 
@@ -147,6 +197,7 @@ function collectSpeechWindow(
   sceneKey: string,
   outputs: string[],
   into: { at: number; line: string }[],
+  extraHold: number,
 ): void {
   const sceneEnd = nextSceneStart(lines, sceneStart);
   let hold = 0;
@@ -176,12 +227,18 @@ function collectSpeechWindow(
     if (/^\s*speech_sec:\s*[0-9.]+\s*$/.test(line)) speechIdx = k;
   }
   if (captionsIdx < 0) return;
-  if (hold <= 0 && leadIn <= 0) return;
+  if (hold <= 0 && leadIn <= 0 && extraHold < 0.005 && speechIdx < 0) return;
   const speech = measured - hold - leadIn;
   if (speech <= 0) return;
   if (speechIdx >= 0) {
     const indent = lines[speechIdx]!.match(/^(\s*)/)![1] ?? "";
-    lines[speechIdx] = `${indent}speech_sec: ${speech.toFixed(2)}`;
+    const line = `${indent}speech_sec: ${speech.toFixed(2)}`;
+    if (line !== lines[speechIdx]) {
+      lines[speechIdx] = line;
+      outputs.push(
+        `storyboard.yaml: scene_${sceneKey} speech=${speech.toFixed(2)}s`,
+      );
+    }
     return;
   }
   // The captions block is written AFTER the `captions:` key, so the

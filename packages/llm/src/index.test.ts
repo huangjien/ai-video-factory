@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import {
   chatWithFallback,
+  clearAllCooldowns,
   judgePickForName,
   loadProviderConfig,
   pickJudgeProvider,
@@ -211,6 +212,12 @@ class FakeProvider implements Provider {
   }
 }
 
+// The cooldown registry persists across processes and across test files
+// (shared state file); a 429 from another suite on "glm"/"minimax" must
+// not gate these chatWithFallback cases.
+process.env["LLM_COOLDOWN_FILE"] = `/tmp/llm-cooldown-index-${Date.now()}.json`;
+clearAllCooldowns();
+
 const quotaErr = (provider: string): ChatError => {
   const e = new Error("insufficient_balance") as ChatError;
   e.provider = provider;
@@ -249,6 +256,10 @@ class FlakyStatusProvider implements Provider {
 }
 
 describe("chatWithFallback (todo 5) — transient retry + fallback", () => {
+  // Cases share the "glm"/"minimax" names and the cooldown registry is
+  // process-wide by design (one 429 shields the rest of a make run), so
+  // each case starts from an empty registry.
+  beforeEach(() => clearAllCooldowns());
   const req: ChatRequest = { messages: [{ role: "user", content: "hi" }] };
   const ok = (): ChatResponse => ({
     content: "ok",

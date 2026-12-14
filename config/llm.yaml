@@ -19,7 +19,8 @@ roles:
   translate: { primary: glm, fallback: minimax }
   script: { primary: minimax, fallback: glm }
   storyboard: { primary: minimax, fallback: glm }
-  visual: { primary: minimax, fallback: glm }
+  # 2026-12-13: MiniMax Token Plan exhausted (429/2056) — glm primary until quota resets
+  visual: { primary: glm, fallback: minimax }
   motion: { primary: minimax, fallback: glm }
   review: { primary: glm, fallback: minimax }
 
@@ -100,6 +101,9 @@ models:
     minimax: MiniMax-M3
   image:
     minimax: image-01
+    # gpt-image series via OPENAI_API_KEY (2026-12-13: wired into make's
+    # provider chain while the MiniMax Token Plan is exhausted)
+    openai: gpt-image-2.6-flare
     minimax-h3: MiniMax-H3-Image
     # Cloudflare 托管的 H3-Image——同一个模型，走 CLOUDFLARE_ACCOUNT_ID /
     # CLOUDFLARE_API_TOKEN 计费，支持 reference（1–16 张）。

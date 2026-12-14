@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeAll, afterAll, vi } from "vitest";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -227,6 +227,18 @@ ${progress}
       "voice: zh-CN-YunjianNeural\nbgm: calm\n",
       "utf8",
     );
+    for (const root of [
+      path.join(proj, "l10n", "en-US"),
+      path.join(proj, "vertical"),
+    ]) {
+      await mkdir(root, { recursive: true });
+      await writeFile(path.join(root, "article.md"), ARTICLE, "utf8");
+      await writeFile(
+        path.join(root, "audio-config.yaml"),
+        "bgm: calm\n",
+        "utf8",
+      );
+    }
   });
 
   afterAll(async () => {
@@ -247,6 +259,31 @@ ${progress}
     expect(code).toBe(2);
   });
 
+  it("uses the master approval for direct edition paths and nested working directories", async () => {
+    const master = path.join(novelRoot, "projects", "novel-demo");
+    const english = path.join(master, "l10n", "en-US");
+    const vertical = path.join(master, "vertical");
+    await writeFile(
+      path.join(novelRoot, "backlog.yaml"),
+      ENTRY('      characters: "2026-12-07T09:00:00Z"'),
+      "utf8",
+    );
+    const alias = path.join(novelRoot, "english-alias");
+    await symlink(english, alias, "dir");
+    const cases = [
+      { project: "novel-demo", lang: "en-US", cwd: novelRoot },
+      { project: english, cwd: novelRoot },
+      { project: ".", cwd: english },
+      { project: english, cwd: projectsRoot },
+      { project: vertical, cwd: novelRoot },
+      { project: alias, cwd: novelRoot },
+    ];
+    const codes = await Promise.all(
+      cases.map((opts) => runMakeCli({ ...opts, fake: true, dryRun: true })),
+    );
+    expect(codes).toEqual([2, 2, 2, 2, 2, 2]);
+  });
+
   it("runs once all three receipts are stamped", async () => {
     await writeFile(
       path.join(novelRoot, "backlog.yaml"),
@@ -255,13 +292,18 @@ ${progress}
       ),
       "utf8",
     );
-    const code = await runMakeCli({
-      project: "novel-demo",
-      cwd: novelRoot,
-      fake: true,
-      dryRun: true,
-    });
-    expect(code).toBe(0);
+    const english = path.join(
+      novelRoot,
+      "projects",
+      "novel-demo",
+      "l10n",
+      "en-US",
+    );
+    for (const project of ["novel-demo", english]) {
+      expect(
+        await runMakeCli({ project, cwd: novelRoot, fake: true, dryRun: true }),
+      ).toBe(0);
+    }
   });
 
   it(

@@ -2,11 +2,13 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { parseArticle } from "@video/draft";
 
 import {
   analyzeVoiceCast,
   applyVoiceCastRewrite,
   decideVoiceCast,
+  quoteCount,
   rewriteReportedSpeech,
   segmentsFor,
   type VoiceCastAnalysis,
@@ -301,7 +303,7 @@ describe("segmentsFor", () => {
   // segment failed the whole dub pass.
   it("normalizes curly apostrophes to straight ones for Edge", () => {
     const segs = segmentsFor(
-      'It’s the work of a master — bold and fine and true.',
+      "It’s the work of a master — bold and fine and true.",
       {},
     );
     expect(segs).toHaveLength(1);
@@ -444,12 +446,8 @@ describe("applyVoiceCastRewrite", () => {
     ].join("\n");
     await writeFile(articlePath, original, "utf8");
 
-    const scenes = await applyVoiceCastRewrite(dir, {
-      scene_9: {
-        narration: "老杰克把它揭下来，递给她：“这是一张脏钞。”",
-        role: "old_jack",
-        index: 0,
-      },
+    const scenes = await applyVoiceCastRewrite(dir, parseArticle(original), {
+      scene_9: "老杰克把它揭下来，递给她：“这是一张脏钞。”",
     });
 
     expect(await readFile(path.join(dir, "article.md.bak"), "utf8")).toBe(
@@ -480,5 +478,27 @@ describe("analyzeVoiceCast — reasoning models", () => {
     });
 
     expect(a?.quotes).toEqual([{ scene: "scene_4", index: 0, role: "twenty" }]);
+  });
+});
+
+// PR 07 (production acceptance): 《雨钱》 marks its spoken lines with
+// the CJK corner brackets. The parser only knew “ ” and " ", so both
+// lines counted as zero quoted lines and the sample degraded to a
+// single narrator.
+describe("quoted lines in Chinese corner brackets", () => {
+  it("counts 「」 and 『』 as quoted lines", () => {
+    expect(quoteCount("他说：「你来了。」")).toBe(1);
+    expect(quoteCount("她答：『我不去。』")).toBe(1);
+    expect(quoteCount("「甲」和「乙」")).toBe(2);
+    expect(quoteCount("没有引号的旁白。")).toBe(0);
+  });
+
+  it("splits the narration into the speaker's line without the marks", () => {
+    const segments = segmentsFor("他说：「你来了。」然后走开了。", { 0: "老生" });
+    expect(segments).toEqual([
+      { speaker: "narrator", text: "他说：" },
+      { speaker: "老生", text: "你来了。" },
+      { speaker: "narrator", text: "然后走开了。" },
+    ]);
   });
 });

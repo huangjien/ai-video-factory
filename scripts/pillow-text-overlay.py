@@ -5,24 +5,32 @@ Pillow-based text overlay pass for video scenes.
 Reads `storyboard/storyboard.yaml`, walks every scene, and produces a
 transparent PNG at `assets/images/text/scene_N.png` carrying one
 large key-info label per scene (the scene's `caption` field, or its
-`captions.text` if a caption is set explicitly). Output size matches the
-already-generated `assets/images/scene_N.jpg` so the renderer can
-composite it pixel-for-pixel.
+`captions.text` if a caption is set explicitly).
+- Output canvas is the PROJECT VIEWPORT (storyboard `project.width` ×
+  `project.height`, falling back to the scene image's own size). The
+  renderer composites the overlay with `objectFit: fill` — one overlay
+  pixel per viewport pixel — while the IMAGE layer is `objectFit: cover`
+  (centre crop). A canvas sized to the IMAGE would be stretched to the
+  viewport and misplace the banner on any non-16:9 picture (2026-12-13:
+  portrait 王世充 woodcut put the title over the figure's face).
 
 Render choices
 --------------
 - Font: a system sans-serif (Arial → Helvetica → DejaVu → Pillow default)
   with CJK coverage (the article is bilingual, so DejaVu/Bitmap fallback
   is unsafe). The font is loaded once and reused.
-- Color: white text with a 4-way dark outline so it reads on any image
-  background (cream, parchment, deep navy all work).
+- Color: adaptive ink, chosen against the art (2026-12-13: white banners
+  washed out on paper-bright historical images — scene luminance ≥
+  TITLE_PAPER_LUMA takes dark ink with a light outline, matching the
+  Title card's rule in `packages/video-components/src/titleStyle.ts`).
 - Position: top-center banner, sitting in the upper third of the frame
   (above the safe-area where the bottom captions overlay lives — see
   `packages/video-components/src/captionStyle.ts`). The lower-third is
   reserved for the existing caption track.
-- Size: starts at 9% of frame height and auto-shrinks in 2-px steps
+- Size: starts at 9% of viewport height and auto-shrinks in 2-px steps
   if the wrapped text overflows the available 86% width. Never grows
-  larger than 12% of height to keep the title from dominating the frame.
+  larger than 12% of viewport height to keep the title from dominating
+  the frame.
 - Padding: 12 px around the text inside the canvas, baked in so the
   outline has room to render.
 
@@ -232,6 +240,50 @@ def pick_font_path(text: str = "") -> Optional[str]:
 
 # ---- drawing -----------------------------------------------------------
 
+# Luma above which the art reads as paper and the banner takes DARK ink.
+# Same threshold the Title card uses (`titleStyle.ts` TITLE_PAPER_LUMA).
+TITLE_PAPER_LUMA = 190
+
+# Deep-navy ink (the dark-tech theme's own background) — close enough to
+# black to read as ink on paper in every theme, without importing the
+# theme registry into this script.
+_PAPER_INK = (11, 18, 32, 255)
+
+
+def _band_luma(
+    art_path: Path, canvas_w: int, canvas_h: int
+) -> Optional[float]:
+    """Rec-601 mean luma of the art visible under the banner band.
+
+    The image layer is `objectFit: cover` (centre crop) in the
+    renderer, so the pixels behind the banner are the image's
+    cover-visible region — not the raw top of the file (a portrait
+    woodcut's visible band starts at its middle). Measures the image
+    region that lands in the banner's band (top 35% of the viewport,
+    centred 86%), so a dark bottom or letterbox does not skew the
+    verdict. None when the art cannot be read — the caller keeps
+    light ink."""
+    try:
+        with Image.open(art_path) as img:
+            w, h = img.size
+            scale = max(canvas_w / w, canvas_h / h)
+            vis_w, vis_h = canvas_w / scale, canvas_h / scale
+            ox, oy = (w - vis_w) / 2, (h - vis_h) / 2
+            band = img.convert("L").crop(
+                (
+                    int(ox + vis_w * 0.07),
+                    int(oy + vis_h * 0.05),
+                    int(ox + vis_w * 0.93),
+                    int(oy + vis_h * 0.35),
+                )
+            )
+            pixels = band.tobytes()
+    except Exception:
+        return None
+    if not pixels:
+        return None
+    return sum(pixels) / len(pixels)
+
 
 def render_overlay(
     width: int,
@@ -239,9 +291,11 @@ def render_overlay(
     text: str,
     out_path: Path,
     bullets: Optional[list[str]] = None,
+    art_path: Optional[Path] = None,
 ) -> None:
-    """Render a two-tier banner on a transparent RGBA canvas the same size
-    as the underlying scene image:
+    """Render a two-tier banner on a transparent RGBA canvas sized to
+    the project viewport (the caller passes storyboard project
+    width/height, falling back to the scene image's size):
 
     tier 1 (big):   `text` — the scene's key-info headline
     tier 2 (small): `bullets` — the scene's enumeration, one line of
@@ -252,12 +306,31 @@ def render_overlay(
                     track at the bottom of the frame (2026-11 user note:
                     bullets or nothing). Skipped when empty.
 
-    Both centered horizontally, anchored at the top, 4-way dark outline
-    so they read on any image background."""
+    The canvas is the project viewport, NOT the image: the renderer
+    stretches the overlay over the frame (`objectFit: fill`), so a
+    viewport-sized canvas composites 1:1 while an image-sized one
+    distorts the banner (2026-12-13).
+
+    Both centered horizontally, anchored at the top. Ink is adaptive:
+    light ink + dark outline on scene-dark art, dark ink + light outline
+    on paper-bright art (band luma ≥ TITLE_PAPER_LUMA)."""
     if not text.strip():
         return
     canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
+
+    # Adaptive ink: light-on-dark by default; paper-bright art flips the
+    # polarity (2026-12-13 王世充 portrait: white title on white paper).
+    ink = (255, 255, 255, 255)
+    sub_ink = (255, 255, 255, 230)
+    shadow = (0, 0, 0, 200)
+    band = (
+        _band_luma(art_path, width, height) if art_path is not None else None
+    )
+    if band is not None and band >= TITLE_PAPER_LUMA:
+        ink = _PAPER_INK
+        sub_ink = (11, 18, 32, 230)
+        shadow = (255, 255, 255, 200)
 
     # Reserve 86% of the frame width and 26% of the frame height for the
     # top banner. The remaining 14% horizontal margin is for the
@@ -327,7 +400,6 @@ def render_overlay(
         line_h = bb[3] - bb[1]
         x = (width - line_w) // 2
         stroke = max(2, getattr(fnt, "size", 24) // 14)
-        shadow = (0, 0, 0, 200)
         for dx, dy in (
             (-stroke, 0), (stroke, 0), (0, -stroke), (0, stroke),
             (-stroke, -stroke), (stroke, -stroke),
@@ -338,13 +410,13 @@ def render_overlay(
         return line_h
 
     for line, _line_h in block_lines:
-        y += draw_centered(line, font, y, (255, 255, 255, 255))
+        y += draw_centered(line, font, y, ink)
         y += line_spacing
 
     if sub_font is not None and sub_lines:
         y += int(font.size * 0.25)  # gap between tiers
         for line in sub_lines:
-            y += draw_centered(line, sub_font, y, (255, 255, 255, 230))
+            y += draw_centered(line, sub_font, y, sub_ink)
             y += max(2, sub_font.size // 5)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -701,7 +773,17 @@ def main(argv: Iterable[str]) -> int:
             continue
         with Image.open(img_path) as img:
             w, h = img.size
-        render_overlay(w, h, headline, out_path, bullets=bullets)
+        # The renderer stretches the overlay over the whole frame
+        # (`objectFit: fill`), so the canvas is the project viewport —
+        # the image's own size would distort the banner on any
+        # non-16:9 art. Fall back to the image size when the storyboard
+        # declares no geometry.
+        proj = doc.get("project") or {}
+        cv_w = int(proj.get("width") or w)
+        cv_h = int(proj.get("height") or h)
+        render_overlay(
+            cv_w, cv_h, headline, out_path, bullets=bullets, art_path=img_path
+        )
         made += 1
     print(f"made {made} overlay(s)  skipped {skipped}  → {out_dir}")
     return 0

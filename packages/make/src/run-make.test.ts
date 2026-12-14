@@ -8,6 +8,7 @@ import {
   afterEach,
 } from "vitest";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -49,7 +50,7 @@ scenes:
 const AUDIO_CONFIG = "voice: zh-CN-YunjianNeural\nbgm: calm\n";
 
 const STEP_ORDER = [
-  // PR 07: the voice-cast stage (which may rewrite article.md) runs
+  // The voice-cast decision runs
   // BEFORE the storyboard sync and BEFORE any synthesis — the build
   // synthesizes the CONFIRMED text exactly once.
   "voice-cast",
@@ -408,4 +409,51 @@ describe("runMake — --resume (2026-12-08)", () => {
       expect(resumed.tts?.cached).toEqual(["scene_1"]);
     },
   );
+});
+
+// PR 06 (production acceptance): a 0.6 s clip for a 5 s scene — the
+// dry-run returned 0 and only the build refused. The coverage check
+// needs the scene's duration: without it the check silently passed.
+describe("runMake — a clip that cannot fill its scene", () => {
+  it("fails the dry-run too — the run must not promise a build it refuses", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "vf-footage-short-"));
+    try {
+      await writeProject(dir);
+      const video = path.join(dir, "assets", "video");
+      await mkdir(video, { recursive: true });
+      // A 0.6 s clip for the first (5 s) scene.
+      execFileSync("ffmpeg", [
+        "-v",
+        "error",
+        "-f",
+        "lavfi",
+        "-i",
+        "testsrc2=s=64x64:d=0.6",
+        "-c:v",
+        "libx264",
+        "-y",
+        path.join(video, "scene_1.mp4"),
+      ]);
+      await mkdir(path.join(dir, "storyboard"), { recursive: true });
+      await writeFile(
+        path.join(dir, "storyboard", "storyboard.yaml"),
+        "scenes:\n  - id: scene-01\n    duration: 5\n  - id: scene-02\n    duration: 5\n",
+        "utf8",
+      );
+      const report = await runMake(
+        { projectRoot: dir, requireFootage: true, dryRun: true },
+        {
+          renderPreview: async () => [],
+          mix: async () => [],
+        },
+      );
+      const coverage = report.steps.find(
+        (step) => step.name === "footage-coverage",
+      );
+      expect(coverage?.status).toBe("fail");
+      expect((coverage?.outputs ?? []).join(" ")).toMatch(/too short/);
+    } finally {
+      await rm(dir, { recursive: true, force: true }).catch(() => {});
+    }
+  });
 });

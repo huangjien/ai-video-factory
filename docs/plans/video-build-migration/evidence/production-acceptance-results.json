@@ -1,0 +1,1212 @@
+{
+  "benchmarkBase": "6feb192b34e8f1c5df1307c8e4f805b7137ea68c",
+  "candidate": {
+    "baseline": "6feb192b34e8f1c5df1307c8e4f805b7137ea68c",
+    "candidatePatchSha256": "ac3b8ef463bdfbf1bfe4217514ed38cdce9b7943ec30d60bf5fda4871d9b41c2",
+    "addedSourceSha256": {
+      "packages/cli/src/voice-cast-command.ts": "5393af278370008aa16fb13880f0dc4dd1143d40ef3ccea3bf00e79837d5e22b",
+      "packages/media/src/storyboard-timing.ts": "83bbbb5e74eddc468612a5a66b7ca877496f74daa67bfa5e86fc96a5e542c8f7"
+    }
+  },
+  "archive": {
+    "indexSize": 139,
+    "productionProjects": 5,
+    "benchmarkProjects": 1,
+    "filesRestored": 1306,
+    "productionArchive": [
+      {
+        "label": "为什么ai画的地图上不能有地名",
+        "linkType": "archive-receipt",
+        "videoId": "dMElCa6FDU0",
+        "matchingArchiveReceipt": true,
+        "cli": {
+          "dryRun": 0,
+          "status": 0,
+          "filesUnchanged": true,
+          "mediaCallCount": 0,
+          "plan": [
+            "  tts: 28 synthesize, 0 re-synth, 0 cached",
+            "  mix: will re-mix",
+            "  render: 28 scene(s) will render, 0 cached",
+            "    render: scene_1, scene_2, scene_3, scene_4, scene_5, scene_6, scene_7, scene_8, scene_9, scene_10, scene_11, scene_12, scene_13, scene_14, scene_15, scene_16, scene_17, scene_18, scene_19, scene_20, scene_21, scene_22, scene_23, scene_24, scene_25, scene_26, scene_27, scene_28"
+          ]
+        },
+        "archived": {
+          "scenes": 28,
+          "duration": 380.41999999999996,
+          "qaOk": true,
+          "qaErrors": [],
+          "sourceReceipts": 2
+        },
+        "publication": {
+          "sec": 380.528617,
+          "video": [1920, 1080, "av1"],
+          "audio": ["aac", "380.528617"],
+          "samples": [
+            {
+              "at": 0,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 190.26,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 379.53,
+              "exit": 0,
+              "error": ""
+            }
+          ]
+        }
+      },
+      {
+        "label": "为什么ai画的地图上不能有地名/l10n/en-US",
+        "linkType": "archive-receipt",
+        "videoId": "9MIqtJ7yjtk",
+        "matchingArchiveReceipt": true,
+        "cli": {
+          "dryRun": 0,
+          "status": 0,
+          "filesUnchanged": true,
+          "mediaCallCount": 0,
+          "plan": [
+            "  tts: 28 synthesize, 0 re-synth, 0 cached",
+            "  mix: will re-mix",
+            "  render: 28 scene(s) will render, 0 cached",
+            "    render: scene_1, scene_2, scene_3, scene_4, scene_5, scene_6, scene_7, scene_8, scene_9, scene_10, scene_11, scene_12, scene_13, scene_14, scene_15, scene_16, scene_17, scene_18, scene_19, scene_20, scene_21, scene_22, scene_23, scene_24, scene_25, scene_26, scene_27, scene_28"
+          ]
+        },
+        "archived": {
+          "scenes": 28,
+          "duration": 350.0700000000001,
+          "qaOk": true,
+          "qaErrors": [],
+          "sourceReceipts": 0
+        },
+        "publication": {
+          "sec": 350.133696,
+          "video": [1920, 1080, "av1"],
+          "audio": ["aac", "350.133696"],
+          "samples": [
+            {
+              "at": 0,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 175.07,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 349.13,
+              "exit": 0,
+              "error": ""
+            }
+          ]
+        }
+      },
+      {
+        "label": "为什么ai画的地图上不能有地名/vertical",
+        "linkType": "archive-receipt",
+        "videoId": "mXvoS7YUvzs",
+        "matchingArchiveReceipt": true,
+        "cli": {
+          "dryRun": 0,
+          "status": 0,
+          "filesUnchanged": true,
+          "mediaCallCount": 0,
+          "plan": [
+            "  tts: 15 synthesize, 0 re-synth, 0 cached",
+            "  mix: will re-mix",
+            "  render: 15 scene(s) will render, 0 cached",
+            "    render: scene_1, scene_2, scene_3, scene_4, scene_5, scene_6, scene_7, scene_8, scene_9, scene_10, scene_11, scene_12, scene_13, scene_14, scene_15"
+          ]
+        },
+        "archived": {
+          "scenes": 15,
+          "duration": 169.88000000000002,
+          "qaOk": true,
+          "qaErrors": [],
+          "sourceReceipts": 1
+        },
+        "publication": {
+          "sec": 169.946848,
+          "video": [608, 1080, "av1"],
+          "audio": ["aac", "169.946848"],
+          "samples": [
+            {
+              "at": 0,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 84.97,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 168.95,
+              "exit": 0,
+              "error": ""
+            }
+          ]
+        }
+      },
+      {
+        "label": "为什么ai画的地图上不能有地名/l10n/en-US/vertical",
+        "linkType": "archive-receipt",
+        "videoId": "mdrRQ7GjlrQ",
+        "matchingArchiveReceipt": true,
+        "cli": {
+          "dryRun": 1,
+          "status": 0,
+          "filesUnchanged": true,
+          "mediaCallCount": 0,
+          "plan": [],
+          "reason": "make: 1 step(s) failed — fix and re-run `video make /tmp/vf-production-audit.GLWSYk/archive/projects/为什么ai画的地图上不能有地名/l10n/en-US/vertical`"
+        },
+        "archived": {
+          "scenes": 0,
+          "duration": null,
+          "qaOk": null,
+          "qaErrors": null,
+          "sourceReceipts": 0
+        },
+        "publication": {
+          "sec": 112.82576,
+          "video": [608, 1080, "av1"],
+          "audio": ["aac", "112.825760"],
+          "samples": [
+            {
+              "at": 0,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 56.41,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 111.83,
+              "exit": 0,
+              "error": ""
+            }
+          ]
+        }
+      },
+      {
+        "label": "玄武门之变-the-xuanwu-gate-incident",
+        "linkType": "backlog-link",
+        "videoId": "TO-ltes6okk",
+        "matchingArchiveReceipt": false,
+        "cli": {
+          "dryRun": 0,
+          "status": 0,
+          "filesUnchanged": true,
+          "mediaCallCount": 0,
+          "plan": [
+            "  tts: 16 synthesize, 0 re-synth, 0 cached",
+            "  mix: will re-mix",
+            "  render: 16 scene(s) will render, 0 cached",
+            "    render: scene_1, scene_2, scene_3, scene_4, scene_5, scene_6, scene_7, scene_8, scene_9, scene_10, scene_11, scene_12, scene_13, scene_14, scene_15, scene_16"
+          ]
+        },
+        "archived": {
+          "scenes": 16,
+          "duration": 215.38,
+          "qaOk": true,
+          "qaErrors": [],
+          "sourceReceipts": 6
+        },
+        "publication": {
+          "sec": 215.434739,
+          "video": [1920, 1080, "av1"],
+          "audio": ["aac", "215.434739"],
+          "samples": [
+            {
+              "at": 0,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 107.72,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 214.43,
+              "exit": 0,
+              "error": ""
+            }
+          ]
+        }
+      },
+      {
+        "label": "雨钱-蒲松龄",
+        "linkType": "local-title",
+        "videoId": "Xv--GAFc0no",
+        "matchingArchiveReceipt": true,
+        "cli": {
+          "dryRun": 0,
+          "status": 0,
+          "filesUnchanged": true,
+          "mediaCallCount": 0,
+          "plan": [
+            "  tts: 15 synthesize, 0 re-synth, 0 cached",
+            "  mix: will re-mix",
+            "  render: 15 scene(s) will render, 0 cached",
+            "    render: scene_1, scene_2, scene_3, scene_4, scene_5, scene_6, scene_7, scene_8, scene_9, scene_10, scene_11, scene_12, scene_13, scene_14, scene_15"
+          ]
+        },
+        "archived": {
+          "scenes": 15,
+          "duration": 109,
+          "qaOk": null,
+          "qaErrors": null,
+          "sourceReceipts": 0
+        },
+        "publication": {
+          "sec": 109.064127,
+          "video": [1920, 1080, "av1"],
+          "audio": ["aac", "109.064127"],
+          "samples": [
+            {
+              "at": 0,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 54.53,
+              "exit": 0,
+              "error": ""
+            },
+            {
+              "at": 108.06,
+              "exit": 0,
+              "error": ""
+            }
+          ]
+        }
+      },
+      {
+        "label": "欧-亨利-仙人掌-the-cactus",
+        "linkType": "archive-receipt",
+        "videoId": "NRRvHc6_HR8",
+        "matchingArchiveReceipt": true,
+        "cli": {
+          "dryRun": 0,
+          "status": 0,
+          "filesUnchanged": true,
+          "mediaCallCount": 0,
+          "plan": [
+            "  tts: 60 synthesize, 0 re-synth, 0 cached",
+            "  mix: will re-mix",
+            "  render: 60 scene(s) will render, 0 cached",
+            "    render: scene_1, scene_2, scene_3, scene_4, scene_5, scene_6, scene_7, scene_8, scene_9, scene_10, scene_11, scene_12, scene_13, scene_14, scene_15, scene_16, scene_17, scene_18, scene_19, scene_20, scene_21, scene_22, scene_23, scene_24, scene_25, scene_26, scene_27, scene_28, scene_29, scene_30, scene_31, scene_32, scene_33, scene_34, scene_35, scene_36, scene_37, scene_38, scene_39, scene_40, scene_41, scene_42, scene_43, scene_44, scene_45, scene_46, scene_47, scene_48, scene_49, scene_50, scene_51, scene_52, scene_53, scene_54, scene_55, scene_56, scene_57, scene_58, scene_59, scene_60"
+          ]
+        },
+        "archived": {
+          "scenes": 60,
+          "duration": 697.1500000000001,
+          "qaOk": true,
+          "qaErrors": [],
+          "sourceReceipts": 0
+        },
+        "publication": null
+      }
+    ]
+  },
+  "proxyEditionRebuilds": [
+    {
+      "rel": "l10n/en-US",
+      "sourceAsset": "9MIqtJ7yjtk",
+      "note": "Two 3-second frame and audio extracts from the released edition replace unavailable original media. Audio has original published mixed sound. Fake namespace TTS sidecars seeded for offline reuse.",
+      "resumeExit": 0,
+      "warmExit": 0,
+      "sourceUnchanged": true,
+      "qaOk": true,
+      "qaFindings": [],
+      "preview": [
+        ["audio", null, null, "6.000000"],
+        ["video", 1920, 1080, "6.000000"]
+      ],
+      "rmsDb": -24.244784620193705,
+      "coldTts": "  tts: 2 cached, 0 synthesized",
+      "warmTts": "  tts: 2 cached, 0 synthesized",
+      "intercepted": 0
+    },
+    {
+      "rel": "l10n/en-US/vertical",
+      "sourceAsset": "mdrRQ7GjlrQ",
+      "note": "Two 3-second frame and audio extracts from the released edition replace unavailable original media. Audio has original published mixed sound. Fake namespace TTS sidecars seeded for offline reuse.",
+      "resumeExit": 0,
+      "warmExit": 0,
+      "sourceUnchanged": true,
+      "qaOk": true,
+      "qaFindings": [],
+      "preview": [
+        ["audio", null, null, "6.000000"],
+        ["video", 1080, 1920, "6.000000"]
+      ],
+      "rmsDb": -23.360262467009512,
+      "coldTts": "  tts: 2 cached, 0 synthesized",
+      "warmTts": "  tts: 2 cached, 0 synthesized",
+      "intercepted": 0
+    }
+  ],
+  "gateMatrix": {
+    "project": "欧-亨利-仙人掌-the-cactus",
+    "archive_approval_receipts_verified": 3,
+    "project_content_unchanged": true,
+    "cases": [
+      {
+        "label": "novel-missing-script-review",
+        "argv": [
+          "make",
+          "欧-亨利-仙人掌-the-cactus",
+          "--lang",
+          "en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates",
+          "--fake",
+          "--dry-run"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-missing-characters",
+        "argv": [
+          "make",
+          "欧-亨利-仙人掌-the-cactus",
+          "--lang",
+          "en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates",
+          "--fake",
+          "--dry-run"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-missing-storyboard-frames",
+        "argv": [
+          "make",
+          "欧-亨利-仙人掌-the-cactus",
+          "--lang",
+          "en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates",
+          "--fake",
+          "--dry-run"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-direct-absolute-edition",
+        "argv": [
+          "make",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates",
+          "--fake",
+          "--dry-run"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-symlink-edition",
+        "argv": [
+          "make",
+          "/tmp/vf-production-workflow-WCP9QZ/edition-alias",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ",
+          "--fake",
+          "--dry-run"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-resume-edition",
+        "argv": [
+          "resume",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-resume-from-edition-cwd",
+        "argv": [
+          "resume",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-make-resume-edition",
+        "argv": [
+          "make",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates",
+          "--fake",
+          "--resume"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-direct-vertical-edition",
+        "argv": [
+          "make",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US/vertical",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates",
+          "--fake",
+          "--dry-run"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-derive-vertical-edition",
+        "argv": [
+          "vertical",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-footage-edition",
+        "argv": [
+          "make-footage",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates",
+          "--fake",
+          "--dry-run"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-corrupt-store",
+        "argv": [
+          "resume",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates"
+        ],
+        "expected": 2,
+        "observed": 2,
+        "blocked_network": 0
+      },
+      {
+        "label": "novel-approved-edition",
+        "argv": [
+          "make",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates/projects/欧-亨利-仙人掌-the-cactus/l10n/en-US",
+          "--cwd",
+          "/tmp/vf-production-workflow-WCP9QZ/novel-gates",
+          "--fake",
+          "--dry-run"
+        ],
+        "expected": 0,
+        "observed": 0,
+        "blocked_network": 0
+      }
+    ]
+  },
+  "interruption": {
+    "narration": {
+      "wasPredictedCached": true,
+      "renderedSceneOne": true,
+      "reusedSceneTwo": true,
+      "digestEqual": true,
+      "providers": 0
+    },
+    "additionalEdits": {
+      "sameCleanForImage": true,
+      "sameCleanForMix": true,
+      "unchangedFirstFrame": true,
+      "changedImageFrame": true,
+      "changedMixedSound": true,
+      "unchangedVideoForMix": true,
+      "interruptedExit": 130,
+      "providers": 0,
+      "fingerprints": {
+        "before": {
+          "srt": "e3356a5ae4674f1dab5b9805d2a2db6ef1354c8a1bfce9cbaffcf7f2907537b5",
+          "frame2s": "5baae4c7520073f9876b4d389f54e427e5edb65cab68d1474b31eee6f3c9d000",
+          "frame7s": "7b905b1b5e5a7181743a6049a61e4f7e27771edef8a1b7e3ba63b8b3329768b1",
+          "pcm": "36ec97a34cb18916356a8ca829a30025883ba7835beb2c94c2e2fbfae8d61733",
+          "stream": [
+            {
+              "codec": "aac",
+              "type": "audio",
+              "duration": "0.064014"
+            },
+            {
+              "codec": "h264",
+              "type": "video",
+              "w": 1920,
+              "h": 1080,
+              "duration": "10.000000"
+            }
+          ]
+        },
+        "afterImage": {
+          "srt": "e3356a5ae4674f1dab5b9805d2a2db6ef1354c8a1bfce9cbaffcf7f2907537b5",
+          "frame2s": "5baae4c7520073f9876b4d389f54e427e5edb65cab68d1474b31eee6f3c9d000",
+          "frame7s": "1d45eab69f308518a8776f97706fb145c7e8e6f6ba1cb1a7305fbca965a820ed",
+          "pcm": "36ec97a34cb18916356a8ca829a30025883ba7835beb2c94c2e2fbfae8d61733",
+          "stream": [
+            {
+              "codec": "aac",
+              "type": "audio",
+              "duration": "0.064014"
+            },
+            {
+              "codec": "h264",
+              "type": "video",
+              "w": 1920,
+              "h": 1080,
+              "duration": "10.000000"
+            }
+          ]
+        },
+        "cleanImage": {
+          "srt": "e3356a5ae4674f1dab5b9805d2a2db6ef1354c8a1bfce9cbaffcf7f2907537b5",
+          "frame2s": "5baae4c7520073f9876b4d389f54e427e5edb65cab68d1474b31eee6f3c9d000",
+          "frame7s": "1d45eab69f308518a8776f97706fb145c7e8e6f6ba1cb1a7305fbca965a820ed",
+          "pcm": "36ec97a34cb18916356a8ca829a30025883ba7835beb2c94c2e2fbfae8d61733",
+          "stream": [
+            {
+              "codec": "aac",
+              "type": "audio",
+              "duration": "0.064014"
+            },
+            {
+              "codec": "h264",
+              "type": "video",
+              "w": 1920,
+              "h": 1080,
+              "duration": "10.000000"
+            }
+          ]
+        },
+        "afterMix": {
+          "srt": "e3356a5ae4674f1dab5b9805d2a2db6ef1354c8a1bfce9cbaffcf7f2907537b5",
+          "frame2s": "5baae4c7520073f9876b4d389f54e427e5edb65cab68d1474b31eee6f3c9d000",
+          "frame7s": "1d45eab69f308518a8776f97706fb145c7e8e6f6ba1cb1a7305fbca965a820ed",
+          "pcm": "3939d8102799d246f85ef2824f2f13fcb30611995dbc723fbb1345df91103c36",
+          "stream": [
+            {
+              "codec": "aac",
+              "type": "audio",
+              "duration": "0.064014"
+            },
+            {
+              "codec": "h264",
+              "type": "video",
+              "w": 1920,
+              "h": 1080,
+              "duration": "10.000000"
+            }
+          ]
+        },
+        "cleanMix": {
+          "srt": "e3356a5ae4674f1dab5b9805d2a2db6ef1354c8a1bfce9cbaffcf7f2907537b5",
+          "frame2s": "5baae4c7520073f9876b4d389f54e427e5edb65cab68d1474b31eee6f3c9d000",
+          "frame7s": "1d45eab69f308518a8776f97706fb145c7e8e6f6ba1cb1a7305fbca965a820ed",
+          "pcm": "3939d8102799d246f85ef2824f2f13fcb30611995dbc723fbb1345df91103c36",
+          "stream": [
+            {
+              "codec": "aac",
+              "type": "audio",
+              "duration": "0.064014"
+            },
+            {
+              "codec": "h264",
+              "type": "video",
+              "w": 1920,
+              "h": 1080,
+              "duration": "10.000000"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "titleImageCache": {
+    "sameCleanForImage": false,
+    "resumedFrame": "e8fb78a8cb784f0ab67863c046867c4444fff41aff51bba250c71e935d345215",
+    "cleanFrame": "38b5936a092f6a8e13e59010d168bc8f4d3bda1ad94b41bedfc5ef1c7053c920",
+    "oldFrame": "e8fb78a8cb784f0ab67863c046867c4444fff41aff51bba250c71e935d345215",
+    "changedPixels": 1174397,
+    "totalPixels": 2073600,
+    "scope": "Title implicit scene_1.jpg input; unchanged-image fresh control equals resumed frame"
+  },
+  "narrationFallback": {
+    "intercepted": 0,
+    "sidecars": [
+      {
+        "cacheKey": "sha256:da80eb4896e75f673e22fba3f9b53da2863a58f3d6efe852dbb204f8febe5723",
+        "synthesizedAt": "2026-12-13T19:34:06.774Z",
+        "bytes": 112974
+      },
+      {
+        "cacheKey": "sha256:b780688ec75b25137a5415a3fc0d11c6b4c9c3798def2322211948bf31735791",
+        "synthesizedAt": "2026-12-13T19:34:06.833Z",
+        "bytes": 112974
+      }
+    ]
+  },
+  "historicalVisuals": {
+    "visualsExit": 0,
+    "approveExit": 0,
+    "contactSheetBytes": 133714,
+    "approvalFresh": true,
+    "stale": "  visuals gate: stale — stale scenes: scene_1",
+    "blockedExit": 1,
+    "unchangedAttribution": true,
+    "unchangedSidecars": true,
+    "castPreviewExit": 0,
+    "castPreviewHasImpact": true,
+    "intercepted": 0
+  },
+  "visualApprovalMutation": {
+    "preExit": 0,
+    "preGateOk": true,
+    "prePredictsRegeneration": true,
+    "madeExit": 0,
+    "mediaExists": true,
+    "approvedSceneChanged": true,
+    "checkpointUnchanged": true,
+    "postStale": true,
+    "intercepted": 0
+  },
+  "suppliedFootage": {
+    "sameFrame": true,
+    "sceneOneChanged": true,
+    "sceneTwoUnchanged": true,
+    "providers": 0,
+    "streams": [
+      {
+        "codec": "aac",
+        "type": "audio",
+        "duration": "0.064014"
+      },
+      {
+        "codec": "h264",
+        "type": "video",
+        "w": 1920,
+        "h": 1080,
+        "duration": "10.000000"
+      }
+    ]
+  },
+  "shortFootage": {
+    "dryRunExit": 0,
+    "makeExit": 1,
+    "durationSec": 0.6,
+    "requiredSec": 5
+  },
+  "voice": {
+    "warm": {
+      "args": [
+        "make",
+        "sample",
+        "--cwd",
+        "/tmp/vf-production-timeline.OKMqDS/warm",
+        "--image-provider",
+        "none",
+        "--image-sources",
+        "off"
+      ],
+      "rows": [
+        {
+          "mode": "cold",
+          "code": 0,
+          "spend": {
+            "adviser": 1,
+            "tts": 2,
+            "probe": 3,
+            "unexpected": 0
+          },
+          "ttsReport": "tts: 0 cached, 2 synthesized",
+          "fileUnchanged": true,
+          "frames": "72",
+          "duration": "2.400000"
+        },
+        {
+          "mode": "warm",
+          "code": 0,
+          "spend": {
+            "adviser": 1,
+            "tts": 0,
+            "probe": 2,
+            "unexpected": 0
+          },
+          "ttsReport": "tts: 2 cached, 0 synthesized",
+          "fileUnchanged": true,
+          "frames": "72",
+          "duration": "2.400000"
+        }
+      ],
+      "intercepted": 0
+    },
+    "archive": {
+      "source": "restored production article and Git character profiles; voice audio is locally synthesized tone for transport checks",
+      "cactus": {
+        "proposedExit": 0,
+        "applyExit": 0,
+        "unchanged": true,
+        "backedUp": false,
+        "changed": ["scene_5"],
+        "adviserCalls": 2,
+        "voiceMode": "multi",
+        "calls": [
+          {
+            "speaker": "narrator",
+            "voice": "Chinese (Mandarin)_Male_Announcer"
+          },
+          {
+            "speaker": "the_brother",
+            "voice": "Chinese (Mandarin)_Unrestrained_Young_Man",
+            "provider": "minimax"
+          },
+          {
+            "speaker": "narrator",
+            "voice": "Chinese (Mandarin)_Male_Announcer"
+          },
+          {
+            "speaker": "the_sister",
+            "voice": "Chinese (Mandarin)_Sweet_Lady",
+            "provider": "minimax"
+          }
+        ],
+        "roleFiles": {
+          "scene_5": {
+            "duration": "0.920000",
+            "bytes": 81222
+          },
+          "scene_28": {
+            "duration": "0.920000",
+            "bytes": 81222
+          }
+        },
+        "declared": [
+          {
+            "id": "trysdale",
+            "name": "特里斯代尔",
+            "voice": {
+              "voice": "Chinese (Mandarin)_Lyrical_Voice",
+              "rate": "+0%",
+              "provider": "minimax"
+            }
+          },
+          {
+            "id": "the_sister",
+            "name": "新娘",
+            "voice": {
+              "voice": "Chinese (Mandarin)_Sweet_Lady",
+              "rate": "+0%",
+              "provider": "minimax"
+            }
+          },
+          {
+            "id": "the_sister_bride",
+            "name": "新娘（婚纱）",
+            "voice": {
+              "voice": "Chinese (Mandarin)_Sweet_Lady",
+              "rate": "+0%",
+              "provider": "minimax"
+            }
+          },
+          {
+            "id": "the_brother",
+            "name": "哥哥",
+            "voice": {
+              "voice": "Chinese (Mandarin)_Unrestrained_Young_Man",
+              "rate": "+0%",
+              "provider": "minimax"
+            }
+          },
+          {
+            "id": "the_cactus",
+            "name": "仙人掌（道具）"
+          }
+        ]
+      },
+      "rain": {
+        "audited": [
+          {
+            "scene": "scene_3",
+            "index": 0,
+            "role": "胡养真",
+            "pairs": 1,
+            "recognized": 0
+          },
+          {
+            "scene": "scene_5",
+            "index": 0,
+            "role": "秀才",
+            "pairs": 1,
+            "recognized": 0
+          }
+        ],
+        "mode": "single",
+        "reason": "0 speaking role(s) with quoted lines; 2 needed"
+      },
+      "references": {
+        "cactus": {
+          "digestCount": 14,
+          "errors": [],
+          "pinned": [
+            {
+              "asset": "trysdale",
+              "version": "editorial/v1",
+              "status": "approved"
+            },
+            {
+              "asset": "the_sister",
+              "version": "editorial/v1",
+              "status": "approved"
+            },
+            {
+              "asset": "the_sister",
+              "version": "editorial/v3",
+              "status": "superseded"
+            },
+            {
+              "asset": "the_brother",
+              "version": "editorial/v2",
+              "status": "approved"
+            },
+            {
+              "asset": "the_cactus",
+              "version": "editorial/v1",
+              "status": "approved"
+            }
+          ]
+        },
+        "rain": {
+          "digestCount": 3,
+          "errors": [],
+          "pinned": [
+            {
+              "asset": "yuqian_scholar",
+              "version": "period-cinema/v1",
+              "status": "candidate"
+            },
+            {
+              "asset": "yuqian_hu",
+              "version": "period-cinema/v2",
+              "status": "candidate"
+            }
+          ]
+        }
+      },
+      "intercepted": 0
+    }
+  },
+  "sceneReorder": {
+    "archivedProject": "欧-亨利-仙人掌-the-cactus",
+    "originalScene": "scene_1",
+    "oldDuration": 9.28,
+    "authorEdit": 13.28,
+    "final": [
+      {
+        "derivedId": "scene-01",
+        "actualArticleId": "scene_2",
+        "duration": 13.28,
+        "animationIds": ["title-entrance"]
+      },
+      {
+        "derivedId": "scene-02",
+        "actualArticleId": "scene_1",
+        "duration": 12,
+        "animationIds": []
+      }
+    ],
+    "correctBinding": false
+  },
+  "legacy": {
+    "streams": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "r_frame_rate": "30/1",
+          "duration": "39.000000"
+        }
+      ]
+    },
+    "unitAndIntegrationFiles": 23,
+    "unitAndIntegrationTests": 330,
+    "legacyScriptPasses": 11
+  },
+  "verificationTests": {
+    "mediaFiles": 56,
+    "mediaTests": 451,
+    "workflowFiles": 23,
+    "workflowTests": 330,
+    "countsMayOverlap": true
+  },
+  "repeatPublish": {
+    "archivedReceiptPresent": true,
+    "realNetworkUpload": false,
+    "scope": "real youtube CLI, synthetic MP4, local LLM and request stubs",
+    "results": [
+      {
+        "attempt": 1,
+        "code": 0,
+        "receipt": "audit-stub-1",
+        "uploads": [
+          {
+            "method": "PUT",
+            "host": "stub.invalid",
+            "path": "/upload/session",
+            "bytes": 2270,
+            "sha256": "4a0406cf889e583f35384c5e348117c41bcc20e0d02b4e0560d6fdb3da585f97"
+          }
+        ],
+        "llmRequests": 1
+      },
+      {
+        "attempt": 2,
+        "code": 0,
+        "receipt": "audit-stub-2",
+        "uploads": [
+          {
+            "method": "PUT",
+            "host": "stub.invalid",
+            "path": "/upload/session",
+            "bytes": 2270,
+            "sha256": "4a0406cf889e583f35384c5e348117c41bcc20e0d02b4e0560d6fdb3da585f97"
+          }
+        ],
+        "llmRequests": 2
+      }
+    ]
+  },
+  "performance": {
+    "comparison": [
+      {
+        "label": "make-dry-run",
+        "baseline": {
+          "sample": [258, 261, 265, 267, 295],
+          "median": 265
+        },
+        "candidate": {
+          "sample": [258, 262, 268, 292, 296],
+          "median": 268
+        },
+        "budgetMs": 100,
+        "withinBudget": true,
+        "mediaDurations": [null]
+      },
+      {
+        "label": "status",
+        "baseline": {
+          "sample": [224, 226, 227, 230, 231],
+          "median": 227
+        },
+        "candidate": {
+          "sample": [230, 233, 233, 248, 257],
+          "median": 233
+        },
+        "budgetMs": 100,
+        "withinBudget": true,
+        "mediaDurations": [null]
+      },
+      {
+        "label": "render-cold",
+        "baseline": {
+          "sample": [5475, 5555, 5639, 5671, 6492],
+          "median": 5639
+        },
+        "candidate": {
+          "sample": [5539, 5583, 5651, 6349, 6609],
+          "median": 5651
+        },
+        "budgetMs": 846,
+        "withinBudget": true,
+        "mediaDurations": ["6.000000"]
+      },
+      {
+        "label": "render-warm",
+        "baseline": {
+          "sample": [1167, 1215, 1217, 1246, 1305],
+          "median": 1217
+        },
+        "candidate": {
+          "sample": [1176, 1248, 1251, 1260, 1342],
+          "median": 1251
+        },
+        "budgetMs": 183,
+        "withinBudget": true,
+        "mediaDurations": ["6.000000"]
+      },
+      {
+        "label": "render-edit-scene",
+        "baseline": {
+          "sample": [3504, 3637, 3660, 3745, 4585],
+          "median": 3660
+        },
+        "candidate": {
+          "sample": [3667, 3720, 3790, 4120, 4342],
+          "median": 3790
+        },
+        "budgetMs": 549,
+        "withinBudget": true,
+        "mediaDurations": ["6.000000"]
+      }
+    ],
+    "intercepted": 0
+  },
+  "offlineRunner": {
+    "pass": true,
+    "scenarios": [
+      {
+        "name": "dry-run-fresh",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 1208
+      },
+      {
+        "name": "make-complete",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 18196
+      },
+      {
+        "name": "missing-approval",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 3050
+      },
+      {
+        "name": "corrupt-backlog",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 2693
+      },
+      {
+        "name": "missing-asset",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 16563
+      },
+      {
+        "name": "resume-interrupt",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 16535
+      },
+      {
+        "name": "resume-standalone-blocked",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 5119
+      },
+      {
+        "name": "localized-approval",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 2438
+      },
+      {
+        "name": "resume-standalone-warm-blocked",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 14088
+      },
+      {
+        "name": "resume-standalone-ok",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 23331
+      },
+      {
+        "name": "vertical-reuse",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 16958
+      },
+      {
+        "name": "dry-run-prediction",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 10812
+      },
+      {
+        "name": "image-prediction",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 9919
+      },
+      {
+        "name": "render-prediction",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 10440
+      },
+      {
+        "name": "voice-cast-order",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 9622
+      },
+      {
+        "name": "voice-cast-approval",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 9098
+      },
+      {
+        "name": "overrides-survive",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 15276
+      },
+      {
+        "name": "resume-noop",
+        "pass": true,
+        "externalCalls": 0,
+        "durationMs": 10050
+      }
+    ],
+    "intercepted": 0
+  }
+}

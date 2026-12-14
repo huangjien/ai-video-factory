@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { overridesPath } from "@video/media";
 
 /**
  * Content-keyed cache for the render tail — `render-preview` and `mix`.
@@ -202,6 +204,7 @@ export function renderTailCacheSpec(projectRoot: string): TailCacheSpec {
 /** The mix step's tail-cache spec: narration + BGM + SFX + the rendered
  *  preview, against the final mix. ONE definition for step and table. */
 export function mixTailCacheSpec(projectRoot: string): TailCacheSpec {
+  const overrides = overridesPath(projectRoot);
   return {
     anchor: path.join(projectRoot, "output", "final-mixed.mp4"),
     requires: [],
@@ -209,6 +212,8 @@ export function mixTailCacheSpec(projectRoot: string): TailCacheSpec {
       content: [
         path.join(projectRoot, "audio-config.yaml"),
         path.join(projectRoot, "storyboard", "storyboard.yaml"),
+        // Existing mixes may precede the per-scene holds used by the mixer.
+        ...(existsSync(overrides) ? [overrides] : []),
         // The mix takes the rendered preview as its video source. Content
         // identity, not a stamp: the concat rewrites the file on every
         // render step run (same bytes, new mtime), and a stamp here made

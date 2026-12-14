@@ -40,6 +40,11 @@ const registrations = [
     load: () => import("./make-command.js").then((m) => m.registerMake),
   },
   {
+    names: ["voice-cast"],
+    load: () =>
+      import("./voice-cast-command.js").then((m) => m.registerVoiceCast),
+  },
+  {
     names: ["review"],
     load: () => import("./review-command.js").then((m) => m.registerReview),
   },
@@ -89,6 +94,11 @@ const registrations = [
   {
     names: ["visuals"],
     load: () => import("./visuals-command.js").then((m) => m.registerVisuals),
+  },
+  {
+    names: ["storyboard-migrate"],
+    load: () =>
+      import("./storyboard-command.js").then((m) => m.registerStoryboard),
   },
   {
     names: ["preview"],

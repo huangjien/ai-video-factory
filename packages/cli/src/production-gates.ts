@@ -1,6 +1,8 @@
+import { existsSync, realpathSync } from "node:fs";
 import path from "node:path";
 
 import { findRepoRoot } from "./repo-root.js";
+import { projectRootUnderProjects } from "./project-path.js";
 import {
   loadBacklogStore,
   novelGatesPending,
@@ -10,12 +12,40 @@ import {
 export interface ProductionGateOptions {
   /** Backlog store key: the canonical project root's basename. */
   projectSlug: string;
+  repoRoot: string;
   /** Name as typed on the command line, shown in the fix hint. */
   projectArg?: string;
-  /** The command's cwd — anchors repo-root resolution for the store. */
-  cwd: string | undefined;
   /** CLI command name, shown in the messages ("make", "resume", ...). */
   command: string;
+}
+
+/** Approval and receipts share the master project's identity and store. */
+export function productionProjectContext(projectRoot: string, cwd?: string) {
+  const physicalRoot = realpathSync(projectRoot);
+  const physicalMaster = projectRootUnderProjects(physicalRoot);
+  const logicalMaster = projectRootUnderProjects(projectRoot);
+  const masterRoot = physicalMaster ?? logicalMaster;
+  const resolvedRoot =
+    physicalMaster === undefined && logicalMaster !== undefined
+      ? path.resolve(projectRoot)
+      : physicalRoot;
+  const workspace = findRepoRoot(masterRoot ?? resolvedRoot);
+  const repoRoot = existsSync(path.join(workspace, "pnpm-workspace.yaml"))
+    ? workspace
+    : masterRoot === undefined
+      ? findRepoRoot(cwd ?? process.cwd())
+      : path.dirname(path.dirname(masterRoot));
+  return {
+    repoRoot,
+    projectSlug: path.basename(masterRoot ?? resolvedRoot),
+    editionPath:
+      masterRoot === undefined
+        ? []
+        : path
+            .relative(masterRoot, resolvedRoot)
+            .split(path.sep)
+            .filter(Boolean),
+  };
 }
 
 /**
@@ -29,11 +59,10 @@ export interface ProductionGateOptions {
  * and the standalone `resume` article-flow entry.
  */
 export function enforceProductionGates(opts: ProductionGateOptions): 2 | null {
-  const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
   const projectArg = opts.projectArg ?? opts.projectSlug;
   let entry: BacklogEntry | undefined;
   try {
-    entry = loadBacklogStore(repoRoot).ideas.find(
+    entry = loadBacklogStore(opts.repoRoot).ideas.find(
       (candidate) => candidate.project === opts.projectSlug,
     );
   } catch (err) {
@@ -56,14 +85,9 @@ export function enforceProductionGates(opts: ProductionGateOptions): 2 | null {
       `✗ 小说改编未过审批门（缺 ${missing.join(" + ")}）— ${opts.command} 不执行，未产生任何花费`,
     );
     console.error(
-      `  顺序：原文对照（逐节拍对照表）→ 人物定妆；每道经用户裁决后 video backlog record ${projectArg} ${missing.join(" ")}`,
+      `  顺序：原文对照（逐节拍对照表）→ 人物定妆；每道经用户裁决后 video backlog record ${opts.projectSlug} ${missing.join(" ")}`,
     );
     return 2;
   }
   return null;
-}
-
-/** Backlog store key for a resolved project root. */
-export function projectSlugOf(root: string): string {
-  return path.basename(root);
 }

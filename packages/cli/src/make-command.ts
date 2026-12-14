@@ -1,5 +1,4 @@
 import type { Command } from "commander";
-import path from "node:path";
 import {
   computeMakeImpact,
   formatImpact,
@@ -10,13 +9,15 @@ import {
 } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
-import { findRepoRoot } from "./repo-root.js";
 import {
   recordMakePartial,
   recordProgress,
   recordQuality,
 } from "./backlog-store.js";
-import { enforceProductionGates } from "./production-gates.js";
+import {
+  enforceProductionGates,
+  productionProjectContext,
+} from "./production-gates.js";
 import { makeProgress } from "@video/make";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
 import {
@@ -97,13 +98,19 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   // Novel gates (2026-12-07 operator mandate) + fail-closed backlog store
   // (2026-12-08) — the same production approval entry the standalone
   // `resume` article-flow command now shares (see production-gates.ts).
+  const production = productionProjectContext(resolvedProject.root, opts.cwd);
   const gate = enforceProductionGates({
-    projectSlug: path.basename(resolvedProject.root),
+    ...production,
     projectArg: opts.project,
-    cwd: opts.cwd,
     command,
   });
   if (gate !== null) return gate;
+  const { repoRoot, projectSlug, editionPath } = production;
+  const language =
+    opts.lang ?? (editionPath[0] === "l10n" ? editionPath[1] : undefined);
+  const lane = language === "en-US" ? "en" : "zh";
+  const writeMakeReceipt =
+    opts.dryRun !== true && !editionPath.includes("vertical");
 
   // Banner BEFORE the run: the first live progress lines arrive with
   // project context, and watchers (agents polling output) know which
@@ -155,15 +162,15 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   // failed — that is the whole point of it: a crashed make is exactly
   // the case that needs to be remembered. The coarse whole-make
   // receipt below still only lands on success.
-  if (opts.dryRun !== true) {
+  if (writeMakeReceipt) {
     const partialStamped = await stampPartialMake(
-      findRepoRoot(opts.cwd ?? process.cwd()),
-      path.basename(resolvedProject.root),
-      opts.lang === "en-US" ? "en" : "zh",
+      repoRoot,
+      projectSlug,
+      lane,
       projectRoot,
     );
     if (partialStamped) {
-      syncBacklogQuietly(findRepoRoot(opts.cwd ?? process.cwd()));
+      syncBacklogQuietly(repoRoot);
     }
   }
   if (failed.length > 0) {
@@ -195,8 +202,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   // projects/ dir cannot un-know a finished film. Recording is best-effort
   // — a film made outside the backlog has no entry to stamp, and a
   // --dry-run executed nothing to record.
-  if (opts.dryRun !== true) {
-    const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
+  if (writeMakeReceipt) {
     // 阶段回执补全（2026-12-08）：SFX 占位与配音分轨是 CURRENT 状态标记，
     // make 改善后翻转（mock → real），与 write-once 的进度回执不同。
     const voiceText =
@@ -207,10 +213,8 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
       voiceText.includes("multi") || voiceText.includes("bible cast")
         ? "split"
         : "single";
-    const slug = path.basename(resolvedProject.root);
-    const lane = opts.lang === "en-US" ? "en" : "zh";
-    const stamped = recordProgress(repoRoot, slug, [`make-${lane}`]);
-    const qualityStamped = recordQuality(repoRoot, slug, { sfx, voice });
+    const stamped = recordProgress(repoRoot, projectSlug, [`make-${lane}`]);
+    const qualityStamped = recordQuality(repoRoot, projectSlug, { sfx, voice });
     if (stamped || qualityStamped) syncBacklogQuietly(repoRoot);
   }
   return 0;

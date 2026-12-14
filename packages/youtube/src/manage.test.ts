@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  YOUTUBE_ANALYTICS_SCOPE,
   YOUTUBE_MANAGE_SCOPE,
   YOUTUBE_UPLOAD_SCOPE,
   buildAuthUrl,
@@ -32,6 +33,16 @@ describe("youtube manage scope", () => {
     const scope = new URL(url).searchParams.get("scope") ?? "";
     expect(scope.split(" ")).toContain(YOUTUBE_MANAGE_SCOPE);
     expect(scope.split(" ")).toContain(YOUTUBE_UPLOAD_SCOPE);
+  });
+
+  // 2026-12-13: the manage consent must also carry the read-only analytics
+  // scope — the channel analytics pull (audience retention) answers 403 on
+  // a token minted without it, and the plain `youtube` scope does not
+  // cover the youtubeAnalytics reports endpoint.
+  it("the manage auth request includes the analytics read scope", () => {
+    expect(YOUTUBE_ANALYTICS_SCOPE).toBe(
+      "https://www.googleapis.com/auth/yt-analytics.readonly",
+    );
   });
 });
 

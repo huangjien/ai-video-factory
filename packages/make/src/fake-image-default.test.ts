@@ -86,12 +86,16 @@ describe("resolveImageProvider", () => {
     expect(resolveImageProvider(false, undefined, "mock")).toBe("mock");
   });
 
-  it.each(["openai", "gemini"])(
+  it.each(["gemini"])(
     "ignores disabled project provider %s",
     (name) => {
       expect(resolveImageProvider(false, undefined, name)).toBe("minimax");
     },
   );
+
+  it("honors a project-declared openai provider (2026-12-13 wiring)", () => {
+    expect(resolveImageProvider(false, undefined, "openai")).toBe("openai");
+  });
 
   it("honors a project-declared H3-Image provider", () => {
     // 2026-12-12: minimax-h3 / cloudflare-minimax-h3 are first-class scene

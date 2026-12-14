@@ -115,6 +115,40 @@ describe("mixTracks (todo 1) — ffmpeg amix + sidechain ducking", () => {
     expect(parseFloat(probe.streams[0].duration)).toBeGreaterThanOrEqual(3.8);
   });
 
+  it("pads the scene before concatenating the next narration", async () => {
+    const outPath = path.join(dir, "out-with-hold.m4a");
+    await mixTracks({
+      narrationPaths: [narrationPath, narration2Path],
+      narrationMinimumDurationsSec: [4, undefined],
+      bgmPath,
+      bgmAttenuationDb: -100,
+      outPath,
+    });
+    const pcmAt = (at: number) =>
+      execFileSync("ffmpeg", [
+        "-v",
+        "error",
+        "-ss",
+        String(at),
+        "-i",
+        outPath,
+        "-t",
+        "0.5",
+        "-f",
+        "s16le",
+        "-",
+      ]);
+    function peak(pcm: Buffer): number {
+      let level = 0;
+      for (let i = 0; i + 1 < pcm.length; i += 2) {
+        level = Math.max(level, Math.abs(pcm.readInt16LE(i)));
+      }
+      return level;
+    }
+    expect(peak(pcmAt(2.5))).toBeLessThan(20);
+    expect(peak(pcmAt(4.5))).toBeGreaterThan(500);
+  });
+
   it("throws when narration paths list is empty", async () => {
     await expect(
       mixTracks({

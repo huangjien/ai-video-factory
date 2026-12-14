@@ -1,0 +1,181 @@
+{
+  "round": "production-acceptance-recheck",
+  "date": "2026-12-14",
+  "baseline": "docs/plans/video-build-migration/evidence/production-acceptance-results.json",
+  "archive": "/tmp/vf-production-audit.GLWSYk/archive/projects",
+  "recheckScripts": "/tmp/vf-production-recheck",
+  "scope": "the seven items the production acceptance judged failing (PR 03, PR 05, PR 06, PR 07, PR 08, PR 09 and the dry-run mix verdict)",
+  "externalCalls": 0,
+  "items": {
+    "titleImageCache": {
+      "before": {
+        "sameCleanForImage": false,
+        "changedPixels": 1174397,
+        "totalPixels": 2073600,
+        "scope": "Title implicit scene_1.jpg input; unchanged-image fresh control equals resumed frame"
+      },
+      "after": {
+        "sameCleanForImage": true,
+        "changedImage": true,
+        "unchangedSecondFrame": true,
+        "changedMixedSound": true,
+        "unchangedVideoForMix": true,
+        "intercepted": 0,
+        "scope": "Title implicit scene_1.jpg input; the resumed frame now equals the clean build with the new picture"
+      }
+    },
+    "narrationPrediction": {
+      "before": {
+        "wasPredictedCached": true,
+        "note": "dry-run reported both scenes and the mix as cached; the run re-rendered one scene and re-mixed"
+      },
+      "after": {
+        "wasPredictedCached": false,
+        "renderedSceneOne": true,
+        "reusedSceneTwo": true,
+        "digestEqual": true,
+        "providers": 0,
+        "note": "dry-run reports one scene to render, one cached and the mix to re-mix"
+      }
+    },
+    "visualApprovalMutation": {
+      "before": {
+        "preGateOk": true,
+        "madeExit": 0,
+        "mediaExists": true,
+        "approvedSceneChanged": true
+      },
+      "after": {
+        "preExit": 0,
+        "preGateOk": false,
+        "prePredictsRegeneration": true,
+        "madeExit": 1,
+        "mediaExists": false,
+        "approvedSceneChanged": false,
+        "checkpointUnchanged": true,
+        "postStale": true,
+        "intercepted": 0
+      }
+    },
+    "historicalVisuals": {
+      "before": {
+        "blockedExit": 0,
+        "note": "replacing an approved picture was not blocked"
+      },
+      "after": {
+        "visualsExit": 0,
+        "approveExit": 0,
+        "approvalFresh": true,
+        "blockedExit": 1,
+        "unchangedAttribution": true,
+        "unchangedSidecars": true,
+        "intercepted": 0
+      }
+    },
+    "suppliedFootage": {
+      "before": {
+        "sameFrame": true,
+        "sceneOneChanged": true,
+        "sceneTwoUnchanged": true,
+        "providers": 0
+      },
+      "after": {
+        "sameFrame": true,
+        "sceneOneChanged": true,
+        "sceneTwoUnchanged": true,
+        "providers": 0,
+        "note": "controlled path unchanged — replacing one clip re-renders only that scene"
+      }
+    },
+    "shortFootage": {
+      "before": {
+        "dryRunExit": 0,
+        "makeExit": 1,
+        "durationSec": 0.6,
+        "requiredSec": 5
+      },
+      "after": {
+        "dryRunExit": 1,
+        "makeExit": 1,
+        "durationSec": 0.6,
+        "requiredSec": 5,
+        "message": "scene-01: assets/video/scene_1.mp4 is too short (0.600s for a 5.000s scene)"
+      }
+    },
+    "voice": {
+      "before": {
+        "adviserCallsOnUnchangedRebuild": 1,
+        "planCap": 0,
+        "rainQuotedLines": 0,
+        "rainMode": "single"
+      },
+      "after": {
+        "adviserCallsOnUnchangedRebuild": 0,
+        "warmMode": "multi",
+        "rainQuotedLines": [1, 1],
+        "rainMode": "multi",
+        "rainReason": "2 roles, 2 quoted lines",
+        "cactusChangedScenes": ["scene_5"],
+        "cactusProposalUnchanged": true,
+        "intercepted": 0
+      }
+    },
+    "sceneReorder": {
+      "before": {
+        "correctBinding": false,
+        "final": [
+          { "derivedId": "scene-01", "actualArticleId": "scene_2", "duration": 13.28 },
+          { "derivedId": "scene-02", "actualArticleId": "scene_1", "duration": 12 }
+        ]
+      },
+      "after": {
+        "correctBinding": true,
+        "final": [
+          { "derivedId": "scene-01", "actualArticleId": "scene_2", "duration": 11 },
+          { "derivedId": "scene-02", "actualArticleId": "scene_1", "duration": 13.28 }
+        ],
+        "note": "the hand-edited duration and the animation follow the scene's content, not the position"
+      }
+    },
+    "legacyArchiveReadOnly": {
+      "before": { "unchangedOriginalInputs": true },
+      "after": {
+        "unchangedOriginalInputs": true,
+        "projects": 8,
+        "note": "all eight archived versions keep the article and storyboard SHA-256 under the read-only derivation"
+      }
+    },
+    "overridesMigrationCli": {
+      "before": { "exists": false },
+      "after": {
+        "exists": true,
+        "command": "video storyboard-migrate <project> [--apply]",
+        "default": "read-only preview that names the new key for every legacy key",
+        "apply": "writes the migrated document and keeps the old one as storyboard/overrides.yaml.bak"
+      }
+    },
+    "repeatPublish": {
+      "before": {
+        "attempt1Uploads": 1,
+        "attempt2Uploads": 1,
+        "attempt2Receipt": "audit-stub-2"
+      },
+      "after": {
+        "attempt1Uploads": 1,
+        "attempt2Uploads": 0,
+        "attempt2Receipt": "audit-stub-1",
+        "archivedReceiptPresent": true,
+        "realNetworkUpload": false
+      }
+    }
+  },
+  "verification": {
+    "build": "pnpm run build — ok",
+    "offlineRunner": "node scripts/migration/verify.mjs all --repo . — 18/18 scenarios pass",
+    "tests": "npx vitest run --coverage.enabled=false — 2826 tests, 2824 pass",
+    "lint": "pnpm run lint — clean",
+    "unrelatedFailures": [
+      "packages/cli/src/backlog-judge-panel.test.ts and packages/draft/src/agent.test.ts fail with the worktree's uncommitted packages/llm cooldown changes; with those two llm files stashed both files pass (41 tests)"
+    ]
+  }
+}

@@ -251,26 +251,17 @@ Studio 服务会打印自己的地址（`Server ready - Local: http://localhost:
 
 ### 4.3 关于手改 `storyboard.yaml`
 
-`storyboard.yaml` 由 `article.md` 推导而来，每次 `video draft` 都会刷新。
-`video make` 还会在文字转语音之后重写每场的 `duration:`，让它等于实测的
-音频长度——不这样的话，渲染器会沿用 article 里规划的时长，在音频播完时
-冻结在静帧上。
+`storyboard.yaml` 是从 `article.md` 推导的时间线。`video make` 测量旁白后写入实际时长。
+要让某一场多停留几秒，在 `storyboard/overrides.yaml` 中按场景 ID 设置 `duration`。
+直接手改 `storyboard.yaml` 中某一场的时长，下次构建也会导入这项调整。
+手设时长是下限。旁白或人工动画需要更多时间时，场景会延长，下一场的音频和字幕随之顺延。
 
-所以如果你手改 `storyboard.yaml`（换成 `Image` 组件、调整 props）：
-
-- 逐场的 `duration:` 以及其他 `video draft` 推导出来的字段，会在下一次
-  `video draft` 时被覆盖。
-- 逐场的 `duration:` 也会在下一次 `video make` 时被覆盖，因为它要重新测量
-  音频。
-- 其余内容（组件选择、props、副标题）会保留下来——因为时长同步只动
-  `duration:` 这一行。
-
-两种受支持的流程：
-
-- **叙事层面的调整** → 改 `article.md`，然后 `video draft` 会干净地重新生成
-  `storyboard.yaml`。
-- **像素级的美术指导** → 手改 `storyboard.yaml`，然后直接跑 `video make`。
-  在你准备好放弃这些调整之前，**不要**重跑 `video draft`。
+```yaml
+schema: storyboard-overrides/1
+scenes:
+  scene-01:
+    duration: 12
+```
 
 ---
 
@@ -337,6 +328,10 @@ Schema 接受 `0.1` 和 `0.2` 两个版本；0.2 的字段都是可选的，两�
 
 推荐路径没有独立的音频步骤。`video make` 合成旁白、解析 BGM 与 SFX 提示、
 写出字幕，最后混成 `final-mixed.mp4`。
+
+如果要把转述对白改成直接引语，先运行 `video voice-cast <项目>`。审阅命令输出或
+`voice-cast-proposal.json` 后，加上 `--apply` 批准并写入正文。若期间改过
+`article.md`，需要重新生成并审阅建议。`video make` 只读取正文，已有引语仍可按角色分配音色。
 
 ### 6.2 句间停顿
 

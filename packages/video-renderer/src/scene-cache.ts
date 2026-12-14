@@ -277,11 +277,42 @@ export interface SceneRenderTermInputs {
   imageSrc: string | null;
   /** Resolved Pillow overlay PNG src, or null. */
   overlaySrc: string | null;
+  /** The scene's component — decides WHICH picture feeds the render.
+   *  A Title card paints the scene's own picture even though no `src`
+   *  prop names it, so the picture term needs the component to find it. */
+  component?: string;
   /** The compiled render plan's terms — the dry-run omits these. */
   projectHash?: string;
   captionsHash?: string | null;
   audioPath?: string | null;
   audioMtimeMs?: number;
+}
+
+/**
+ * The generated art for a scene, by the naming convention `video make`
+ * writes (`assets/images/scene_N.jpg`). Null when the project has no
+ * image for this scene — hand-authored projects legitimately have none.
+ *
+ * ONE definition: the renderer reads the title card's picture through
+ * it, and the scene cache hashes the same file as a render input.
+ */
+export function scenePicturePath(
+  projectRoot: string,
+  sceneId: string,
+  index: number,
+): string | null {
+  const idNum = sceneId.match(/scene[-_]?(\d+)/)?.[1];
+  const n = String(idNum ? parseInt(idNum, 10) : index + 1);
+  for (const ext of [".jpg", ".jpeg", ".png", ".webp"]) {
+    const file = path.join(
+      projectRoot,
+      "assets",
+      "images",
+      `scene_${n}${ext}`,
+    );
+    if (existsSync(file)) return file;
+  }
+  return null;
 }
 
 /**
@@ -306,10 +337,26 @@ export function sceneRenderTerms(
       : path.isAbsolute(src)
         ? src
         : path.join(inputs.projectRoot, src);
+  // WHICH picture feeds this scene's pixels:
+  //  - ImageBackground: the `src` prop names it.
+  //  - Title: the card paints the scene's own picture by the naming
+  //    convention (`assets/images/scene_N.jpg`) — no prop names it, so
+  //    the picture term had no file to hash and a regenerated title
+  //    art replayed the OLD pixels from the cache (PR 03/PR 06).
+  //  - anything else (VideoBackground): the still is not painted.
+  const pictureSrc =
+    inputs.component === "Title"
+      ? (inputs.imageSrc ??
+        scenePicturePath(
+          inputs.projectRoot,
+          inputs.sceneId,
+          inputs.sceneIndex,
+        ))
+      : inputs.component === "VideoBackground"
+        ? null // the still is not painted — the clip is
+        : inputs.imageSrc;
   const imageHash =
-    inputs.imageSrc === null
-      ? null
-      : sceneImageDigest(resolve(inputs.imageSrc));
+    pictureSrc === null ? null : sceneImageDigest(resolve(pictureSrc));
   const overlayHash =
     inputs.overlaySrc === null
       ? null

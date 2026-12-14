@@ -16,6 +16,16 @@ export {
 export { mp3ToWav, MAX_TOP_UP_SEC } from "./convert.js";
 export {
   readSceneTimings,
+  measureSceneAudio,
   syncSceneDurations,
   type StoryboardSceneTiming,
 } from "./sync.js";
+export {
+  loadStoryboardOverrides,
+  overrideForScene,
+  overridesPath,
+  OVERRIDES_SCHEMA,
+  readResolvedDurations,
+  writeResolvedDurations,
+  type StoryboardOverrides,
+} from "./storyboard-timing.js";

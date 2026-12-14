@@ -5,6 +5,13 @@ import type {
   ProviderTelemetry,
 } from "./provider.js";
 import { addTelemetry, emptyTelemetry } from "./provider.js";
+import {
+  CooldownActiveError,
+  cooldownRemainingMs,
+  isRateLimitError,
+  noteRateLimited,
+  resetRateLimit,
+} from "./cooldown.js";
 
 /** Wait `ms` milliseconds. Used between retry attempts and for
  *  provider-side rate-limit windows (envelope 1002), which arrive
@@ -33,22 +40,43 @@ export async function withRetry<T>(
   opts: {
     sleeps?: number[] | undefined;
     isRetriable?: ((err: unknown) => boolean) | undefined;
+    /** Set by chatWithFallback and the image chain: enables the rate-limit
+     *  cooldown. When set, a rate-limit failure opens (or extends) the
+     *  provider's cooldown window and STOPS the backoff loop — the window,
+     *  not a 1–4 s sleep, governs the wait, so the error surfaces at once
+     *  and the fallback can take over. The next attempt inside the window
+     *  throws CooldownActiveError without touching the network. A success
+     *  clears the window. */
+    provider?: string | undefined;
   } = {},
 ): Promise<T> {
   const sleeps = opts.sleeps ?? [1000, 2000, 4000];
   const isRetriable = opts.isRetriable ?? (() => true);
+  const provider = opts.provider;
   let lastErr: unknown;
   // The requests the FAILED attempts burned. A discarded request is
   // still money and still wall-clock time, so it is carried into the
   // surviving response instead of vanishing with the error.
   let discarded = emptyTelemetry();
   for (let attempt = 0; attempt <= sleeps.length; attempt += 1) {
+    if (provider !== undefined) {
+      const remaining = cooldownRemainingMs(provider);
+      if (remaining > 0) throw new CooldownActiveError(provider, remaining);
+    }
     try {
       const out = await fn();
+      if (provider !== undefined) resetRateLimit(provider);
       return mergeTelemetry(out, discarded);
     } catch (err) {
       lastErr = err;
       discarded = addTelemetry(discarded, errorTelemetry(err));
+      if (provider !== undefined && isRateLimitError(err)) {
+        // The cooldown window now governs the wait; sleeping 1–4 s here
+        // would only delay the failover the caller needs.
+        noteRateLimited(provider, err);
+        setErrorTelemetry(err, discarded);
+        throw err;
+      }
       if (!isRetriable(err)) {
         setErrorTelemetry(err, discarded);
         throw err;
@@ -187,14 +215,33 @@ export async function chatWithFallback(
    *  long call (the primary burned its retry budget first). */
   failover: boolean;
 }> {
+  // A provider inside its rate-limit cooldown cannot serve anything; a
+  // call would burn a network round-trip (or, before 2026-12-13, minutes
+  // of backoff sleeps) before failing the same way. Skip straight to the
+  // fallback and let the receipt record the failover honestly.
+  const primaryCooling = cooldownRemainingMs(primary.name) > 0;
   try {
     const response = await withRetry(() => primary.chat(req), {
       sleeps: opts.sleeps,
       isRetriable: isTransientError,
+      provider: primary.name,
     });
     return { provider: primary.name, response, failover: false };
   } catch (err) {
-    if (!fallback || !isFallbackEligible(err)) throw err;
+    if (!fallback) {
+      // No fallback exists: this block must ALWAYS throw, either the
+      // cooldown window (how long to wait) or the primary's own error
+      // surfaced verbatim — never the null-provider crash below.
+      if (primaryCooling) {
+        throw new CooldownActiveError(
+          primary.name,
+          cooldownRemainingMs(primary.name),
+        );
+      }
+      throw err;
+    } else if (!primaryCooling && !isFallbackEligible(err)) {
+      throw err;
+    }
     // Strip `model`: the fallback must use its own default model.
     // Everything else rides along — including `thinking` and the two
     // bounds. Dropping `thinking` here would silently re-enable the

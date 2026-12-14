@@ -26,6 +26,8 @@ const FFMPEG_TIMEOUT_MS = 120_000;
 
 export interface MixOptions {
   narrationPaths: string[];
+  /** Resolved storyboard duration for scenes that hold after their narration. */
+  narrationMinimumDurationsSec?: (number | undefined)[];
   bgmPath: string;
   outPath: string;
   /**
@@ -60,6 +62,52 @@ export interface MixResult {
   outPath: string;
 }
 
+async function concatNarration(
+  opts: MixOptions,
+  tmpDir: string,
+): Promise<string> {
+  const tmpNarration = path.join(tmpDir, "narration.wav");
+  const lengths = opts.narrationMinimumDurationsSec;
+  let args: string[];
+  if (lengths?.some((duration) => duration !== undefined)) {
+    const labels = opts.narrationPaths.map((_, index) => `[scene${index}]`);
+    const filters = labels.map((label, index) => {
+      const duration = lengths[index];
+      const pad =
+        typeof duration === "number" &&
+        Number.isFinite(duration) &&
+        duration > 0
+          ? `,apad=whole_dur=${duration}`
+          : "";
+      return `[${index}:a]aformat=sample_rates=44100:channel_layouts=mono,asetpts=PTS-STARTPTS${pad}${label}`;
+    });
+    filters.push(`${labels.join("")}concat=n=${labels.length}:v=0:a=1[out]`);
+    args = [
+      ...opts.narrationPaths.flatMap((file) => ["-i", file]),
+      "-filter_complex",
+      filters.join(";"),
+      "-map",
+      "[out]",
+    ];
+  } else {
+    const listFile = path.join(tmpDir, "list.txt");
+    await writeFile(
+      listFile,
+      opts.narrationPaths
+        .map((file) => `file '${file.replace(/'/g, "'\\''")}'`)
+        .join("\n"),
+      "utf8",
+    );
+    args = ["-f", "concat", "-safe", "0", "-i", listFile];
+  }
+  await execFileAsync(
+    "ffmpeg",
+    ["-y", ...args, "-ar", "44100", "-ac", "1", tmpNarration],
+    { timeout: FFMPEG_TIMEOUT_MS },
+  );
+  return tmpNarration;
+}
+
 /**
  * Mix per-scene narration WAVs with a single BGM track into one container.
  *
@@ -88,33 +136,7 @@ export async function mixTracks(opts: MixOptions): Promise<MixResult> {
   const duckerThresholdLinear = dbToLinear(duckerThresholdDb);
 
   const tmpDir = await mkdtemp(path.join(path.dirname(opts.outPath), ".mix-"));
-  const listFile = path.join(tmpDir, "list.txt");
-  const tmpNarration = path.join(tmpDir, "narration.wav");
-  await writeFile(
-    listFile,
-    opts.narrationPaths
-      .map((p) => `file '${p.replace(/'/g, "'\\''")}'`)
-      .join("\n"),
-    "utf8",
-  );
-  await execFileAsync(
-    "ffmpeg",
-    [
-      "-y",
-      "-f",
-      "concat",
-      "-safe",
-      "0",
-      "-i",
-      listFile,
-      "-ar",
-      "44100",
-      "-ac",
-      "1",
-      tmpNarration,
-    ],
-    { timeout: FFMPEG_TIMEOUT_MS },
-  );
+  const tmpNarration = await concatNarration(opts, tmpDir);
 
   const filter = buildMixFilterGraph({
     bgmLinear,
@@ -281,33 +303,7 @@ export async function mixTracksWithSpec(
 
   // Step 1: concatenate narrations.
   const tmpDir = await mkdtemp(path.join(path.dirname(opts.outPath), ".mix-"));
-  const listFile = path.join(tmpDir, "list.txt");
-  const tmpNarration = path.join(tmpDir, "narration.wav");
-  await writeFile(
-    listFile,
-    opts.narrationPaths
-      .map((p) => `file '${p.replace(/'/g, "'\\''")}'`)
-      .join("\n"),
-    "utf8",
-  );
-  await execFileAsync(
-    "ffmpeg",
-    [
-      "-y",
-      "-f",
-      "concat",
-      "-safe",
-      "0",
-      "-i",
-      listFile,
-      "-ar",
-      "44100",
-      "-ac",
-      "1",
-      tmpNarration,
-    ],
-    { timeout: FFMPEG_TIMEOUT_MS },
-  );
+  const tmpNarration = await concatNarration(opts, tmpDir);
   // Probe concatenated narration duration so we can place the fade-out
   // at a concrete timestamp (afade=out:st=N requires an absolute second,
   // not the symbolic "END-N"). Shared probe throws on NaN — a NaN here

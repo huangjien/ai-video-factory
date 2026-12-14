@@ -121,7 +121,8 @@ export async function generateThumbnailImage(opts: {
     }
   }
   const route = mediaRouting("thumbnail");
-  const primary = opts.providerName ?? route.default;
+  // `openai` has no fallback-table entry — keep it as a chain-of-one.
+  const primary = (opts.providerName ?? route.default) as typeof route.default;
   const prompt = applyVisualIdentity(basePrompt, identity);
   if (prompt !== basePrompt) {
     console.log(

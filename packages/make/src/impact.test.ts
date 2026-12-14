@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -9,7 +9,8 @@ import { RENDERER_REVISION } from "@video/video-renderer";
 import { generateSceneVisuals } from "./index.js";
 import { computeMakeImpact, formatImpact } from "./impact.js";
 import { ttsCacheKey } from "./tts-cache.js";
-import { fileSha256 } from "./visual-cache.js";
+import { fileSha256, writeImageCacheSidecar } from "./visual-cache.js";
+import { planImageScenes } from "./image-plan.js";
 
 /**
  * v0.8 plan G2: the dry-run impact report is read-only and mirrors the
@@ -89,14 +90,64 @@ describe("computeMakeImpact", () => {
         "utf8",
       );
       const frag2 = extractSceneFragment(sb, "scene-02");
+      // The Title card paints the scene's own picture (PR 03): the
+      // picture is part of the scene's cache identity, so a sidecar
+      // written by a run that knew about it carries the picture digest.
       await writeFile(
         path.join(dir, "scenes", "01-scene-02.mp4.json"),
         JSON.stringify({
           sceneHash: hashSceneFragment(frag2 ?? ""),
           rendererRevision: RENDERER_REVISION,
+          imageHash: `sha256:${createHash("sha256")
+            .update("v1")
+            .digest("hex")
+            .slice(0, 16)}`,
         }),
         "utf8",
       );
+
+      // The pictures are the ones the last run made: their sidecars
+      // carry the cache key of the current inputs, so the plan reads
+      // them as cached and the frames stay cached. The narration is
+      // cached too — a narration that will be re-synthesized changes the
+      // scene's audio, so the frame cannot stay cached (PR 06).
+      const article = parseArticleWithRecovery(
+        await readFile(path.join(dir, "article.md"), "utf8"),
+      ).article;
+      await mkdir(path.join(dir, "assets", "audio"), { recursive: true });
+      for (const scene of article.scenes) {
+        const wav = path.join(dir, "assets", "audio", `${scene.id}.wav`);
+        await writeFile(wav, Buffer.from("RIFF"));
+        await writeFile(
+          `${wav}.json`,
+          JSON.stringify({
+            cacheKey: ttsCacheKey({
+              narration: scene.narration,
+              voice: "zh-CN-YunjianNeural",
+              pauseSec: undefined,
+              providerName: "edge",
+              language: "zh-CN",
+              voiceboxSpeed: undefined,
+              voiceboxSentencePauseSec: undefined,
+              holdAfterSec: scene.hold_after_sec,
+              leadInSec: scene.lead_in_sec,
+              model: undefined,
+            }),
+            bytes: 4,
+          }),
+          "utf8",
+        );
+      }
+      for (const entry of planImageScenes({
+        projectRoot: dir,
+        article,
+        provider: "mock",
+      })) {
+        writeImageCacheSidecar(
+          path.join(dir, "assets", "images", `scene_${entry.sceneNumber}.jpg`),
+          entry.cacheKey,
+        );
+      }
 
       const fresh = await computeMakeImpact(dir, { imageProvider: "mock" });
       expect(fresh.scenesRender).toEqual([]);
@@ -313,6 +364,70 @@ describe("computeMakeImpact", () => {
       expect(formatImpact(impact).join("\n")).toContain(
         "storyboard drift: scene_1",
       );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+// PR 06 (production acceptance): after a narration edit the dry-run
+// reported BOTH scenes and the mix as cached, while the run re-rendered
+// one scene and re-mixed. The table must not under-predict.
+describe("computeMakeImpact — a changed narration is a changed scene", () => {
+  it("predicts the re-render and the re-mix of a scene whose narration changed", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "impact-narration-"));
+    try {
+      await mkdir(path.join(dir, "scenes"), { recursive: true });
+      await mkdir(path.join(dir, "storyboard"), { recursive: true });
+      await mkdir(path.join(dir, "assets", "audio"), { recursive: true });
+      await writeFile(path.join(dir, "article.md"), ARTICLE, "utf8");
+      await writeFile(
+        path.join(dir, "audio-config.yaml"),
+        "voice: zh-CN-YunjianNeural\nbgm: calm\n",
+        "utf8",
+      );
+      const sb = `project:\n  id: impact\n  language: zh-CN\nscenes:\n  - id: scene-01\n    visual:\n      component: ImageBackground\n      props:\n        src: assets/images/scene_1.jpg\n  - id: scene-02\n    visual:\n      component: ImageBackground\n      props:\n        src: assets/images/scene_2.jpg\n`;
+      await writeFile(
+        path.join(dir, "storyboard", "storyboard.yaml"),
+        sb,
+        "utf8",
+      );
+      await mkdir(path.join(dir, "assets", "images"), { recursive: true });
+      await writeFile(path.join(dir, "assets", "images", "scene_1.jpg"), "v1");
+      await writeFile(path.join(dir, "assets", "images", "scene_2.jpg"), "v1");
+      const article = parseArticleWithRecovery(
+        await readFile(path.join(dir, "article.md"), "utf8"),
+      ).article;
+      // The narration of scene 1 is the one that changed: its WAV is
+      // missing, so it will be synthesized again.
+      const wav = path.join(dir, "assets", "audio", "scene_2.wav");
+      await writeFile(wav, Buffer.from("RIFF"));
+      await writeFile(
+        `${wav}.json`,
+        JSON.stringify({
+          cacheKey: ttsCacheKey({
+            narration: article.scenes[1]!.narration,
+            voice: "zh-CN-YunjianNeural",
+            pauseSec: undefined,
+            providerName: "edge",
+            language: "zh-CN",
+            voiceboxSpeed: undefined,
+            voiceboxSentencePauseSec: undefined,
+            holdAfterSec: undefined,
+            leadInSec: undefined,
+            model: undefined,
+          }),
+          bytes: 4,
+        }),
+        "utf8",
+      );
+      const impact = await computeMakeImpact(dir, { imageProvider: "mock" });
+      // Scene 1's narration will be synthesized again → its frame is
+      // stale → the table must say so.
+      expect(impact.ttsSynthesize).toContain("scene_1");
+      expect(impact.scenesRender).toContain("scene_1");
+      // The mix reads the preview and the narration: it must re-mix.
+      expect(impact.mixRemix).toBe(true);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

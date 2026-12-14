@@ -164,6 +164,34 @@ describe("verticalArticleMd", () => {
 });
 
 describe("runVertical", () => {
+  it("checks the master approval before requesting a shortened script", async () => {
+    const proj = path.join(repoRoot, "projects", "demo-film");
+    writeFileSync(path.join(proj, "article.md"), CAST_ARTICLE);
+    writeFileSync(
+      path.join(repoRoot, "backlog.yaml"),
+      `schema: backlog/1
+ideas:
+  - id: 2026-12-13-demo-film
+    topic: 小说改编
+    kind: novel
+    status: drafted
+    source: manual
+    created: "2026-12-13"
+    project: demo-film
+`,
+    );
+    const source = parseArticle(CAST_ARTICLE);
+    draftChat.mockResolvedValue({
+      content: JSON.stringify({ scenes: source.scenes }),
+      usage: { input: 1, output: 1 },
+    });
+
+    expect(await runVertical({ project: "demo-film", cwd: repoRoot })).toBe(2);
+    expect(draftChat).not.toHaveBeenCalled();
+    expect(makeMock).not.toHaveBeenCalled();
+    expect(existsSync(verticalRootFor(proj))).toBe(false);
+  });
+
   it.each(["hero", undefined, "unknown"])(
     "checks adapted scene casting before rendering (%s)",
     async (role) => {

@@ -7,10 +7,21 @@
  *  single-voiced). Everything here is pure; the synthesis lives in
  *  `runVoiceCast` (index.ts). */
 
-import { copyFile, readFile, writeFile } from "node:fs/promises";
+import {
+  mkdtemp,
+  readFile,
+  rename,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
 import path from "node:path";
 
-import { parseArticle, type ParsedArticle } from "@video/draft";
+import {
+  applyRevisionToMarkdown,
+  parseArticle,
+  type ParsedArticle,
+} from "@video/draft";
 import { stripReasoning } from "@video/llm";
 import { fillPrompt, loadPrompt } from "@video/prompts";
 
@@ -91,9 +102,13 @@ export interface VoiceCastDecision {
   roles: VoiceCastRole[];
 }
 
-/** Paired double quotes, curly or straight. The `s` flag lets a quote
- *  span the line breaks of a block-scalar narration. */
-export const QUOTE_PATTERN = /“.*?”|".*?"/gs;
+/** Paired quote marks: curly or straight double quotes, and the CJK
+ *  corner brackets 「」 and 『』 — Chinese fiction marks spoken lines with
+ *  them, and a dialogue the parser cannot see is a character who never
+ *  speaks (PR 07: two 《雨钱》 lines counted as zero quoted lines).
+ *  The `s` flag lets a quote span the line breaks of a block-scalar
+ *  narration. */
+export const QUOTE_PATTERN = /“.*?”|".*?"|「.*?」|『.*?』/gs;
 
 export function quoteCount(narration: string): number {
   return [...narration.matchAll(QUOTE_PATTERN)].length;
@@ -313,6 +328,7 @@ export function dubProviderFor(opts: {
 function cleanSpeech(text: string): string {
   return text
     .replace(/[“”"]/g, "")
+    .replace(/[「」『』]/g, "")
     .replace(/’/g, "'")
     .replace(/\s+/g, " ")
     .trim();
@@ -515,47 +531,78 @@ export async function rewriteReportedSpeech(opts: {
   return out;
 }
 
-/** Write accepted rewrites into article.md (the human-edit source), keeping
- *  the FIRST original as article.md.bak so a later run never overwrites
- *  it, and return the article as it now reads. */
+/** Apply approved narration from the exact article revision the operator reviewed. */
 export async function applyVoiceCastRewrite(
   projectRoot: string,
-  rewrites: Record<string, ReportedRewrite>,
+  article: ParsedArticle,
+  narrations: Readonly<Record<string, string>>,
 ): Promise<ParsedArticle["scenes"]> {
   const articlePath = path.join(projectRoot, "article.md");
-  const backupPath = `${articlePath}.bak`;
-  const text = await readFile(articlePath, "utf8");
-  const ids = Object.keys(rewrites);
-  if (ids.length === 0) return parseArticle(text).scenes;
+  const { markdown, scenes } = article;
+  for (const id of Object.keys(narrations)) {
+    if (scenes.filter((scene) => scene.id === id).length !== 1) {
+      throw new Error(
+        `Voice cast proposal does not identify a unique scene: ${id}`,
+      );
+    }
+  }
+  const expected = scenes.map((scene) => ({
+    ...scene,
+    narration: Object.hasOwn(narrations, scene.id)
+      ? narrations[scene.id]!.trimEnd() +
+        (scene.narration.match(/\n+$/)?.[0] ?? "")
+      : scene.narration,
+  }));
+  const { markdown: next } = applyRevisionToMarkdown(
+    markdown,
+    { scenes },
+    { scenes: expected },
+  );
+  const edited = parseArticle(next).scenes;
+  if (
+    expected.some(
+      (scene, index) =>
+        scene.id !== edited[index]?.id ||
+        scene.narration.trim() !== edited[index]?.narration.trim(),
+    )
+  ) {
+    throw new Error(
+      "Could not apply the proposed narration to the article's scene YAML",
+    );
+  }
+  if (
+    expected.every(
+      (scene, index) =>
+        scene.narration.trim() === scenes[index]?.narration.trim(),
+    )
+  ) {
+    return scenes;
+  }
+  const tempDir = await mkdtemp(path.join(projectRoot, ".voice-cast-"));
   try {
-    await readFile(backupPath, "utf8");
-  } catch {
-    await copyFile(articlePath, backupPath);
-  }
-  const lines = text.split("\n");
-  let current: string | undefined;
-  let inNarration = false;
-  const out: string[] = [];
-  for (const line of lines) {
-    const id = /^  - id: (\S+)$/.exec(line)?.[1];
-    if (id !== undefined) {
-      current = id;
-      inNarration = false;
-      out.push(line);
-      continue;
+    const candidate = path.join(tempDir, "article.md");
+    const mode = (await stat(articlePath)).mode & 0o777;
+    await writeFile(candidate, next, { encoding: "utf8", mode });
+    if ((await readFile(articlePath, "utf8")) !== markdown) {
+      throw new Error(
+        "article.md changed. Prepare and review a new voice cast proposal.",
+      );
     }
-    if (current !== undefined && rewrites[current] !== undefined) {
-      if (line.startsWith("    narration: |")) {
-        out.push(line, `      ${rewrites[current]!.narration}`);
-        inNarration = true;
-        continue;
-      }
-      if (inNarration && line.startsWith("      ")) continue;
+    await writeFile(`${articlePath}.bak`, markdown, {
+      encoding: "utf8",
+      flag: "wx",
+      mode,
+    }).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "EEXIST") throw error;
+    });
+    if ((await readFile(articlePath, "utf8")) !== markdown) {
+      throw new Error(
+        "article.md changed. Prepare and review a new voice cast proposal.",
+      );
     }
-    inNarration = false;
-    out.push(line);
+    await rename(candidate, articlePath);
+    return edited;
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
   }
-  const next = out.join("\n");
-  await writeFile(articlePath, next, "utf8");
-  return parseArticle(next).scenes;
 }

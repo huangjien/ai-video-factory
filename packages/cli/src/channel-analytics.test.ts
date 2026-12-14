@@ -786,12 +786,16 @@ describe("pullYouTube", () => {
       "www.googleapis.com/youtube/v3/playlistItems",
       "www.googleapis.com/youtube/v3/playlistItemsp2",
       "www.googleapis.com/youtube/v3/videos",
+      // 2026-12-13: per-video retention — one analytics call per video
+      "youtubeanalytics.googleapis.com/v2/reports",
       "youtubeanalytics.googleapis.com/v2/reports",
     ]);
     // A missing Analytics API is a note on the report, not a failed pull.
-    expect(notes).toEqual([
-      "完播率/订阅转化不可用：YouTube Analytics API 未在此项目启用，启用后自动出现：https://console.developers.google.com/apis/api/youtubeanalytics/overview?project=1",
-    ]);
+    // 2026-12-13: the per-video pull reports the raw 403 — the message
+    // carries the console enable link verbatim.
+    expect(notes).toHaveLength(1);
+    expect(notes[0]).toContain("has not been used in project");
+    expect(notes[0]).toContain("console.developers.google.com");
   });
 
   it("carries the token on every Data API call and nowhere else", async () => {
@@ -804,18 +808,17 @@ describe("pullYouTube", () => {
     ).toBe(true);
   });
 
-  it("adds retention when the Analytics API answers", async () => {
+  it("adds retention when the Analytics API answers (per-video filters)", async () => {
     const withAnalytics: Handler = (url, init) =>
       url.hostname === "youtubeanalytics.googleapis.com"
         ? jsonResponse(200, {
-            columnHeaders: [
-              { name: "video" },
-              { name: "averageViewPercentage" },
-              { name: "subscribersGained" },
-            ],
+            columnHeaders: [{ name: "averageViewPercentage" }],
             rows: [
-              ["v1", 42.5, 3],
-              ["v3", 61.25, 0],
+              [
+                (url.searchParams.get("filters") ?? "").includes("v1")
+                  ? 42.5
+                  : 61.25,
+              ],
             ],
           })
         : youtubeRoutes(url, init);
@@ -824,12 +827,7 @@ describe("pullYouTube", () => {
       sleep: noWait,
     });
     expect(notes).toEqual([]);
-    expect(
-      rows.map((row) => [row.retentionPct, row.subscribersGained]),
-    ).toEqual([
-      [42.5, 3],
-      [61.25, 0],
-    ]);
+    expect(rows.map((row) => row.retentionPct)).toEqual([42.5, 61.25]);
   });
 
   it("an upload-only token is reported as the command that fixes it", async () => {
@@ -1298,7 +1296,7 @@ describe("runChannelAnalytics", () => {
       "wechat:wechat-1",
     ]);
     expect(data.notes).toEqual([
-      expect.stringContaining("未在此项目启用"),
+      expect.stringContaining("has not been used in project"),
       "1 个 B 站视频读取统计失败（已删除或审核中），已跳过",
       "微信视频号接口未提供完播率。",
     ]);
@@ -1315,7 +1313,7 @@ describe("runChannelAnalytics", () => {
     expect(out).toMatch(/✓ YouTube 2 部公开 · Bilibili 1 部/);
     expect(out).toContain(`report → docs/analytics/${TODAY_RUN}-report.md`);
     expect(out).toContain("对比：无更早的快照（首次）");
-    expect(out).toContain("! 完播率/订阅转化不可用");
+    expect(out).toContain("! 完播率不可用");
   });
 
   it("compares against an earlier snapshot when there is one", async () => {

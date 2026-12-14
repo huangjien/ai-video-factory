@@ -11,11 +11,14 @@ import {
   importAnalyticsSnapshot,
   openBacklogDb,
   patchIdeas,
+  pruneTable,
+  tableRows,
   publishReceiptsOf,
   readIdeas,
   tableCounts,
   upsertIdeas,
   verifyStore,
+  verifyTable,
 } from "./backlog-db.js";
 
 /**
@@ -391,3 +394,51 @@ describe.skipIf(!sqliteAvailable())(
     });
   },
 );
+
+describe.skipIf(!sqliteAvailable())("the tables the sources own", () => {
+  it("counts the rows the sources do not have", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      for (let n = 0; n < 6; n += 1) {
+        db.prepare("INSERT INTO videos (platform, video_id) VALUES (?, ?)").run(
+          "youtube",
+          `vid-${n}`,
+        );
+      }
+      const drift = verifyTable(db, "videos", new Set<string>());
+      expect(drift.length).toBeGreaterThan(0);
+      expect(drift.join("\n")).toContain(
+        "videos: 0 row(s) missing in db, 6 row(s) only in db",
+      );
+    } finally {
+      db.close();
+    }
+  });
+
+  it("says which table has no shape", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      expect(() => tableRows(db, "nonsense")).toThrow("no row shape");
+    } finally {
+      db.close();
+    }
+  });
+
+  it("keeps the table whole when a delete fails", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      db.prepare("INSERT INTO videos (platform, video_id) VALUES (?, ?)").run(
+        "youtube",
+        "vid-1",
+      );
+      db.exec(
+        "CREATE TRIGGER no_delete BEFORE DELETE ON videos BEGIN SELECT RAISE(ABORT, 'no'); END",
+      );
+      expect(() => pruneTable(db, "videos", new Set<string>())).toThrow();
+      // The transaction rolled back: the row is still there.
+      expect(tableRows(db, "videos").size).toBe(1);
+    } finally {
+      db.close();
+    }
+  });
+});

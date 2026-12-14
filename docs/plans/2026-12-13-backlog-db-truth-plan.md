@@ -89,8 +89,9 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 
 **改什么**
 
-- `packages/cli/src/db-command.ts`：`runDbVerify` 不再只比 `ideas`，逐表比：ideas/videos/video_metrics/judge_runs/judge_rankings/run_steps/lessons/idea_events/publish_receipts/links。
-- `packages/cli/src/db-command.ts` + `backlog-db.ts`：`runDbImport` 对每张表做收敛（源没了就删对应行），不只收敛 `ideas`。
+- `packages/cli/src/backlog-db.ts`：新增 `SOURCE_TABLES`（每张表的行怎么命名）、`tableRows`、`pruneTable`、`pruneTables`、`verifyTable`、`verifyTables`、`tableKey`——行身份只有一处定义，源与库不可能各说各话。
+- `packages/cli/src/db-command.ts`：`runDbVerify` 不再只比 `ideas`，逐表比：ideas（按 payload）/videos/video_metrics/judge_runs/judge_rankings/run_steps/lessons/idea_events/publish_receipts/links（按行的身份）。
+- `packages/cli/src/db-command.ts`：`runDbImport` 对每张表做收敛（源没了就删对应行），不只收敛 `ideas`。
 
 **验收**
 
@@ -101,6 +102,8 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 **规模** 中（2 个文件 + 逐表对账逻辑 + 单测）
 
 **依赖** DB-01（`links` 的两列要进 verify 的比较范围）
+
+**与原计划的偏离**（2026-12-14 实测后改，见本文件末尾裁决记录）
 
 ---
 
@@ -235,6 +238,40 @@ json_patch('{}',              '{"a":[null,1]}')    →  {"a":[null,1]}   ← 数
 文件侧是 TypeScript 自己合并的，库侧是 `json_patch` 合并的——两边不一致就是「文件说 A、库说 B」。所以 TS 侧照 SQLite 的规则写，并拿属性测试（200 组随机 JSON，200 组随机差量）把两边钉在一起；第一次跑就抓到上面这条差异。另一条实测差异是 SQLite 的 JSONB 把「像整数的键」排在前面（存储细节，不是合并规则）——store 的键是字段名、阶段名、lane 名，不会是整数，所以测试里把这种键排除掉。
 
 **顺带钉住的一条**：`judge --refresh` 清掉的评分不会留在库里（权威写整份替换，`patchIdeas` 的差量里字段消失即 null = 删除）。
+
+### DB-03（2026-12-14）：逐表比的是「行的身份」，不是「行的内容」
+
+**偏离一：除 `ideas` 外，每张表按行的身份比，不按每一列比。**
+
+原计划写「逐表比」，没说比什么。按列比要在每张表上写一份字段清单（十张表、几十列），清单和导入的写法一旦不同步，漂移就永远查不出来。改成按「行的身份」比：每张表有一把键（`videos` 是 `platform|video_id`，`video_metrics` 是 `platform|video_id|observed_at`，`run_steps` 是 `run_id`……），源与库用**同一把键**（`SOURCE_TABLES` 只定义一次，源侧用 `tableKey()` 取），比的是「该有的行在不在」。
+
+**偏离二：漂移按表报数，不逐行报。**
+
+一次观测空表就是 2,832 行，逐行打印会把终端淹掉。按表报：「`video_metrics: 2832 row(s) missing in db`」，再附前 5 行的样本。
+
+**实测（真库，2026-12-14）**：把 `video_metrics`、`videos`、`judge_runs`、`judge_rankings`、`run_steps` 全清空后 `video db verify`：
+
+```
+改之前：✓ no drift — the database and backlog.yaml agree   exit 0      ← 假绿
+改之后：! videos: 665 row(s) missing in db, 0 row(s) only in db
+        ! video_metrics: 2832 row(s) missing in db, 0 row(s) only in db
+        ! judge_rankings: 136 row(s) missing in db, 0 row(s) only in db
+        ✗ 10 difference(s) — the database wins               exit 1
+```
+
+**收敛（真库副本）**：删掉 `docs/analytics/2026-12-13-data.json` 后重跑 `video db import`：
+
+```
+改之前：556 行残留（该日期的观测行永远留着）
+改之后：✓ video_metrics: 556 stale row(s) dropped
+        ✓ videos: 79 stale row(s) dropped
+        ✓ run_steps: 106 stale row(s) dropped
+        第二次 import：各表计数不变，verify → ✓ no drift（exit 0）
+```
+
+那 106 行 `run_steps` 是设计 §2.3 已记录的孤儿（`projects/<slug>/runs/` 目录早没了，行还在库里）——收敛规则正是为它们写的。
+
+**顺带钉住的一条**：`ideas` 仍按 payload 比（逐行逐字段），其余表按身份比。所以「文件里少了一个字段」这种漂移仍会被抓到，而「表里多了一行没有源的行」现在也会。
 
 ### 其余待回填
 

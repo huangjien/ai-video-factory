@@ -6,6 +6,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { loadLessonStore } from "@video/learn";
 import type { RunRecord } from "@video/workflow";
 import { findRepoRoot } from "./repo-root.js";
+import type { BacklogStore } from "./backlog-store.js";
 import { loadBacklogStore, readBacklogFile } from "./backlog-store.js";
 import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
 import {
@@ -15,10 +16,13 @@ import {
   importLessons,
   importRunRecords,
   openBacklogDb,
+  pruneTables,
   publishReceiptsOf,
   tableCounts,
+  tableKey,
   upsertIdeas,
   verifyStore,
+  verifyTables,
 } from "./backlog-db.js";
 import {
   projectCosts,
@@ -136,6 +140,81 @@ function judgeCaches(
   return found;
 }
 
+/** The rows the sources on disk name, per table — the shape the
+ *  database must be in. Both the import (which writes them) and the
+ *  verify (which compares them) read this, so the two never disagree
+ *  about what is on disk.
+ *
+ *  The keys are the database's own keys: the sources and the database
+ *  must name the same facts the same way. */
+function sourceRows(
+  repoRoot: string,
+  store: BacklogStore,
+): Map<string, Set<string>> {
+  const rows = new Map<string, Set<string>>();
+  const keys = (table: string): Set<string> => {
+    const found = rows.get(table);
+    if (found !== undefined) return found;
+    const created = new Set<string>();
+    rows.set(table, created);
+    return created;
+  };
+  // The store's nested maps: the events, the receipts and the links
+  // belong to the entries that carry them.
+  for (const idea of store.ideas) {
+    for (const [stage, at] of Object.entries(idea.progress ?? {})) {
+      keys("idea_events").add(
+        tableKey("idea_events", {
+          idea_id: idea.id,
+          stage,
+          at,
+        }),
+      );
+    }
+    for (const lane of Object.keys(idea.publish ?? {})) {
+      keys("publish_receipts").add(
+        tableKey("publish_receipts", { idea_id: idea.id, lane }),
+      );
+    }
+    for (const lane of Object.keys(idea.links ?? {})) {
+      keys("links").add(tableKey("links", { idea_id: idea.id, lane }));
+    }
+  }
+  // The analytics snapshots: every file is an observation day, and the
+  // rows are the videos the listing showed that day.
+  for (const { observedAt, snapshot } of analyticsSnapshots(repoRoot)) {
+    for (const row of snapshot.rows) {
+      keys("videos").add(
+        tableKey("videos", { platform: row.platform, video_id: row.id }),
+      );
+      keys("video_metrics").add(
+        tableKey("video_metrics", {
+          platform: row.platform,
+          video_id: row.id,
+          observed_at: observedAt,
+        }),
+      );
+    }
+  }
+  for (const lesson of loadLessonStore(repoRoot).lessons) {
+    keys("lessons").add(tableKey("lessons", { id: lesson.id }));
+  }
+  for (const group of runRecords(repoRoot)) {
+    for (const record of group.records) {
+      keys("run_steps").add(tableKey("run_steps", { run_id: record.run_id }));
+    }
+  }
+  for (const cache of judgeCaches(repoRoot)) {
+    keys("judge_runs").add(tableKey("judge_runs", { run_id: cache.runId }));
+    for (const rank of cache.record.ranking ?? []) {
+      keys("judge_rankings").add(
+        tableKey("judge_rankings", { run_id: cache.runId, idea_id: rank.id }),
+      );
+    }
+  }
+  return rows;
+}
+
 /** Build or refresh the database from what is on disk. Idempotent: a
  *  second run writes nothing that already matches. */
 export async function runDbImport(
@@ -186,6 +265,15 @@ export async function runDbImport(
     }
     console.log(`✓ judge rankings: ${rankings}`);
 
+    // The database is a mirror of what is on disk: a source that is
+    // gone takes its rows with it. Without this the database keeps
+    // the observations of a snapshot that was deleted, and the mirror
+    // and the files disagree forever.
+    const sources = sourceRows(repoRoot, store);
+    for (const { table, dropped } of pruneTables(handle, sources)) {
+      console.log(`✓ ${table}: ${dropped} stale row(s) dropped`);
+    }
+
     console.log(`→ ${backlogDbPath(repoRoot)}`);
     return 0;
   } finally {
@@ -207,7 +295,13 @@ export function runDbVerify(opts: { cwd?: string | undefined } = {}): number {
   try {
     // The file is read raw — the mirror reconciles on a normal load, and
     // verify must see the difference, not the reconciled state.
-    const drift = verifyStore(handle, readBacklogFile(repoRoot));
+    const store = readBacklogFile(repoRoot);
+    // Every table the sources own, not just the ideas: an empty
+    // observation table used to look like agreement.
+    const drift = [
+      ...verifyStore(handle, store),
+      ...verifyTables(handle, sourceRows(repoRoot, store)),
+    ];
     for (const line of drift) console.log(`  ! ${line}`);
     console.log(
       drift.length === 0
@@ -281,7 +375,9 @@ export function runDbStats(opts: { cwd?: string | undefined } = {}): number {
       );
     }
 
-    console.log("\nprovider performance (reach is the projects' reach, not the provider's own):");
+    console.log(
+      "\nprovider performance (reach is the projects' reach, not the provider's own):",
+    );
     for (const row of providerPerformance(handle)) {
       console.log(
         `  ${row.provider}: ${String(row.cost)} USD, ${String(row.steps)} 步, ${String(row.projects)} 个项目, ${String(row.films)} 部, ${String(row.views)} 播放`,
@@ -289,10 +385,7 @@ export function runDbStats(opts: { cwd?: string | undefined } = {}): number {
     }
 
     const unattributed = unattributedSpend(handle);
-    if (
-      unattributed.projects.length > 0 ||
-      unattributed.providers.length > 0
-    ) {
+    if (unattributed.projects.length > 0 || unattributed.providers.length > 0) {
       console.log("\nspend with no published video to attribute it to:");
       for (const row of unattributed.projects) {
         console.log(`  ${row.project}: ${String(row.cost)} USD`);
@@ -301,9 +394,7 @@ export function runDbStats(opts: { cwd?: string | undefined } = {}): number {
         // A provider's steps that ran on no project carry no cost at
         // all — say that, do not print a zero.
         const cost =
-          row.cost === null
-            ? "成本未记录"
-            : `${String(row.cost)} USD`;
+          row.cost === null ? "成本未记录" : `${String(row.cost)} USD`;
         console.log(`  ${row.provider}: ${cost}，${String(row.steps)} 步`);
       }
     }

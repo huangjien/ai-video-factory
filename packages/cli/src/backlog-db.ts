@@ -1,6 +1,11 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
-import type { DatabaseSync, SQLOutputValue, StatementSync } from "node:sqlite";
+import type {
+  DatabaseSync,
+  SQLInputValue,
+  SQLOutputValue,
+  StatementSync,
+} from "node:sqlite";
 import { openSqlite } from "./sqlite.js";
 import type { RunRecord } from "@video/workflow";
 import type { Lesson } from "@video/learn";
@@ -720,6 +725,188 @@ export function ideasCarryOrder(db: DatabaseSync): boolean {
  *  `backlog.yaml` expects. */
 export function exportStore(db: DatabaseSync): BacklogStore {
   return { schema: EXPORTED_STORE_SCHEMA, ideas: readIdeas(db) };
+}
+
+/** How a row of each table is named. The key is what makes two rows
+ *  the same row: the sources on disk and the database must name the
+ *  same facts the same way, or the two drift apart quietly. */
+export interface TableShape {
+  /** the columns that make a row what it is */
+  columns: string[];
+  /** the row's key */
+  key: (row: Record<string, unknown>) => string;
+}
+
+/** The tables the sources on disk own, and how their rows are named.
+ *  The `ideas` table is not here: it is compared by its payload, not
+ *  by its key. */
+export const SOURCE_TABLES: Record<string, TableShape> = {
+  idea_events: {
+    columns: ["idea_id", "stage", "at"],
+    key: (row) => `${row["idea_id"]}|${row["stage"]}|${row["at"]}`,
+  },
+  publish_receipts: {
+    columns: ["idea_id", "lane"],
+    key: (row) => `${row["idea_id"]}|${row["lane"]}`,
+  },
+  links: {
+    columns: ["idea_id", "lane"],
+    key: (row) => `${row["idea_id"]}|${row["lane"]}`,
+  },
+  videos: {
+    columns: ["platform", "video_id"],
+    key: (row) => `${row["platform"]}|${row["video_id"]}`,
+  },
+  video_metrics: {
+    columns: ["platform", "video_id", "observed_at"],
+    key: (row) => `${row["platform"]}|${row["video_id"]}|${row["observed_at"]}`,
+  },
+  judge_runs: {
+    columns: ["run_id"],
+    key: (row) => String(row["run_id"]),
+  },
+  judge_rankings: {
+    columns: ["run_id", "idea_id"],
+    key: (row) => `${row["run_id"]}|${row["idea_id"]}`,
+  },
+  lessons: {
+    columns: ["id"],
+    key: (row) => String(row["id"]),
+  },
+  run_steps: {
+    columns: ["run_id"],
+    key: (row) => String(row["run_id"]),
+  },
+};
+
+/** Every row of a table, keyed by what makes it the same row. */
+export function tableRows(
+  db: DatabaseSync,
+  table: string,
+): Map<string, Record<string, unknown>> {
+  const shape = SOURCE_TABLES[table];
+  if (shape === undefined) {
+    throw new BacklogDbError(`no row shape for table ${table}`);
+  }
+  const rows = new Map<string, Record<string, unknown>>();
+  for (const row of db
+    .prepare(`SELECT ${shape.columns.join(", ")} FROM ${table}`)
+    .all()) {
+    rows.set(shape.key(row), row);
+  }
+  return rows;
+}
+
+/** Drop the rows the sources no longer name. The database is a mirror
+ *  of what is on disk: a source that is gone takes its rows with it.
+ *  Returns how many rows went. */
+export function pruneTable(
+  db: DatabaseSync,
+  table: string,
+  expected: Set<string>,
+): number {
+  const shape = SOURCE_TABLES[table];
+  if (shape === undefined) {
+    throw new BacklogDbError(`no row shape for table ${table}`);
+  }
+  const present = tableRows(db, table);
+  const stale = [...present.keys()].filter((key) => !expected.has(key));
+  if (stale.length === 0) return 0;
+  const where = shape.columns.map((column) => `${column} = ?`).join(" AND ");
+  const drop = db.prepare(`DELETE FROM ${table} WHERE ${where}`);
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    for (const key of stale) {
+      const row = present.get(key)!;
+      drop.run(
+        ...shape.columns.map(
+          (column) => (row[column] ?? null) as SQLInputValue,
+        ),
+      );
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+  return stale.length;
+}
+
+/** The drift between a table and what the sources name: the rows the
+ *  sources have and the table does not, and the rows the table has
+ *  and the sources do not. */
+export function verifyTable(
+  db: DatabaseSync,
+  table: string,
+  expected: Set<string>,
+): string[] {
+  const present = tableRows(db, table);
+  const drift: string[] = [];
+  let missing = 0;
+  let extra = 0;
+  for (const key of expected) {
+    if (present.has(key)) continue;
+    missing += 1;
+    if (drift.length < 5) drift.push(`${table}: missing in db: ${key}`);
+  }
+  for (const key of present.keys()) {
+    if (expected.has(key)) continue;
+    extra += 1;
+    if (drift.length < 5) drift.push(`${table}: only in db: ${key}`);
+  }
+  const rest = missing + extra - drift.length;
+  if (rest > 0) {
+    drift.push(
+      `${table}: ${missing} row(s) missing in db, ${extra} row(s) only in db`,
+    );
+  }
+  return drift;
+}
+
+/** The drift in every table the sources own. A table the sources say
+ *  nothing about is empty in the database — that is what "the sources
+ *  are the truth" means for a table whose source file is gone. */
+export function verifyTables(
+  db: DatabaseSync,
+  expected: Map<string, Set<string>>,
+): string[] {
+  const drift: string[] = [];
+  for (const table of Object.keys(SOURCE_TABLES)) {
+    drift.push(
+      ...verifyTable(db, table, expected.get(table) ?? new Set<string>()),
+    );
+  }
+  return drift;
+}
+
+/** Drop the rows the sources no longer name, table by table. The
+ *  database is a mirror of what is on disk: a source that is gone
+ *  takes its rows with it. */
+export function pruneTables(
+  db: DatabaseSync,
+  expected: Map<string, Set<string>>,
+): { table: string; dropped: number }[] {
+  const dropped: { table: string; dropped: number }[] = [];
+  for (const table of Object.keys(SOURCE_TABLES)) {
+    const count = pruneTable(
+      db,
+      table,
+      expected.get(table) ?? new Set<string>(),
+    );
+    if (count > 0) dropped.push({ table, dropped: count });
+  }
+  return dropped;
+}
+
+/** The key a row of a table is known by — the same key the database
+ *  names it by, so the sources and the database cannot disagree about
+ *  what makes a row the same row. */
+export function tableKey(table: string, row: Record<string, unknown>): string {
+  const shape = SOURCE_TABLES[table];
+  if (shape === undefined) {
+    throw new BacklogDbError(`no row shape for table ${table}`);
+  }
+  return shape.key(row);
 }
 
 /** The drift between what the DB holds and what the store on disk says.

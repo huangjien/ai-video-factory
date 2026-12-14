@@ -180,6 +180,34 @@ describe.skipIf(!sqliteAvailable())("video db import", () => {
       consoleOutput.some((line) => line.includes("0 written, 1 unchanged")),
     ).toBe(true);
   });
+
+  it("takes the rows of a source that is gone", async () => {
+    await runDbImport({ cwd: repoRoot });
+    rmSync(path.join(repoRoot, "docs", "analytics", "2026-12-11-data.json"));
+    await runDbImport({ cwd: repoRoot });
+    const db = openBacklogDb(repoRoot);
+    try {
+      const counts = tableCounts(db);
+      expect(counts["video_metrics"]).toBe(0);
+      expect(counts["videos"]).toBe(0);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("takes the run record whose file is gone", async () => {
+    await runDbImport({ cwd: repoRoot });
+    rmSync(
+      path.join(repoRoot, "runs", "make-zh-2026-12-11T09-00-00.000Z-001.yaml"),
+    );
+    await runDbImport({ cwd: repoRoot });
+    const db = openBacklogDb(repoRoot);
+    try {
+      expect(tableCounts(db)["run_steps"]).toBe(0);
+    } finally {
+      db.close();
+    }
+  });
 });
 
 describe.skipIf(!sqliteAvailable())("video db verify", () => {
@@ -206,6 +234,29 @@ describe.skipIf(!sqliteAvailable())("video db verify", () => {
     consoleErrors = [];
     expect(runDbVerify({ cwd: repoRoot })).toBe(1);
     expect(consoleErrors.join("\n")).toContain("video db import");
+  });
+
+  it("reports the drift when a table the sources own is empty", async () => {
+    await runDbImport({ cwd: repoRoot });
+    // The observations are gone from the database but still on disk:
+    // the tables the sources own are compared, not just the ideas.
+    const db = openBacklogDb(repoRoot);
+    try {
+      db.exec("DELETE FROM video_metrics");
+    } finally {
+      db.close();
+    }
+    consoleOutput = [];
+    expect(runDbVerify({ cwd: repoRoot })).toBe(1);
+    expect(consoleOutput.join("\n")).toContain("video_metrics");
+  });
+
+  it("reports the drift when a table holds rows the sources do not", async () => {
+    await runDbImport({ cwd: repoRoot });
+    rmSync(path.join(repoRoot, "docs", "analytics", "2026-12-11-data.json"));
+    consoleOutput = [];
+    expect(runDbVerify({ cwd: repoRoot })).toBe(1);
+    expect(consoleOutput.join("\n")).toContain("only in db");
   });
 });
 

@@ -269,16 +269,18 @@ export function migrateBacklogDb(db: DatabaseSync): void {
     .prepare("PRAGMA table_info(links)")
     .all()
     .map((row) => String(row["name"]));
-  const addedPlatform = !linkColumns.includes("platform");
-  if (addedPlatform) {
+  if (!linkColumns.includes("platform")) {
     db.exec("ALTER TABLE links ADD COLUMN platform TEXT");
   }
   if (!linkColumns.includes("video_id")) {
     db.exec("ALTER TABLE links ADD COLUMN video_id TEXT");
   }
-  // The rows an older database holds were written before the columns
-  // existed, so they carry no id yet. Fill them once, here.
-  if (addedPlatform) backfillLinkIds(db);
+  // Rows written before these columns existed carry no id. Fill them
+  // from what the row already carries — the URL, and the publish
+  // receipt for the same lane. Filling only the gaps keeps this
+  // idempotent and cheap: a row that already knows its id is left
+  // alone.
+  backfillLinkIds(db);
 
   const row = db.prepare("SELECT version FROM schema_version").get();
   if (row === undefined) {
@@ -293,23 +295,43 @@ export function migrateBacklogDb(db: DatabaseSync): void {
 }
 
 /**
- * Give every link the platform's own video id, derived from its URL.
+ * Give every link the platform's own video id, derived from what the
+ * row already carries: the URL, and the publish receipt for the same
+ * lane.
  *
- * A pure function of the URL, so re-running it changes nothing: the
- * same link always resolves to the same id. Rows whose URL carries no
- * id (a wechat short link) keep NULL — the gap stays countable.
+ * The URL resolves youtube, bilibili and douyin ids. A wechat link is
+ * a short share code and carries none — the platform's own id lives
+ * in the publish receipt, which recorded it at publish time.
+ *
+ * Only the gaps are filled, so re-running this changes nothing: a row
+ * that already knows its id keeps it, and a row whose id cannot be
+ * derived keeps NULL — the gap stays countable rather than guessed.
  */
 function backfillLinkIds(db: DatabaseSync): void {
-  const rows = db.prepare("SELECT idea_id, lane, url FROM links").all();
+  const rows = db
+    .prepare(
+      `SELECT l.idea_id AS idea_id, l.lane AS lane, l.url AS url,
+              l.platform AS platform, l.video_id AS video_id,
+              json_extract(r.payload, '$.videoId') AS receipt_video_id
+       FROM links l
+       LEFT JOIN publish_receipts r
+         ON r.idea_id = l.idea_id AND r.lane = l.lane
+       WHERE l.platform IS NULL OR l.video_id IS NULL`,
+    )
+    .all();
   const update = db.prepare(
     "UPDATE links SET platform = ?, video_id = ? WHERE idea_id = ? AND lane = ?",
   );
   for (const row of rows) {
     const url = typeof row["url"] === "string" ? row["url"] : "";
     const ref = publishRefOf(url);
+    const receiptId = row["receipt_video_id"];
     update.run(
-      ref?.platform ?? null,
-      ref?.videoId ?? null,
+      ref?.platform ?? (typeof row["platform"] === "string" ? row["platform"] : null),
+      ref?.videoId ??
+        (typeof receiptId === "string" && receiptId !== ""
+          ? receiptId
+          : null),
       String(row["idea_id"]),
       String(row["lane"]),
     );
@@ -454,7 +476,18 @@ export function upsertIdeas(
       }
       clearLinks.run(entry.id);
       for (const [lane, url] of Object.entries(entry.links ?? {})) {
-        writeLink.run(entry.id, lane, url);
+        const ref = publishRefOf(url);
+        // A wechat link is a short share code and carries no platform
+        // id; the publish receipt for the same lane does. One fact,
+        // one home: the receipt is where the publisher recorded it.
+        const receipt = entry.publish?.[lane];
+        writeLink.run(
+          entry.id,
+          lane,
+          url,
+          ref?.platform ?? null,
+          ref?.videoId ?? receipt?.videoId ?? null,
+        );
       }
       written += 1;
     }

@@ -1,5 +1,4 @@
-import { describe, expect, it } from "vitest";
-import { afterAll, beforeAll } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
   createServer,
   type IncomingMessage,
@@ -7,8 +6,17 @@ import {
   type ServerResponse,
 } from "node:http";
 import type { AddressInfo } from "node:net";
-import { GLMProvider } from "@video/llm";
+import { clearAllCooldowns, GLMProvider } from "@video/llm";
 import { callDraft, DraftError, extractBalancedJson } from "./agent.js";
+
+// The rate-limit cooldown registry is keyed by provider NAME in a module
+// map plus a persisted tmp state file. The fallback-routing tests reuse
+// the name "primary-fake", so a 429 in one test would put the next test's
+// primary into cooldown (chatWithFallback then skips straight to the
+// fallback). Isolate: private state file per run, cleared before each test.
+process.env["LLM_COOLDOWN_FILE"] =
+  `/tmp/llm-cooldown-agent-${Date.now()}-${Math.random()}.json`;
+clearAllCooldowns();
 
 function listen(server: Server): Promise<{ url: string; port: number }> {
   return new Promise((resolve) => {
@@ -276,6 +284,7 @@ describe("callDraft — tolerant parsing + retry", () => {
 });
 
 describe("callDraft — provider fallback routing", () => {
+  beforeEach(() => clearAllCooldowns());
   const okArticle = () =>
     JSON.stringify({
       title: "T",

@@ -20,6 +20,13 @@ import {
   upsertIdeas,
   verifyStore,
 } from "./backlog-db.js";
+import {
+  projectCosts,
+  providerPerformance,
+  publishReach,
+  unattributedSpend,
+  unresolvedLanes,
+} from "./db-payoff.js";
 
 /**
  * `video db` — the SQLite home for the backlog store and the analysis
@@ -258,6 +265,56 @@ export function runDbStats(opts: { cwd?: string | undefined } = {}): number {
       console.log("\ntop scored ideas:");
       for (const row of judged) {
         console.log(`  ${String(row["judge_score"])}  ${String(row["id"])}`);
+      }
+    }
+
+    const reach = publishReach(handle);
+    console.log("\npublish reach (published videos, first three days):");
+    console.log(
+      `  ${String(reach.rows)} observation row(s) over ${String(reach.videos)} video(s)`,
+    );
+
+    console.log("\nproject cost and reach:");
+    for (const row of projectCosts(handle)) {
+      console.log(
+        `  ${row.project}: ${String(row.cost)} USD, ${String(row.films)} 部, ${String(row.views)} 播放`,
+      );
+    }
+
+    console.log("\nprovider performance (reach is the projects' reach, not the provider's own):");
+    for (const row of providerPerformance(handle)) {
+      console.log(
+        `  ${row.provider}: ${String(row.cost)} USD, ${String(row.steps)} 步, ${String(row.projects)} 个项目, ${String(row.films)} 部, ${String(row.views)} 播放`,
+      );
+    }
+
+    const unattributed = unattributedSpend(handle);
+    if (
+      unattributed.projects.length > 0 ||
+      unattributed.providers.length > 0
+    ) {
+      console.log("\nspend with no published video to attribute it to:");
+      for (const row of unattributed.projects) {
+        console.log(`  ${row.project}: ${String(row.cost)} USD`);
+      }
+      for (const row of unattributed.providers) {
+        console.log(
+          `  ${row.provider}: ${String(row.cost)} USD over ${String(row.steps)} 步`,
+        );
+      }
+    }
+
+    const gaps = unresolvedLanes(handle);
+    const gapTotal = gaps.reduce((sum, row) => sum + row.count, 0);
+    console.log("\nlinks without a platform video id:");
+    if (gaps.length === 0) {
+      console.log("  every link resolves to a platform video id");
+    } else {
+      console.log(`  ${String(gapTotal)} link(s) unresolved:`);
+      for (const row of gaps) {
+        console.log(
+          `  ${row.platform ?? "unknown"} / ${row.lane}: ${String(row.count)}`,
+        );
       }
     }
 

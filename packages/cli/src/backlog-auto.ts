@@ -588,6 +588,10 @@ interface WechatUploadReceipt {
   collection?: string;
   visibleType?: number;
   publishedAt?: string;
+  /** The platform's own id for this post — the key that joins the
+   *  publication to a row in `videos`. The share link does not carry
+   *  it, so the receipt is the only place it survives. */
+  objectId?: string;
 }
 
 /** The WeChat upload receipt, as the backlog keeps it: what the post
@@ -613,6 +617,10 @@ export function wechatReceipt(
     if (raw.collection !== undefined) receipt.collection = raw.collection;
     if (raw.visibleType !== undefined) receipt.visible = raw.visibleType;
     if (raw.publishedAt !== undefined) receipt.publishedAt = raw.publishedAt;
+    // The share link is a short code; the platform's own id is the key
+    // that joins this publication to a `videos` row. Recorded here,
+    // because the link will never carry it.
+    if (raw.objectId !== undefined) receipt.videoId = raw.objectId;
     return receipt;
   } catch {
     return null;

@@ -1,4 +1,4 @@
-import { seedBacklogFromYaml } from "./test-backlog-seed.js";
+import { seedBacklogFromYaml, seedChannelRecord } from "./test-backlog-seed.js";
 import { initBacklogStore } from "./backlog-store.js";
 import {
   mkdirSync,
@@ -241,11 +241,7 @@ describe("panel inputs", () => {
       project("old-film-short-en", "An old film", true);
       project("already-filmed", "Already filmed", true);
       project("unfinished", "Not finished", false);
-      mkdirSync(path.join(root, "docs", "analytics"), { recursive: true });
-      writeFileSync(
-        path.join(root, "docs", "analytics", "2026-12-02-report.md"),
-        "# 频道分析\n\n## 评委证据摘要\n\n- lane digest\n\n## 1. 题材赛道\n\n| a |\n\n## 2. 供给\n\n- supply table\n",
-      );
+      seedChannelRecord(root, { lane: "军制与战争史", observedAt: "2026-12-02" });
 
       const inputs = panelInputs(root, loadBacklogForJudging(root));
       // `d` retells a finished film word for word; the store resolves it
@@ -262,10 +258,11 @@ describe("panel inputs", () => {
       expect(prompt).toContain("- n: 1\n  topic: A idea\n  note: A hook");
       expect(prompt).toContain("- n: 2\n  topic: B idea");
       expect(prompt).not.toContain("C idea");
-      // The digest and the lane table reach the panel; the supply table
-      // does not — how many ideas wait is not evidence about one of them.
-      expect(prompt).toContain("- lane digest");
-      expect(prompt).not.toContain("supply table");
+      // The channel's record reaches the panel as rows: one per
+      // platform × lane, with the counts.
+      expect(prompt).toContain(
+        "youtube / 军制与战争史: 1 films, avg views 14, avg likes 1, shorts 0",
+      );
 
       // Finishing a film changes what the panel must match against.
       writeFileSync(

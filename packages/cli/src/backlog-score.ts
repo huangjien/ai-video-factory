@@ -10,6 +10,7 @@ import {
 } from "@video/llm";
 import type { ChatMessage, Provider } from "@video/llm";
 import { findRepoRoot } from "./repo-root.js";
+import { evidenceText } from "./backlog-db.js";
 import {
   loadBacklogForJudging,
   type BacklogEntry,
@@ -21,7 +22,6 @@ import {
   judgeCachePath,
   judgeFingerprint,
   judgeRoute,
-  latestAnalyticsReport,
   makeJudgeCacheRecord,
   readJudgeCache,
   removeLegacyJudgeCaches,
@@ -222,7 +222,7 @@ export function evidenceExcerpt(content: string): string {
 
 function buildJudgeMessages(
   open: BacklogEntry[],
-  report?: { date: string; content: string },
+  report?: { date: string; text: string },
   produced?: { topic: string; project?: string }[],
 ): ChatMessage[] {
   const lines: string[] = ["Open backlog entries:", ""];
@@ -254,9 +254,9 @@ function buildJudgeMessages(
   if (report !== undefined) {
     lines.push("");
     lines.push(
-      `REAL viewing data for this channel (analytics report ${report.date}): views/day, ENGAGEMENT (likes, comments, coins, favorites), topic lanes, length, Shorts vs long-form, Chinese vs English — both platforms. It opens with a ranked digest; read that before the tables:`,
+      `REAL viewing data for this channel (platform × lane, from the observation day ${report.date}): how many films, what they averaged. Read this before ranking:`,
     );
-    lines.push(evidenceExcerpt(report.content));
+    lines.push(report.text);
   }
   lines.push("");
   lines.push(`Rank ALL ${open.length} entries now.`);
@@ -396,17 +396,17 @@ export async function runBacklogJudge(
     return 0;
   }
 
-  const report = latestAnalyticsReport(repoRoot);
+  const report = evidenceText(repoRoot);
   // --json means stdout is machine-readable ONLY; evidence notices go to
   // stderr there (same convention as the ask protocol).
   const notice = (m: string): void =>
     opts.json === true ? console.error(m) : console.log(m);
   if (report === null) {
     notice(
-      "  no analytics report in docs/analytics/ — ranking without viewing-data evidence (run `video analytics` to add it)",
+      "  no viewing data in the database — ranking without viewing-data evidence (run `video db import` to add it)",
     );
   } else {
-    notice(`  viewing-data evidence: analytics report ${report.date}`);
+    notice(`  viewing-data evidence: the channel's record ${report.date}`);
   }
   // Already-produced stories: the judge cannot know 玄武门之变 was filmed
   // yesterday, so a reworded twin ranked #2 over fresher ideas (measured

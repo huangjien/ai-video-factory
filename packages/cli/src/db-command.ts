@@ -227,7 +227,78 @@ function sourceRows(
       );
     }
   }
+  // The panel's own run directories: their rankings are rows too.
+  for (const run of judgePanelRuns(repoRoot)) {
+    keys("judge_runs").add(tableKey("judge_runs", { run_id: run.runId }));
+    for (const rank of run.record.ranking) {
+      keys("judge_rankings").add(
+        tableKey("judge_rankings", { run_id: run.runId, idea_id: rank.id }),
+      );
+    }
+  }
   return rows;
+}
+
+/** The judge panel's own run directories. Each holds the full ranking
+ *  the panel made — including the retells it found, which the cache
+ *  files do not carry. The retells are the evidence that a topic was
+ *  already filmed, and without them the database cannot answer "which
+ *  ideas re-tell which films". */
+function judgePanelRuns(repoRoot: string): {
+  runId: string;
+  record: {
+    schema: string;
+    fingerprint: string;
+    provider: string;
+    created: string;
+    ranking: {
+      id: string;
+      rank: number;
+      reason: string;
+      eligible?: boolean;
+      score?: number;
+      panel?: unknown;
+    }[];
+  };
+}[] {
+  const dir = path.join(repoRoot, "runs", "backlog-judge");
+  if (!existsSync(dir)) return [];
+  const found: ReturnType<typeof judgePanelRuns> = [];
+  for (const name of readdirSync(dir).sort()) {
+    const file = path.join(dir, name, "ranking.json");
+    if (!existsSync(file)) continue;
+    let parsed: {
+      schema?: string;
+      created?: string;
+      fingerprint?: string;
+      editors?: Record<string, unknown>;
+      ranking?: {
+        id: string;
+        rank: number;
+        reason: string;
+        eligible?: boolean;
+        score?: number;
+        panel?: unknown;
+      }[];
+    };
+    try {
+      parsed = JSON.parse(readFileSync(file, "utf8"));
+    } catch {
+      continue;
+    }
+    if (typeof parsed.fingerprint !== "string") continue;
+    found.push({
+      runId: name,
+      record: {
+        schema: parsed.schema ?? "backlog-judge/2",
+        fingerprint: parsed.fingerprint,
+        provider: Object.keys(parsed.editors ?? {}).join("+"),
+        created: parsed.created ?? "",
+        ranking: parsed.ranking ?? [],
+      },
+    });
+  }
+  return found;
 }
 
 /** Build or refresh the database from what is on disk. Idempotent: a
@@ -277,6 +348,9 @@ export async function runDbImport(
     let rankings = 0;
     for (const cache of judgeCaches(repoRoot)) {
       rankings += importJudgeRun(handle, cache.runId, cache.record);
+    }
+    for (const run of judgePanelRuns(repoRoot)) {
+      rankings += importJudgeRun(handle, run.runId, run.record);
     }
     console.log(`✓ judge rankings: ${rankings}`);
 

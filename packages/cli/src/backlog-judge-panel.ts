@@ -22,9 +22,9 @@ import {
   type BacklogStore,
 } from "./backlog-store.js";
 import { syncBacklogQuietly } from "./backlog-cloud.js";
+import { evidenceText } from "./backlog-db.js";
 import { ANALYTICS_DIR, latestSnapshot } from "./channel-analytics.js";
 import {
-  latestAnalyticsReport,
   makeJudgeCacheRecord,
   PANEL_JUDGE_CACHE,
   readJudgeCache,
@@ -38,7 +38,7 @@ import {
   regenerateBacklogPage,
   writeBacklogHtml,
 } from "./backlog-html.js";
-import { evidenceExcerpt, runBacklogJudge } from "./backlog-score.js";
+import { runBacklogJudge } from "./backlog-score.js";
 import { findRepoRoot } from "./repo-root.js";
 
 /**
@@ -129,14 +129,14 @@ export interface PanelReply {
 export function buildPanelMessages(
   open: Idea[],
   produced: Film[],
-  report?: { date: string; content: string },
+  report?: { date: string; text: string },
 ): ChatMessage[] {
   const lines: string[] = [];
   if (report !== undefined) {
     lines.push(
-      `REAL viewing data for this channel (analytics report ${report.date}; the digest first, then the topic-lane table):`,
+      `REAL viewing data for this channel (platform × lane, from the observation day ${report.date}):`,
     );
-    lines.push(evidenceExcerpt(report.content));
+    lines.push(report.text);
     lines.push("");
   }
   lines.push(
@@ -386,7 +386,7 @@ export function panelInputs(repoRoot: string, store: BacklogStore) {
     seen.add(film.title);
     produced.push(film);
   }
-  const report = latestAnalyticsReport(repoRoot);
+  const report = evidenceText(repoRoot);
   const fingerprint = createHash("sha256")
     .update(
       JSON.stringify({

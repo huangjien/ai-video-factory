@@ -32,8 +32,7 @@ import {
 import { nearDuplicateOf, scanOverlap } from "./backlog-overlap.js";
 import { slugifyProjectName } from "./project-path.js";
 import { MARK_FAIL, MARK_OK, MARK_WARN } from "./ui.js";
-import { latestAnalyticsReport } from "./backlog-judge-cache.js";
-import { evidenceExcerpt } from "./backlog-score.js";
+import { evidenceText } from "./backlog-db.js";
 import {
   analyze,
   countOpenByLane,
@@ -366,9 +365,8 @@ export async function runBacklogHarvest(
 
   // The channel's own numbers, when a report exists: the document pass
   // uses them for ORDER and `why`, the demand pass for its subject.
-  const report = latestAnalyticsReport(repoRoot);
-  const evidence =
-    report === null ? undefined : evidenceExcerpt(report.content);
+  const report = evidenceText(repoRoot);
+  const evidence = report === null ? undefined : report.text;
 
   // Everything a candidate goes through, whichever pass proposed it: the
   // slug and near-duplicate checks against the whole store, the advisory

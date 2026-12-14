@@ -1306,3 +1306,87 @@ export function publishReceiptsOf(
       publishedAt: rowText(row, "published_at"),
     }));
 }
+
+/** One row of the channel's record: a platform and a lane, how many
+ *  films it has and what those films did. */
+export interface EvidenceRow {
+  /** the platform the films went to */
+  platform: string;
+  /** the lane the channel files them under */
+  lane: string;
+  /** how many films it has */
+  films: number;
+  /** the average views of the latest observation day */
+  avgViews: number;
+  /** the average likes of the latest observation day */
+  avgLikes: number;
+  /** how many of them are short-form */
+  shorts: number;
+}
+
+/** What the channel has already done, as rows: platform × lane, with
+ *  the counts and the averages of the latest observation day.
+ *
+ *  This is the judge's evidence. The row count is set by the models,
+ *  not by a report's character budget — a report cut to 6,000
+ *  characters loses the tail of the story; a row set cannot. */
+export function evidenceRows(db: DatabaseSync): EvidenceRow[] {
+  const rows = db
+    .prepare(
+      `SELECT v.platform AS platform,
+              coalesce(v.lane, '未分类') AS lane,
+              count(*) AS films,
+              coalesce(avg(m.views), 0) AS avg_views,
+              coalesce(avg(m.likes), 0) AS avg_likes,
+              sum(CASE WHEN v.is_short = 1 THEN 1 ELSE 0 END) AS shorts
+       FROM videos v
+       JOIN video_metrics m
+         ON m.platform = v.platform AND m.video_id = v.video_id
+       WHERE m.observed_at = (SELECT max(observed_at) FROM video_metrics)
+       GROUP BY v.platform, coalesce(v.lane, '未分类')
+       ORDER BY films DESC, v.platform, lane`,
+    )
+    .all();
+  return rows.map((row) => ({
+    platform: String(row["platform"]),
+    lane: String(row["lane"]),
+    films: Number(row["films"]),
+    avgViews: Math.round(Number(row["avg_views"]) * 10) / 10,
+    avgLikes: Math.round(Number(row["avg_likes"]) * 10) / 10,
+    shorts: Number(row["shorts"]),
+  }));
+}
+
+/** The channel's record, as the judge reads it: one line per platform
+ *  × lane, with the latest day's counts.
+ *
+ *  This replaces the analytics report the judge used to read. The row
+ *  count is set by the models, not by a character budget — a report cut
+ *  to 6,000 characters loses the tail of the story, and the row set
+ *  cannot. */
+export function evidenceText(
+  repoRoot: string,
+): { date: string; text: string } | null {
+  let db: DatabaseSync;
+  try {
+    db = openBacklogDb(repoRoot);
+  } catch {
+    // No database, no evidence: the judge ranks without it rather than
+    // failing.
+    return null;
+  }
+  try {
+    const rows = evidenceRows(db);
+    if (rows.length === 0) return null;
+    const day = db
+      .prepare("SELECT max(observed_at) AS day FROM video_metrics")
+      .get();
+    const lines = rows.map(
+      (row) =>
+        `${row.platform} / ${row.lane}: ${row.films} films, avg views ${row.avgViews}, avg likes ${row.avgLikes}, shorts ${row.shorts}`,
+    );
+    return { date: String(day?.["day"] ?? ""), text: lines.join("\n") };
+  } finally {
+    db.close();
+  }
+}

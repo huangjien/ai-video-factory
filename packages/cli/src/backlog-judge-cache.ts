@@ -8,6 +8,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
+import { evidenceText } from "./backlog-db.js";
 import { createHash } from "node:crypto";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import {
@@ -25,7 +26,7 @@ export const PANEL_JUDGE_CACHE = "backlog-judge-panel.yaml";
 /** Bumped whenever the judge's instructions change, so a ranking cached
  *  under the old ones is never served. "2": the report grew engagement and
  *  topic-lane evidence, and the prompt learned how to read them. */
-export const JUDGE_PROMPT_VERSION = "2";
+export const JUDGE_PROMPT_VERSION = "3";
 
 /** What the panel decided about ONE idea, written next to its rank so
  *  every reader (the HTML report, the auto-producer) sees the grounds
@@ -123,14 +124,16 @@ export function judgeFingerprint(
       (a, b) =>
         a.topic.localeCompare(b.topic) || a.project.localeCompare(b.project),
     );
-  const report = latestAnalyticsReport(repoRoot);
+  // The evidence the judge reads, and nothing else: a cache may only be
+  // reused when the evidence behind it is the same evidence.
+  const evidence = evidenceText(repoRoot);
   const input = {
     schema: JUDGE_CACHE_SCHEMA,
     promptVersion: JUDGE_PROMPT_VERSION,
     route,
     open,
     produced,
-    report,
+    evidence,
   };
   return createHash("sha256").update(JSON.stringify(input)).digest("hex");
 }

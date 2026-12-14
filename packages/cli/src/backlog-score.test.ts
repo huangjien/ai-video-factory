@@ -1,5 +1,5 @@
 import fc from "fast-check";
-import { seedBacklogFromYaml } from "./test-backlog-seed.js";
+import { seedBacklogFromYaml, seedChannelRecord } from "./test-backlog-seed.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -385,13 +385,14 @@ describe("parseJudgeRanking", () => {
 });
 
 describe("runBacklogJudge — viewing-data evidence", () => {
-  it("embeds the newest analytics report and its date in the prompt", async () => {
+  it("embeds the channel's record as rows, and the day it is from", async () => {
     seedEntry({ id: "2026-11-01-alpha", topic: "停电的城市", status: "idea" });
-    mkdirSync(path.join(repoRoot, "docs", "analytics"), { recursive: true });
-    writeFileSync(
-      path.join(repoRoot, "docs", "analytics", "2026-11-11-report.md"),
-      "# 频道分析 2026-11-11\n\n- 陆军班排连营 13.9 播放/天\n- AI幻觉评测 0.4 播放/天",
-    );
+    seedChannelRecord(repoRoot, {
+      lane: "军制与战争史",
+      observedAt: "2026-11-11",
+      views: 14,
+      likes: 1,
+    });
     let userMessage = "";
     let systemMessage = "";
     chatMock.mockImplementation(
@@ -406,60 +407,51 @@ describe("runBacklogJudge — viewing-data evidence", () => {
     );
     expect(await runBacklogJudge({ model: "glm", cwd: repoRoot })).toBe(0);
     expect(userMessage).toContain("REAL viewing data");
-    expect(userMessage).toContain("analytics report 2026-11-11");
-    expect(userMessage).toContain("陆军班排连营 13.9 播放/天");
-    expect(consoleOutput.join("\n")).toMatch(
-      /viewing-data evidence: analytics report 2026-11-11/,
+    expect(userMessage).toContain("2026-11-11");
+    // One row per platform × lane: the row count is set by the models,
+    // not by a report's character budget.
+    expect(userMessage).toContain(
+      "youtube / 军制与战争史: 1 films, avg views 14, avg likes 1, shorts 0",
     );
-    // The report carries engagement and topic lanes now; the framing says
-    // so, and the system prompt says how to read them.
-    expect(userMessage).toContain("ENGAGEMENT");
-    expect(userMessage).toContain("topic lanes");
+    expect(consoleOutput.join("\n")).toMatch(
+      /viewing-data evidence: the channel's record 2026-11-11/,
+    );
     expect(systemMessage).toContain("engagement (likes, comments, coins,");
     expect(systemMessage).toContain("actually watched");
   });
 
-  it("a NEW report date invalidates the cache → re-judge", async () => {
+  it("a NEW observation day invalidates the cache → re-judge", async () => {
     seedEntry({ id: "2026-11-01-alpha", topic: "停电的城市", status: "idea" });
-    mkdirSync(path.join(repoRoot, "docs", "analytics"), { recursive: true });
-    writeFileSync(
-      path.join(repoRoot, "docs", "analytics", "2026-11-04-report.md"),
-      "# old\n",
-    );
+    seedChannelRecord(repoRoot, { observedAt: "2026-11-04", views: 10 });
     chatReplyOnce(judgeYaml([{ n: 1, rank: 1, reason: "r" }]));
     await runBacklogJudge({ model: "glm", cwd: repoRoot });
     expect(cacheFiles()).toHaveLength(1);
 
-    writeFileSync(
-      path.join(repoRoot, "docs", "analytics", "2026-11-11-report.md"),
-      "# new\n",
-    );
+    // The next observation day: the evidence the judge reads is
+    // different, so the old ranking is not reused.
+    seedChannelRecord(repoRoot, {
+      videoId: "vid-2",
+      observedAt: "2026-11-11",
+      views: 20,
+    });
     chatReplyOnce(judgeYaml([{ n: 1, rank: 1, reason: "r" }]));
     await runBacklogJudge({ model: "glm", cwd: repoRoot });
     expect(chatMock).toHaveBeenCalledTimes(2);
-    // One snapshot — but the new report changed the fingerprint, so the
-    // judge ran again and rewrote it.
     expect(cacheFiles()).toHaveLength(1);
   });
 
-  it("a RICHER report under the same date invalidates the cache → re-judge", async () => {
+  it("RICHER rows under the same day invalidate the cache → re-judge", async () => {
     seedEntry({ id: "2026-11-01-alpha", topic: "停电的城市", status: "idea" });
-    mkdirSync(path.join(repoRoot, "docs", "analytics"), { recursive: true });
-    const report = path.join(
-      repoRoot,
-      "docs",
-      "analytics",
-      "2026-11-25-report.md",
-    );
-    // 2026-11-25: the day's first report held views only; running
-    // `video analytics` again wrote one with engagement under the same name.
-    writeFileSync(report, "# 频道分析 2026-11-25\n\nviews only\n");
+    seedChannelRecord(repoRoot, { observedAt: "2026-11-25", views: 10 });
     chatReplyOnce(judgeYaml([{ n: 1, rank: 1, reason: "r" }]));
     await runBacklogJudge({ model: "glm", cwd: repoRoot });
-    writeFileSync(
-      report,
-      "# 频道分析 2026-11-25\n\n## 评委证据摘要\n\n- engagement\n",
-    );
+    // The same day, one more video: the evidence rows changed, so the
+    // old ranking is not reused.
+    seedChannelRecord(repoRoot, {
+      videoId: "vid-2",
+      observedAt: "2026-11-25",
+      views: 30,
+    });
     chatReplyOnce(judgeYaml([{ n: 1, rank: 1, reason: "r" }]));
     await runBacklogJudge({ model: "glm", cwd: repoRoot });
     expect(chatMock).toHaveBeenCalledTimes(2);
@@ -597,7 +589,7 @@ describe("runBacklogJudge — viewing-data evidence", () => {
     chatReplyOnce(judgeYaml([{ n: 1, rank: 1, reason: "r" }]));
     const code = await runBacklogJudge({ model: "glm", cwd: repoRoot });
     expect(code).toBe(0);
-    expect(consoleOutput.join("\n")).toMatch(/no analytics report/);
+    expect(consoleOutput.join("\n")).toMatch(/no viewing data/);
   });
 });
 

@@ -494,3 +494,43 @@ describe.skipIf(!sqliteAvailable())("the export and restore edges", () => {
     expect(consoleErrors.join("\n")).toContain("not an export line");
   });
 });
+
+describe.skipIf(!sqliteAvailable())("judge rankings — the retells", () => {
+  it("reads the panel's own run directory, not just the caches", async () => {
+    const runDir = path.join(repoRoot, "runs", "backlog-judge", "run-1");
+    mkdirSync(runDir, { recursive: true });
+    writeFileSync(
+      path.join(runDir, "ranking.json"),
+      JSON.stringify({
+        schema: "backlog-judge/2",
+        created: "2026-12-14T00:00:00.000Z",
+        fingerprint: "fp",
+        editors: { a: {}, b: {} },
+        ranking: [
+          {
+            id: "2026-12-11-demo-1",
+            rank: 1,
+            reason: "the best",
+            panel: { retells: [{ slug: "yt:abc", title: "已发的片子" }] },
+          },
+        ],
+      }),
+    );
+    await runDbImport({ cwd: repoRoot });
+    const db = openBacklogDb(repoRoot);
+    try {
+      // The cache and the panel run are two rows: one per run. The
+      // panel's carries the retells; the cache's does not.
+      const row = db
+        .prepare(
+          "SELECT panel FROM judge_rankings WHERE idea_id = ? AND run_id = ?",
+        )
+        .get("2026-12-11-demo-1", "run-1");
+      expect(JSON.parse(String(row?.panel)).retells).toEqual([
+        { slug: "yt:abc", title: "已发的片子" },
+      ]);
+    } finally {
+      db.close();
+    }
+  });
+});

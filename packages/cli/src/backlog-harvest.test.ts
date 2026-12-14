@@ -1,5 +1,5 @@
 import fc from "fast-check";
-import { seedBacklogFromYaml } from "./test-backlog-seed.js";
+import { seedBacklogFromYaml, seedChannelRecord } from "./test-backlog-seed.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -438,27 +438,9 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
 
   it("the document prompt carries the channel's evidence for ORDER and `why` — and never the supply table", async () => {
     const root = mkFixture();
-    mkdirSync(path.join(root, "docs", "analytics"), { recursive: true });
-    writeFileSync(
-      path.join(root, "docs", "analytics", "2026-11-25-report.md"),
-      [
-        "# 频道分析 2026-11-25",
-        "",
-        "## 评委证据摘要",
-        "",
-        "- 平台分工：测试证据行",
-        "",
-        "## 1. 题材赛道 × 播放与参与",
-        "",
-        "| 平台 | 赛道 |",
-        "|---|---|",
-        "",
-        "## 2. 供给 vs 需求（backlog 待选选题 × 频道表现）",
-        "",
-        "| 供给表的秘密行 |",
-        "",
-      ].join("\n"),
-    );
+    // The channel's record lives in the database: one row per platform
+    // × lane, and no character budget to cut it off at.
+    seedChannelRecord(root, { lane: "军制与战争史", observedAt: "2026-11-25" });
     chatMock.mockResolvedValue(docReply);
     captureConsole();
     expect(await runBacklogHarvest({ cwd: root })).toBe(0);
@@ -472,8 +454,9 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
       "## The channel's own evidence — for ORDER and `why` only",
     );
     expect(prompt).toContain("The document still decides what is possible");
-    expect(prompt).toContain("- 平台分工：测试证据行");
-    expect(prompt).not.toContain("供给表的秘密行");
+    expect(prompt).toContain(
+      "youtube / 军制与战争史: 1 films, avg views 14, avg likes 1, shorts 0",
+    );
     expect(prompt.indexOf("The channel's own evidence")).toBeLessThan(
       prompt.indexOf("## Selection and ranking"),
     );

@@ -7,6 +7,7 @@ import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
 import { sqliteAvailable } from "./sqlite.js";
 import {
   BACKLOG_DB_SCHEMA_VERSION,
+  evidenceRows,
   BacklogDbError,
   importAnalyticsSnapshot,
   openBacklogDb,
@@ -437,6 +438,53 @@ describe.skipIf(!sqliteAvailable())("the tables the sources own", () => {
       expect(() => pruneTable(db, "videos", new Set<string>())).toThrow();
       // The transaction rolled back: the row is still there.
       expect(tableRows(db, "videos").size).toBe(1);
+    } finally {
+      db.close();
+    }
+  });
+});
+
+describe.skipIf(!sqliteAvailable())("the evidence the judge reads", () => {
+  it("is one row per platform and lane, with the day's counts", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      db.prepare(
+        "INSERT INTO videos (platform, video_id, title, lane, is_short) VALUES (?, ?, ?, ?, ?)",
+      ).run("youtube", "v1", "甲", "军制与战争史", 0);
+      db.prepare(
+        "INSERT INTO videos (platform, video_id, title, lane, is_short) VALUES (?, ?, ?, ?, ?)",
+      ).run("youtube", "v2", "乙", "军制与战争史", 1);
+      db.prepare(
+        "INSERT INTO video_metrics (platform, video_id, observed_at, views, likes) VALUES (?, ?, ?, ?, ?)",
+      ).run("youtube", "v1", "2026-12-13", 20, 2);
+      db.prepare(
+        "INSERT INTO video_metrics (platform, video_id, observed_at, views, likes) VALUES (?, ?, ?, ?, ?)",
+      ).run("youtube", "v2", "2026-12-13", 10, 0);
+      // An older day does not count: the evidence is the latest one.
+      db.prepare(
+        "INSERT INTO video_metrics (platform, video_id, observed_at, views, likes) VALUES (?, ?, ?, ?, ?)",
+      ).run("youtube", "v1", "2026-12-01", 999, 99);
+
+      const rows = evidenceRows(db);
+      expect(rows).toEqual([
+        {
+          platform: "youtube",
+          lane: "军制与战争史",
+          films: 2,
+          avgViews: 15,
+          avgLikes: 1,
+          shorts: 1,
+        },
+      ]);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("is empty when the channel has no observations", () => {
+    const db = openBacklogDb(repoRoot, { create: true });
+    try {
+      expect(evidenceRows(db)).toEqual([]);
     } finally {
       db.close();
     }

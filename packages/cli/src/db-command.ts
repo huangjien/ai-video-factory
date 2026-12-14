@@ -17,6 +17,7 @@ import type { RunRecord } from "@video/workflow";
 import { findRepoRoot } from "./repo-root.js";
 import { syncDatabaseExportToCloudflare } from "./backlog-cloud.js";
 import type { BacklogStore } from "./backlog-store.js";
+import type { BacklogEntry } from "./backlog-store.js";
 import { loadBacklogStore, readBacklogFile } from "./backlog-store.js";
 import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
 import {
@@ -29,6 +30,7 @@ import {
   importRunRecords,
   openBacklogDb,
   pruneTables,
+  readIdeas,
   restoreRows,
   publishReceiptsOf,
   tableCounts,
@@ -162,7 +164,7 @@ function judgeCaches(
  *  must name the same facts the same way. */
 function sourceRows(
   repoRoot: string,
-  store: BacklogStore,
+  ideas: BacklogEntry[],
 ): Map<string, Set<string>> {
   const rows = new Map<string, Set<string>>();
   const keys = (table: string): Set<string> => {
@@ -172,9 +174,9 @@ function sourceRows(
     rows.set(table, created);
     return created;
   };
-  // The store's nested maps: the events, the receipts and the links
+  // The entries' nested maps: the events, the receipts and the links
   // belong to the entries that carry them.
-  for (const idea of store.ideas) {
+  for (const idea of ideas) {
     for (const [stage, at] of Object.entries(idea.progress ?? {})) {
       keys("idea_events").add(
         tableKey("idea_events", {
@@ -246,11 +248,11 @@ export async function runDbImport(
   try {
     // The file, raw: the import's job is "the file → the database".
     // Reading through the mirror would copy the mirror's order back.
+    // The ideas are NOT imported: the database is their source, and
+    // backlog.yaml is its export. Rebuilding them is `video db restore`.
     const store = readBacklogFile(repoRoot);
-    const ideas = upsertIdeas(handle, store.ideas);
-    console.log(
-      `✓ ideas: ${ideas.written} written, ${ideas.unchanged} unchanged`,
-    );
+    const ideas = readIdeas(handle);
+    console.log(`✓ ideas: ${ideas.length} (the database is their source)`);
 
     let metrics = 0;
     let videos = 0;
@@ -282,7 +284,7 @@ export async function runDbImport(
     // gone takes its rows with it. Without this the database keeps
     // the observations of a snapshot that was deleted, and the mirror
     // and the files disagree forever.
-    const sources = sourceRows(repoRoot, store);
+    const sources = sourceRows(repoRoot, ideas);
     for (const { table, dropped } of pruneTables(handle, sources)) {
       console.log(`✓ ${table}: ${dropped} stale row(s) dropped`);
     }
@@ -421,10 +423,12 @@ export function runDbVerify(opts: { cwd?: string | undefined } = {}): number {
     // verify must see the difference, not the reconciled state.
     const store = readBacklogFile(repoRoot);
     // Every table the sources own, not just the ideas: an empty
-    // observation table used to look like agreement.
+    // observation table used to look like agreement. The entries come
+    // from the database — it is their source — and the export is
+    // compared against them.
     const drift = [
       ...verifyStore(handle, store),
-      ...verifyTables(handle, sourceRows(repoRoot, store)),
+      ...verifyTables(handle, sourceRows(repoRoot, readIdeas(handle))),
     ];
     for (const line of drift) console.log(`  ! ${line}`);
     console.log(

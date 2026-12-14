@@ -9,6 +9,7 @@ import {
   type RunRecord,
 } from "@video/workflow";
 import { Command } from "commander";
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
 import {
   registerStatus,
   runStatus,
@@ -155,8 +156,8 @@ describe("runStatus", () => {
       "scenes: []\n",
       "utf8",
     );
-    await writeFile(
-      path.join(root, "backlog.yaml"),
+    seedBacklogFromYaml(
+      root,
       `schema: backlog/1
 ideas:
   - id: 2026-12-08-st-conflict
@@ -168,7 +169,6 @@ ideas:
     progress:
       make-zh: "2026-12-08T09:00:00Z"
 `,
-      "utf8",
     );
     // The journal says the last make died at the render.
     await writeRun(proj, {

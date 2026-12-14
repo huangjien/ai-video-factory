@@ -200,7 +200,7 @@ describe.skipIf(!sqliteAvailable())("the backlog database", () => {
 
   it("refuses to open a database that does not exist", () => {
     expect(() => openBacklogDb(repoRoot)).toThrow(BacklogDbError);
-    expect(() => openBacklogDb(repoRoot)).toThrow(/video db import/);
+    expect(() => openBacklogDb(repoRoot)).toThrow(/video db restore/);
   });
 
   it("turns two snapshots into a time series, not two copies", () => {

@@ -140,6 +140,8 @@ DB-01 → DB-02 → DB-03 → DB-04 → DB-05 是硬顺序。DB-06 依赖 DB-01�
 - `packages/cli/src/production-gates.ts`：读不到 store 时 exit 2（现在已经是 fail closed，消息里写的是 `backlog.yaml`，改成 DB 措辞）。
 - `docs/USAGE.md` §15：改写「单一真源」的表述。
 
+**与原计划的偏离**（2026-12-14 实测后改，见本文件末尾裁决记录）
+
 **验收**
 
 - **字节级一致**：DB 导出的 `backlog.yaml` 与切源前的文件逐字节相同。实测当前 DB → YAML 往返已经字节相同（213,635 = 213,635，`BYTE-IDENTICAL: true`），切源后必须保持。
@@ -301,6 +303,26 @@ json_patch('{}',              '{"a":[null,1]}')    →  {"a":[null,1]}   ← 数
 
 - 导出行数 == 各表行数之和：`meta` 表（YAML 摘要）也算进去，所以 `tableCounts` 现在也数它。
 - 恢复会覆盖旧库，所以旧库留一份 `data/factory.db.bak`——拿错导出物不该赔上原来那个库。
+
+### DB-05（2026-12-14）：切源的前提是「差异写」先落地
+
+**偏离一：导入不再导入 idea，`video db import` 只管分析表。**
+
+原计划没说导入怎么办。切源后 `backlog.yaml` 是导出物——把它导回库里，等于「源由导出物定义」，真源又回到了文件。所以 `video db import` 不再写 `ideas` 表（它现在报「ideas: N（the database is their source）」），只收敛分析表（快照、lesson、run 日志、评审缓存——那些文件的源仍然是文件）。重建库走 `video db restore`（DB-04）。
+
+**偏离二：测试的播种方式变了，源文件从 2 个变成 17 个。**
+
+原来的 17 个测试文件是「写一个 `backlog.yaml` 再读」；切源后读的是库，所以每个测试的 fixture 都要先有库。新增 `packages/cli/src/test-backlog-seed.ts`（唯一一处 YAML → 库的桥），测试用它播种；「库坏了」的场景改成往 `data/factory.db` 写垃圾文件。命令行为没变——变的只是测试怎么摆数据。
+
+**实测（真库，2026-12-14）**：
+
+```
+DB 导出 328,988 字节 == backlog.yaml 328,988 字节   BYTE-IDENTICAL: true
+库缺失 → loadBacklogStore 抛错：the backlog database is missing or broken
+         — restore it with `video db restore <export>`
+```
+
+**顺带钉住的一条**：`backlog.yaml` 里的手改不再是「文件赢」——库赢，下一次写会把文件重写成库的导出。手改文件的人会看到自己的改动消失（这是切源的意思，写在 USAGE §15 里了）。
 
 ### 其余待回填
 

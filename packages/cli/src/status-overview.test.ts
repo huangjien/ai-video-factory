@@ -1,3 +1,5 @@
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
+import { initBacklogStore } from "./backlog-store.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -111,8 +113,8 @@ describe("status overview", () => {
     const proj = await makeProject("ov-novel");
     await touch(path.join(proj, "article.md"));
     await touch(path.join(proj, "storyboard", "storyboard.yaml"));
-    await touch(
-      path.join(root, "backlog.yaml"),
+    seedBacklogFromYaml(
+      root,
       [
         "schema: backlog/1",
         "ideas:",

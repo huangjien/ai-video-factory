@@ -1,4 +1,5 @@
 import fc from "fast-check";
+import { initBacklogStore } from "./backlog-store.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   mkdirSync,
@@ -26,6 +27,7 @@ const NOW = Date.parse("2026-11-19T12:00:00Z");
 
 beforeEach(() => {
   repoRoot = mkdtempSync(path.join(tmpdir(), "video-backlog-status-"));
+  initBacklogStore(repoRoot);
   out = [];
   console.log = (...a: unknown[]) => out.push(a.join(" "));
 });

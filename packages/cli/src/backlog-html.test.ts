@@ -1,3 +1,5 @@
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
+import { initBacklogStore } from "./backlog-store.js";
 import {
   mkdirSync,
   mkdtempSync,
@@ -254,7 +256,7 @@ describe("backlog html — judge snapshots", () => {
   function fixture(): string {
     const root = mkdtempSync(path.join(tmpdir(), "backlog-html-"));
     mkdirSync(path.join(root, "runs"), { recursive: true });
-    writeFileSync(path.join(root, "backlog.yaml"), "schema: backlog/1\n");
+    seedBacklogFromYaml(root, "schema: backlog/1\n");
     return root;
   }
 
@@ -322,8 +324,8 @@ describe("backlog html — judge snapshots", () => {
   it("writes the page from backlog.yaml plus the snapshot, open ideas only", () => {
     const root = fixture();
     try {
-      writeFileSync(
-        path.join(root, "backlog.yaml"),
+      seedBacklogFromYaml(
+        root,
         [
           "schema: backlog/1",
           "ideas:",

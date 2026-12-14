@@ -1,4 +1,5 @@
 import fc from "fast-check";
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   existsSync,
@@ -52,43 +53,42 @@ function entry(partial: Partial<BacklogEntry>): BacklogEntry {
   };
 }
 
-describe("loadBacklogStore — missing and corrupt files", () => {
-  it("reads a missing file as an empty store", () => {
+describe("loadBacklogStore — the database is the store", () => {
+  it("refuses to invent an empty store when the database is missing", () => {
+    expect(() => loadBacklogStore(repoRoot)).toThrow(
+      /the backlog database is missing or broken/,
+    );
+  });
+
+  it("reads the entries from the database", () => {
+    seedBacklogFromYaml(
+      repoRoot,
+      "schema: backlog/1\nideas:\n  - id: x\n    topic: t\n    status: idea\n    source: manual\n    created: '2026-12-01'\n",
+    );
     const store = loadBacklogStore(repoRoot);
-    expect(store.schema).toBe("backlog/1");
-    expect(store.ideas).toEqual([]);
+    expect(store.ideas.map((idea) => idea.id)).toEqual(["x"]);
   });
 
-  it("throws with the file path when the YAML is corrupt", () => {
-    writeFileSync(path.join(repoRoot, "backlog.yaml"), "schema: [unclosed");
-    expect(() => loadBacklogStore(repoRoot)).toThrow(
-      /backlog\.yaml is malformed/,
+  it("ignores the export's content — the database says what the store is", () => {
+    seedBacklogFromYaml(
+      repoRoot,
+      "schema: backlog/1\nideas:\n  - id: x\n    topic: t\n    status: idea\n    source: manual\n    created: '2026-12-01'\n",
     );
-  });
-
-  it("rejects an unknown schema instead of guessing", () => {
+    // A hand edit to the export is not a change to the store: the
+    // database is the authority, and the next write rewrites the file.
     writeFileSync(
       path.join(repoRoot, "backlog.yaml"),
-      "schema: backlog/9\nideas: []\n",
+      "schema: backlog/1\nideas: []\n",
+      "utf8",
     );
-    expect(() => loadBacklogStore(repoRoot)).toThrow(
-      /unsupported schema backlog\/9/,
-    );
-  });
-
-  it("names the offending entry when a status is misspelled", () => {
-    writeFileSync(
-      path.join(repoRoot, "backlog.yaml"),
-      "schema: backlog/1\nideas:\n  - id: x\n    topic: t\n    status: drafter\n",
-    );
-    expect(() => loadBacklogStore(repoRoot)).toThrow(
-      /ideas\[0\] \(x\) has unknown status drafter/,
-    );
+    expect(loadBacklogStore(repoRoot).ideas.map((idea) => idea.id)).toEqual([
+      "x",
+    ]);
   });
 });
 
 describe("init and round-trip", () => {
-  it("creates the file with the schema header on first write", () => {
+  it("creates the database and the export with the schema header", () => {
     initBacklogStore(repoRoot);
     expect(existsSync(path.join(repoRoot, "backlog.yaml"))).toBe(true);
     expect(readFileSync(path.join(repoRoot, "backlog.yaml"), "utf8")).toMatch(
@@ -184,6 +184,7 @@ it("matches completed projects by explicit link or exact title and leaves nearby
     { id: "unfinished", topic: "未完成的故事" },
     { id: "same-title", topic: "同名故事" },
   ];
+  initBacklogStore(repoRoot);
   saveBacklogStore(repoRoot, {
     schema: "backlog/1",
     ideas: entries.map((entry) => ({
@@ -276,6 +277,7 @@ describe("recordPublish — the publish receipt in the store", () => {
       width: fc.integer({ min: 100, max: 4000 }),
       height: fc.integer({ min: 100, max: 4000 }),
     });
+    initBacklogStore(repoRoot);
     fc.assert(
       fc.property(
         fc.array(fc.tuple(lane, receipt), { minLength: 1, maxLength: 12 }),
@@ -532,7 +534,7 @@ describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
     ]);
   });
 
-  it("keeps a hand edit — the file wins and the mirror catches up", () => {
+  it("ignores a hand edit to the export — the database is the store", () => {
     mirror();
     saveBacklogStore(repoRoot, {
       schema: "backlog/1",
@@ -544,15 +546,16 @@ describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
       readFileSync(file, "utf8").replace("status: idea", "status: dropped"),
       "utf8",
     );
-    // The edit is what the commands see…
-    expect(loadBacklogStore(repoRoot).ideas[0]?.status).toBe("dropped");
-    // …and the mirror followed it, so the two agree again.
-    const db = openBacklogDb(repoRoot);
-    try {
-      expect(readIdeas(db)[0]?.status).toBe("dropped");
-    } finally {
-      db.close();
-    }
+    // The export is not the store: the edit does not change what the
+    // commands see, and the next write rewrites the file from the
+    // database.
+    expect(loadBacklogStore(repoRoot).ideas[0]?.status).toBe("idea");
+    const store = loadBacklogStore(repoRoot);
+    store.ideas[0]!.status = "dropped";
+    saveBacklogStore(repoRoot, store);
+    expect(readFileSync(path.join(repoRoot, "backlog.yaml"), "utf8")).toContain(
+      "status: dropped",
+    );
   });
 
   it("puts a stamped receipt into the mirror as well as the file", () => {
@@ -573,16 +576,15 @@ describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
     }
   });
 
-  it("keeps working when the mirror cannot be opened", () => {
+  it("refuses to run when the database cannot be opened", () => {
     mkdirSync(path.join(repoRoot, "data"), { recursive: true });
     writeFileSync(path.join(repoRoot, "data", "factory.db"), "not a database");
-    saveBacklogStore(repoRoot, {
-      schema: "backlog/1",
-      ideas: [entry({ id: "a", status: "idea" })],
-    });
-    expect(loadBacklogStore(repoRoot).ideas.map((idea) => idea.id)).toEqual([
-      "a",
-    ]);
+    expect(() =>
+      saveBacklogStore(repoRoot, {
+        schema: "backlog/1",
+        ideas: [entry({ id: "a", status: "idea" })],
+      }),
+    ).toThrow(/the backlog database is missing or broken/);
   });
 
   it("drops the entry that left the store, receipts and all", () => {
@@ -602,7 +604,7 @@ describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
     }
   });
 
-  it("drops the row the file no longer lists", () => {
+  it("keeps a row the export no longer lists", () => {
     mirror();
     saveBacklogStore(repoRoot, {
       schema: "backlog/1",
@@ -630,7 +632,9 @@ describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
     saveBacklogStore(repoRoot, writer);
     const after = openBacklogDb(repoRoot);
     try {
-      expect(readIdeas(after).map((idea) => idea.id)).toEqual(["a"]);
+      // The database is the store: a row it holds is not dropped
+      // because the export does not list it.
+      expect(readIdeas(after).map((idea) => idea.id)).toEqual(["a", "gone"]);
     } finally {
       after.close();
     }
@@ -690,17 +694,14 @@ describe("two writers on one entry", () => {
     }
   });
 
-  it("keeps a hand edit the other writer made in the meantime", () => {
+  it("keeps both changes when the other writer changed another field", () => {
     seed();
     const writer = loadBacklogStore(repoRoot);
-    const file = path.join(repoRoot, "backlog.yaml");
-    writeFileSync(
-      file,
-      readFileSync(file, "utf8").replace("status: idea", "status: dropped"),
-      "utf8",
-    );
     writer.ideas[0]!.topic = "renamed";
     saveBacklogStore(repoRoot, writer);
+    const other = loadBacklogStore(repoRoot);
+    other.ideas[0]!.status = "dropped";
+    saveBacklogStore(repoRoot, other);
     const written = loadBacklogStore(repoRoot).ideas[0]!;
     expect(written.topic).toBe("renamed");
     expect(written.status).toBe("dropped");
@@ -726,13 +727,15 @@ describe("two writers on one entry", () => {
     expect(written[1]!.topic).toBe("added by this writer");
   });
 
-  it("leaves the mirror alone when the file dropped the entry", () => {
+  it("keeps the entries the export does not list", () => {
     seed();
     const writer = loadBacklogStore(repoRoot);
     const file = path.join(repoRoot, "backlog.yaml");
     writeFileSync(file, "schema: backlog/1\nideas: []\n", "utf8");
     writer.ideas[0]!.topic = "renamed";
     saveBacklogStore(repoRoot, writer);
-    expect(loadBacklogStore(repoRoot).ideas).toEqual([]);
+    expect(loadBacklogStore(repoRoot).ideas.map((idea) => idea.id)).toEqual([
+      "a",
+    ]);
   });
 });

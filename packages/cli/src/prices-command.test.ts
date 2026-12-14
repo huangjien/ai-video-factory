@@ -142,7 +142,9 @@ describe("prices list", () => {
     expect(out).toContain("model prices — 表核实于 2026-12-06");
 
     // Entry line: quality tag, price+unit, plan badge, staleness mark.
-    expect(out).toContain("T1  openai/gpt-image-2.6-flare @low  0.02 usd/per-image");
+    expect(out).toContain(
+      "T1  openai/gpt-image-2.6-flare @low  0.02 usd/per-image",
+    );
     expect(out).toContain(
       "T1  minimax/MiniMax-M3  0 usd/per-1k-tokens [套餐内≈0] ⚠ verified>30d",
     );
@@ -255,9 +257,7 @@ describe("prices publish", () => {
     const request = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(new Response("stored", { status: 200 }))
-      .mockResolvedValueOnce(
-        new Response("policy denied", { status: 403 }),
-      );
+      .mockResolvedValueOnce(new Response("policy denied", { status: 403 }));
     vi.stubGlobal("fetch", request);
 
     await runPrices(root, ["publish"]);

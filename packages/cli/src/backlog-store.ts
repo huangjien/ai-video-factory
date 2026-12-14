@@ -2,16 +2,16 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import {
+  BacklogDbError,
   backlogDbPath,
+  exportStore,
   MIRROR_DIGEST_KEY,
-  ideasCarryOrder,
   openBacklogDb,
   patchIdeas,
-  pruneIdeas,
   readIdeas,
-  readMeta,
   removeIdeas,
   upsertIdeas,
+  writeMeta,
   type IdeaPatch,
 } from "./backlog-db.js";
 import {
@@ -179,23 +179,33 @@ export function noteWithoutOverlap(note: string | undefined): string {
 }
 
 /**
- * Load the store. A MISSING file reads as empty (read verbs report
- * nothing; write verbs init). A CORRUPT file throws with path + parser
- * message — it is never silently rewritten (design: fail fast).
+ * Load the store from the database — the only authority. `backlog.yaml`
+ * is the database's export, not its input: it is written for people to
+ * read and for Git to diff, and a hand edit to it is not a change to
+ * the store (the export wins, and the next write refreshes the file).
  *
- * The database mirror (`data/factory.db`, phase 1b) sits behind this:
- * when the file has not moved, the database answers; when the file HAS
- * moved — a hand edit, or an import — the file wins and the database
- * catches up. A hand edit must never disappear, so the file is never
- * overwritten by a stale mirror.
+ * A MISSING or BROKEN database throws. An empty store would be a lie:
+ * the ideas live in the backup channel, not in an empty table.
  */
 export function loadBacklogStore(repoRoot: string): BacklogStore {
-  const file = backlogPath(repoRoot);
-  if (!existsSync(file)) {
-    return remember({ schema: BACKLOG_SCHEMA, ideas: [] }, undefined);
+  const db = openStore(repoRoot);
+  try {
+    return remember({ schema: BACKLOG_SCHEMA, ideas: readIdeas(db) });
+  } finally {
+    db.close();
   }
-  const text = readFileSync(file, "utf8");
-  return remember(readThroughMirror(repoRoot, file, text), fileDigest(text));
+}
+
+/** The store's database. It is not optional: the store lives there. */
+function openStore(repoRoot: string): DatabaseSync {
+  try {
+    return openBacklogDb(repoRoot);
+  } catch (err) {
+    throw new BacklogDbError(
+      `the backlog database is missing or broken: ${(err as Error).message} ` +
+        `— restore it with \`video db restore <export>\``,
+    );
+  }
 }
 
 /** What the writer saw when it loaded the store. The store object is
@@ -203,9 +213,6 @@ export function loadBacklogStore(repoRoot: string): BacklogStore {
  *  object, so the object it holds is the only place the "before" state
  *  can live. */
 interface Baseline {
-  /** the file's digest when the writer loaded it — the file has not
-   *  moved when the digest still matches */
-  digest: string | undefined;
   /** the entries as they were then */
   entries: BacklogEntry[];
 }
@@ -213,11 +220,8 @@ interface Baseline {
 const baselines = new WeakMap<BacklogStore, Baseline>();
 
 /** Remember what the writer saw, so the save can say what it changed. */
-function remember(
-  store: BacklogStore,
-  digest: string | undefined,
-): BacklogStore {
-  baselines.set(store, { digest, entries: structuredClone(store.ideas) });
+function remember(store: BacklogStore): BacklogStore {
+  baselines.set(store, { entries: structuredClone(store.ideas) });
   return store;
 }
 
@@ -274,63 +278,6 @@ function parseBacklogFile(file: string, text: string): BacklogStore {
 
 function fileDigest(text: string): string {
   return createHash("sha256").update(text).digest("hex");
-}
-
-/** The mirror, when there is one. No database yet means no mirror: the
- *  YAML-only behaviour the repo has always had. A database that cannot
- *  be opened is reported and skipped — in this phase the FILE is still
- *  the source, so a broken mirror must not stop the pipeline. */
-function openMirror(repoRoot: string): DatabaseSync | undefined {
-  if (!existsSync(backlogDbPath(repoRoot))) return undefined;
-  try {
-    return openBacklogDb(repoRoot);
-  } catch (err) {
-    console.error(
-      `! backlog database mirror unavailable: ${(err as Error).message}`,
-    );
-    return undefined;
-  }
-}
-
-/** Serve the store from the database when the file has not moved; when
- *  it has, the file wins and the database catches up. */
-function readThroughMirror(
-  repoRoot: string,
-  file: string,
-  text: string,
-): BacklogStore {
-  const db = openMirror(repoRoot);
-  if (db === undefined) return parseBacklogFile(file, text);
-  try {
-    const digest = fileDigest(text);
-    try {
-      // Only a previously validated snapshot can have this digest.
-      db.exec("BEGIN");
-      try {
-        if (readMeta(db, MIRROR_DIGEST_KEY) === digest && ideasCarryOrder(db)) {
-          return { schema: BACKLOG_SCHEMA, ideas: readIdeas(db) };
-        }
-      } finally {
-        db.exec("COMMIT");
-      }
-    } catch (err) {
-      console.error(
-        `! backlog database mirror could not be read: ${(err as Error).message}`,
-      );
-      return parseBacklogFile(file, text);
-    }
-    const store = parseBacklogFile(file, text);
-    try {
-      upsertIdeas(db, store.ideas, digest);
-    } catch (err) {
-      console.error(
-        `! backlog database mirror not updated: ${(err as Error).message}`,
-      );
-    }
-    return store;
-  } finally {
-    db.close();
-  }
 }
 
 function titleKey(title: string): string {
@@ -428,114 +375,54 @@ export function loadBacklogForJudging(repoRoot: string): BacklogStore {
  *  never allowed to break the write path — the file is what the commands
  *  read, and `video db verify` shows the drift. */
 export function saveBacklogStore(repoRoot: string, store: BacklogStore): void {
-  const file = backlogPath(repoRoot);
-  const baseline = baselines.get(store);
-  if (baseline === undefined || !existsSync(file)) {
-    // Nobody loaded this store, or the file is gone: the store in hand
-    // is the whole truth, and it is written as it is.
-    const text = yamlStringify(store) + "\n";
-    writeFileSync(file, text, "utf8");
-    writeWholeStore(repoRoot, store);
-    remember(store, fileDigest(text));
-    return;
+  const db = openStore(repoRoot);
+  try {
+    const baseline = baselines.get(store);
+    if (baseline === undefined) {
+      // Nobody loaded this store: the store in hand is the whole truth,
+      // and it replaces what the database holds.
+      upsertIdeas(db, store.ideas);
+    } else {
+      // The writer's changed fields land first, field by field, so a
+      // change another writer made to a different field of the same
+      // entry survives. The entries this writer did not touch are left
+      // alone: the database is the truth about them.
+      const intent = diffStore(baseline.entries, store.ideas);
+      writeIntent(db, intent, store);
+    }
+    // The YAML is the export: the database says what the file says.
+    const text = yamlStringify(exportStore(db)) + "\n";
+    writeFileSync(backlogPath(repoRoot), text, "utf8");
+    writeMeta(db, MIRROR_DIGEST_KEY, fileDigest(text));
+  } finally {
+    db.close();
   }
-  const intent = diffStore(baseline.entries, store.ideas);
-  // The file has not moved since the writer loaded it: the store in
-  // hand IS the file plus this writer's changes, and it is written as
-  // it is — the same bytes as before, byte for byte. When it HAS moved,
-  // the write lands on the file's current content, so a change another
-  // writer made to a different field survives.
-  const moved = fileDigest(readFileSync(file, "utf8")) !== baseline.digest;
-  const merged = moved ? mergeIntoFile(file, intent) : store;
-  const text = yamlStringify(merged) + "\n";
-  writeFileSync(file, text, "utf8");
-  writeMirrorPatch(repoRoot, intent, merged);
-  remember(store, fileDigest(text));
+  remember(store);
 }
 
-/** The file as it stands now, with this writer's changes merged onto it.
- *  An entry the file no longer has stays gone; an entry this writer
- *  added is appended. */
-function mergeIntoFile(
-  file: string,
+/** Put this writer's changes into the database — field by field, so a
+ *  change another writer made to a different field of the same entry
+ *  survives there too. The entries' places in the store are the
+ *  caller's own: the database keeps the order it has, and an entry
+ *  this writer added goes to the end. */
+function writeIntent(
+  db: DatabaseSync,
   intent: StoreIntent<BacklogEntry>,
-): BacklogStore {
-  const onDisk = parseBacklogFile(file, readFileSync(file, "utf8"));
-  const removed = new Set(intent.removed);
-  const merged: BacklogEntry[] = [];
-  for (const entry of onDisk.ideas) {
-    if (removed.has(entry.id)) continue;
-    const fields = intent.changed.get(entry.id);
-    if (fields === undefined) {
-      merged.push(entry);
-      continue;
-    }
-    const patched = structuredClone(entry);
-    applyMerge(patched as unknown as Record<string, unknown>, fields);
-    merged.push(patched);
+  store: BacklogStore,
+): void {
+  const place = new Map(store.ideas.map((entry, index) => [entry.id, index]));
+  const patches: IdeaPatch[] = [];
+  for (const [id, fields] of intent.changed) {
+    patches.push({ id, fields, ordinal: place.get(id) ?? 0 });
   }
   for (const entry of intent.added) {
-    if (merged.some((present) => present.id === entry.id)) continue;
-    merged.push(structuredClone(entry));
+    patches.push({
+      id: entry.id,
+      fields: asMergeDocument(entry as unknown as Record<string, unknown>),
+    });
   }
-  return { schema: BACKLOG_SCHEMA, ideas: merged };
-}
-
-/** Put this writer's changes into the mirror — field by field, so a
- *  change another writer made to a different field of the same entry
- *  survives there too. */
-function writeMirrorPatch(
-  repoRoot: string,
-  intent: StoreIntent<BacklogEntry>,
-  merged: BacklogStore,
-): void {
-  const db = openMirror(repoRoot);
-  if (db === undefined) return;
-  try {
-    const ordinals = new Map(
-      merged.ideas.map((entry, index) => [entry.id, index]),
-    );
-    const patches: IdeaPatch[] = [];
-    for (const [id, fields] of intent.changed) {
-      const ordinal = ordinals.get(id);
-      // The file dropped this entry in the meantime: the file won.
-      if (ordinal === undefined) continue;
-      patches.push({ id, fields, ordinal });
-    }
-    for (const entry of intent.added) {
-      // An entry this writer added is in the merged file by construction.
-      patches.push({
-        id: entry.id,
-        fields: asMergeDocument(entry as unknown as Record<string, unknown>),
-        ordinal: ordinals.get(entry.id)!,
-      });
-    }
-    patchIdeas(db, patches);
-    removeIdeas(db, intent.removed);
-    pruneIdeas(db, new Set(merged.ideas.map((entry) => entry.id)));
-  } catch (err) {
-    console.error(
-      `! backlog database mirror not updated: ${(err as Error).message}`,
-    );
-  } finally {
-    db.close();
-  }
-}
-
-/** Put the whole store into the mirror — the store in hand is the whole
- *  truth, because nobody loaded it or the file is gone. */
-function writeWholeStore(repoRoot: string, store: BacklogStore): void {
-  const db = openMirror(repoRoot);
-  if (db === undefined) return;
-  try {
-    upsertIdeas(db, store.ideas);
-  } catch (err) {
-    console.error(
-      `! backlog database mirror not updated: ${(err as Error).message}`,
-    );
-  } finally {
-    db.close();
-  }
+  patchIdeas(db, patches);
+  removeIdeas(db, intent.removed);
 }
 
 /** Stamp publish links on the entry whose project slug matches. Only
@@ -774,9 +661,19 @@ export function judgeableEntries(store: BacklogStore): BacklogEntry[] {
 
 /** Guarantee the file exists before a write verb mutates it. */
 export function initBacklogStore(repoRoot: string): BacklogStore {
-  const store = loadBacklogStore(repoRoot);
-  if (!existsSync(backlogPath(repoRoot))) saveBacklogStore(repoRoot, store);
-  return store;
+  if (existsSync(backlogDbPath(repoRoot))) return loadBacklogStore(repoRoot);
+  const db = openBacklogDb(repoRoot, { create: true });
+  try {
+    upsertIdeas(db, []);
+    writeFileSync(
+      backlogPath(repoRoot),
+      yamlStringify(exportStore(db)) + "\n",
+      "utf8",
+    );
+  } finally {
+    db.close();
+  }
+  return remember({ schema: BACKLOG_SCHEMA, ideas: [] });
 }
 
 export function loadBacklogEntry(

@@ -1,3 +1,4 @@
+import { initBacklogStore } from "./backlog-store.js";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -18,6 +19,7 @@ const origErr = console.error;
 
 beforeEach(() => {
   repoRoot = mkdtempSync(path.join(tmpdir(), "video-backlog-stats-"));
+  initBacklogStore(repoRoot);
   consoleOutput = [];
   consoleErrors = [];
   console.log = (...a: unknown[]) => consoleOutput.push(a.join(" "));

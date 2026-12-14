@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import type { Command } from "commander";
-import { backlogPath } from "./backlog-store.js";
+import { stringify as yamlStringify } from "yaml";
+import { exportStore, openBacklogDb } from "./backlog-db.js";
 import { findRepoRoot } from "./repo-root.js";
 
 /**
@@ -40,13 +41,30 @@ export async function syncFileToCloudflare(
   contentType: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<CloudSyncResult> {
+  return syncBytesToCloudflare(
+    new Uint8Array(readFileSync(file)),
+    remotePath,
+    contentType,
+    fetchImpl,
+  );
+}
+
+/** Push bytes to the data API, when they differ from the remote copy.
+ *  Never throws — every outcome is a result, so callers can record
+ *  first and sync second without a network failure eating the record. */
+export async function syncBytesToCloudflare(
+  content: Uint8Array,
+  remotePath: string,
+  contentType: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<CloudSyncResult> {
   const token = (process.env["DATA_API_TOKEN"] ?? "").trim();
   if (token === "") {
     return { status: "skipped", detail: "DATA_API_TOKEN not set" };
   }
   const endpoint = new URL(process.env["DATA_API_URL"] ?? DEFAULT_ENDPOINT);
   if (!endpoint.pathname.endsWith("/")) endpoint.pathname += "/";
-  const bytes = new Uint8Array(readFileSync(file));
+  const bytes = content;
   const digest = createHash("sha256").update(bytes).digest("hex");
   const headers = { Authorization: `Bearer ${token}` };
 
@@ -113,18 +131,29 @@ export async function syncFileToCloudflare(
   }
 }
 
-/** Push backlog.yaml to the data API when its content differs from the
- *  remote copy. */
+/** Push the store to the data API: the database's export of it, which
+ *  is what `backlog.yaml` holds — a hand edit to that file is not the
+ *  store, and the remote copy is the disaster-recovery record. */
 export async function syncBacklogToCloudflare(
   repoRoot: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<CloudSyncResult> {
-  return syncFileToCloudflare(
-    backlogPath(repoRoot),
-    REMOTE_PATH,
-    "application/yaml",
-    fetchImpl,
-  );
+  let bytes: Uint8Array;
+  try {
+    const db = openBacklogDb(repoRoot);
+    try {
+      bytes = new TextEncoder().encode(yamlStringify(exportStore(db)) + "\n");
+    } finally {
+      db.close();
+    }
+  } catch (err) {
+    // No store to push: an offline run must still be able to record.
+    return {
+      status: "skipped",
+      detail: `no backlog database: ${(err as Error).message}`,
+    };
+  }
+  return syncBytesToCloudflare(bytes, REMOTE_PATH, "application/yaml", fetchImpl);
 }
 
 /** The database's export to the data API's assets namespace. The

@@ -42,6 +42,8 @@ vi.mock("./make-command.js", () => ({
     (makeMock as (...x: unknown[]) => unknown)(...a),
 }));
 
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
+import { initBacklogStore } from "./backlog-store.js";
 import {
   runVertical,
   verticalArticleMd,
@@ -111,6 +113,7 @@ const CAST_ARTICLE = ARTICLE.replace(
 
 beforeEach(() => {
   repoRoot = mkdtempSync(path.join(tmpdir(), "video-vertical-"));
+  initBacklogStore(repoRoot);
   const proj = path.join(repoRoot, "projects", "demo-film");
   mkdirSync(path.join(proj, "storyboard"), { recursive: true });
   writeFileSync(
@@ -167,8 +170,8 @@ describe("runVertical", () => {
   it("checks the master approval before requesting a shortened script", async () => {
     const proj = path.join(repoRoot, "projects", "demo-film");
     writeFileSync(path.join(proj, "article.md"), CAST_ARTICLE);
-    writeFileSync(
-      path.join(repoRoot, "backlog.yaml"),
+    seedBacklogFromYaml(
+      repoRoot,
       `schema: backlog/1
 ideas:
   - id: 2026-12-13-demo-film

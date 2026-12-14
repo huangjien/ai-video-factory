@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeAll, afterAll, vi } from "vitest";
 import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
@@ -11,6 +11,8 @@ import {
   writeProjectState,
 } from "@video/workflow";
 import { runMakeCli } from "./make-command.js";
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
+import { initBacklogStore } from "./backlog-store.js";
 
 const ARTICLE = `---
 project: mk-demo
@@ -43,6 +45,7 @@ let projectsRoot: string;
 
 beforeAll(async () => {
   projectsRoot = await mkdtemp(path.join(tmpdir(), "vf-make-cmd-"));
+  initBacklogStore(projectsRoot);
   const proj = path.join(projectsRoot, "projects", "mk-demo");
   await mkdir(path.join(proj, "storyboard"), { recursive: true });
   await writeProjectState(proj, initState("mk-demo"));
@@ -113,9 +116,10 @@ describe("runMakeCli — an unreadable backlog store fails closed (2026-12-08)",
   });
 
   it("refuses with exit 2, spends nothing, and names the cause and the fix", async () => {
-    await writeFile(
-      path.join(brokenRoot, "backlog.yaml"),
-      "schema: backlog/1\nideas: [\n",
+    mkdirSync(path.join(brokenRoot, "data"), { recursive: true });
+    writeFileSync(
+      path.join(brokenRoot, "data", "factory.db"),
+      "not a database",
       "utf8",
     );
     const code = await runMakeCli({
@@ -139,6 +143,7 @@ describe("runMakeCli — the partial receipt (2026-12-08)", () => {
 
   beforeAll(async () => {
     partialRoot = await mkdtemp(path.join(tmpdir(), "vf-make-partial-"));
+    initBacklogStore(partialRoot);
     const proj = path.join(partialRoot, "projects", "partial-demo");
     await mkdir(path.join(proj, "storyboard"), { recursive: true });
     await writeProjectState(proj, initState("partial-demo"));
@@ -148,8 +153,8 @@ describe("runMakeCli — the partial receipt (2026-12-08)", () => {
       "voice: zh-CN-YunjianNeural\nbgm: calm\n",
       "utf8",
     );
-    await writeFile(
-      path.join(partialRoot, "backlog.yaml"),
+    seedBacklogFromYaml(
+      partialRoot,
       `schema: backlog/1
 ideas:
   - id: 2026-12-08-partial-demo
@@ -159,7 +164,6 @@ ideas:
     created: "2026-12-08"
     project: partial-demo
 `,
-      "utf8",
     );
   });
 
@@ -211,6 +215,7 @@ ${progress}
 
   beforeAll(async () => {
     novelRoot = await mkdtemp(path.join(tmpdir(), "vf-make-novel-"));
+    initBacklogStore(novelRoot);
     const proj = path.join(novelRoot, "projects", "novel-demo");
     await mkdir(path.join(proj, "storyboard"), { recursive: true });
     await writeProjectState(proj, initState("novel-demo"));
@@ -246,10 +251,9 @@ ${progress}
   });
 
   it("refuses with exit 2 while an approval receipt is missing", async () => {
-    await writeFile(
-      path.join(novelRoot, "backlog.yaml"),
+    seedBacklogFromYaml(
+      novelRoot,
       ENTRY('      characters: "2026-12-07T09:00:00Z"'),
-      "utf8",
     );
     const code = await runMakeCli({
       project: "novel-demo",
@@ -263,10 +267,9 @@ ${progress}
     const master = path.join(novelRoot, "projects", "novel-demo");
     const english = path.join(master, "l10n", "en-US");
     const vertical = path.join(master, "vertical");
-    await writeFile(
-      path.join(novelRoot, "backlog.yaml"),
+    seedBacklogFromYaml(
+      novelRoot,
       ENTRY('      characters: "2026-12-07T09:00:00Z"'),
-      "utf8",
     );
     const alias = path.join(novelRoot, "english-alias");
     await symlink(english, alias, "dir");
@@ -285,12 +288,11 @@ ${progress}
   });
 
   it("runs once all three receipts are stamped", async () => {
-    await writeFile(
-      path.join(novelRoot, "backlog.yaml"),
+    seedBacklogFromYaml(
+      novelRoot,
       ENTRY(
         '      script-review: "2026-12-07T08:00:00Z"\n      characters: "2026-12-07T09:00:00Z"\n      "storyboard-frames": "2026-12-07T10:00:00Z"',
       ),
-      "utf8",
     );
     const english = path.join(
       novelRoot,
@@ -328,12 +330,11 @@ ${progress}
         { stage: "storyboard" },
       );
       console.log("APPROVE:", JSON.stringify(approved));
-      await writeFile(
-        path.join(novelRoot, "backlog.yaml"),
+      seedBacklogFromYaml(
+        novelRoot,
         ENTRY(
           '      script-review: "2026-12-07T08:00:00Z"\n      characters: "2026-12-07T09:00:00Z"\n      "storyboard-frames": "2026-12-07T10:00:00Z"',
         ),
-        "utf8",
       );
       const code = await runMakeCli({
         project: "novel-demo",

@@ -1,3 +1,4 @@
+import { initBacklogStore } from "./backlog-store.js";
 import {
   afterAll,
   afterEach,
@@ -190,6 +191,7 @@ describe("runTranslate", () => {
     process.env["GLM_API_KEY"] = "test-key";
     process.env["GLM_BASE_URL"] = baseUrl;
     projectsRoot = await mkdtemp(path.join(tmpdir(), "vf-translate-"));
+    initBacklogStore(projectsRoot);
   });
 
   afterAll(async () => {
@@ -411,6 +413,7 @@ describe("runTranslate", () => {
       const root = await mkdtemp(path.join(tmpdir(), "vf-translate-cmd-"));
       try {
         await makeProject(root, "tr-cmd");
+        initBacklogStore(root);
         const program = new Command();
         registerTranslate(program);
         await program.parseAsync(

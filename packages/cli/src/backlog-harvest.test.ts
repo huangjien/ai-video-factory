@@ -1,4 +1,5 @@
 import fc from "fast-check";
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -104,6 +105,7 @@ function reply(
 function mkFixture() {
   fixtureRoot = mkdtempSync(path.join(tmpdir(), "video-harvest-"));
   writeFileSync(path.join(fixtureRoot, "pnpm-workspace.yaml"), "packages:\n");
+  initBacklogStore(fixtureRoot);
   const docs = path.join(fixtureRoot, "docs", "plans");
   mkdirSync(docs, { recursive: true });
   writeFileSync(path.join(docs, "alpha.md"), LONG_DOC("Ceasefire Lines"));
@@ -213,10 +215,9 @@ describe("runBacklogHarvest — happy path", () => {
 
   it("dedups candidates whose topic slug already exists", async () => {
     const root = mkFixture();
-    writeFileSync(
-      path.join(root, "backlog.yaml"),
+    seedBacklogFromYaml(
+      root,
       'schema: backlog/1\nideas:\n  - id: 2026-01-01-existing\n    topic: 为什么停火线能冻结几十年\n    status: idea\n    source: manual\n    created: "2026-01-01"\n',
-      "utf8",
     );
     chatMock.mockResolvedValue({
       content: reply([
@@ -296,7 +297,7 @@ describe("runBacklogHarvest — dry run", () => {
     captureConsole();
     const code = await runBacklogHarvest({ cwd: root, dryRun: true });
     expect(code).toBe(0);
-    expect(existsSync(path.join(root, "backlog.yaml"))).toBe(false);
+    expect(loadStore(root).ideas).toEqual([]);
     expect(existsSync(path.join(root, "runs"))).toBe(false);
     expect(consoleOutput.join("\n")).toMatch(/would add: 为什么地图会撒谎/);
   });
@@ -336,7 +337,7 @@ describe("runBacklogHarvest — failure handling", () => {
     captureConsole();
     const code = await runBacklogHarvest({ cwd: root });
     expect(code).toBe(1);
-    expect(existsSync(path.join(root, "backlog.yaml"))).toBe(false);
+    expect(loadStore(root).ideas).toEqual([]);
     expect(consoleErrors.join("\n")).toMatch(/every doc failed/);
     const record = parseYaml(
       readFileSync(
@@ -639,7 +640,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
     });
     captureConsole();
     expect(await runBacklogHarvest({ cwd: root, dryRun: true })).toBe(0);
-    expect(existsSync(path.join(root, "backlog.yaml"))).toBe(false);
+    expect(loadStore(root).ideas).toEqual([]);
     expect(existsSync(path.join(root, "runs"))).toBe(false);
     expect(consoleOutput.join("\n")).toMatch(
       /would add: 神话里的死者之路：三条冥界为何都有一条河 \[[^\]]+\] \(demand:神话比较\)/,

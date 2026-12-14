@@ -1,3 +1,4 @@
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -118,7 +119,7 @@ beforeEach(() => {
   consoleErrors = [];
   console.log = (...a: unknown[]) => consoleOutput.push(a.join(" "));
   console.error = (...a: unknown[]) => consoleErrors.push(a.join(" "));
-  writeFileSync(path.join(repoRoot, "backlog.yaml"), BACKLOG_YAML, "utf8");
+  seedBacklogFromYaml(repoRoot, BACKLOG_YAML);
   mkdirSync(path.join(repoRoot, "docs", "analytics"), { recursive: true });
   writeFileSync(
     path.join(repoRoot, "docs", "analytics", "2026-12-11-data.json"),
@@ -184,8 +185,11 @@ describe.skipIf(!sqliteAvailable())("video db import", () => {
     expect(
       consoleOutput.some((line) => line.includes("1 written, 0 unchanged")),
     ).toBe(false);
+    // The ideas are the database's: the import does not write them.
     expect(
-      consoleOutput.some((line) => line.includes("0 written, 1 unchanged")),
+      consoleOutput.some((line) =>
+        line.includes("ideas: 1 (the database is their source)"),
+      ),
     ).toBe(true);
   });
 
@@ -239,9 +243,10 @@ describe.skipIf(!sqliteAvailable())("video db verify", () => {
   });
 
   it("refuses to run without a database", () => {
+    rmSync(path.join(repoRoot, "data"), { recursive: true, force: true });
     consoleErrors = [];
     expect(runDbVerify({ cwd: repoRoot })).toBe(1);
-    expect(consoleErrors.join("\n")).toContain("video db import");
+    expect(consoleErrors.join("\n")).toContain("video db restore");
   });
 
   it("reports the drift when a table the sources own is empty", async () => {
@@ -281,6 +286,7 @@ describe.skipIf(!sqliteAvailable())("video db stats", () => {
   });
 
   it("reports nothing for a repo without a database", () => {
+    rmSync(path.join(repoRoot, "data"), { recursive: true, force: true });
     consoleErrors = [];
     expect(runDbStats({ cwd: repoRoot })).toBe(1);
     expect(consoleErrors.join("\n")).toContain("no database at");
@@ -414,9 +420,10 @@ describe.skipIf(!sqliteAvailable())(
 
 describe.skipIf(!sqliteAvailable())("the export and restore edges", () => {
   it("says so when there is no database to export", async () => {
+    rmSync(path.join(repoRoot, "data"), { recursive: true, force: true });
     consoleErrors = [];
     expect(await runDbExport({ cwd: repoRoot, jsonl: true })).toBe(1);
-    expect(consoleErrors.join("\n")).toContain("video db import");
+    expect(consoleErrors.join("\n")).toContain("video db restore");
   });
 
   it("pushes the byte copy when asked", async () => {

@@ -1,4 +1,6 @@
+import { initBacklogStore } from "./backlog-store.js";
 import { describe, expect, it, beforeAll, afterAll, vi } from "vitest";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -21,6 +23,7 @@ let projectsRoot: string;
 
 beforeAll(async () => {
   projectsRoot = await mkdtemp(path.join(tmpdir(), "vf-wf-cli-"));
+  initBacklogStore(projectsRoot);
 });
 
 afterAll(async () => {
@@ -131,6 +134,7 @@ describe("registerWorkflow — commander one-argument forms", () => {
   // isolated root holding exactly one project.
   async function soloRoot(name: string): Promise<string> {
     const root = await mkdtemp(path.join(tmpdir(), `vf-wf-solo-${name}-`));
+    initBacklogStore(root);
     const proj = path.join(root, "projects", name);
     await mkdir(path.join(proj, "storyboard"), { recursive: true });
     await writeProjectState(proj, initState(name));
@@ -209,6 +213,7 @@ vi.mock("@video/make", () => ({
 }));
 
 import { runMake } from "@video/make";
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
 
 describe("runResume — article-flow production gates", () => {
   let gateRoot: string;
@@ -239,6 +244,7 @@ scenes:
 
   beforeAll(async () => {
     gateRoot = await mkdtemp(path.join(tmpdir(), "vf-wf-gates-"));
+    initBacklogStore(gateRoot);
     const proj = path.join(gateRoot, "projects", "wf-gate");
     await mkdir(path.join(proj, "storyboard"), { recursive: true });
     await writeProjectState(proj, initState("wf-gate"));
@@ -250,7 +256,12 @@ scenes:
   });
 
   it("exits 2 on a corrupt backlog store and never reaches the pipeline", async () => {
-    await writeFile(path.join(gateRoot, "backlog.yaml"), corruptStore, "utf8");
+    mkdirSync(path.join(gateRoot, "data"), { recursive: true });
+    writeFileSync(
+      path.join(gateRoot, "data", "factory.db"),
+      "not a database",
+      "utf8",
+    );
     const err = vi
       .spyOn(console, "error")
       .mockImplementation((m?: unknown) => void String(m));
@@ -258,20 +269,22 @@ scenes:
       const code = await runResume("wf-gate", gateRoot);
       expect(code).toBe(2);
       expect(err.mock.calls.flat().join(" ")).toContain(
-        "backlog.yaml 无法解析",
+        "backlog 数据库无法读取",
       );
       expect(vi.mocked(runMake)).not.toHaveBeenCalled();
     } finally {
       err.mockRestore();
+      // The broken database goes: the next test needs a store.
+      rmSync(path.join(gateRoot, "data"), { recursive: true, force: true });
+      initBacklogStore(gateRoot);
       await rm(path.join(gateRoot, "backlog.yaml"), { force: true });
     }
   });
 
   it("exits 2 when a novel entry is missing gate receipts", async () => {
-    await writeFile(
-      path.join(gateRoot, "backlog.yaml"),
+    seedBacklogFromYaml(
+      gateRoot,
       `schema: backlog/1\nideas:\n  - id: "2026-12-13-novel-gate"\n    topic: 测试小说\n    kind: novel\n    status: drafting\n    source: manual\n    created: "2026-12-13"\n    project: wf-gate\n`,
-      "utf8",
     );
     const err = vi
       .spyOn(console, "error")
@@ -283,6 +296,9 @@ scenes:
       expect(vi.mocked(runMake)).not.toHaveBeenCalled();
     } finally {
       err.mockRestore();
+      // The broken database goes: the next test needs a store.
+      rmSync(path.join(gateRoot, "data"), { recursive: true, force: true });
+      initBacklogStore(gateRoot);
       await rm(path.join(gateRoot, "backlog.yaml"), { force: true });
     }
   });
@@ -299,10 +315,9 @@ scenes:
     await mkdir(edition, { recursive: true });
     await writeProjectState(edition, initState("wf-gate"));
     await writeFile(path.join(edition, "article.md"), ARTICLE, "utf8");
-    await writeFile(
-      path.join(gateRoot, "backlog.yaml"),
+    seedBacklogFromYaml(
+      gateRoot,
       `schema: backlog/1\nideas:\n  - id: "2026-12-13-novel-gate"\n    topic: 测试小说\n    kind: novel\n    status: drafting\n    source: manual\n    created: "2026-12-13"\n    project: wf-gate\n`,
-      "utf8",
     );
     vi.mocked(runMake).mockClear();
     try {

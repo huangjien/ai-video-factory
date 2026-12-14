@@ -1,3 +1,5 @@
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
+import { initBacklogStore } from "./backlog-store.js";
 import {
   mkdirSync,
   mkdtempSync,
@@ -198,6 +200,7 @@ describe("rank panel", () => {
 describe("panel inputs", () => {
   it("carries every finished film once, the open ideas, and the viewing data", () => {
     const root = mkdtempSync(path.join(tmpdir(), "panel-inputs-"));
+    initBacklogStore(root);
     try {
       writeFileSync(path.join(root, "pnpm-workspace.yaml"), "");
       const entry = (
@@ -289,6 +292,7 @@ describe("panel inputs", () => {
     // because the judges only saw the films still on disk. The published
     // catalogue comes from the analytics snapshot.
     const root = mkdtempSync(path.join(tmpdir(), "panel-published-"));
+    initBacklogStore(root);
     try {
       writeFileSync(path.join(root, "pnpm-workspace.yaml"), "");
       saveBacklogStore(root, {
@@ -336,7 +340,10 @@ describe("panel inputs", () => {
       );
       const inputs = panelInputs(root, loadBacklogForJudging(root));
       expect(inputs.produced).toEqual([
-        { slug: "youtube:eHEoEUFlzbk", title: "留白：空处怎么画出一条江？ #Shorts" },
+        {
+          slug: "youtube:eHEoEUFlzbk",
+          title: "留白：空处怎么画出一条江？ #Shorts",
+        },
       ]);
       expect(inputs.messages[1]!.content).toContain(
         "- P1: 留白：空处怎么画出一条江？ #Shorts",
@@ -390,9 +397,10 @@ afterEach(() => {
 /** A repo with one open idea (`<Example>`), escaped where the page shows it. */
 function repo(): string {
   const root = mkdtempSync(path.join(tmpdir(), "panel-judge-"));
+  initBacklogStore(root);
   writeFileSync(path.join(root, "pnpm-workspace.yaml"), "");
-  writeFileSync(
-    path.join(root, "backlog.yaml"),
+  seedBacklogFromYaml(
+    root,
     JSON.stringify({
       schema: "backlog/1",
       ideas: [
@@ -414,7 +422,7 @@ it.each(outcomes)(
   async ({ serving, code, missing, throws }) => {
     const root = repo();
     try {
-      const backlog = readFileSync(path.join(root, "backlog.yaml"), "utf8");
+      const backlog = readFileSync(path.join(root, "backlog.yaml"));
       vi.stubEnv("GEMINI_API_KEY", "test");
       vi.stubEnv("OPENAI_API_KEY", "test");
       const asked: string[] = [];
@@ -590,8 +598,8 @@ it("asks a seat once more when its reply is unusable, telling it what was wrong"
 it("asks nobody when the only open idea is a finished film's title", async () => {
   const root = repo();
   try {
-    writeFileSync(
-      path.join(root, "backlog.yaml"),
+    seedBacklogFromYaml(
+      root,
       JSON.stringify({
         schema: "backlog/1",
         ideas: [

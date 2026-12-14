@@ -1,3 +1,4 @@
+import { initBacklogStore } from "./backlog-store.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -91,6 +92,7 @@ describe("youtube command branches", () => {
 
   beforeEach(async () => {
     root = await mkdtemp(path.join(tmpdir(), "vf-yt-branches-"));
+    initBacklogStore(root);
     logs = [];
     errors = [];
     warnings = [];

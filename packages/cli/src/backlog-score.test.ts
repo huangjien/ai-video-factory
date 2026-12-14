@@ -1,4 +1,5 @@
 import fc from "fast-check";
+import { seedBacklogFromYaml } from "./test-backlog-seed.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
@@ -64,6 +65,7 @@ const origLlConfig = process.env["LL_CONFIG"];
 
 beforeEach(() => {
   repoRoot = mkdtempSync(path.join(tmpdir(), "video-backlog-score-"));
+  initBacklogStore(repoRoot);
   consoleOutput = [];
   consoleErrors = [];
   console.log = (...a: unknown[]) => consoleOutput.push(a.join(" "));
@@ -784,14 +786,15 @@ describe("runBacklogJudge", () => {
 
   it("corrupt store fails loudly instead of judging", async () => {
     mkdirSync(repoRoot, { recursive: true });
+    mkdirSync(path.join(repoRoot, "data"), { recursive: true });
     writeFileSync(
-      path.join(repoRoot, "backlog.yaml"),
-      "schema: wrong/9\nideas: []\n",
+      path.join(repoRoot, "data", "factory.db"),
+      "not a database",
       "utf8",
     );
     expect(await runBacklogJudge({ model: "glm", cwd: repoRoot })).toBe(1);
     expect(chatMock).not.toHaveBeenCalled();
-    expect(consoleErrors.join("\n")).toContain("unsupported schema");
+    expect(consoleErrors.join("\n")).toContain("backlog database");
   });
 
   it("prompt carries number/topic/capped note/anchors but never the full content or the id", async () => {

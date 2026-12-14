@@ -78,7 +78,7 @@ export function openBacklogDb(
   const file = backlogDbPath(repoRoot);
   if (!existsSync(file) && opts.create !== true) {
     throw new BacklogDbError(
-      `no database at ${file} — run \`video db import\` to build it`,
+      `no database at ${file} — run \`video db restore <export>\` to rebuild it`,
     );
   }
   if (opts.create === true) {
@@ -441,7 +441,7 @@ function writeIdeaRow(
     entry.topic,
     entry.status,
     entry.project ?? null,
-    entry.source,
+    entry.source ?? null,
     entry.created,
     entry.judge?.score ?? null,
     entry.judge?.rank ?? null,
@@ -572,8 +572,9 @@ export interface IdeaPatch {
   id: string;
   /** the fields this writer changed — an RFC 7396 merge document */
   fields: MergeDocument;
-  /** the entry's place in the store */
-  ordinal: number;
+  /** the entry's place in the store — the end of the list when it is
+   *  not given (the entry is new) */
+  ordinal?: number | undefined;
 }
 
 /** Apply field-level changes to the rows.
@@ -613,12 +614,21 @@ export function patchIdeas(
           : merge.get(document, patch.id);
       const merged = rowText(mergedRow ?? {}, "merged") ?? "{}";
       const entry = JSON.parse(merged) as BacklogEntry;
+      // An entry without a place of its own goes to the end of the
+      // list: the database keeps the order it has.
+      const ordinal =
+        patch.ordinal ??
+        Number(
+          db
+            .prepare("SELECT coalesce(max(ordinal), -1) + 1 AS next FROM ideas")
+            .get()?.["next"] ?? 0,
+        );
       // The ordinal is part of the comparison: a row without one must be
       // rewritten once or the mirror would serve the entries in id order
       // instead of the file's order.
       const sameOrdinal =
         existing !== undefined &&
-        Number(existing["ordinal"] ?? -1) === patch.ordinal;
+        Number(existing["ordinal"] ?? -1) === ordinal;
       if (
         existing !== undefined &&
         rowText(existing, "payload") === merged &&
@@ -627,7 +637,7 @@ export function patchIdeas(
         unchanged += 1;
         continue;
       }
-      writeIdeaRow(write, entry, patch.ordinal, merged);
+      writeIdeaRow(write, entry, ordinal, merged);
       writeChildRows(children, entry);
       written += 1;
     }

@@ -1,4 +1,5 @@
 import fc from "fast-check";
+import { initBacklogStore } from "./backlog-store.js";
 import { execFileSync } from "node:child_process";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -108,6 +109,7 @@ const NOW = Date.parse("2026-11-19T12:00:00Z");
 
 beforeEach(() => {
   repoRoot = mkdtempSync(path.join(tmpdir(), "video-backlog-auto-"));
+  initBacklogStore(repoRoot);
   consoleOutput = [];
   consoleErrors = [];
   console.log = (...a: unknown[]) => consoleOutput.push(a.join(" "));
@@ -629,6 +631,7 @@ describe("runBacklogAuto — the pipeline", () => {
     await fc.assert(
       fc.asyncProperty(fc.constantFrom("zh", "en"), async (refused) => {
         repoRoot = mkdtempSync(path.join(tmpdir(), "video-approval-"));
+        initBacklogStore(repoRoot);
         try {
           makeMock.mockClear();
           consoleErrors.length = 0;

@@ -66,12 +66,12 @@ export function enforceProductionGates(opts: ProductionGateOptions): 2 | null {
       (candidate) => candidate.project === opts.projectSlug,
     );
   } catch (err) {
-    // FAIL CLOSED (2026-12-08): a malformed backlog.yaml cannot prove
-    // the project is not a novel, and a novel needs its approval
-    // receipts before any paid render. An unreadable store is not
-    // evidence of "no gates pending" — so stop here, spend nothing.
+    // FAIL CLOSED (2026-12-08): an unreadable store cannot prove the
+    // project is not a novel, and a novel needs its approval receipts
+    // before any paid render. An unreadable store is not evidence of
+    // "no gates pending" — so stop here, spend nothing.
     console.error(
-      `✗ backlog.yaml 无法解析（backlog store unreadable）— ${opts.command} 不执行，未产生任何花费`,
+      `✗ backlog 数据库无法读取（backlog store unreadable）— ${opts.command} 不执行，未产生任何花费`,
     );
     console.error(`  原因：${(err as Error).message}`);
     console.error(

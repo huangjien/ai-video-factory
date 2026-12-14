@@ -10,19 +10,21 @@ describe("the platform video id a link carries", () => {
   });
 
   it("reads the youtube id out of a watch link", () => {
-    expect(publishRefOf("https://www.youtube.com/watch?v=dQw4w9WgXcQ")).toEqual({
-      platform: "youtube",
-      videoId: "dQw4w9WgXcQ",
-    });
+    expect(publishRefOf("https://www.youtube.com/watch?v=dQw4w9WgXcQ")).toEqual(
+      {
+        platform: "youtube",
+        videoId: "dQw4w9WgXcQ",
+      },
+    );
   });
 
   it("reads the bilibili id out of a video link", () => {
-    expect(
-      publishRefOf("https://www.bilibili.com/video/BV11TCyztEqA"),
-    ).toEqual({
-      platform: "bilibili",
-      videoId: "BV11TCyztEqA",
-    });
+    expect(publishRefOf("https://www.bilibili.com/video/BV11TCyztEqA")).toEqual(
+      {
+        platform: "bilibili",
+        videoId: "BV11TCyztEqA",
+      },
+    );
   });
 
   it("knows the platform of a wechat share link but not its id", () => {
@@ -35,7 +37,9 @@ describe("the platform video id a link carries", () => {
   });
 
   it("reads the douyin item id out of a video link", () => {
-    expect(publishRefOf("https://www.douyin.com/video/7234567890123456789")).toEqual({
+    expect(
+      publishRefOf("https://www.douyin.com/video/7234567890123456789"),
+    ).toEqual({
       platform: "douyin",
       videoId: "7234567890123456789",
     });

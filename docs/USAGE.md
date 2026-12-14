@@ -874,9 +874,12 @@ code without the tests failing.
 
 ## 15. The idea backlog
 
-Topics worth filming go into `backlog.yaml` at the repo root — the single
-human-editable idea store. Everything else (scores, hit rates) is derived at
-read time and never written back.
+Topics worth filming go into the backlog store — a SQLite database at
+`data/factory.db` — and `backlog.yaml` at the repo root is its export: what
+people read, what Git diffs, what the backup channel carries. The database
+is the source of truth; a hand edit to `backlog.yaml` is not a change to the
+store (the next write rewrites the file). Everything else (scores, hit
+rates) is derived at read time and never written back.
 
 ```bash
 video backlog add "为什么停火线能冻结几十年" --note "监督机制+利益冻结" --anchor "板门店停战协议
@@ -910,12 +913,17 @@ and the auto-producer draft it at that length instead of the drafter's
 
 The store is the source of truth for `backlog status`: every pipeline
 operation (`make`, `translate`, the bilibili publish, the judge) stamps a
-stage receipt into `backlog.yaml` and pushes the file to the Cloudflare data
+stage receipt into the database and pushes its export to the Cloudflare data
 API (`DATA_API_TOKEN`, same endpoint as `pnpm data:sync`). A deleted
 `projects/<id>/` directory is not re-derived from disk — the record stands,
 and `backlog status` names the recovery instead of advising a make that
 cannot run. `video backlog sync` pushes the store by hand; without
 `DATA_API_TOKEN` the push is skipped, never a failure.
+
+If the database is lost, `video db restore <export>` rebuilds it from a
+backup (`video db export --jsonl` writes one line per row; `--sqlite` writes
+a byte copy). A missing or broken database is an error, not an empty store:
+the ideas live in the backup channel, not in an empty table.
 
 ### Novel adaptations: two human approval gates (2026-12-07)
 

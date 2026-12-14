@@ -1,3 +1,4 @@
+import { initBacklogStore } from "./backlog-store.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   existsSync,
@@ -33,6 +34,7 @@ const origErr = console.error;
 
 beforeEach(() => {
   repoRoot = mkdtempSync(path.join(tmpdir(), "video-backlog-cmd-"));
+  initBacklogStore(repoRoot);
   consoleOutput = [];
   consoleErrors = [];
   console.log = (...a: unknown[]) => consoleOutput.push(a.join(" "));
@@ -120,7 +122,8 @@ describe("runBacklogAdd", () => {
     expect(
       await runBacklogAdd({ topic: "t", contentFile: empty, cwd: repoRoot }),
     ).toBe(1);
-    expect(existsSync(path.join(repoRoot, "backlog.yaml"))).toBe(false);
+    // Nothing was added: the store still holds no entries.
+    expect(loadBacklogStore(repoRoot).ideas).toEqual([]);
   });
 
   it("blocks on catalog overlap and --force overrules", async () => {

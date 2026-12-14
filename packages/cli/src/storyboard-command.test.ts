@@ -1,4 +1,10 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -49,11 +55,16 @@ function seed(overrides: string): { cwd: string; project: string } {
   const project = path.join(cwd, "projects", "demo");
   mkdirSync(path.join(project, "storyboard"), { recursive: true });
   writeFileSync(path.join(project, "article.md"), ARTICLE, "utf8");
-  writeFileSync(path.join(project, "storyboard", "overrides.yaml"), overrides, "utf8");
+  writeFileSync(
+    path.join(project, "storyboard", "overrides.yaml"),
+    overrides,
+    "utf8",
+  );
   return { cwd, project };
 }
 
-const LEGACY = "schema: storyboard-overrides/1\nscenes:\n  scene-01:\n    duration: 13.28\n";
+const LEGACY =
+  "schema: storyboard-overrides/1\nscenes:\n  scene-01:\n    duration: 13.28\n";
 
 describe("video storyboard-migrate", () => {
   it("previews the new keys and writes nothing", async () => {
@@ -66,9 +77,9 @@ describe("video storyboard-migrate", () => {
     expect(
       readFileSync(path.join(project, "storyboard", "overrides.yaml"), "utf8"),
     ).toBe(before);
-    expect(existsSync(path.join(project, "storyboard", "overrides.yaml.bak"))).toBe(
-      false,
-    );
+    expect(
+      existsSync(path.join(project, "storyboard", "overrides.yaml.bak")),
+    ).toBe(false);
   });
 
   it("applies the migration and keeps the old document as a backup", async () => {
@@ -85,7 +96,10 @@ describe("video storyboard-migrate", () => {
     expect(migrated).toContain("scene_1");
     expect(migrated).toContain("13.28");
     expect(
-      readFileSync(path.join(project, "storyboard", "overrides.yaml.bak"), "utf8"),
+      readFileSync(
+        path.join(project, "storyboard", "overrides.yaml.bak"),
+        "utf8",
+      ),
     ).toBe(LEGACY);
   });
 

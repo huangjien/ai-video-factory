@@ -1,4 +1,5 @@
 import fc from "fast-check";
+import { initBacklogStore } from "./backlog-store.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -28,6 +29,7 @@ const origErr = console.error;
 
 beforeEach(() => {
   repoRoot = mkdtempSync(path.join(tmpdir(), "video-backlog-draft-"));
+  initBacklogStore(repoRoot);
   consoleOutput = [];
   consoleErrors = [];
   console.log = (...a: unknown[]) => consoleOutput.push(a.join(" "));
@@ -204,6 +206,7 @@ describe("runDraftFromBacklog — guards", () => {
 
     rmSync(repoRoot, { recursive: true, force: true });
     repoRoot = mkdtempSync(path.join(tmpdir(), "video-backlog-draft-"));
+    initBacklogStore(repoRoot);
     seed({ status: "dropped" });
     expect(
       await runDraftFromBacklog({ id: "2026-11-18-停火线", draft: DRAFT() }),

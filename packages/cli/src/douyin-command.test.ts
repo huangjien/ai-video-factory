@@ -389,7 +389,8 @@ describe("runDouyin — inputs harvested from the project", () => {
 
   it("derives durationSec from the rendered storyboard, not the frontmatter", async () => {
     const { root, proj } = mkFixture();
-    writeFileSync(path.join(proj, "article.md"),
+    writeFileSync(
+      path.join(proj, "article.md"),
       readFileSync(path.join(proj, "article.md"), "utf8").replace(
         "duration_target_sec: 60",
         "duration_target_sec: 120",
@@ -408,7 +409,8 @@ describe("runDouyin — inputs harvested from the project", () => {
 
   it("falls back to the declared target when the storyboard yaml is broken", async () => {
     const { root, proj } = mkFixture();
-    writeFileSync(path.join(proj, "article.md"),
+    writeFileSync(
+      path.join(proj, "article.md"),
       readFileSync(path.join(proj, "article.md"), "utf8").replace(
         "duration_target_sec: 60",
         "duration_target_sec: 120",

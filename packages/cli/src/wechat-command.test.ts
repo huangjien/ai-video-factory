@@ -112,7 +112,9 @@ beforeEach(() => {
       callback(null, {
         // ffmpeg cover extraction is read back as bytes; python output as text.
         stdout:
-          file === "ffmpeg" ? Buffer.from("FAKE-JPEG-BYTES") : "上传完成 item_id=123",
+          file === "ffmpeg"
+            ? Buffer.from("FAKE-JPEG-BYTES")
+            : "上传完成 item_id=123",
         stderr: "",
       });
     },
@@ -172,7 +174,13 @@ describe("registerWechat — wiring", () => {
     registerWechat(program);
     const cmd = program.commands.find((c) => c.name() === "wechat");
     expect(cmd).toBeDefined();
-    for (const opt of ["--cwd", "--vertical", "--video", "--cover", "--upload"]) {
+    for (const opt of [
+      "--cwd",
+      "--vertical",
+      "--video",
+      "--cover",
+      "--upload",
+    ]) {
       expect(cmd?.options.map((o) => o.long)).toContain(opt);
     }
   });
@@ -184,7 +192,7 @@ describe("wechat packaging (registerWechat without --upload)", () => {
     writeFileSync(path.join(proj, "youtube", "thumbnail.jpg"), "cover");
     writeFileSync(
       path.join(proj, "bilibili", "package.yaml"),
-      "tags:\n  - \"#AI 工程\"\n  - AI\n  - 科技\n  - AI\n",
+      'tags:\n  - "#AI 工程"\n  - AI\n  - 科技\n  - AI\n',
     );
     await runWechat(root, ["demo"]);
 

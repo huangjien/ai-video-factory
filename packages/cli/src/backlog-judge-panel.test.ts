@@ -19,6 +19,7 @@ import {
   vi,
   type MockInstance,
 } from "vitest";
+import { clearAllCooldowns } from "@video/llm";
 import type * as LlmModule from "@video/llm";
 
 // The provider classes are the network seam: both fakes delegate to one
@@ -383,6 +384,11 @@ let output: MockInstance<typeof console.log>;
 let errors: MockInstance<typeof console.error>;
 
 beforeEach(() => {
+  // The it.each cases below park "openai" behind a real 10-minute rate-
+  // limit cooldown (chatWithFallback notes it, withRetry then refuses
+  // the next call before it reaches the mock). Clear the registry so
+  // every test starts with both seats callable.
+  clearAllCooldowns();
   output = vi.spyOn(console, "log").mockImplementation(() => {});
   errors = vi.spyOn(console, "error").mockImplementation(() => {});
 });

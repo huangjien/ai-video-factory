@@ -1,10 +1,10 @@
 case: history-topic-opens-with-tension
 agent: draft
-prompt_hash: sha256:7f2870a63590e68ba0feeed367ab48995b4fe89e931c185938789b97d4f190c0
+prompt_hash: sha256:4c2982bb6d9036a89814893e94f91b1db9399e012533109bee0f24719fceba81
 messages:
   - role: system
-    bytes: 30435
-    content_sha256: sha256:42ac676d691f93cbf0f742b11c39ec3307f89b739acee88941914c9b55c4613f
+    bytes: 31239
+    content_sha256: sha256:cadbeaad6570a89ba7ea0cb62a438149570d46045a2c3843e099464c77812cbe
     blocks:
       - § 1a. HUMAN VOICE (no machine prose)
       - "Endings:"
@@ -20,6 +20,7 @@ messages:
       - "CRITICAL:"
       - "Narration must:"
       - "Prefer:"
+      - "Three craft rules:"
       - "Do NOT begin with:"
       - "What the visual MUST NOT contain:"
       - § 10a. COMPONENT FIELD (rare, omit by default)

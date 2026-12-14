@@ -297,6 +297,23 @@ Prefer one of these approaches when appropriate:
 - concrete human story
 - compelling problem
 
+Whatever the approach, the hook is measured by one standard: by the end
+of it the viewer is holding ONE specific question they want answered,
+and the film answers that question before it ends. Curiosity is a loan
+against the answer — a hook that raises a question it never repays is
+clickbait, and the viewer stops lending attention.
+
+Three craft rules:
+
+- Start inside the event, not before it. Skip the setup; open at the
+  moment the situation is already in motion (the proposal already going
+  wrong, the discovery already made), and backfill only the context the
+  question needs.
+- Address a specific viewer when the topic allows it. A hook aimed at
+  everyone lands on no one.
+- Stimulation alone is not a hook. Loud, shocking or fast only buys a
+  pause; the question is what holds attention.
+
 Do NOT begin with:
 
 "Today we are going to talk about..."

@@ -24,6 +24,40 @@ Banned openers: channel self-introduction, 「今天聊聊……」, a bare ques
 with no stake, and any sentence that promises the payoff instead of
 delivering it.
 
+### The payoff must leave a question
+
+The first five seconds answer 「为什么停下来」; the rest of the film
+answers 「为什么还不离开」. So the hook does two jobs at once: hand over
+the payoff AND leave the viewer holding ONE question the film goes on
+to answer. A hook that only stimulates — a loud image, a shocking
+number, an emotional jolt with nothing to resolve — buys a pause, not
+a viewer; in retention data it reads as a 3-second spike that has
+collapsed by 10 seconds. A quiet opening that puzzles can beat a loud
+one: the goal is a question, not a jolt.
+
+### Six mechanisms the payoff can run on
+
+Choose the one the topic supports honestly:
+
+- 信息缺口 (information gap) — say the thing that opens a gap only the
+  film can close: 「未来最容易失业的，可能不是能力最差的人。」
+- 预期违背 (expectation violation) — show what contradicts the viewer's
+  prediction, then resolve it.
+- 情绪触发 (emotion) — a felt situation that lands before the background
+  does: a loss, a deadline, a dilemma.
+- 未完成事件 (unfinished event) — start inside the event, not before it
+  begins: the proposal mid-collapse, the discovery already made.
+- 利益承诺 (benefit promise) — the knowledge-video default: name the
+  concrete gain (a method, a distinction, a number) and who it fits.
+- 身份关联 (identity relevance) — address a specific viewer, not
+  everyone: 「如果你是工作了十年以上的程序员，接下来这件事值得关注。」
+
+Honesty constraints: a question the hook raises must be answered inside
+this film — suspense that never pays out destroys trust; a promised
+benefit must be deliverable, so no 「效率提高10倍」 the scenes cannot
+back; and feeling stays proportional — strong emotion before the
+viewer understands the situation is noise, not hook.
+
 ## Rule 2 — 每一场都有一个可带走的点
 
 Every scene carries ONE keepable point: a rule, a number, a test, a

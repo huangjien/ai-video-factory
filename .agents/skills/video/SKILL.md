@@ -4,7 +4,7 @@ description: Operate AI Video Factory production workflows for drafting, creatin
 metadata:
   author: local
   source: internal://~/workspace/ai-video-factory
-  last_reviewed: 2026-12-08
+  last_reviewed: 2026-12-14
   local_only: true
 ---
 
@@ -27,6 +27,7 @@ metadata:
 - For end-to-end creation, follow [the project lifecycle](workflows/project-lifecycle.md). Load it when operating commands or handling draft/review/revise.
 - If a user asks about visuals, image generation, captions, or rendering behavior, load [rendering and visuals](references/rendering-and-visuals.md).
 - For provider selection, package boundaries, or runtime pitfalls, load [CLI and runtime reference](references/cli-and-runtime.md).
+- 开头 hook 与早期留存：改写/评审开头、解读 3 秒/10 秒留存数据前，读 [hooks and retention](references/hooks-and-retention.md)（六种 hook 机制、payoff+问题标准、留存诊断、prompt 落点）。
 - When the CLI or prerequisites fail, load [setup and installation](workflows/setup-and-installation.md), then run its checker.
 - Use `--fake` for offline/keyless pipeline checks. Do not claim a command or render succeeded unless it was run and its output inspected.
 - Use the [render and QA verification prompt](#render-and-qa-verification-prompt) when inspecting rendered media or benchmarking the renderer.

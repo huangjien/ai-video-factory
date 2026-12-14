@@ -38,4 +38,41 @@ describe("emitSceneAnimations (T17)", () => {
     if (!lastAnim) return;
     expect(lastAnim.start + lastAnim.duration).toBeLessThanOrEqual(3.1);
   });
+
+  it("caps the title highlight at 1s even for long scenes", () => {
+    const out = emitSceneAnimations(
+      "Title",
+      { text: "opening" },
+      { sceneDurationSec: 30 },
+    );
+    expect(out).toHaveLength(1);
+    expect(out[0]!.duration).toBe(1);
+    expect(out[0]!.start).toBe(0);
+    expect(out[0]!.target).toBe("__title__");
+    expect(out[0]!.type).toBe("highlight");
+    expect(out[0]!.easing).toBe("easeOut");
+  });
+
+  it("shortens the highlight to match very short scenes", () => {
+    const out = emitSceneAnimations(
+      "Title",
+      { text: "hook" },
+      { sceneDurationSec: 0.5 },
+    );
+    expect(out).toHaveLength(1);
+    expect(out[0]!.duration).toBe(0.5);
+    expect(out[0]!.start + out[0]!.duration).toBeLessThanOrEqual(0.5);
+  });
+
+  it("is idempotent — same inputs always produce the same animations", () => {
+    const a = emitSceneAnimations("Title", { text: "x" }, ctx);
+    const b = emitSceneAnimations("Title", { text: "x" }, ctx);
+    expect(a).toEqual(b);
+  });
+
+  it("ignores props entirely (even missing/garbage ones)", () => {
+    expect(emitSceneAnimations("Title", {}, ctx)).toEqual(
+      emitSceneAnimations("Title", { text: 42, weird: null }, ctx),
+    );
+  });
 });

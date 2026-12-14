@@ -1,10 +1,10 @@
 case: user-idea-seed-preserved
 agent: draft
-prompt_hash: sha256:cbd1a82871d5d2e407afc3573517bf033d3c7ceae2eb808255d8021ab098fb27
+prompt_hash: sha256:1443fb05e0d7132f753f11667f7d43981c7a4f870fd7a6c8fe32178c7ab27e5c
 messages:
   - role: system
-    bytes: 30435
-    content_sha256: sha256:42ac676d691f93cbf0f742b11c39ec3307f89b739acee88941914c9b55c4613f
+    bytes: 31239
+    content_sha256: sha256:cadbeaad6570a89ba7ea0cb62a438149570d46045a2c3843e099464c77812cbe
     blocks:
       - § 1a. HUMAN VOICE (no machine prose)
       - "Endings:"
@@ -20,6 +20,7 @@ messages:
       - "CRITICAL:"
       - "Narration must:"
       - "Prefer:"
+      - "Three craft rules:"
       - "Do NOT begin with:"
       - "What the visual MUST NOT contain:"
       - § 10a. COMPONENT FIELD (rare, omit by default)

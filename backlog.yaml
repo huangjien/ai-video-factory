@@ -268,6 +268,25 @@ ideas:
       yt-zh: https://youtu.be/YhwlcOEEFrA
       yt-en: https://youtu.be/uFcDpzTzpwY
       bili-zh: https://www.bilibili.com/video/BV1mJyfzzEpN
+      wechat-zh: https://weixin.qq.com/sph/A1SYqHn4Z
+    progress:
+      publish-wechat-zh: 2026-12-14T12:14:00.000Z
+    publish:
+      wechat-zh:
+        title: 谁跨过人神边界？封神、降世与偿命
+        description: 同样是英雄，为什么有人等着封神，有人原本就是神，还有人必须拿死亡换荣耀？用「封、降、偿」三个字，对照中国、印度、希腊三套人神边界。
+        topics:
+          - 神话
+          - 比较神话学
+          - 封神演义
+          - 薄伽梵歌
+          - 荷马史诗
+        width: 1920
+        height: 1080
+        durationSec: 374.166
+        visible: 1
+        source: YhwlcOEEFrA
+        publishedAt: 2026-12-14T12:14:00Z
   - id: 2026-11-23-中印欧神话对比-3-秩序的正当性-德-命运-法-chinese-indian-e
     topic: "中印欧神话对比 3：秩序的正当性——德、命运、法 Chinese-Indian-European myth 3: legitimacy of
       order — virtue, fate, dharma"
@@ -436,6 +455,25 @@ ideas:
       yt-zh: https://youtu.be/ZI6euqHQYQc
       yt-en: https://youtu.be/Aw6rr0CXE5g
       bili-zh: https://www.bilibili.com/video/BV15h1wzfEYE
+      wechat-zh: https://weixin.qq.com/sph/ACTe0womC
+    progress:
+      publish-wechat-zh: 2026-12-14T18:30:24Z
+    publish:
+      wechat-zh:
+        title: 凭什么由你统治？
+        description: 夺下王位，只能证明你赢了，不能证明你该赢。中国靠德与天命转移，希腊靠共同体的承认，印度赢了也未必合法——三大文明如何替王权寻找正当性。
+        topics:
+          - 神话比较
+          - 王权
+          - 尚书
+          - 古希腊
+          - 印度神话
+        width: 1920
+        height: 1080
+        durationSec: 419.492
+        visible: 1
+        source: ZI6euqHQYQc
+        publishedAt: 2026-12-14T18:30:24Z
   - id: 2026-11-23-中印欧神话对比-4-国民性-三种对人的想象-chinese-indian-eur
     topic: "中印欧神话对比 4：国民性——三种对人的想象 Chinese-Indian-European myth 4: national
       character and three images of the human"
@@ -791,6 +829,24 @@ ideas:
       yt-zh: https://youtu.be/ezgOcXI5l6Y
       yt-en: https://youtu.be/D005tVU26AM
       bili-zh: https://www.bilibili.com/video/BV1BNy6zTETc
+      wechat-zh: https://weixin.qq.com/sph/AoWJdCfQM
+    progress:
+      publish-wechat-zh: 2026-12-14T18:32:17Z
+    publish:
+      wechat-zh:
+        title: 循环还是线性？三大文明的时间观
+        description: 「中国是圆、欧洲是线、印度是正在衰落的圆」——流行概括经不起翻书。三大文明都保留了宇宙层面的循环，又在人类历史层面叠加了不同的方向感。
+        topics:
+          - 神话比较
+          - 时间观
+          - 周易
+          - 文明史
+        width: 1920
+        height: 1080
+        durationSec: 363.323
+        visible: 1
+        source: ezgOcXI5l6Y
+        publishedAt: 2026-12-14T18:32:17Z
   - id: 2026-11-19-玄武门之变-the-xuanwu-gate-incident
     topic: 玄武门之变 The Xuanwu Gate Incident
     status: drafted
@@ -969,8 +1025,26 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV19skpzkEFc
       yt-zh: https://youtu.be/-1v_KnHL2dc
       yt-en: https://youtu.be/v-3y0T-ZVBw
+      wechat-zh: https://weixin.qq.com/sph/AcyAI2u4I
     progress:
       closed: 2026-12-08 23:05:02.082000+00:00
+      publish-wechat-zh: 2026-12-12T20:20:22.000Z
+    publish:
+      wechat-zh:
+        title: 石头磨碎，颜色反而变浅
+        description: 石头磨碎了，颜色反而可能变浅。中国画里一整片沉静的山崖和一小抹醒目的红，都要从这些细小的颗粒说起。
+        topics:
+          - 中国画
+          - 矿物颜料
+          - 敦煌莫高窟
+          - 传统绘画
+          - 艺术科普
+        width: 1920
+        height: 1080
+        durationSec: 381.759
+        visible: 1
+        source: -1v_KnHL2dc
+        publishedAt: 2026-12-12T20:20:22Z
   - id: 2026-11-19-唐朝人穿什么-what-tang-dynasty-people-really-w
     topic: 唐朝人穿什么 What Tang dynasty people really wore
     status: drafted
@@ -1185,6 +1259,7 @@ ideas:
       publish-zh: 2026-12-08 21:39:39.076000+00:00
       publish-en: 2026-12-08 21:39:39.076000+00:00
       closed: 2026-12-08 23:06:21.655000+00:00
+      publish-wechat-zh: 2026-12-12T20:25:40.000Z
     quality:
       sfx: mock
       voice: single
@@ -1197,6 +1272,23 @@ ideas:
       yt-en: https://youtu.be/iqsfVHQSD7U
       yt-short-zh: https://youtu.be/-74FHlxI5V0
       yt-short-en: https://youtu.be/V6MZ6Miwg6U
+      wechat-zh: https://weixin.qq.com/sph/AixjXLsYy
+    publish:
+      wechat-zh:
+        title: 《步辇图》认得出唐太宗
+        description: 《步辇图》里，我们能认出唐太宗，却未必知道唐太宗长什么样。认出画的是谁，和认出一张脸，是两回事。
+        topics:
+          - 步辇图
+          - 唐太宗
+          - 客使图
+          - 美术史
+          - 历史考据
+        width: 1920
+        height: 1080
+        durationSec: 342.982
+        visible: 1
+        source: -kItMG9wahU
+        publishedAt: 2026-12-12T20:25:40Z
   - id: 2026-11-19-为什么ai画的地图上不能有地名
     topic: 为什么AI画的地图上不能有地名
     status: drafted
@@ -1241,6 +1333,24 @@ ideas:
       yt-zh: https://youtu.be/eyFZmryEXRk
       yt-en: https://youtu.be/WTMpWA0mM-s
       bili-zh: https://www.bilibili.com/video/BV18wy8zbELv
+      wechat-zh: https://weixin.qq.com/sph/A3YXoJvtP
+    progress:
+      publish-wechat-zh: 2026-12-14T18:19:29Z
+    publish:
+      wechat-zh:
+        title: 当AI批改AI的作业
+        description: 一位伯克利数学教授公开表示作业不值得再改了——交上来的多半是AI写的。换上代码的外衣，这就是CI流水线里的LLM-as-a-judge：让模型评审模型，谁来给裁判打分？
+        topics:
+          - LLM
+          - 人工智能
+          - 软件工程
+          - 大模型
+        width: 1920
+        height: 1080
+        durationSec: 185.551
+        visible: 1
+        source: eyFZmryEXRk
+        publishedAt: 2026-12-14T18:19:29Z
   - id: 2026-11-19-the-pairing-rule-two-lines-of-code-that-
     topic: "The Pairing Rule: Two Lines of Code That Guarantee a Fair Judge"
     status: proposed
@@ -1287,11 +1397,28 @@ ideas:
       yt-en: https://youtu.be/PiiUG-RpCj0
       yt-zh: https://youtu.be/IUiK93u6CIY
       yt-short-en: https://youtu.be/b5RXrm_hyqE
+      wechat-zh: https://weixin.qq.com/sph/AP7oGz3v7
     progress:
       publish-yt-zh: 2026-12-10 07:29:50.430000+00:00
       publish-yt-en: 2026-12-10 07:30:22.161000+00:00
       shorts-en: 2026-12-10 07:30:22.161000+00:00
       closed: 2026-12-10 07:33:36.560000+00:00
+      publish-wechat-zh: 2026-12-14T18:17:22Z
+    publish:
+      wechat-zh:
+        title: 第257个服务为何撞上唯一键
+        description: 凌晨两点，第257个服务注册撞上重复键报错。查遍并发、锁和缓存，凶手是一道只用除法的数学题：两位十六进制只有256种组合，服务却超过300个——鸽巢原理，物品多于容器必有碰撞。
+        topics:
+          - 鸽巢原理
+          - 后端开发
+          - 系统设计
+          - 程序员
+        width: 1920
+        height: 1080
+        durationSec: 372.936
+        visible: 1
+        source: IUiK93u6CIY
+        publishedAt: 2026-12-14T18:17:22Z
   - id: 2026-11-19-the-bug-that-only-appears-when-you-chang
     topic: The Bug That Only Appears When You Change a Setting
     status: proposed
@@ -1488,6 +1615,25 @@ ideas:
     drafted_at: 2026-11-22 15:51:01.984000+00:00
     links:
       yt-zh: https://youtu.be/3MJY0F3yyX4
+      wechat-zh: https://weixin.qq.com/sph/AB5h2bQqb
+    progress:
+      publish-wechat-zh: 2026-12-12T21:09:17.000Z
+    publish:
+      wechat-zh:
+        title: 停战而非和平
+        description: 1953年7月27日，《朝鲜停战协定》在板门店签署，半岛的枪炮声就此停歇——但七十多年过去，朝鲜战争在法律上从未正式结束。本视频用“系统工程”的独特视角，把这场持续至今的停火拆解为一个“未决系统”：服务没有退出，状态被长期挂起。
+        topics:
+          - 朝鲜战争
+          - 停战协定
+          - DMZ
+          - 地缘政治
+          - 冷冻冲突
+        width: 1920
+        height: 1080
+        durationSec: 281.89
+        visible: 1
+        source: 3MJY0F3yyX4
+        publishedAt: 2026-12-12T21:09:17Z
   - id: 2026-11-19-克什米尔实际控制线-一条停火线如何变成事实国界
     topic: 克什米尔实际控制线：一条停火线如何变成事实国界
     status: proposed
@@ -1527,12 +1673,29 @@ ideas:
       yt-en: https://youtu.be/FWRIEtkC-Mg
       yt-short-zh: https://youtu.be/QbAgKh7bkK0
       yt-short-en: https://youtu.be/xj_ITmfrS6M
+      wechat-zh: https://weixin.qq.com/sph/A6BcnPILI
     progress:
       publish-yt-zh: 2026-12-10 07:30:23.368000+00:00
       publish-yt-en: 2026-12-10 07:30:23.368000+00:00
       shorts-zh: 2026-12-10 07:30:23.368000+00:00
       shorts-en: 2026-12-10 07:30:23.368000+00:00
       closed: 2026-12-10 07:33:43.696000+00:00
+      publish-wechat-zh: 2026-12-14T12:18:01.000Z
+    publish:
+      wechat-zh:
+        title: 为什么对手都愿意冻结冲突
+        description: 一条线，两边都不承认争端已经解决，却都愿意让枪声先停下来。当改变现状的代价高于维持现状，连敌手也会算出同一笔账。朝鲜、克什米尔、纳卡三个例子。
+        topics:
+          - 国际关系
+          - 朝鲜战争
+          - 克什米尔
+          - 地缘政治
+        width: 1920
+        height: 1080
+        durationSec: 357.332
+        visible: 1
+        source: ZwA4t6NfFUI
+        publishedAt: 2026-12-14T12:18:01Z
   - id: 2026-11-19-the-duplicate-filter-that-ate-every-new-
     topic: The duplicate filter that ate every new idea
     status: drafted
@@ -1722,6 +1885,24 @@ ideas:
     links:
       yt-zh: https://youtu.be/PpirpjwMQ1Q
       bili-zh: https://www.bilibili.com/video/BV1wQyxzzEWW
+      wechat-zh: https://weixin.qq.com/sph/A2dvv31Eg
+    progress:
+      publish-wechat-zh: 2026-12-14T18:21:48Z
+    publish:
+      wechat-zh:
+        title: 军队为什么要养一支职业敌人
+        description: 一支专职扮演敌人的部队，考核的不是输得多体面，而是像不像、狠不狠。从戚继光的军演到以色列空军的专业假想敌部队，训练能暴露多少问题，取决于对手模型有多真实。
+        topics:
+          - 军事科普
+          - 红队
+          - 混沌工程
+          - 组织管理
+        width: 1920
+        height: 1080
+        durationSec: 254.259
+        visible: 1
+        source: PpirpjwMQ1Q
+        publishedAt: 2026-12-14T18:21:48Z
   - id: 2026-11-19-为什么军官要定期轮岗
     topic: 为什么军官要定期轮岗
     status: drafted
@@ -1744,8 +1925,25 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1Db1TzvEj3
       yt-zh: https://youtu.be/aHKrd5vX52c
       yt-en: https://youtu.be/wsCACnh7ZWo
+      wechat-zh: https://weixin.qq.com/sph/A3PRZhF1s
     progress:
       closed: 2026-12-08 23:06:15.949000+00:00
+      publish-wechat-zh: 2026-12-14T12:08:36.000Z
+    publish:
+      wechat-zh:
+        title: 军官为什么要定期轮岗
+        description: 一位将军在同一个岗位待上十年，在军队眼里往往不是财富，而是隐患。定期轮岗不是人事折腾，而是一套防止单点故障的制度设计：反腐、防山头、练人、逼出交接文档。
+        topics:
+          - 组织管理
+          - 军事科普
+          - 工程管理
+          - 轮岗
+        width: 1920
+        height: 1080
+        durationSec: 187.222
+        visible: 1
+        source: aHKrd5vX52c
+        publishedAt: 2026-12-14T12:08:36Z
   - id: 2026-11-19-为什么航母拦阻着舰是最危险的常规作业
     topic: 为什么航母拦阻着舰是最危险的常规作业
     status: drafted
@@ -1765,6 +1963,24 @@ ideas:
     links:
       yt-zh: https://youtu.be/YY9vsSefUfI
       bili-zh: https://www.bilibili.com/video/BV1vbytzAEjy
+      wechat-zh: https://weixin.qq.com/sph/AwBOEezEU
+    progress:
+      publish-wechat-zh: 2026-12-14T18:26:23Z
+    publish:
+      wechat-zh:
+        title: 航母着舰为什么最危险
+        description: 二十吨的舰载机以两百多公里的时速扑向随海浪起伏的甲板，三秒内必须停稳——这不是特情处置，而是航母每天重复几十次的常规作业。拦阻着舰为什么被称为最危险的常规飞行作业。
+        topics:
+          - 航母
+          - 舰载机
+          - 军事科普
+          - 航空
+        width: 1920
+        height: 1080
+        durationSec: 186.619
+        visible: 1
+        source: YY9vsSefUfI
+        publishedAt: 2026-12-14T18:26:23Z
   - id: 2026-11-19-为什么ai会一本正经地胡说
     topic: 为什么AI会一本正经地胡说
     status: drafted
@@ -1802,6 +2018,24 @@ ideas:
     links:
       yt-zh: https://youtu.be/XEFo2noxpqQ
       bili-zh: https://www.bilibili.com/video/BV1SoyLzsEDU
+      wechat-zh: https://weixin.qq.com/sph/A1ZHrgQLz
+    progress:
+      publish-wechat-zh: 2026-12-14T18:34:18Z
+    publish:
+      wechat-zh:
+        title: 国防的弹性扩缩容
+        description: 为什么国家不在平时养一支满编大军？没有系统会为峰值流量永久部署全部算力。预备役制度就是国防体系的弹性扩缩容：骨干加冷热备，1813年的普鲁士已经想明白了。
+        topics:
+          - 预备役
+          - 军事科普
+          - 架构设计
+          - 国防
+        width: 1920
+        height: 1080
+        durationSec: 258.856
+        visible: 1
+        source: XEFo2noxpqQ
+        publishedAt: 2026-12-14T18:34:18Z
   - id: 2026-11-19-为什么会有总参谋部
     topic: 为什么会有总参谋部
     status: drafted
@@ -1820,6 +2054,24 @@ ideas:
     links:
       yt-zh: https://youtu.be/bMgyAbptoDA
       bili-zh: https://www.bilibili.com/video/BV1nVyxzvEeV
+      wechat-zh: https://weixin.qq.com/sph/AkBkdSOF9
+    progress:
+      publish-wechat-zh: 2026-12-14T12:20:56.000Z
+    publish:
+      wechat-zh:
+        title: 军队为什么需要总参谋部
+        description: 军队规模大到一个人管不过来时，先耗尽的不是火力，而是决策带宽。总参谋部如何汇总态势、融合情报、拟制方案、传递命令，又不取代指挥权本身。
+        topics:
+          - 军事历史
+          - 总参谋部
+          - 组织设计
+          - 普鲁士
+        width: 1920
+        height: 1080
+        durationSec: 345.559
+        visible: 1
+        source: bMgyAbptoDA
+        publishedAt: 2026-12-14T12:20:56Z
   - id: 2026-11-19-shadow-mode-ai-decision-surfaces
     topic: Shadow-mode AI decision surfaces
     status: dropped
@@ -1970,6 +2222,24 @@ ideas:
     links:
       yt-zh: https://youtu.be/ZWFHdFKiA-c
       bili-zh: https://www.bilibili.com/video/BV1L9ykzGEvf
+      wechat-zh: https://weixin.qq.com/sph/Av4J7gEbQ
+    progress:
+      publish-wechat-zh: 2026-12-14T18:28:17Z
+    publish:
+      wechat-zh:
+        title: AI答对一千次还不能退款吗
+        description: 一个AI连续答对一千次，就该拿到退款权限吗？影子模式让AI接触真实输入、只建议不执行，把观察、判断与行动拆开。但99%的正确率，可能掩盖少量高额退款造成的严重错误。
+        topics:
+          - 人工智能
+          - 影子模式
+          - AI
+          - 风控
+        width: 1920
+        height: 1080
+        durationSec: 366.225
+        visible: 1
+        source: ZWFHdFKiA-c
+        publishedAt: 2026-12-14T18:28:17Z
   - id: 2026-11-19-the-ai-that-never-crashes-the-pipeline
     topic: The AI that never crashes the pipeline
     status: proposed
@@ -2030,6 +2300,25 @@ ideas:
     links:
       yt-zh: https://youtu.be/DWD2QWZjRhY
       bili-zh: https://www.bilibili.com/video/BV1URy1zMEns
+      wechat-zh: https://weixin.qq.com/sph/AyjrxfeLN
+    progress:
+      publish-wechat-zh: 2026-12-13T17:34:49.000Z
+    publish:
+      wechat-zh:
+        title: 布里尔分数
+        description: 两套 AI 答对了同样多的题，最自信的那套却输了。布里尔分数不只看答没答对，还看概率报得准不准。
+        topics:
+          - 布里尔分数
+          - AI校准
+          - 代码助手
+          - 模型评估
+          - 机器学习
+        width: 1920
+        height: 1080
+        durationSec: 372.82
+        visible: 1
+        source: DWD2QWZjRhY
+        publishedAt: 2026-12-13T17:34:49Z
   - id: 2026-11-19-why-your-test-data-might-be-lying-to-you
     topic: Why your test data might be lying to you
     status: proposed
@@ -2160,6 +2449,7 @@ ideas:
       publish-zh: 2026-12-09 05:12:14.515000+00:00
       publish-en: 2026-12-09 05:12:14.515000+00:00
       closed: 2026-12-10 06:36:39.056000+00:00
+      publish-wechat-zh: 2026-12-14T18:24:03Z
     quality:
       sfx: mock
       voice: single
@@ -2171,6 +2461,22 @@ ideas:
       yt-en: https://youtu.be/8E0RXX39VFw
       yt-short-zh: https://youtu.be/aJvtw0UWXvo
       yt-short-en: https://youtu.be/eOkb2iD6_Ww
+      wechat-zh: https://weixin.qq.com/sph/Am3kRm0sU
+    publish:
+      wechat-zh:
+        title: AI决策黑匣子怎么回放
+        description: 一笔退款发出去了，系统只留下一行「退款成功」。第二天有人问：AI当时看到了什么？拆解决策黑匣子的工程做法：逐事件记录现场、让快照可校验、只回放不重发。
+        topics:
+          - 人工智能
+          - 可观测性
+          - 软件工程
+          - 系统设计
+        width: 1920
+        height: 1080
+        durationSec: 373.563
+        visible: 1
+        source: ivJf6QE69eE
+        publishedAt: 2026-12-14T18:24:03Z
   - id: 2026-11-19-the-cache-that-shipped-a-patchwork-of-er
     topic: The cache that shipped a patchwork of eras
     status: dropped
@@ -2253,6 +2559,18 @@ ideas:
       yt-zh: https://youtu.be/AxMBl8a-wGI
       yt-en: https://youtu.be/q6i2DJtVVK8
       bili-zh: https://www.bilibili.com/video/BV1GMymzEEqm
+      wechat-zh: https://weixin.qq.com/sph/AFdDfCRhU
+    progress:
+      publish-wechat-zh: 2026-12-14T12:01:03.829Z
+    publish:
+      wechat-zh:
+        title: 告警为什么没人看了
+        description: 同一条告警一天响几十次，团队就不再看它了。这条短片讲开发者告警疲劳的成因，以及让告警重新被相信的三条做法。
+        topics:
+          - 开发者体验
+        durationSec: 299
+        visible: 1
+        source: AxMBl8a-wGI
   - id: 2026-11-19-when-the-preview-lies
     topic: When the preview lies
     status: proposed
@@ -2330,6 +2648,24 @@ ideas:
     links:
       yt-zh: https://youtu.be/AA9tEk82Nc4
       bili-zh: https://www.bilibili.com/video/BV1NYyJztE9s
+      wechat-zh: https://weixin.qq.com/sph/AUrf3N30r
+    progress:
+      publish-wechat-zh: 2026-12-13T15:10:44.000Z
+    publish:
+      wechat-zh:
+        title: 实弹对抗演习怎么打
+        description: 实弹对抗演习到底怎么打？两支部队真的用实弹互相对射吗？这期视频按公开报道里的典型流程拆解：对抗环节与实弹环节在同一想定下分开组织；导演部像「权威服务器」一样集中裁决，未经统裁确认的战果一律不计入；实弹只打提前划定的预设靶区与安全射界；步兵近战用空包弹，装备毁伤靠激光模拟对抗器记录命中；最后用一个「10辆坦克、4次命中、折算扣3辆」的示意算例，走完从事件记录到胜负判定的完整链路。
+        topics:
+          - 军事科普
+          - 对抗演习
+          - 实弹演习
+          - 军事训练
+        width: 1920
+        height: 1080
+        durationSec: 360.815
+        visible: 1
+        source: AA9tEk82Nc4
+        publishedAt: 2026-12-13T15:10:44Z
   - id: 2026-11-20-ai-代理-有三种使用模式-1-管道式-做完一步移交给下一步-2-编排式-通过编
     topic: AI 代理，有三种使用模式：（1）管道式（做完一步移交给下一步），（2）编排式（通过编排器来指挥），（3）白板式（每个 AI
       自己阅读白板信息，自由行动）。
@@ -2554,6 +2890,7 @@ ideas:
       publish-zh: 2026-12-10 21:26:19.608000+00:00
       publish-en: 2026-12-10 21:26:19.608000+00:00
       closed: 2026-12-12 14:35:13.069000+00:00
+      publish-wechat-zh: 2026-12-13T15:03:32.000Z
     quality:
       sfx: mock
       voice: single
@@ -2565,6 +2902,23 @@ ideas:
       yt-en: https://youtu.be/ECp5ZIbb92M
       yt-short-zh: https://youtu.be/5z9NUxRx7Nc
       yt-short-en: https://youtu.be/NTdHBTwzKHo
+      wechat-zh: https://weixin.qq.com/sph/AvmVsIcVk
+    publish:
+      wechat-zh:
+        title: 李世民到底长什么样
+        description: 一张画里，李世民坐在步辇上；另一张画里，他穿着黄袍站着。两张都叫唐太宗像，哪张更接近真人？
+        topics:
+          - 李世民
+          - 唐太宗
+          - 历史考证
+          - 步辇图
+          - 阎立本
+        width: 1920
+        height: 1080
+        durationSec: 360.234
+        visible: 1
+        source: ClEDuCEsnmU
+        publishedAt: 2026-12-13T15:03:32Z
   - id: 2026-11-20-why-slow-narration-holds-attention-the-c
     topic: "Why slow narration holds attention: the craft of the pause"
     status: dropped
@@ -2669,6 +3023,7 @@ ideas:
       shorts-en: 2026-12-10 07:35:18.216000+00:00
       shorts-zh: 2026-12-10 07:39:19.495000+00:00
       closed: 2026-12-10 07:39:20.789000+00:00
+      publish-wechat-zh: 2026-12-12T21:18:21.000Z
     quality:
       sfx: mock
       voice: single
@@ -2680,6 +3035,21 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1xrC6zUEPt
       yt-short-zh: https://youtu.be/QPz_0QbT2NI
       yt-short-en: https://youtu.be/PDQA45JUvJ8
+      wechat-zh: https://weixin.qq.com/sph/A1NwklSzg
+    publish:
+      wechat-zh:
+        title: AI角色为什么会变脸
+        description: 同一件墨青长袍，上一镜推门的是一张脸，下一镜抬头却像换了演员。AI角色在分镜间“变脸”，往往不是单张图画坏了，而是模型没有收到参考图，上一镜选中的长相没有进入下一镜；角色名也不等于对那张脸的引用。
+        topics:
+          - AI漫剧
+          - 角色一致性
+          - AIGC制作
+        width: 1920
+        height: 1080
+        durationSec: 365.25
+        visible: 1
+        source: 5Fa8cG42tK8
+        publishedAt: 2026-12-12T21:18:21Z
   - id: 2026-11-20-静观运动-为什么镜头越少动越有味道
     topic: 静观运动：为什么镜头越少动越有味道
     status: dropped
@@ -2738,6 +3108,7 @@ ideas:
       publish-zh: 2026-12-09 05:57:50.773000+00:00
       publish-en: 2026-12-09 05:57:50.773000+00:00
       closed: 2026-12-10 06:40:43.132000+00:00
+      publish-wechat-zh: 2026-12-14T18:36:36Z
     quality:
       sfx: mock
       voice: single
@@ -2749,6 +3120,22 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1WvCezbEx8
       yt-short-zh: https://youtu.be/9mmDe9N5v4U
       yt-short-en: https://youtu.be/uqirF3cUS7U
+      wechat-zh: https://weixin.qq.com/sph/AHGtBmooQ
+    publish:
+      wechat-zh:
+        title: 只想让雨动，画却歪了
+        description: 你只想让画里的雨往下落，结果先动的是屋檐，檐角一抖窗框跟着弯。讲清生成式局部动画为什么容易带动整幅画：静态底、动态层与蒙版，怎么让雨丝只在指定范围内运动。
+        topics:
+          - AI动画
+          - 教程
+          - 生成式AI
+          - 图层蒙版
+        width: 1920
+        height: 1080
+        durationSec: 358.168
+        visible: 1
+        source: iUoxonk-b30
+        publishedAt: 2026-12-14T18:36:36Z
   - id: 2026-11-20-没有词级时间戳时-字幕是如何与语音同步的
     topic: 没有词级时间戳时，字幕是如何与语音同步的
     status: dropped
@@ -3021,8 +3408,25 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1941CzkEgW
       yt-zh: https://youtu.be/qbAhL-H8Wgs
       yt-en: https://youtu.be/-mGtu94AcRk
+      wechat-zh: https://weixin.qq.com/sph/AVLSF19c7
     progress:
       closed: 2026-12-08 21:56:00.319000+00:00
+      publish-wechat-zh: 2026-12-14T12:29:29.000Z
+    publish:
+      wechat-zh:
+        title: 渲染缓存为什么会交付错片
+        description: 旧图被新版覆盖后，旧缓存仍然命中：全图镜头用了旧片，特写镜头却渲染了新图。两个镜头都能播放，拼接起来却是错片。一个把图片字节摘要写进缓存判定的修复流程。
+        topics:
+          - 渲染管线
+          - 缓存
+          - 工程实践
+          - 程序员
+        width: 1920
+        height: 1080
+        durationSec: 387.936
+        visible: 1
+        source: qbAhL-H8Wgs
+        publishedAt: 2026-12-14T12:29:29Z
   - id: 2026-11-20-how-machines-detect-scene-cuts-and-why-y
     topic: How machines detect scene cuts (and why yours saw none)
     status: dropped
@@ -3206,6 +3610,25 @@ ideas:
     links:
       yt-zh: https://youtu.be/dbU0njIEmeo
       bili-zh: https://www.bilibili.com/video/BV1dB17zuEWZ
+      wechat-zh: https://weixin.qq.com/sph/AdQcxNNDW
+    progress:
+      publish-wechat-zh: 2026-12-14T12:26:33.000Z
+    publish:
+      wechat-zh:
+        title: 谁被允许下阴间
+        description: 死亡只是开启冥途，不代表拿到通行许可。孙悟空是按簿册被勾走名字，未获安葬的亡魂会被挡在冥河岸边——阎罗、阎摩与赫尔墨斯，三套放行规则。
+        topics:
+          - 神话比较
+          - 西游记
+          - 冥界
+          - 荷马史诗
+          - 梨俱吠陀
+        width: 1920
+        height: 1080
+        durationSec: 372.796
+        visible: 1
+        source: dbU0njIEmeo
+        publishedAt: 2026-12-14T12:26:33Z
   - id: 2026-11-26-真王怎么验出来-禅让-走失的祭马与赫拉克勒斯归乡
     topic: 真王怎么验出来：禅让、走失的祭马与赫拉克勒斯归乡
     status: drafted
@@ -3230,8 +3653,26 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1D71vz2Eeg
       yt-zh: https://youtu.be/ks_LpcImNek
       yt-en: https://youtu.be/ka0BsxbrlYM
+      wechat-zh: https://weixin.qq.com/sph/ABYZvcfwI
     progress:
       closed: 2026-12-08 23:11:25.281000+00:00
+      publish-wechat-zh: 2026-12-14T12:11:44.000Z
+    publish:
+      wechat-zh:
+        title: 真王怎么验出来
+        description: 把两个女儿交给接班人、找回失踪的祭马、带着祖先的故事归乡——同样是检验王者资格，《尚书》《摩诃婆罗多》与古希腊史诗把证据放在了完全不同的位置。
+        topics:
+          - 神话比较
+          - 尚书
+          - 摩诃婆罗多
+          - 古希腊
+          - 历史
+        width: 1920
+        height: 1080
+        durationSec: 363.114
+        visible: 1
+        source: ks_LpcImNek
+        publishedAt: 2026-12-14T12:11:44Z
   - id: 2026-11-26-ai说有九成把握时-它真的对九成吗
     topic: AI说有九成把握时，它真的对九成吗？
     status: drafted
@@ -3254,8 +3695,25 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1iokpzDEdu
       yt-zh: https://youtu.be/O64LikYRHa8
       yt-en: https://youtu.be/oSdFXgNFciI
+      wechat-zh: https://weixin.qq.com/sph/Akki5qJWX
     progress:
       closed: 2026-12-08 23:02:39.458000+00:00
+      publish-wechat-zh: 2026-12-14T12:24:19.000Z
+    publish:
+      wechat-zh:
+        title: AI说有九成把握，真能对九成吗
+        description: 报「九成把握」的一百道题只答对六十道，就是高估了三十个百分点。把一批自报概率和真实答案放在一起对账，才能看出一个模型是不是真的有数。
+        topics:
+          - 人工智能
+          - 大模型
+          - 模型评估
+          - 校准
+        width: 1920
+        height: 1080
+        durationSec: 378.3
+        visible: 1
+        source: O64LikYRHa8
+        publishedAt: 2026-12-14T12:24:19Z
   - id: 2026-11-26-换个顺序-ai裁判就会改判吗
     topic: 换个顺序，AI裁判就会改判吗？
     status: drafted
@@ -3309,6 +3767,7 @@ ideas:
       shorts-zh: 2026-12-09 02:22:31.042000+00:00
       shorts-en: 2026-12-09 02:22:35.855000+00:00
       closed: 2026-12-10 06:36:35.240000+00:00
+      publish-wechat-zh: 2026-12-13T15:01:48.000Z
     quality:
       sfx: mock
       voice: single
@@ -3320,6 +3779,23 @@ ideas:
       yt-en: https://youtu.be/v1vzCLkXyDs
       yt-short-zh: https://youtu.be/viXzZ5sZ_7M
       yt-short-en: https://youtu.be/uqLR4Upp15g
+      wechat-zh: https://weixin.qq.com/sph/A9ehWYiPF
+    publish:
+      wechat-zh:
+        title: AI能不能先在暗处试错
+        description: 同一笔退款申请，线上模型建议人工审核，新模型建议直接退款。客户只收到线上流程的答复，钱一分没动，分歧却留在了内部评估记录里——这样的分歧，能在上线前查清吗？
+        topics:
+          - 影子部署
+          - 模型上线
+          - 人工智能
+          - 机器学习
+          - MLOps
+        width: 1920
+        height: 1080
+        durationSec: 371.426
+        visible: 1
+        source: 5MKuEzE8-GY
+        publishedAt: 2026-12-13T15:01:48Z
   - id: 2026-11-30-欧-亨利-纪念品-the-memento-牧师锁在盒里的-理想爱人-是她自己踢下
     topic: 欧·亨利《纪念品》The Memento：牧师锁在盒里的"理想爱人"，是她自己踢下台的吊袜带
     status: drafted
@@ -4410,11 +4886,28 @@ ideas:
       make-zh: 2026-12-06 21:27:40.101000+00:00
       make-en: 2026-12-06 21:31:41.115000+00:00
       closed: 2026-12-08 19:05:08.814000+00:00
+      publish-wechat-zh: 2026-12-14T12:05:57.000Z
     links:
       yt-zh: https://youtu.be/Xv--GAFc0no
       bili-zh: https://www.bilibili.com/video/BV1SNC5z7EDL
       yt-en: https://youtu.be/bXKZQaUgATA
       bili-en: https://www.bilibili.com/video/BV1DAC5zUEN7
+      wechat-zh: https://weixin.qq.com/sph/AqucZrFFC
+    publish:
+      wechat-zh:
+        title: 雨钱｜蒲松龄
+        description: 滨州一位秀才正在书斋读书，门外忽然有人轻叩。来访的白发老翁自称胡养真，愿与他谈古论今。改编自蒲松龄《聊斋志异》卷四。
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 民间故事
+          - 有声书
+        width: 1920
+        height: 1080
+        durationSec: 109.064
+        visible: 1
+        source: Xv--GAFc0no
+        publishedAt: 2026-12-14T12:05:57Z
   - id: 2026-12-04-毛大福-蒲松龄
     topic: 《毛大福》｜蒲松龄
     status: dropped
@@ -4435,8 +4928,26 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1NfCNznEm3
       yt-zh: https://youtu.be/wmLKd-NdGqc
       yt-en: https://youtu.be/nCyblXtszwc
+      wechat-zh: https://weixin.qq.com/sph/Ar4qnnYoE
     progress:
       closed: 2026-12-08 19:35:22.363000+00:00
+      publish-wechat-zh: 2026-12-14T12:03:33.000Z
+    publish:
+      wechat-zh:
+        title: 毛大福｜蒲松龄
+        description: 治疮的郎中毛大福出诊归来，一只狼拦在路上，把嘴里叼的布包放到他面前——里头竟是几件金饰。他刚要走，狼一口咬住他的衣袍，拽着他往深山里去。改编自蒲松龄《聊斋志异》。
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 民间故事
+          - 有声书
+          - AI动画
+        width: 480
+        height: 854
+        durationSec: 186.061
+        visible: 1
+        source: wmLKd-NdGqc
+        publishedAt: 2026-12-14T12:03:33Z
   - id: 2026-12-10-欧-亨利-财神与爱神-the-mammon-and-the-archer-圣诞夜
     topic: 欧·亨利《财神与爱神》The Mammon and the Archer：兰特里小姐只给理查德六到八分钟，马车却堵了两个钟头
     status: drafted

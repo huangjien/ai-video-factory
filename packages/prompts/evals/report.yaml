@@ -17,17 +17,17 @@ cases:
     judged: skipped
   - case: feedback-revision-addresses-web-context
     agent: draft
-    prompt_hash: sha256:ef7006f4e3a63d491f68f28994089a0ce5f044161860af090732c1fb3a3df3b3
+    prompt_hash: sha256:11c013b2213088ee52eb76233a1bb184aa9de9b36edb68090c05ac801ad8a89e
     structural: pass
     judged: skipped
   - case: history-topic-opens-with-tension
     agent: draft
-    prompt_hash: sha256:7f2870a63590e68ba0feeed367ab48995b4fe89e931c185938789b97d4f190c0
+    prompt_hash: sha256:4c2982bb6d9036a89814893e94f91b1db9399e012533109bee0f24719fceba81
     structural: pass
     judged: skipped
   - case: user-idea-seed-preserved
     agent: draft
-    prompt_hash: sha256:cbd1a82871d5d2e407afc3573517bf033d3c7ceae2eb808255d8021ab098fb27
+    prompt_hash: sha256:1443fb05e0d7132f753f11667f7d43981c7a4f870fd7a6c8fe32178c7ab27e5c
     structural: pass
     judged: skipped
   - case: era-poor-scene-stays-in-tang

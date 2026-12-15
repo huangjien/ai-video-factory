@@ -6,6 +6,7 @@ from html import escape
 import io
 import json
 import math
+import re
 from pathlib import Path
 from string import Template
 
@@ -98,6 +99,31 @@ def storyboard_row(project, shot, start, end, max_width=None):
     )
 
 
+def read_article_style(project):
+    """The film's art style + pinned image model, from article.md
+    frontmatter — the same source the render pipeline reads. Shown in
+    the approval page header so a reviewer knows which look every
+    frame must match (2026-12-15: style drift made frames
+    indistinguishable-from-wrong without the label)."""
+    path = project / "article.md"
+    if not path.exists():
+        return None
+    match = re.match(r"^---\n(.*?)\n---", path.read_text(encoding="utf-8"), re.S)
+    if match is None:
+        return None
+    meta = {}
+    for line in match.group(1).splitlines():
+        if ":" in line and not line.startswith((" ", "\t")):
+            key, value = line.split(":", 1)
+            meta[key.strip()] = value.strip()
+    parts = []
+    if meta.get("image_style"):
+        parts.append(f"艺术风格 {meta['image_style']}")
+    if meta.get("image_provider"):
+        parts.append(f"图片模型 {meta['image_provider']}（已锁定）")
+    return " · ".join(parts) if parts else None
+
+
 def render(kind, project, source, title, version, max_width=None):
     data = json.loads(source.read_text(encoding="utf-8"))
     fields = {
@@ -109,6 +135,8 @@ def render(kind, project, source, title, version, max_width=None):
     if not items:
         raise ValueError("审批清单为空")
     fields["count"] = len(items)
+    style = read_article_style(project)
+    fields["style"] = escape(style) if style else "未标注（article.md 未设 image_style）"
     if kind == "characters":
         fields["cards"] = "\n".join(character_card(project, role) for role in items)
     else:

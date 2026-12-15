@@ -919,7 +919,7 @@ API (`DATA_API_TOKEN`, same endpoint as `pnpm data:sync`). A deleted
 and `backlog status` names the recovery instead of advising a make that
 cannot run. `video backlog sync` pushes the store by hand; without
 `DATA_API_TOKEN` the push is skipped, never a failure. `video db push`
-pushes the database's rows to the data API's *factory mirror* — the D1
+pushes the database's rows to the data API's _factory mirror_ — the D1
 copy the website's admin backlog tab reads (the mirror lives in the
 website repo, `services/data-api`). The mirror's manifest decides the
 shape: the CLI exports exactly the manifest's tables and columns, and the

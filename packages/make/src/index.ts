@@ -123,6 +123,7 @@ import {
 import { planImageScenes, replacedSceneNumbers } from "./image-plan.js";
 import {
   isKnownImageProvider,
+  imageProviderIsPinned,
   resolveImageProvider,
   workspaceRootFor,
   type ImageProviderName,
@@ -171,6 +172,7 @@ export {
 export { computeMakeImpact, formatImpact } from "./impact.js";
 export {
   isKnownImageProvider,
+  imageProviderIsPinned,
   resolveImageProvider,
   workspaceRootFor,
   type ImageProviderName,
@@ -762,6 +764,11 @@ export async function runMake(
             opts.imageProvider,
             article.frontmatter.image_provider,
           ),
+          providerLocked: imageProviderIsPinned(
+            opts.fake,
+            opts.imageProvider,
+            article.frontmatter.image_provider,
+          ),
           onEvent: emit,
           ...(opts.sources !== undefined ? { sources: opts.sources } : {}),
         }),
@@ -1335,6 +1342,57 @@ export function createImageChain(
 }
 
 /**
+ * One film, one image model — the deterministic style-drift gate.
+ * Throws when this run's scene frames were served by more than one
+ * image model. Records with an empty servedBy (legacy sidecars, archive
+ * borrows) are skipped: unknown must not fail, known-but-mixed must.
+ */
+export function assertUniformImageServing(
+  servedByScene: readonly { scene: number; servedBy: string }[],
+): void {
+  const known = servedByScene.filter((r) => r.servedBy !== "");
+  const models = [...new Set(known.map((r) => r.servedBy))];
+  if (models.length <= 1) return;
+  const table = models
+    .map(
+      (m) =>
+        `  ${m}: scene(s) ${known
+          .filter((r) => r.servedBy === m)
+          .map((r) => r.scene)
+          .join(", ")}`,
+    )
+    .join("\n");
+  throw new Error(
+    `image style drift: this film's frames were served by ${models.length} different image models:\n${table}\n` +
+      `Pin one model via article.md image_provider (or --image-provider) and re-run — ` +
+      `frames already from the right model stay cached.`,
+  );
+}
+
+/**
+ * The scene-image chain for one run. Locked runs get chain-of-one —
+ * see imageProviderIsPinned and assertUniformImageServing.
+ */
+export function sceneImageChainNames(
+  route: {
+    default: ImageProviderName;
+    fallback?:
+      | Partial<Record<ImageProviderName, ImageProviderName[]>>
+      | undefined;
+    reference_fallback?:
+      | Partial<Record<ImageProviderName, ImageProviderName[]>>
+      | undefined;
+  },
+  provider: ImageProviderName,
+  locked: boolean,
+  withReferences = false,
+): ImageProviderName[] {
+  return locked
+    ? [provider]
+    : providerChain(route, provider, withReferences);
+}
+
+/**
  * Try each provider in the chain in order; the first success wins.
  * Each entry gets ONE generate call (its own internal retry policy
  * still applies). Throws an aggregate error when every entry fails.
@@ -1489,6 +1547,11 @@ export async function generateSceneVisuals(
   article: ParsedArticle,
   opts: {
     provider: ImageProviderName;
+    /** True when the provider was deliberately chosen (CLI flag or
+     *  article frontmatter): the scene-image chain becomes chain-of-one
+     *  — no silent cross-model fallback, because two models never
+     *  render one art style the same way. */
+    providerLocked?: boolean;
     onEvent?: ProgressEmit | undefined;
     /** Historical-picture retrieval: "on" (default) or "off". */
     sources?: ImageSourcesMode | undefined;
@@ -1511,6 +1574,12 @@ export async function generateSceneVisuals(
   const imageDir = path.join(projectRoot, "assets", "images");
   await mkdir(imageDir, { recursive: true });
 
+  /** Which image model served each scene this run — the style-drift
+   *  guard's input. Cache hits report the sidecar's recorded model;
+   *  legacy sidecars and archive borrows report nothing and are
+   *  skipped. */
+  const servedByScene: { scene: number; servedBy: string }[] = [];
+
   // v0.10.5: per-scene baked text (titles/quotes). Loaded before the scene
   // loop because the digest joins the image cache key — baked text lives
   // inside the jpg, so it is an input, not a post-effect.
@@ -1521,9 +1590,15 @@ export async function generateSceneVisuals(
   // `openai` is a chain-of-one: it has no entry in routing.scene_image's
   // fallback tables, so providerChain must not narrow the preference away.
   const preferred = opts.provider as typeof route.default;
-  const chain = createImageChain(providerChain(route, preferred));
+  // A pinned provider is a style commitment: chain-of-one, no silent
+  // cross-model fallback. Two image models never render one art style
+  // the same way — a mid-run fallback is how one film ends up with
+  // adjacent scenes in visibly different styles (2026-12-15 马车夫的座位).
+  const chain = createImageChain(
+    sceneImageChainNames(route, preferred, opts.providerLocked === true),
+  );
   const referenceChain = createImageChain(
-    providerChain(route, preferred, true),
+    sceneImageChainNames(route, preferred, opts.providerLocked === true, true),
   );
   const reqSize = requestedImageSize(opts.provider, article.frontmatter.format);
   const reqWidth = reqSize.width;
@@ -1651,6 +1726,21 @@ export async function generateSceneVisuals(
             identities: cast.identities.slice(0, castCap),
             references: cast.references.slice(0, castCap),
           };
+    // Locked non-h3 providers silently IGNORE extra references
+    // (image-01 caps at one) — under a style lock that means a multi-
+    // character scene quietly loses its likenesses. Fail loudly instead.
+    if (
+      opts.providerLocked === true &&
+      (attachedCast?.references.length ?? 0) > 1 &&
+      opts.provider !== "minimax-h3" &&
+      opts.provider !== "cloudflare-minimax-h3"
+    ) {
+      throw new Error(
+        `scene_${i + 1}: ${attachedCast?.references.length} character references need an h3 provider ` +
+          `(image-01 keeps only one) — image_provider ${opts.provider} is locked; ` +
+          `switch the lock to minimax-h3 or cloudflare-minimax-h3`,
+      );
+    }
     const resolution = cast === null ? sourceResolutions.get(i + 1) : undefined;
     let sourceDigest = resolution?.digest ?? "";
     const cacheKeyFor = (digest: string): string =>
@@ -1686,6 +1776,8 @@ export async function generateSceneVisuals(
     });
     let cacheKey = cacheKeyFor(sourceDigest);
     if (judgment.verdict === "cached") {
+      if (judgment.servedBy !== undefined)
+        servedByScene.push({ scene: i + 1, servedBy: judgment.servedBy });
       return { lines, generated: imagePath };
     }
     if (judgment.verdict === "adopt") {
@@ -1880,7 +1972,8 @@ export async function generateSceneVisuals(
         emit,
       );
       await writeFile(imagePath, bytes);
-      writeImageCacheSidecar(imagePath, cacheKey);
+      writeImageCacheSidecar(imagePath, cacheKey, servedBy);
+      servedByScene.push({ scene: i + 1, servedBy });
       if (borrowed !== null) {
         writeSceneSource(imageDir, i + 1, borrowed.record);
         sourceRecords.push({ scene: i + 1, record: borrowed.record });
@@ -2036,6 +2129,15 @@ export async function generateSceneVisuals(
           : `Fix the provider or rate limit and re-run; cached scenes are free.`),
     );
   }
+
+  // One film, one image model. Different models interpret the same style
+  // contract differently, so a run whose frames came from two models has
+  // already lost cross-scene style consistency no matter what the prompt
+  // says (2026-12-15 马车夫的座位: adjacent scenes split across
+  // minimax-h3 and cloudflare-minimax-h3). Fail the run with the scene
+  // table; the fix is a locked provider plus a re-run (cached frames
+  // from the right model stay cached).
+  assertUniformImageServing(servedByScene);
 
   if (bakeManifest) {
     const baked = await runBakeText({

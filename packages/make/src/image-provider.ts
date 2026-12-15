@@ -30,6 +30,26 @@ export function isKnownImageProvider(
 }
 
 /**
+ * True when the effective provider was deliberately chosen for this
+ * film — the CLI flag or the article frontmatter — rather than falling
+ * out of the global routing default. A deliberately chosen model is a
+ * style commitment: the scene-image chain becomes chain-of-one (no
+ * silent cross-model fallback), because two image models never render
+ * one art style the same way (2026-12-15 马车夫的座位: one film's frames
+ * came back from minimax-h3 AND cloudflare-minimax-h3 and adjacent
+ * scenes stopped matching).
+ */
+export function imageProviderIsPinned(
+  fake: boolean | undefined,
+  explicit: ImageProviderName | undefined,
+  articleDefault?: string,
+): boolean {
+  if (explicit !== undefined) return true;
+  if (fake) return false;
+  return isKnownImageProvider(articleDefault);
+}
+
+/**
  * The `--image-provider` default in one place — `video make`,
  * `video visuals`, and the read-only `video make --dry-run` impact table
  * must agree or the impact table predicts spend the render never makes.

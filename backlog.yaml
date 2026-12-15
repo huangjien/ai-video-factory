@@ -4832,7 +4832,7 @@ ideas:
       at: 2026-12-13 08:52:44.228000+00:00
   - id: 2026-12-02-欧-亨利-马车夫的座位-from-the-cabby-s-seat
     topic: 欧·亨利《马车夫的座位》From the Cabby's Seat
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-02
     note: 婚礼当晚，喝醉的马车夫杰瑞拉到一位只说“随便哪儿”的年轻姑娘，载她去公园里的 Casino
@@ -4848,12 +4848,16 @@ ideas:
       - The Four Million 四百万
     duration: 600
     kind: novel
-    progress: {}
+    progress:
+      script-review: 2026-12-15T18:27:14.562Z
+      characters: 2026-12-15T18:40:58.532Z
     judge:
       score: 75
       rank: 10
       eligible: true
       judged_at: 2026-12-11 07:34:30.956000+00:00
+    project: 欧-亨利-马车夫的座位-from-the-cabby-s-seat
+    drafted_at: 2026-12-15T17:13:03.769Z
   - id: 2026-12-02-欧-亨利-带家具出租的房间-the-furnished-room
     topic: 欧·亨利《带家具出租的房间》The Furnished Room
     status: dropped
@@ -5273,7 +5277,7 @@ ideas:
         publishedAt: 2026-12-14T06:49:55Z
   - id: 2026-12-14-穿西装的电车难题-拉杆换成了报表右下角的批准键
     topic: 穿西装的电车难题：拉杆换成了报表右下角的批准键
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-14
     note: 电车难题在和平年代的三种变体：裁员名单、呼吸机分配、算法评分
@@ -5518,7 +5522,49 @@ ideas:
       ```
     lang: zh-CN
     duration: 480
-    project: 穿西装的电车难题
+    project: 穿西装的电车难题-拉杆换成了报表右下角的批准键
     progress:
       closed: 2026-12-14T07:54:17.377Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-15T01:02:47.707Z"}'
+      make-zh: 2026-12-15T01:16:50.050Z
+      translate-en: 2026-12-15T01:19:02.295Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-15T01:19:02.375Z"}'
+      make-en: 2026-12-15T01:34:33.392Z
+      publish-zh: 2026-12-15T01:35:20.832Z
+      publish-yt-zh: 2026-12-15T01:37:50.765Z
+      publish-yt-en: 2026-12-15T01:40:40.416Z
+      vertical-zh: 2026-12-15T01:58:19.975Z
+      vertical-en: 2026-12-15T02:08:19.940Z
+      publish-wechat-zh: 2026-12-15T14:31:25Z
+    judge:
+      score: 100
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-15T01:00:05.672Z
+    drafting_at: 2026-12-15T01:00:13.641Z
+    drafted_at: 2026-12-15T01:02:47.634Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-15T01:34:33.430Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1gKUPzvEue
+      yt-zh: https://youtu.be/qXrTPAXT1ZE
+      yt-en: https://youtu.be/eEkTky6J8Rw
+      wechat-zh: https://weixin.qq.com/sph/Al5MP5RLz
+    publish:
+      wechat-zh:
+        title: 穿西装的电车难题
+        description: 和平年代没消灭电车难题。电车换上了西装，拉杆变成了报表右下角的批准键。裁员的名单、最后一台呼吸机、自动驾驶的目标函数——谁在扳道，又是谁在付账？
+        topics:
+          - 电车难题
+          - 伦理学
+          - 思想实验
+          - 人工智能
+        width: 1920
+        height: 1080
+        durationSec: 473.305
+        visible: 1
+        source: qXrTPAXT1ZE
+        publishedAt: 2026-12-15T14:31:25Z
 

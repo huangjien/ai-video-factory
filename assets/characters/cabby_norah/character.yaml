@@ -1,0 +1,63 @@
+schema: character-profile/1
+id: cabby_norah
+name: 诺拉·沃尔什
+identity:
+  era_region: 1906 年纽约西区，麦加里咖啡馆隔壁砖楼的工薪人家（欧·亨利原著年代）
+  role: 沃尔什家当晚出嫁的女儿。婚礼一散便悄悄出门，跳上一辆双轮马车，只说「随便哪儿」
+anchors:
+  face_shape:
+    value: 寻常而耐看的年轻面孔，眉眼温软，嘴角挂着一点知足的笑；不精致，但有一股爱活着的神气
+    basis: sourced
+    source: 原文 "a plain face that wore a look of love of life that the queens
+      envied"；改编稿 s25 visual「一张寻常的脸」
+  hair:
+    value: 深棕色头发绾成朴素发髻，两侧鬓发披下、完全盖住耳廓（不露耳朵）
+    basis: sourced
+    source: 推断自年代与场合；原文未写发型，改编稿 s14 visual「姑娘抬起的下巴」
+  silhouette:
+    value: 纤细的年轻身形，在车厢软垫上坐得端端正正，步子轻，上车前脚步却不像喝酒的人那样虚浮
+    basis: sourced
+    source: 原文 "the fare sat up straight on the cushions"；改编稿 s17 visual「坐得端端正正」
+  costume:
+    value: 一身寻常的粉绸连身裙，长袖，高蕾丝立领一直扣到颈下、完全不露颈项；头发绾起并完全盖住两侧耳廓；双手捧一只薄皮钱袋；不露耳、无饰物、无文字
+    basis: sourced
+    source: 原文 "a pink silk of the kind that is tempered by the word 'foulard'"；改编稿
+      s25 visual「一身寻常的粉绸」
+  props:
+    value: 薄皮钱袋，袋口露出几枚一分硬币和一两个一角（硬币，不是纸币）；不画领车牌上的文字
+    basis: sourced
+    source: 原文 "a collection of small coins in a thin purse"、"number—34"；改编稿 s21/s23
+      visual
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Sweet_Lady
+    provider: minimax
+    note: 柔软温和的年轻女声——合「随便哪儿」的温软知足与结尾那句轻叹；不用 Crisp_Girl（偏亮脆，《公主与美洲狮》何塞法已用）
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    note: 暖而不亮的年轻女声，与中文 Sweet_Lady 同气质；不与 GuyNeural 旁白撞音
+variants: []
+references:
+  - style: art-nouveau
+    version: v1
+    status: superseded
+    file: refs/art-nouveau/v1.jpg
+  - style: art-nouveau
+    version: v2
+    status: superseded
+    file: refs/art-nouveau/v2.jpg
+  - style: art-nouveau
+    version: v3
+    status: superseded
+    file: refs/art-nouveau/v3.jpg
+  - style: art-nouveau
+    version: v4
+    status: superseded
+    file: refs/art-nouveau/v4.jpg
+  - style: art-nouveau
+    version: v5
+    status: approved
+    file: refs/art-nouveau/v5.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-15T18:40:58.016Z

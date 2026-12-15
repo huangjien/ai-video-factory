@@ -25,8 +25,16 @@ PROFILE_DIR = pathlib.Path.home() / ".config" / "ai-video-factory" / "wechat" / 
 
 
 def logged_in(page) -> bool:
+    # The login flow renders at the same /platform URL, so the URL alone says
+    # nothing — 2026-12-15: a URL-only "logged" check wrote an anonymous
+    # cookie, and a later scan-success check passed in the transitional
+    # 扫描成功 panel (scan done, 允许 not yet tapped in the WeChat app).
+    # Logged in = BOTH the login prompt and the QR/scan panel are gone.
     try:
-        return "/platform" in page.url
+        if "/platform" not in page.url:
+            return False
+        body = page.inner_text("body")
+        return "登录视频号助手" not in body and "扫描成功" not in body
     except Exception:
         return False
 

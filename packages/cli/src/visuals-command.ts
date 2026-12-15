@@ -9,6 +9,7 @@ import {
   rejectVisualsScene,
   writeVisualsCheckpoint,
   imageSceneNumbers,
+  imageProviderIsPinned,
   resolveImageProvider,
   type ImageSourcesMode,
   type ImageProviderName,
@@ -83,10 +84,18 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
     opts.imageProvider,
     article.frontmatter.image_provider,
   );
+  const providerLocked = imageProviderIsPinned(
+    opts.fake,
+    opts.imageProvider,
+    article.frontmatter.image_provider,
+  );
   if (provider !== "none") {
-    console.log(`▷ generate-visuals (${provider})`);
+    console.log(
+      `▷ generate-visuals (${provider}${providerLocked ? ", locked" : ""})`,
+    );
     const outputs = await generateSceneVisuals(projectRoot, article, {
       provider,
+      providerLocked,
       onEvent: (e) => {
         if (e.kind === "start") console.error(`  ⏳ ${e.label}`);
       },

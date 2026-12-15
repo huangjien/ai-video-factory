@@ -1,0 +1,61 @@
+schema: character-profile/1
+id: cabby_jerry
+name: 杰瑞·奥多诺万（马车夫）
+identity:
+  era_region: 1906 年纽约西区，麦加里家庭咖啡馆一带的夜班双轮马车夫（欧·亨利原著年代）
+  role: 人称「夜鹰」的车夫，四十出头的壮年人。马车擦得比谁都亮，马喂得比谁都肥；当晚刚在老沃尔什家办完喜事，自己先载足了一车
+anchors:
+  face_shape:
+    value: 四十出头、壮实红润的圆脸，脸颊有肉；一只胡萝卜似的红鼻子；上唇浓密的深棕色八字髭，下巴与两颊刮净、只覆短青茬；眼角几道浅纹
+    basis: sourced
+    source: 原文 "his nose like a carrot, battered by the frolicsome, athletic progeny
+      of millionaries and by contumacious fares"；改编稿 s10
+      visual「胡萝卜鼻子」、s38「通红的手、指节粗大」
+  hair:
+    value: 深棕色乱发、夹少量灰白（以棕色为主），压在一顶旧高帽下；帽子磨出浅坑、常歪向一边
+    basis: sourced
+    source: 原文 "high hat, battered by the winds and rains of many years"；改编稿 s10
+      visual「帽顶经雨水压出的浅坑」
+  silhouette:
+    value: 四十多岁壮实身形，肩膀厚、腰背有力，扑活计时像水手攀桅索；酒劲上头时脚步发飘，抓消防栓才站稳——旧的是帽子，不是人
+    basis: sourced
+    source: 原文 Jerry "carrying a load"、"like a sailor shinning up the ratlins"；改编稿
+      s11–12 visual
+  costume:
+    value: 铜扣绿呢外套（麦加里咖啡馆一带人人称羡），旧高帽
+    basis: sourced
+    source: 原文 "brass-buttoned green coat, admired in the vicinity of McGary's"；改编稿
+      s10 visual「铜扣绿外套」
+  props:
+    value: 黑漆双轮马车（车壁亮得收进窗影）、皮缰绳、马鞭；那匹喂足燕麦的栗色马
+    basis: sourced
+    source: 原文 "hansom"、"oat-fed horse"；改编稿 s9 visual「夜鹰的马车」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Stubborn_Friend
+    provider: minimax
+    note: 倔劲足、嗓门冲的中年男声——合醉汉马车夫的犟嘴、告状腔和收车钱的狠劲；与旁白 Male_Announcer 一听即分
+  en-US:
+    voice_id: en-US-RogerNeural
+    provider: edge
+    note: 略带沙哑的粗嗓男声；英文旁白是 GuyNeural，不撞音
+variants: []
+references:
+  - style: art-nouveau
+    version: v1
+    status: superseded
+    file: refs/art-nouveau/v1.jpg
+  - style: art-nouveau
+    version: v2
+    status: superseded
+    file: refs/art-nouveau/v2.jpg
+  - style: art-nouveau
+    version: v3
+    status: superseded
+    file: refs/art-nouveau/v3.jpg
+  - style: art-nouveau
+    version: v4
+    status: approved
+    file: refs/art-nouveau/v4.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-15T18:40:57.793Z

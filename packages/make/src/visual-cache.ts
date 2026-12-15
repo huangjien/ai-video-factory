@@ -161,6 +161,9 @@ export function requestedImageSize(
 export interface ImageCacheSidecar {
   cacheKey: string;
   createdAt: string;
+  /** Which image model produced the jpg (style-drift guard input).
+   *  Absent in sidecars written before 2026-12-15. */
+  servedBy?: string;
 }
 
 export function imageCacheSidecarPath(jpgPath: string): string {
@@ -178,7 +181,13 @@ export function readImageCacheSidecar(
       typeof raw.cacheKey === "string" &&
       raw.cacheKey.startsWith("sha256:")
     ) {
-      return { cacheKey: raw.cacheKey, createdAt: raw.createdAt ?? "" };
+      return {
+        cacheKey: raw.cacheKey,
+        createdAt: raw.createdAt ?? "",
+        ...(typeof raw.servedBy === "string" && raw.servedBy !== ""
+          ? { servedBy: raw.servedBy }
+          : {}),
+      };
     }
     return null;
   } catch {
@@ -189,10 +198,19 @@ export function readImageCacheSidecar(
 export function writeImageCacheSidecar(
   jpgPath: string,
   cacheKey: string,
+  servedBy?: string,
 ): void {
   writeFileSync(
     imageCacheSidecarPath(jpgPath),
-    JSON.stringify({ cacheKey, createdAt: new Date().toISOString() }, null, 2),
+    JSON.stringify(
+      {
+        cacheKey,
+        createdAt: new Date().toISOString(),
+        ...(servedBy !== undefined ? { servedBy } : {}),
+      },
+      null,
+      2,
+    ),
     "utf8",
   );
 }
@@ -412,6 +430,10 @@ export interface ImageSceneJudgment {
   cacheKey: string;
   /** Why the verdict fell where it did ("no sidecar", "key mismatch"). */
   reason?: string;
+  /** Which image model produced the cached jpg, when the sidecar
+   *  recorded one. Undefined for legacy sidecars and fresh misses — the
+   *  style-drift guard skips unknowns instead of failing them. */
+  servedBy?: string;
 }
 
 export interface ImageCacheJudgeInput {
@@ -470,6 +492,7 @@ export function judgeImageSceneCache(
       verdict: "cached",
       jpgPath,
       cacheKey,
+      ...(sidecar.servedBy !== undefined ? { servedBy: sidecar.servedBy } : {}),
     };
   }
   if (sidecar === null) {

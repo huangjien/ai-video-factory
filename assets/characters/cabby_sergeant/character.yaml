@@ -1,0 +1,53 @@
+schema: character-profile/1
+id: cabby_sergeant
+name: 警察局巡佐（灰胡子，原文未具名）
+identity:
+  era_region: 1906 年纽约街区警察局（欧·亨利原著年代）
+  role: 值班巡佐，端坐桌后。杰瑞告状的常客——「他和这位马车夫，可不是生人」
+anchors:
+  face_shape:
+    value: 只留灰白八字胡，下巴与两颊剃净、不留络腮胡；眼神锐利，见过世面的倦意
+    basis: sourced
+    source: 原文 "A gray-moustached sergeant looked keenly across the desk"；改编稿 s36
+      visual「灰胡子巡佐锐利地望过来」
+  hair:
+    value: 灰白短发（推断：原文只写胡子，按同龄警员形象补全）
+    basis: sourced
+    source: 推断自原文 "gray-moustached"；改编稿 s36 visual
+  silhouette:
+    value: 中年壮实，端坐木桌后，抬眼压得住场面
+    basis: sourced
+    source: 改编稿 s36–37 visual「桌后抬眼」「按住桌面的掌心」
+  costume:
+    value: 1906 年纽约警服：双排扣深色外套、铜警徽、制帽；画面不出现任何文字、字母或标题排版
+    basis: sourced
+    source: 推断自年代；原文未写制服
+  props:
+    value: 深色木桌、登记簿
+    basis: sourced
+    source: 改编稿 s36–37 visual「木桌」「旧墨痕」
+voice:
+  zh-CN:
+    voice_id: none
+    provider: minimax
+    note: 无台词（改编稿中巡佐不开口，说话的只有杰瑞与诺拉），不配音、不出参考音色
+  en-US:
+    voice_id: none
+    provider: edge
+    note: 无台词，不配音
+variants: []
+references:
+  - style: art-nouveau
+    version: v1
+    status: superseded
+    file: refs/art-nouveau/v1.jpg
+  - style: art-nouveau
+    version: v2
+    status: superseded
+    file: refs/art-nouveau/v2.jpg
+  - style: art-nouveau
+    version: v3
+    status: approved
+    file: refs/art-nouveau/v3.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-15T18:40:58.238Z

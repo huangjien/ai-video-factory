@@ -21,7 +21,7 @@ import {
   saveBacklogStore,
   type BacklogStore,
 } from "./backlog-store.js";
-import { syncBacklogQuietly } from "./backlog-cloud.js";
+import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { evidenceText } from "./backlog-db.js";
 import { ANALYTICS_DIR, latestSnapshot } from "./channel-analytics.js";
 import {
@@ -539,7 +539,7 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
     if (cleared > 0) {
       saveBacklogStore(root, store);
       regenerateBacklogPage(root);
-      syncBacklogQuietly(root);
+      syncStoreToCloudflareQuietly(root);
       console.log(`  cleared ${cleared} stored judge score(s) — re-judging`);
     }
   }
@@ -658,7 +658,7 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
     };
   }
   saveBacklogStore(root, scored);
-  syncBacklogQuietly(root);
+  syncStoreToCloudflareQuietly(root);
   // Publish the snapshot only after every answering seat's reply is
   // validated.
   writeJudgeCache(

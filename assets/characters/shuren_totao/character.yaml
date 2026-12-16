@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: shuren_totao
+name: 术人（偷桃·幻术师父亲）
+identity:
+  era_region: 清代早期，郡城演春会场（蒲松龄《聊斋志异·偷桃》背景）
+  role: 街头幻术艺人，偷桃戏法的主持者，本片主人公
+anchors:
+  face_shape:
+    value: 五十上下精瘦男子，颧骨突出，颌下花白长髯垂胸，眉间常带一丝讨好又发愁的神气
+    basis: inferred
+    note: 原文只称「术人」，面相为本片造型设定；长髯已按 gongbi/v1 定妆图校正。
+  silhouette:
+    value: 身形瘦长，微屈背，站立时惯于拢袖；行礼时打躬幅度大，街头艺人的谦卑姿态
+    basis: inferred
+    note: 本片造型设定；拢袖与打躬是跨镜辨识点。
+  hair:
+    value: 花白头发在脑后挽小髻，缠深褐色粗布头巾
+    basis: inferred
+    note: 清代江湖艺人常见装束，无史料记载。
+  costume:
+    value: 褐灰色粗布短打，外罩半旧深褐坎肩，腰束黑色布带，下穿缅裆裤、黑布鞋，袖口磨损起毛
+    basis: inferred
+    note: 演春卖艺人装束；袖口磨损处为特写辨识点。
+  props:
+    value: 深黄竹篾编的挑箱（竹箱），箱盖半掩；一团白粗麻绳，绳头微散
+    basis: sourced
+    source: 原文「有数箱」置堂前、以绳上抛入云——竹箱与绳是全片核心接触点
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-16T06:52:23.119Z

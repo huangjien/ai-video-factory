@@ -1,11 +1,12 @@
 import { z } from "zod/v3";
 
 /** Background-music / sound-effect asset provider abstraction (doc §60
- * "Advanced Audio"). v0.3.3 ships two provider implementations:
+ *  "Advanced Audio"). Provider implementations:
  *   - MockAudioAssetProvider (default, deterministic local lookup)
  *   - FileBasedAudioAssetProvider (real local files in a user directory)
- * Real providers (Suno, ElevenLabs, etc.) plug into the same interface —
- * the abstraction is the contract that holds. */
+ *   - CloudflareElevenLabsSfxProvider (generated SFX via Workers AI,
+ *     `elevenlabs/eleven-text-to-sound-v3` — real providers plug into the
+ *     same interface; the abstraction is the contract that holds.) */
 
 export const BgmOptionsSchema = z
   .object({
@@ -19,6 +20,10 @@ export const SfxOptionsSchema = z
   .object({
     tag: z.string().min(1),
     durationSec: z.number().positive().optional(),
+    /** Free-text description for generation providers. Lookup providers
+     *  (mock, file-based) ignore it; generation providers use it verbatim
+     *  instead of templating the tag. */
+    prompt: z.string().min(1).optional(),
   })
   .strict();
 

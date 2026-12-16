@@ -9,6 +9,9 @@ export {
   type SfxOptions,
 } from "./schemas.js";
 export {
+  CloudflareElevenLabsSfxProvider,
+} from "./cloudflare-elevenlabs.js";
+export {
   FileBasedAudioAssetProvider,
   MockAudioAssetProvider,
   SUPPORTED_AUDIO_EXTENSIONS,

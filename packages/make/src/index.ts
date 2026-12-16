@@ -1,3 +1,4 @@
+import { execFile } from "node:child_process";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { Buffer } from "node:buffer";
@@ -13,6 +14,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import {
   parseArticleWithRecovery,
   articleToStoryboardYaml,
@@ -34,6 +36,7 @@ import {
   noteRateLimited,
   MiniMaxProvider,
   OpenAIProvider,
+  defaultModel,
   mediaRouting,
   providerChain,
   stripReasoning,
@@ -73,6 +76,7 @@ import {
 } from "@video/media";
 import { planBgmWindows, renderBgmTimeline } from "@video/audio-mix";
 import {
+  CloudflareElevenLabsSfxProvider,
   curatedBgmDirectory,
   FileBasedAudioAssetProvider,
   listMoods,
@@ -459,6 +463,10 @@ export interface MakeOptions {
   bgmDir?: string;
   /** Local SFX library, same lookup rule as bgmDir. */
   sfxDir?: string;
+  /** SFX generation when no sfxDir: "auto" (default — Cloudflare
+   *  ElevenLabs text-to-sound when Cloudflare credentials are set, else
+   *  mock) | "cloudflare-elevenlabs" | "mock". */
+  sfxProvider?: "auto" | "cloudflare-elevenlabs" | "mock";
   /** BGM generation backend: "auto" (default) uses MiniMax music
    * generation when MINIMAX_API_KEY is set, else silent mock. */
 
@@ -842,6 +850,9 @@ export async function runMake(
       runAudioAssets(opts.projectRoot, audioConfig, {
         ...(opts.bgmDir !== undefined ? { bgmDir: opts.bgmDir } : {}),
         ...(opts.sfxDir !== undefined ? { sfxDir: opts.sfxDir } : {}),
+        ...(opts.sfxProvider !== undefined
+          ? { sfxProvider: opts.sfxProvider }
+          : {}),
       }),
     );
 
@@ -2265,6 +2276,10 @@ export interface AudioConfigShape {
   bgm_attenuation_db?: number;
   pause_between_sentences_sec?: number;
   sfx?: Record<string, string>;
+  /** Free-text generation prompts keyed by SFX tag — passed to generation
+   *  providers (cloudflare-elevenlabs) verbatim; lookup providers ignore
+   *  it. Without a prompt the tag itself is templated into the request. */
+  sfx_prompts?: Record<string, string>;
 }
 
 /**
@@ -2844,13 +2859,21 @@ function formatSrtTime(sec: number): string {
 export interface AudioAssetDirs {
   bgmDir?: string;
   sfxDir?: string;
+  /** SFX resolution: auto (default — Cloudflare ElevenLabs when the
+   *  Cloudflare credentials are set, else mock) | cloudflare-elevenlabs |
+   *  mock. A set sfxDir always wins — the user's own library outranks
+   *  paid generation. */
+  sfxProvider?: "auto" | "cloudflare-elevenlabs" | "mock";
 }
 
 /** Materialize the BGM/SFX tags declared in audio-config.yaml into
- *  assets/audio-assets/{bgm,sfx}/{tag}.wav. With bgmDir/sfxDir the
- *  bytes come from the user's own library (file-based lookup); without
- *  them a mock silent placeholder is written so downstream mixing has
- *  valid audio. Exported for direct testing. */
+ *  assets/audio-assets/{bgm,sfx}/{tag}.wav. SFX resolution order per
+ *  tag: sfxDir library (file-based lookup) → Cloudflare ElevenLabs
+ *  generation (`elevenlabs/eleven-text-to-sound-v3` via Workers AI —
+ *  chosen by --sfx-provider cloudflare-elevenlabs, or auto when the
+ *  Cloudflare credentials are in the environment) → mock silent
+ *  placeholder so downstream mixing has valid audio. Exported for direct
+ *  testing. */
 export async function runAudioAssets(
   projectRoot: string,
   config: AudioConfigShape,
@@ -2905,18 +2928,66 @@ export async function runAudioAssets(
     if (!isTrackPath(t.track)) await resolveLibraryBgm(projectRoot, t.track);
   }
   const sfx = config.sfx ?? {};
+  const sfxPrompts = config.sfx_prompts ?? {};
+  const sfxProvider = dirs.sfxProvider ?? "auto";
+  const cfSfxReady =
+    !!process.env.CLOUDFLARE_ACCOUNT_ID && !!process.env.CLOUDFLARE_API_TOKEN;
+  const modelId = defaultModel("sfx", "cloudflare-elevenlabs");
   for (const [sceneId, tag] of Object.entries(sfx)) {
     const out = path.join(assetsDir, "sfx", `${tag}.wav`);
     if (!existsSync(out)) {
-      const provider = dirs.sfxDir ? fileBased() : mock();
+      const generate =
+        dirs.sfxDir === undefined &&
+        sfxProvider !== "mock" &&
+        (sfxProvider === "cloudflare-elevenlabs" || cfSfxReady);
+      const provider: AudioAssetProvider = generate
+        ? new CloudflareElevenLabsSfxProvider({
+            modelId,
+            ...(sfxPrompts[tag] !== undefined
+              ? { prompt: sfxPrompts[tag] }
+              : {}),
+          })
+        : dirs.sfxDir
+          ? fileBased()
+          : mock();
       const r = await provider.pickSoundEffect({ tag });
-      await writeFile(out, r.bytes);
+      const bytes =
+        r.source.startsWith("cloudflare-elevenlabs:")
+          ? await mp3BytesToWav(r.bytes)
+          : r.bytes;
+      await writeFile(out, bytes);
       outputs.push(
         `assets/audio-assets/sfx/${tag}.wav [${sceneId}] (${r.source}, ${r.license})`,
       );
     }
   }
   return outputs;
+}
+
+/** Re-encode MP3 bytes (the Cloudflare SFX response format) as a real WAV
+ *  (44.1 kHz 16-bit) so the staged {tag}.wav name tells the truth and the
+ *  mixer receives a file ffmpeg reads without guessing the container. */
+async function mp3BytesToWav(mp3: Uint8Array): Promise<Uint8Array> {
+  const execFileAsync = promisify(execFile);
+  const dir = await mkdtemp(path.join(tmpdir(), "video-sfx-"));
+  const src = path.join(dir, "in.mp3");
+  const out = path.join(dir, "out.wav");
+  try {
+    await writeFile(src, mp3);
+    await execFileAsync("ffmpeg", [
+      "-y",
+      "-i",
+      src,
+      "-c:a",
+      "pcm_s16le",
+      "-ar",
+      "44100",
+      out,
+    ]);
+    return new Uint8Array(await readFile(out));
+  } finally {
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
+  }
 }
 
 /** Resolve a BGM tag to a real audio file: the project's own

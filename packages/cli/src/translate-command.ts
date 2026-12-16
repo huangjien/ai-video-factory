@@ -17,7 +17,7 @@ import { resolveProjectDir } from "./project-path.js";
 import { MARK_OK, brandBannerLine } from "./ui.js";
 import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
-import { syncBacklogQuietly } from "./backlog-cloud.js";
+import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -174,7 +174,7 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
         `translate-${opts.lang === "zh-CN" ? "zh" : "en"}`,
       ])
     ) {
-      syncBacklogQuietly(repoRoot);
+      syncStoreToCloudflareQuietly(repoRoot);
     }
     return 0;
   } catch (err) {

@@ -1,0 +1,48 @@
+schema: character-profile/1
+id: green_door_dispenser
+name: 发卡片的人（巨人黑人，原文如此）
+identity:
+  era_region: 1906 年纽约，百老汇街角的牙医广告岗（欧·亨利原著年代）
+  role: 受雇发牙医广告卡的「巨人黑人」，红绣外套、黄裤子、军帽；顺手把剧院新戏的卡片搭着发
+anchors:
+  face_shape:
+    value: 巨人身材的黑人男子，闪亮厚重的黑面孔，宽鼻，短黑须；神情在殷勤与近乎轻蔑的冷冷一瞥之间切换
+    basis: sourced
+    source: 原文 "A giant negro... shining and massive black countenance... a look of
+      cold, almost contemptuous disdain"
+  hair:
+    value: 短黑发，军帽压顶
+    basis: sourced
+    source: 原文 "a military cap"
+  silhouette:
+    value: 巨人般的身形立在砖柱旁，向人群殷勤递卡，站姿自有威严
+    basis: sourced
+    source: 原文 "the Ethiopian displayed a natural barbaric dignity as he stood,
+      offering the cards suavely"
+  costume:
+    value: 红色绣花外套、黄色裤子、军帽——「fantastically dressed」
+    basis: sourced
+    source: 原文 "fantastically dressed in a red embroidered coat, yellow trousers and
+      a military cap"
+  props:
+    value: 一叠牙医广告卡片、（夹发的）剧院新戏卡片
+    basis: sourced
+    source: 原文 "discreetly distributed cards"；"the agent what represents it
+      pussented me with a dollar"
+voice:
+  zh-CN:
+    voice_id: none
+    provider: minimax
+    note: 无台词（原文只有他「每半分钟喊一句难懂的话」的描写，片中不配音），不设参考音色
+  en-US:
+    voice_id: none
+    provider: edge
+    note: 无台词，不配音
+variants: []
+references:
+  - style: ghibli
+    version: v1
+    status: approved
+    file: refs/ghibli/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-16T15:41:19.839Z

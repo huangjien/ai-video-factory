@@ -30,7 +30,7 @@ export const GENERATOR_POOL = ["openai", "gemini", "glm"] as const;
 export type GeneratorName = (typeof GENERATOR_POOL)[number];
 
 /** Where a model id lives in the config: `models.<kind>.<provider>`. */
-export const MODEL_KINDS = ["chat", "image", "video", "tts"] as const;
+export const MODEL_KINDS = ["chat", "image", "video", "tts", "sfx"] as const;
 export type ModelKind = (typeof MODEL_KINDS)[number];
 
 /** The routing, model IDs, and draft settings supplied by one config file. */

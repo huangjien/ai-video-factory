@@ -232,7 +232,14 @@ export async function runCharacter(
     if (
       opts.provider !== undefined &&
       opts.provider !== "minimax" &&
-      opts.provider !== "mock"
+      opts.provider !== "mock" &&
+      // Style-locked films need their sheets rendered in-film: image-01
+      // ignores style words (watercolor/ghibli trials came back
+      // photoreal), so a ghibli or art-nouveau film's sheets must come
+      // from the h3 providers or the reference would fight the scenes'
+      // register (2026-12-16 绿门, ghibli).
+      opts.provider !== "minimax-h3" &&
+      opts.provider !== "cloudflare-minimax-h3"
     ) {
       console.error(
         "character: only minimax (image-01) and mock are available",

@@ -177,22 +177,6 @@ export async function syncDatabaseExportToCloudflare(
   return syncFileToCloudflare(file, remotePath, contentType, fetchImpl);
 }
 
-/** Fire-and-forget sync for pipeline call sites: a failed push is one
- *  error line, never a failed operation — the record is already local.
- *  Under vitest the push is skipped entirely: tests seed throwaway
- *  stores, and a live token in the environment must never write one to
- *  the production data API. */
-export function syncBacklogQuietly(repoRoot: string): void {
-  if (process.env["VITEST"] === "true") return;
-  void syncBacklogToCloudflare(repoRoot)
-    .then((result) => {
-      if (result.status === "failed") {
-        console.error(`  ! backlog → cloudflare failed: ${result.detail}`);
-      }
-    })
-    .catch(() => {});
-}
-
 /** File name the sync pushes, exported for tests. */
 export const CLOUD_BACKLOG_PATH = REMOTE_PATH;
 

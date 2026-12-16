@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: hongyi_guan_totao
+name: 堂上红衣官（偷桃·堂官）
+identity:
+  era_region: 清代早期，郡城演春堂上（蒲松龄《聊斋志异·偷桃》背景）
+  role: 演春堂上四红衣官的代表，下令取桃者，本片配角
+anchors:
+  face_shape:
+    value: 五十上下富态官员，面皮白净，蓄短须，眼皮下垂带倦意，下颌微抬有居高临下的气派
+    basis: inferred
+    note: 原文四官不分名姓，取其中一人为本片代表造型。
+  silhouette:
+    value: 端坐堂上，双手拢在袖中置膝；发话时以手下指，不离座
+    basis: inferred
+    note: 「取桃」之令由坐姿发出，是跨镜辨识点。
+  hair:
+    value: 头戴青绒暖帽（冬令演春），帽顶缀珊瑚色顶珠
+    basis: inferred
+    note: 清代冬季官帽形制，无史料细考。
+  costume:
+    value: 绯红色交领长袍，石青色领缘与袖口缘，腰束青色丝绦、缀铜带钩
+    basis: sourced
+    source: 原文堂上「四衣彩之官」、本片开场「四个穿红衣的官分坐东西」——红衣是其硬特征；袍式已按 gongbi/v1 定妆图校正（交领，非圆领补服）
+  props:
+    value: 堂上公案；无随身道具
+    basis: inferred
+    note: 公案是堂上戏的构图锚点。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-16T06:52:23.598Z

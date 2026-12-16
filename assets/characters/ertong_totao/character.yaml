@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: ertong_totao
+name: 术人之子（偷桃·少年）
+identity:
+  era_region: 清代早期，郡城演春会场（蒲松龄《聊斋志异·偷桃》背景）
+  role: 术人的儿子，攀绳上天取桃的少年，本片关键角色
+anchors:
+  face_shape:
+    value: 八九岁男孩，圆脸，肤色白皙微红，眼睛大而亮，神情比同龄人沉稳
+    basis: inferred
+    note: 原文未记年龄相貌，为本片造型设定；肤色已按 gongbi/v1 定妆图校正。
+  silhouette:
+    value: 个头小而结实，动作利落；接过绳子时双手并用，攀绳时手脚扣绳的姿势稳定
+    basis: inferred
+    note: 攀绳姿态是高空戏法的跨镜辨识点。
+  hair:
+    value: 头顶两侧扎一对小丫角（双丫髻），发绳为红色细绳
+    basis: inferred
+    note: 清代孩童发式；红发绳为远镜辨识点。
+  costume:
+    value: 青蓝色小袄，深色缅裆裤，脚穿黑布鞋；袄子略大，是哥哥留下的旧衣
+    basis: inferred
+    note: 贫寒艺人家庭装束；袄身略大为叙事细节。
+  props:
+    value: 无随身道具；攀绳后消失于云中，落地时以断绳与桃子关联
+    basis: sourced
+    source: 原文子承父命「担绳而上」，空中有桃坠下——绳与桃即其关联道具
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-16T06:52:23.362Z

@@ -19,7 +19,7 @@ import {
   productionProjectContext,
 } from "./production-gates.js";
 import { makeProgress } from "@video/make";
-import { syncBacklogQuietly } from "./backlog-cloud.js";
+import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import {
   MARK_FAIL,
   MARK_OK,
@@ -47,6 +47,9 @@ export interface MakeOptions {
   bgmDir?: string;
   /** Local SFX library dir — same lookup rule as bgmDir. */
   sfxDir?: string;
+  /** SFX generation when no --sfx-dir: auto (default) |
+   *  cloudflare-elevenlabs | mock. */
+  sfxProvider?: "auto" | "cloudflare-elevenlabs" | "mock";
   /** Voice cast: auto (default) | on | off — forwarded to `video make`. */
   voiceCast?: "auto" | "on" | "off";
   /** BGM generation: auto (MiniMax when key present) | minimax | mock. */
@@ -135,6 +138,9 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     ...(opts.resume !== undefined ? { resume: opts.resume } : {}),
     ...(opts.bgmDir !== undefined ? { bgmDir: opts.bgmDir } : {}),
     ...(opts.sfxDir !== undefined ? { sfxDir: opts.sfxDir } : {}),
+    ...(opts.sfxProvider !== undefined
+      ? { sfxProvider: opts.sfxProvider }
+      : {}),
   });
 
   // Pretty-print the report. Marks come from the shared ui module so the
@@ -170,7 +176,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
       projectRoot,
     );
     if (partialStamped) {
-      syncBacklogQuietly(repoRoot);
+      syncStoreToCloudflareQuietly(repoRoot);
     }
   }
   if (failed.length > 0) {
@@ -208,14 +214,21 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     const voiceText =
       report.steps.find((s) => s.name === "voice-cast")?.outputs?.join("\n") ??
       "";
-    const sfx = opts.sfxDir !== undefined ? "real" : "mock";
+    const sfx =
+      opts.sfxDir !== undefined || opts.sfxProvider === "cloudflare-elevenlabs"
+        ? "real"
+        : opts.sfxProvider === "mock"
+          ? "mock"
+          : process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN
+            ? "real"
+            : "mock";
     const voice =
       voiceText.includes("multi") || voiceText.includes("bible cast")
         ? "split"
         : "single";
     const stamped = recordProgress(repoRoot, projectSlug, [`make-${lane}`]);
     const qualityStamped = recordQuality(repoRoot, projectSlug, { sfx, voice });
-    if (stamped || qualityStamped) syncBacklogQuietly(repoRoot);
+    if (stamped || qualityStamped) syncStoreToCloudflareQuietly(repoRoot);
   }
   return 0;
 }
@@ -269,6 +282,10 @@ export function registerMake(program: Command): void {
     .option(
       "--sfx-dir <dir>",
       "local SFX library dir — sfx cue tags resolve to {tag}.wav inside it (default: mock silent placeholder)",
+    )
+    .option(
+      "--sfx-provider <mode>",
+      "SFX generation when no --sfx-dir: auto (default — Cloudflare ElevenLabs text-to-sound when Cloudflare credentials are set, else mock) | cloudflare-elevenlabs | mock",
     )
     .option("--dry-run", "log which steps would run without executing them")
     .option(

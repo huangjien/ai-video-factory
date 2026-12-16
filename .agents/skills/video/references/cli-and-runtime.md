@@ -20,10 +20,19 @@
     `AnimatedIllustration` (caption + animated SVG).
 - **Model ids and provider roles live in `config/llm.yaml`** (one file, no
   built-in copies — `defaultModel(kind, provider)` in `@video/llm` reads it).
-  Kinds: `chat`, `decision`, `image`, `video`, `tts`. To retire or rename a
-  model, edit that file; `LL_CONFIG` points at an override that replaces
-  only the keys it names. A missing id throws
+  Kinds: `chat`, `decision`, `image`, `video`, `tts`, `sfx`. To retire or
+  rename a model, edit that file; `LL_CONFIG` points at an override that
+  replaces only the keys it names. A missing id throws
   `no model id for <kind>/<provider>` — it is never defaulted.
+- SFX: `--sfx-provider auto|cloudflare-elevenlabs|mock` (default `auto` —
+  ElevenLabs text-to-sound through **Cloudflare Workers AI**
+  (`elevenlabs/eleven-text-to-sound-v3`, needs only the existing
+  `CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN`, $0.002/audio-second) when
+  those credentials are set, else mock). `--sfx-dir` always outranks it.
+  Per-tag request text goes in `audio-config.yaml` `sfx_prompts`; see the
+  lifecycle doc's SFX section for the template and the standalone
+  `scripts/cf-sfx.mjs` generator. The provider lives in
+  `packages/audio-assets/src/cloudflare-elevenlabs.ts`.
 - TTS: `--fake` (offline placeholder). Real narration backends select per
   project via `article.md` frontmatter: `tts_provider: minimax` + `voice:` =
   MiniMax voice_id — T2A v2, needs `MINIMAX_API_KEY`, and **voice CLONING

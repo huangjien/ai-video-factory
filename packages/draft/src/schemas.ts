@@ -52,8 +52,8 @@ export const ArticleFrontmatterSchema = z
      *  burns the scene's short `caption:` label instead.
      *
      *  This is also the only way an en-US article renders: the safe-area
-     *  check allows ~24 CJK units/line (ASCII counts 0.5), so three lines
-     *  cap an English scene at ~144 characters — which ordinary English
+     *  check allows ~24 CJK units/line (ASCII counts 0.5), so a 4-line
+     *  scene block caps English at ~192 characters — which ordinary English
      *  narration exceeds on almost every scene (observed 2026-10-18: 19 of
      *  23 scenes failed validation). Splitting 19 scenes apart is the other
      *  way out; this is the one that does not rewrite the prose. */

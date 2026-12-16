@@ -15,10 +15,8 @@ import type { DatabaseSync } from "node:sqlite";
 import { loadLessonStore } from "@video/learn";
 import type { RunRecord } from "@video/workflow";
 import { findRepoRoot } from "./repo-root.js";
-import {
-  DEFAULT_ENDPOINT as DEFAULT_DATA_API_URL,
-  syncDatabaseExportToCloudflare,
-} from "./backlog-cloud.js";
+import { syncDatabaseExportToCloudflare } from "./backlog-cloud.js";
+import { pushMirror, syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import type { BacklogStore } from "./backlog-store.js";
 import type { BacklogEntry } from "./backlog-store.js";
 import { loadBacklogStore, readBacklogFile } from "./backlog-store.js";
@@ -639,129 +637,35 @@ export function runDbStats(opts: { cwd?: string | undefined } = {}): number {
   }
 }
 
-/** The mirror's manifest: what the data-api worker implements and what
- *  its import accepts, per table. */
-interface MirrorManifest {
-  schema: string;
-  schemaVersion: number;
-  tables: Record<
-    string,
-    { source: string; table: string; columns: string[]; key: string[] }
-  >;
-}
-
-const MIRROR_SCHEMA = "factory/1";
-const MIRROR_TIMEOUT_MS = 30_000;
-
-/** The source schema version the local database was written by. */
-function readSchemaVersion(db: DatabaseSync): number {
-  const row = db.prepare("SELECT version FROM schema_version").get();
-  const version = row === undefined ? Number.NaN : Number(row["version"]);
-  return Number.isInteger(version) ? version : Number.NaN;
-}
-
 /** Push the database to the data API's factory mirror: the manifest says
  *  which tables the mirror implements, the database supplies exactly
  *  those rows, and the import replaces each declared table. The database
  *  stays the authority; the mirror is what the website reads. A failed
  *  push changes nothing locally — exit 1 says the mirror is behind, the
- *  record is not. */
+ *  record is not. The command is `force`: it never trusts the local
+ *  content hash, so it can repair a mirror whose D1 was rebuilt. */
 export async function runDbPush(opts: {
   cwd?: string | undefined;
   fetchImpl?: typeof fetch | undefined;
 }): Promise<number> {
-  const fetchImpl = opts.fetchImpl ?? fetch;
-  const token = (process.env["DATA_API_TOKEN"] ?? "").trim();
-  if (token === "") {
-    console.error("✗ DATA_API_TOKEN not set — the mirror was not updated");
-    return 1;
-  }
-  const endpoint = new URL(process.env["DATA_API_URL"] ?? DEFAULT_DATA_API_URL);
-  if (!endpoint.pathname.endsWith("/")) endpoint.pathname += "/";
-  const auth = { Authorization: `Bearer ${token}` };
-
-  let handle: DatabaseSync;
-  try {
-    handle = openBacklogDb(findRepoRoot(opts.cwd ?? process.cwd()));
-  } catch (err) {
-    console.error(`✗ ${(err as Error).message}`);
-    return 1;
-  }
-  try {
-    const sourceVersion = readSchemaVersion(handle);
-    if (Number.isNaN(sourceVersion)) {
-      console.error("✗ the database carries no schema version");
+  const result = await pushMirror({
+    cwd: opts.cwd,
+    fetchImpl: opts.fetchImpl,
+    force: true,
+  });
+  switch (result.status) {
+    case "skipped":
+      console.error(`✗ ${result.detail} — the mirror was not updated`);
       return 1;
-    }
-
-    let manifest: MirrorManifest;
-    try {
-      const res = await fetchImpl(new URL("factory/schema", endpoint), {
-        headers: auth,
-        redirect: "error",
-        signal: AbortSignal.timeout(MIRROR_TIMEOUT_MS),
-      });
-      if (!res.ok) {
-        console.error(`✗ GET factory/schema: HTTP ${res.status}`);
-        return 1;
-      }
-      manifest = (await res.json()) as MirrorManifest;
-    } catch (err) {
-      console.error(`✗ GET factory/schema: ${(err as Error).message}`);
+    case "failed":
+      console.error(`✗ ${result.detail}`);
       return 1;
-    }
-    if (manifest.schema !== MIRROR_SCHEMA) {
-      console.error(
-        `✗ the mirror implements ${manifest.schema}, not ${MIRROR_SCHEMA}`,
-      );
-      return 1;
-    }
-    if (sourceVersion > manifest.schemaVersion) {
-      console.error(
-        `✗ the database is schema ${sourceVersion}, the mirror implements ${manifest.schemaVersion} — deploy the updated worker first`,
-      );
-      return 1;
-    }
-
-    const lines = exportManifestRows(handle, manifest.tables);
-    const body = lines.length > 0 ? `${lines.join("\n")}\n` : "";
-    let result: { counts?: Record<string, number>; importedAt?: string };
-    try {
-      const res = await fetchImpl(new URL("factory/import", endpoint), {
-        method: "PUT",
-        headers: {
-          ...auth,
-          "Content-Type": "application/x-ndjson",
-          "X-Factory-Tables": Object.keys(manifest.tables).join(","),
-          "X-Factory-Schema-Version": String(sourceVersion),
-        },
-        body,
-        redirect: "error",
-        signal: AbortSignal.timeout(MIRROR_TIMEOUT_MS),
-      });
-      if (!res.ok) {
-        console.error(
-          `✗ PUT factory/import: HTTP ${res.status} ${(await res.text()).slice(0, 160)}`,
-        );
-        return 1;
-      }
-      result = (await res.json()) as {
-        counts?: Record<string, number>;
-        importedAt?: string;
-      };
-    } catch (err) {
-      console.error(`✗ PUT factory/import: ${(err as Error).message}`);
-      return 1;
-    }
-
-    const counts = result.counts ?? {};
-    for (const [table, count] of Object.entries(counts)) {
-      console.log(`✓ ${table}: ${count} row(s)`);
-    }
-    console.log(`✓ mirror imported at ${result.importedAt ?? "?"}`);
-    return 0;
-  } finally {
-    handle.close();
+    case "unchanged":
+      console.log(`✓ mirror unchanged — ${result.detail}`);
+      return 0;
+    default:
+      console.log(`✓ ${result.detail}`);
+      return 0;
   }
 }
 
@@ -779,7 +683,14 @@ export function registerDb(program: Command): void {
       "repo root (default: walk up to pnpm-workspace.yaml)",
     )
     .action(async (opts: { cwd?: string }) => {
-      process.exitCode = await runDbImport({ cwd: opts.cwd });
+      const code = await runDbImport({ cwd: opts.cwd });
+      process.exitCode = code;
+      // The receipts just reached the database — the same hook that
+      // follows every store mutation pushes the YAML record and the D1
+      // mirror right after (file → db → cloudflare, never file → cloudflare).
+      if (code === 0) {
+        syncStoreToCloudflareQuietly(findRepoRoot(opts.cwd ?? process.cwd()));
+      }
     });
 
   db.command("verify")

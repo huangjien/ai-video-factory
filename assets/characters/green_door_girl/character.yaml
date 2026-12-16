@@ -1,0 +1,49 @@
+schema: character-profile/1
+id: green_door_girl
+name: 绿门后的姑娘（原文未具名）
+identity:
+  era_region: 1906 年纽约，绿门后的小房间（欧·亨利原著年代）
+  role: 商店女店员；工资被罚款克扣，病了一场丢了工作。饿了几天的深夜，敲错门的陌生人救了她
+anchors:
+  face_shape:
+    value: 白人姑娘，不到二十岁，苍白瘦弱；坦率的灰眼睛，小巧微翘的鼻子，栗色鬈发打着豌豆藤蔓似的卷；进食与安心后，脸颊会很快恢复血色
+    basis: sourced
+    source: 原文 "frank, grey eyes, the little nose, turning pertly outward; the
+      chestnut hair, curling like the tendrils of a pea vine... wofully thin and
+      pale"；族裔契约为出图要求
+  hair:
+    value: 栗色头发，绾成朴素发髻，鬈曲的发梢垂在耳侧
+    basis: sourced
+    source: 原文 "chestnut hair, curling like the tendrils of a pea vine"；改编稿 s14 visual
+  silhouette:
+    value: 纤细、虚弱到站立不稳，靠扶门沿才撑住；吃过后神态渐渐有生气
+    basis: sourced
+    source: 原文 "white-faced and tottering. She loosed the knob and swayed weakly,
+      groping with one hand"；改编稿 s14–s15 visual
+  costume:
+    value: 浅灰棉布衫/素色粉棉裙（居家便装），蕾丝高领；无珠宝、无外套
+    basis: sourced
+    source: 改编稿 s14 visual「浅灰棉布衫」、s20 visual；原文只写 "plain figure dressed in a pink
+      silk" 属另一角色语境，此处按居家 Poverty 细节推断
+  props:
+    value: 薄床罩的小床、褪色沙发、桌上纸包吃食、一杯牛奶
+    basis: sourced
+    source: 原文 "laid her on a faded couch"、"bread and butter... a bottle of
+      milk"；改编稿 s16/s20 visual
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Crisp_Girl
+    provider: minimax
+    note: 清脆的年轻女声——合她虚弱恢复后的俏皮（「我很高兴是这样」）；旁白与鲁道夫均为男声，三人各可分辨
+  en-US:
+    voice_id: en-US-JennyNeural
+    provider: edge
+    note: 明快的年轻女声，与 AndrewNeural（鲁道夫）、GuyNeural（旁白）不撞
+variants: []
+references:
+  - style: ghibli
+    version: v1
+    status: approved
+    file: refs/ghibli/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-16T15:41:19.629Z

@@ -95,8 +95,9 @@ and CJK horizontals are barely 2px wide at 35px. Type is
 
 **What the overlay burns in: `captions_source`.** `article.md` frontmatter takes
 `narration` (default) or `caption`. The overlay is validated against the
-bottom safe area — 3 lines × 24 CJK units, ASCII counting 0.5 — so an
-English scene caps near 144 characters while English narration runs 150-220
+bottom safe area — a scene block of ≤4 lines × 24 CJK units (a visible cue
+holds ≤2 of those rows), ASCII counting 0.5 — so an
+English scene caps near 192 characters while English narration runs 150-220
 per scene. `source: narration` therefore fails validation on nearly every
 scene of an en-US article and `video make` refuses to render. Use
 `captions_source: caption` for English: it burns the scene's short `caption:`

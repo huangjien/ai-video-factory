@@ -114,9 +114,10 @@ Every step writes `runs/<id>.yaml` and updates `state.yaml`.
 - **Project slug = directory name**. Chinese works (`video draft 玄武门`) but
   keep the slug stable after scaffolding — the state file records the original
   checkpoint ids.
-- **Caption safe area**: scene narration must fit 3 lines × 24 zh units
-  (≤72 chars). Longer narrations fail VDSL validation before render — split
-  the scene or trim at sentence boundaries.
+- **Caption safe area**: scene narration must wrap to ≤4 lines × 24 zh
+  units (≤96 zh chars, ASCII counting 0.5 → ~192 latin chars); a visible
+  cue holds ≤2 rows. Longer narrations fail VDSL validation before render —
+  split the scene or trim at sentence boundaries.
 - **Scene ids drive audio filenames**: TTS writes `scene-1.wav…`; ids like
   `s1` break the mix step.
 - **article.md is the source of truth**: `video make` re-derives storyboard.yaml

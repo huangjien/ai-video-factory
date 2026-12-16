@@ -31,7 +31,7 @@ import {
   productionProjectContext,
 } from "./production-gates.js";
 import { recordProgress } from "./backlog-store.js";
-import { syncBacklogQuietly } from "./backlog-cloud.js";
+import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { providerInstance } from "./draft-command.js";
 import { loadProviderConfig } from "@video/llm";
 import { parseImageSourcesMode } from "@video/make";
@@ -206,8 +206,30 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     mkdirSync(path.join(verticalRoot, dir), { recursive: true });
   }
 
+  // Re-run with an already-adapted, cast-valid article on disk: reuse it
+  // byte-for-byte. Re-adapting would rewrite the visual lines behind the
+  // visuals gate and permanently invalidate the approved vertical frames
+  // (2026-12-15 马车夫的座位: every vertical run re-adapted, so no
+  // visual set ever stayed approved). An article that fails the cast
+  // check is re-adapted — the check needs a fresh adaptation to compare.
+  const previouslyAdapted = existsSync(verticalArticlePath);
   let derived = verticalArticleMd(sourceMd);
+  let reuseAdapted = false;
+  if (previouslyAdapted) {
+    try {
+      const existing = parseArticleWithRecovery(
+        readFileSync(verticalArticlePath, "utf8"),
+      ).article;
+      if (castIssue(source, existing) === undefined) {
+        derived = readFileSync(verticalArticlePath, "utf8");
+        reuseAdapted = true;
+      }
+    } catch {
+      // unparsable leftover — fall through to a fresh adaptation
+    }
+  }
   if (
+    !reuseAdapted &&
     Math.max(
       source.frontmatter.duration_target_sec,
       source.scenes.reduce((sum, scene) => sum + (scene.duration ?? 0), 0),
@@ -241,7 +263,9 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     console.error(`✗ cannot render vertical master: ${issue}`);
     return 1;
   }
-  writeFileSync(verticalArticlePath, derived, "utf8");
+  if (!reuseAdapted) {
+    writeFileSync(verticalArticlePath, derived, "utf8");
+  }
 
   // Carry over the scenes whose narration survived the adaptation
   // unchanged: for those the parent's WAV is a TTS cache hit, so the
@@ -389,7 +413,7 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
   recordProgress(repoRoot, projectSlug, [
     editionPath[0] === "l10n" ? "vertical-en" : "vertical-zh",
   ]);
-  syncBacklogQuietly(repoRoot);
+  syncStoreToCloudflareQuietly(repoRoot);
   return 0;
 }
 

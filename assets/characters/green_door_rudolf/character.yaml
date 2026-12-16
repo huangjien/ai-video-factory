@@ -1,0 +1,46 @@
+schema: character-profile/1
+id: green_door_rudolf
+name: 鲁道夫·斯坦纳（钢琴推销员）
+identity:
+  era_region: 1906 年纽约，百老汇与旧城街区（欧·亨利原著年代）
+  role: 白天是钢琴推销员，晚上是「真正的冒险家」——事情还没弄明白，就肯跟过去看看
+anchors:
+  face_shape:
+    value: 白人青年，二十多岁，温和认真的眼睛，五官端正干净，下巴剃净
+    basis: sourced
+    source: 原文 "The young adventurer was of pleasing presence, and moved serenely
+      and watchfully"；族裔契约为出图要求（人物不得为亚裔）
+  hair:
+    value: 深棕色自然卷发，从磨旧的毡帽帽檐下露出来
+    basis: sourced
+    source: 改编稿 s4 visual「帽檐下的目光」；原著未写发色，按年代与人物气质推断
+  silhouette:
+    value: 身形挺拔、举止安稳而带警觉；走路时视线扫过橱窗与人行道
+    basis: sourced
+    source: 原文 "moved serenely and watchfully"；改编稿 s4 visual
+  costume:
+    value: 深灰粗呢外套，旧毡帽，领带用一枚黄玉(topaz)戒指固定——不别领针
+    basis: sourced
+    source: 原文 "He wore his tie drawn through a topaz ring instead of fastened with
+      a stick pin"；改编稿 s4 visual「深灰粗呢外套」
+  props:
+    value: 两张印着 The Green Door 的卡片、衣袋、路角的煤气街灯
+    basis: sourced
+    source: 原文卡片情节；改编稿 s1–s3 visual
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentleman
+    provider: minimax
+    note: 温和有礼的年轻男声——合钢琴推销员的教养与冒险家的克制；与旁白 Male_Announcer 区分度足够
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    note: 沉稳温和的年轻男声；英文旁白为 GuyNeural，不撞音
+variants: []
+references:
+  - style: ghibli
+    version: v1
+    status: approved
+    file: refs/ghibli/v1.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-16T15:41:19.413Z

@@ -123,3 +123,5 @@ models:
     cloudflare-minimax: minimax/speech-2.8-hd
     cloudflare-melotts: "@cf/myshell-ai/melotts"
     cloudflare-aura: "@cf/deepgram/aura-1"
+  sfx:
+    cloudflare-elevenlabs: elevenlabs/eleven-text-to-sound-v3

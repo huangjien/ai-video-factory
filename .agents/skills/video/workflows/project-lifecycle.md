@@ -165,6 +165,13 @@ lifecycle `proposed → idea → drafting → drafted | dropped` lives in
 5. `video backlog auto` 在中文版混音完成后运行上述步骤，对最终成片重新跑 QA。视频号失败不阻塞其他发布平台，发布回执保存在 `wechat/upload.json`，并把短链同步到选题池。恢复登录或修复 QA 后用 `bin/video wechat "<project>" --upload` 继续。
 6. 回执记全，backlog 也记全（2026-12-10）：`wechat/upload.json` 除短链外还写标题、简介、话题、宽高、时长、合集、可见范围与发布时间；`video backlog auto` 把这份回执写进选题池条目的 `publish["wechat-zh"]`（短链在 `links["wechat-zh"]`），`video backlog list` 与 `--json` 会显示每个渠道实际发出去的标题。回执一条只写一次——后来的上传不覆盖先发的那条。
 7. 一个故事有多个版本时，每个版本一个 lane（2026-12-11 补发 31 部欧·亨利作品时定下）：`wechat-zh` = 横屏完整版，`wechat-short-zh` = 竖屏短版，`wechat-extended-zh` = 横屏加长版，`wechat-short-extended-zh` = 竖屏加长版短片。同一故事的多条回执挂在同一条选题条目下（如《最后一片叶子》四条）。
+8. 选题与时长规则（2026-12-16，依据视频号 87 条发布数据 + 手机端完播率样本定下）：
+   - 题材优先级：文学故事改编（聊斋/欧·亨利/微型小说；单片平均 415 播放、完播 26–45%）> 军事组织科普（平均 173 播放、转发率最高；优先能桥接工程师视角的选题）> 其余。
+   - AI/软件工程类视频号算法不分发（平均 5–44 播放，仅关注者流量，like% 高是粉丝自爱）：不进视频号选题池，主战场 YouTube/B 站，最多配一条竖屏 Shorts。
+   - 时长目标 156–271 秒。超过 271 秒的选题砍节拍或放弃：5 分钟以上平均播放腰斩，>8 分钟全灭。文学类删节优先于改写，保持原著揭晓顺序。
+   - 开头测试：动笔前先写出第一句「具体人物做事 + 一件说不通的事」（例：狼拦路把嘴叼的布包放到郎中面前），写不出就换角度或放弃。中段要有 2–3 层递进悬念——《第三样配料》竖屏开头有效但中段失速，平均观看只到 19%。
+   - 每个选题二选一成立才做：转发驱动（观众想转给特定的人，跨圈桥接=分发放大器，如军官轮岗 2.1% 转发）或收藏驱动（知识密度高、看完有用）。两者都不沾不做。
+   - 健康基线：156–190s 故事片在大众流量下完播率 26–33%、平均观看 35–41% 时长。完播率 >45% 但播放 <30 的样本不作标准。
 
 ### Zhihu companion upload (Chinese videos, standing rule 2026-11-15)
 
@@ -249,6 +256,27 @@ bgm_tracks:
 ```
 
 Windows crossfade (1s) into one timeline wav (`assets/audio-assets/bgm/_timeline.wav`), then mix through the normal ducker/fades.
+
+**SFX — generated or library (2026-12-16).** Resolution per tag, highest
+first: `--sfx-dir` library (`{tag}.wav` inside it) → Cloudflare ElevenLabs
+generation → mock silent placeholder. Generation runs
+`elevenlabs/eleven-text-to-sound-v3` through Workers AI with the repo's
+`CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN` (no ElevenLabs key; $0.002 per
+audio second). It is chosen by `--sfx-provider cloudflare-elevenlabs`, or by
+default (`auto`) when the Cloudflare credentials are set; `--sfx-provider
+mock` forces placeholders. The API text comes from `sfx_prompts` in
+`audio-config.yaml` (keyed by tag, verbatim); without one the tag itself is
+templated — always write real prompts, tag words alone sound generic:
+
+```yaml
+sfx: { scene_8: whoosh, scene_19: ding }
+sfx_prompts:
+  whoosh: A single fast rope whoosh arcing up into a cold night sky, brief
+  ding: One bright metallic chime as a small object lands in a bamboo box
+```
+
+Standalone generation (e.g. building a shared library under `assets/sfx/`):
+`node scripts/cf-sfx.mjs "prompt" out.wav [--seconds 3] [--loop]`.
 
 ## 2.6 Agent question protocol (video-ask/1, v0.7)
 

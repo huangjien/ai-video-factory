@@ -51,7 +51,7 @@ import {
   type BacklogStore,
   type PublishReceipt,
 } from "./backlog-store.js";
-import { syncBacklogQuietly } from "./backlog-cloud.js";
+import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { runDraftFromBacklog } from "./backlog-draft.js";
 import { runMakeCli } from "./make-command.js";
 import { runTranslate } from "./translate-command.js";
@@ -1069,7 +1069,7 @@ export async function runBacklogAuto(
           changed = true;
         }
       }
-      if (changed) syncBacklogQuietly(repoRoot);
+      if (changed) syncStoreToCloudflareQuietly(repoRoot);
     }
   };
   // These steps read the same finished Chinese project and write to

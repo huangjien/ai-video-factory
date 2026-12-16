@@ -1192,7 +1192,7 @@ ideas:
     drop_reason: 孪生：与「为什么静止画面更能讲故事」同一命题（镜头少动＝更好叙事），只留一条
   - id: 2026-11-19-旁白语速与两行字幕-阅读与聆听的认知极限
     topic: 旁白语速与两行字幕：阅读与聆听的认知极限
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
     created: 2026-11-19
     note: "把'字幕为什么最多两行、旁白为什么慢'的隐性设计变成可测量的认知问题 —
@@ -1353,7 +1353,7 @@ ideas:
         publishedAt: 2026-12-14T18:19:29Z
   - id: 2026-11-19-the-pairing-rule-two-lines-of-code-that-
     topic: "The Pairing Rule: Two Lines of Code That Guarantee a Fair Judge"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-19
     note: "An elegant, minimal mechanism that turns a fragile coincidence into an
@@ -1421,7 +1421,7 @@ ideas:
         publishedAt: 2026-12-14T18:17:22Z
   - id: 2026-11-19-the-bug-that-only-appears-when-you-chang
     topic: The Bug That Only Appears When You Change a Setting
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-19
     note: "A detective story about latent bugs masked by matching defaults —
@@ -1443,7 +1443,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-make-it-an-invariant-not-a-coincidence
     topic: Make It an Invariant, Not a Coincidence
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-19
     note: "A transferable design lesson with a clear case study: explicit pinning in
@@ -1482,7 +1482,7 @@ ideas:
     drop_reason: 重讲同一部《当AI批改AI的作业》（yt eyFZmryEXRk）——用 LLM 给 LLM 打分的循环性问题已被拍过
   - id: 2026-11-19-why-some-quality-checks-skip-the-ai-enti
     topic: Why Some Quality Checks Skip the AI Entirely
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-19
     note: "A crisp taxonomy of verification: cheap deterministic checks vs. fuzzy
@@ -1504,7 +1504,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-designing-loud-graceful-failure
     topic: Designing Loud, Graceful Failure
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-19
     note: "Failure-mode design is underappreciated drama: the choice between silent
@@ -1526,7 +1526,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-provenance-recording-who-wrote-it-and-wh
     topic: "Provenance: Recording Who Wrote It and Who Graded It"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-19
     note: "Audit trails for AI pipelines mirror food labeling or peer review records
@@ -1548,7 +1548,7 @@ ideas:
   - id: 2026-11-19-a-stable-of-models-why-pipelines-assign-
     topic: "A Stable of Models: Why Pipelines Assign Different Brains to Different
       Jobs"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-19
     note: "Casting different AI 'personalities' per production stage is a vivid
@@ -1725,7 +1725,7 @@ ideas:
       closed: 2026-12-10 06:38:11.672000+00:00
   - id: 2026-11-19-finding-duplicate-text-in-a-language-wit
     topic: Finding duplicate text in a language with no spaces
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
     created: 2026-11-19
     note: "A tidy mechanism explainer answering a question most people never
@@ -1745,7 +1745,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-deterministic-core-ai-at-the-edges
     topic: Deterministic core, AI at the edges
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
     created: 2026-11-19
     note: "A timely design answer to where AI belongs in a pipeline, argued through
@@ -1765,7 +1765,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-every-idea-needs-a-status
     topic: Every idea needs a status
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
     created: 2026-11-19
     note: "Reframes creator procrastination as a state-tracking problem - why ideas
@@ -1786,7 +1786,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-database-transactions-for-creative-work
     topic: Database transactions for creative work
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
     created: 2026-11-19
     note: "Takes a familiar database concept and shows it governing real creative
@@ -1806,7 +1806,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-why-software-should-refuse-to-fix-your-b
     topic: Why software should refuse to fix your broken files
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
     created: 2026-11-19
     note: "A counterintuitive principle - crashing is safer than healing - with
@@ -1826,7 +1826,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-ai-archaeology-of-your-own-notes
     topic: AI archaeology of your own notes
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
     created: 2026-11-19
     note: "Speaks to everyone with a graveyard of unfinished notes, and shows
@@ -1846,7 +1846,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-which-idea-sources-actually-finish
     topic: Which idea sources actually finish
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
     created: 2026-11-19
     note: "A data-driven self-audit story - measuring the conversion rate from raw
@@ -2091,7 +2091,7 @@ ideas:
     drop_reason: 孪生：与shadow-mode条目重复
   - id: 2026-11-19-retiring-an-ai-feature-because-the-numbe
     topic: Retiring an AI feature because the numbers said so
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/milestone-v0.12-decision-surfaces.md
     created: 2026-11-19
     note: "The discipline of killing your own feature by measurement is a rare,
@@ -2110,7 +2110,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-cancelled-before-it-was-built-the-measur
     topic: Cancelled before it was built — the measurement with no corpus
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/milestone-v0.12-decision-surfaces.md
     created: 2026-11-19
     note: "A tidy case study in why \"we can't even measure this\" is itself a
@@ -2129,7 +2129,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-the-difference-between-done-and-shipped
     topic: The difference between "done" and "shipped"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/milestone-v0.12-decision-surfaces.md
     created: 2026-11-19
     note: 'A relatable look at how release semantics and single-line status markers
@@ -2182,7 +2182,7 @@ ideas:
     drop_reason: 孪生：与who-judges-the-judges重复
   - id: 2026-11-19-when-a-0-366-error-rate-means-don-t-buil
     topic: When a 0.366 error rate means "don't build it"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/milestone-v0.12-decision-surfaces.md
     created: 2026-11-19
     note: "Shows how a single pre-build measurement can save weeks of doomed
@@ -2242,7 +2242,7 @@ ideas:
         publishedAt: 2026-12-14T18:28:17Z
   - id: 2026-11-19-the-ai-that-never-crashes-the-pipeline
     topic: The AI that never crashes the pipeline
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-19
     note: "Explains a counterintuitive design philosophy: a failed AI call should be
@@ -2321,7 +2321,7 @@ ideas:
         publishedAt: 2026-12-13T17:34:49Z
   - id: 2026-11-19-why-your-test-data-might-be-lying-to-you
     topic: Why your test data might be lying to you
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-19
     note: "Connects to the benchmark-contamination debate in AI: synthetic or
@@ -2375,7 +2375,7 @@ ideas:
     drop_reason: 孪生：与no-go-map重复
   - id: 2026-11-19-the-no-go-map-where-ai-must-never-be-con
     topic: "The no-go map: where AI must never be consulted"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-19
     note: "Flips the usual AI hype story: a system whose design virtue is the
@@ -2396,7 +2396,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-how-to-rank-ai-providers-accuracy-then-p
     topic: "How to rank AI providers: accuracy, then price, then speed"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-19
     note: "A practical, general-audience framework for choosing between AI models —
@@ -2497,7 +2497,7 @@ ideas:
     drop_reason: 评审判定重复：为什么渲染缓存会交付错片
   - id: 2026-11-19-how-a-computer-knows-when-a-file-changed
     topic: "How a computer knows when a file changed: content hashing"
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-19
     note: "Explains the trust mechanism behind every cache, CDN, and package manager
@@ -2573,7 +2573,7 @@ ideas:
         source: AxMBl8a-wGI
   - id: 2026-11-19-when-the-preview-lies
     topic: When the preview lies
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-19
     note: "A concrete case of a dashboard diverging from reality, plus the design
@@ -2595,7 +2595,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-the-failure-that-made-no-sound
     topic: The failure that made no sound
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-19
     note: "Explores the scariest class of automation failure: silence, where doing
@@ -2615,7 +2615,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-19-how-to-migrate-a-cache-without-nuking-it
     topic: How to migrate a cache without nuking it
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-19
     note: "A tidy systems-design puzzle anyone who has ever cleared a browser cache
@@ -2941,7 +2941,7 @@ ideas:
       不再留"
   - id: 2026-11-20-why-you-recognize-a-character-in-any-art
     topic: Why you recognize a character in any art style
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-20
     note: "A universal experience (the same character across wildly different
@@ -3169,7 +3169,7 @@ ideas:
     drop_reason: 重讲已发布的《当AI批改AI的作业：LLM-as-a-judge 谁来给裁判打分？》（yt eyFZmryEXRk，2026-11-21）
   - id: 2026-11-20-the-bug-that-hid-because-two-settings-ha
     topic: The bug that hid because two settings happened to match
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-20
     note: "A detective story about coincidence-masked bugs that resonates far beyond
@@ -3188,7 +3188,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-20-when-the-referee-changes-the-scores-stop
     topic: When the referee changes, the scores stop comparing
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-20
     note: "Explains the familiar puzzle of rankings jumping overnight — in tests,
@@ -3209,7 +3209,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-20-the-paper-trail-inside-every-file
     topic: The paper trail inside every file
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-20
     note: "A hidden-metadata story: files that quietly testify about who made them
@@ -3229,7 +3229,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-20-checklists-vs-judgment-calls
     topic: Checklists vs judgment calls
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-20
     note: "A relatable tension between rigid rules and discretionary judgment, and
@@ -3248,7 +3248,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-20-why-two-different-minds-beat-one-smarter
     topic: Why two different minds beat one smarter mind
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
     created: 2026-11-20
     note: "Counterintuitive math about collective judgment: diversity of checkers
@@ -3284,7 +3284,7 @@ ideas:
     drop_reason: 评审判定重复：为什么对手都愿意冻结冲突
   - id: 2026-11-20-judgment-apis-models-that-return-decisio
     topic: "Judgment APIs: models that return decisions, not prose"
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-20
     note: "It reframes LLMs from text generators into measurable judgment machines
@@ -3324,7 +3324,7 @@ ideas:
     drop_reason: 孪生：与「The AI that never crashes the pipeline」同一机制（决策调用永不抛出、优雅降级、失败默认值），只留一条
   - id: 2026-11-20-why-test-cases-must-come-from-real-artif
     topic: Why test cases must come from real artifacts
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-20
     note: "A crisp story of how easy benchmarks lie, and how anchoring every test to
@@ -3346,7 +3346,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-20-ai-advises-deterministic-code-decides
     topic: AI advises, deterministic code decides
-    status: proposed
+    status: dropped
     source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
     created: 2026-11-20
     note: "A clear architecture principle for the AI era — keep the judgment layer
@@ -3447,7 +3447,7 @@ ideas:
     drop_reason: owner decision 2026-11-23 — topic removed
   - id: 2026-11-20-one-failed-judge-silently-ends-the-loop
     topic: One failed judge silently ends the loop
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-20
     note: "Silent failure is the scariest failure class because the system looks
@@ -3469,7 +3469,7 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
   - id: 2026-11-20-invalidating-a-cache-exactly-once
     topic: Invalidating a cache exactly once
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-20
     note: "Cache schema migration is a puzzle anyone with a build cache faces, and
@@ -3509,7 +3509,7 @@ ideas:
     drop_reason: 疑似重复，经确认移出：为什么渲染缓存会交付错片
   - id: 2026-11-20-how-to-decide-what-to-fix-first
     topic: How to decide what to fix first
-    status: proposed
+    status: dropped
     source: harvest:learnings/improvement-proposals/2026-10-24-experience-batch-1.md
     created: 2026-11-20
     note: "A three-factor triage formula is a portable decision tool viewers can
@@ -4851,6 +4851,21 @@ ideas:
     progress:
       script-review: 2026-12-15T18:27:14.562Z
       characters: 2026-12-15T18:40:58.532Z
+      storyboard-frames: 2026-12-15T20:28:54.568Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-15T20:31:19.634Z"}'
+      make-zh: 2026-12-15T20:39:46.387Z
+      translate-en: 2026-12-15T20:43:31.042Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-15T21:03:51.658Z"}'
+      make-en: 2026-12-15T20:54:06.948Z
+      publish-yt-zh: 2026-12-15T21:15:29.977Z
+      publish-yt-en: 2026-12-15T21:18:21.706Z
+      vertical-zh: 2026-12-15T21:38:07.813Z
+      vertical-en: 2026-12-15T21:45:12.103Z
+      shorts-zh: 2026-12-15T21:45:26.130Z
+      shorts-en: 2026-12-15T21:45:37.998Z
+      closed: 2026-12-16T00:25:33.642Z
+      publish-zh: 2026-12-16T00:25:33.642Z
+      publish-wechat-zh: 2026-12-16T00:25:33.642Z
     judge:
       score: 75
       rank: 10
@@ -4858,6 +4873,10 @@ ideas:
       judged_at: 2026-12-11 07:34:30.956000+00:00
     project: 欧-亨利-马车夫的座位-from-the-cabby-s-seat
     drafted_at: 2026-12-15T17:13:03.769Z
+    quality:
+      sfx: mock
+      voice: split
+      at: 2026-12-15T21:12:18.199Z
   - id: 2026-12-02-欧-亨利-带家具出租的房间-the-furnished-room
     topic: 欧·亨利《带家具出租的房间》The Furnished Room
     status: dropped
@@ -5028,6 +5047,7 @@ ideas:
       wechat-short-zh: https://weixin.qq.com/sph/AXv1RMR5u
     progress:
       publish-wechat-zh: 2026-12-10 23:27:38.253000+00:00
+      closed: 2026-12-16T00:24:38.766Z
     publish:
       wechat-zh:
         title: 菜单上的春天
@@ -5068,6 +5088,7 @@ ideas:
       wechat-short-zh: https://weixin.qq.com/sph/AXzYDdIxe
     progress:
       publish-wechat-zh: 2026-12-10 23:27:38.253000+00:00
+      closed: 2026-12-16T00:24:39.840Z
     publish:
       wechat-zh:
         title: 欧亨利的第三样配料
@@ -5110,6 +5131,7 @@ ideas:
       wechat-extended-zh: https://weixin.qq.com/sph/A9naDzHpb
     progress:
       publish-wechat-zh: 2026-12-10 23:27:38.253000+00:00
+      closed: 2026-12-16T00:24:40.896Z
     publish:
       wechat-zh:
         title: 最后一片叶子
@@ -5178,6 +5200,7 @@ ideas:
       wechat-short-zh: https://weixin.qq.com/sph/Aa8gR1wW1
     progress:
       publish-wechat-zh: 2026-12-11 00:21:17+00:00
+      closed: 2026-12-16T00:24:41.907Z
     publish:
       wechat-zh:
         title: 一张十元钞的故事｜欧·亨利
@@ -5536,6 +5559,8 @@ ideas:
       vertical-zh: 2026-12-15T01:58:19.975Z
       vertical-en: 2026-12-15T02:08:19.940Z
       publish-wechat-zh: 2026-12-15T14:31:25Z
+      shorts-zh: 2026-12-15T23:19:16.763Z
+      shorts-en: 2026-12-15T23:19:21.072Z
     judge:
       score: 100
       rank: 1
@@ -5567,4 +5592,453 @@ ideas:
         visible: 1
         source: qXrTPAXT1ZE
         publishedAt: 2026-12-15T14:31:25Z
+  - id: 2026-12-15-ai-输出过载与-i-have-adhd-让回答以可执行的下一步收尾
+    topic: AI 输出过载与 i-have-adhd：让回答以可执行的下一步收尾
+    status: dropped
+    source: manual
+    created: 2026-12-15
+    project: i-have-adhd
+    progress: {}
+    judge:
+      score: 100
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-16T00:26:12.485Z
+    drop_reason: 影片已发布完毕（四渠道链接在案），不再作为开放选题重拍
+  - id: 2026-12-16-欧-亨利-绿门-the-green-door
+    topic: 欧·亨利《绿门》The Green Door
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 街头递来的卡片上只有三个字。跟着鲁道夫走进楼道，用脚步声和门的颜色制造悬念。 英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - The Green Door
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 92
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+    drafting_at: 2026-12-16T11:00:05.711Z
+    project: 欧-亨利-绿门-the-green-door
+    drafted_at: 2026-12-16T11:03:11.323Z
+    progress:
+      script-review: 2026-12-16T13:18:32.959Z
+      characters: 2026-12-16T15:41:20.109Z
+  - id: 2026-12-16-欧-亨利-黄狗回忆录-memoirs-of-a-yellow-dog
+    topic: 欧·亨利《黄狗回忆录》Memoirs of a Yellow Dog
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 让狗亲口讲自己的公寓生活。镜头贴着地面走，人的鞋、牵绳和门槛都能成为笑点。 英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - Memoirs of a Yellow Dog
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 50
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-欧-亨利-玛吉初赴舞会-the-coming-out-of-maggie
+    topic: 欧·亨利《玛吉初赴舞会》The Coming-Out of Maggie
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 玛吉这回带了舞伴。用舞池里一道道转过来的目光，拍出熟人圈里的身份压力。 英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - The Coming-Out of Maggie
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 23
+      rank: 12
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-欧-亨利-哈里发-爱神和时钟-the-caliph-cupid-and-the
+    topic: 欧·亨利《哈里发、爱神和时钟》The Caliph, Cupid and the Clock
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 一个年轻人反复看钟，另一个陌生人偏要问个究竟。用钟声和街头对话控制节奏。 英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - The Caliph, Cupid and the Clock
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 35
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-欧-亨利-带天窗的房间-the-skylight-room
+    topic: 欧·亨利《带天窗的房间》The Skylight Room
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 租房人跟着房东一层层往上走，房间越来越小。夜里从天窗望出去，给那颗星留一个长镜头。英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - The Skylight Room
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 73
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-欧-亨利-一个未完的故事-an-unfinished-story
+    topic: 欧·亨利《一个未完的故事》An Unfinished Story
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 从女店员多尔西每周六美元的工资拍起。让房租、饭钱和一顿晚餐的邀约落在同一张桌上。英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - An Unfinished Story
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 77
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-耳中人-蒲松龄
+    topic: 《耳中人》｜蒲松龄
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 谭晋玄闭目静坐，耳边响起细如蚊蝇的人声。固定机位拍眼皮开合，让声音随之断续。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第01卷#耳中人
+    anchors:
+      - 耳中人
+    lang: zh-CN
+    duration: 75
+    kind: novel
+    judge:
+      score: 23
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-种梨-蒲松龄
+    topic: 《种梨》｜蒲松龄
+    status: dropped
+    source: manual
+    created: 2026-12-16
+    note: 集市上，道士向卖梨人讨一枚梨。先交代梨车与人群的位置，再让观众跟着摊主一起伸长脖子看热闹。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第01卷#種梨
+    anchors:
+      - 种梨
+    lang: zh-CN
+    duration: 135
+    kind: novel
+    drop_reason: 篇目太常见
+  - id: 2026-12-16-偷桃-蒲松龄
+    topic: 《偷桃》｜蒲松龄
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 正月演春，台上父子被点名取鲜桃。用孩子仰望的视线串起高空与台下，保留童年目击者的口吻。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第01卷#偷桃
+    anchors:
+      - 偷桃
+    lang: zh-CN
+    duration: 210
+    kind: novel
+    judge:
+      score: 100
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+    drafting_at: 2026-12-16T01:00:35.084Z
+    project: 偷桃-蒲松龄
+    drafted_at: 2026-12-16T01:02:49.534Z
+    progress:
+      script-review: 2026-12-16T06:47:16.813Z
+      characters: 2026-12-16T06:52:23.891Z
+      storyboard-frames: 2026-12-16T07:17:30.078Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-16T07:30:30.426Z"}'
+      make-zh: 2026-12-16T07:21:28.409Z
+      translate-en: 2026-12-16T07:39:19.666Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-16T07:39:57.006Z"}'
+      make-en: 2026-12-16T07:44:48.106Z
+      publish-yt-zh: 2026-12-16T07:48:01.123Z
+      vertical-zh: 2026-12-16T07:52:41.136Z
+      shorts-zh: 2026-12-16T07:53:00.213Z
+      vertical-en: 2026-12-16T07:58:57.785Z
+      publish-yt-en: 2026-12-16T08:04:38.473Z
+      shorts-en: 2026-12-16T08:04:46.297Z
+      publish-zh: 2026-12-16T08:06:26.648Z
+    quality:
+      sfx: mock
+      voice: split
+      at: 2026-12-16T07:44:48.129Z
+  - id: 2026-12-16-酒友-蒲松龄
+    topic: 《酒友》｜蒲松龄
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 车生每晚要喝三大杯，床头总有酒。围绕一只酒樽拍夜访，靠斟酒、让座和对饮的细节写交情。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第02卷#酒友
+    anchors:
+      - 酒友
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 19
+      rank: 13
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-口技-蒲松龄
+    topic: 《口技》｜蒲松龄
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 少女背药囊进村，称要等到夜里才能问药方。镜头留在听众一侧，用远近、方位和停顿区分屋里的声音。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第02卷#口技
+    anchors:
+      - 口技
+    lang: zh-CN
+    duration: 150
+    kind: novel
+    judge:
+      score: 69
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-小猎犬-蒲松龄
+    topic: 《小猎犬》｜蒲松龄
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 借住寺院的书生被蚊蚤扰得睡不成觉。从床沿切到砖缝，以虫子和砖纹作比例尺，拍一场微缩奇遇。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第04卷#小獵犬
+    anchors:
+      - 小猎犬
+    lang: zh-CN
+    duration: 150
+    kind: novel
+    judge:
+      score: 27
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-骂鸭-蒲松龄
+    topic: 《骂鸭》｜蒲松龄
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 村民偷吃邻家的鸭子，入夜浑身发痒。以挠痒的小动作起戏，后半段靠两人截然不同的说话节奏做喜剧。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第05卷#罵鴨
+    anchors:
+      - 骂鸭
+    lang: zh-CN
+    duration: 90
+    kind: novel
+    judge:
+      score: 73
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-山市-蒲松龄
+    topic: 《山市》｜蒲松龄
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 孙公子与朋友在楼上饮酒，忽见山头多了一座塔。始终从同一扇窗望出去，用云气和楼影的变化表现远近尺度。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第06卷#山市
+    anchors:
+      - 山市
+    lang: zh-CN
+    duration: 105
+    kind: novel
+    judge:
+      score: 38
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+  - id: 2026-12-16-板桥三娘子-河东记-唐代
+    topic: 《板桥三娘子》｜《河东记》·唐代
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 客栈老板娘半夜烙饼，案上小木人小木牛会自己动，天亮客人变成驴。变形怪谈代表作。底本
+      https://zh.wikisource.org/wiki/太平廣記（引《河东记》，制作前核对卷次）。
+    anchors:
+      - 板桥三娘子
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 100
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-卖胡粉女子-幽明录-南朝宋
+    topic: 《卖胡粉女子》｜《幽明录》·南朝宋
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 富家子天天来买香粉却从不用，只为见卖粉姑娘一面，殉情后复活的深情故事。底本为鲁迅《古小说钩沉》辑佚本，制作前核对原文。
+    anchors:
+      - 卖胡粉女子
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 18
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-蒋济亡儿-搜神记-晋
+    topic: 《蒋济亡儿》｜《搜神记》·晋
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 儿子死后托梦：阴间得了差事，但要托关系才能换岗——古今官僚讽刺。底本
+      https://zh.wikisource.org/wiki/搜神記（需核对卷次）。
+    anchors:
+      - 蒋济
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 64
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-酆都知县-子不语-袁枚-清代
+    topic: 《酆都知县》｜《子不语》袁枚·清代
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 到任官员都要先备好棺材——任所就是鬼国大门，县令决意去阴间一探。底本 https://zh.wikisource.org/wiki/子不語。
+    anchors:
+      - 酆都知县
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 73
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-夜星子-夜谭随录-和邦额-清代
+    topic: 《夜星子》｜《夜谭随录》和邦额·清代
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 每夜有个发光的东西贴着墙飞，小儿夜夜惊哭，法师也拦不住。恐怖气氛型。底本 https://zh.wikisource.org/wiki/夜譚隨錄。
+    anchors:
+      - 夜星子
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 36
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-麻风女邱丽玉-夜雨秋灯录-宣鼎-清代
+    topic: 《麻风女邱丽玉》｜《夜雨秋灯录》宣鼎·清代
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 洞房过毒的风俗与不忍害人的新娘——道德两难的爱情悲剧。底本 https://zh.wikisource.org/wiki/夜雨秋燈錄。
+    anchors:
+      - 邱丽玉
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 9
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-芙蓉屏记-剪灯余话-李昌祺-明代
+    topic: 《芙蓉屏记》｜《剪灯余话》李昌祺·明代
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 县令买来旧屏风，画上题诗越读越不对劲——一幅画替亡妻递了冤状。底本 https://zh.wikisource.org/wiki/剪燈餘話。
+    anchors:
+      - 芙蓉屏记
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 82
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-绿衣人传-剪灯新话-瞿佑-明代
+    topic: 《绿衣人传》｜《剪灯新话》瞿佑·明代
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 旧宅黄昏，绿衣女子准时出现在墙头——两世人鬼恋与权相迫害。底本 https://zh.wikisource.org/wiki/剪燈新話。
+    anchors:
+      - 绿衣人传
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 27
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-太原意娘-夷坚志-洪迈-南宋
+    topic: 《太原意娘》｜《夷坚志》洪迈·南宋
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 乱军掳走后的绝笔信越看越不对——忠魂悬疑。夷坚志为辑补本，核对量大。底本 https://zh.wikisource.org/wiki/夷堅志。
+    anchors:
+      - 太原意娘
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 55
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-长须国-酉阳杂俎-段成式-唐代
+    topic: 《长须国》｜《酉阳杂俎》段成式·唐代
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 书生被请进海底王国当驸马，全国臣民人人一脸长须——结尾反转的海外奇谈。底本
+      https://zh.wikisource.org/wiki/酉陽雜俎（需核对卷次）。
+    anchors:
+      - 长须国
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 91
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-庞阿-幽明录-南朝宋
+    topic: 《庞阿》｜《幽明录》·南朝宋
+    status: idea
+    source: manual
+    created: 2026-12-16
+    note: 姑娘每次一见心上人就昏死，家人总能从床边抓到一个会消失的影子——离魂母题最早记载。辑佚本制作前核对。
+    anchors:
+      - 庞阿
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 45
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
 

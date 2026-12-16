@@ -1,10 +1,10 @@
 case: feedback-revision-addresses-web-context
 agent: draft
-prompt_hash: sha256:11c013b2213088ee52eb76233a1bb184aa9de9b36edb68090c05ac801ad8a89e
+prompt_hash: sha256:0d5590d4fe0b699a6ced3475309071f69e47db270a58bd53c0e8e9e1c4cd6839
 messages:
   - role: system
-    bytes: 31239
-    content_sha256: sha256:cadbeaad6570a89ba7ea0cb62a438149570d46045a2c3843e099464c77812cbe
+    bytes: 31704
+    content_sha256: sha256:850a73760f289825e6f27a1eb20913a69c1b78a11b60674e9b678131bc217fc7
     blocks:
       - § 1a. HUMAN VOICE (no machine prose)
       - "Endings:"
@@ -20,6 +20,7 @@ messages:
       - "CRITICAL:"
       - "Narration must:"
       - "Prefer:"
+      - "HARD REQUIREMENT:"
       - "Three craft rules:"
       - "Do NOT begin with:"
       - "What the visual MUST NOT contain:"

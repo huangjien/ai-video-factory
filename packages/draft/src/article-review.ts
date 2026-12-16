@@ -874,6 +874,11 @@ export interface ScoredAttempt {
    *  of an earlier attempt, a full regeneration with judge feedback, or
    *  the seed the loop started from. */
   mode?: "draft" | "revise" | "regenerate" | "seed";
+  /** Why the hook hard gate rejected this attempt ("missing" = no
+   *  `> **Hook** (≤20s):` line or empty text; "placeholder" = the
+   *  drafter's "待编辑" filler survived). Set ⇒ the attempt is
+   *  ineligible as final output and was never judged. */
+  hookGate?: "missing" | "placeholder";
   score: ArticleScore | null;
   /** Why there is no score (judge failed) — absent when scored. */
   scoreError?: string;
@@ -1049,6 +1054,20 @@ function feedbackBlock(prev: ScoredAttempt, minScore: number): string {
  * Never throws on quality — only `callDraft`/`callRevise` failures
  * propagate; a judge failure degrades to accepting the current draft
  * unreviewed. */
+const HOOK_LINE_RE = /^>\s*\*\*Hook\*\*[^\n]*?[:：][ \t]*(.*)$/m;
+
+export function hookGateProblem(markdown: string): "missing" | "placeholder" | null {
+  const m = markdown.match(HOOK_LINE_RE);
+  if (m === null) return "missing";
+  const text = (m[1] ?? "").trim();
+  if (text.length === 0) return "missing";
+  if (text.includes("待编辑")) return "placeholder";
+  return null;
+}
+
+const HOOK_GATE_FEEDBACK =
+  '缺少可用的 Hook 行。article 必须在正文最前输出「> **Hook** (≤20s): 一句话钩子」，且钩子必须面向观众、可独立成立（它会被原样用作视频号动态描述与 Shorts hook），遵守 §Hook 的 payoff+question 标准：留下一个正文必须回答的问题。禁止占位符（如「待编辑」）与"今天我们来聊聊"式的元描述。';
+
 export async function runScoredDraft(
   input: DraftInput,
   provider: Provider,
@@ -1212,6 +1231,29 @@ export async function runScoredDraft(
     usage.input += draft.usage.input;
     usage.output += draft.usage.output;
     providerName = draft.providerName;
+
+    // Hook hard gate (2026-12-16 user rule: 必须在生成 article 时，生成
+    // hook) — a hookless draft can never pass review, so it is rejected
+    // before the judge and regenerated with HOOK_GATE_FEEDBACK.
+    const gate = hookGateProblem(draft.markdown);
+    if (gate !== null) {
+      feedback = HOOK_GATE_FEEDBACK;
+      mode = "regenerate";
+      return {
+        attempt: n,
+        markdown: draft.markdown,
+        ...(draft.raw !== undefined ? { raw: draft.raw } : {}),
+        mode: "regenerate",
+        hookGate: gate,
+        score: null,
+        passing: false,
+        usage: draft.usage,
+        providerName: draft.providerName,
+        ...(draft.telemetry !== undefined
+          ? { telemetry: draft.telemetry }
+          : {}),
+      };
+    }
 
     const { score, scoreError } = await judgeMarkdown(draft.markdown);
 
@@ -1474,6 +1516,11 @@ export async function runScoredDraft(
 
     const roundBest = fulfilled.reduce(betterScore, fulfilled[0]!);
 
+    if (roundBest.hookGate !== undefined) {
+      if (attempts.length >= maxAttempts) break;
+      continue;
+    }
+
     // Judge broke on every candidate: no basis to iterate — accept.
     if (roundBest.score === null) break;
     if (roundBest.passing) break;
@@ -1509,8 +1556,18 @@ export async function runScoredDraft(
     opts.seed === undefined
       ? attempts
       : attempts.filter((a) => a.mode !== "seed");
-  let best: ScoredAttempt = ranked[0] ?? attempts[0]!;
-  for (const a of ranked) best = betterScore(best, a);
+  const eligible = ranked.filter((a) => a.hookGate === undefined);
+  let best: ScoredAttempt;
+  if (eligible.length > 0) {
+    best = eligible.reduce(betterScore, eligible[0]!);
+  } else {
+    const ungated = attempts.filter((a) => a.hookGate === undefined);
+    if (ungated.length === 0)
+      throw new Error(
+        `hook gate rejected every candidate (${attempts.length} attempt[s]): ${HOOK_GATE_FEEDBACK}`,
+      );
+    best = ungated.reduce(betterScore, ungated[0]!);
+  }
   // "Regenerated" means the shipped draft came from a feedback round —
   // candidates within round 1 are siblings, not regenerations.
   const regenerated =

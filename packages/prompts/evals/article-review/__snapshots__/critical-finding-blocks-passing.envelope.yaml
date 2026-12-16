@@ -1,10 +1,10 @@
 case: critical-finding-blocks-passing
 agent: article-review
-prompt_hash: sha256:60067d1c60d0116b2b62d21c65ea1c43add36685bb0b669c93aa861b857d933c
+prompt_hash: sha256:92c694228455414a563cd575aa1fe2574635a0467d4ee16fcf88e0f722f2a079
 messages:
   - role: system
-    bytes: 14244
-    content_sha256: sha256:08da4e6d3e5cf6d0f7d58a1651f60a44653dd2dfc3c974e684b794a3d24b0baf
+    bytes: 14679
+    content_sha256: sha256:edbf6219b1f4caa55eaca24b1fe235f88cd1f97f664679b2228a09a64aa22410
     blocks:
       - § A. Content Quality — weight 15
       - "Finding codes:"

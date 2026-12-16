@@ -1008,7 +1008,20 @@ describe("renderArticleReviewYaml", () => {
     const p = new FakeProvider([
       GOOD_ARTICLE,
       buildRawWithFinding("Major"),
-      GOOD_ARTICLE,
+      JSON.stringify({
+        title: "t",
+        hook: "h",
+        sections: [{ heading: "s", body: "b" }],
+        scenes: [
+          {
+            id: "scene_1",
+            duration: 8,
+            caption: "c",
+            visual: "v",
+            narration: "narration line with a concrete number",
+          },
+        ],
+      }),
       buildPassingRaw(4),
     ]);
     const r = await runScoredDraft(INPUT, p, null, { minScore: 70 });

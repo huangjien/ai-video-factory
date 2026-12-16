@@ -22,6 +22,15 @@ const DOWNLOAD_TIMEOUT_MS = 60_000;
  * returns URLs of images hosted by MiniMax, which this provider
  * downloads — callers only ever see bytes.
  */
+
+/** True when both gateway credentials are set, i.e. this provider can
+ *  actually serve. */
+export function hasCloudflareImageCredentials(): boolean {
+  return (
+    Boolean(process.env["CLOUDFLARE_ACCOUNT_ID"]) &&
+    Boolean(process.env["CLOUDFLARE_API_TOKEN"])
+  );
+}
 export class CloudflareMinimaxH3ImageProvider implements ImageProvider {
   readonly name = "cloudflare-minimax-h3";
   readonly supportsReferences = true;

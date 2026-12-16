@@ -74,6 +74,10 @@ const registrations = [
     load: () => import("./shorts-command.js").then((m) => m.registerShorts),
   },
   {
+    names: ["publish"],
+    load: () => import("./publish-command.js").then((m) => m.registerPublish),
+  },
+  {
     names: ["validate"],
     load: () => import("./validate-command.js").then((m) => m.registerValidate),
   },

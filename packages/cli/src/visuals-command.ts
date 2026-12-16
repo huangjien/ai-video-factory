@@ -17,6 +17,10 @@ import {
 import { buildContactSheet } from "@video/media-generators";
 import { parseArticleWithRecovery } from "@video/draft";
 import { resolveProjectDir } from "./project-path.js";
+import {
+  rejectedSceneNumbers,
+  reuseBaseVerticalFrames,
+} from "./l10n-vertical-reuse.js";
 
 /**
  * `video visuals` (v0.8 visual-guardrails plan, G3/G4): generate scene
@@ -78,6 +82,14 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
       `✓ scene_${opts.rejectScene} rejected (${opts.reason.trim()}) — regenerating below`,
     );
   }
+
+  const skipReuse = rejectedSceneNumbers(readVisualsCheckpoint(projectRoot));
+  if (opts.rejectScene !== undefined) skipReuse.add(opts.rejectScene);
+  const reuse = reuseBaseVerticalFrames(projectRoot, {
+    sceneCount: article.scenes.length,
+    skipScenes: skipReuse,
+  });
+  for (const line of reuse.lines) console.log(`  · ${line}`);
 
   const provider = resolveImageProvider(
     opts.fake,

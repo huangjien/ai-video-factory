@@ -59,4 +59,7 @@ export {
   type NormalizeOptions,
   type NormalizedImage,
 } from "./image-io.js";
-export { CloudflareMinimaxH3ImageProvider } from "./cloudflare-minimax-h3-image.js";
+export {
+  CloudflareMinimaxH3ImageProvider,
+  hasCloudflareImageCredentials,
+} from "./cloudflare-minimax-h3-image.js";

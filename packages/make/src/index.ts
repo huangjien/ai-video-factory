@@ -28,6 +28,7 @@ import {
 } from "@video/draft";
 import {
   cooldownRemainingMs,
+  CooldownActiveError,
   GeminiProvider,
   GLMProvider,
   chatWithFallback,
@@ -87,6 +88,7 @@ import {
 } from "@video/audio-assets";
 import {
   CloudflareMinimaxH3ImageProvider,
+  hasCloudflareImageCredentials,
   MiniMaxH3ImageProvider,
   MiniMaxImageProvider,
   MockImageProvider,
@@ -1345,8 +1347,10 @@ export function createImageChain(
       // routing.scene_image.reference_fallback).
       if (name === "minimax-h3")
         return [{ name, provider: new MiniMaxH3ImageProvider() }];
-      if (name === "cloudflare-minimax-h3")
+      if (name === "cloudflare-minimax-h3") {
+          if (!hasCloudflareImageCredentials()) return [];
         return [{ name, provider: new CloudflareMinimaxH3ImageProvider() }];
+      }
       throw new Error(`Disabled image provider: ${name}.`);
     },
   );
@@ -1380,33 +1384,34 @@ export function assertUniformImageServing(
   );
 }
 
-/**
- * The scene-image chain for one run. Locked runs get chain-of-one —
- * see imageProviderIsPinned and assertUniformImageServing.
- */
-export function sceneImageChainNames(
-  route: {
-    default: ImageProviderName;
-    fallback?:
-      | Partial<Record<ImageProviderName, ImageProviderName[]>>
-      | undefined;
-    reference_fallback?:
-      | Partial<Record<ImageProviderName, ImageProviderName[]>>
-      | undefined;
-  },
-  provider: ImageProviderName,
-  locked: boolean,
-  withReferences = false,
-): ImageProviderName[] {
-  return locked
-    ? [provider]
-    : providerChain(route, provider, withReferences);
+/** One abandoned chain entry: the provider that was tried (or skipped
+ *  while cooling) before the entry that served the scene, with the
+ *  honest log line naming it and the reason. */
+export interface ImageChainFallthrough {
+  readonly name: string;
+  readonly line: string;
+}
+
+/** True for the failures a chain may fall through on: HTTP 429/402/403
+ *  and every provider phrasing of a quota/rate-limit refusal, plus
+ *  CooldownActiveError (already cooling — do not spend a call on it).
+ *  Everything else — bad prompt, invalid auth, 4xx contract errors — is
+ *  NOT transient. */
+export function isTransientImageProviderError(err: unknown): boolean {
+  return isRateLimitError(err) || err instanceof CooldownActiveError;
 }
 
 /**
  * Try each provider in the chain in order; the first success wins.
  * Each entry gets ONE generate call (its own internal retry policy
- * still applies). Throws an aggregate error when every entry fails.
+ * still applies) and is never revisited within the call — cross-scene
+ * suppression is the cooldown registry's job. Throws an aggregate error
+ * when every entry fails.
+ *
+ * `pinned` marks the first entry as a deliberate style choice (CLI flag
+ * or article frontmatter): non-transient failures fail the scene;
+ * rate-limit/quota refusals fall through. Every fall-through is returned
+ * in the result (`fallthroughs`) so the caller can log it.
  */
 export async function generateWithChain(
   chain: { name: string; provider: ImageProvider }[],
@@ -1416,7 +1421,10 @@ export async function generateWithChain(
     height: number;
     referenceImages?: { base64: string; contentType: string }[];
   },
-): Promise<ImageResult & { servedBy: string }> {
+  opts: { pinned?: boolean } = {},
+): Promise<
+  ImageResult & { servedBy: string; fallthroughs: ImageChainFallthrough[] }
+> {
   const referenceCount = req.referenceImages?.length ?? 0;
   const wantsReferences = referenceCount > 0;
   // A provider with no reference endpoint IGNORES `referenceImages` — it
@@ -1430,7 +1438,10 @@ export async function generateWithChain(
       )
     : chain;
   const errors: string[] = [];
-  for (const { name, provider } of usable) {
+  const fallthroughs: ImageChainFallthrough[] = [];
+  for (let index = 0; index < usable.length; index += 1) {
+    const { name, provider } = usable[index]!;
+    const next = usable[index + 1]?.name ?? "(chain exhausted)";
     // Rate-limit cooldown (2026-12-13): a provider that just answered
     // 429/quota stays out of the pool for its full window instead of
     // re-absorbing a generate call (and its 20-second envelope sleeps)
@@ -1438,17 +1449,31 @@ export async function generateWithChain(
     // names each cooldown so the operator sees WHY a chain ran dry.
     const cooling = cooldownRemainingMs(name);
     if (cooling > 0) {
-      errors.push(
-        `${name}: rate-limit cooldown, ${Math.ceil(cooling / 60_000)} min left`,
-      );
+      const reason = `rate-limit cooldown, ${Math.ceil(cooling / 60_000)} min left`;
+      errors.push(`${name}: ${reason}`);
+      fallthroughs.push({
+        name,
+        line: `provider ${name} rate-limited/quota (${reason}) — falling back to ${next}`,
+      });
       continue;
     }
     try {
       const result = await provider.generate(req);
-      return { ...result, servedBy: name };
+      return { ...result, servedBy: name, fallthroughs };
     } catch (err) {
       if (isRateLimitError(err)) noteRateLimited(name, err);
-      errors.push(`${name}: ${(err as Error).message}`);
+      const reason = (err as Error).message;
+      errors.push(`${name}: ${reason}`);
+      const transient = isTransientImageProviderError(err);
+      if (opts.pinned === true && index === 0 && !transient) {
+        throw new Error(`${name}: ${reason}`);
+      }
+      fallthroughs.push({
+        name,
+        line: transient
+          ? `provider ${name} rate-limited/quota — falling back to ${next}`
+          : `provider ${name} failed (${reason}) — falling back to ${next}`,
+      });
     }
   }
   throw new Error(
@@ -1559,9 +1584,9 @@ export async function generateSceneVisuals(
   opts: {
     provider: ImageProviderName;
     /** True when the provider was deliberately chosen (CLI flag or
-     *  article frontmatter): the scene-image chain becomes chain-of-one
-     *  — no silent cross-model fallback, because two models never
-     *  render one art style the same way. */
+     *  article frontmatter): only a rate-limit/quota refusal may pass
+     *  the pin to the routing fallback; non-transient failures still
+     *  fail the scene. */
     providerLocked?: boolean;
     onEvent?: ProgressEmit | undefined;
     /** Historical-picture retrieval: "on" (default) or "off". */
@@ -1580,6 +1605,14 @@ export async function generateSceneVisuals(
   if (opts.provider === "none") {
     updateStoryboardForImages(projectRoot, []);
     return [];
+  }
+  if (
+    opts.provider === "cloudflare-minimax-h3" &&
+    !hasCloudflareImageCredentials()
+  ) {
+    throw new Error(
+      "image_provider cloudflare-minimax-h3 requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN",
+    );
   }
 
   const imageDir = path.join(projectRoot, "assets", "images");
@@ -1601,16 +1634,8 @@ export async function generateSceneVisuals(
   // `openai` is a chain-of-one: it has no entry in routing.scene_image's
   // fallback tables, so providerChain must not narrow the preference away.
   const preferred = opts.provider as typeof route.default;
-  // A pinned provider is a style commitment: chain-of-one, no silent
-  // cross-model fallback. Two image models never render one art style
-  // the same way — a mid-run fallback is how one film ends up with
-  // adjacent scenes in visibly different styles (2026-12-15 马车夫的座位).
-  const chain = createImageChain(
-    sceneImageChainNames(route, preferred, opts.providerLocked === true),
-  );
-  const referenceChain = createImageChain(
-    sceneImageChainNames(route, preferred, opts.providerLocked === true, true),
-  );
+  const chain = createImageChain(providerChain(route, preferred));
+  const referenceChain = createImageChain(providerChain(route, preferred, true));
   const reqSize = requestedImageSize(opts.provider, article.frontmatter.format);
   const reqWidth = reqSize.width;
   const reqHeight = reqSize.height;
@@ -1729,7 +1754,12 @@ export async function generateSceneVisuals(
     // get their reference image; the rest ride on the anchors in the brief.
     // Passing more than the cap let generateWithChain's filter silently
     // drop the only provider and fail the whole scene.
-    const castCap = cast === null ? 0 : attachedCastReferences(referenceChain);
+    const castCap =
+      cast === null
+        ? 0
+        : opts.providerLocked === true
+          ? attachedCastReferences(referenceChain.slice(0, 1))
+          : attachedCastReferences(referenceChain);
     const attachedCast =
       cast === null || castCap <= 0
         ? null
@@ -1971,17 +2001,24 @@ export async function generateSceneVisuals(
                 },
               ]
             : undefined));
-      const { bytes, servedBy } = await heartbeat(
+      const { bytes, servedBy, fallthroughs } = await heartbeat(
         itemLabel,
         () =>
-          generateWithChain(referenceImages?.length ? referenceChain : chain, {
-            prompt: promptForImage,
-            width: reqWidth,
-            height: reqHeight,
-            ...(referenceImages !== undefined ? { referenceImages } : {}),
-          }),
+          generateWithChain(
+            referenceImages?.length ? referenceChain : chain,
+            {
+              prompt: promptForImage,
+              width: reqWidth,
+              height: reqHeight,
+              ...(referenceImages !== undefined ? { referenceImages } : {}),
+            },
+            { pinned: opts.providerLocked === true },
+          ),
         emit,
       );
+      for (const fallthrough of fallthroughs) {
+        lines.push(`scene_${i + 1}: ${fallthrough.line}`);
+      }
       await writeFile(imagePath, bytes);
       writeImageCacheSidecar(imagePath, cacheKey, servedBy);
       servedByScene.push({ scene: i + 1, servedBy });

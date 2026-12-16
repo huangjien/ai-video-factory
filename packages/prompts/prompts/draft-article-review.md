@@ -219,7 +219,14 @@ Severity — choose by impact, not by category:
   Critical — breaks the article's core use: central claim is
              wrong, the user's explicit task is unmet, the
              argument self-contradicts, or a key fact carries
-             the whole conclusion.
+             the whole conclusion. ALSO Critical: the hook line
+             ("> **Hook** (≤20s): …") is missing, empty, still a
+             placeholder ("待编辑"), or is a generic topic
+             introduction instead of an opening that creates the
+             need to keep watching — platforms reuse that line
+             verbatim as the video description, so a first-
+             paragraph-style opening breaks the article's
+             distribution.
   Major    — substantial loss of credibility, completeness, or
              reading experience: missing central section, key
              unsupported inference, important fact without basis.

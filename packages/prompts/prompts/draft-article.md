@@ -281,7 +281,14 @@ Do not make the narration sound like a textbook.
 
 9. HOOK
 
-The hook is critical.
+The hook is critical — and MANDATORY.
+
+HARD REQUIREMENT: the `hook` field is required in every draft. Never return
+an empty or placeholder hook (nothing like "待编辑" — such an article is
+rejected before review and regenerated). The hook line is reused VERBATIM as
+the WeChat-Channels video description and the Shorts hook, so it must stand
+alone, face the viewer directly, and contain no meta language ("this video
+will talk about…" is a description OF the video, not a hook).
 
 The first few seconds must give the viewer a reason to continue watching.
 

@@ -1,10 +1,10 @@
 case: perfect-draft-grade-a
 agent: article-review
-prompt_hash: sha256:569d0c7badd780d4f432651774de8cf7433d12ba7e7610f7f0fb6a89f260b6c2
+prompt_hash: sha256:501192d6484af255d9e411ec11a6eceffdb66e0aacd5b787f694b2eebc1f95d6
 messages:
   - role: system
-    bytes: 14244
-    content_sha256: sha256:08da4e6d3e5cf6d0f7d58a1651f60a44653dd2dfc3c974e684b794a3d24b0baf
+    bytes: 14679
+    content_sha256: sha256:edbf6219b1f4caa55eaca24b1fe235f88cd1f97f664679b2228a09a64aa22410
     blocks:
       - § A. Content Quality — weight 15
       - "Finding codes:"

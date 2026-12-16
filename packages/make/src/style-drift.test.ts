@@ -2,10 +2,7 @@ import { describe, expect, it } from "vitest";
 import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import {
-  assertUniformImageServing,
-  sceneImageChainNames,
-} from "./index.js";
+import { assertUniformImageServing } from "./index.js";
 import {
   imageCacheKey,
   judgeImageSceneCache,
@@ -14,35 +11,13 @@ import {
   type ImageCacheSidecar,
 } from "./visual-cache.js";
 import { IMAGE_PROMPT_REVISION } from "@video/draft";
-import { mediaRouting } from "@video/llm";
 
 /**
- * 2026-12-15 马车夫的座位: one film's frames came back from TWO image
- * models (minimax-h3 AND cloudflare-minimax-h3 served different scenes
- * through the routing fallback) and adjacent scenes stopped looking like
- * one film. The guard has three deterministic parts: a locked run gets
- * chain-of-one, the sidecar records which model served each frame, and
- * a mixed-serving run fails with the scene table.
+ * The style-drift guard has three deterministic parts: a pinned run
+ * serves every scene with the pin (generateWithChain `pinned` — only a
+ * rate-limit/quota refusal may pass it), the sidecar records which model
+ * served each frame, and a mixed-serving run fails with the scene table.
  */
-
-describe("sceneImageChainNames — the lock makes the chain chain-of-one", () => {
-  const route = mediaRouting("scene_image");
-
-  it("locked: only the chosen provider, no cross-model fallback", () => {
-    expect(sceneImageChainNames(route, "cloudflare-minimax-h3", true)).toEqual([
-      "cloudflare-minimax-h3",
-    ]);
-    expect(sceneImageChainNames(route, "minimax-h3", true, true)).toEqual([
-      "minimax-h3",
-    ]);
-  });
-
-  it("unlocked: the routing fallback chain survives (availability mode)", () => {
-    const names = sceneImageChainNames(route, "minimax-h3", false);
-    expect(names[0]).toBe("minimax-h3");
-    expect(names.length).toBeGreaterThan(1);
-  });
-});
 
 describe("assertUniformImageServing — the style-drift gate", () => {
   it("one model across scenes passes", () => {

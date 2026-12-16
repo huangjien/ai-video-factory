@@ -63,7 +63,7 @@ if (!response.ok) {
   console.error(`ai/run HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`);
   process.exit(1);
 }
-// Workers AI nests the output: { result: { state, result: { audio } } }.
+// REVIEW — claims about Cloudflare Workers AI's response shape, unverified today: "Workers AI nests the output: { result: { state, result: { audio } } }" (payload read as .result.result.audio with a .result.audio fallback).
 const payload = (await response.json())?.result;
 const body = payload?.result?.audio ?? payload?.audio;
 if (!body || !body.startsWith("https://")) {

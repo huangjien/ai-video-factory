@@ -34,10 +34,17 @@ import { recordProgress } from "./backlog-store.js";
 import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { providerInstance } from "./draft-command.js";
 import { loadProviderConfig } from "@video/llm";
-import { parseImageSourcesMode } from "@video/make";
+import {
+  parseImageSourcesMode,
+  readVisualsCheckpoint,
+} from "@video/make";
 import { probeDurationSec, selectShortsWindow } from "./shorts-command.js";
 import { readSceneTimings } from "@video/media";
 import { runMakeCli } from "./make-command.js";
+import {
+  rejectedSceneNumbers,
+  reuseBaseVerticalFrames,
+} from "./l10n-vertical-reuse.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -339,6 +346,12 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
     opts.imageSources === undefined
       ? undefined
       : parseImageSourcesMode(opts.imageSources);
+  const reuse = reuseBaseVerticalFrames(verticalRoot, {
+    sceneCount: vertical.scenes.length,
+    skipScenes: rejectedSceneNumbers(readVisualsCheckpoint(verticalRoot)),
+  });
+  for (const line of reuse.lines) console.log(`  · ${line}`);
+
   const code = await runMakeCli({
     project: verticalRoot,
     cwd: repoRoot,

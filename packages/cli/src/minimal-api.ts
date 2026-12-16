@@ -49,6 +49,7 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
  *  the banner's "Advanced verbs" line and the README back-compat paragraph. */
 export const ADVANCED_VERBS: readonly string[] = [
   // Everything wired in the CLI that the four-command path doesn't cover.
+  "publish",
   "thumbnail",
   "shorts",
   "youtube",

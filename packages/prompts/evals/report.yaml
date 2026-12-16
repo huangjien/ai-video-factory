@@ -2,32 +2,32 @@ schema: prompt-evals-report/1
 cases:
   - case: critical-finding-blocks-passing
     agent: article-review
-    prompt_hash: sha256:60067d1c60d0116b2b62d21c65ea1c43add36685bb0b669c93aa861b857d933c
+    prompt_hash: sha256:92c694228455414a563cd575aa1fe2574635a0467d4ee16fcf88e0f722f2a079
     structural: pass
     judged: skipped
   - case: missing-h-flagged
     agent: article-review
-    prompt_hash: sha256:26e13880dca6ca15b0da9777a529fecd711f76f8c133b69b42c612da2456ee35
+    prompt_hash: sha256:59975cab890c7d5aa3b414ba73c0840152840756f417d4f349fd9346aa2f280e
     structural: pass
     judged: skipped
   - case: perfect-draft-grade-a
     agent: article-review
-    prompt_hash: sha256:569d0c7badd780d4f432651774de8cf7433d12ba7e7610f7f0fb6a89f260b6c2
+    prompt_hash: sha256:501192d6484af255d9e411ec11a6eceffdb66e0aacd5b787f694b2eebc1f95d6
     structural: pass
     judged: skipped
   - case: feedback-revision-addresses-web-context
     agent: draft
-    prompt_hash: sha256:11c013b2213088ee52eb76233a1bb184aa9de9b36edb68090c05ac801ad8a89e
+    prompt_hash: sha256:0d5590d4fe0b699a6ced3475309071f69e47db270a58bd53c0e8e9e1c4cd6839
     structural: pass
     judged: skipped
   - case: history-topic-opens-with-tension
     agent: draft
-    prompt_hash: sha256:4c2982bb6d9036a89814893e94f91b1db9399e012533109bee0f24719fceba81
+    prompt_hash: sha256:683705b03f822315d668e88c0d9de0d82dd96a5b211411be8e635ee779b32f8e
     structural: pass
     judged: skipped
   - case: user-idea-seed-preserved
     agent: draft
-    prompt_hash: sha256:1443fb05e0d7132f753f11667f7d43981c7a4f870fd7a6c8fe32178c7ab27e5c
+    prompt_hash: sha256:436ef7326c9ba6defc423ea21a2f78c66bbcdcfe2591d1f70620fcf25ea5d380
     structural: pass
     judged: skipped
   - case: era-poor-scene-stays-in-tang

@@ -43,12 +43,6 @@ export interface MiniMaxH3ImageProviderOptions {
   rateLimitSleeps?: number[] | undefined;
 }
 
-/** H3 Image models. Both take identical parameters. */
-export const MINIMAX_H3_MODELS = [
-  "MiniMax-H3-Image",
-  "MiniMax-H3-Image-Highspeed",
-] as const;
-
 const DEFAULT_REQUEST_TIMEOUT_MS = 180_000;
 
 /** Output pixel area bounds the API enforces on `size` (platform.minimax.io

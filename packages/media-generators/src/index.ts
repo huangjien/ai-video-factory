@@ -11,7 +11,6 @@ export {
 } from "./minimax-image.js";
 export {
   MiniMaxH3ImageProvider,
-  MINIMAX_H3_MODELS,
   type H3ReferenceImage,
   type MiniMaxH3ImageProviderOptions,
 } from "./minimax-h3-image.js";

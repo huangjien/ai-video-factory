@@ -125,21 +125,3 @@ export const Character: FC<CharacterProps> = ({
   );
 };
 
-/**
- * Returns a `mouthOpen` 0..1 value suitable for `Character.mouthOpen`.
- * Rough speech-like envelope: high when `frame` is within the
- * scene's narration range, low otherwise. Use a sawtooth or sine
- * burst so the mouth isn't static.
- */
-export function speechEnvelope(
-  frame: number,
-  startFrame: number,
-  endFrame: number,
-  hz: number = 12,
-): number {
-  const localFrame = frame - startFrame;
-  if (localFrame < 0 || localFrame > endFrame - startFrame) return 0;
-  const phase = (localFrame * hz) / 30;
-  const wave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
-  return wave;
-}

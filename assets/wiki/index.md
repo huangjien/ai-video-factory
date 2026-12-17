@@ -125,8 +125,18 @@
 | [characters/dress_parade_sister/refs/editorial/v4.jpg](../characters/dress_parade_sister/refs/editorial/v4.jpg) | `2e3e1c4c90fdcc0b20dc7dea680125ad8912659dea7a366367cb767ed2329264` |
 | [characters/dress_parade_sister/refs/editorial/v5.jpg](../characters/dress_parade_sister/refs/editorial/v5.jpg) | `cc6ccb0076027b822fd231361e46e77af377a827d0e75c691ce51ce68a83a7f6` |
 | [characters/dress_parade_sister/refs/editorial/v6.jpg](../characters/dress_parade_sister/refs/editorial/v6.jpg) | `6b4f38af269bd992907c9815f82928ab4efb9e803672eab390bf774bb4cf70eb` |
+| [characters/ertong_totao/character.yaml](../characters/ertong_totao/character.yaml) | `2634c2edf7f363606e18d70499ec2e459ee4a2ca6ea8bb00111163590c073bd8` |
+| [characters/ertong_totao/refs/gongbi/v1.jpg](../characters/ertong_totao/refs/gongbi/v1.jpg) | `36bdf0316364b4bba3d928beb32428f0d11429f4b024e8e6d67817f7eb540288` |
 | [characters/gentleman_01/character.yaml](../characters/gentleman_01/character.yaml) | `6ca3ee67cfd6b5e3e9294e9e80f53b65f69c70af153b42deb6f38c2ca1535c96` |
 | [characters/gentleman_01/refs/manga/v1.jpg](../characters/gentleman_01/refs/manga/v1.jpg) | `ce03298e0a712d66bdb7dae015b2cd86b04da74bbbf604d15943ca90bf7b7433` |
+| [characters/green_door_dispenser/character.yaml](../characters/green_door_dispenser/character.yaml) | `e99309f5b8c62707e95285b742693856ab71b7bee61eefe3dafacdc23af8902b` |
+| [characters/green_door_dispenser/refs/ghibli/v1.jpg](../characters/green_door_dispenser/refs/ghibli/v1.jpg) | `35b989da6165c9d630241386ece6cde79c07bb828ce47c97e99dbf360ae1902f` |
+| [characters/green_door_girl/character.yaml](../characters/green_door_girl/character.yaml) | `b6adb0d06912cce7a18a8a32ca50908e4eb36232b49e622d03731d9ec1b7a844` |
+| [characters/green_door_girl/refs/ghibli/v1.jpg](../characters/green_door_girl/refs/ghibli/v1.jpg) | `dda74b5926786a9ab8cdc2d5e2b9de8011631680986bf0e9ffabee7759df1edd` |
+| [characters/green_door_rudolf/character.yaml](../characters/green_door_rudolf/character.yaml) | `891e1a82c6e67e4475790f60c34a686f4771df6c12e6e143727e3af025c8fb28` |
+| [characters/green_door_rudolf/refs/ghibli/v1.jpg](../characters/green_door_rudolf/refs/ghibli/v1.jpg) | `c9a28286331950f256aa98e0f45857a0cc9d387be958fdd509907943c1c4f624` |
+| [characters/hongyi_guan_totao/character.yaml](../characters/hongyi_guan_totao/character.yaml) | `12cce75fd18b9edf4d5241a4a0c56fc424d9248fd21a527ad696c4fcf963c78b` |
+| [characters/hongyi_guan_totao/refs/gongbi/v1.jpg](../characters/hongyi_guan_totao/refs/gongbi/v1.jpg) | `3ad80bbe5edf4b0d84c1fc2a5dd2a0671d800a87b1d80fb2e6c911d989c6b5e5` |
 | [characters/li_shimin/character.yaml](../characters/li_shimin/character.yaml) | `4695396c4a3226a59a31beec329c2a0b31a0289ccdd183ea0ceb7917a4c01453` |
 | [characters/li_shimin/refs/gongbi/v2.jpg](../characters/li_shimin/refs/gongbi/v2.jpg) | `89c0f633c0522e4fbbb46cefc4a49ff7ee46a35f0ce63476cb3cfbdd7389b213` |
 | [characters/li_shimin/refs/gongbi/v3.jpg](../characters/li_shimin/refs/gongbi/v3.jpg) | `46f1ef3b2b19158ce616d1872db219ad652b61f17ae4330ff61eae554917b86f` |
@@ -194,6 +204,8 @@
 | [characters/roads_peabody/refs/flat-vector/v2.png](../characters/roads_peabody/refs/flat-vector/v2.png) | `1afc423eeedc3fd644a4948f307b6ce82e3f93b0e7a144b73a705e70cbd1a998` |
 | [characters/roads_tidball/character.yaml](../characters/roads_tidball/character.yaml) | `c32890e31224398a70e90407de196762c4066ae7dd57ab5c9d244c8c729b6bf9` |
 | [characters/roads_tidball/refs/flat-vector/v1.jpg](../characters/roads_tidball/refs/flat-vector/v1.jpg) | `47563108ae4f44cd8266b938d44b8365910c4a260a0243f5a8c7e022eb576baf` |
+| [characters/shuren_totao/character.yaml](../characters/shuren_totao/character.yaml) | `5b86c33e6bfbd9ce022d3273b5249aa0480adc2cb662317050f12ac38c0994c6` |
+| [characters/shuren_totao/refs/gongbi/v1.jpg](../characters/shuren_totao/refs/gongbi/v1.jpg) | `ac9891b605fc240b0f457edc849df519f0f4ca27f4c7e583c3397f932ff4ef04` |
 | [characters/stagehand_01/character.yaml](../characters/stagehand_01/character.yaml) | `791f4081463e68edb2f1589a33bfd8f830044b931b2cc844296ef4ba235949e1` |
 | [characters/stagehand_01/refs/manga/v1.jpg](../characters/stagehand_01/refs/manga/v1.jpg) | `a23708c12a4c54911ca50ae4d4dc0b27ac3b7a5b33304634cab028ddc68dbf51` |
 | [characters/the_brother/character.yaml](../characters/the_brother/character.yaml) | `a7eac7e007974e51ffb53a6805c56ae56b70d633700f2bc86ceed5c9dfb734a8` |
@@ -237,5 +249,7 @@
 | [fonts/LXGWWenKai.OFL.txt](../fonts/LXGWWenKai.OFL.txt) | `c7baa4a26b1723314991e3ff7925dccbaa62a49da13aec4785ef73089301b218` |
 | [fonts/MaShanZheng-Regular.ttf](../fonts/MaShanZheng-Regular.ttf) | `6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb` |
 | [fonts/MaShanZheng.OFL.txt](../fonts/MaShanZheng.OFL.txt) | `d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08` |
+| [sfx/totao/ding.wav](../sfx/totao/ding.wav) | `b8edbfe5f239cb90494a7ba2a3fd23920f0dbbac8a34c32d7c7789b96587a779` |
+| [sfx/totao/whoosh.wav](../sfx/totao/whoosh.wav) | `2172600c9ce5ca2e3307ec084aad96bb7f1cf473ac891f61e530a83fda5a8af3` |
 | [voices/README.md](../voices/README.md) | `87023a60b2dc24501009c514522d26fe7f9b29c8cbeba1c3e9686dffe9b16f4c` |
 | [voices/minimax-system-voices.json](../voices/minimax-system-voices.json) | `f8255a6908cd82fca929e69c95775cd841549f12e366a4d9cd07b8ddda9e18c8` |

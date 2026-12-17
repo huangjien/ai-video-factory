@@ -9,12 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import {
-  listAvailableBgms,
-  mixProject,
-  pickNarrations,
-  resolveBgmByTag,
-} from "./mix.js";
+import { mixProject, pickNarrations } from "./mix.js";
 
 /** A real audio tone — the mixer hands these to ffmpeg. */
 function tone(file: string, seconds: number, freq: number): void {
@@ -109,51 +104,6 @@ describe("make/mix — narration selection", () => {
     expect(pickNarrations(root).map((p) => path.basename(p))).toEqual([
       "scene_1.wav",
     ]);
-  });
-});
-
-describe("make/mix — BGM libraries", () => {
-  let root: string;
-
-  beforeEach(() => {
-    root = mkdtempSync(path.join(tmpdir(), "vf-make-bgms-"));
-    // The repo marker: the BGM lookup walks up to the directory that
-    // owns package.json — that is where the curated library lives.
-    writeFileSync(path.join(root, "package.json"), '{"name":"fixture"}');
-  });
-
-  afterEach(() => {
-    rmSync(root, { recursive: true, force: true });
-  });
-
-  it("lists the project library before the curated one and dedupes by tag", () => {
-    const project = path.join(root, "projects", "demo");
-    const local = path.join(project, "assets", "audio-assets", "bgm");
-    const curated = path.join(root, "assets", "bgm");
-    mkdirSync(local, { recursive: true });
-    mkdirSync(curated, { recursive: true });
-    writeFileSync(path.join(local, "calm.mp3"), "");
-    writeFileSync(path.join(curated, "calm.mp3"), "");
-    writeFileSync(path.join(curated, "rock.mp3"), "");
-    writeFileSync(path.join(curated, "notes.txt"), "");
-    const tags = listAvailableBgms(project).map((e) => e.tag);
-    expect(tags).toEqual(["calm", "rock"]);
-  });
-
-  it("returns an empty list when neither library exists", () => {
-    expect(listAvailableBgms(path.join(root, "projects", "nothing"))).toEqual(
-      [],
-    );
-  });
-
-  it("resolves a BGM tag against the project library first", () => {
-    const project = path.join(root, "projects", "demo");
-    const local = path.join(project, "assets", "audio-assets", "bgm");
-    mkdirSync(local, { recursive: true });
-    writeFileSync(path.join(local, "calm.mp3"), "");
-    const resolved = resolveBgmByTag(project, "calm");
-    expect(resolved.source).toBe("project");
-    expect(resolved.path).toContain(local);
   });
 });
 

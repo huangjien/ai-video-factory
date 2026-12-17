@@ -5627,6 +5627,18 @@ ideas:
     progress:
       script-review: 2026-12-16T13:18:32.959Z
       characters: 2026-12-16T15:41:20.109Z
+      storyboard-frames: 2026-12-17T06:43:09.822Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T06:43:11.625Z"}'
+      make-zh: 2026-12-17T06:48:08.843Z
+      translate-en: 2026-12-17T06:51:12.250Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T06:51:24.329Z"}'
+      make-en: 2026-12-17T06:57:11.684Z
+      publish-yt-zh: 2026-12-17T06:59:42.817Z
+      publish-yt-en: 2026-12-17T07:01:20.591Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-17T06:57:11.711Z
   - id: 2026-12-16-欧-亨利-黄狗回忆录-memoirs-of-a-yellow-dog
     topic: 欧·亨利《黄狗回忆录》Memoirs of a Yellow Dog
     status: idea

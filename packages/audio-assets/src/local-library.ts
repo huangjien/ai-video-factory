@@ -1,6 +1,5 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { probeAudioDurationOrNull } from "@video/media";
 import { AudioAssetError } from "./schemas.js";
 
 /** A single entry in the curated local BGM library. */
@@ -54,23 +53,6 @@ export function loadLocalBgmLibrary(directory: string): LocalBgmEntry[] {
     });
   }
   return out;
-}
-
-/** Probe a list of files in parallel. Failures (ffprobe missing, bad
- *  file) yield `null` — the entry's existing `durationSec` stays
- *  unchanged on a partial failure. */
-export async function probeLibrary(
-  entries: LocalBgmEntry[],
-): Promise<LocalBgmEntry[]> {
-  const results = await Promise.all(
-    entries.map((e) =>
-      probeAudioDurationOrNull(e.path).then(
-        (d) => ({ e, d }),
-        () => ({ e, d: null }),
-      ),
-    ),
-  );
-  return results.map(({ e, d }) => ({ ...e, durationSec: d }));
 }
 
 /** Locator attempts, in priority order, when resolving a tag to a real
@@ -172,29 +154,6 @@ function pickFuzzy(dir: string, tag: string): string | null {
     .sort();
   if (entries.length === 0) return null;
   return path.join(dir, entries[0] ?? "");
-}
-
-/** Best match by mood label (e.g. "ambient", "rock", "cheerful"). When
- *  the mood maps to multiple tags, returns the first alphabetically —
- *  curated choices stay stable across runs. Throws when the curated
- *  library has no tag with that mood. */
-export function pickByMood(
-  library: LocalBgmEntry[],
-  mood: string,
-): LocalBgmEntry {
-  const matches = library.filter(
-    (e) => e.mood.toLowerCase() === mood.toLowerCase(),
-  );
-  if (matches.length === 0) {
-    throw new AudioAssetError(
-      `no local BGM tag matches mood "${mood}" (have: ${library
-        .map((e) => e.mood)
-        .filter((value, i, arr) => arr.indexOf(value) === i)
-        .join(", ")})`,
-      "library",
-    );
-  }
-  return matches[0]!;
 }
 
 /** Distinct mood labels in the library, in alphabetical order. Useful for

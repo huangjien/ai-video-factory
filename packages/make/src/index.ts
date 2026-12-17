@@ -201,11 +201,8 @@ export {
   type MakeProgress,
 } from "./make-journal.js";
 export {
-  listAvailableBgms,
   mixProject,
-  parseSfxFlags,
   pickNarrations,
-  resolveBgmByTag,
   type MixOutcome,
   type MixProjectOptions,
 } from "./mix.js";
@@ -1365,14 +1362,20 @@ export function createImageChain(
 export function assertUniformImageServing(
   servedByScene: readonly { scene: number; servedBy: string }[],
 ): void {
-  const known = servedByScene.filter((r) => r.servedBy !== "");
-  const models = [...new Set(known.map((r) => r.servedBy))];
+  // cloudflare-minimax-h3 IS minimax-h3 behind a gateway — same model, no
+  // style consequence. Only a different MODEL FAMILY counts as drift.
+  const familyOf = (servedBy: string): string =>
+    servedBy.replace(/^cloudflare-/, "");
+  const known = servedByScene
+    .filter((r) => r.servedBy !== "")
+    .map((r) => ({ ...r, family: familyOf(r.servedBy) }));
+  const models = [...new Set(known.map((r) => r.family))];
   if (models.length <= 1) return;
   const table = models
     .map(
       (m) =>
         `  ${m}: scene(s) ${known
-          .filter((r) => r.servedBy === m)
+          .filter((r) => r.family === m)
           .map((r) => r.scene)
           .join(", ")}`,
     )

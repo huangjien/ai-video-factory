@@ -45,11 +45,7 @@ export {
   SceneBackground,
   type SceneBackgroundProps,
 } from "./components/SceneBackground.js";
-export {
-  Character,
-  type CharacterProps,
-  speechEnvelope,
-} from "./components/Character.js";
+export { Character, type CharacterProps } from "./components/Character.js";
 export { CodeBlock, type CodeBlockProps } from "./components/CodeBlock.js";
 export { Image, type ImageProps } from "./components/Image.js";
 export { EndCard, type EndCardProps } from "./components/EndCard.js";

@@ -15,10 +15,7 @@ import {
 } from "@video/audio-mix";
 import {
   curatedBgmDirectory,
-  resolveBgmTag,
   SUPPORTED_AUDIO_EXTENSIONS,
-  type LocalBgmEntry,
-  type ResolvedBgm,
 } from "@video/audio-assets";
 
 const execFileAsync = promisify(execFile);
@@ -120,74 +117,6 @@ function pickBgm(projectRoot: string, explicit?: string): string {
   );
 }
 
-/** Resolve a BGM *tag* (e.g. "calm", "ambient-take-your-pick") to a real
- * file path. Used by the BGM-by-tag resolution path: `audio-config.yaml`
- * `bgm:` and the first entry of `bgm_tracks[*].track` may carry either a
- * bare tag or a path; this helper handles the tag case. */
-export function resolveBgmByTag(projectRoot: string, tag: string): ResolvedBgm {
-  const repoRoot = repoRootOf(projectRoot);
-  return resolveBgmTag({
-    tag,
-    projectDir: path.join(projectRoot, "assets", "audio-assets", "bgm"),
-    curatedDir: curatedBgmDirectory(repoRoot),
-  });
-}
-
-/** List the curated library and project-local library, deduplicating by
- *  tag with project-local first. Tests + future `video audio list-bgms`
- *  commands pull this. */
-export function listAvailableBgms(projectRoot: string): LocalBgmEntry[] {
-  const repoRoot = repoRootOf(projectRoot);
-  const projectLibrary = loadLibraryAllowingMissing(
-    path.join(projectRoot, "assets", "audio-assets", "bgm"),
-  );
-  const curatedLibrary = loadLibraryAllowingMissing(
-    curatedBgmDirectory(repoRoot),
-  );
-  const seen = new Set<string>();
-  const out: LocalBgmEntry[] = [];
-  for (const e of projectLibrary) {
-    if (!seen.has(e.tag)) {
-      seen.add(e.tag);
-      out.push(e);
-    }
-  }
-  for (const e of curatedLibrary) {
-    if (!seen.has(e.tag)) {
-      seen.add(e.tag);
-      out.push(e);
-    }
-  }
-  return out;
-}
-
-function loadLibraryAllowingMissing(directory: string): LocalBgmEntry[] {
-  if (!existsSync(directory)) return [];
-  // Lightweight reimplementation that does NOT depend on the
-  // audio-assets package internals to avoid a circular import boundary
-  // (the CLI is the integrator; the package owns the parser). Keeps the
-  // shape identical to `loadLocalBgmLibrary` in local-library.ts.
-  const seen = new Set<string>();
-  const out: LocalBgmEntry[] = [];
-  for (const file of readdirSync(directory).sort()) {
-    const ext = file.slice(file.lastIndexOf(".")).toLowerCase();
-    if (ext !== ".wav" && ext !== ".mp3" && ext !== ".m4a") {
-      continue;
-    }
-    const tag = file.slice(0, -ext.length);
-    if (seen.has(tag)) continue;
-    seen.add(tag);
-    const dashIdx = tag.indexOf("-");
-    out.push({
-      tag,
-      mood: dashIdx > 0 ? tag.slice(0, dashIdx) : "uncategorized",
-      path: path.join(directory, file),
-      durationSec: null,
-    });
-  }
-  return out;
-}
-
 /** Scene number from a narration wav name — the numeric sort key.
  * "scene_2.wav" → 2, "scene-10.wav" → 10 (separator/padding agnostic). */
 function sceneWavNumber(f: string): number {
@@ -281,36 +210,6 @@ function readStoryboardSceneNumbers(projectRoot: string): number[] | null {
   } catch {
     return null;
   }
-}
-
-/** Parse `--sfx scene_2=whoosh` flags into a cue map.
- *
- * The scene key goes through the SAME schema mix.yaml uses, so a
- * mis-keyed cue fails loudly here instead of being dropped in silence —
- * `scene-02` (hyphen) is the easy mistake, and it used to cost every
- * cue in the file. */
-export function parseSfxFlags(
-  flags: string[] | undefined,
-): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const flag of flags ?? []) {
-    const eq = flag.indexOf("=");
-    if (eq <= 0 || eq === flag.length - 1) {
-      throw new Error(
-        `--sfx must be scene_N=tag (e.g. scene_2=whoosh), got "${flag}"`,
-      );
-    }
-    const key = flag.slice(0, eq).trim();
-    const tag = flag.slice(eq + 1).trim();
-    const parsedKey = SfxCueKeySchema.safeParse(key);
-    if (!parsedKey.success) {
-      throw new Error(
-        `--sfx "${flag}": ${parsedKey.error.issues[0]?.message ?? "invalid scene key"}`,
-      );
-    }
-    out[parsedKey.data] = tag;
-  }
-  return out;
 }
 
 /** Validate a cue MAP (already parsed from flags or audio-config.yaml)

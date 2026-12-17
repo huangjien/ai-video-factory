@@ -39,14 +39,23 @@ describe("assertUniformImageServing — the style-drift gate", () => {
     ).toBeUndefined();
   });
 
-  it("mixed models fail with the scene table", () => {
+  it("mixed gateways of the same model family pass (h3 direct + CF gateway)", () => {
+    expect(
+      assertUniformImageServing([
+        { scene: 16, servedBy: "minimax-h3" },
+        { scene: 27, servedBy: "cloudflare-minimax-h3" },
+      ]),
+    ).toBeUndefined();
+  });
+
+  it("mixed model families still fail with the scene table", () => {
     expect(() =>
       assertUniformImageServing([
         { scene: 16, servedBy: "minimax-h3" },
-        { scene: 18, servedBy: "cloudflare-minimax-h3" },
-        { scene: 19, servedBy: "cloudflare-minimax-h3" },
+        { scene: 18, servedBy: "minimax" },
+        { scene: 19, servedBy: "minimax" },
       ]),
-    ).toThrow(/image style drift[\s\S]*scene\(s\) 16[\s\S]*cloudflare-minimax-h3/);
+    ).toThrow(/image style drift[\s\S]*scene\(s\) 16[\s\S]*minimax:|image style drift[\s\S]*minimax-h3/);
   });
 });
 

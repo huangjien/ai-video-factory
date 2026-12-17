@@ -9,12 +9,6 @@
  * Today only `DoodleScene` reads these, but the schema is component-agnostic,
  * so the same emitted list is the contract the renderers honour.
  *
- * Strategy
- *   - **Stagger** elements across the scene's duration with a small gap.
-
- *   - **Highlight** for emphasis rows and milestone events.
-
- *
  * Deterministic (no LLM), idempotent, free. Runs at YAML-build time.
  */
 
@@ -65,53 +59,7 @@ function emitTitleAnimations(
   ];
 }
 
-// ---------------------------------------------------------------------------
-// QuoteBlock — card highlight, then the attribution fades in.
-// ---------------------------------------------------------------------------
-
-function budget(
-  sceneDurationSec: number,
-  elementCount: number,
-): {
-  perElementSec: number;
-  totalBudget: number;
-} {
-  const totalBudget = Math.max(1.5, sceneDurationSec * 0.85);
-  const perElementSec = Math.max(
-    0.18,
-    Math.min(1.0, totalBudget / Math.max(1, elementCount)),
-  );
-  return { perElementSec, totalBudget };
-}
-
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
-/** Cap an animation so start + duration never exceeds the scene —
- * stagger multipliers (per × 1.2) otherwise overshoot short scenes and
- * validation hard-fails the draft. */
-function fitWithin(
-  durationSec: number,
-  startSec: number,
-  sceneDurationSec: number,
-): number {
-  return round2(
-    Math.max(0.05, Math.min(durationSec, sceneDurationSec - startSec)),
-  );
-}
-
-/** Narrow `value` to a record that has `prop` as a string. The return
- *  type carries the property name through, so callers get full type
- *  safety on subsequent access. */
-function isObjectWithStringProp<K extends string>(
-  value: unknown,
-  prop: K,
-): value is Record<K, string> {
-  return (
-    value !== null &&
-    typeof value === "object" &&
-    prop in value &&
-    typeof (value as Record<string, unknown>)[prop] === "string"
-  );
-}

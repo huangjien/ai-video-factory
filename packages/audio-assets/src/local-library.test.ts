@@ -6,8 +6,6 @@ import {
   curatedBgmDirectory,
   listMoods,
   loadLocalBgmLibrary,
-  pickByMood,
-  probeLibrary,
   resolveBgmTag,
 } from "./index.js";
 
@@ -85,15 +83,6 @@ describe("local-library", () => {
     expect(loadLocalBgmLibrary(path.join(dir, "nope"))).toEqual([]);
   });
 
-  it("probeLibrary keeps a null duration when ffprobe cannot read a file", async () => {
-    const entries = loadLocalBgmLibrary(dir);
-    const probed = await probeLibrary(entries);
-    expect(probed).toHaveLength(entries.length);
-    // The fixtures are 1-2 byte stubs, not real audio — the probe fails
-    // and every entry keeps durationSec: null instead of a wrong number.
-    expect(probed.every((e) => e.durationSec === null)).toBe(true);
-  });
-
   it("listMoods deduplicates and sorts the mood labels", () => {
     const entries = loadLocalBgmLibrary(dir);
     expect(listMoods(entries)).toEqual([
@@ -102,20 +91,6 @@ describe("local-library", () => {
       "rock",
       "uncategorized",
     ]);
-  });
-
-  it("pickByMood returns the first tag for the mood (stable order)", () => {
-    const entries = loadLocalBgmLibrary(dir);
-    const ambient = entries.find((e) => e.mood === "ambient")!;
-    expect(pickByMood(entries, "ambient")).toEqual(ambient);
-    expect(pickByMood(entries, "AMBIENT").mood).toBe("ambient");
-  });
-
-  it("pickByMood throws when the mood has no matches", () => {
-    const entries = loadLocalBgmLibrary(dir);
-    expect(() => pickByMood(entries, "saxophone")).toThrow(
-      /no local BGM tag matches mood "saxophone"/,
-    );
   });
 
   describe("resolveBgmTag", () => {

@@ -21,8 +21,6 @@ export {
   curatedBgmDirectory,
   listMoods,
   loadLocalBgmLibrary,
-  pickByMood,
-  probeLibrary,
   resolveBgmTag,
   type BgmResolution,
   type LocalBgmEntry,

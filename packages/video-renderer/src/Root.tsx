@@ -176,20 +176,45 @@ export const Root = ({ renderPlan }: RootProps) => {
   // The storyboard's style.theme picks the palette (plan §25/v0.2 themes);
   // unknown names fall back to dark-tech so a typo never crashes a render.
   const theme = resolveTheme(renderPlan.style.theme);
+  // The film tail (compile appends FILM_END_HOLD_SEC + the fade length
+  // after the last scene): the closing frame FREEZES there, then the
+  // edge fade takes it to black. Frames in that window draw the last
+  // scene at its final local frame.
+  const filmTotalFrames =
+    renderPlan.filmTotalFrames ?? renderPlan.totalFrames;
+  const tailFrames = renderPlan.filmTailFrames ?? 0;
+  const closer =
+    renderPlan.scenes[renderPlan.scenes.length - 1] ?? null;
+  if (!closer) return null;
+  const lastEnd = closer.startFrame + closer.durationInFrames;
   const sceneIdx = renderPlan.scenes.findIndex(
     (s) => frame >= s.startFrame && frame < s.startFrame + s.durationInFrames,
   );
-  if (sceneIdx === -1) return null;
-  const scene = renderPlan.scenes[sceneIdx];
+  const inTail =
+    sceneIdx === -1 &&
+    tailFrames > 0 &&
+    frame >= lastEnd &&
+    frame < filmTotalFrames;
+  if (sceneIdx === -1 && !inTail) return null;
+  const scene =
+    renderPlan.scenes[inTail ? renderPlan.scenes.length - 1 : sceneIdx];
   if (!scene) return null;
 
   const entry = REGISTRY[scene.component];
   if (!entry) return null;
   const SceneComponent = entry.component;
-  const localFrame = frame - scene.startFrame;
+  // `tailOfScene` > 0 only on the closing scene: the compile-appended
+  // hold+fade frames that live after the scene's own narration length.
+  // Drawing clamps to the scene's last real frame (the frozen ending);
+  // the fade runs over the FULL window so it darkens only inside the
+  // appended tail, never while the scene is still playing.
+  const tailOfScene = Math.max(0, filmTotalFrames - lastEnd);
+  const drawEnd = inTail ? scene.durationInFrames : scene.durationInFrames - tailOfScene;
+  const localFrame = Math.min(frame - scene.startFrame, drawEnd - 1);
+  const drawScene = { ...scene, durationInFrames: drawEnd };
 
   const opacity = sceneOpacityAtFrame(
-    scene,
+    drawScene,
     localFrame,
     renderPlan.project.fps,
   );
@@ -201,10 +226,10 @@ export const Root = ({ renderPlan }: RootProps) => {
   const absoluteStartFrame = renderPlan.frameOffsetFrames ?? scene.startFrame;
   const edgeFade = edgeFadeOpacity(
     absoluteStartFrame,
-    absoluteStartFrame + scene.durationInFrames,
-    localFrame,
-    scene.durationInFrames,
-    renderPlan.filmTotalFrames ?? renderPlan.totalFrames,
+    absoluteStartFrame + drawEnd + tailOfScene,
+    frame - scene.startFrame,
+    drawEnd + tailOfScene,
+    filmTotalFrames,
     Math.round(EDGE_FADE_SEC * renderPlan.project.fps),
   );
 
@@ -228,13 +253,13 @@ export const Root = ({ renderPlan }: RootProps) => {
   };
 
   const baseProps = {
-    ...scene.props,
-    startFrame: scene.startFrame,
-    durationInFrames: scene.durationInFrames,
+    ...drawScene.props,
+    startFrame: drawScene.startFrame,
+    durationInFrames: drawScene.durationInFrames,
     frame: localFrame,
     // T4.3: timeline animations + fps for renderer-aware components
     // (DoodleScene consumes both; passthrough props ignore them).
-    animations: scene.animations,
+    animations: drawScene.animations,
     fps: renderPlan.project.fps,
     theme: sceneTheme,
     // Frame height so components that draw their own text can scale it
@@ -247,11 +272,11 @@ export const Root = ({ renderPlan }: RootProps) => {
     <div style={wrapStyle}>
       {hasBackground ? (
         <SceneBackground
-          src={scene.backgroundSrc as string}
-          scrim={scene.backgroundScrim !== false}
+          src={drawScene.backgroundSrc as string}
+          scrim={drawScene.backgroundScrim !== false}
           theme={theme}
-          startFrame={scene.startFrame}
-          durationInFrames={scene.durationInFrames}
+          startFrame={drawScene.startFrame}
+          durationInFrames={drawScene.durationInFrames}
           frame={localFrame}
         />
       ) : (

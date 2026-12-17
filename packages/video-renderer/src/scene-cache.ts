@@ -83,7 +83,11 @@ export interface SceneCacheMeta {
  * Same contract as `IMAGE_PROMPT_REVISION` in @video/draft, and deliberately
  * manual: hashing the source tree would re-render on every comment edit.
  */
-export const RENDERER_REVISION = "20";
+// 21: the film tail — compile appends FILM_END_HOLD_SEC (1s hold on the
+// frozen closing frame) + the fade length after the last scene, and Root
+// draws that window as a still frame under the edge fade. Every closing
+// scene's mp4 changes length and pixels.
+export const RENDERER_REVISION = "21";
 // 2: caption type + halo + no-plate overlay
 // 3: the title card preserves inter-word spaces — each glyph is its own flex
 // item, so a bare space collapsed to zero width and headlines rendered run-on.

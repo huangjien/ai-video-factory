@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ANIMATION_ENTRANCES, TRANSITIONS } from "./schema.js";
 import { validateStoryboard } from "./validate.js";
-import { compileStoryboard } from "./compile.js";
+import { compileStoryboard, slicePlanScene } from "./compile.js";
 import { validStoryboardYaml } from "./test-fixtures.js";
 
 const minimal = (duration: number) => `schema_version: "0.1"
@@ -34,11 +34,22 @@ scenes:
     visual: {component: Title, props: {text: "c"}}
 `;
     const { renderPlan } = compileStoryboard(text, "/proj");
-    expect(renderPlan.totalFrames).toBe(720);
+    // Scenes sum to 720; the film tail (1s frozen hold + 0.8s fade at
+    // 30fps = 54 frames) rides after the closing scene.
+    expect(renderPlan.filmTailFrames).toBe(54);
+    expect(renderPlan.totalFrames).toBe(720 + 54);
+    expect(renderPlan.filmTotalFrames).toBe(720 + 54);
     expect(renderPlan.scenes.map((s) => s.startFrame)).toEqual([0, 240, 360]);
     expect(renderPlan.scenes.map((s) => s.durationInFrames)).toEqual([
       240, 120, 360,
     ]);
+    // slicePlanScene folds the tail into the closing scene's composition.
+    const closer = slicePlanScene(renderPlan, "c");
+    expect(closer.plan.totalFrames).toBe(360 + 54);
+    expect(closer.plan.scenes[0]?.durationInFrames).toBe(360 + 54);
+    // Interior scenes stay untouched by the tail.
+    const middle = slicePlanScene(renderPlan, "b");
+    expect(middle.plan.totalFrames).toBe(120);
   });
 
   it("round-trips the normalized vdsl.yaml through validateStoryboard", async () => {

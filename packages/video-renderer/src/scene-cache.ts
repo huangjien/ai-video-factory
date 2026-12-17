@@ -87,7 +87,12 @@ export interface SceneCacheMeta {
 // frozen closing frame) + the fade length after the last scene, and Root
 // draws that window as a still frame under the edge fade. Every closing
 // scene's mp4 changes length and pixels.
-export const RENDERER_REVISION = "21";
+// 22: the tail is judged on the scene's ABSOLUTE end (slice offset
+// included), not the composition-local end. Rev 21's local comparison
+// read the film remainder as every sliced scene's tail — drawEnd went
+// ~-8200, scenes drew at opacity 0, and the 克什米尔 film rendered as
+// blank theme fill. Every scene's mp4 changes.
+export const RENDERER_REVISION = "22";
 // 2: caption type + halo + no-plate overlay
 // 3: the title card preserves inter-word spaces — each glyph is its own flex
 // item, so a bare space collapsed to zero width and headlines rendered run-on.

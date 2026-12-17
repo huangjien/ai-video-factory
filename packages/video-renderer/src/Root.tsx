@@ -97,6 +97,34 @@ function transitionFramesFor(fps: number): number {
 }
 
 /**
+ * How many tail frames (the closing hold + fade) THIS scene draws.
+ *
+ * The tail belongs only to the scene that ends the film. Whether a
+ * scene does is judged on its ABSOLUTE end — its composition-local end
+ * plus the slice's rebase offset — against the pre-tail film length.
+ * Comparing the composition-local end against the film total (what the
+ * first cut did) reads the whole film remainder as one scene's tail in
+ * a per-scene sliced composition: drawEnd went ~-8200, the scene drew
+ * at opacity 0, and every frame of the film was the bare theme fill
+ * (the blank 克什米尔 film, 2026-12-17).
+ */
+export function tailFramesForScene(
+  plan: {
+    frameOffsetFrames?: number;
+    filmTailFrames?: number;
+    filmTotalFrames?: number;
+    totalFrames: number;
+  },
+  sceneEnd: number,
+): number {
+  const filmTotal = plan.filmTotalFrames ?? plan.totalFrames;
+  const tail = plan.filmTailFrames ?? 0;
+  if (tail <= 0) return 0;
+  const absoluteEnd = (plan.frameOffsetFrames ?? 0) + sceneEnd;
+  return absoluteEnd >= filmTotal - tail ? tail : 0;
+}
+
+/**
  * Spec-driven scene transitions. A scene fades in over its first window
  * when its transition.in is "fade" (or unspecified — 0.1 storyboards never
  * declared transitions and always faded) and fades out over its last
@@ -208,7 +236,7 @@ export const Root = ({ renderPlan }: RootProps) => {
   // Drawing clamps to the scene's last real frame (the frozen ending);
   // the fade runs over the FULL window so it darkens only inside the
   // appended tail, never while the scene is still playing.
-  const tailOfScene = Math.max(0, filmTotalFrames - lastEnd);
+  const tailOfScene = tailFramesForScene(renderPlan, scene.startFrame + scene.durationInFrames);
   const drawEnd = inTail ? scene.durationInFrames : scene.durationInFrames - tailOfScene;
   const localFrame = Math.min(frame - scene.startFrame, drawEnd - 1);
   const drawScene = { ...scene, durationInFrames: drawEnd };

@@ -1671,7 +1671,9 @@ ideas:
       wechat-zh:
         title: 克什米尔实际控制线一条停火线如何
         source: 克什米尔实际控制线-一条停火线如何变成事实国界
-        description: 一条原本只为临时停火设立的军事划界，为何能在七十多年间重塑南亚的地缘格局？从1949年的卡拉奇到1972年的西姆拉，克什米尔实际控制线完成了一场从临时行政分割到事实国界的嬗变。
+        description: |-
+          一条原本只为临时停火设立的军事划界，为何能在七十多年间重塑南亚的地缘格局？从1949年的卡拉奇到1972年的西姆拉，克什米尔实际控制线完成了一场从临时行政分割到事实国界的嬗变。
+          （修复版重发）
         topics:
           - 克什米尔
           - 印巴冲突
@@ -1682,8 +1684,12 @@ ideas:
         height: 1080
         durationSec: 313.5
         visible: 1
-        publishedAt: 2026-12-17T18:16:01Z
-        videoId: export/UzFfBgAAxMCJAGcUEnzEkszT4DCaEl7EoidulFQVtWkh3kROwQ
+        publishedAt: 2026-12-17T21:37:05Z
+        videoId: export/UzFfBgAAxOaJADggE2fEkszT4DCam910CG7Dja5hmcLajJgE0A
+      bili-zh:
+        title: 从停火线到事实国界：克什米尔实际控制线七十年演变
+        visible: 1
+        publishedAt: 2026-12-17T21:32:07Z
   - id: 2026-11-19-为什么-冻结的冲突-对双方都有利
     topic: 为什么"冻结的冲突"对双方都有利
     status: drafted

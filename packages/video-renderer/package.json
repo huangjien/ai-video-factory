@@ -27,6 +27,7 @@
     "@video/media": "workspace:*",
     "@video/qa": "workspace:*",
     "@video/vdsl": "workspace:*",
+    "@video/image-sources": "workspace:*",
     "@video/video-components": "workspace:*",
     "@video/workflow": "workspace:*",
     "react": "^19.3.1",

@@ -379,6 +379,55 @@ describe("resolveImageSources — missing assets warn, mimes are honest", () => 
     }
   });
 
+  it("renders a borrowed archive picture contained — a direct source must not cover-crop", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "video-direct-fit-"));
+    const img = path.join(dir, "scene_1.jpg");
+    writeFileSync(img, "x");
+    const imagesDir = path.join(dir, "assets", "images");
+    mkdirSync(imagesDir, { recursive: true });
+    writeFileSync(
+      path.join(imagesDir, "scene_1.source.json"),
+      JSON.stringify({ schema: "scene-source/1", mode: "direct", title: "t" }),
+    );
+    const resolved = await resolveImageSources({
+      ...samplePlan,
+      projectRoot: dir,
+      scenes: [
+        {
+          ...samplePlan.scenes[0]!,
+          id: "scene-01",
+          index: 0,
+          component: "ImageBackground",
+          props: { src: img, fit: "cover" },
+        },
+      ],
+    });
+    expect(resolved.scenes[0]?.props.fit).toBe("contain");
+    // The Ken-Burns push crops a contained picture's edges, so a
+    // borrowed photo renders still.
+    expect(resolved.scenes[0]?.props.kenBurnsScale).toBe(0);
+  });
+
+  it("keeps the authored fit when the scene has no source sidecar", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "video-direct-fit-"));
+    const img = path.join(dir, "scene_1.jpg");
+    writeFileSync(img, "x");
+    const resolved = await resolveImageSources({
+      ...samplePlan,
+      projectRoot: dir,
+      scenes: [
+        {
+          ...samplePlan.scenes[0]!,
+          id: "scene-01",
+          index: 0,
+          component: "ImageBackground",
+          props: { src: img, fit: "cover" },
+        },
+      ],
+    });
+    expect(resolved.scenes[0]?.props.fit).toBe("cover");
+  });
+
   it("warns when the brand icon is missing (watermark skipped)", async () => {
     const warnings: string[] = [];
     const resolved = await resolveImageSources(

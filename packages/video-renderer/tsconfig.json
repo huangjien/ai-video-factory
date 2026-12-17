@@ -10,6 +10,9 @@
   "references": [
     { "path": "../shared" },
     {
+      "path": "../image-sources"
+    },
+    {
       "path": "../../packages/vdsl"
     },
     {

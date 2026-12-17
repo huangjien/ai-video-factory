@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import { readSceneSource } from "@video/image-sources";
 import { isTitleStyle, TITLE_FONTS } from "@video/video-components";
 import { sharedBrowser, type BrowserPool } from "./browser.js";
 import { resolveRootSourcePath } from "./root-source.js";
@@ -541,7 +542,38 @@ export async function resolveImageSources(
           plan.projectRoot,
           warn,
         );
-        return resolveTextOverlay(withSrc, plan.projectRoot, warn);
+        const withOverlay = await resolveTextOverlay(
+          withSrc,
+          plan.projectRoot,
+          warn,
+        );
+        // A borrowed archive picture (mode "direct") renders contained:
+        // cover-fitting a portrait or 4:3 photo into the 16:9 frame
+        // magnifies a small region three-fold or worse — the archive
+        // picture loses its context and reads as an over-zoomed crop.
+        // Contain letterboxes it on the themed background instead, so
+        // the whole picture stays visible. (House rule, 2026-12-17.)
+        const source =
+          plan.projectRoot === undefined
+            ? null
+            : readSceneSource(
+                path.join(plan.projectRoot, "assets", "images"),
+                scene.index + 1,
+              );
+        if (source?.mode === "direct") {
+          return {
+            ...withOverlay,
+            props: {
+              ...withOverlay.props,
+              fit: "contain",
+              // The Ken-Burns push scales the img box, so even a
+              // contained picture has its edges clipped by ~6% a side.
+              // An archive photo shows whole and still, or not at all.
+              kenBurnsScale: 0,
+            },
+          };
+        }
+        return withOverlay;
       }
       // The title card paints its own art: it needs the picture's
       // pixels to choose an ink that reads on them, so the art arrives

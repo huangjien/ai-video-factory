@@ -1636,7 +1636,7 @@ ideas:
         publishedAt: 2026-12-12T21:09:17Z
   - id: 2026-11-19-克什米尔实际控制线-一条停火线如何变成事实国界
     topic: 克什米尔实际控制线：一条停火线如何变成事实国界
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-11-18-backlog-feature-design.md
     created: 2026-11-19
     note: '现实热点地区的"非正式边界"演化史，地图上一条虚线背后的机制、战争与谈判叙事完整 — LoC
@@ -1651,8 +1651,39 @@ ideas:
       rank: 1
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    drafting_at: 2026-12-17T17:26:49.255Z
+    project: 克什米尔实际控制线-一条停火线如何变成事实国界
+    drafted_at: 2026-12-17T17:36:39.789Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T18:06:47.963Z"}'
+      make-zh: 2026-12-17T18:11:43.877Z
+      publish-yt-zh: 2026-12-17T18:15:56.426Z
+      publish-wechat-zh: 2026-12-17T18:16:07.139Z
       publish-bili-zh: 2026-12-17T18:16:12.586Z
       closed: 2026-12-17T18:41:10.034Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-17T18:11:43.903Z
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ALXZAMx2G
+    publish:
+      wechat-zh:
+        title: 克什米尔实际控制线一条停火线如何
+        source: 克什米尔实际控制线-一条停火线如何变成事实国界
+        description: 一条原本只为临时停火设立的军事划界，为何能在七十多年间重塑南亚的地缘格局？从1949年的卡拉奇到1972年的西姆拉，克什米尔实际控制线完成了一场从临时行政分割到事实国界的嬗变。
+        topics:
+          - 克什米尔
+          - 印巴冲突
+          - 实际控制线
+          - 地缘政治
+          - 国际关系
+        width: 1920
+        height: 1080
+        durationSec: 313.5
+        visible: 1
+        publishedAt: 2026-12-17T18:16:01Z
+        videoId: export/UzFfBgAAxMCJAGcUEnzEkszT4DCaEl7EoidulFQVtWkh3kROwQ
   - id: 2026-11-19-为什么-冻结的冲突-对双方都有利
     topic: 为什么"冻结的冲突"对双方都有利
     status: drafted
@@ -5607,8 +5638,59 @@ ideas:
       eligible: true
       judged_at: 2026-12-16T00:26:12.485Z
     drop_reason: 影片已发布完毕（四渠道链接在案），不再作为开放选题重拍
+  - id: 2026-12-16-板桥三娘子-河东记-唐代
+    topic: 《板桥三娘子》｜《河东记》·唐代
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 客栈老板娘半夜烙饼，案上小木人小木牛会自己动，天亮客人变成驴。变形怪谈代表作。底本
+      https://zh.wikisource.org/wiki/太平廣記（引《河东记》，制作前核对卷次）。
+    anchors:
+      - 板桥三娘子
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 100
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-16T18:48:39.394Z
+    drafting_at: 2026-12-17T11:00:05.105Z
+    project: 板桥三娘子-河东记-唐代
+    drafted_at: 2026-12-17T11:59:10.900Z
+    progress:
+      script-review: 2026-12-17T13:22:46.923Z
+      characters: 2026-12-17T13:37:19.249Z
+      storyboard-frames: 2026-12-17T16:39:04.927Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T16:39:54.602Z"}'
+      make-zh: 2026-12-17T16:42:55.430Z
+      publish-yt-zh: 2026-12-17T17:19:03.252Z
       publish-bili-zh: 2026-12-17T17:19:28.143Z
+      publish-wechat-zh: 2026-12-17T17:23:07.715Z
       closed: 2026-12-17T18:41:08.117Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-17T16:42:55.453Z
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A376gmIn2
+    publish:
+      wechat-zh:
+        title: 板桥三娘子半夜烙饼天亮变驴
+        source: 板桥三娘子-河东记-唐代
+        description: 唐代一家客店，老板娘半夜不睡：六七寸高的小木人赶着木牛耕地，天亮烙出满炉饼。吃饼的客人一个个倒地，变成了驴——如果你进了这家店，敢吃她递来的饼吗？
+        topics:
+          - 唐传奇
+          - 志怪
+          - 太平广记
+          - 河东记
+          - 板桥三娘子
+        width: 1920
+        height: 1080
+        durationSec: 214.4
+        visible: 1
+        publishedAt: 2026-12-17T17:23:01Z
+        videoId: export/UzFfBgAAxJSJDBpwGXrEkszT4DCawvXcftbKCKOMGitDfpjsbQ
   - id: 2026-12-16-欧-亨利-黄狗回忆录-memoirs-of-a-yellow-dog
     topic: 欧·亨利《黄狗回忆录》Memoirs of a Yellow Dog
     status: idea
@@ -5804,7 +5886,6 @@ ideas:
       rank: 5
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
-    status: idea
   - id: 2026-12-16-卖胡粉女子-幽明录-南朝宋
     topic: 《卖胡粉女子》｜《幽明录》·南朝宋
     status: idea

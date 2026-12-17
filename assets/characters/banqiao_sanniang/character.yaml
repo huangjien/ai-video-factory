@@ -1,0 +1,47 @@
+schema: character-profile/1
+id: banqiao_sanniang
+name: 三娘子
+identity:
+  era_region: 唐代汴州西·板桥店（《河东记》，元和年间）
+  role: 客店店主，寡居，身怀种麦烙饼的方术
+anchors:
+  face_shape:
+    value: 三十多岁妇人，眉目沉静，唇线平直不苟笑，半张脸常落灯影
+    basis: inferred
+    note: 原文只记「不知何许人也」，面相由本片定妆；「半张脸落影子」取自改编稿 scene_3 视觉。
+  silhouette:
+    value: 身量适中，站姿笔直利落，动作干脆无赘笔，独自一人不见亲属
+    basis: sourced
+    source: 《太平广记》卷二百八六引《河东记》「寡居……无儿无女，亦无亲属」
+  hair:
+    value: 鬓发全部向后挽成唐式平髻，一丝不乱，无珠翠，仅一支素木簪
+    basis: sourced
+    source: 改编稿 scene_3「鬓发挽得一丝不乱」；饰物从俭为定妆设定
+  costume:
+    value: 青布交襟襦裙，腰间素色围裙，袖口挽起；灶前劳作与门前待客同一身
+    basis: sourced
+    source: 改编稿 scene_3「青布衣妇人」；围裙与挽袖为灶前六七寸木人一场的动作需要
+  props:
+    value: 含水噀于木人木牛（一夜种麦收麦烙饼），天明端出满盘烧饼
+    basis: sourced
+    source: 《河东记》原文「以水噀之，二物便行走」「贯穿烧饼」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: superseded
+    file: refs/gongbi/v3.jpg
+  - style: gongbi
+    version: v4
+    status: approved
+    file: refs/gongbi/v4.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-17T13:37:06.602Z

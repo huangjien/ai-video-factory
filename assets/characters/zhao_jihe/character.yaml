@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: zhao_jihe
+name: 赵季和
+identity:
+  era_region: 唐代元和年间·许州赴京商旅
+  role: 行商，板桥店事件的目击者与破局者
+anchors:
+  face_shape:
+    value: 二三十岁年轻人，长脸眉浓，眼神警觉而克制，遇事不露声色
+    basis: inferred
+    source: 原文仅记「许州客人赵季和」，面相为定妆设定；「不动声色」取自原文行为
+    note: 改编稿 scene_5 写「背着褡裢的年轻人」。
+  silhouette:
+    value: 行旅之人，背褡裢、拎行囊，步幅大，久骑有风尘色
+    basis: sourced
+    source: 改编稿 scene_5「背着褡裢的年轻人拎着行囊」；原文「将之东都」往返长途
+  hair:
+    value: 深发束唐式巾子（幞头），出行时巾带系紧
+    basis: inferred
+    note: 唐代商旅常服设定，无官帽。
+  costume:
+    value: 褐色圆领缺胯袍，腰束革带挂小囊，下身缚裤绑腿，足蹬麻鞋；外罩灰布披风
+    basis: inferred
+    note: 元和年间商旅常服设定，褐色区别于三娘子的青布。
+  props:
+    value: 褡裢；一个多月后再宿时行囊里多出依样刻的木人木牛和一包自烙烧饼（换饼局的钥匙）
+    basis: sourced
+    source: 改编稿 §4「照记下的样式请人刻的木人木牛，和依法烙成的一包烧饼」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-17T13:37:06.867Z

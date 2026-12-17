@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: huashan_old_man
+name: 华山老人
+identity:
+  era_region: 唐代·华山下的官道路旁
+  role: 识破驴身的解术者，结尾收束全篇
+anchors:
+  face_shape:
+    value: 七十上下老者，颧骨高耸，皱纹深如刀刻，笑声洪亮却目光锐利
+    basis: inferred
+    note: 原文未描写外貌；「拍手大笑」为原文动作，神态由此定妆。
+  silhouette:
+    value: 清瘦挺拔，拄杖立于路旁，当路而立不避车马
+    basis: sourced
+    source: 改编稿 §5「行至华山下，路旁一位老人拍手大笑」；「当路剥开驴皮」
+  hair:
+    value: 白发白发髻，罩一层深色网巾，鬓角全白
+    basis: inferred
+    note: 山间道者打扮为定妆设定（原书未明其身份）。
+  costume:
+    value: 灰褐粗布道袍，腰系黄麻绦，背负药篓，足蹬多耳麻鞋
+    basis: inferred
+    note: 华山道装设定；药篓暗示其识驴皮之能。
+  props:
+    value: 木杖；当路双手剥开驴皮，让三娘子自皮中跃出
+    basis: sourced
+    source: 改编稿 §5「老人当路剥开驴皮，三娘子从皮中跃出」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-17T13:37:07.110Z

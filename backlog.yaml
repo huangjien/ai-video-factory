@@ -997,10 +997,10 @@ ideas:
       - 说书人 street storytellers
       - 单田芳 Shan Tianfang
     judge:
-      score: 86
-      rank: 7
+      score: 92
+      rank: 3
       eligible: true
-      judged_at: 2026-12-11 07:34:30.956000+00:00
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-11-19-中国画颜色的来源-where-chinese-painting-colors-c
     topic: 中国画颜色的来源 Where Chinese painting colors come from
     status: drafted
@@ -1594,10 +1594,10 @@ ideas:
       - 军事停战委员会
       - 板门店共同警备区
     judge:
-      score: 79
-      rank: 9
+      score: 96
+      rank: 2
       eligible: true
-      judged_at: 2026-12-11 07:34:30.956000+00:00
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-11-19-朝鲜战争从未正式结束
     topic: 朝鲜战争从未正式结束
     status: drafted
@@ -1647,10 +1647,12 @@ ideas:
       - 克什米尔 LoC
       - 1972年西姆拉协定
     judge:
-      score: 90
-      rank: 5
+      score: 100
+      rank: 1
       eligible: true
-      judged_at: 2026-12-11 07:34:30.956000+00:00
+      judged_at: 2026-12-17T17:24:49.068Z
+      publish-bili-zh: 2026-12-17T18:16:12.586Z
+      closed: 2026-12-17T18:41:10.034Z
   - id: 2026-11-19-为什么-冻结的冲突-对双方都有利
     topic: 为什么"冻结的冲突"对双方都有利
     status: drafted
@@ -5605,6 +5607,8 @@ ideas:
       eligible: true
       judged_at: 2026-12-16T00:26:12.485Z
     drop_reason: 影片已发布完毕（四渠道链接在案），不再作为开放选题重拍
+      publish-bili-zh: 2026-12-17T17:19:28.143Z
+      closed: 2026-12-17T18:41:08.117Z
   - id: 2026-12-16-欧-亨利-黄狗回忆录-memoirs-of-a-yellow-dog
     topic: 欧·亨利《黄狗回忆录》Memoirs of a Yellow Dog
     status: idea
@@ -5617,10 +5621,10 @@ ideas:
     lang: zh-CN
     kind: novel
     judge:
-      score: 50
+      score: 75
       rank: 7
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-欧-亨利-玛吉初赴舞会-the-coming-out-of-maggie
     topic: 欧·亨利《玛吉初赴舞会》The Coming-Out of Maggie
     status: idea
@@ -5633,10 +5637,10 @@ ideas:
     lang: zh-CN
     kind: novel
     judge:
-      score: 23
-      rank: 12
+      score: 33
+      rank: 17
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-欧-亨利-哈里发-爱神和时钟-the-caliph-cupid-and-the
     topic: 欧·亨利《哈里发、爱神和时钟》The Caliph, Cupid and the Clock
     status: idea
@@ -5649,10 +5653,10 @@ ideas:
     lang: zh-CN
     kind: novel
     judge:
-      score: 35
-      rank: 9
+      score: 38
+      rank: 16
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-欧-亨利-带天窗的房间-the-skylight-room
     topic: 欧·亨利《带天窗的房间》The Skylight Room
     status: idea
@@ -5665,10 +5669,10 @@ ideas:
     lang: zh-CN
     kind: novel
     judge:
-      score: 73
-      rank: 4
+      score: 67
+      rank: 9
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-欧-亨利-一个未完的故事-an-unfinished-story
     topic: 欧·亨利《一个未完的故事》An Unfinished Story
     status: idea
@@ -5681,10 +5685,10 @@ ideas:
     lang: zh-CN
     kind: novel
     judge:
-      score: 77
-      rank: 3
+      score: 58
+      rank: 11
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-耳中人-蒲松龄
     topic: 《耳中人》｜蒲松龄
     status: idea
@@ -5698,10 +5702,10 @@ ideas:
     duration: 75
     kind: novel
     judge:
-      score: 23
-      rank: 11
+      score: 8
+      rank: 23
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-种梨-蒲松龄
     topic: 《种梨》｜蒲松龄
     status: dropped
@@ -5728,10 +5732,10 @@ ideas:
     duration: 180
     kind: novel
     judge:
-      score: 19
-      rank: 13
+      score: 54
+      rank: 12
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-口技-蒲松龄
     topic: 《口技》｜蒲松龄
     status: idea
@@ -5745,10 +5749,10 @@ ideas:
     duration: 150
     kind: novel
     judge:
-      score: 69
+      score: 79
       rank: 6
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-小猎犬-蒲松龄
     topic: 《小猎犬》｜蒲松龄
     status: idea
@@ -5762,10 +5766,10 @@ ideas:
     duration: 150
     kind: novel
     judge:
-      score: 27
-      rank: 10
+      score: 13
+      rank: 22
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-骂鸭-蒲松龄
     topic: 《骂鸭》｜蒲松龄
     status: idea
@@ -5779,10 +5783,10 @@ ideas:
     duration: 90
     kind: novel
     judge:
-      score: 73
-      rank: 5
+      score: 50
+      rank: 13
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-山市-蒲松龄
     topic: 《山市》｜蒲松龄
     status: idea
@@ -5796,27 +5800,11 @@ ideas:
     duration: 105
     kind: novel
     judge:
-      score: 38
-      rank: 8
+      score: 83
+      rank: 5
       eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
-  - id: 2026-12-16-板桥三娘子-河东记-唐代
-    topic: 《板桥三娘子》｜《河东记》·唐代
+      judged_at: 2026-12-17T17:24:49.068Z
     status: idea
-    source: manual
-    created: 2026-12-16
-    note: 客栈老板娘半夜烙饼，案上小木人小木牛会自己动，天亮客人变成驴。变形怪谈代表作。底本
-      https://zh.wikisource.org/wiki/太平廣記（引《河东记》，制作前核对卷次）。
-    anchors:
-      - 板桥三娘子
-    lang: zh-CN
-    duration: 200
-    kind: novel
-    judge:
-      score: 100
-      rank: 1
-      eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
   - id: 2026-12-16-卖胡粉女子-幽明录-南朝宋
     topic: 《卖胡粉女子》｜《幽明录》·南朝宋
     status: idea
@@ -5829,10 +5817,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 18
-      rank: 10
+      score: 21
+      rank: 20
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-蒋济亡儿-搜神记-晋
     topic: 《蒋济亡儿》｜《搜神记》·晋
     status: idea
@@ -5846,10 +5834,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 64
-      rank: 5
+      score: 63
+      rank: 10
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-酆都知县-子不语-袁枚-清代
     topic: 《酆都知县》｜《子不语》袁枚·清代
     status: idea
@@ -5862,10 +5850,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 73
+      score: 88
       rank: 4
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-夜星子-夜谭随录-和邦额-清代
     topic: 《夜星子》｜《夜谭随录》和邦额·清代
     status: idea
@@ -5878,10 +5866,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 36
-      rank: 8
+      score: 29
+      rank: 18
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-麻风女邱丽玉-夜雨秋灯录-宣鼎-清代
     topic: 《麻风女邱丽玉》｜《夜雨秋灯录》宣鼎·清代
     status: idea
@@ -5894,10 +5882,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 9
-      rank: 11
+      score: 4
+      rank: 24
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-芙蓉屏记-剪灯余话-李昌祺-明代
     topic: 《芙蓉屏记》｜《剪灯余话》李昌祺·明代
     status: idea
@@ -5910,10 +5898,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 82
-      rank: 3
+      score: 46
+      rank: 14
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-绿衣人传-剪灯新话-瞿佑-明代
     topic: 《绿衣人传》｜《剪灯新话》瞿佑·明代
     status: idea
@@ -5926,10 +5914,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 27
-      rank: 9
+      score: 42
+      rank: 15
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-太原意娘-夷坚志-洪迈-南宋
     topic: 《太原意娘》｜《夷坚志》洪迈·南宋
     status: idea
@@ -5942,10 +5930,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 55
-      rank: 6
+      score: 25
+      rank: 19
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-长须国-酉阳杂俎-段成式-唐代
     topic: 《长须国》｜《酉阳杂俎》段成式·唐代
     status: idea
@@ -5959,10 +5947,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 91
-      rank: 2
+      score: 71
+      rank: 8
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-庞阿-幽明录-南朝宋
     topic: 《庞阿》｜《幽明录》·南朝宋
     status: idea
@@ -5975,10 +5963,10 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 45
-      rank: 7
+      score: 17
+      rank: 21
       eligible: true
-      judged_at: 2026-12-16T18:48:39.394Z
+      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-欧-亨利-绿门-the-green-door
     topic: 欧·亨利《绿门》The Green Door
     status: drafted

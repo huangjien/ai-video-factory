@@ -1,5 +1,6 @@
 import type { Provider, ProviderTelemetry } from "@video/llm";
 import {
+  ProviderCallError,
   callStructured,
   extractBalancedJson as extractBalancedJsonImpl,
   extractJsonObject,
@@ -14,16 +15,10 @@ export function extractBalancedJson(text: string): string | null {
   return extractBalancedJsonImpl(text);
 }
 
-export class DraftError extends Error {
-  override readonly cause: unknown;
-  constructor(
-    message: string,
-    public readonly providerName: string,
-    cause?: unknown,
-  ) {
-    super(message);
+export class DraftError extends ProviderCallError {
+  constructor(message: string, providerName: string, cause?: unknown) {
+    super(message, providerName, cause);
     this.name = "DraftError";
-    this.cause = cause;
   }
 }
 

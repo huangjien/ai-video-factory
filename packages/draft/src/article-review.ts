@@ -4,8 +4,11 @@ import {
   addTelemetry,
   chatWithFallback,
   emptyTelemetry,
+  parseProviderJson,
+  ProviderCallError,
   stripReasoning,
 } from "@video/llm";
+import { clampRound } from "@video/shared";
 import { loadPrompt } from "@video/prompts";
 import { callDraft, extractBalancedJson, type RawArticle } from "./agent.js";
 import { callRevise, type ResearchNote, type ReviseFinding } from "./revise.js";
@@ -202,7 +205,7 @@ const zIndicator = z.object({
   /** 0-5 integer. The model may emit floats; we round. Clamp on out-of-range. */
   score: z.coerce
     .number()
-    .transform((n) => Math.min(5, Math.max(0, Math.round(n)))),
+    .transform((n) => clampRound(n, 0, 5)),
   reason: z.string().default(""),
 });
 
@@ -737,16 +740,10 @@ export function buildArticleReviewMessages(
   ];
 }
 
-export class ArticleReviewError extends Error {
-  override readonly cause: unknown;
-  constructor(
-    message: string,
-    public readonly providerName: string,
-    cause?: unknown,
-  ) {
-    super(message);
+export class ArticleReviewError extends ProviderCallError {
+  constructor(message: string, providerName: string, cause?: unknown) {
+    super(message, providerName, cause);
     this.name = "ArticleReviewError";
-    this.cause = cause;
   }
 }
 
@@ -793,23 +790,11 @@ async function scoreArticleWithMessages(
   });
   // CS-14: the judge's reasoning block carries a JSON sketch too —
   // extract it from the ANSWER, not from the thinking.
-  const parsed = extractBalancedJson(stripReasoning(out.response.content));
-  if (!parsed) {
-    throw new ArticleReviewError(
-      "no JSON object in judge response",
-      out.provider,
-    );
-  }
-  let raw: unknown;
-  try {
-    raw = JSON.parse(parsed);
-  } catch (err) {
-    throw new ArticleReviewError(
-      `judge JSON parse failed: ${(err as Error).message}`,
-      out.provider,
-      err,
-    );
-  }
+  const raw = parseProviderJson(
+    stripReasoning(out.response.content),
+    out.provider,
+    ArticleReviewError,
+  );
   const validated = ArticleScoreRawSchema.safeParse(raw);
   if (!validated.success) {
     throw new ArticleReviewError(

@@ -42,6 +42,7 @@ import {
   type ChatResponse,
   type Provider,
 } from "@video/llm";
+import { chunk } from "@video/shared";
 import { parseDocument, isSeq, isMap } from "yaml";
 import {
   articleToStoryboardYaml,
@@ -413,18 +414,7 @@ interface OverflowScene {
 
 /** Split the over-budget scenes into fixed-size batches. One model call
  *  per batch: the condensation ask is small enough that the model
- *  answers it instead of reasoning until the response is truncated. */ function chunkScenes(
-  scenes: OverflowScene[],
-  size: number,
-): OverflowScene[][] {
-  const out: OverflowScene[][] = [];
-  for (let i = 0; i < scenes.length; i += size) {
-    out.push(scenes.slice(i, i + size));
-  }
-  return out;
-}
-
-function buildCondenseMessages(
+ *  answers it instead of reasoning until the response is truncated. */ function buildCondenseMessages(
   over: OverflowScene[],
   lang: string,
   note?: string,
@@ -565,7 +555,7 @@ async function condenseOverflowNarrations(
       round === 0
         ? undefined
         : `The narrations below are your PREVIOUS answers. Each one is still too long for the caption block: cut every one down to at most ${CAPTION_BLOCK_MAX_LINES * CAPTION_LINE_UNITS * 2} characters (aim for ${Math.floor(CAPTION_BLOCK_MAX_LINES * CAPTION_LINE_UNITS * 2 * 0.85)}). Count the characters of your new answer before you send it. The length limit WINS: if a narration cannot fit without keeping every detail, drop the least load-bearing detail — a restated example, a repeated attribution, a minor qualifier — rather than stay over the limit.`;
-    for (const batch of chunkScenes(pending, size)) {
+    for (const batch of chunk(pending, size)) {
       const ask = batch.map((o) => {
         const attempt = attempts.get(o.id);
         return attempt && attempt.text ? { ...o, narration: attempt.text } : o;
@@ -736,7 +726,7 @@ async function rewriteTranslatedNarrations(
   for (const size of REWRITE_BATCH_SIZES) {
     if (pending.length === 0) break;
     const stillPending: OverflowScene[] = [];
-    for (const batch of chunkScenes(pending, size)) {
+    for (const batch of chunk(pending, size)) {
       const res = await chat("rewrite-narration", {
         messages: buildRewriteMessages(
           batch.map((s) => ({ id: s.id, text: s.narration })),

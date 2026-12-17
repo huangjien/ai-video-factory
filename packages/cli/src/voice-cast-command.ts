@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Command } from "commander";
@@ -8,6 +7,7 @@ import {
   createVoiceCastChat,
   proposeVoiceCastRewrites,
 } from "@video/make";
+import { sha256Hex } from "@video/shared";
 import { resolveProjectDir } from "./project-path.js";
 import {
   enforceProductionGates,
@@ -47,7 +47,7 @@ export async function runVoiceCastCommand(
   const root = resolved.root;
   try {
     const markdown = await readFile(path.join(root, "article.md"), "utf8");
-    const sourceSha256 = createHash("sha256").update(markdown).digest("hex");
+    const sourceSha256 = sha256Hex(markdown);
     const article = parseArticle(markdown);
     const proposalFile = path.join(root, PROPOSAL);
     if (opts.apply) {

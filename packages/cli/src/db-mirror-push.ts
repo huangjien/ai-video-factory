@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { sha256Hex } from "@video/shared";
 import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import {
@@ -116,7 +116,7 @@ export async function pushMirror(opts: {
 
     const lines = exportManifestRows(handle, manifest.tables);
     const body = lines.length > 0 ? `${lines.join("\n")}\n` : "";
-    const digest = createHash("sha256").update(body).digest("hex");
+    const digest = sha256Hex(body);
     // data/.mirror-push.sha256, one hex line, written only after a 2xx
     // import — a failed push keeps the previous hash, so the next hook
     // retries the very same rows.

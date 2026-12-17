@@ -127,3 +127,22 @@ export interface Provider {
   readonly name: string;
   chat(req: ChatRequest): Promise<ChatResponse>;
 }
+
+/**
+ * A provider call failed for a reason the caller should surface with the
+ * provider named. Base class for the per-command error types
+ * (`JudgeError`, `ArticleReviewError`, `DraftError`, …) that carry
+ * `message, providerName, cause` — they differ only in `name`, which
+ * tests and receipts match on.
+ */
+export class ProviderCallError extends Error {
+  override readonly cause: unknown;
+  constructor(
+    message: string,
+    public readonly providerName: string,
+    cause?: unknown,
+  ) {
+    super(message);
+    this.cause = cause;
+  }
+}

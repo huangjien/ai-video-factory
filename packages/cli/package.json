@@ -37,6 +37,7 @@
     "@video/draft": "workspace:*",
     "@video/learn": "workspace:*",
     "@video/llm": "workspace:*",
+    "@video/shared": "workspace:*",
     "@video/make": "workspace:*",
     "@video/media": "workspace:*",
     "@video/media-generators": "workspace:*",

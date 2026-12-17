@@ -165,6 +165,26 @@ import {
   type TailCacheSpec,
 } from "./render-cache.js";
 
+/** The storyboard document shape every step that reads or stamps
+ *  `storyboard/storyboard.yaml` agrees on. `visual.props` stays open —
+ *  components carry component-specific keys (src, textOverlaySrc, …). */
+interface StoryboardVisual {
+  component?: string;
+  props?: Record<string, unknown>;
+}
+interface StoryboardScene {
+  id?: string;
+  visual?: StoryboardVisual;
+  [key: string]: unknown;
+}
+interface StoryboardDoc {
+  scenes?: StoryboardScene[];
+  [key: string]: unknown;
+}
+const storyboardPathOf = (projectRoot: string): string =>
+  path.join(projectRoot, "storyboard", "storyboard.yaml");
+
+
 export {
   ttsCacheKey,
   ttsCacheInputsFor,
@@ -346,20 +366,11 @@ async function runTextOverlayPass(projectRoot: string): Promise<string[]> {
   // The make run is the only place that knows both the project root
   // and the freshly-generated overlay paths, so the stamp lives here
   // (not in sync-storyboard, which is keyed on article.md content).
-  const storyboardPath = path.join(
-    projectRoot,
-    "storyboard",
-    "storyboard.yaml",
-  );
+  const storyboardPath = storyboardPathOf(projectRoot);
   if (!existsSync(storyboardPath)) {
     return ["text-overlay: storyboard.yaml missing — nothing to stamp"];
   }
-  const parsed = parseYaml(readFileSync(storyboardPath, "utf8")) as {
-    scenes?: Array<{
-      id?: string;
-      visual?: { component?: string; props?: Record<string, unknown> };
-    }>;
-  };
+  const parsed = parseYaml(readFileSync(storyboardPath, "utf8")) as StoryboardDoc;
   const overlays: string[] = [];
   for (const scene of parsed.scenes ?? []) {
     if (scene.visual?.component !== "ImageBackground") continue;
@@ -902,10 +913,7 @@ async function runStep(
     if (name === "mix" && cache !== undefined) {
       const prevPath = path.join(cache.anchor, "..", "preview.mp4");
       const prevBytes = existsSync(prevPath)
-        ? createHash("sha256")
-            .update(readFileSync(prevPath))
-            .digest("hex")
-            .slice(0, 12)
+        ? sha256Hex(readFileSync(prevPath)).slice(0, 12)
         : "absent";
       console.error(`[mixkey] ${cacheKey} prev=${prevBytes}`);
     }
@@ -1056,11 +1064,7 @@ export async function deriveStoryboardSync(
   projectRoot: string,
   article: ParsedArticle,
 ): Promise<StoryboardSync> {
-  const storyboardPath = path.join(
-    projectRoot,
-    "storyboard",
-    "storyboard.yaml",
-  );
+  const storyboardPath = storyboardPathOf(projectRoot);
   const hashPath = path.join(path.dirname(storyboardPath), ".derived-hash");
   const derivedHash = createHash("sha256")
     .update(
@@ -1249,11 +1253,7 @@ export async function syncStoryboardFromArticle(
   projectRoot: string,
   article: ParsedArticle,
 ): Promise<string[]> {
-  const storyboardPath = path.join(
-    projectRoot,
-    "storyboard",
-    "storyboard.yaml",
-  );
+  const storyboardPath = storyboardPathOf(projectRoot);
   const hashPath = path.join(path.dirname(storyboardPath), ".derived-hash");
   const sync = await deriveStoryboardSync(projectRoot, article);
   if (sync.overridesUpdate !== undefined) {
@@ -1787,35 +1787,28 @@ export async function generateSceneVisuals(
     }
     const resolution = cast === null ? sourceResolutions.get(i + 1) : undefined;
     let sourceDigest = resolution?.digest ?? "";
-    const cacheKeyFor = (digest: string): string =>
-      imageCacheKey({
-        sceneNumber: i + 1,
-        visual,
-        imageStyle,
-        provider: opts.provider,
-        learnedDigest: rulesDigest(learnedImageRules),
-        promptRevision: IMAGE_PROMPT_REVISION,
-        bakeDigest: bakeDigestFor(i + 1, bakeManifest),
-        sourceDigest: digest,
-        ...(cast === null ? {} : { castDigest: cast.digest }),
-        width: reqWidth,
-        height: reqHeight,
-      });
     // G1 (v0.8): content-keyed freshness replaces existence-only caching.
     // PR 05: the verdict comes from the ONE image judgment shared with
     // the dry-run impact table — key assembly, sidecar comparison and the
-    // legacy-adoption guard live in visual-cache.ts.
-    const judgment = judgeImageSceneCache({
+    // legacy-adoption guard live in visual-cache.ts. The key terms are
+    // assembled once here so the judge and the direct-borrow re-digest
+    // cannot drift apart.
+    const keyInput = (digest: string) => ({
       sceneNumber: i + 1,
       visual,
       imageStyle,
       provider: opts.provider,
       learnedDigest: rulesDigest(learnedImageRules),
+      promptRevision: IMAGE_PROMPT_REVISION,
       bakeDigest: bakeDigestFor(i + 1, bakeManifest),
-      sourceDigest,
+      sourceDigest: digest,
       ...(cast === null ? {} : { castDigest: cast.digest }),
       width: reqWidth,
       height: reqHeight,
+    });
+    const cacheKeyFor = (digest: string): string => imageCacheKey(keyInput(digest));
+    const judgment = judgeImageSceneCache({
+      ...keyInput(sourceDigest),
       imageDir,
     });
     let cacheKey = cacheKeyFor(sourceDigest);
@@ -1840,7 +1833,19 @@ export async function generateSceneVisuals(
     const itemLabel = `image scene_${i + 1}`;
     const itemAt = { index: i + 1, total };
     const itemT0 = Date.now();
-    emit({ kind: "start", label: itemLabel, ...itemAt });
+    const emitItem = (
+      kind: "start" | "done" | "fail",
+      extra: { message?: string } = {},
+    ): void => {
+      emit({
+        kind,
+        label: itemLabel,
+        ...itemAt,
+        elapsedSec: elapsedSinceSec(itemT0),
+        ...extra,
+      });
+    };
+    emitItem("start");
 
     // Borrow the picture, if this scene has one. The download happens HERE,
     // after the cache check, so a cached scene spends no network.
@@ -1978,12 +1983,7 @@ export async function generateSceneVisuals(
       writeImageCacheSidecar(imagePath, cacheKey);
       writeSceneSource(imageDir, i + 1, borrowed.record);
       sourceRecords.push({ scene: i + 1, record: borrowed.record });
-      emit({
-        kind: "done",
-        label: itemLabel,
-        ...itemAt,
-        elapsedSec: elapsedSinceSec(itemT0),
-      });
+      emitItem("done");
       lines.push(sourceLogLine(i + 1, borrowed.record));
       return { lines, generated: imagePath };
     }
@@ -2034,12 +2034,7 @@ export async function generateSceneVisuals(
         // so by not existing.
         clearSceneSource(imageDir, i + 1);
       }
-      emit({
-        kind: "done",
-        label: itemLabel,
-        ...itemAt,
-        elapsedSec: elapsedSinceSec(itemT0),
-      });
+      emitItem("done");
       lines.push(
         `assets/images/scene_${i + 1}.jpg` +
           (servedBy !== opts.provider
@@ -2071,12 +2066,7 @@ export async function generateSceneVisuals(
           `scene_${i + 1}: the reference could not be drawn — the picture becomes the frame`,
         );
         lines.push(sourceLogLine(i + 1, record));
-        emit({
-          kind: "done",
-          label: itemLabel,
-          ...itemAt,
-          elapsedSec: elapsedSinceSec(itemT0),
-        });
+        emitItem("done");
         return { lines, generated: imagePath };
       }
       // Real runs: the post-pool guard below fails the step — no silent
@@ -2085,13 +2075,7 @@ export async function generateSceneVisuals(
       const hint = billingHintFor(reason);
       if (hint !== null) billingHint = hint;
       failedScenes.push(i + 1);
-      emit({
-        kind: "fail",
-        label: itemLabel,
-        ...itemAt,
-        elapsedSec: elapsedSinceSec(itemT0),
-        message: reason,
-      });
+      emitItem("fail", { message: reason });
       lines.push(`scene_${i + 1}: image gen failed — ${reason.slice(0, 60)}`);
     }
     return { lines, generated: null };
@@ -2227,25 +2211,13 @@ function updateStoryboardForImages(
   projectRoot: string,
   imagePaths: string[],
 ): number {
-  const storyboardPath = path.join(
-    projectRoot,
-    "storyboard",
-    "storyboard.yaml",
-  );
+  const storyboardPath = storyboardPathOf(projectRoot);
   if (!existsSync(storyboardPath)) return 0;
 
   const yamlText = readFileSync(storyboardPath, "utf8");
-  let parsed: {
-    scenes?: {
-      id?: string;
-      visual?: {
-        component?: string;
-        props?: Record<string, unknown>;
-      };
-    }[];
-  };
+  let parsed: StoryboardDoc;
   try {
-    parsed = parseYaml(yamlText) as typeof parsed;
+    parsed = parseYaml(yamlText) as StoryboardDoc;
   } catch {
     return 0;
   }
@@ -2416,6 +2388,7 @@ export async function mixOptionsFromAudioConfig(
  * `video preview`, which must sync before validating audio-vs-scene).
  */
 export { syncSceneDurations as syncStoryboardDurations } from "@video/media";
+import { sha256Hex } from "@video/shared";
 
 /** SRT from the duration-synced storyboard: cue boundaries accumulate the
  * MEASURED scene durations, so captions stay aligned when TTS runs longer
@@ -2640,7 +2613,19 @@ export async function synthesizeSceneAudio(
     const itemLabel = `tts ${scene.id}`;
     const itemAt = { index: idx + 1, total };
     const itemT0 = Date.now();
-    onEvent({ kind: "start", label: itemLabel, ...itemAt });
+    const emitItem = (
+      kind: "start" | "done" | "fail",
+      extra: { message?: string } = {},
+    ): void => {
+      onEvent({
+        kind,
+        label: itemLabel,
+        ...itemAt,
+        elapsedSec: elapsedSinceSec(itemT0),
+        ...extra,
+      });
+    };
+    emitItem("start");
     let result;
     try {
       result = await withRetry(
@@ -2671,13 +2656,7 @@ export async function synthesizeSceneAudio(
       // narration under this scene's subtitles.
       await rm(wavPath, { force: true });
       await rm(`${wavPath}.json`, { force: true });
-      onEvent({
-        kind: "fail",
-        label: itemLabel,
-        ...itemAt,
-        elapsedSec: elapsedSinceSec(itemT0),
-        message: (err as Error).message,
-      });
+      emitItem("fail", { message: (err as Error).message });
       throw err;
     }
     onEvent({
@@ -2799,6 +2778,30 @@ interface TtsCacheMeta {
   bytes?: number;
 }
 
+/** Write `bytes` to a temp dir, run ffmpeg with `args(src, out)`, and
+ *  return the output bytes. One scaffold for the three byte-level audio
+ *  fixes (lead-in silence, hold silence, SFX re-encode); the tmp dir is
+ *  always removed. */
+async function ffmpegToBytes(
+  prefix: string,
+  srcName: string,
+  outName: string,
+  bytes: Uint8Array,
+  args: (src: string, out: string) => string[],
+): Promise<Uint8Array> {
+  const execFileAsync = promisify(execFile);
+  const dir = await mkdtemp(path.join(tmpdir(), prefix));
+  const src = path.join(dir, srcName);
+  const out = path.join(dir, outName);
+  try {
+    await writeFile(src, bytes);
+    await execFileAsync("ffmpeg", ["-y", "-i", src, ...args(src, out)]);
+    return new Uint8Array(await readFile(out));
+  } finally {
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
+  }
+}
+
 /**
  * Prepend `seconds` of silence to a WAV — the opening beat.
  *
@@ -2810,31 +2813,19 @@ async function prependSilenceToWav(
   wavBytes: Uint8Array,
   seconds: number,
 ): Promise<Uint8Array> {
-  const { execFile } = await import("node:child_process");
-  const { promisify } = await import("node:util");
-  const { mkdtemp, readFile, rm } = await import("node:fs/promises");
-  const os = await import("node:os");
-  const path = await import("node:path");
-  const execFileAsync = promisify(execFile);
-  const dir = await mkdtemp(path.join(os.tmpdir(), "video-leadin-"));
-  const src = path.join(dir, "in.wav");
-  const out = path.join(dir, "out.wav");
-  try {
-    await writeFile(src, wavBytes);
-    await execFileAsync("ffmpeg", [
-      "-y",
-      "-i",
-      src,
+  return ffmpegToBytes(
+    "video-leadin-",
+    "in.wav",
+    "out.wav",
+    wavBytes,
+    (_src, out) => [
       "-af",
       `adelay=${Math.round(seconds * 1000)}:all=1`,
       "-c:a",
       "pcm_s16le",
       out,
-    ]);
-    return new Uint8Array(await readFile(out));
-  } finally {
-    await rm(dir, { recursive: true, force: true }).catch(() => {});
-  }
+    ],
+  );
 }
 
 /**
@@ -2848,31 +2839,13 @@ async function appendSilenceToWav(
   wavBytes: Uint8Array,
   seconds: number,
 ): Promise<Uint8Array> {
-  const { execFile } = await import("node:child_process");
-  const { promisify } = await import("node:util");
-  const { mkdtemp, readFile, rm } = await import("node:fs/promises");
-  const os = await import("node:os");
-  const path = await import("node:path");
-  const execFileAsync = promisify(execFile);
-  const dir = await mkdtemp(path.join(os.tmpdir(), "video-hold-"));
-  const src = path.join(dir, "in.wav");
-  const out = path.join(dir, "out.wav");
-  try {
-    await writeFile(src, wavBytes);
-    await execFileAsync("ffmpeg", [
-      "-y",
-      "-i",
-      src,
-      "-af",
-      `apad=pad_dur=${seconds}`,
-      "-c:a",
-      "pcm_s16le",
-      out,
-    ]);
-    return new Uint8Array(await readFile(out));
-  } finally {
-    await rm(dir, { recursive: true, force: true }).catch(() => {});
-  }
+  return ffmpegToBytes(
+    "video-hold-",
+    "in.wav",
+    "out.wav",
+    wavBytes,
+    (_src, out) => ["-af", `apad=pad_dur=${seconds}`, "-c:a", "pcm_s16le", out],
+  );
 }
 
 async function writeTtsMeta(
@@ -3008,26 +2981,13 @@ export async function runAudioAssets(
  *  (44.1 kHz 16-bit) so the staged {tag}.wav name tells the truth and the
  *  mixer receives a file ffmpeg reads without guessing the container. */
 async function mp3BytesToWav(mp3: Uint8Array): Promise<Uint8Array> {
-  const execFileAsync = promisify(execFile);
-  const dir = await mkdtemp(path.join(tmpdir(), "video-sfx-"));
-  const src = path.join(dir, "in.mp3");
-  const out = path.join(dir, "out.wav");
-  try {
-    await writeFile(src, mp3);
-    await execFileAsync("ffmpeg", [
-      "-y",
-      "-i",
-      src,
-      "-c:a",
-      "pcm_s16le",
-      "-ar",
-      "44100",
-      out,
-    ]);
-    return new Uint8Array(await readFile(out));
-  } finally {
-    await rm(dir, { recursive: true, force: true }).catch(() => {});
-  }
+  return ffmpegToBytes("video-sfx-", "in.mp3", "out.wav", mp3, (_src, out) => [
+    "-c:a",
+    "pcm_s16le",
+    "-ar",
+    "44100",
+    out,
+  ]);
 }
 
 /** Resolve a BGM tag to a real audio file: the project's own

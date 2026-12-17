@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
+import { sha256Hex } from "@video/shared";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
@@ -19,7 +19,7 @@ const VERSIONS_DIRNAME = "versions";
 export function hashSceneFragment(fragment: string): string {
   // Hash the trimmed fragment so indentation-only churn doesn't create
   // phantom versions.
-  return "sha256:" + createHash("sha256").update(fragment.trim()).digest("hex");
+  return sha256Hex(fragment.trim(), "sha256:");
 }
 
 export interface SceneVersionMeta {

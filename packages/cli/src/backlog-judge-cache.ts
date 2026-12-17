@@ -1,3 +1,4 @@
+import { sha256Hex } from "@video/shared";
 import {
   existsSync,
   mkdirSync,
@@ -9,7 +10,6 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { evidenceText } from "./backlog-db.js";
-import { createHash } from "node:crypto";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import {
   judgeableEntries,
@@ -135,7 +135,7 @@ export function judgeFingerprint(
     produced,
     evidence,
   };
-  return createHash("sha256").update(JSON.stringify(input)).digest("hex");
+  return sha256Hex(JSON.stringify(input));
 }
 
 export function validCachedRanking(

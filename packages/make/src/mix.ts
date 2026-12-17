@@ -2,7 +2,6 @@ import { promisify } from "node:util";
 import { execFile } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
-import { createHash } from "node:crypto";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
@@ -17,6 +16,7 @@ import {
   curatedBgmDirectory,
   SUPPORTED_AUDIO_EXTENSIONS,
 } from "@video/audio-assets";
+import { sha256Hex } from "@video/shared";
 
 const execFileAsync = promisify(execFile);
 
@@ -452,13 +452,10 @@ export async function mixProject(
 
   // Run record
   const runId = formatRunId("audio-mix");
-  const promptHash =
-    "sha256:" +
-    createHash("sha256")
-      .update(
-        `bgm=${bgmPath}|narr=${narrationPaths.join(",")}|spec=${legacy ? "yes" : "no"}|sfx=${sfxCues.length}|fade=${fadeIn},${fadeOut}`,
-      )
-      .digest("hex");
+  const promptHash = sha256Hex(
+    `bgm=${bgmPath}|narr=${narrationPaths.join(",")}|spec=${legacy ? "yes" : "no"}|sfx=${sfxCues.length}|fade=${fadeIn},${fadeOut}`,
+    "sha256:",
+  );
   await writeRun(projectRoot, {
     run_id: runId,
     stage: "audio-mix",

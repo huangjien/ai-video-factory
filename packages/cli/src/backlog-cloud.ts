@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { sha256Hex } from "@video/shared";
 import type { Command } from "commander";
 import { stringify as yamlStringify } from "yaml";
 import { exportStore, openBacklogDb } from "./backlog-db.js";
@@ -27,10 +27,6 @@ export interface CloudSyncResult {
 export const DEFAULT_ENDPOINT = "https://data.huangjien.com/api/v1/";
 const REMOTE_PATH = "backlog";
 const TIMEOUT_MS = 30_000;
-
-function sha256(bytes: Uint8Array): string {
-  return createHash("sha256").update(bytes).digest("hex");
-}
 
 /** Push a file to the data API, when its content differs from the
  *  remote copy. Never throws — every outcome is a result, so callers
@@ -66,7 +62,7 @@ export async function syncBytesToCloudflare(
   const endpoint = new URL(process.env["DATA_API_URL"] ?? DEFAULT_ENDPOINT);
   if (!endpoint.pathname.endsWith("/")) endpoint.pathname += "/";
   const bytes = content;
-  const digest = createHash("sha256").update(bytes).digest("hex");
+  const digest = sha256Hex(bytes);
   const headers = { Authorization: `Bearer ${token}` };
 
   let remoteSha: string | null = null;

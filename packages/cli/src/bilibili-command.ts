@@ -1,6 +1,5 @@
 import type { Command } from "commander";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
@@ -10,6 +9,7 @@ import { parseArticleWithRecovery } from "@video/draft";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import type { ChatMessage, Provider } from "@video/llm";
 import { safeGitHead, formatRunId } from "@video/workflow";
+import { sha256Hex } from "@video/shared";
 import { MARK_OK, MARK_RUN, brandBannerLine, channelHeader } from "./ui.js";
 
 export interface BilibiliOptions {
@@ -28,7 +28,7 @@ function sha256OfMessages(messages: ChatMessage[] | undefined): string {
   const text = (messages ?? [])
     .map((m) => `${m.role}:${m.content}`)
     .join("\n\n");
-  return `sha256:${createHash("sha256").update(text).digest("hex")}`;
+  return sha256Hex(text, "sha256:");
 }
 
 /** Cumulative runtime from the durations the renderer actually used — the

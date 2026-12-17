@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { extractSceneFragment, hashSceneFragment } from "@video/workflow";
-import { createHash } from "node:crypto";
+import { sha256Hex } from "@video/shared";
 import path from "node:path";
 
 /**
@@ -245,7 +245,7 @@ export function sceneImageDigest(src: string): string | null {
       src.startsWith("data:") && src.includes(";base64,")
         ? Buffer.from(src.slice(src.indexOf(";base64,") + 8), "base64")
         : readFileSync(src);
-    const hex = createHash("sha256").update(data).digest("hex");
+    const hex = sha256Hex(data);
     return `sha256:${hex.slice(0, 16)}`;
   } catch {
     return null;

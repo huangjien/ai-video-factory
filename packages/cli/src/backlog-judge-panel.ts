@@ -1,5 +1,4 @@
 import { execFile } from "node:child_process";
-import { createHash } from "node:crypto";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Command } from "commander";
@@ -12,6 +11,7 @@ import {
   type ChatMessage,
   type Provider,
 } from "@video/llm";
+import { sha256Hex } from "@video/shared";
 import {
   completedProjects,
   judgeableEntries,
@@ -387,8 +387,7 @@ export function panelInputs(repoRoot: string, store: BacklogStore) {
     produced.push(film);
   }
   const report = evidenceText(repoRoot);
-  const fingerprint = createHash("sha256")
-    .update(
+  const fingerprint = sha256Hex(
       JSON.stringify({
         version: PANEL_PROMPT_VERSION,
         models: SEATS.map((seat) => defaultModel("chat", seat.name)),
@@ -396,8 +395,7 @@ export function panelInputs(repoRoot: string, store: BacklogStore) {
         produced,
         report,
       }),
-    )
-    .digest("hex");
+    );
   return {
     open,
     produced,

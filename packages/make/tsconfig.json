@@ -6,6 +6,7 @@
   },
   "include": ["src"],
   "references": [
+    { "path": "../shared" },
     { "path": "../draft" },
     { "path": "../audio-plan" },
     { "path": "../tts" },

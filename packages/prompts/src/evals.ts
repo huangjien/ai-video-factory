@@ -13,10 +13,10 @@
  *     layer-1 snapshot a deliberate prompt edit must invalidate.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
+import { sha256Hex } from "@video/shared";
 
 /** packages/prompts/{src|dist} → ../evals (same either way). */
 export function evalsDir(): string {
@@ -86,7 +86,7 @@ export interface CaseEnvelope {
 }
 
 export function sha256(text: string): string {
-  return "sha256:" + createHash("sha256").update(text).digest("hex");
+  return sha256Hex(text, "sha256:");
 }
 
 /** Lineage hash over the exact messages sent to the provider. Byte-identical

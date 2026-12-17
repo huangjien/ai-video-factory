@@ -1,6 +1,5 @@
 import type { Command } from "commander";
 import { mkdir, writeFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
@@ -17,6 +16,7 @@ import {
   resolveImageStyle,
   stylePromptSuffix,
 } from "@video/draft";
+import { sha256Hex } from "@video/shared";
 
 export interface ThumbnailOptions {
   project: string;
@@ -165,7 +165,7 @@ export async function generateThumbnailImage(opts: {
   // Run record (provider: mock, no LLM tokens)
   const runId = formatRunId("thumbnail");
   const promptHash =
-    "sha256:" + createHash("sha256").update(prompt).digest("hex");
+    sha256Hex(prompt, "sha256:");
   const record = {
     run_id: runId,
     stage: "thumbnail",

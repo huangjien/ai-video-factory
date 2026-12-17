@@ -2,7 +2,6 @@ import { selectVideoProvider } from "./video-routing.js";
 import { Option, type Command } from "commander";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { createHash } from "node:crypto";
 import path from "node:path";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
 import { findRepoRoot } from "./repo-root.js";
@@ -25,6 +24,7 @@ import {
   type VideoProvider,
   type VideoResult,
 } from "@video/media-generators";
+import { sha256Hex } from "@video/shared";
 
 const execFileAsync = promisify(execFile);
 
@@ -339,11 +339,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
         "youtube/thumbnail." + thumb.contentType.split("/")[1],
         "youtube/shorts-hook.txt",
       ],
-      prompt_hash:
-        "sha256:" +
-        createHash("sha256")
-          .update(hookText + "|" + dataUrl.slice(0, 64))
-          .digest("hex"),
+      prompt_hash: sha256Hex(hookText + "|" + dataUrl.slice(0, 64), "sha256:"),
     };
   } else {
     // Mock path — mechanical ffmpeg clip from the finished film. The
@@ -411,9 +407,7 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
         `  note: ${Math.round(masterDur)} s exceeds YouTube's 180 s Shorts cap — it uploads as a regular video; pass --duration <sec> for a scene-aligned teaser`,
       );
     }
-    const hash = createHash("sha256")
-      .update(`${src}|${start}|${duration}`)
-      .digest("hex");
+    const hash = sha256Hex(`${src}|${start}|${duration}`);
     runRecord = {
       provider: "ffmpeg",
       model: window.full

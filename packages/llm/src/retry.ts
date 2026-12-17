@@ -277,3 +277,30 @@ export function isQuotaError(message: string | null | undefined): boolean {
   if (!message) return false;
   return /429|rate.?limit|usage limit|quota|resource_exhausted/i.test(message);
 }
+
+/**
+ * Race `work` against a deadline. `Provider.chat` takes no AbortSignal —
+ * so the call still settles on its own; we just stop waiting for it.
+ * The timer is unref'd so a pending race never holds the process open.
+ */
+export async function withTimeout<T>(
+  work: Promise<T>,
+  ms: number,
+  label: string,
+): Promise<T> {
+  // Executor form: the repo's TS lib target predates Promise.withResolvers.
+  let reject: (reason: Error) => void;
+  const deadline = new Promise<never>((_resolve, rej) => {
+    reject = rej;
+  });
+  const timer = setTimeout(
+    () => reject(new Error(`${label} timed out after ${ms}ms`)),
+    ms,
+  );
+  timer.unref?.();
+  try {
+    return await Promise.race([work, deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}

@@ -347,6 +347,9 @@ importers:
       '@video/review':
         specifier: workspace:*
         version: link:../review
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@video/theme':
         specifier: workspace:*
         version: link:../theme
@@ -404,6 +407,9 @@ importers:
       '@video/review':
         specifier: workspace:*
         version: link:../review
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@video/theme':
         specifier: workspace:*
         version: link:../theme
@@ -429,6 +435,9 @@ importers:
       '@video/prompts':
         specifier: workspace:*
         version: link:../prompts
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -438,6 +447,9 @@ importers:
 
   packages/learn:
     dependencies:
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -489,6 +501,9 @@ importers:
       '@video/prompts':
         specifier: workspace:*
         version: link:../prompts
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@video/tts':
         specifier: workspace:*
         version: link:../tts
@@ -519,6 +534,9 @@ importers:
 
   packages/prompts:
     dependencies:
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -564,6 +582,8 @@ importers:
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+
+  packages/shared: {}
 
   packages/theme:
     dependencies:
@@ -634,6 +654,9 @@ importers:
       '@video/qa':
         specifier: workspace:*
         version: link:../qa
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@video/vdsl':
         specifier: workspace:*
         version: link:../vdsl
@@ -662,6 +685,9 @@ importers:
 
   packages/workflow:
     dependencies:
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       yaml:
         specifier: ^2.9.1
         version: 2.9.1

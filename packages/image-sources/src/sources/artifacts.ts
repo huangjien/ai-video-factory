@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { sha256Hex } from "@video/shared";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { OWNED_LICENSE } from "../license.js";
@@ -43,7 +43,7 @@ export interface ArtifactPictureSourceOptions {
 const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 
 function fileSha256(filePath: string): string {
-  return createHash("sha256").update(readFileSync(filePath)).digest("hex");
+  return sha256Hex(readFileSync(filePath));
 }
 
 function ownedCandidate(

@@ -35,6 +35,7 @@ export {
 export {
   addTelemetry,
   emptyTelemetry,
+  ProviderCallError,
   type ChatError,
   type ChatMessage,
   type ChatRequest,
@@ -44,7 +45,14 @@ export {
   type ProviderTelemetry,
   type Usage,
 } from "./provider.js";
-export { withRetry, chatWithFallback, isQuotaError, sleep } from "./retry.js";
+export { parseProviderJson } from "./factory.js";
+export {
+  withRetry,
+  chatWithFallback,
+  isQuotaError,
+  sleep,
+  withTimeout,
+} from "./retry.js";
 export {
   CooldownActiveError,
   DEFAULT_COOLDOWN_MS,

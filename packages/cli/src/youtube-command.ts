@@ -2,7 +2,6 @@ import { sha256OfMessages } from "@video/prompts";
 import type { Command } from "commander";
 import { mkdir, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
-import { createHash } from "node:crypto";
 import http from "node:http";
 import path from "node:path";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
@@ -39,6 +38,7 @@ import { parseArticleWithRecovery, type Scene } from "@video/draft";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import type { Provider } from "@video/llm";
 import { safeGitHead, formatRunId } from "@video/workflow";
+import { sha256Hex } from "@video/shared";
 import {
   MARK_FAIL,
   MARK_OK,
@@ -51,7 +51,7 @@ import {
  *  published (PR 09). Null when the file cannot be read. */
 function fileSha256(filePath: string): string | null {
   try {
-    return createHash("sha256").update(readFileSync(filePath)).digest("hex");
+    return sha256Hex(readFileSync(filePath));
   } catch {
     return null;
   }

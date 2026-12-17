@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { sha256Hex } from "@video/shared";
 import { FREE_LICENSES, isFreeLicense } from "./license.js";
 import { USER_AGENT } from "./http.js";
 import type {
@@ -185,7 +185,7 @@ function contentTypeForPath(p: string): string {
 
 /** sha256 of the bytes, hex. */
 export function sha256(bytes: Uint8Array): string {
-  return createHash("sha256").update(bytes).digest("hex");
+  return sha256Hex(bytes);
 }
 
 /**
@@ -285,7 +285,7 @@ export function resolveSceneSource(
 
 /** sha256 of a string, hex. */
 export function sha256Text(text: string): string {
-  return createHash("sha256").update(text).digest("hex");
+  return sha256Hex(text);
 }
 
 export interface RetrieveForScenesOptions {

@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { sha256Hex } from "@video/shared";
 import type { DatabaseSync } from "node:sqlite";
 import {
   BacklogDbError,
@@ -277,7 +277,7 @@ function parseBacklogFile(file: string, text: string): BacklogStore {
 }
 
 function fileDigest(text: string): string {
-  return createHash("sha256").update(text).digest("hex");
+  return sha256Hex(text);
 }
 
 function titleKey(title: string): string {

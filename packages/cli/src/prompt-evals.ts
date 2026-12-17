@@ -1,5 +1,7 @@
 import path from "node:path";
 import type { ChatMessage, Provider } from "@video/llm";
+import { ProviderCallError, parseProviderJson, withTimeout } from "@video/llm";
+import { clampRound, chunk } from "@video/shared";
 import {
   chatWithFallback,
   extractBalancedJson,
@@ -317,16 +319,10 @@ export function runStructural(
 
 // ─── Layer 2: judged ─────────────────────────────────────────────────────────
 
-export class JudgeError extends Error {
-  override readonly cause: unknown;
-  constructor(
-    message: string,
-    public readonly providerName: string,
-    cause?: unknown,
-  ) {
-    super(message);
+export class JudgeError extends ProviderCallError {
+  constructor(message: string, providerName: string, cause?: unknown) {
+    super(message, providerName, cause);
     this.name = "JudgeError";
-    this.cause = cause;
   }
 }
 
@@ -347,7 +343,7 @@ export function clampAxis(value: unknown): number | null {
         ? Number(value)
         : Number.NaN;
   if (!Number.isFinite(n)) return null;
-  return Math.min(10, Math.max(0, Math.round(n)));
+  return clampRound(n, 0, 10);
 }
 
 export interface JudgeScore {
@@ -472,20 +468,11 @@ export async function scoreAgainstRubric(
     messages: buildJudgeMessages(agent, axes, output),
     response_format: { type: "json_object" },
   });
-  const json = extractBalancedJson(out.response.content);
-  if (!json) {
-    throw new JudgeError("no JSON object in judge response", out.provider);
-  }
-  let raw: unknown;
-  try {
-    raw = JSON.parse(json);
-  } catch (err) {
-    throw new JudgeError(
-      `judge JSON parse failed: ${(err as Error).message}`,
-      out.provider,
-      err,
-    );
-  }
+  const raw = parseProviderJson(
+    out.response.content,
+    out.provider,
+    JudgeError,
+  );
   return parseJudgeReply(raw, axes);
 }
 
@@ -500,38 +487,6 @@ const JUDGE_CONCURRENCY = 4;
  *  240s, not 180s: a measured GLM generation ran 161s, so the earlier cap sat
  *  ~12% above the worst observation and produced spurious timeout rows. */
 const JUDGE_CASE_TIMEOUT_MS = 240_000;
-
-/** Run a promise under a deadline. The loser is abandoned, not cancelled —
- *  `Provider.chat` takes no AbortSignal — so the call still settles on its
- *  own; we just stop waiting for it. */
-async function withTimeout<T>(
-  work: Promise<T>,
-  ms: number,
-  label: string,
-): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const deadline = new Promise<never>((_resolve, reject) => {
-    timer = setTimeout(
-      () => reject(new Error(`${label} timed out after ${ms}ms`)),
-      ms,
-    );
-    timer.unref?.();
-  });
-  try {
-    return await Promise.race([work, deadline]);
-  } finally {
-    if (timer) clearTimeout(timer);
-  }
-}
-
-/** Split into consecutive batches of at most `size`. */
-function chunk<T>(items: T[], size: number): T[][] {
-  const out: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    out.push(items.slice(i, i + size));
-  }
-  return out;
-}
 
 /**
  * Judge one case: generate with the real agent, then score the output against

@@ -6,7 +6,6 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { createHash } from "node:crypto";
 import path from "node:path";
 import type { Command } from "commander";
 import { parse as parseYaml } from "yaml";
@@ -19,6 +18,7 @@ import {
 import { extractFencedYaml } from "@video/llm";
 import type { ChatMessage, Provider } from "@video/llm";
 import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
+import { sha256Hex } from "@video/shared";
 import { regenerateBacklogPage } from "./backlog-html.js";
 import { findRepoRoot } from "./repo-root.js";
 import { backlogToday } from "./backlog-command.js";
@@ -719,7 +719,7 @@ export async function runBacklogHarvest(
     duration_ms: Date.now() - startedAt,
     provider: servedName,
     model: servedName,
-    prompt_hash: `sha256:${createHash("sha256").update(allPrompts.join("\n\n")).digest("hex")}`,
+    prompt_hash: sha256Hex(allPrompts.join("\n\n"), "sha256:"),
     tokens: undefined,
     estimated_cost_usd: undefined,
   });

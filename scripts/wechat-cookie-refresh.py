@@ -77,10 +77,18 @@ def main() -> int:
             print(f"✗ {args.timeout}s 内未检测到登录（扫码未完成？）— 截图 {shot}", file=sys.stderr)
             return 1
 
-        # Give the SPA a moment to settle extra auth cookies.
-        time.sleep(5)
+        # Give the SPA a moment to settle extra auth cookies, then walk the
+        # SPA onto the post-create page: 2026-12-17 — capturing right after
+        # login yielded only 2 cookies and every upload failed with
+        # errCode 300333 (auth_data incomplete). Navigating to the create
+        # page makes the finder-auth cookies settle before capture.
+        page.goto(TARGET.rstrip("/") + "/platform/post/create", wait_until="domcontentloaded")
+        time.sleep(8)
         cookies = context.cookies("https://channels.weixin.qq.com")
-        header = "; ".join(f"{c['name']}={c['value']}" for c in cookies if "weixin" in c.get("domain", ""))
+        # 2026-12-17: finder-auth cookies live on .qq.com too — a
+        # weixin-only domain filter kept 2 cookies and every upload then
+        # failed with errCode 300333 (auth_data incomplete). Capture all.
+        header = "; ".join(f"{c['name']}={c['value']}" for c in cookies)
         if not header:
             print("✗ 未抓到 channels.weixin.qq.com 的任何 cookie", file=sys.stderr)
             return 1

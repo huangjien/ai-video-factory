@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
 import { activeLessons } from "./store.js";
+import { sha256Hex } from "@video/shared";
 import type { LessonScope, LessonStore } from "./schemas.js";
 
 /** Stable short digest of a derived rules block, or "" when there is
@@ -9,7 +9,7 @@ import type { LessonScope, LessonStore } from "./schemas.js";
 export function rulesDigest(rules: string): string {
   const trimmed = rules.trim();
   if (trimmed === "") return "";
-  return createHash("sha256").update(trimmed).digest("hex").slice(0, 16);
+  return sha256Hex(trimmed).slice(0, 16);
 }
 
 /**

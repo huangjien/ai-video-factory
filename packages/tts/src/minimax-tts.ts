@@ -124,6 +124,9 @@ export class MinimaxTTSProvider implements TTSProvider {
           output_format: "hex",
           language_boost: languageBoost,
           voice_setting: voiceSetting,
+          ...(req.pronunciations?.length
+            ? { pronunciation_dict: { tone: req.pronunciations } }
+            : {}),
           audio_setting: {
             sample_rate: 32000,
             bitrate: 128000,

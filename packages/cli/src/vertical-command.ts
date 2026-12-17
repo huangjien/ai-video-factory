@@ -51,6 +51,123 @@ const execFileAsync = promisify(execFile);
 /** YouTube Shorts cap for a vertical master. */
 const SHORTS_CAP_SEC = 180;
 
+/** Parse one SRT timestamp `HH:MM:SS,mmm` into seconds. */
+function srtTimestampToSec(text: string): number {
+	const match = /^(\d{2}):(\d{2}):(\d{2}),(\d{3})$/.exec(text.trim());
+	if (match === null) return Number.NaN;
+	return (
+		Number(match[1]) * 3600 +
+		Number(match[2]) * 60 +
+		Number(match[3]) +
+		Number(match[4]) / 1000
+	);
+}
+
+/** Render seconds back into an SRT timestamp. */
+function secToSrtTimestamp(total: number): string {
+	const ms = Math.max(0, Math.round(total * 1000));
+	const hours = Math.floor(ms / 3_600_000);
+	const minutes = Math.floor((ms % 3_600_000) / 60_000);
+	const seconds = Math.floor((ms % 60_000) / 1000);
+	const millis = ms % 1000;
+	const two = (value: number): string => String(value).padStart(2, "0");
+	return `${two(hours)}:${two(minutes)}:${two(seconds)},${String(millis).padStart(3, "0")}`;
+}
+
+interface SrtCue {
+	start: number;
+	end: number;
+	lines: string[];
+}
+
+/** Parse SRT text into cues (numbering is implied by order). */
+function parseSrt(text: string): SrtCue[] {
+	const cues: SrtCue[] = [];
+	for (const block of text.replace(/\r\n/g, "\n").trim().split(/\n{2,}/)) {
+		const lines = block.split("\n").filter((line) => line.trim() !== "");
+		const arrow = lines.findIndex((line) => line.includes("-->"));
+		if (arrow <= 0) continue;
+		const timing = lines[arrow];
+		if (timing === undefined) continue;
+		const [rawStart, rawEnd] = timing.split("-->");
+		const start = srtTimestampToSec(rawStart ?? "");
+		const end = srtTimestampToSec(rawEnd ?? "");
+		if (Number.isNaN(start) || Number.isNaN(end)) continue;
+		cues.push({ start, end, lines: lines.slice(arrow + 1) });
+	}
+	return cues;
+}
+
+/** Keep the cues that start inside the shipped cut; a cue straddling the
+ *  cut keeps playing until the video ends, so clamp its end to the cut. */
+function clampSrt(cues: SrtCue[], cut: number): string {
+	const kept = cues.filter((cue) => cue.start < cut);
+	return (
+		kept
+			.map((cue, index) => {
+				const end = Math.min(cue.end, cut);
+				return `${index + 1}\n${secToSrtTimestamp(cue.start)} --> ${secToSrtTimestamp(end)}\n${cue.lines.join("\n")}`;
+			})
+			.join("\n\n") + (kept.length === 0 ? "" : "\n")
+	);
+}
+
+/** A vertical master longer than the Shorts cap is trimmed after render —
+ *  but the workdir's storyboard and captions still describe the full cut,
+ *  so a later QA against the shipped video reads a 227 s plan over a 179 s
+ *  file and fails every duration check (2026-12-17 偷桃: the wechat
+ *  vertical lane could never pass). Rewrite both to the shipped window so
+ *  the workdir describes exactly the video on disk. */
+export async function applyShortsCut(
+	verticalRoot: string,
+	cut: number,
+): Promise<void> {
+	const storyboardPath = path.join(verticalRoot, "storyboard", "storyboard.yaml");
+	const doc = parseYaml(readFileSync(storyboardPath, "utf8")) as {
+		scenes?: Array<Record<string, unknown> & { duration?: number }>;
+	};
+	const scenes = doc.scenes ?? [];
+	let elapsed = 0;
+	const kept: Array<Record<string, unknown> & { duration?: number }> = [];
+	for (const scene of scenes) {
+		const duration = Number(scene.duration ?? 0);
+		if (elapsed >= cut) break;
+		if (elapsed + duration > cut) {
+			// A sub-second remainder would flash a stray scene frame; drop
+			// the straggler unless a meaningful slice of it survives.
+			const remainder = cut - elapsed;
+			if (remainder >= 1) {
+				kept.push({ ...scene, duration: Math.round(remainder * 100) / 100 });
+			}
+			break;
+		}
+		kept.push(scene);
+		elapsed += duration;
+	}
+	doc.scenes = kept;
+	writeFileSync(storyboardPath, yamlStringify(doc), "utf8");
+
+	const captionsDir = path.join(verticalRoot, "captions");
+	if (existsSync(captionsDir)) {
+		for (const name of readdirSync(captionsDir)) {
+			if (!name.endsWith(".srt")) continue;
+			const srtPath = path.join(captionsDir, name);
+			writeFileSync(
+				srtPath,
+				clampSrt(parseSrt(readFileSync(srtPath, "utf8")), cut),
+				"utf8",
+			);
+		}
+	}
+
+	writeFileSync(
+		path.join(verticalRoot, "storyboard", "shorts-window.json"),
+		JSON.stringify({ start: 0, end: cut, reason: "shorts-cap-trim" }, null, 2) +
+			"\n",
+		"utf8",
+	);
+}
+
 /**
  * Trim a rendered master to `seconds` (re-encode, so the cut lands on a
  * clean frame with intact audio). The master is replaced in place.
@@ -417,6 +534,7 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
       );
       return 1;
     }
+    await applyShortsCut(verticalRoot, trimmed);
     console.log(
       `  ! vertical master trimmed ${duration}s → ${trimmed}s (${SHORTS_CAP_SEC}s Shorts cap)`,
     );

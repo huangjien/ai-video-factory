@@ -5,6 +5,10 @@ export interface TTSRequest {
   /** When > 0, providers insert SSML `<break>` between sentences.
    * Honored by EdgeTTSProvider; defaults to 0 (no pause). */
   pauseBetweenSentencesSec?: number;
+  /** Pronunciation hints, each `"字词 -> pinyin5"` (MiniMax dict
+   * format). Honored by MinimaxTTSProvider; other providers ignore
+   * them — audio-config should only pin these under a minimax TTS. */
+  pronunciations?: string[];
 }
 
 export interface TTSWord {

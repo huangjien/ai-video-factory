@@ -1,0 +1,51 @@
+schema: character-profile/1
+id: guanyu_fumo
+name: 伏魔大帝（关羽）
+identity:
+  era_region: 阴司·酆都井底殿上（《子不语》卷一）
+  role: 伏魔大帝，红光自天而降，见贤令而愿见，触讳辞去
+anchors:
+  face_shape:
+    value: 面如重枣，卧蚕眉丹凤眼，长髯及胸——关羽图像成法，不作改易
+    basis: sourced
+    source: 原文「關神綠袍長髯」；面容依历代关公造像定妆
+  silhouette:
+    value: 身形伟岸，降临时衣袂不动而须发飘然，辞去时转身极快、帽发尽指
+    basis: sourced
+    source: 原文「冉冉而下」「關不答，色不懌，帽髮盡指，即辭去」
+  hair:
+    value: 长髯过腹，黑多赤少，束巾包帻
+    basis: sourced
+    source: 原文「長髯」；帻式依关公造像成法
+  costume:
+    value: 绿袍金甲缘，腰束玉带
+    basis: sourced
+    source: 原文「綠袍長髯」；甲缘依造像成法
+  props:
+    value: 无（此场不带青龙偃月刀，原文未提）
+    basis: inferred
+    note: 原文只写行宾主礼与问对，兵器不出现。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: superseded
+    file: refs/gongbi/v3.jpg
+  - style: gongbi
+    version: v4
+    status: superseded
+    file: refs/gongbi/v4.jpg
+  - style: gongbi
+    version: v5
+    status: approved
+    file: refs/gongbi/v5.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-17T21:16:10.146Z

@@ -574,6 +574,21 @@ async function sceneRenderDurations(
   return durations;
 }
 
+/** Apply `"原词 -> 替换词"` lines to the narration a provider will SPEAK.
+ *  Purely an input-layer pin — article text and captions stay untouched. */
+export function applySubstitutions(
+  narration: string,
+  substitutions: string[] | undefined,
+): string {
+  if (!substitutions?.length) return narration;
+  let text = narration;
+  for (const line of substitutions) {
+    const [from, to] = line.split(" -> ").map((part) => part.trim());
+    if (from && to) text = text.split(from).join(to);
+  }
+  return text;
+}
+
 /** Run the make pipeline against an article.md + audio-config.yaml project. */
 export async function runMake(
   opts: MakeOptions,
@@ -2287,6 +2302,12 @@ export interface AudioConfigShape {
    *  Optional — omit to use the mixer default. */
   bgm_attenuation_db?: number;
   pause_between_sentences_sec?: number;
+  /** MiniMax pronunciation hints, each `"字词 -> pinyin5"`. Threaded into
+   *  every TTS request; the TTS cache key moves only for scenes whose
+   *  narration contains a hinted word. */
+  pronunciations?: string[];
+  /** TTS-input text substitutions, each `"原词 -> 替换词"`. */
+  tts_text_substitutions?: string[];
   sfx?: Record<string, string>;
   /** Free-text generation prompts keyed by SFX tag — passed to generation
    *  providers (cloudflare-elevenlabs) verbatim; lookup providers ignore
@@ -2506,6 +2527,16 @@ async function runTts(
     typeof audioConfig.pause_between_sentences_sec === "number"
       ? audioConfig.pause_between_sentences_sec
       : undefined;
+  const pronunciations = Array.isArray(audioConfig.pronunciations)
+    ? audioConfig.pronunciations.filter(
+        (line): line is string => typeof line === "string" && line.includes(" -> "),
+      )
+    : undefined;
+  const substitutions = Array.isArray(audioConfig.tts_text_substitutions)
+    ? audioConfig.tts_text_substitutions.filter(
+        (line): line is string => typeof line === "string" && line.includes(" -> "),
+      )
+    : undefined;
 
   const result = await synthesizeSceneAudio({
     projectRoot,
@@ -2514,6 +2545,12 @@ async function runTts(
     voice,
     language: article.frontmatter.language,
     ...(pause !== undefined ? { pauseSec: pause } : {}),
+    ...(pronunciations !== undefined && pronunciations.length > 0
+      ? { pronunciations }
+      : {}),
+    ...(substitutions !== undefined && substitutions.length > 0
+      ? { substitutions }
+      : {}),
     ...(voiceboxSpeed !== undefined ? { voiceboxSpeed } : {}),
     ...(voiceboxSentencePauseSec !== undefined
       ? { voiceboxSentencePauseSec }
@@ -2540,6 +2577,8 @@ export interface SceneAudioParams {
   pauseSec?: number;
   voiceboxSpeed?: number;
   voiceboxSentencePauseSec?: number;
+  pronunciations?: string[];
+  substitutions?: string[];
   convertMp3?: (
     mp3Bytes: Uint8Array,
     minDurationSec: number,
@@ -2592,6 +2631,8 @@ export async function synthesizeSceneAudio(
       pauseSec: params.pauseSec,
       voiceboxSpeed: params.voiceboxSpeed,
       voiceboxSentencePauseSec: params.voiceboxSentencePauseSec,
+      pronunciations: params.pronunciations,
+      substitutions: params.substitutions,
       audioDir,
     });
     if (judgment.verdict === "cached") {
@@ -2634,8 +2675,11 @@ export async function synthesizeSceneAudio(
             itemLabel,
             () =>
               params.provider.synthesize({
-                text: scene.narration,
+                text: applySubstitutions(scene.narration, params.substitutions),
                 voice: params.voice,
+                ...(params.pronunciations?.length
+                  ? { pronunciations: params.pronunciations }
+                  : {}),
                 language: params.language,
                 ...(params.pauseSec !== undefined
                   ? { pauseBetweenSentencesSec: params.pauseSec }

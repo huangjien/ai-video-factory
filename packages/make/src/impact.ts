@@ -138,12 +138,28 @@ export async function computeMakeImpact(
     path.join(projectRoot, "audio-config.yaml"),
   );
   let pauseSec: number | undefined;
+  let pronunciations: string[] | undefined;
+  let substitutions: string[] | undefined;
   if (audioCfgText !== null) {
     try {
       const cfg = parseYaml(audioCfgText) as {
         pause_between_sentences_sec?: number;
+        pronunciations?: string[];
+        tts_text_substitutions?: string[];
       };
       pauseSec = cfg.pause_between_sentences_sec;
+      pronunciations = Array.isArray(cfg.pronunciations)
+        ? cfg.pronunciations.filter(
+            (line): line is string =>
+              typeof line === "string" && line.includes(" -> "),
+          )
+        : undefined;
+      substitutions = Array.isArray(cfg.tts_text_substitutions)
+        ? cfg.tts_text_substitutions.filter(
+            (line): line is string =>
+              typeof line === "string" && line.includes(" -> "),
+          )
+        : undefined;
     } catch {
       warnings.push("audio-config.yaml unreadable — TTS impact approximate");
     }
@@ -187,6 +203,12 @@ export async function computeMakeImpact(
         typeof article.frontmatter.tts_sentence_pause_sec === "number"
           ? article.frontmatter.tts_sentence_pause_sec
           : undefined,
+      ...(pronunciations !== undefined && pronunciations.length > 0
+        ? { pronunciations }
+        : {}),
+      ...(substitutions !== undefined && substitutions.length > 0
+        ? { substitutions }
+        : {}),
       audioDir,
     });
     ttsVerdictByIndex.push(judgment.verdict);

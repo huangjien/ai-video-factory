@@ -110,6 +110,15 @@ export interface TtsScene {
 
 /** The voice settings the cache key depends on. */
 export interface TtsSettings {
+  /** Film-wide pronunciation hints (MiniMax dict lines). Undefined when
+   *  the config pins none — the cache key then stays untouched. */
+  pronunciations?: string[] | undefined;
+  /** Film-wide TTS-input text substitutions, each `"原词 -> 替换词"`.
+   *  Applied to the text every provider synthesizes (homophone pins for
+   *  names dicts cannot reach — F5, the CF gateway). The cache key moves
+   *  for the whole film when set: swapping the spoken text is a voice
+   *  change by definition. */
+  substitutions?: string[] | undefined;
   /** The voice id in use. */
   voice: string;
   /** Seconds of pause between sentences. */
@@ -161,6 +170,12 @@ export interface TtsCacheKeyInput {
    * cache slot.
    */
   model: string | undefined;
+  /** Pronunciation hints that APPLY to this narration — already filtered
+   *  to lines whose head word occurs in it. Undefined/empty when none. */
+  pronunciations?: string[] | undefined;
+  /** Film-wide TTS-input substitutions — set whenever the config pins
+   *  any, so a substitution change re-keys the whole film. */
+  substitutions?: string[] | undefined;
 }
 
 /**
@@ -205,6 +220,13 @@ export function ttsCacheInputsFor(
     holdAfterSec: scene.holdAfterSec,
     leadInSec: scene.leadInSec,
     model: settings.model,
+    // Only hints whose head word occurs in THIS narration join the key —
+    // a film-wide dict must not re-synthesize scenes it cannot affect.
+    pronunciations: settings.pronunciations?.filter((line) => {
+      const head = line.split(" -> ")[0]?.trim();
+      return head !== undefined && head !== "" && scene.narration.includes(head);
+    }),
+    substitutions: settings.substitutions,
   };
 }
 
@@ -220,6 +242,8 @@ export function ttsCacheKey(input: TtsCacheKeyInput): string {
     holdAfterSec,
     leadInSec,
     model,
+    pronunciations,
+    substitutions,
   } = input;
   // The provider must be part of the key: "narrator-zh" through Voicebox and
   // "zh-CN-YunjianNeural" through Edge are different audio, and a provider
@@ -256,11 +280,23 @@ export function ttsCacheKey(input: TtsCacheKeyInput): string {
   // two different voices' worth of audio. Omitted when the backend has a
   // single output, so every pinned Edge / Voicebox key stays put.
   const modelTag = model === undefined ? "" : `model${model}\u0000`;
+  // Pronunciation hints change the spoken audio exactly like a changed
+  // narration would, but only for the scenes they match — the filter in
+  // ttsCacheInputsFor already narrowed the list, so an empty entry keeps
+  // the historical key byte-for-byte.
+  const pronTag =
+    pronunciations === undefined || pronunciations.length === 0
+      ? ""
+      : `${JSON.stringify([...pronunciations].sort())}\u0000`;
+  const subsTag =
+    substitutions === undefined || substitutions.length === 0
+      ? ""
+      : `subs${JSON.stringify([...substitutions].sort())}\u0000`;
   return (
     "sha256:" +
     createHash("sha256")
       .update(
-        `${core}\u0000${modelTag}${pauseSec ?? "-"}\u0000${speedTag}${sentencePauseTag}${holdTag}${leadInTag}${revisionTag}${narration.trim()}`,
+        `${core}\u0000${modelTag}${pronTag}${subsTag}${pauseSec ?? "-"}\u0000${speedTag}${sentencePauseTag}${holdTag}${leadInTag}${revisionTag}${narration.trim()}`,
       )
       .digest("hex")
   );
@@ -293,6 +329,10 @@ export interface TtsCacheJudgeInput {
   pauseSec?: number | undefined;
   voiceboxSpeed?: number | undefined;
   voiceboxSentencePauseSec?: number | undefined;
+  /** Film-wide pronunciation hints from audio-config.yaml. */
+  pronunciations?: string[] | undefined;
+  /** Film-wide TTS-input substitutions from audio-config.yaml. */
+  substitutions?: string[] | undefined;
   /** Directory holding `<scene.id>.wav` (+ `.json` sidecar). */
   audioDir: string;
 }
@@ -319,6 +359,8 @@ export function judgeTtsSceneCache(
       voiceboxSpeed: input.voiceboxSpeed,
       voiceboxSentencePauseSec: input.voiceboxSentencePauseSec,
       model: ttsCacheModelFor(input.providerName),
+      pronunciations: input.pronunciations,
+      substitutions: input.substitutions,
     }),
   );
   if (!existsSync(wavPath)) {

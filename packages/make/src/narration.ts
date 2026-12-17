@@ -261,7 +261,25 @@ export class FallbackNarrationProvider implements TTSProvider {
 
   async synthesize(req: TTSRequest): Promise<TTSResult> {
     let failure: unknown;
-    for (const candidate of [this.primary, ...this.alternatives]) {
+    // A pronunciation-pinned request may only go to a backend that honors
+    // the dict. Dropping the dict silently would ship exactly the
+    // mispronunciation the config was written to fix — fail instead.
+    const honorsDict = (providerName: string) =>
+      providerName === "minimax-tts";
+    const candidates = req.pronunciations?.length
+      ? [this.primary, ...this.alternatives].filter((c) =>
+          honorsDict(c.provider.name),
+        )
+      : [this.primary, ...this.alternatives];
+    if (req.pronunciations?.length && candidates.length === 0) {
+      throw new TTSError(
+        `audio-config pronunciations require direct MiniMax TTS, but no ` +
+          `backend in the narration chain honors the dict (chain: ` +
+          `${[this.primary, ...this.alternatives].map((c) => c.provider.name).join(" -> ")})`,
+        this.name,
+      );
+    }
+    for (const candidate of candidates) {
       const { provider } = candidate;
       if (this.quotaExhausted.has(provider.name)) continue;
       const voice =

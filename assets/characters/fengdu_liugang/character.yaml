@@ -1,0 +1,56 @@
+schema: character-profile/1
+id: fengdu_liugang
+name: 刘纲
+identity:
+  era_region: 清初·四川酆都县（《子不语》卷一，国初到任）
+  role: 酆都知县，禁缴阴司钱粮、缚绳下井对证的循吏
+anchors:
+  face_shape:
+    value: 三四十岁中年文官，眉目沉毅，颧骨清瘦，眼神笃定不闪
+    basis: inferred
+    note: 原文未写外貌；「毅然」「令不可」的行事由神态定妆。
+  silhouette:
+    value: 站姿挺直，井台之上不避众议，背影常与井口同框
+    basis: sourced
+    source: 原文「令毅然曰……命左右取长绳，缚而坠焉」；改编 scene_5「把手按在井沿上」
+  hair:
+    value: 深发束顶，戴清代冬挝红缨官帽，帽檐压眉
+    basis: inferred
+    note: 国初知县礼服设定；井底脱帽场合以束发网巾示人。
+  costume:
+    value: 青色补服官袍，胸背方形补子金线暗纹，腰束丝绦；井底一场前襟濡湿
+    basis: sourced
+    source: 改编 scene_7/9/13「青色官服」「补子上的金线」「前襟湿了一片」
+  props:
+    value: 缚身下井的长绳；无棺（备棺属民间传说，原文无此细节，本片不给他配棺）
+    basis: sourced
+    source: 原文「命左右取长绳，縛而墜焉」；备棺标注见改编 §1
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Male_Announcer
+    provider: minimax
+    note: 本片单旁白，角色无独立配音。
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: 同上。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: superseded
+    file: refs/gongbi/v3.jpg
+  - style: gongbi
+    version: v4
+    status: approved
+    file: refs/gongbi/v4.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-17T21:16:09.331Z

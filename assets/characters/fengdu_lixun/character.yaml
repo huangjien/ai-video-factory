@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: fengdu_lixun
+name: 李诜
+identity:
+  era_region: 清初·四川酆都县（《子不语》卷一）
+  role: 刘纲的幕客，豪士，戆直多问，触关羽之讳而殒
+anchors:
+  face_shape:
+    value: 四十上下长脸豪客，浓眉阔口，笑意里带莽气；发问时神情戆直不知忌讳
+    basis: inferred
+    note: 原文仅记「其幕客李诜，豪士也」「李素戆」；面相为定妆设定。
+  silhouette:
+    value: 身形比刘纲略高略壮，行动带武人气，下井与出井始终抢在半步
+    basis: sourced
+    source: 原文「豪士也，谓令曰：吾欲知鬼神之情狀，請與子俱」「亦縛而墜焉」
+  hair:
+    value: 深发束网巾，鬓角厚
+    basis: inferred
+    note: 幕客便服发式设定。
+  costume:
+    value: 绯褐色幕客袍（区别于刘纲的青色官服），腰束布带，无补子
+    basis: sourced
+    source: 改编 scene_12「绯袍幕客」；与刘纲青袍同框可辨
+  props:
+    value: 缚身的绳索；背上一方玉印印痕（结局一场，印处衣袍不坏）
+    basis: sourced
+    source: 原文「取匣中玉印方尺許，解李袍背印之」「惟背間有印處不壞」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-17T21:16:09.636Z

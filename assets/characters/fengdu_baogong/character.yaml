@@ -1,0 +1,51 @@
+schema: character-profile/1
+id: fengdu_baogong
+name: 包阎罗
+identity:
+  era_region: 阴司·酆都井底殿上（《子不语》卷一）
+  role: 阴司主事者，包阎罗，接刘纲陈情、断钱粮之诬
+anchors:
+  face_shape:
+    value: 年七十馀老者，容貌方严，额方颌阔，眉骨高而目光沉肃，月牙形的印堂纹
+    basis: sourced
+    source: 原文「上有冕旒而坐者，年七十餘，容貌方嚴」；月牙额纹取包公图像成法
+  silhouette:
+    value: 端坐殿上，冕旒垂面，身形魁伟，下阶相迎时步履沉缓有威
+    basis: sourced
+    source: 原文「公下階迎，揖以上坐」
+  hair:
+    value: 冕旒之下见灰白鬓发，网巾收拢
+    basis: inferred
+    note: 「年七十馀」的发色设定。
+  costume:
+    value: 深玄色冕服，金线十二章暗纹，冕旒玉串垂前，腰间玉带
+    basis: sourced
+    source: 原文「冕旒而坐」；配色依宋以来包公图像成法
+  props:
+    value: 案上玉匣，内盛方尺玉印（印李诜背的那一方）
+    basis: sourced
+    source: 原文「取匣中玉印方尺許」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: superseded
+    file: refs/gongbi/v3.jpg
+  - style: gongbi
+    version: v4
+    status: superseded
+    file: refs/gongbi/v4.jpg
+  - style: gongbi
+    version: v5
+    status: approved
+    file: refs/gongbi/v5.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-17T21:16:09.898Z

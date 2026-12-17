@@ -17,6 +17,17 @@ export class CloudflareMinimaxTTSProvider implements TTSProvider {
   constructor(private readonly speed = 1) {}
 
   async synthesize(req: TTSRequest): Promise<TTSResult> {
+    // The gateway rejects pronunciation_dict outright (validated field
+    // list), so a dict request here would be SILENTLY mispronounced —
+    // audio-config pins pronunciations precisely because a name reads
+    // wrong without them. Fail loudly instead of degrading.
+    if (req.pronunciations?.length) {
+      throw new TTSError(
+        "pronunciation_dict is not supported on the Cloudflare gateway — " +
+          "audio-config pronunciations require direct MiniMax TTS",
+        this.name,
+      );
+    }
     const account = process.env["CLOUDFLARE_ACCOUNT_ID"];
     const token = process.env["CLOUDFLARE_API_TOKEN"];
     if (!account || !token) {

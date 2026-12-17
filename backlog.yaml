@@ -5605,46 +5605,6 @@ ideas:
       eligible: true
       judged_at: 2026-12-16T00:26:12.485Z
     drop_reason: 影片已发布完毕（四渠道链接在案），不再作为开放选题重拍
-  - id: 2026-12-16-欧-亨利-绿门-the-green-door
-    topic: 欧·亨利《绿门》The Green Door
-    status: drafted
-    source: manual
-    created: 2026-12-16
-    note: 街头递来的卡片上只有三个字。跟着鲁道夫走进楼道，用脚步声和门的颜色制造悬念。 英文底本见 The Four
-      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
-    anchors:
-      - The Green Door
-    lang: zh-CN
-    kind: novel
-    judge:
-      score: 92
-      rank: 2
-      eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
-    drafting_at: 2026-12-16T11:00:05.711Z
-    project: 欧-亨利-绿门-the-green-door
-    drafted_at: 2026-12-16T11:03:11.323Z
-    progress:
-      script-review: 2026-12-16T13:18:32.959Z
-      characters: 2026-12-16T15:41:20.109Z
-      storyboard-frames: 2026-12-17T06:43:09.822Z
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T06:43:11.625Z"}'
-      make-zh: 2026-12-17T06:48:08.843Z
-      translate-en: 2026-12-17T06:51:12.250Z
-      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T06:51:24.329Z"}'
-      make-en: 2026-12-17T06:57:11.684Z
-      publish-yt-zh: 2026-12-17T06:59:42.817Z
-      publish-yt-en: 2026-12-17T07:01:20.591Z
-      vertical-zh: 2026-12-17T07:17:37.927Z
-      vertical-en: 2026-12-17T07:26:41.433Z
-      shorts-zh: 2026-12-17T07:27:00.661Z
-      shorts-en: 2026-12-17T07:27:07.914Z
-      publish-zh: 2026-12-17T07:33:19.809Z
-      publish-wechat-zh: 2026-12-17T08:12:43.179Z
-    quality:
-      sfx: real
-      voice: split
-      at: 2026-12-17T06:57:11.711Z
   - id: 2026-12-16-欧-亨利-黄狗回忆录-memoirs-of-a-yellow-dog
     topic: 欧·亨利《黄狗回忆录》Memoirs of a Yellow Dog
     status: idea
@@ -5755,46 +5715,6 @@ ideas:
     duration: 135
     kind: novel
     drop_reason: 篇目太常见
-  - id: 2026-12-16-偷桃-蒲松龄
-    topic: 《偷桃》｜蒲松龄
-    status: drafted
-    source: manual
-    created: 2026-12-16
-    note: 正月演春，台上父子被点名取鲜桃。用孩子仰望的视线串起高空与台下，保留童年目击者的口吻。 按原文顺序揭晓。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第01卷#偷桃
-    anchors:
-      - 偷桃
-    lang: zh-CN
-    duration: 210
-    kind: novel
-    judge:
-      score: 100
-      rank: 1
-      eligible: true
-      judged_at: 2026-12-16T01:00:05.879Z
-    drafting_at: 2026-12-16T01:00:35.084Z
-    project: 偷桃-蒲松龄
-    drafted_at: 2026-12-16T01:02:49.534Z
-    progress:
-      script-review: 2026-12-16T06:47:16.813Z
-      characters: 2026-12-16T06:52:23.891Z
-      storyboard-frames: 2026-12-16T07:17:30.078Z
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-16T07:30:30.426Z"}'
-      make-zh: 2026-12-16T07:21:28.409Z
-      translate-en: 2026-12-16T07:39:19.666Z
-      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-16T07:39:57.006Z"}'
-      make-en: 2026-12-16T07:44:48.106Z
-      publish-yt-zh: 2026-12-16T07:48:01.123Z
-      vertical-zh: 2026-12-16T07:52:41.136Z
-      shorts-zh: 2026-12-16T07:53:00.213Z
-      vertical-en: 2026-12-16T07:58:57.785Z
-      publish-yt-en: 2026-12-16T08:04:38.473Z
-      shorts-en: 2026-12-16T08:04:46.297Z
-      publish-zh: 2026-12-16T08:06:26.648Z
-    quality:
-      sfx: mock
-      voice: split
-      at: 2026-12-16T07:44:48.129Z
   - id: 2026-12-16-酒友-蒲松龄
     topic: 《酒友》｜蒲松龄
     status: idea
@@ -6059,4 +5979,125 @@ ideas:
       rank: 7
       eligible: true
       judged_at: 2026-12-16T18:48:39.394Z
+  - id: 2026-12-16-欧-亨利-绿门-the-green-door
+    topic: 欧·亨利《绿门》The Green Door
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 街头递来的卡片上只有三个字。跟着鲁道夫走进楼道，用脚步声和门的颜色制造悬念。 英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - The Green Door
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 92
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+    drafting_at: 2026-12-16T11:00:05.711Z
+    project: 欧-亨利-绿门-the-green-door
+    drafted_at: 2026-12-16T11:03:11.323Z
+    progress:
+      script-review: 2026-12-16T13:18:32.959Z
+      characters: 2026-12-16T15:41:20.109Z
+      storyboard-frames: 2026-12-17T06:43:09.822Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T06:43:11.625Z"}'
+      make-zh: 2026-12-17T06:48:08.843Z
+      translate-en: 2026-12-17T06:51:12.250Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T06:51:24.329Z"}'
+      make-en: 2026-12-17T06:57:11.684Z
+      publish-yt-zh: 2026-12-17T06:59:42.817Z
+      publish-yt-en: 2026-12-17T07:01:20.591Z
+      vertical-zh: 2026-12-17T07:17:37.927Z
+      vertical-en: 2026-12-17T07:26:41.433Z
+      shorts-zh: 2026-12-17T07:27:00.661Z
+      shorts-en: 2026-12-17T07:27:07.914Z
+      publish-zh: 2026-12-17T07:33:19.809Z
+      publish-wechat-zh: 2026-12-17T08:12:43.179Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-17T06:57:11.711Z
+    links:
+      yt-zh: https://youtu.be/H6DN-b9RcGI
+      yt-en: https://youtu.be/R6OxaqnuT7M
+      shorts-zh: https://youtu.be/cysFysr8irM
+      shorts-en: https://youtu.be/1BHw2SKU6I4
+      bili-zh: https://www.bilibili.com/video/BV1xpmoz6Eyo
+      wechat-zh: https://weixin.qq.com/sph/ApsefYa2p
+    publish:
+      yt-zh:
+        title: 《绿门》｜欧·亨利 · 短篇小说 · 有声连环画
+        publishedAt: 2026-12-17T06:59:42.816Z
+      yt-en:
+        title: The Green Door | O. Henry | Animated Short Story
+        publishedAt: 2026-12-17T07:01:20.590Z
+      bili-zh:
+        title: 绿门｜欧·亨利短篇，选自《四百万》
+        visible: 1
+        publishedAt: 2026-12-17T07:29:33Z
+      wechat-zh:
+        title: 绿门 微信视频号
+        description: 百老汇街头，有人往鲁道夫手里塞了一张卡片。卡片上只有三个英文单词：The Green Door。绿门。
+        topics:
+          - 欧·亨利
+          - 绿门
+          - 短篇小说
+          - 名著改编
+          - 外国文学
+        durationSec: 392.43
+        width: 1920
+        height: 1080
+        collection: 欧亨利短篇
+        visible: 1
+        publishedAt: 2026-12-17T08:12:07Z
+        videoId: export/UzFfBgAAxPeJGAt5AzvFkszT4DCaWSksgvy6olRpOneXFco6Yg
+  - id: 2026-12-16-偷桃-蒲松龄
+    topic: 《偷桃》｜蒲松龄
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 正月演春，台上父子被点名取鲜桃。用孩子仰望的视线串起高空与台下，保留童年目击者的口吻。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第01卷#偷桃
+    anchors:
+      - 偷桃
+    lang: zh-CN
+    duration: 210
+    kind: novel
+    judge:
+      score: 100
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-16T01:00:05.879Z
+    drafting_at: 2026-12-16T01:00:35.084Z
+    project: 偷桃-蒲松龄
+    drafted_at: 2026-12-16T01:02:49.534Z
+    progress:
+      script-review: 2026-12-16T06:47:16.813Z
+      characters: 2026-12-16T06:52:23.891Z
+      storyboard-frames: 2026-12-16T07:17:30.078Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-16T07:30:30.426Z"}'
+      make-zh: 2026-12-16T07:21:28.409Z
+      translate-en: 2026-12-16T07:39:19.666Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-16T07:39:57.006Z"}'
+      make-en: 2026-12-16T07:44:48.106Z
+      publish-yt-zh: 2026-12-16T07:48:01.123Z
+      vertical-zh: 2026-12-16T07:52:41.136Z
+      shorts-zh: 2026-12-16T07:53:00.213Z
+      vertical-en: 2026-12-16T07:58:57.785Z
+      publish-yt-en: 2026-12-16T08:04:38.473Z
+      shorts-en: 2026-12-16T08:04:46.297Z
+      publish-zh: 2026-12-16T08:06:26.648Z
+    quality:
+      sfx: mock
+      voice: split
+      at: 2026-12-16T07:44:48.129Z
+    links:
+      yt-zh: https://youtu.be/uJ_WY0bmb9o
+      yt-en: https://youtu.be/LYQquBA_IMM
+      shorts-zh: https://youtu.be/j1y8EiGGa9g
+      shorts-en: https://youtu.be/jVGZe9Jc9L4
+      bili-zh: https://www.bilibili.com/video/BV13imUzfEfw
+      wechat-zh: https://weixin.qq.com/sph/ACI7h1m91
 

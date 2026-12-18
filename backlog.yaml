@@ -127,6 +127,8 @@ ideas:
     drafted_at: 2026-11-23 20:40:22.804000+00:00
     links:
       yt-en: https://youtu.be/PU6vSrkdyEQ
+    progress:
+      closed: 2026-12-18T12:47:18.126Z
   - id: 2026-11-23-中印欧神话对比-2-人神边界与行动伦理-chinese-indian-europ
     topic: "中印欧神话对比 2：人神边界与行动伦理 Chinese-Indian-European myth 2: the human-divine
       boundary and action ethics"
@@ -271,6 +273,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/A1SYqHn4Z
     progress:
       publish-wechat-zh: 2026-12-14T12:14:00.000Z
+      closed: 2026-12-18T12:47:19.858Z
     publish:
       wechat-zh:
         title: 谁跨过人神边界？封神、降世与偿命
@@ -458,6 +461,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/ACTe0womC
     progress:
       publish-wechat-zh: 2026-12-14T18:30:24Z
+      closed: 2026-12-18T12:47:21.555Z
     publish:
       wechat-zh:
         title: 凭什么由你统治？
@@ -658,6 +662,26 @@ ideas:
       yt-zh: https://youtu.be/hh6jMal-EMc
       yt-en: https://youtu.be/DeWraSDZotU
       bili-zh: https://www.bilibili.com/video/BV12kyqz5Ede
+      wechat-short-zh: https://weixin.qq.com/sph/ArRkXB3M4
+      yt-short-zh: https://youtu.be/wWztG0sYZGY
+    publish:
+      wechat-short-zh:
+        title: 神话能决定国民性吗？
+        description: 「中国人和希腊人不一样」「印度人宿命、欧洲人好斗」——这类判断都从神话推起。但马林诺夫斯基说，神话不是现实的镜子，而是行动的章程。神话本身推不出国民性，能推出的是：一个社会持续从神话里取用什么。
+        topics:
+          - 神话比较
+          - 中印欧神话
+          - 国民性
+          - 文化史
+        durationSec: 160.102
+        width: 608
+        height: 1080
+        visible: 1
+        source: wWztG0sYZGY
+        publishedAt: 2026-12-18T09:42:06Z
+    progress:
+      publish-wechat-zh: 2026-12-18T09:42:06Z
+      closed: 2026-12-18T12:47:23.137Z
   - id: 2026-11-23-中印欧神话对比-5-时间与灾难-循环还是线性-chinese-indian-eu
     topic: "中印欧神话对比 5：时间与灾难——循环还是线性 Chinese-Indian-European myth 5: time and
       catastrophe — cyclic or linear"
@@ -832,6 +856,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/AoWJdCfQM
     progress:
       publish-wechat-zh: 2026-12-14T18:32:17Z
+      closed: 2026-12-18T12:47:24.581Z
     publish:
       wechat-zh:
         title: 循环还是线性？三大文明的时间观
@@ -870,6 +895,25 @@ ideas:
       yt-zh: https://youtu.be/TO-ltes6okk
       yt-en: https://youtu.be/WezYzWOYfc8
       bili-zh: https://www.bilibili.com/video/BV1Wmse6vERR
+      wechat-zh: https://weixin.qq.com/sph/ACGiuSinx
+    publish:
+      wechat-zh:
+        title: 玄武门之变：门禁与被改写的历史
+        description: 公元626年7月2日清晨，长安城玄武门外，几十名骑兵冲出，兄弟阋墙，一个朝廷两个权力中心。门禁由谁把守，谁就能决定谁走进太极宫。这次伏杀改写的不只是继承顺序，还有此后千年的权限边界。
+        topics:
+          - 玄武门之变
+          - 李世民
+          - 唐朝历史
+          - 权力边界
+        durationSec: 215.435
+        width: 1920
+        height: 1080
+        visible: 1
+        source: TO-ltes6okk
+        publishedAt: 2026-12-18T09:51:31Z
+    progress:
+      publish-wechat-zh: 2026-12-18T09:51:31Z
+      closed: 2026-12-18T12:47:25.990Z
   - id: 2026-11-19-李世民的双面人生-li-shimin-from-young-war-prince
     topic: 李世民的双面人生 Li Shimin from young war prince to emperor
     status: dropped
@@ -910,6 +954,8 @@ ideas:
     links:
       yt-zh: https://youtu.be/S1KwgFXZjA0
       bili-zh: https://www.bilibili.com/video/BV1oZyWzdEVY
+    progress:
+      closed: 2026-12-18T12:47:27.477Z
   - id: 2026-11-19-工笔画-gongbi-painting-the-engineering-of-l
     topic: 工笔画 Gongbi painting, the engineering of line and layered color
     status: drafted
@@ -980,7 +1026,7 @@ ideas:
       at: 2026-12-13 00:07:18.631000+00:00
   - id: 2026-11-19-说书人传统-the-chinese-oral-storyteller-tradi
     topic: 说书人传统 The Chinese oral storyteller tradition
-    status: proposed
+    status: idea
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "A living oral art with famous performers to draw on; explains why one
@@ -1115,6 +1161,30 @@ ideas:
       - 李渊
       - 长安太极宫玄武门
     drop_reason: 孪生：主叙事已发布 BV1Wmse6vERR
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AKyZs0hz1
+      yt-zh: https://youtu.be/3XByY-Oet78
+    publish:
+      wechat-zh:
+        title: 玄武门之变
+        description: '626年7月2日清晨，长安城玄武门外，三十多名骑兵突然冲出——几十分钟后，大唐帝国的太子李建成与齐王李元吉当场殒命。这就是改变中国历史走向的"玄武门之变"。
+          为什么英明神武的"天可汗"李世民，一定要对自己的亲兄弟兵戎相见？本期视频带你回到1300多年前那个血腥的清晨，看懂初唐的权力格局、天策府的崛起，以及那场改写中国继承制度的政变。
+          📌 视频看点： • 玄武门之变前的权力裂痕 • 太子党与秦王党的生死博弈 • 突厥进犯：政变的导火索 • 临湖殿那一声喊的真相 •
+          贞观之治与未解的继承困局 📚 参考资料： 《资治通鉴·唐纪》 《旧唐书·太宗本纪》 《新唐书·太宗本纪》 #玄武门 #玄武门之变 #'
+        topics:
+          - 玄武门
+          - 玄武门之变
+          - 李世民
+          - 唐朝历史
+          - 贞观之治
+        durationSec: 342
+        source: 3XByY-Oet78
+        width: 1920
+        height: 1080
+        visible: 1
+        publishedAt: 2026-12-13T15:42:55.000Z
+    progress:
+      publish-wechat-zh: 2026-12-13T15:42:55.000Z
   - id: 2026-11-19-玄武门之前-李世民的四大战役
     topic: 玄武门之前：李世民的四大战役
     status: dropped
@@ -1309,6 +1379,8 @@ ideas:
     links:
       yt-zh: https://youtu.be/dMElCa6FDU0
       bili-zh: https://www.bilibili.com/video/BV15VyQzhE3w
+    progress:
+      closed: 2026-12-18T12:47:28.910Z
   - id: 2026-11-19-when-ai-grades-its-own-homework
     topic: When AI Grades Its Own Homework
     status: drafted
@@ -1336,6 +1408,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/A3YXoJvtP
     progress:
       publish-wechat-zh: 2026-12-14T18:19:29Z
+      closed: 2026-12-18T12:47:30.300Z
     publish:
       wechat-zh:
         title: 当AI批改AI的作业
@@ -1616,6 +1689,7 @@ ideas:
       publish-wechat-zh: 2026-12-18T08:58:15.346Z
       publish-bili-zh: 2026-12-18T08:58:49.373Z
       publish-zh: 2026-12-18T08:58:49.373Z
+      closed: 2026-12-18T12:47:31.667Z
     quality:
       sfx: real
       voice: single
@@ -1659,6 +1733,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/AB5h2bQqb
     progress:
       publish-wechat-zh: 2026-12-12T21:09:17.000Z
+      closed: 2026-12-18T12:47:33.023Z
     publish:
       wechat-zh:
         title: 停战而非和平
@@ -1970,6 +2045,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/A2dvv31Eg
     progress:
       publish-wechat-zh: 2026-12-14T18:21:48Z
+      closed: 2026-12-18T12:47:34.433Z
     publish:
       wechat-zh:
         title: 军队为什么要养一支职业敌人
@@ -2048,6 +2124,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/AwBOEezEU
     progress:
       publish-wechat-zh: 2026-12-14T18:26:23Z
+      closed: 2026-12-18T12:47:35.835Z
     publish:
       wechat-zh:
         title: 航母着舰为什么最危险
@@ -2082,6 +2159,8 @@ ideas:
     links:
       yt-zh: https://youtu.be/qWaisavWp3E
       bili-zh: https://www.bilibili.com/video/BV1Dosv67EaV
+    progress:
+      closed: 2026-12-18T12:47:37.363Z
   - id: 2026-11-19-为什么预备役存在
     topic: 为什么预备役存在
     status: drafted
@@ -2103,6 +2182,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/A1ZHrgQLz
     progress:
       publish-wechat-zh: 2026-12-14T18:34:18Z
+      closed: 2026-12-18T12:47:38.829Z
     publish:
       wechat-zh:
         title: 国防的弹性扩缩容
@@ -2139,6 +2219,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/AkBkdSOF9
     progress:
       publish-wechat-zh: 2026-12-14T12:20:56.000Z
+      closed: 2026-12-18T12:47:40.193Z
     publish:
       wechat-zh:
         title: 军队为什么需要总参谋部
@@ -2307,6 +2388,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/Av4J7gEbQ
     progress:
       publish-wechat-zh: 2026-12-14T18:28:17Z
+      closed: 2026-12-18T12:47:41.586Z
     publish:
       wechat-zh:
         title: AI答对一千次还不能退款吗
@@ -2385,6 +2467,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/AyjrxfeLN
     progress:
       publish-wechat-zh: 2026-12-13T17:34:49.000Z
+      closed: 2026-12-18T12:47:43.094Z
     publish:
       wechat-zh:
         title: 布里尔分数
@@ -2644,6 +2727,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/AFdDfCRhU
     progress:
       publish-wechat-zh: 2026-12-14T12:01:03.829Z
+      closed: 2026-12-18T12:47:44.477Z
     publish:
       wechat-zh:
         title: 告警为什么没人看了
@@ -2653,6 +2737,9 @@ ideas:
         durationSec: 299
         visible: 1
         source: AxMBl8a-wGI
+        width: 1920
+        height: 1080
+        publishedAt: 2026-12-13T17:38:19.000Z
   - id: 2026-11-19-when-the-preview-lies
     topic: When the preview lies
     status: dropped
@@ -2731,8 +2818,11 @@ ideas:
       yt-zh: https://youtu.be/AA9tEk82Nc4
       bili-zh: https://www.bilibili.com/video/BV1NYyJztE9s
       wechat-zh: https://weixin.qq.com/sph/AUrf3N30r
+      wechat-short-zh: https://weixin.qq.com/sph/A0jQyn9U9
+      yt-short-zh: https://youtu.be/76vVuSHjzT8
     progress:
       publish-wechat-zh: 2026-12-13T15:10:44.000Z
+      closed: 2026-12-18T12:47:45.941Z
     publish:
       wechat-zh:
         title: 实弹对抗演习怎么打
@@ -2747,6 +2837,20 @@ ideas:
         durationSec: 360.815
         visible: 1
         source: AA9tEk82Nc4
+        publishedAt: 2026-12-13T15:10:44Z
+      wechat-short-zh:
+        title: 实弹对抗演习怎么打
+        description: 实弹对抗演习到底怎么打？两支部队真的用实弹互相对射吗？这期视频按公开报道里的典型流程拆解：对抗环节与实弹环节在同一想定下分开组织；导演部像「权威服务器」一样集中裁决，未经统裁确认的战果一律不计入；实弹只打提前划定的预设靶区与安全射界；步兵近战用空包弹，装备毁伤靠激光模拟对抗器记录命中；最后用一个「10辆坦克、4次命中、折算扣3辆」的示意算例，走完从事件记录到胜负判定的完整链路。
+        topics:
+          - 军事科普
+          - 对抗演习
+          - 实弹演习
+          - 军事训练
+        durationSec: 172.269
+        width: 608
+        height: 1080
+        visible: 1
+        source: 76vVuSHjzT8
         publishedAt: 2026-12-13T15:10:44Z
   - id: 2026-11-20-ai-代理-有三种使用模式-1-管道式-做完一步移交给下一步-2-编排式-通过编
     topic: AI 代理，有三种使用模式：（1）管道式（做完一步移交给下一步），（2）编排式（通过编排器来指挥），（3）白板式（每个 AI
@@ -2848,6 +2952,7 @@ ideas:
       vertical-en: 2026-12-13 16:39:28.708000+00:00
       shorts-en: 2026-12-13 16:39:39.696000+00:00
       publish-yt-en: 2026-12-13 16:42:00.446000+00:00
+      closed: 2026-12-18T12:47:47.530Z
     quality:
       sfx: mock
       voice: single
@@ -2985,6 +3090,7 @@ ideas:
       yt-short-zh: https://youtu.be/5z9NUxRx7Nc
       yt-short-en: https://youtu.be/NTdHBTwzKHo
       wechat-zh: https://weixin.qq.com/sph/AvmVsIcVk
+      wechat-short-zh: https://weixin.qq.com/sph/ATgbXGOIl
     publish:
       wechat-zh:
         title: 李世民到底长什么样
@@ -3000,6 +3106,21 @@ ideas:
         durationSec: 360.234
         visible: 1
         source: ClEDuCEsnmU
+        publishedAt: 2026-12-13T15:03:32Z
+      wechat-short-zh:
+        title: 李世民到底长什么样
+        description: 一张画里，李世民坐在步辇上；另一张画里，他穿着黄袍站着。两张都叫唐太宗像，哪张更接近真人？
+        topics:
+          - 李世民
+          - 唐太宗
+          - 历史考证
+          - 步辇图
+          - 阎立本
+        durationSec: 154.598
+        width: 608
+        height: 1080
+        visible: 1
+        source: 5z9NUxRx7Nc
         publishedAt: 2026-12-13T15:03:32Z
   - id: 2026-11-20-why-slow-narration-holds-attention-the-c
     topic: "Why slow narration holds attention: the craft of the pause"
@@ -3203,6 +3324,7 @@ ideas:
       yt-short-zh: https://youtu.be/9mmDe9N5v4U
       yt-short-en: https://youtu.be/uqirF3cUS7U
       wechat-zh: https://weixin.qq.com/sph/AHGtBmooQ
+      wechat-short-zh: https://weixin.qq.com/sph/ArzwTWkaU
     publish:
       wechat-zh:
         title: 只想让雨动，画却歪了
@@ -3218,6 +3340,20 @@ ideas:
         visible: 1
         source: iUoxonk-b30
         publishedAt: 2026-12-14T18:36:36Z
+      wechat-short-zh:
+        title: 只想让雨动，画却歪了
+        description: 你只想让画里的雨往下落，结果先动的是屋檐。檐角一抖，窗框跟着弯，连挂灯笼的墙都像在呼吸。
+        topics:
+          - 局部动画
+          - 图层蒙版
+          - 插画教程
+          - 雨夜场景
+        durationSec: 167.068
+        width: 608
+        height: 1080
+        visible: 1
+        source: 9mmDe9N5v4U
+        publishedAt: 2026-12-13T15:13:32Z
   - id: 2026-11-20-没有词级时间戳时-字幕是如何与语音同步的
     topic: 没有词级时间戳时，字幕是如何与语音同步的
     status: dropped
@@ -3651,6 +3787,25 @@ ideas:
     links:
       yt-zh: https://youtu.be/H3jegVHA3bQ
       bili-zh: https://www.bilibili.com/video/BV1cWyuz9E5J
+      wechat-zh: https://weixin.qq.com/sph/A1Zmi8MNR
+    publish:
+      wechat-zh:
+        title: 749年，府兵名存实亡
+        description: 公元749年，唐玄宗下诏改府兵为募兵。兵农合一的底色褪了，募兵顶上：士兵职业化、户籍松动、军费落到国家头上。两千年兵制演变里，这一年是真正的拐点。
+        topics:
+          - 兵制史
+          - 府兵制
+          - 募兵制
+          - 中国军事史
+        durationSec: 204.405
+        width: 1920
+        height: 1080
+        visible: 1
+        source: H3jegVHA3bQ
+        publishedAt: 2026-12-18T09:49:13Z
+    progress:
+      publish-wechat-zh: 2026-12-18T09:49:13Z
+      closed: 2026-12-18T12:47:48.812Z
   - id: 2026-11-26-火神干什么活-祝融-阿耆尼与赫淮斯托斯的三份差事
     topic: 火神干什么活：祝融、阿耆尼与赫淮斯托斯的三份差事
     status: drafted
@@ -3670,6 +3825,26 @@ ideas:
     links:
       yt-zh: https://youtu.be/fOsZv8YyWBA
       bili-zh: https://www.bilibili.com/video/BV1Dv1pz2EQc
+      wechat-short-zh: https://weixin.qq.com/sph/A3cpO1bOk
+      yt-short-zh: https://youtu.be/gxqAjY8hdEw
+    publish:
+      wechat-short-zh:
+        title: 火神都干什么活？三份考勤表
+        description: 同挂着火神的名号，差事却完全不一样：一个烧宫室，一个把供品送上神界，一个在火山下打铁，还顺手织网。祝融、阿耆尼、赫淮斯托斯——三份差事拼出同一张分工表。
+        topics:
+          - 神话比较
+          - 火神
+          - 世界神话
+          - 文化史
+        durationSec: 179.049
+        width: 608
+        height: 1080
+        visible: 1
+        source: gxqAjY8hdEw
+        publishedAt: 2026-12-18T09:40:27Z
+    progress:
+      publish-wechat-zh: 2026-12-18T09:40:27Z
+      closed: 2026-12-18T12:47:50.124Z
   - id: 2026-11-26-谁被允许下阴间-阎罗-阎摩与赫尔墨斯的三套规则
     topic: 谁被允许下阴间：阎罗、阎摩与赫尔墨斯的三套规则
     status: drafted
@@ -3695,6 +3870,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/AdQcxNNDW
     progress:
       publish-wechat-zh: 2026-12-14T12:26:33.000Z
+      closed: 2026-12-18T12:47:51.515Z
     publish:
       wechat-zh:
         title: 谁被允许下阴间
@@ -3736,6 +3912,8 @@ ideas:
       yt-zh: https://youtu.be/ks_LpcImNek
       yt-en: https://youtu.be/ka0BsxbrlYM
       wechat-zh: https://weixin.qq.com/sph/ABYZvcfwI
+      wechat-short-zh: https://weixin.qq.com/sph/AwQuAsQay
+      yt-short-zh: https://youtu.be/9sxUvbSWf_A
     progress:
       closed: 2026-12-08 23:11:25.281000+00:00
       publish-wechat-zh: 2026-12-14T12:11:44.000Z
@@ -3755,6 +3933,21 @@ ideas:
         visible: 1
         source: ks_LpcImNek
         publishedAt: 2026-12-14T12:11:44Z
+      wechat-short-zh:
+        title: 真王怎么验出来
+        description: 从“把两个女儿嫁给接班人”，到“找回失踪的祭马”，再到“带着祖先的故事归乡”——同样是检验王者资格，三套文本放置证据的位置并不相同。
+        topics:
+          - 真王
+          - 禅让
+          - 失踪祭马
+          - 摩诃婆罗多
+          - 古希腊史诗
+        durationSec: 144.684
+        width: 608
+        height: 1080
+        visible: 1
+        source: 9sxUvbSWf_A
+        publishedAt: 2026-12-13T15:15:09Z
   - id: 2026-11-26-ai说有九成把握时-它真的对九成吗
     topic: AI说有九成把握时，它真的对九成吗？
     status: drafted
@@ -3817,6 +4010,8 @@ ideas:
     links:
       yt-zh: https://youtu.be/GYKHvxE7uy4
       bili-zh: https://www.bilibili.com/video/BV1gc1szUEwK
+    progress:
+      closed: 2026-12-18T12:47:52.790Z
   - id: 2026-11-26-ai能不能先在暗处试错
     topic: AI能不能先在暗处试错？
     status: drafted
@@ -4906,6 +5101,7 @@ ideas:
       publish-yt-zh: 2026-12-13 09:09:59.212000+00:00
       vertical-zh: 2026-12-13 09:17:58.220000+00:00
       shorts-zh: 2026-12-13 09:23:42.006000+00:00
+      closed: 2026-12-18T12:47:54.154Z
     drafting_at: 2026-12-13 05:14:42.842000+00:00
     drafted_at: 2026-12-13 05:18:23.611000+00:00
     quality:
@@ -5061,8 +5257,12 @@ ideas:
     kind: novel
     links:
       wechat-zh: https://weixin.qq.com/sph/ArVhzVsLv
+      wechat-short-zh: https://weixin.qq.com/sph/AQV5GtPZ4
+      yt-short-zh: https://youtu.be/GJ5A3fiaEbg
+      yt-zh: https://youtu.be/MT5UBTnrlEY
     progress:
       publish-wechat-zh: 2026-12-10 23:27:38.252000+00:00
+      closed: 2026-12-18T12:47:55.480Z
     publish:
       wechat-zh:
         title: 《财神与爱神》｜欧·亨利
@@ -5078,6 +5278,20 @@ ideas:
         visible: 1
         source: MT5UBTnrlEY
         publishedAt: 2026-12-10 23:25:35+00:00
+      wechat-short-zh:
+        title: 欧·亨利《财神与爱神》
+        description: 儿子求婚在即，父亲却束手无策。一位神秘来客带着一只土气的旧提包登门，事情解决得出奇地快——方式也出奇地怪。欧·亨利式的交换，从来不按常理出牌。
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 文学
+          - 有声书
+        durationSec: 169.157
+        width: 608
+        height: 1080
+        visible: 1
+        source: GJ5A3fiaEbg
+        publishedAt: 2026-12-17T09:20:53Z
   - id: 2026-12-10-欧-亨利-十月与六月-october-and-june-一封拒婚信说两人年纪差得
     topic: 欧·亨利《十月与六月》October and June：一封拒婚信说两人年纪差得太多，他还是坐上火车当面问
     status: drafted
@@ -5089,6 +5303,7 @@ ideas:
       wechat-short-zh: https://weixin.qq.com/sph/A36rdDXci
     progress:
       publish-wechat-zh: 2026-12-10 23:27:38.253000+00:00
+      closed: 2026-12-18T12:47:56.872Z
     publish:
       wechat-zh:
         title: 欧亨利短篇十月与六月
@@ -6001,6 +6216,7 @@ ideas:
       publish-bili-zh: 2026-12-18T00:29:39.669Z
       publish-douyin-vertical: 2026-12-18T00:29:39.669Z
       publish-wechat-zh: 2026-12-18T07:17:42.400Z
+      closed: 2026-12-18T12:47:58.146Z
     quality:
       sfx: real
       voice: single
@@ -6159,6 +6375,7 @@ ideas:
       shorts-en: 2026-12-17T07:27:07.914Z
       publish-zh: 2026-12-17T07:33:19.809Z
       publish-wechat-zh: 2026-12-17T08:12:43.179Z
+      closed: 2026-12-18T12:47:59.483Z
     quality:
       sfx: real
       voice: split
@@ -6233,6 +6450,7 @@ ideas:
       publish-yt-en: 2026-12-16T08:04:38.473Z
       shorts-en: 2026-12-16T08:04:46.297Z
       publish-zh: 2026-12-16T08:06:26.648Z
+      closed: 2026-12-18T12:48:00.870Z
     quality:
       sfx: mock
       voice: split
@@ -6244,4 +6462,1141 @@ ideas:
       shorts-en: https://youtu.be/jVGZe9Jc9L4
       bili-zh: https://www.bilibili.com/video/BV13imUzfEfw
       wechat-zh: https://weixin.qq.com/sph/ACI7h1m91
+  - id: 2026-12-18-34年-738页-上千个故事-克里斯托弗-布克发现所有故事只有7种基本情节
+    topic: 34年·738页·上千个故事：克里斯托弗·布克发现所有故事只有7种基本情节
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/Az9V1lW9c
+      yt-zh: https://youtu.be/SnBr1-PzUy0
+    publish:
+      wechat-zh:
+        title: 所有故事，只有7种？
+        description: 一个人花了三十四年，写出738页，分析了上千部小说和电影，最后只得出一个结论：古往今来所有故事，只有7种基本情节。叙事不是灵感的产物，是可以拆开的设计。
+        topics:
+          - 故事写作
+          - 叙事结构
+          - 创意写作
+          - 写作方法
+        durationSec: 240.652
+        width: 1920
+        height: 1080
+        visible: 1
+        source: SnBr1-PzUy0
+        publishedAt: 2026-12-18T10:10:17Z
+    progress:
+      publish-wechat-zh: 2026-12-18T10:10:17Z
+      closed: 2026-12-18T12:48:02.226Z
+  - id: 2026-12-18-说书的悬念弧线-悬念-背景-局势-转折-回扣开场
+    topic: 说书的悬念弧线：悬念—背景—局势—转折—回扣开场
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A4Osm0rJT
+      yt-zh: https://youtu.be/IsP26HJg8-E
+    publish:
+      wechat-zh:
+        title: 同一只纸袋，两种讲法
+        description: 面包店打烊后，门外多了一只纸袋。同一组镜头，可以讲成「夜里回来，面包给你」，也可以讲成「离开之后，什么都没发生」。说书人怎么排悬念、背景、局势、转折，再回扣开场——拆给你看。
+        topics:
+          - 说书
+          - 悬念
+          - 叙事结构
+          - 故事写作
+        durationSec: 298.4
+        width: 1920
+        height: 1080
+        visible: 1
+        source: IsP26HJg8-E
+        publishedAt: 2026-12-18T09:44:51Z
+    progress:
+      publish-wechat-zh: 2026-12-18T09:44:51Z
+      closed: 2026-12-18T12:48:03.651Z
+  - id: 2026-12-18-中立国为何也会被入侵-两次世界大战中荷兰-爱尔兰-瑞典与瑞士的抉择
+    topic: 中立国为何也会被入侵？两次世界大战中荷兰、爱尔兰、瑞典与瑞士的抉择
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ArAczkx9L
+      yt-zh: https://youtu.be/aga_Zn9xONc
+    publish:
+      wechat-zh:
+        title: 中立国为何也会被入侵？
+        description: 两次世界大战里，有的国家谁也不帮，结果却是两种命运：荷兰被踩过，爱尔兰挨饿，瑞典守住了中立，瑞士成了难民档案馆。同一条边境，为什么通向两种结果？中立从来不是免票。
+        topics:
+          - 中立国
+          - 国际关系
+          - 一战
+          - 二战
+          - 军事史
+        durationSec: 353.083
+        width: 1920
+        height: 1080
+        visible: 1
+        source: aga_Zn9xONc
+        publishedAt: 2026-12-18T09:54:34Z
+    progress:
+      publish-wechat-zh: 2026-12-18T09:54:34Z
+      closed: 2026-12-18T12:48:05.106Z
+  - id: 2026-12-18-全麻醒来还是你-传送到火星后-还是原来的你吗-科幻身份难题
+    topic: 全麻醒来还是你？传送到火星后，还是原来的你吗？｜科幻身份难题
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/AnNi6fjpU
+      yt-zh: https://youtu.be/e1bLYgF6BYE
+    publish:
+      wechat-short-zh:
+        title: 两次醒来，同一个我？
+        description: 全麻醒来，你只记得数到七；传送醒来，你只记得走进舱门。可火星上睁开眼的，还是进舱前的你吗？麻醉中的无反应、醒后不记得、当时没有体验——这是三件不同的事。
+        topics:
+          - 科幻
+          - 身份难题
+          - 意识
+          - 哲学
+        durationSec: 168.089
+        width: 608
+        height: 1080
+        visible: 1
+        source: e1bLYgF6BYE
+        publishedAt: 2026-12-18T09:56:19Z
+    progress:
+      publish-wechat-zh: 2026-12-18T09:56:19Z
+      closed: 2026-12-18T12:48:06.464Z
+  - id: 2026-12-18-人的五种需要-从一顿早饭到成为自己-马斯洛需要层次通俗讲解
+    topic: 人的五种需要：从一顿早饭到成为自己｜马斯洛需要层次通俗讲解
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AKGBuSLPJ
+      yt-zh: https://youtu.be/v0qikmW3i18
+    publish:
+      wechat-zh:
+        title: 人要的，从来不止一样
+        description: 填饱肚子只是第一层：接着是安全，再是被接纳、被尊重，最后是成为自己想成为的人。同一个早晨，早餐、蒸笼、师傅的手艺，藏着人要的整张清单。难的是——上一层满足了，下一层就不算数了吗？
+        topics:
+          - 生活方式
+          - 个人成长
+          - 认知
+        durationSec: 243.438
+        width: 1920
+        height: 1080
+        visible: 1
+        source: v0qikmW3i18
+        publishedAt: 2026-12-18T10:18:19Z
+    progress:
+      publish-wechat-zh: 2026-12-18T10:18:19Z
+      closed: 2026-12-18T12:48:07.828Z
+  - id: 2026-12-18-3m封存二十年的秘密-她检测血液-发现每份样本都含pfos-永久化学物调查
+    topic: 3M封存二十年的秘密：她检测血液，发现每份样本都含PFOS｜永久化学物调查
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AhzdDAPCn
+      yt-zh: https://youtu.be/iPaTAg2XkrU
+    publish:
+      wechat-zh:
+        title: 1997年，3M的实验室
+        description: 一位化学家在明尼苏达州的3M实验室里接到委托：查清血液里一种说不清的物质。他给工人做体检，每一份样本都检出同一种含氟化学物。二十年后，它成了封存不掉的秘密。
+        topics:
+          - PFOS
+          - 3M
+          - 化学品
+          - 调查报道
+          - 公共卫生
+        durationSec: 281.751
+        width: 1920
+        height: 1080
+        visible: 1
+        source: iPaTAg2XkrU
+        publishedAt: 2026-12-18T10:06:16Z
+    progress:
+      publish-wechat-zh: 2026-12-18T10:06:16Z
+      closed: 2026-12-18T12:48:09.252Z
+  - id: 2026-12-18-海空军能打伏击-为什么不等于游击战
+    topic: 海空军能打伏击，为什么不等于游击战？
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/A54VXLw08
+      yt-short-zh: https://youtu.be/7vuDoNrZwmE
+    publish:
+      wechat-short-zh:
+        title: 海空军能打伏击吗
+        description: 一次伏击，在海上算游击战，在空军里却不算。这条短片讲两种兵种对同一战术的不同归类，以及背后的军种逻辑。
+        topics:
+          - 军事史
+        durationSec: 127
+        source: 7vuDoNrZwmE
+        width: 608
+        height: 1080
+        visible: 1
+        publishedAt: 2026-12-13T15:59:08.000Z
+    progress:
+      publish-wechat-zh: 2026-12-13T15:59:08.000Z
+      closed: 2026-12-18T12:48:10.604Z
+  - id: 2026-12-18-skill-还是-agent
+    topic: Skill 还是 Agent
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ANSNu4hbC
+      yt-zh: https://youtu.be/67_S-CsIFlA
+    publish:
+      wechat-zh:
+        title: Skill 还是 Agent
+        description: 四十个工具 vs 一篇 SKILL.md —— 同样的活，写法换一下，从两分钟五千 token 降到二十秒。
+        topics:
+          - AI编程
+          - Agent设计
+          - Claude
+          - 提示词工程
+          - LLM
+        durationSec: 310.567
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 67_S-CsIFlA
+        publishedAt: 2026-12-13T15:04:21Z
+    progress:
+      publish-wechat-zh: 2026-12-13T15:04:21Z
+      closed: 2026-12-18T12:48:12.009Z
+  - id: 2026-12-18-php-是不是最好的语言
+    topic: 「PHP 是不是最好的语言
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/Am5s9aGbr
+      yt-zh: https://youtu.be/6z8OzR68aCA
+    publish:
+      wechat-zh:
+        title: 「PHP 是不是最好的语言
+        description: 「PHP 是不是最好的语言？」这场争论几乎每个团队都发生过，却几乎从没吵出过结果——因为「最好」一旦脱离场景，就没有答案。
+        topics:
+          - 软件工程
+          - 程序员成长
+          - 技术决策
+          - 认知升级
+          - 工程思维
+        durationSec: 339.987
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 6z8OzR68aCA
+        publishedAt: 2026-12-13T15:09:14Z
+    progress:
+      publish-wechat-zh: 2026-12-13T15:09:14Z
+      closed: 2026-12-18T12:48:13.358Z
+  - id: 2026-12-18-如何创作共鸣科幻-概念与真实的平衡
+    topic: 如何创作共鸣科幻：概念与真实的平衡
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/Ae4Kh7V3J
+      yt-zh: https://youtu.be/A2VPTmrUXNc
+    publish:
+      wechat-zh:
+        title: 如何创作共鸣科幻
+        description: 什么样的科幻场景能让观众共情？这条短片讲概念与真实细节的平衡，以及共鸣产生的两个条件。
+        topics:
+          - 科幻创作
+        durationSec: 536
+        source: A2VPTmrUXNc
+        width: 1280
+        height: 720
+        visible: 1
+        publishedAt: 2026-12-13T15:59:49.000Z
+    progress:
+      publish-wechat-zh: 2026-12-13T15:59:49.000Z
+      closed: 2026-12-18T12:48:14.696Z
+  - id: 2026-12-18-ai-的转折点-从会聊天到能做事
+    topic: AI 的转折点：从会聊天到能做事
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AcOCqIhaz
+      yt-zh: https://youtu.be/Ak5RIsTzdAk
+    publish:
+      wechat-zh:
+        title: AI 的转折点：从会聊天到能做事
+        description: ChatGPT 让很多人觉得，AI 真的能听懂人话了。但会聊天和会做事，是两回事。本期视频梳理 2023
+          年以来人工智能的关键转折：从“给出一个回答”，到“围绕目标完成一串步骤”。
+        topics:
+          - 人工智能
+          - Agent
+          - RAG
+          - 大模型
+        durationSec: 244.32
+        width: 1920
+        height: 1080
+        visible: 1
+        source: Ak5RIsTzdAk
+        publishedAt: 2026-12-13T17:19:03Z
+    progress:
+      publish-wechat-zh: 2026-12-13T17:19:03Z
+      closed: 2026-12-18T12:48:16.001Z
+  - id: 2026-12-18-从-app-入口到可调用能力
+    topic: 从 App 入口到可调用能力
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AgOZ772bk
+      yt-zh: https://youtu.be/BOeGYszwOCI
+    publish:
+      wechat-zh:
+        title: 从 App 入口到可调用能力
+        description: AI 带来的变化，不只是多了一个聊天框。更深的一层是：用户先说出自己想完成什么，再由系统寻找合适的软件能力，把每一步安排好。
+        topics:
+          - AI
+          - 产品设计
+          - 交互设计
+          - AppIntents
+          - 智能体
+        durationSec: 621.366
+        width: 1920
+        height: 1080
+        visible: 1
+        source: BOeGYszwOCI
+        publishedAt: 2026-12-13T17:24:40Z
+    progress:
+      publish-wechat-zh: 2026-12-13T17:24:40Z
+      closed: 2026-12-18T12:48:17.274Z
+  - id: 2026-12-18-ai时代app会消失吗
+    topic: AI时代App会消失吗
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AfRcDDao4
+      yt-zh: https://youtu.be/BYV9FXJPlv4
+    publish:
+      wechat-zh:
+        title: AI时代App会消失吗
+        description: 马斯克在2025年11月的一档播客中预言：未来五到六年，传统手机与App将消失。这句话只对了一半——真正开始消失的，不是App，而是你亲手打开它的那一步。
+        topics:
+          - AI
+          - 人工智能
+          - App
+          - 马斯克
+          - 科技趋势
+        durationSec: 657.752
+        width: 1920
+        height: 1080
+        visible: 1
+        source: BYV9FXJPlv4
+        publishedAt: 2026-12-13T17:27:29Z
+    progress:
+      publish-wechat-zh: 2026-12-13T17:27:29Z
+      closed: 2026-12-18T12:48:18.542Z
+  - id: 2026-12-18-军队缺人-一纸征兵令够吗
+    topic: 军队缺人，一纸征兵令够吗
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A8dIMnUCS
+      yt-zh: https://youtu.be/CmuvDmauZQA
+    publish:
+      wechat-zh:
+        title: 军队缺人，一纸征兵令够吗
+        description: 军队缺人，发出征兵令就够了吗？本片从"人员供给系统"的视角，拆解国家如何持续找到、训练并补充合适的兵员：谁来服役、谁负责征集、服役如何持续与结束。
+        topics:
+          - 兵源制度
+          - 军事历史
+          - 兵役法
+          - 国防科普
+        durationSec: 523.331
+        width: 1920
+        height: 1080
+        visible: 1
+        source: CmuvDmauZQA
+        publishedAt: 2026-12-13T17:29:38Z
+    progress:
+      publish-wechat-zh: 2026-12-13T17:29:38Z
+      closed: 2026-12-18T12:48:19.865Z
+  - id: 2026-12-18-情绪疲劳-刷手机是麻醉-不是修复
+    topic: 情绪疲劳：刷手机是麻醉，不是修复
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/A9EPdSEfy
+      yt-short-zh: https://youtu.be/CrIgJ3-oLv8
+    publish:
+      wechat-short-zh:
+        title: 情绪疲劳：刷手机是麻醉，不是修复
+        description: 情绪疲劳：刷手机是麻醉，不是修复
+        topics: []
+        durationSec: 80.62
+        width: 608
+        height: 1080
+        visible: 1
+        source: CrIgJ3-oLv8
+        publishedAt: 2026-12-13T17:31:01Z
+    progress:
+      publish-wechat-zh: 2026-12-13T17:31:01Z
+      closed: 2026-12-18T12:48:21.140Z
+  - id: 2026-12-18-注意力疲劳-换屏幕不算休息
+    topic: 注意力疲劳：换屏幕不算休息
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/A8ewC1ktb
+      yt-short-zh: https://youtu.be/DBhCjEROhY8
+    publish:
+      wechat-short-zh:
+        title: 注意力疲劳：换屏幕不算休息
+        description: 注意力疲劳：换屏幕不算休息
+        topics: []
+        durationSec: 76.417
+        width: 608
+        height: 1080
+        visible: 1
+        source: DBhCjEROhY8
+        publishedAt: 2026-12-13T17:32:55Z
+    progress:
+      publish-wechat-zh: 2026-12-13T17:32:55Z
+      closed: 2026-12-18T12:48:22.435Z
+  - id: 2026-12-18-首token为什么要等
+    topic: 首Token为什么要等
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ATAYx8nik
+      yt-zh: https://youtu.be/J_BwA-S5v7o
+    publish:
+      wechat-zh:
+        title: 首Token为什么要等
+        description: 大模型回答前总要沉默几秒，第一个字才蹦出来。把LLM推理拆成Prefill与Decode两个阶段：Prefill并行读完全部输入，Decode靠KV
+          Cache逐字接力——首Token延迟的真正来源在这里。
+        topics:
+          - 大模型
+          - LLM推理
+          - KVCache
+          - 人工智能
+        durationSec: 315.49
+        width: 1920
+        height: 1080
+        visible: 1
+        source: J_BwA-S5v7o
+        publishedAt: 2026-12-15T14:35:53Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:35:53Z
+      closed: 2026-12-18T12:48:23.757Z
+  - id: 2026-12-18-从班到军-陆军编制的底层逻辑
+    topic: 从班到军：陆军编制的底层逻辑
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AfaPqAsZn
+      yt-zh: https://youtu.be/jnQHjl2Fe8s
+    publish:
+      wechat-zh:
+        title: 从班到军：陆军编制的底层逻辑
+        description: 十几个人的班和五六万人的军，干的是同一件事——控制地面。拆解陆军班、排、连、营、团、旅、师、军八级编制阶梯，以及每级人数背后的指挥与地形约束。
+        topics:
+          - 军事科普
+          - 陆军
+          - 组织设计
+        durationSec: 233.662
+        width: 1920
+        height: 1080
+        visible: 1
+        source: jnQHjl2Fe8s
+        publishedAt: 2026-12-15T14:39:14Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:39:14Z
+      closed: 2026-12-18T12:48:25.033Z
+  - id: 2026-12-18-几十架战斗机的战斗力差距在哪
+    topic: 几十架战斗机的战斗力差距在哪
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/Agx3cYSth
+      yt-zh: https://youtu.be/Prz39l-lL2k
+    publish:
+      wechat-zh:
+        title: 几十架战斗机的战斗力差距在哪
+        description: 同样几十架战斗机，有的部队常年保持高强度出动，有的连一次完整任务都组织不起来。从双机编队到联队，看懂空军组织，以及真正决定出动率的地勤与基地体系。
+        topics:
+          - 空军
+          - 军事科普
+          - 组织设计
+        durationSec: 263.152
+        width: 1920
+        height: 1080
+        visible: 1
+        source: Prz39l-lL2k
+        publishedAt: 2026-12-15T14:42:24Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:42:24Z
+      closed: 2026-12-18T12:48:26.420Z
+  - id: 2026-12-18-为什么步兵班总是十个人
+    topic: 为什么步兵班总是十个人
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/Ag1xxTVXe
+      yt-zh: https://youtu.be/wDro6UEv1lw
+    publish:
+      wechat-zh:
+        title: 为什么步兵班总是十个人
+        description: 五人一伍，十人一什，三千年前定下的数字，今天一个步兵班仍在十人上下。从商周的伍什、秦的什伍连坐，到戚家军鸳鸯阵和现代班排连营——槽位没变，变的是槽位里装的东西。
+        topics:
+          - 军事历史
+          - 陆军
+          - 组织设计
+        durationSec: 381.875
+        width: 1920
+        height: 1080
+        visible: 1
+        source: wDro6UEv1lw
+        publishedAt: 2026-12-15T14:44:37Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:44:37Z
+      closed: 2026-12-18T12:48:27.751Z
+  - id: 2026-12-18-扁平化组织减的是什么层级
+    topic: 扁平化组织减的是什么层级
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ApXLzems3
+      yt-zh: https://youtu.be/yQ_U4VAX2gs
+    publish:
+      wechat-zh:
+        title: 扁平化组织减的是什么层级
+        description: 战场上等一条命令走完审批链，代价可能是全军覆没。军队的答案出乎很多人意料：扁平化减掉的不是组织层级，而是决策必须经过的层级。任务式指挥的七个原则与五个代价。
+        topics:
+          - 组织管理
+          - 任务式指挥
+          - 管理学
+        durationSec: 350.482
+        width: 1920
+        height: 1080
+        visible: 1
+        source: yQ_U4VAX2gs
+        publishedAt: 2026-12-15T14:47:28Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:47:28Z
+      closed: 2026-12-18T12:48:29.009Z
+  - id: 2026-12-18-同一支军队为何像三个世界
+    topic: 同一支军队为何像三个世界
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AyD4PHmKf
+      yt-zh: https://youtu.be/Fg1rjWw5k0k
+    publish:
+      wechat-zh:
+        title: 同一支军队为何像三个世界
+        description: 夜航的军舰、复杂地形里的坦克、滑向跑道的战机——同属一支军队，为何像活在三个组织世界？不是「陆军务实、海军重传统、空军讲技术」的性格标签，而是任务、依赖与制度长期沉淀出的工作答案。
+        topics:
+          - 军事科普
+          - 组织文化
+          - 海陆空
+        durationSec: 612.659
+        width: 1920
+        height: 1080
+        visible: 1
+        source: Fg1rjWw5k0k
+        publishedAt: 2026-12-15T14:50:11Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:50:11Z
+      closed: 2026-12-18T12:48:30.434Z
+  - id: 2026-12-18-swat是怎么组织的
+    topic: SWAT是怎么组织的
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AEmeMKZIA
+      yt-zh: https://youtu.be/LhKqa-0FUEI
+    publish:
+      wechat-zh:
+        title: SWAT是怎么组织的
+        description: 人质被挟持、枪手隔街对峙时赶到的往往不是军队，而是SWAT。拆解这支警察战术单位：指挥链、小组编成与专业分工，以及任务驱动而非地域驻防的组织逻辑。
+        topics:
+          - SWAT
+          - 警察
+          - 组织设计
+        durationSec: 210.117
+        width: 1920
+        height: 1080
+        visible: 1
+        source: LhKqa-0FUEI
+        publishedAt: 2026-12-15T14:54:07Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:54:07Z
+      closed: 2026-12-18T12:48:31.903Z
+  - id: 2026-12-18-命数还是余量-聊斋-禄数
+    topic: 命数还是余量？聊斋《禄数》
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    kind: novel
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AUmO119Rb
+      yt-zh: https://youtu.be/Joaectj7hHA
+    publish:
+      wechat-zh:
+        title: 命数还是余量？聊斋《禄数》
+        description: 清朝方士不给年头，只给米面：「你还能吃二十石米、四十石面。」命数论年，余量论量——从《聊斋志异·禄数》出发把这两把尺子拆开，再对照现代生理学里哺乳动物的十亿心跳。
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 科普
+        durationSec: 270.025
+        width: 1920
+        height: 1080
+        visible: 1
+        source: Joaectj7hHA
+        publishedAt: 2026-12-15T14:58:04Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:58:04Z
+      closed: 2026-12-18T12:48:33.189Z
+  - id: 2026-12-18-langchain的深度智能体
+    topic: LangChain的深度智能体
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AGy0NHsN0
+      yt-zh: https://youtu.be/TcvpEPOsafI
+    publish:
+      wechat-zh:
+        title: LangChain的深度智能体
+        description: Deep Agents 是 LangChain
+          推出的独立库，用于构建处理复杂多步任务的智能体：内置规划与任务拆解，用文件系统工具管理上下文，支持子智能体隔离任务，并借助
+          LangGraph 实现跨对话的长效记忆。
+        topics:
+          - LangChain
+          - AIAgent
+          - 大模型
+          - 人工智能
+        durationSec: 450.003
+        width: 1280
+        height: 720
+        visible: 1
+        source: TcvpEPOsafI
+        publishedAt: 2026-12-15T14:59:20Z
+    progress:
+      publish-wechat-zh: 2026-12-15T14:59:20Z
+      closed: 2026-12-18T12:48:34.461Z
+  - id: 2026-12-18-领域建模入门
+    topic: 领域建模入门
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AUPkAYi78
+      yt-zh: https://youtu.be/IvZhb30U6Rk
+    publish:
+      wechat-zh:
+        title: 领域建模入门
+        description: 一场停电让餐厅收银系统瘫痪，服务员用纸笔照样完成点餐、传菜、结账——业务没有停，因为支撑软件的从来不只是数据库和接口，而是能被现实世界复现的业务规则。领域建模怎么分开技术复杂度与业务复杂度。
+        topics:
+          - 领域建模
+          - 软件工程
+          - DDD
+          - 程序员
+        durationSec: 388.122
+        width: 1920
+        height: 1080
+        visible: 1
+        source: IvZhb30U6Rk
+        publishedAt: 2026-12-16T17:13:03Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:13:03Z
+      closed: 2026-12-18T12:48:35.706Z
+  - id: 2026-12-18-写好小说的本质-减少弃读
+    topic: 写好小说的本质：减少弃读
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AKS44AVFW
+      yt-zh: https://youtu.be/R2FI5RHfZkQ
+    publish:
+      wechat-zh:
+        title: 写好小说的本质：减少弃读
+        description: 读者弃书，往往不是题材不够宏大，而是某一页没有继续翻下去的理由。把「写好小说」换成「减少弃读」：十个常见弃读理由，对应十个具体改法，从第一场冲突写起。
+        topics:
+          - 写作
+          - 小说创作
+          - 网文
+          - 编剧
+        durationSec: 143.221
+        width: 1920
+        height: 1080
+        visible: 1
+        source: R2FI5RHfZkQ
+        publishedAt: 2026-12-16T17:13:51Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:13:51Z
+      closed: 2026-12-18T12:48:37.237Z
+  - id: 2026-12-18-一次快乐结束以后-它留下了什么
+    topic: 一次快乐结束以后，它留下了什么
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AphcNemgc
+      yt-zh: https://youtu.be/RsmFwOEIxvc
+    publish:
+      wechat-zh:
+        title: 一次快乐结束以后，它留下了什么
+        description: 两个周六，同样花十二小时研究
+          AI，到了星期天却留下了不同的东西。聊聊奖励半径、进入成本和「五年测试」：怎么判断一件喜欢的事是在滋养生活，还是在慢慢挤掉生活里的其他东西。
+        topics:
+          - 生活方式
+          - 自我成长
+          - AI
+          - 随笔
+        durationSec: 686.869
+        width: 1920
+        height: 1080
+        visible: 1
+        source: RsmFwOEIxvc
+        publishedAt: 2026-12-16T17:17:02Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:17:02Z
+      closed: 2026-12-18T12:48:38.686Z
+  - id: 2026-12-18-从prompt到agentic-engineering
+    topic: 从Prompt到Agentic Engineering
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AeWeBNwWh
+      yt-zh: https://youtu.be/SiLmvrHmOWo
+    publish:
+      wechat-zh:
+        title: 从Prompt到Agentic Engineering
+        description: 凌晨两点 CI 又红了，一个故障要跨许多步骤才能查完。AI 软件工程方法论的四年演进：Prompt Engineering →
+          Context Engineering → Spec-Driven → Agent Engineering，再到 Harness、Loop
+          与 Evaluation，最后汇成 Agentic Engineering。
+        topics:
+          - AI编程
+          - 软件工程
+          - Agent
+          - 大模型
+        durationSec: 429.453
+        width: 1920
+        height: 1080
+        visible: 1
+        source: SiLmvrHmOWo
+        publishedAt: 2026-12-16T17:19:48Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:19:48Z
+      closed: 2026-12-18T12:48:39.955Z
+  - id: 2026-12-18-想改架构-先改组织
+    topic: 想改架构，先改组织
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A77HHSjxB
+      yt-zh: https://youtu.be/iQUKiqYrr_s
+    publish:
+      wechat-zh:
+        title: 想改架构，先改组织
+        description: 把组织架构图和系统架构图并排贴在墙上，两张图的形状往往惊人地相似——树对树、边界对边界。1967
+          年写下的康威定律，以及逆康威定律的打法：想要新架构，先造对应的团队。
+        topics:
+          - 康威定律
+          - 架构设计
+          - 组织管理
+          - 软件工程
+        durationSec: 229.32
+        width: 1920
+        height: 1080
+        visible: 1
+        source: iQUKiqYrr_s
+        publishedAt: 2026-12-16T17:21:31Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:21:31Z
+      closed: 2026-12-18T12:48:41.337Z
+  - id: 2026-12-18-两次寒冬与三次浪潮-ai七十年
+    topic: 两次寒冬与三次浪潮：AI七十年
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AtNNKbvVF
+      yt-zh: https://youtu.be/JiMjrv1ahXI
+    publish:
+      wechat-zh:
+        title: 两次寒冬与三次浪潮：AI七十年
+        description: 人工智能的发展从来不是一条向上的直线。从 1950 年图灵的提问、1956 年达特茅斯定名，到符号主义的边界、两次 AI
+          寒冬、深蓝、AlexNet 与 Transformer，一路走到 ChatGPT。
+        topics:
+          - 人工智能
+          - AI历史
+          - 图灵测试
+          - ChatGPT
+        durationSec: 300.025
+        width: 1920
+        height: 1080
+        visible: 1
+        source: JiMjrv1ahXI
+        publishedAt: 2026-12-16T17:23:54Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:23:54Z
+      closed: 2026-12-18T12:48:42.582Z
+  - id: 2026-12-18-军人为什么不退伍
+    topic: 军人为什么不退伍
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AdX9nXRhL
+      yt-zh: https://youtu.be/M1NzzuWN_S4
+    publish:
+      wechat-zh:
+        title: 军人为什么不退伍
+        description: 每年退伍季，总有士官连夜递交留队申请，把回家的日子一推再推。拆解长期服役留下的五个真实原因：纪律带来的秩序与归属、苦练沉淀的战友情、军营生活方式，以及最现实的退役经济账。
+        topics:
+          - 军旅
+          - 退役军人
+          - 军事科普
+        durationSec: 197.602
+        width: 1920
+        height: 1080
+        visible: 1
+        source: M1NzzuWN_S4
+        publishedAt: 2026-12-16T17:26:03Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:26:03Z
+      closed: 2026-12-18T12:48:43.839Z
+  - id: 2026-12-18-代码能证明因果吗
+    topic: 代码能证明因果吗
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ASL3VEyDh
+      yt-zh: https://youtu.be/xQzH9uqfIqY
+    publish:
+      wechat-zh:
+        title: 代码能证明因果吗
+        description: 同一段代码、同样的输入，两次运行结果不同——你怀疑代码，还是怀疑因果本身？从休谟的怀疑走到工程实践：混杂变量、灰度发布、随机分组，开发者的四步因果检验。
+        topics:
+          - 因果推断
+          - 程序员
+          - 灰度发布
+          - 哲学
+        durationSec: 132.888
+        width: 1920
+        height: 1080
+        visible: 1
+        source: xQzH9uqfIqY
+        publishedAt: 2026-12-16T17:28:02Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:28:02Z
+      closed: 2026-12-18T12:48:45.362Z
+  - id: 2026-12-18-别微操智能体
+    topic: 别微操智能体
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AydrcBXHX
+      yt-zh: https://youtu.be/L7_ah0zHruI
+    publish:
+      wechat-zh:
+        title: 别微操智能体
+        description: 凌晨两点流水线挂了：是叫醒值班工程师，还是让智能体在授权范围内自行回滚？真正的难题不是要不要授权，而是怎样授权。借军队「任务式指挥」的思想，设计智能体系统而不是逐步微操它。
+        topics:
+          - AIAgent
+          - 任务式指挥
+          - 软件工程
+          - 人工智能
+        durationSec: 448.749
+        width: 1920
+        height: 1080
+        visible: 1
+        source: L7_ah0zHruI
+        publishedAt: 2026-12-16T17:30:05Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:30:05Z
+      closed: 2026-12-18T12:48:46.594Z
+  - id: 2026-12-18-没有金属的星球-文明走多远
+    topic: 没有金属的星球，文明走多远
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AHPP0PFzW
+      yt-zh: https://youtu.be/_4u2JT3V2mQ
+    publish:
+      wechat-zh:
+        title: 没有金属的星球，文明走多远
+        description: 思想实验只拧动一个变量：地壳里可开采金属的丰度。黑曜石刀刃比多数钢刀更锋利，机械止步于木轴陶轮，电力止步于火花，一柄陨铁剑会被供为神兵。推演这个文明的材料、机械、能源与终局天花板。
+        topics:
+          - 思想实验
+          - 科幻
+          - 文明史
+          - 材料学
+        durationSec: 253.701
+        width: 1920
+        height: 1080
+        visible: 1
+        source: _4u2JT3V2mQ
+        publishedAt: 2026-12-16T17:32:37Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:32:37Z
+      closed: 2026-12-18T12:48:47.920Z
+  - id: 2026-12-18-快乐的源泉-自动化的真实回报
+    topic: 快乐的源泉｜自动化的真实回报
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AbUbT7f80
+      yt-zh: https://youtu.be/GtuWQy6fbk8
+    publish:
+      wechat-zh:
+        title: 快乐的源泉｜自动化的真实回报
+        description: 十分钟的活，为什么要花六个小时去自动化？因为把重复劳动做成系统的过程，往往比省下的时间更值钱。聊聊自动化的真实回报到底在哪里。
+        topics:
+          - 自动化
+          - 效率工具
+          - 工程思维
+          - 程序员
+        durationSec: 544.531
+        width: 1920
+        height: 1080
+        visible: 1
+        source: GtuWQy6fbk8
+        publishedAt: 2026-12-17T09:24:18Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:24:18Z
+      closed: 2026-12-18T12:48:49.234Z
+  - id: 2026-12-18-失败的新算法-ai时代怎么试错
+    topic: 失败的新算法｜AI时代怎么试错
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AY2oxsE23
+      yt-zh: https://youtu.be/XPjMvAdhxuE
+    publish:
+      wechat-zh:
+        title: 失败的新算法｜AI时代怎么试错
+        description: 新算法上线就失败，问题多半不在算法本身。在 AI 时代，更快地失败、更便宜地试错，才是团队真正的竞争力。
+        topics:
+          - AI
+          - 算法
+          - 工程方法论
+          - 机器学习
+        durationSec: 449.933
+        width: 1280
+        height: 720
+        visible: 1
+        source: XPjMvAdhxuE
+        publishedAt: 2026-12-17T09:25:12Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:25:12Z
+      closed: 2026-12-18T12:48:50.623Z
+  - id: 2026-12-18-网文追读靠什么-期待选择后果
+    topic: 网文追读靠什么｜期待选择后果
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AYxD6lk8j
+      yt-zh: https://youtu.be/bpzKIr441lM
+    publish:
+      wechat-zh:
+        title: 网文追读靠什么｜期待选择后果
+        description: 读者追更靠的不是数字规矩，而是期待、选择与后果。连载大纲怎么排、章节钩子怎么放，讲清追读的底层机制。
+        topics:
+          - 网文写作
+          - 写作方法
+          - 连载
+          - 创作技巧
+        durationSec: 221.356
+        width: 1920
+        height: 1080
+        visible: 1
+        source: bpzKIr441lM
+        publishedAt: 2026-12-17T09:29:06Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:29:06Z
+      closed: 2026-12-18T12:48:52.088Z
+  - id: 2026-12-18-一张披萨订单讲清agentic工程
+    topic: 一张披萨订单讲清Agentic工程
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AnVwBi2Q0
+      yt-zh: https://youtu.be/nic3u6AO4T4
+    publish:
+      wechat-zh:
+        title: 一张披萨订单讲清Agentic工程
+        description: 用一张披萨订单讲清 Agentic Engineering：从一句提示词到受控交付，智能体系统多了哪些环节，每个环节负责什么。
+        topics:
+          - AgenticEngineering
+          - AI智能体
+          - 软件工程
+          - LLM
+        durationSec: 605.971
+        width: 1920
+        height: 1080
+        visible: 1
+        source: nic3u6AO4T4
+        publishedAt: 2026-12-17T09:30:03Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:30:03Z
+      closed: 2026-12-18T12:48:53.422Z
+  - id: 2026-12-18-ai时代的devops-t型团队
+    topic: AI时代的DevOps T型团队
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/Ai31wyjSq
+      yt-zh: https://youtu.be/o41VPvrIy1c
+    publish:
+      wechat-zh:
+        title: AI时代的DevOps T型团队
+        description: AI 时代的 DevOps 团队，还要人人懂所有平台吗？T 型能力怎么升级，Bus Factor 又该怎么解。
+        topics:
+          - DevOps
+          - 团队管理
+          - AI
+          - 软件工程
+        durationSec: 343.47
+        width: 1920
+        height: 1080
+        visible: 1
+        source: o41VPvrIy1c
+        publishedAt: 2026-12-17T09:34:21Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:34:21Z
+      closed: 2026-12-18T12:48:54.742Z
+  - id: 2026-12-18-你不是在努力-只是在吃苦
+    topic: 你不是在努力，只是在吃苦
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AKpNnPYXl
+      yt-zh: https://youtu.be/KiyiGQH4rQw
+    publish:
+      wechat-zh:
+        title: 你不是在努力，只是在吃苦
+        description: 学不进、玩不尽兴——你可能不是在努力，只是在吃苦。三个标准，分清真努力与假勤奋。
+        topics:
+          - 自我提升
+          - 学习方法
+          - 认知
+          - 成长
+        durationSec: 234.057
+        width: 1920
+        height: 1080
+        visible: 1
+        source: KiyiGQH4rQw
+        publishedAt: 2026-12-17T09:37:21Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:37:21Z
+      closed: 2026-12-18T12:48:55.985Z
+  - id: 2026-12-18-提示词工程师正在消失
+    topic: 提示词工程师正在消失
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AyklVnYLK
+      yt-zh: https://youtu.be/iQCWNdy0FXs
+    publish:
+      wechat-zh:
+        title: 提示词工程师正在消失
+        description: 提示词工程师这个岗位正在消失，取而代之的 Agent 工程师到底在做什么？从写提示词，到设计系统的边界。
+        topics:
+          - AI
+          - Agent工程师
+          - 提示词
+          - 职业转型
+        durationSec: 317.347
+        width: 1920
+        height: 1080
+        visible: 1
+        source: iQCWNdy0FXs
+        publishedAt: 2026-12-17T09:39:20Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:39:20Z
+      closed: 2026-12-18T12:48:57.324Z
+  - id: 2026-12-18-软件架构是什么
+    topic: 软件架构是什么
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AIB2DSD8J
+      yt-zh: https://youtu.be/M134dbJOPsg
+    publish:
+      wechat-zh:
+        title: 软件架构是什么
+        description: 架构不只是画框图：元素、关系，加上「一切重要决策之和」。架构师真正的武器，是驯服复杂度的方法论。
+        topics:
+          - 软件架构
+          - 架构设计
+          - 复杂度
+          - 软件工程
+        durationSec: 394.553
+        width: 1920
+        height: 1080
+        visible: 1
+        source: M134dbJOPsg
+        publishedAt: 2026-12-17T09:43:04Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:43:04Z
+      closed: 2026-12-18T12:48:58.552Z
+  - id: 2026-12-18-写故事的底层逻辑-告别空白页
+    topic: 写故事的底层逻辑｜告别空白页
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/Awx2kxt8s
+      yt-zh: https://youtu.be/O4Wm40ftP0c
+    publish:
+      wechat-zh:
+        title: 写故事的底层逻辑｜告别空白页
+        description: 空白页不可怕，可怕的是没有方法。七个方法，从「写什么」到「怎么推进」，讲清写故事的底层逻辑。
+        topics:
+          - 写作方法
+          - 故事创作
+          - 创意写作
+          - 写作技巧
+        durationSec: 234.94
+        width: 1920
+        height: 1080
+        visible: 1
+        source: O4Wm40ftP0c
+        publishedAt: 2026-12-17T09:46:24Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:46:24Z
+      closed: 2026-12-18T12:48:59.788Z
 

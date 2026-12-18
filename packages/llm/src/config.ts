@@ -29,6 +29,35 @@ export type ProviderConfig = Record<Role, ProviderRef>;
 export const GENERATOR_POOL = ["openai", "gemini", "glm"] as const;
 export type GeneratorName = (typeof GENERATOR_POOL)[number];
 
+/** Every chat provider the pipeline can call. The draft generator pool
+ *  stays a subset of this — MiniMax is the judge, not a pool member —
+ *  but the cost-ordered chains name either. */
+export const CHAT_PROVIDERS = ["openai", "gemini", "glm", "minimax"] as const;
+export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
+
+/** Providers with no subscription: pay-as-you-go or credit-based. Every
+ *  other provider is covered by a plan (MiniMax's Token Plan, GLM's
+ *  coding-plus). A chain walk that reaches one of these spends real
+ *  money, so it needs `draft.allow_paid` (config/llm.yaml). */
+export const PAID_CHAT_PROVIDERS = ["openai", "gemini"] as const;
+export type PaidChatProvider = (typeof PAID_CHAT_PROVIDERS)[number];
+
+export function isPaidProvider(name: string): name is PaidChatProvider {
+  return (PAID_CHAT_PROVIDERS as readonly string[]).includes(name);
+}
+
+/** The default cost order: flat plan → weekly-limited plan →
+ *  pay-as-you-go. */
+const DEFAULT_CHAT_CHAIN: readonly ChatProvider[] = [
+  "minimax",
+  "glm",
+  "openai",
+  "gemini",
+];
+
+/** The historical panel pair, for installs with no config file. */
+const DEFAULT_PANEL_SEATS: readonly ChatProvider[] = ["gemini", "openai"];
+
 /** Where a model id lives in the config: `models.<kind>.<provider>`. */
 export const MODEL_KINDS = ["chat", "image", "video", "tts", "sfx"] as const;
 export type ModelKind = (typeof MODEL_KINDS)[number];
@@ -37,7 +66,23 @@ export type ModelKind = (typeof MODEL_KINDS)[number];
 export interface LlmConfig {
   roles: Partial<ProviderConfig>;
   models: Partial<Record<ModelKind, Record<string, string>>>;
-  draft?: { generator_pool: GeneratorName[] } | undefined;
+  draft?:
+    | {
+        generator_pool: GeneratorName[];
+        /** The cost-ordered chain the AUTHOR walks when its provider
+         *  fails (flat plan → weekly-limited → pay-as-you-go). */
+        author_chain?: ChatProvider[] | undefined;
+        /** The same for the JUDGE. The judge never shares a provider
+         *  with the author — cross-model scoring is the point. */
+        judge_chain?: ChatProvider[] | undefined;
+        /** Pay-as-you-go providers are opt-in. With this off, a run that
+         *  cannot get a free tier stops with a message instead of
+         *  spending. */
+        allow_paid?: boolean | undefined;
+      }
+    | undefined;
+  /** The seats of the backlog ranking panel. */
+  judge_panel?: { seats?: ChatProvider[] | undefined } | undefined;
   routing?: z.infer<typeof partialRoutingSchema> | undefined;
 }
 
@@ -133,6 +178,22 @@ const configFileSchema = z.object({
           (providers) => new Set(providers).size === providers.length,
           "Provider names must be unique",
         ),
+      /** 2026-12-18 (Plan B): the cost-ordered chain each role walks when
+       *  its provider fails. Order = plan tier: flat plan → weekly-limited
+       *  → pay-as-you-go. */
+      author_chain: z.array(z.enum(CHAT_PROVIDERS)).nonempty().optional(),
+      judge_chain: z.array(z.enum(CHAT_PROVIDERS)).nonempty().optional(),
+      /** Pay-as-you-go is opt-in: with this off a run that cannot get a
+       *  free tier stops with a message instead of spending. */
+      allow_paid: z.boolean().optional(),
+    })
+    .optional(),
+  /** 2026-12-18 (Plan A): the seats of the backlog ranking panel. The
+   *  default is the historical pair; config/llm.yaml names the cheap
+   *  ones. */
+  judge_panel: z
+    .object({
+      seats: z.array(z.enum(CHAT_PROVIDERS)).nonempty().optional(),
     })
     .optional(),
 });
@@ -148,6 +209,7 @@ const configSchema = z.preprocess((value) => {
     !("roles" in value) &&
     !("models" in value) &&
     !("draft" in value) &&
+    !("judge_panel" in value) &&
     !("routing" in value)
   ) {
     return { roles: value };
@@ -210,6 +272,7 @@ function readConfig(file: string): LlmConfig | null {
     roles: parsed.data.roles ?? {},
     models: parsed.data.models ?? {},
     draft: parsed.data.draft,
+    judge_panel: parsed.data.judge_panel,
     routing: parsed.data.routing,
   };
 }
@@ -233,6 +296,7 @@ function mergedConfig(explicit: string | undefined): LlmConfig {
     roles: { ...(baseParsed?.roles ?? {}), ...(overrideParsed?.roles ?? {}) },
     models,
     draft: overrideParsed?.draft ?? baseParsed?.draft,
+    judge_panel: overrideParsed?.judge_panel ?? baseParsed?.judge_panel,
     routing: { ...baseParsed?.routing, ...overrideParsed?.routing },
   };
 }
@@ -271,6 +335,32 @@ export function loadProviderConfig(configPath?: string): ProviderConfig {
 
 export function loadDraftGeneratorPool(): readonly GeneratorName[] {
   return mergedConfig(undefined).draft?.generator_pool ?? GENERATOR_POOL;
+}
+
+/** 2026-12-18 (Plan B): the cost-ordered chain the AUTHOR walks when its
+ *  provider fails. The default order is the plan tiers, cheapest first:
+ *  a flat plan (MiniMax), a weekly-limited plan (GLM), then the
+ *  pay-as-you-go providers. */
+export function loadDraftAuthorChain(): readonly ChatProvider[] {
+  return mergedConfig(undefined).draft?.author_chain ?? DEFAULT_CHAT_CHAIN;
+}
+
+/** The same chain for the JUDGE. The judge never shares a provider with
+ *  the author — cross-model scoring is the whole point of a second
+ *  seat. */
+export function loadDraftJudgeChain(): readonly ChatProvider[] {
+  return mergedConfig(undefined).draft?.judge_chain ?? DEFAULT_CHAT_CHAIN;
+}
+
+/** 2026-12-18 (Plan A+B): pay-as-you-go is opt-in. With this off, a run
+ *  that cannot get a free tier stops with a message instead of spending. */
+export function loadDraftAllowPaid(): boolean {
+  return mergedConfig(undefined).draft?.allow_paid ?? false;
+}
+
+/** The seats of the backlog ranking panel. */
+export function loadJudgePanelSeats(): readonly ChatProvider[] {
+  return mergedConfig(undefined).judge_panel?.seats ?? DEFAULT_PANEL_SEATS;
 }
 
 /** Every model id in effect, by kind and provider. */

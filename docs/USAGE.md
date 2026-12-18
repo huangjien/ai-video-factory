@@ -86,11 +86,18 @@ so the video's length follows the audio rather than a separate guess.
 
 Set `draft.generator_pool` in `config/llm.yaml` to choose which providers
 participate in automatic drafting. The CLI picks randomly from pool members
-with API keys. For fresh drafts, it uses OpenAI for the first round when
-OpenAI is available in the pool. The pool pick handles later rounds and can
-take over if the first OpenAI call fails with a retryable provider error.
-`--model openai` pins that provider for one run. An `LL_CONFIG` override
-can replace the entire list.
+with API keys. `--model openai` pins that provider for one run. An `LL_CONFIG`
+override can replace the entire list.
+
+**Cost ordering (2026-12-18).** `draft.author_chain` and `draft.judge_chain`
+name the providers each role walks when its own fails, cheapest tier first:
+a flat plan (MiniMax) → a weekly-limited plan (GLM) → pay-as-you-go
+(OpenAI, Gemini). The judge never shares a provider with the author, and the
+author's fallback never lands on the judge — a fallback that did would score
+the author's own words. `draft.allow_paid` (off by default) gates the
+pay-as-you-go tier: with it off, a run that cannot get a free tier stops
+with a message instead of spending. `judge_panel.seats` names the editors of
+the backlog ranking panel the same way.
 
 `video draft` runs the audio-planning step on the fresh article
 automatically. Two guardrails matter:

@@ -9,6 +9,11 @@ import {
   GeminiProvider,
   OpenAIProvider,
   availableGenerators,
+  chatProviderHasKey,
+  isPaidProvider,
+  loadDraftAllowPaid,
+  loadDraftAuthorChain,
+  loadDraftJudgeChain,
   modelLabel,
   mediaRouting,
   judgePickForName,
@@ -515,7 +520,11 @@ export function resolvePoolPick(
 
 /** The generator that writes the article (and the storyboard derived
  *  from it): the pool pick when there is one, the named provider when
- *  the caller named it, and the research role's primary otherwise. */
+ *  the caller named it, and the research role's primary otherwise.
+ *
+ *  2026-12-18 (Plan A+B): superseded by `selectDraftProviders`, which
+ *  also picks the judge and the author's fallback from cost-ordered
+ *  chains. Kept for callers that only need a name. */
 export function resolveGeneratorName(
   model: string | undefined,
   poolPick: GeneratorName | null,
@@ -543,6 +552,93 @@ export function resolveJudgePick(opts: {
     return { name: "minimax", fallback: undefined, flipped: false };
   }
   return pickJudgeProvider(opts.cfg, opts.generator);
+}
+
+/** 2026-12-18 (Plan A+B): who writes the draft, who judges it, and what
+ *  the writer falls back to.
+ *
+ *  - the AUTHOR is the pool pick (a different generator per film, so a
+ *    different failure mode per film) when it is usable, else the first
+ *    usable provider in the cost-ordered author chain;
+ *  - the JUDGE is the first usable provider in the judge chain that is
+ *    NOT the author — cross-model scoring is the point of a second seat;
+ *  - the author's FALLBACK is the first usable provider in the author
+ *    chain that is neither the author nor the judge: a fallback that
+ *    landed on the judge would score the author's own words;
+ *  - a pay-as-you-go provider is usable only when `draft.allow_paid`
+ *    says so, so a run that cannot get a free tier stops with a message
+ *    instead of spending.
+ */
+export interface DraftProviderSelection {
+  author: string | null;
+  judge: string | null;
+  fallback: string | null;
+  /** Why the run must not start (no author, or no second-family judge). */
+  blocked: string | null;
+}
+
+export function selectDraftProviders(opts: {
+  /** The pool members that hold a key. */
+  pool: readonly string[];
+  /** The random pick out of the pool (null when the caller pinned a model). */
+  poolPick: string | null;
+  /** An explicit --model: an intentional choice spends, paid gate aside. */
+  pinned?: string | undefined;
+  /** An explicit --judge-model: it wins outright and never flips. */
+  pinnedJudge?: string | undefined;
+  authorChain: readonly string[];
+  judgeChain: readonly string[];
+  allowPaid: boolean;
+  hasKey: (name: string) => boolean;
+}): DraftProviderSelection {
+  /** The paid gate: a pay-as-you-go provider is never picked while the
+   *  gate is shut, keyed or not. */
+  const allowed = (name: string): boolean =>
+    opts.allowPaid || !isPaidProvider(name);
+  const keyed = (name: string): boolean => opts.hasKey(name);
+  /** Keyed first, then unkeyed: a provider without a key fails loudly
+   *  with its own error, which beats a vague "nothing available". */
+  const pick = (
+    chain: readonly string[],
+    skip: readonly string[],
+  ): string | null =>
+    chain.find((name) => allowed(name) && keyed(name) && !skip.includes(name)) ??
+    chain.find((name) => allowed(name) && !skip.includes(name)) ??
+    null;
+
+  const pinned = opts.pinned;
+  const author =
+    pinned !== undefined
+      ? pinned
+      : (opts.poolPick !== null && allowed(opts.poolPick)
+          ? opts.poolPick
+          : pick(opts.authorChain, []));
+  if (author === null) {
+    return {
+      author: null,
+      judge: null,
+      fallback: null,
+      blocked:
+        "no draft provider available — every tier in draft.author_chain is " +
+        "either keyless or pay-as-you-go (set draft.allow_paid: true to spend)",
+    };
+  }
+  const judge =
+    opts.pinnedJudge !== undefined
+      ? opts.pinnedJudge
+      : pick(opts.judgeChain, [author]);
+  if (judge === null) {
+    return {
+      author,
+      judge: null,
+      fallback: null,
+      blocked:
+        `no judge provider other than ${author} is available — self-judged ` +
+        "scores are refused (set draft.allow_paid: true to spend, or wait for a tier)",
+    };
+  }
+  const fallback = pick(opts.authorChain, [author, judge]);
+  return { author, judge, fallback, blocked: null };
 }
 
 export async function runDraft(opts: DraftOptions): Promise<number> {
@@ -688,47 +784,40 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
   const cfg = loadProviderConfig();
   const pool = availableGenerators();
   const poolPick = resolvePoolPick(opts.model, pool);
-  const chosenName = resolveGeneratorName(opts.model, poolPick, cfg);
-  if (chosenName === "auto") {
-    console.error(
-      "✗ --model auto needs an API key for a provider in config/llm.yaml → draft.generator_pool",
-    );
+  // 2026-12-18 (Plan A+B): the author, the judge and the author's
+  // fallback each come from a COST-ORDERED chain (flat plan → weekly
+  // plan → pay-as-you-go), the judge never shares a provider with the
+  // author, and a paid provider is only reachable when
+  // `draft.allow_paid` says so. A run that cannot get a free tier stops
+  // with a message instead of spending.
+  const selection = selectDraftProviders({
+    pool,
+    poolPick,
+    ...(opts.model !== undefined && opts.model !== "auto"
+      ? { pinned: opts.model }
+      : {}),
+    ...(opts.judgeModel !== undefined ? { pinnedJudge: opts.judgeModel } : {}),
+    authorChain: loadDraftAuthorChain(),
+    judgeChain: loadDraftJudgeChain(),
+    allowPaid: loadDraftAllowPaid(),
+    hasKey: chatProviderHasKey,
+  });
+  if (selection.blocked !== null) {
+    console.error(`✗ ${selection.blocked}`);
     return 1;
   }
+  const chosenName = selection.author as string;
   const provider = providerInstance(chosenName);
-  // Per-config fallback (minimax → glm or vice versa). When the chosen
-  // provider returns a quota / rate-limit error, `callDraft` retries
-  // with the fallback once instead of failing the whole run.
-  // A pool-picked generator falls back to ANOTHER POOL MEMBER — retrying
-  // with the research role's provider would quietly put MiniMax back in
-  // the generator seat, which is the seat the judge is supposed to be
-  // the only occupant of.
-  const poolFallbackName =
-    poolPick !== null
-      ? (pool.find((name) => name !== poolPick) as string | undefined)
-      : undefined;
-  const fallbackName =
-    poolFallbackName ??
-    (chosenName === cfg.research.primary
-      ? cfg.research.fallback
-      : chosenName === cfg.research.fallback
-        ? cfg.research.primary
-        : undefined);
-  const fallback = fallbackName ? providerInstance(fallbackName) : null;
-  const firstRound =
-    poolPick !== null &&
-    poolPick !== "openai" &&
-    pool.includes("openai") &&
-    opts.from === undefined &&
-    opts.fromReview === undefined
-      ? { provider: providerInstance("openai"), fallback: provider }
-      : undefined;
+  // The author's fallback: a provider that is neither the author nor the
+  // judge, so a fallback can never score the author's own words.
+  const fallback = selection.fallback
+    ? providerInstance(selection.fallback)
+    : null;
+  const fallbackName = selection.fallback;
   // 2026-10-26 cross-model judging: the judge must grade with a different
-  // provider than the generator. Judge slots come from the `review` role;
-  // a collision flips to the role's fallback (pickJudgeProvider). An
-  // explicit --judge-model override wins and never flips.
-  // Owner call 2026-11-21: the judge is MiniMax whenever MiniMax holds a
-  // key — the grader stays fixed while the generators rotate.
+  // provider than the generator. An explicit --judge-model override wins
+  // and never flips.
+  const judgeName = selection.judge as string;
   const minimaxCanJudge = (process.env["MINIMAX_API_KEY"] ?? "").trim() !== "";
   const judgePick = resolveJudgePick({
     ...(opts.judgeModel !== undefined ? { judgeModel: opts.judgeModel } : {}),
@@ -750,11 +839,11 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
   const judgeFallback = judgePick.fallback
     ? providerInstance(judgePick.fallback)
     : null;
-  if (poolPick !== null) {
-    console.log(
-      `  generator: ${firstRound ? `openai first, then ${poolPick}` : poolPick} (pool: ${pool.join(", ")}) · judge: ${judgePick.name}`,
-    );
-  }
+  console.log(
+    `  generator: ${chosenName} (pool: ${pool.join(", ") || "empty"}) · judge: ${judgePick.name}` +
+      ` · fallback: ${fallbackName ?? "none"}` +
+      (loadDraftAllowPaid() ? "" : " · paid: blocked"),
+  );
   const language = opts.lang ?? "zh-CN";
   const duration = opts.duration ?? 360;
   // No explicit --audience: name the audience the topic's catalogue lane
@@ -804,7 +893,7 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
   let judgeModelName: string | null = null;
   let judgeSpend: { input: number; output: number } | null = null;
   if (opts.noReview === true) {
-    const initial = firstRound ?? { provider, fallback };
+    const initial = { provider, fallback };
     const draft = await withProgress(
       `drafting article (${initial.provider.name})`,
       () => callDraft(draftInput, initial.provider, initial.fallback),
@@ -829,12 +918,11 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
     const maxAttempts =
       opts.maxAttempts ?? (opts.fromReview !== undefined ? 2 : 8);
     const result = await withProgress(
-      `drafting article (${firstRound?.provider.name ?? chosenName}, judged by ${judgePick.name})`,
+      `drafting article (${chosenName}, judged by ${judgePick.name})`,
       async () => {
         return await runScoredDraft(draftInput, provider, fallback, {
           minScore,
           maxAttempts,
-          ...(firstRound !== undefined ? { firstRound } : {}),
           // Average the judge's noise: the product path asks for two
           // independent judgments per draft (the CLI's default). The
           // judge's spread on one draft is ±2.5 points and the bar sits

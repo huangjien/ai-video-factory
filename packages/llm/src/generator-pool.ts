@@ -20,11 +20,33 @@ const KEY_BY_NAME: Record<GeneratorName, string> = {
   glm: "GLM_API_KEY",
 };
 
-/** The pool members that hold an API key right now. */
+/** The env var for any chat provider — the cost-ordered chains name
+ *  MiniMax too, which is not a pool member (it is the judge). */
+const KEY_BY_CHAT: Record<string, string> = {
+  ...KEY_BY_NAME,
+  minimax: "MINIMAX_API_KEY",
+};
+
+/** Does this chat provider hold a key right now? */
+export function chatProviderHasKey(
+  name: string,
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  const keyVar = KEY_BY_CHAT[name];
+  if (keyVar === undefined) return false;
+  const key = env[keyVar];
+  return key !== undefined && key.trim() !== "";
+}
+
+/** The pool members that hold an API key right now. The pool defaults
+ *  to the configured one (config/llm.yaml → draft.generator_pool) and
+ *  can be passed in, so a caller (or a test) does not have to depend on
+ *  the repo's config to ask this question. */
 export function availableGenerators(
   env: Record<string, string | undefined> = process.env,
+  pool: readonly GeneratorName[] = loadDraftGeneratorPool(),
 ): GeneratorName[] {
-  return loadDraftGeneratorPool().filter((name) => {
+  return pool.filter((name) => {
     const key = env[KEY_BY_NAME[name]];
     return key !== undefined && key.trim() !== "";
   });

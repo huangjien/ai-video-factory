@@ -3228,7 +3228,10 @@ export { MockAudioAssetProvider };
  *  expansion provider. */
 export function createVoiceCastChat(): VoiceCastChat {
   const provider = new MiniMaxProvider();
-  const fallback = new OpenAIProvider();
+  // 2026-12-18 (Plan A): the fallback is GLM, not OpenAI. OpenAI is
+  // pay-as-you-go, and this call is advisory — a plan-backed provider
+  // covers it.
+  const fallback = new GLMProvider();
   // No hidden reasoning: the answer is a small JSON object, and thinking
   // only adds minutes (the judge measured the same trade-off).
   //

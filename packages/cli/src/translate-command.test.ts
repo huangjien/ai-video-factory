@@ -234,6 +234,7 @@ describe("runTranslate", () => {
       project: "ghost",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
     });
     expect(code).toBe(1);
     expect(errors.join("\n")).toMatch(/no project matching "ghost"/);
@@ -249,6 +250,7 @@ describe("runTranslate", () => {
       project: "tr-same",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
     });
     expect(code).toBe(1);
     expect(errors.join("\n")).toMatch(/already en-US/);
@@ -260,6 +262,7 @@ describe("runTranslate", () => {
       project: "tr-ok",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
     });
     expect(code).toBe(0);
     const out = logs.join("\n");
@@ -289,6 +292,7 @@ describe("runTranslate", () => {
       project: "tr-trace",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
     });
     expect(code).toBe(0);
     const out = logs.join("\n");
@@ -319,6 +323,7 @@ describe("runTranslate", () => {
       project: "tr-broken",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
     });
     expect(code).toBe(1);
     const err = errors.join("\n");
@@ -333,6 +338,7 @@ describe("runTranslate", () => {
       project: "tr-500",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
     });
     expect(code).toBe(1);
     expect(errors.join("\n")).toContain("translate failed:");
@@ -344,12 +350,14 @@ describe("runTranslate", () => {
       project: "tr-force",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
     });
     expect(first).toBe(0);
     const second = await runTranslate({
       project: "tr-force",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
     });
     expect(second).toBe(1);
     expect(errors.join("\n")).toMatch(/pass --force/);
@@ -357,6 +365,7 @@ describe("runTranslate", () => {
       project: "tr-force",
       lang: "en-US",
       cwd: projectsRoot,
+      model: "glm",
       force: true,
     });
     expect(forced, errors.join("\n")).toBe(0);
@@ -417,7 +426,7 @@ describe("runTranslate", () => {
         const program = new Command();
         registerTranslate(program);
         await program.parseAsync(
-          ["translate", "tr-cmd", "en-US", "--cwd", root],
+          ["translate", "tr-cmd", "en-US", "--cwd", root, "--model", "glm"],
           { from: "user" },
         );
         expect(process.exitCode).toBe(0);

@@ -3,6 +3,7 @@ import {
   resolveGeneratorName,
   resolveJudgePick,
   resolvePoolPick,
+  selectDraftProviders,
 } from "./draft-command.js";
 import type { ProviderConfig } from "@video/llm";
 
@@ -83,5 +84,127 @@ describe("resolveJudgePick — MiniMax judges, generators rotate", () => {
       minimaxCanJudge: true,
     });
     expect(pick.name).not.toBe("minimax");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Plan A+B: the cost-ordered provider selection.
+// ---------------------------------------------------------------------------
+
+const KEYS = {
+  openai: true,
+  gemini: true,
+  glm: true,
+  minimax: true,
+};
+
+describe("selectDraftProviders — cost-ordered author, judge and fallback", () => {
+  const chains = {
+    authorChain: ["minimax", "glm", "openai", "gemini"],
+    judgeChain: ["minimax", "glm", "openai", "gemini"],
+  };
+
+  it("keeps the pool pick as the author and seats another family as judge", () => {
+    const pick = selectDraftProviders({
+      pool: ["glm"],
+      poolPick: "glm",
+      allowPaid: false,
+      hasKey: (name) => KEYS[name as keyof typeof KEYS] === true,
+      ...chains,
+    });
+    expect(pick.author).toBe("glm");
+    expect(pick.judge).toBe("minimax");
+    expect(pick.blocked).toBeNull();
+  });
+
+  it("never lets the author's fallback land on the judge", () => {
+    const pick = selectDraftProviders({
+      pool: ["glm"],
+      poolPick: "glm",
+      allowPaid: false,
+      hasKey: (name) => KEYS[name as keyof typeof KEYS] === true,
+      ...chains,
+    });
+    expect(pick.fallback).not.toBe(pick.judge);
+    expect(pick.fallback).not.toBe(pick.author);
+  });
+
+  it("skips a pay-as-you-go provider while the paid gate is shut", () => {
+    const pick = selectDraftProviders({
+      pool: ["openai"],
+      poolPick: "openai",
+      allowPaid: false,
+      hasKey: (name) => KEYS[name as keyof typeof KEYS] === true,
+      ...chains,
+    });
+    // openai is the pool pick but it is paid → the author walks the chain
+    expect(pick.author).toBe("minimax");
+    expect(pick.judge).toBe("glm");
+    expect(pick.fallback).toBeNull();
+  });
+
+  it("uses a paid provider when the gate is open", () => {
+    const pick = selectDraftProviders({
+      pool: ["openai"],
+      poolPick: "openai",
+      allowPaid: true,
+      hasKey: (name) => KEYS[name as keyof typeof KEYS] === true,
+      ...chains,
+    });
+    expect(pick.author).toBe("openai");
+    expect(pick.judge).toBe("minimax");
+  });
+
+  it("honours an explicitly named provider even when it is paid", () => {
+    const pick = selectDraftProviders({
+      pool: ["glm"],
+      poolPick: null,
+      pinned: "openai",
+      allowPaid: false,
+      hasKey: (name) => KEYS[name as keyof typeof KEYS] === true,
+      ...chains,
+    });
+    expect(pick.author).toBe("openai");
+  });
+
+  it("never lets the judge be the author", () => {
+    const pick = selectDraftProviders({
+      pool: ["minimax"],
+      poolPick: "minimax",
+      allowPaid: false,
+      hasKey: (name) => name === "minimax",
+      authorChain: ["minimax"],
+      judgeChain: ["minimax"],
+    });
+    expect(pick.judge).toBeNull();
+    expect(pick.blocked).toMatch(/self-judged/);
+  });
+
+  it("keeps a provider without a key rather than blocking the run", () => {
+    // No key anywhere: the run starts and the provider's own auth error
+    // says what is wrong — a vague "nothing available" would not.
+    const pick = selectDraftProviders({
+      pool: [],
+      poolPick: null,
+      allowPaid: false,
+      hasKey: () => false,
+      ...chains,
+    });
+    expect(pick.author).toBe("minimax");
+    expect(pick.judge).toBe("glm");
+    expect(pick.blocked).toBeNull();
+  });
+
+  it("blocks the run when no author is available at all", () => {
+    const pick = selectDraftProviders({
+      pool: [],
+      poolPick: null,
+      allowPaid: false,
+      hasKey: () => false,
+      authorChain: [],
+      judgeChain: [],
+    });
+    expect(pick.author).toBeNull();
+    expect(pick.blocked).toMatch(/no draft provider/);
   });
 });

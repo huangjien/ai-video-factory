@@ -15,18 +15,41 @@
 #   4. this file
 
 roles:
-  research: { primary: glm, fallback: minimax }
-  translate: { primary: glm, fallback: minimax }
+  # 2026-12-18 (Plan B): MiniMax's Token Plan is healthy again (5h window
+  # 99%, weekly 100%) and covers chat + TTS + image inside the window at
+  # no marginal cost, while GLM's weekly allowance is exhausted until
+  # 2026-12-20 03:11 UTC (429/1310). So every role runs MiniMax first and
+  # keeps GLM as the fallback — the plan table says GLM is for small
+  # roles, not bulk work.
+  research: { primary: minimax, fallback: glm }
+  translate: { primary: minimax, fallback: glm }
   script: { primary: minimax, fallback: glm }
   storyboard: { primary: minimax, fallback: glm }
-  # 2026-12-13: MiniMax Token Plan exhausted (429/2056) — glm primary until quota resets
-  visual: { primary: glm, fallback: minimax }
+  visual: { primary: minimax, fallback: glm }
   motion: { primary: minimax, fallback: glm }
   review: { primary: glm, fallback: minimax }
 
 draft:
+  # 2026-12-18 (Plan A): OpenAI and Gemini leave the author pool —
+  # openai is pay-as-you-go and gemini's credits are spent. GLM writes the
+  # article, MiniMax judges it, so the scoring stays cross-model.
   # Randomly select among these providers that have API keys.
-  generator_pool: [openai, gemini, glm]
+  generator_pool: [glm]
+  # 2026-12-18 (Plan B): the cost-ordered chain each role walks when its
+  # provider fails. Order = plan tier: flat plan (MiniMax) → weekly plan
+  # (GLM) → pay-as-you-go (OpenAI, Gemini). The author's fallback never
+  # lands on the judge, and a paid provider is only reachable when
+  # allow_paid is on.
+  author_chain: [minimax, glm, openai, gemini]
+  judge_chain: [minimax, glm, openai, gemini]
+  # Pay-as-you-go is opt-in: without it a run that cannot get a free tier
+  # stops with a message instead of spending.
+  allow_paid: false
+
+# 2026-12-18 (Plan A): the seats of the backlog ranking panel. The paid
+# editors leave; MiniMax (flat plan) and GLM (weekly plan) take the seats.
+judge_panel:
+  seats: [minimax, glm]
 
 # Lists are tried left to right after the selected provider.
 # Image fallbacks run after generation errors. Video and narration fallbacks

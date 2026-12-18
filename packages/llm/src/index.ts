@@ -1,7 +1,13 @@
 export {
+  CHAT_PROVIDERS,
   MODEL_KINDS,
   defaultModel,
+  isPaidProvider,
   judgePickForName,
+  loadDraftAllowPaid,
+  loadDraftAuthorChain,
+  loadDraftJudgeChain,
+  loadJudgePanelSeats,
   loadModelConfig,
   loadProviderConfig,
   mediaRouting,
@@ -10,9 +16,11 @@ export {
   providerForRole,
   providerChain,
   repoConfigPath,
+  type ChatProvider,
   type JudgePick,
   type LlmConfig,
   type ModelKind,
+  type PaidChatProvider,
   type ProviderConfig,
   type ProviderRef,
   type Role,
@@ -91,6 +99,7 @@ export { OpenAIProvider, type OpenAIProviderOptions } from "./openai.js";
 export { GeminiProvider, type GeminiProviderOptions } from "./gemini.js";
 export {
   availableGenerators,
+  chatProviderHasKey,
   pickGenerator,
   GENERATOR_POOL,
   type GeneratorName,

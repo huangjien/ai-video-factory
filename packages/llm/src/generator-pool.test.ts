@@ -6,23 +6,28 @@ import {
 } from "./generator-pool.js";
 
 describe("availableGenerators — only pool members with a key", () => {
+  const pool = ["openai", "gemini", "glm"] as const;
+
   it("lists the generators whose key is set and non-empty", () => {
     expect(
-      availableGenerators({
-        OPENAI_API_KEY: "k",
-        GEMINI_API_KEY: "  ",
-        GLM_API_KEY: "k2",
-      }),
+      availableGenerators(
+        {
+          OPENAI_API_KEY: "k",
+          GEMINI_API_KEY: "  ",
+          GLM_API_KEY: "k2",
+        },
+        pool,
+      ),
     ).toEqual(["openai", "glm"]);
   });
 
   it("is empty when no pool member holds a key", () => {
-    expect(availableGenerators({})).toEqual([]);
+    expect(availableGenerators({}, pool)).toEqual([]);
   });
 
   it("never includes minimax — that is the judge", () => {
     expect(GENERATOR_POOL).not.toContain("minimax" as never);
-    expect(availableGenerators({ MINIMAX_API_KEY: "k" })).toEqual([]);
+    expect(availableGenerators({ MINIMAX_API_KEY: "k" }, pool)).toEqual([]);
   });
 });
 

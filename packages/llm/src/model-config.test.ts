@@ -80,20 +80,22 @@ describe("config/llm.yaml — the single source of model ids", () => {
       // Plain scenes: image-01 first, Cloudflare H3-Image on failure
       // (the fallback must stay reference-capable — never a
       // reference-blind model).
-      expect(providerChain(mediaRouting(role), undefined, false)).toEqual(
-        ["minimax", "cloudflare-minimax-h3"],
-      );
+      expect(providerChain(mediaRouting(role), undefined, false)).toEqual([
+        "minimax",
+        "cloudflare-minimax-h3",
+      ]);
     }
     // 2026-12-12 rule: a scene with more than one cast reference needs a
     // multi-reference model — image-01 caps at a single subject reference,
     // H3-Image's edit endpoint takes 1–16.
-    expect(
-      providerChain(mediaRouting("scene_image"), undefined, true),
-    ).toEqual(["minimax", "minimax-h3", "cloudflare-minimax-h3"]);
+    expect(providerChain(mediaRouting("scene_image"), undefined, true)).toEqual(
+      ["minimax", "minimax-h3", "cloudflare-minimax-h3"],
+    );
     // Thumbnail and character sheets keep their pre-existing chains.
-    expect(
-      providerChain(mediaRouting("thumbnail"), undefined, true),
-    ).toEqual(["minimax", "cloudflare-minimax-h3"]);
+    expect(providerChain(mediaRouting("thumbnail"), undefined, true)).toEqual([
+      "minimax",
+      "cloudflare-minimax-h3",
+    ]);
     expect(
       providerChain(mediaRouting("character_sheet"), undefined, true),
     ).toEqual(["minimax", "cloudflare-minimax-h3"]);
@@ -182,8 +184,9 @@ describe("config/llm.yaml — the single source of model ids", () => {
     const cfg = loadProviderConfig(file);
     expect(cfg.storyboard.primary).toBe("glm");
     expect(cfg.storyboard.fallback).toBe("minimax");
-    // Roles it did not name keep the repository file's values.
-    expect(cfg.research.primary).toBe("glm");
+    // Roles it did not name keep the repository file's values — the
+    // repository's own routing, whatever it says today.
+    expect(cfg.research.primary).toBe(loadProviderConfig().research.primary);
   });
 
   it("an empty override file is an empty override", () => {

@@ -242,7 +242,10 @@ describe("panel inputs", () => {
       project("old-film-short-en", "An old film", true);
       project("already-filmed", "Already filmed", true);
       project("unfinished", "Not finished", false);
-      seedChannelRecord(root, { lane: "军制与战争史", observedAt: "2026-12-02" });
+      seedChannelRecord(root, {
+        lane: "军制与战争史",
+        observedAt: "2026-12-02",
+      });
 
       const inputs = panelInputs(root, loadBacklogForJudging(root));
       // `d` retells a finished film word for word; the store resolves it
@@ -383,7 +386,22 @@ const outcomes: Outcome[] = [
 let output: MockInstance<typeof console.log>;
 let errors: MockInstance<typeof console.error>;
 
+/** The seats are configuration (config/llm.yaml → judge_panel.seats).
+ *  This suite exercises two specific editors, so it pins them through the
+ *  override file the loader reads — the panel's behaviour must not depend
+ *  on which editors the repository happens to seat today. */
+const seatsOverride = path.join(
+  mkdtempSync(path.join(tmpdir(), "panel-seats-")),
+  "llm.yaml",
+);
+writeFileSync(
+  seatsOverride,
+  "judge_panel:\n  seats: [gemini, openai]\n",
+  "utf8",
+);
+
 beforeEach(() => {
+  process.env["LL_CONFIG"] = seatsOverride;
   // The it.each cases below park "openai" behind a real 10-minute rate-
   // limit cooldown (chatWithFallback notes it, withRetry then refuses
   // the next call before it reaches the mock). Clear the registry so
@@ -394,6 +412,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.unstubAllEnvs();
+  delete process.env["LL_CONFIG"];
   vi.restoreAllMocks();
 });
 

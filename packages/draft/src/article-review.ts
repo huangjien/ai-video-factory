@@ -961,8 +961,6 @@ export interface ScoredDraftOptions {
    *  (measured: 300 s missed the bar 1/2 times, 90 s passed 2/2), and
    *  a missed bar used to cost a full serial regen (~20 min). */
   candidates?: number;
-  /** Optional generator and failover for the first fresh round. */
-  firstRound?: { provider: Provider; fallback: Provider | null };
   /** Judge provider — SHOULD differ from `provider` so scoring is
    *  cross-model (2026-10-26 design). Default: the generator provider
    *  itself, preserving the historical self-judge behavior for library
@@ -1479,9 +1477,10 @@ export async function runScoredDraft(
 
     // Fresh (round 1) or regeneration fan-out — parallel best-of-N.
     const size = Math.min(candidates, maxAttempts - attempts.length);
-    const { provider: generator, fallback: generatorFallback } = (round === 1
-      ? opts.firstRound
-      : undefined) ?? { provider, fallback };
+    const { provider: generator, fallback: generatorFallback } = {
+      provider,
+      fallback,
+    };
     const settled = await Promise.allSettled(
       Array.from({ length: size }, () => produce(generator, generatorFallback)),
     );

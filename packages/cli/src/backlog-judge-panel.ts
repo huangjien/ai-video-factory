@@ -7,8 +7,12 @@ import {
   defaultModel,
   extractBalancedJson,
   GeminiProvider,
+  GLMProvider,
+  MiniMaxProvider,
   OpenAIProvider,
+  loadJudgePanelSeats,
   type ChatMessage,
+  type ChatProvider,
   type Provider,
 } from "@video/llm";
 import { sha256Hex } from "@video/shared";
@@ -56,7 +60,7 @@ import { findRepoRoot } from "./repo-root.js";
  * sent to two chat models named all twelve on both sides.
  */
 
-export type Panelist = "gemini" | "openai";
+export type Panelist = ChatProvider;
 
 interface Seat {
   name: Panelist;
@@ -66,22 +70,41 @@ interface Seat {
   temperature?: number;
 }
 
-/** The panel, in the order a result names it. Model ids come from
- *  `models.chat` in config/llm.yaml. */
-const SEATS: readonly Seat[] = [
-  {
+/** Every editor the panel can seat. Which ones actually sit is
+ *  `judge_panel.seats` in config/llm.yaml (2026-12-18 Plan A): the paid
+ *  editors leave the panel, the plan-backed ones take their seats, and
+ *  swapping them is a config edit instead of a code change. */
+const SEAT_BY_NAME: Record<Panelist, Seat> = {
+  gemini: {
     name: "gemini",
     key: "GEMINI_API_KEY",
     provider: () => new GeminiProvider(),
     temperature: 0.2,
   },
   // gpt-6.x rejects `temperature`; the provider's default stands.
-  {
+  openai: {
     name: "openai",
     key: "OPENAI_API_KEY",
     provider: () => new OpenAIProvider(),
   },
-];
+  glm: {
+    name: "glm",
+    key: "GLM_API_KEY",
+    provider: () => new GLMProvider(),
+    temperature: 0.2,
+  },
+  minimax: {
+    name: "minimax",
+    key: "MINIMAX_API_KEY",
+    provider: () => new MiniMaxProvider(),
+    temperature: 0.2,
+  },
+};
+
+/** The seats this run asks. */
+function seats(): readonly Seat[] {
+  return loadJudgePanelSeats().map((name) => SEAT_BY_NAME[name]);
+}
 
 /** Bumped whenever the prompt changes, so a snapshot cached under the
  *  old one is never served. */
@@ -257,7 +280,7 @@ export function rankPanel(
   open: Idea[],
   replies: Partial<Record<Panelist, PanelReply>>,
 ): JudgeRank[] {
-  const serving = SEATS.map((seat) => seat.name).filter(
+  const serving = (Object.keys(replies) as Panelist[]).filter(
     (name) => replies[name] !== undefined,
   );
   if (serving.length === 0) {
@@ -388,14 +411,14 @@ export function panelInputs(repoRoot: string, store: BacklogStore) {
   }
   const report = evidenceText(repoRoot);
   const fingerprint = sha256Hex(
-      JSON.stringify({
-        version: PANEL_PROMPT_VERSION,
-        models: SEATS.map((seat) => defaultModel("chat", seat.name)),
-        open,
-        produced,
-        report,
-      }),
-    );
+    JSON.stringify({
+      version: PANEL_PROMPT_VERSION,
+      models: seats().map((seat) => defaultModel("chat", seat.name)),
+      open,
+      produced,
+      report,
+    }),
+  );
   return {
     open,
     produced,
@@ -502,7 +525,9 @@ export async function runBacklogJudgePanel(
         makeJudgeCacheRecord({
           fingerprint: panelInputs(root, loadBacklogForJudging(root))
             .fingerprint,
-          provider: SEATS.map((seat) => seat.name).join("+"),
+          provider: seats()
+            .map((seat) => seat.name)
+            .join("+"),
           created: new Date().toISOString(),
           failure: {
             message,
@@ -572,7 +597,7 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
   const replies: Partial<Record<Panelist, PanelReply>> = {};
   const missing: Partial<Record<Panelist, string>> = {};
   await Promise.all(
-    SEATS.map(async (seat) => {
+    seats().map(async (seat) => {
       if ((process.env[seat.key] ?? "").trim() === "") {
         missing[seat.name] = `${seat.key} not set`;
         return;
@@ -589,16 +614,16 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
       }
     }),
   );
-  const serving = SEATS.filter((seat) => replies[seat.name] !== undefined);
+  const serving = seats().filter((seat) => replies[seat.name] !== undefined);
   if (serving.length === 0) {
     throw new NoEditorAnswered(
-      SEATS.map(
-        (seat) => `${seat.name}: ${missing[seat.name] ?? "no answer"}`,
-      ).join(" | "),
+      seats()
+        .map((seat) => `${seat.name}: ${missing[seat.name] ?? "no answer"}`)
+        .join(" | "),
     );
   }
   const ranking = rankPanel(open, replies);
-  const degraded: JudgeDegradation[] = SEATS.flatMap((seat) =>
+  const degraded: JudgeDegradation[] = seats().flatMap((seat) =>
     missing[seat.name] === undefined
       ? []
       : [{ judge: seat.name, reason: missing[seat.name]! }],
@@ -608,7 +633,7 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
     created,
     fingerprint,
     editors: Object.fromEntries(
-      SEATS.map((seat) => [
+      seats().map((seat) => [
         seat.name,
         replies[seat.name] !== undefined
           ? { status: "served", model: defaultModel("chat", seat.name) }

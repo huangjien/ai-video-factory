@@ -6137,7 +6137,7 @@ ideas:
       judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-山市-蒲松龄
     topic: 《山市》｜蒲松龄
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-16
     note: 孙公子与朋友在楼上饮酒，忽见山头多了一座塔。始终从同一扇窗望出去，用云气和楼影的变化表现远近尺度。 按原文顺序揭晓。底本
@@ -6152,6 +6152,55 @@ ideas:
       rank: 5
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    drafting_at: 2026-12-18T17:19:47.057Z
+    project: 山市-蒲松龄
+    drafted_at: 2026-12-18T17:47:09.316Z
+    progress:
+      script-review: 2026-12-18T17:52:17.146Z
+      characters: 2026-12-18T18:05:09.686Z
+      storyboard-frames: 2026-12-18T18:16:41.028Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-18T18:16:51.777Z"}'
+      make-zh: 2026-12-18T18:18:17.109Z
+      vertical-zh: 2026-12-18T18:30:21.043Z
+      translate-en: 2026-12-18T18:32:25.800Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-18T18:35:07.017Z"}'
+      make-en: 2026-12-18T18:37:42.575Z
+      vertical-en: 2026-12-18T18:40:01.899Z
+      shorts-zh: 2026-12-18T18:42:16.490Z
+      shorts-en: 2026-12-18T18:42:18.644Z
+      publish-bili-zh: 2026-12-18T18:42:42.893Z
+      publish-zh: 2026-12-18T18:42:42.893Z
+      publish-yt-en: 2026-12-18T18:43:45.248Z
+      publish-yt-zh: 2026-12-18T18:43:50.331Z
+      publish-wechat-zh: 2026-12-18T19:48:49.804Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-18T18:37:42.600Z
+    links:
+      shorts-zh: https://youtu.be/ygl-Kxo5skw
+      shorts-en: https://youtu.be/7cYRXECgRwA
+      bili-zh: https://www.bilibili.com/video/BV1anUvzxE7t
+      yt-en: https://youtu.be/68hDNU1IxGg
+      yt-zh: https://youtu.be/nXzzLxMheRo
+      wechat-zh: https://weixin.qq.com/sph/AX6nXjQYJ
+    publish:
+      wechat-zh:
+        title: 山市蒲松龄聊斋志异
+        source: 山市-蒲松龄
+        description: 孙公子禹年与朋友在楼上饮酒，山头忽然多出一座孤塔。附近并无禅院——这座塔从哪里来？
+        topics:
+          - 聊斋志异
+          - 山市
+          - 蒲松龄
+          - 文言文
+          - 古文赏析
+        width: 1920
+        height: 1080
+        durationSec: 99.566667
+        visible: 1
+        publishedAt: 2026-12-18T19:48:43Z
+        videoId: export/UzFfBgAAxOeJBENHXQzHkszT4DCaZl_JEwVTeyMDhok-y9CStg
   - id: 2026-12-16-卖胡粉女子-幽明录-南朝宋
     topic: 《卖胡粉女子》｜《幽明录》·南朝宋
     status: idea
@@ -6308,7 +6357,7 @@ ideas:
       judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-长须国-酉阳杂俎-段成式-唐代
     topic: 《长须国》｜《酉阳杂俎》段成式·唐代
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-16
     note: 书生被请进海底王国当驸马，全国臣民人人一脸长须——结尾反转的海外奇谈。底本
@@ -6323,6 +6372,9 @@ ideas:
       rank: 8
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    project: 长须国
+    drafted_at: 2026-12-18T20:00:53.383Z
+    progress: {}
   - id: 2026-12-16-庞阿-幽明录-南朝宋
     topic: 《庞阿》｜《幽明录》·南朝宋
     status: idea

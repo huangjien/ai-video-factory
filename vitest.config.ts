@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     alias: {
+      "@video/shared": path.resolve("packages/shared/src"),
       "@video/vdsl": path.resolve("packages/vdsl/src"),
       "@video/video-components": path.resolve("packages/video-components/src"),
       "@video/media": path.resolve("packages/media/src"),
@@ -15,6 +16,7 @@ export default defineConfig({
       "@video/review": path.resolve("packages/review/src"),
       "@video/youtube": path.resolve("packages/youtube/src"),
       "@video/bilibili": path.resolve("packages/bilibili/src"),
+      "@video/douyin": path.resolve("packages/douyin/src"),
       "@video/media-generators": path.resolve("packages/media-generators/src"),
       "@video/audio-assets": path.resolve("packages/audio-assets/src"),
       "@video/audio-mix": path.resolve("packages/audio-mix/src"),

@@ -20,6 +20,18 @@ const generate = vi.hoisted(() => vi.fn());
 const generateError = vi.hoisted(() => vi.fn());
 const uploadVideoMock = vi.hoisted(() => vi.fn());
 const credentialsError = vi.hoisted(() => vi.fn());
+const recordProgressMock = vi.hoisted(() => vi.fn());
+
+// Upload tests isolate the ledger and cloud sync from the developer's store.
+vi.mock("./backlog-store.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./backlog-store.js")>();
+  return { ...actual, recordProgress: recordProgressMock };
+});
+
+vi.mock("./db-mirror-push.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./db-mirror-push.js")>();
+  return { ...actual, syncStoreToCloudflareQuietly: vi.fn() };
+});
 
 vi.mock("@video/youtube", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@video/youtube")>();
@@ -307,6 +319,11 @@ describe("runShorts", () => {
     expect(call.privacyStatus).toBe("private");
     // The spoken copy of the hook, not the image prompt above it.
     expect(call.description).toContain("死神在门口点名。");
+    expect(recordProgressMock).toHaveBeenCalledWith(
+      expect.any(String),
+      "demo",
+      ["shorts-zh"],
+    );
     expect(logs.join("\n")).toContain("https://youtu.be/abc123");
   });
 

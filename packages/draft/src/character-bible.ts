@@ -149,18 +149,30 @@ export function buildSheetPrompt(
   // accepts 1500. The image model only needs the style SUFFIX, which
   // carries the same palette and the no-text rules.
   //
+  // 2026-12-18: the sheet is a THREE-VIEW turnaround (front / profile /
+  // back). A single portrait only proves the face; the anchors that keep
+  // a figure consistent across a film are the silhouette, the costume and
+  // the props seen from every side — a back view is what locks the
+  // hair, the shoulders and the back of the robe, and a profile view is
+  // what locks the nose and the chin. The owner call (2026-12-18) after
+  // the first 《山市》 sheets came back as single 3/4-back views: the
+  // anchors had nothing to be checked against.
+  //
   // "Sheet" and "on paper" are deliberately NOT used: the model reads
   // them as a traditional 工笔 character sheet, which is an ARTWORK on
   // paper and therefore gets a calligraphy inscription, a seal and a
   // date — the exact text leak the no-text rules exist to stop. Asking
-  // for a plain portrait instead is what actually keeps it unsigned.
+  // for a plain illustration instead is what actually keeps it unsigned.
   return [
-    `Character portrait: ${profile.name}, ${variantLabel}.`,
+    `Character turnaround sheet: ${profile.name}, ${variantLabel}.`,
     `Setting: ${profile.identity.era_region}${profile.identity.role ? `, ${profile.identity.role}` : ""}.`,
     "Reproduce these identity anchors exactly:",
     ...anchors.map((a) => `- ${a}`),
-    "A plain single-figure portrait, one figure only, facing the viewer, upper body and the costume clearly visible, on a plain even background.",
-    "A plain illustration, not a framed artwork: no calligraphy, no inscription, no seal, no red stamp, no signature, no artist mark, no date, no border, no characters of any language.",
+    "The SAME person drawn three times in one row — identical face, identical hair, identical robe, identical height, identical stance in all three, so the three figures read as one person seen from three sides.",
+    "All three standing upright, full body from head to feet, arms at the sides, evenly spaced, the same size as each other.",
+    "Left figure faces the viewer (front view). Middle figure is a strict side profile facing left. Right figure faces away from the viewer (back view).",
+    "Plain empty background — no landscape, no mountains, no trees, no room, no furniture, no table, no bench, no vessels, no bottles, no cups, no objects anywhere in the picture. Flat even light, no cast shadow. Nothing in the picture except the three figures themselves and the clothing and props already on the figure's body.",
+    "A plain illustration, not a framed artwork: no calligraphy, no inscription, no seal, no red stamp, no signature, no artist mark, no date, no border, no characters of any language, no view labels, no panel dividers.",
     stylePromptSuffix(style),
   ].join("\n");
 }

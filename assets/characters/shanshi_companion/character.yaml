@@ -1,0 +1,54 @@
+schema: character-profile/1
+id: shanshi_companion
+name: 同人（友人）
+identity:
+  era_region: 清初山东奂山，17世纪
+  role: 与孙公子同饮楼上的友人，全片与孙公子同框出镜
+anchors:
+  silhouette:
+    value: 略壮、圆肩的背影，坐姿放松，一手扶杯；与孙公子并坐时略靠前半步
+    basis: inferred
+    note: 原文只作"与同人"两字，同伴无任何描写，形体为造型判断
+  face_shape:
+    value: 青年相，无须、干净下颌；同样不出现正脸，只见窗边侧影
+    basis: inferred
+    note: 与孙公子同为窗内剪影
+  hair:
+    value: 瓜皮小帽或素色方巾，脑后垂辫
+    basis: inferred
+    note: 与孙公子同代同地的装束推断
+  build_age:
+    value: 二十余岁至三十余岁之间，比孙公子略壮
+    basis: inferred
+  temperament:
+    value: 随性；与孙公子"相顾惊疑"时同样不出声
+    basis: sourced
+    source: 原文"相顾惊疑"——二人同惊，无一人开口
+  costume:
+    value: 比孙公子略深的褐色素衫，黑布鞋，无纹饰
+    basis: inferred
+    note: 两人服色拉开一档，便于在同一窗内区分
+  props:
+    value: 无随身道具（酒坛与酒杯固定在窗台上，属场景不属人物）
+    basis: inferred
+    note: 酒具呼应原文"饮楼上"，但它们属于窗台场景，不属于人物；定妆图上人物空手
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: superseded
+    file: refs/ink-wash/v2.jpg
+  - style: ink-wash
+    version: v3
+    status: superseded
+    file: refs/ink-wash/v3.jpg
+  - style: ink-wash
+    version: v4
+    status: approved
+    file: refs/ink-wash/v4.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T18:05:09.404Z

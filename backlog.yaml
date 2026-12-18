@@ -1609,10 +1609,36 @@ ideas:
       make-en: 2026-12-18T08:20:23.713Z
       vertical-zh: 2026-12-18T08:41:42.399Z
       vertical-en: 2026-12-18T08:53:50.768Z
+      shorts-en: 2026-12-18T08:55:50.511Z
+      shorts-zh: 2026-12-18T08:55:51.493Z
+      publish-yt-en: 2026-12-18T08:57:05.320Z
+      publish-yt-zh: 2026-12-18T08:57:37.779Z
+      publish-wechat-zh: 2026-12-18T08:58:15.346Z
+      publish-bili-zh: 2026-12-18T08:58:49.373Z
+      publish-zh: 2026-12-18T08:58:49.373Z
     quality:
       sfx: real
       voice: single
       at: 2026-12-18T08:26:06.601Z
+    links:
+      shorts-en: https://youtu.be/C3QnGEM_JDM
+      shorts-zh: https://youtu.be/VRkfm5jqcl0
+      yt-en: https://youtu.be/1qOkPtVQu7w
+      yt-zh: https://youtu.be/RsLnBI7hRqQ
+      wechat-zh: https://weixin.qq.com/sph/AXmulLco4
+      bili-zh: https://www.bilibili.com/video/BV15mUhzHEYX
+    publish:
+      wechat-zh:
+        title: 没有和平条约停战如何被监督
+        source: 没有和平条约的战争如何被-监督
+        description: 1953年7月27日，板门店的一间木屋里，几支笔在停战文件上签下名字。它没有终止战争——朝鲜半岛至今没有和平条约，只把“不再开火”变成一套每天都要执行的程序。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 394
+        visible: 1
+        publishedAt: 2026-12-18T08:58:09Z
+        videoId: export/UzFfBgAAxM6JQFJiG1HHkszT4DCa_NLixOlAWSLiHb1dU2-ZYw
   - id: 2026-11-19-朝鲜战争从未正式结束
     topic: 朝鲜战争从未正式结束
     status: drafted
@@ -1682,6 +1708,8 @@ ideas:
       at: 2026-12-17T21:25:16.699Z
     links:
       wechat-zh: https://weixin.qq.com/sph/ALXZAMx2G
+      yt-zh: https://youtu.be/aLGjx2pXjNI
+      bili-zh: https://www.bilibili.com/video/BV1xHUbzhEWJ
     publish:
       wechat-zh:
         title: 克什米尔实际控制线一条停火线如何
@@ -5695,6 +5723,8 @@ ideas:
       at: 2026-12-17T16:42:55.453Z
     links:
       wechat-zh: https://weixin.qq.com/sph/A376gmIn2
+      yt-zh: https://youtu.be/LN2LFQlzAqM
+      bili-zh: https://www.bilibili.com/video/BV1sFUtzoEkW
     publish:
       wechat-zh:
         title: 板桥三娘子半夜烙饼天亮变驴
@@ -5975,6 +6005,11 @@ ideas:
       sfx: real
       voice: single
       at: 2026-12-18T00:04:29.188Z
+    links:
+      yt-zh: https://youtu.be/plc7t3h1yXc
+      shorts-zh: https://youtu.be/1WUUNOrQ1gw
+      wechat-zh: https://weixin.qq.com/sph/AqxTtGVHc
+      bili-zh: https://www.bilibili.com/video/BV1yCUtz4E5o
   - id: 2026-12-16-夜星子-夜谭随录-和邦额-清代
     topic: 《夜星子》｜《夜谭随录》和邦额·清代
     status: idea

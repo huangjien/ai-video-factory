@@ -243,6 +243,13 @@ export function verticalArticleMd(sourceMd: string): string {
   }
   const fm = (parseYaml(parts.frontmatterRaw) ?? {}) as Record<string, unknown>;
   fm["format"] = "vertical";
+  // The visual-approval gate belongs to the LANDSCAPE film: its frames are
+  // the ones a human approved. The vertical is a derived edition of that
+  // approved film — the same compositions re-rendered in 9:16 — and the
+  // approval workflow has no second gate for it. Carrying the flag over
+  // would make the vertical unrenderable without an approval nobody was
+  // ever asked to give (2026-12-18: 《山市》).
+  delete fm["require_visual_approval"];
   return `---\n${yamlStringify(fm)}---\n${parts.body}`;
 }
 

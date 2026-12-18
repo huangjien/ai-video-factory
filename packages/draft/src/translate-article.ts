@@ -230,6 +230,11 @@ function rewriteFrontmatter(
   if (/^[a-z]{2,3}-[A-Za-z]{2,4}-\w+Neural$/.test(voice)) {
     setKey("tts_provider", "edge");
   }
+  // The visual-approval gate belongs to the CANONICAL film: its frames are
+  // the ones a human approved. A translation is the same film with a new
+  // narration language and the SAME images, so it must not inherit a gate
+  // that no one was ever asked to clear for it (2026-12-18: 《山市》).
+  out = out.replace(/^require_visual_approval:.*\n/m, "");
   const captions = captionsSourceFor(lang);
   if (captions) setKey("captions_source", captions);
   return out;

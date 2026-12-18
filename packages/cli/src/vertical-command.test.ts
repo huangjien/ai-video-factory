@@ -164,6 +164,14 @@ describe("verticalArticleMd", () => {
       /no frontmatter/,
     );
   });
+
+  it("drops the landscape's visual-approval gate — the vertical is a derived edition", () => {
+    const out = verticalArticleMd(
+      "---\nproject: demo-film\nrequire_visual_approval: true\n---\nbody\n",
+    );
+    expect(out).toMatch(/format: vertical/);
+    expect(out).not.toContain("require_visual_approval");
+  });
 });
 
 describe("runVertical", () => {

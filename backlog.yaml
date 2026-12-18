@@ -1608,6 +1608,7 @@ ideas:
       make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-18T08:22:38.209Z"}'
       make-en: 2026-12-18T08:20:23.713Z
       vertical-zh: 2026-12-18T08:41:42.399Z
+      vertical-en: 2026-12-18T08:53:50.768Z
     quality:
       sfx: real
       voice: single

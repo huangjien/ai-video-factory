@@ -30,22 +30,21 @@ def logged_in(page) -> bool:
     # cookie, and a later scan-success check passed in the transitional
     # 扫描成功 panel (scan done, 允许 not yet tapped in the WeChat app).
     # Logged in = BOTH the login prompt and the QR/scan panel are gone.
+    #
+    # 2026-12-18: the console renders inside a SHADOW ROOT, so
+    # inner_text("body") reads EMPTY on a live session — a screenshot
+    # showed the whole dashboard (account, 昨日数据) while the body text
+    # was "" — and the old body check therefore called a working session
+    # "not logged in" and reloaded the page for seven minutes. Playwright's
+    # TEXT engine pierces open shadow roots, so the check below is the
+    # reliable one; the URL only rules out the login page.
     try:
-        # The goto → login redirect passes through a /platform URL for a
-        # moment; requiring /login.html's ABSENCE plus settled cookies is
-        # the only reliable signal (2026-12-18: the transitional /platform
-        # URL produced three false-positive captures of an anonymous
-        # session, every one of them failing uploads with 300334).
         if "/login.html" in page.url or "/platform" not in page.url:
             return False
-        body = page.inner_text("body")
-        if "登录视频号助手" in body or "扫描成功" in body:
-            return False
-        # Session cookies for channels.weixin.qq.com live only in the
-        # open browser (a fresh profile probe shows 0 — they are never
-        # persisted), so cookie COUNT is not a login signal. The dashboard
-        # body is: the create page renders only for a real session.
-        return "发表动态" in body or "视频管理" in body
+        for needle in ("发表动态", "视频管理"):
+            if page.get_by_text(needle, exact=False).count() > 0:
+                return True
+        return False
     except Exception:
         return False
 

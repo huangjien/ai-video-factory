@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { expect, it, vi } from "vitest";
 import type { CtxLike } from "./doodleLogic.js";
 import { DoodleScene, type DoodleSceneProps } from "./DoodleScene.js";

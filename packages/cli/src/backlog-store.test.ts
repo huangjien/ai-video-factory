@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { seedBacklogFromYaml } from "./test-backlog-seed.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {

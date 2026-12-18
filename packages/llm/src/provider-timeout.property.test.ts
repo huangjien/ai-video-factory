@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { expect, it, vi } from "vitest";
 import { GLMProvider } from "./glm.js";
 import { MiniMaxProvider } from "./minimax.js";

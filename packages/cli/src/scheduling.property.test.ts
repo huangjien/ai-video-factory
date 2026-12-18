@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { expect, it } from "vitest";
 import { resolveAskTrigger } from "./agent-ask.js";
 import { plistContentFor, publishEnv } from "./backlog-schedule.js";

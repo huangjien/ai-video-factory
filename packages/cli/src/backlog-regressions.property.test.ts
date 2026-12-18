@@ -7,7 +7,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { expect, it } from "vitest";
 import { minimaxIdleMinutes } from "./backlog-auto.js";
 import { parseJudgeRanking } from "./backlog-score.js";

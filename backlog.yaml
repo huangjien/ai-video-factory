@@ -1583,7 +1583,7 @@ ideas:
     drop_reason: 评审判定重复：为什么对手都愿意冻结冲突
   - id: 2026-11-19-没有和平条约的战争如何被-监督
     topic: 没有和平条约的战争如何被"监督"
-    status: proposed
+    status: drafted
     source: harvest:docs/plans/2026-11-18-backlog-feature-design.md
     created: 2026-11-19
     note: "抽象但可具体落地的机制揭秘，观众熟悉的新闻场景（板门店）背后有一整套运转了几十年的制度 —
@@ -1598,6 +1598,20 @@ ideas:
       rank: 2
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    drafting_at: 2026-12-18T07:21:57.163Z
+    project: 没有和平条约的战争如何被-监督
+    drafted_at: 2026-12-18T07:29:34.330Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-18T08:06:35.337Z"}'
+      make-zh: 2026-12-18T08:02:25.669Z
+      translate-en: 2026-12-18T08:06:04.135Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-18T08:22:38.209Z"}'
+      make-en: 2026-12-18T08:20:23.713Z
+      vertical-zh: 2026-12-18T08:41:42.399Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-18T08:26:06.601Z
   - id: 2026-11-19-朝鲜战争从未正式结束
     topic: 朝鲜战争从未正式结束
     status: drafted
@@ -5948,14 +5962,18 @@ ideas:
       script-review: 2026-12-17T21:00:38.864Z
       characters: 2026-12-17T21:16:10.448Z
       storyboard-frames: 2026-12-17T21:38:52.429Z
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-17T22:41:05.733Z"}'
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-18T00:00:34.070Z"}'
       storyboard: 2026-12-17T21:40:39.294Z
       make-zh: 2026-12-17T21:45:57.516Z
       publish-yt-zh: 2026-12-17T21:52:58.335Z
+      vertical-zh: 2026-12-18T00:17:37.826Z
+      publish-bili-zh: 2026-12-18T00:29:39.669Z
+      publish-douyin-vertical: 2026-12-18T00:29:39.669Z
+      publish-wechat-zh: 2026-12-18T07:17:42.400Z
     quality:
       sfx: real
       voice: single
-      at: 2026-12-17T22:55:45.919Z
+      at: 2026-12-18T00:04:29.188Z
   - id: 2026-12-16-夜星子-夜谭随录-和邦额-清代
     topic: 《夜星子》｜《夜谭随录》和邦额·清代
     status: idea

@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 /**
  * Regression tests for narration ordering in the mix (2026-10-16 bug:
  * "audio has nothing to do with images and subtitle"). `pickNarrations`

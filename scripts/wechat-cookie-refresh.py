@@ -31,10 +31,21 @@ def logged_in(page) -> bool:
     # 扫描成功 panel (scan done, 允许 not yet tapped in the WeChat app).
     # Logged in = BOTH the login prompt and the QR/scan panel are gone.
     try:
-        if "/platform" not in page.url:
+        # The goto → login redirect passes through a /platform URL for a
+        # moment; requiring /login.html's ABSENCE plus settled cookies is
+        # the only reliable signal (2026-12-18: the transitional /platform
+        # URL produced three false-positive captures of an anonymous
+        # session, every one of them failing uploads with 300334).
+        if "/login.html" in page.url or "/platform" not in page.url:
             return False
         body = page.inner_text("body")
-        return "登录视频号助手" not in body and "扫描成功" not in body
+        if "登录视频号助手" in body or "扫描成功" in body:
+            return False
+        # Session cookies for channels.weixin.qq.com live only in the
+        # open browser (a fresh profile probe shows 0 — they are never
+        # persisted), so cookie COUNT is not a login signal. The dashboard
+        # body is: the create page renders only for a real session.
+        return "发表动态" in body or "视频管理" in body
     except Exception:
         return False
 
@@ -84,7 +95,10 @@ def main() -> int:
         # page makes the finder-auth cookies settle before capture.
         page.goto(TARGET.rstrip("/") + "/platform/post/create", wait_until="domcontentloaded")
         time.sleep(8)
-        cookies = context.cookies("https://channels.weixin.qq.com")
+        cookies = context.cookies([
+            "https://channels.weixin.qq.com",
+            "https://qq.com",
+        ])
         # 2026-12-17: finder-auth cookies live on .qq.com too — a
         # weixin-only domain filter kept 2 cookies and every upload then
         # failed with errCode 300333 (auth_data incomplete). Capture all.

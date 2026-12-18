@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { ChatMessage, ChatResponse, Provider } from "@video/llm";
 import { callResearch, ResearchError } from "./agent.js";

@@ -836,9 +836,20 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
     );
   }
   const judgeProvider = providerInstance(judgePick.name);
-  const judgeFallback = judgePick.fallback
-    ? providerInstance(judgePick.fallback)
-    : null;
+  // 2026-12-18 (Plan B): the judge's fallback must NOT be the author.
+  // The review role's fallback is MiniMax, and MiniMax is often the
+  // author — a judge that falls back to the author grades its own
+  // words. With no other family left the judge call simply fails, and
+  // the draft ships unreviewed (loud) instead of self-scored (quiet).
+  const judgeFallback =
+    judgePick.fallback !== undefined && judgePick.fallback !== chosenName
+      ? providerInstance(judgePick.fallback)
+      : null;
+  if (judgePick.fallback !== undefined && judgePick.fallback === chosenName) {
+    console.error(
+      `  ! judge fallback ${judgePick.fallback} is the generator — dropped; a failed judge means an unreviewed draft, not a self-scored one`,
+    );
+  }
   console.log(
     `  generator: ${chosenName} (pool: ${pool.join(", ") || "empty"}) · judge: ${judgePick.name}` +
       ` · fallback: ${fallbackName ?? "none"}` +

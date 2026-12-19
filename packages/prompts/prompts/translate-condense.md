@@ -12,8 +12,10 @@ video; only the scenes listed below are over budget.
 2. Cut filler, not meaning: no fact, number, or attribution may be
    dropped or weakened. Compress the WORDING — rewrite the sentence
    shorter, never delete its content.
-3. Natural spoken register: no markdown, no quotation marks around the
-   text, no speaker labels, no stage directions.
+3. Natural spoken register: no markdown or extra quotation marks wrapping
+   the whole text. Retain source dialogue quotation marks, necessary natural
+   speaker attributions and each character's register. No spoken role-ID
+   prefixes or stage directions. Do not drop identity cues for brevity.
 4. Compress in the target language, not by translating harder. The
    shorter text must still be prose a native speaker would say: keep
    the concrete nouns and the real verbs, and never fall back to a

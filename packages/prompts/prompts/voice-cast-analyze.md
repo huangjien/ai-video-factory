@@ -15,6 +15,12 @@ Rules:
   `name` in the narration language, `gender` (`male` / `female`), and a `tone`
   from bright / steady / gruff / weary / neutral.
 {{characters}}
+- Supplied character identities and ids are authoritative. Reuse one role id
+  for the same person across scenes, titles and emotional changes; anger,
+  laughter or weeping does not create another role or require a new voice.
+  Use attribution and story context together. Do not assign a generic title
+  to a different person without evidence. If a speaker cannot be identified,
+  leave that span out rather than inventing an identity or extra JSON fields.
 - `quotes` maps each character line to its scene id and the listed index.
 - `reported` lists lines the narration only REPORTS as speech ("he said it was
   tainted", "she asked whether…") where the speaker is clearly a character.

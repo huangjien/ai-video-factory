@@ -7,8 +7,10 @@ import {
   EdgeTTSProvider,
   FakeTTSProvider,
   F5TTSProvider,
+  GeminiTTSProvider,
   MinimaxTTSProvider,
   VoiceboxTTSProvider,
+  geminiSystemVoice,
   minimaxSystemVoice,
   f5ttsStatus,
   voiceboxStatus,
@@ -35,6 +37,7 @@ function narrationChain(
   const route = mediaRouting(routeKey);
   switch (preferred) {
     case "minimax":
+    case "gemini":
     case "cloudflare-minimax":
     case "cloudflare-melotts":
     case "cloudflare-aura":
@@ -59,6 +62,7 @@ export function resolveNarration(
     /** F5-TTS (MLX) install probe — interpreter + package + reference clip. */
     f5ttsAvailable?: boolean;
     minimaxKey: boolean;
+    geminiKey?: boolean;
     cloudflareAvailable?: boolean;
     /** The project's `tts_speed`. Passed to whichever provider is chosen —
      *  Voicebox and MiniMax both honour it, Edge does not. */
@@ -112,6 +116,16 @@ export function resolveNarration(
           };
         }
         warnings.push("voicebox-server unreachable (VOICEBOX_URL)");
+        break;
+      case "gemini":
+        if (input.geminiKey ?? Boolean(process.env["GEMINI_API_KEY"])) {
+          return {
+            provider: new GeminiTTSProvider(),
+            voice: fallback ? geminiSystemVoice(input.language) : input.voice,
+            warnings,
+          };
+        }
+        warnings.push('tts_provider "gemini" needs GEMINI_API_KEY');
         break;
       case "minimax":
         if (input.minimaxKey) {
@@ -193,7 +207,7 @@ export function resolveNarration(
 export async function resolveAvailableNarration(
   input: Omit<
     Parameters<typeof resolveNarration>[0],
-    "voice" | "voiceboxHealthy" | "f5ttsAvailable" | "minimaxKey"
+    "voice" | "voiceboxHealthy" | "f5ttsAvailable" | "minimaxKey" | "geminiKey"
   > & { voice?: string | undefined },
   route: NarrationRoute = "narration",
 ): Promise<NarrationDecision> {
@@ -210,6 +224,7 @@ export async function resolveAvailableNarration(
       chain.includes("voicebox") && (await voiceboxStatus()).healthy,
     f5ttsAvailable: chain.includes("f5tts") && (await f5ttsStatus()).available,
     minimaxKey: Boolean(process.env["MINIMAX_API_KEY"]),
+    geminiKey: Boolean(process.env["GEMINI_API_KEY"]),
     cloudflareAvailable: Boolean(
       process.env["CLOUDFLARE_ACCOUNT_ID"] &&
       process.env["CLOUDFLARE_API_TOKEN"],
@@ -264,8 +279,7 @@ export class FallbackNarrationProvider implements TTSProvider {
     // A pronunciation-pinned request may only go to a backend that honors
     // the dict. Dropping the dict silently would ship exactly the
     // mispronunciation the config was written to fix — fail instead.
-    const honorsDict = (providerName: string) =>
-      providerName === "minimax-tts";
+    const honorsDict = (providerName: string) => providerName === "minimax-tts";
     const candidates = req.pronunciations?.length
       ? [this.primary, ...this.alternatives].filter((c) =>
           honorsDict(c.provider.name),

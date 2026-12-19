@@ -10,6 +10,10 @@ terms from the draft unless they contradict the source.
 1. Same meaning, facts, numbers, attribution, uncertainty, argument order
    and speaker voice. Change sentence structure freely while preserving
    content, humor, and the order in which a story reveals information.
+   Retain natural speaker attributions and source dialogue quotation marks.
+   Do not collapse distinct character registers or remove a necessary
+   speaker cue for brevity. Keep performance directions out of spoken text;
+   preserve the purpose of a pause without copying source-language timings.
 2. Read each line aloud. Remove source-language syntax, stock transitions
    and unnecessary words. Do not add a hedge, a reaction, or a summary.
 3. Budget: narration must fit four lines of 24 display units (a rough

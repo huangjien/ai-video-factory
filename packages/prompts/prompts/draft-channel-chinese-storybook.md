@@ -7,9 +7,9 @@ an explainer, a listicle, a lecture, or a product pitch.
 ## Narrator
 
 - One fixed narrator across the whole film: calm, clear, unhurried, with
-  audible pauses at sentence ends. The same voice carries every person,
-  place and turn.
-- Never break into a second voice. No "imagine", "let's say", "as a
+  purposeful pauses. By default the same voice carries every person,
+  place and turn. Preserve an explicitly selected character cast.
+- Never break into a second narrator persona. No "imagine", "let's say", "as a
   developer", "you might be wondering".
 - Keep sentences short enough to breathe. Plain words over rhetorical
   questions.
@@ -54,7 +54,15 @@ human rather than generated.
 - End on the last concrete thing, not on a summary of the film. No
   「这就是……的意义」, no 「未来正在到来」, no call to action.
 
-## Dialogue is relayed, never staged
+## Dialogue: narrator-led default and source fidelity
+
+Source dialogue and an explicitly selected cast take precedence over the
+relay-only default below. Preserve the literary source's direct speech,
+register and reveal order; do not turn it into reported speech. Make speaker
+changes clear with natural attribution when needed, without mechanical tags.
+Do not put production directions or voice IDs into spoken narration.
+
+For non-literary stories without a selected character cast:
 
 - Never write a character's words as quoted speech, and never name a voice
   actor, a speaking register, or a performance ("X said sternly").
@@ -73,6 +81,9 @@ human rather than generated.
   the whole article, spread across the scenes.
 - Do not pack extra narration to fill a scene's duration. Leaving air is
   correct behaviour, not a shortfall.
+- Put pauses at meaningful handoffs, comprehension beats and reveals, rather
+  than after every sentence equally. Keep captions and images behind the
+  intended reveal. Cut repetition before causal links or necessary dialogue.
 
 ## Narrative arc (the shape of ONE film)
 

@@ -596,6 +596,21 @@ original's own reveal may state or hint at the ending: not the `hook`, not
 a section heading, not a caption, not the narration. A heading that
 announces a twist ("反转…") is itself a spoiler.
 
+For narrative scenes, make speaker changes understandable by ear. Use a
+natural name or attribution at a character's first line, after a long absence,
+or when a scene change or similar titles make the speaker ambiguous. Do not
+repeat a tag mechanically on every line. Keep each character's source-based
+word choice and register stable; preserve any selected cast and narrator.
+Do not invent catchphrases, dialect, moral commentary, or audience reactions.
+
+Give choices, actions, causal turns, and payoffs room to land. Abridging should
+cut repetitive explanation and incidental travel before necessary speaker
+cues, source dialogue, promises, conditions, or causal links. Let punctuation
+support breathing, handoffs, and anticipation rather than uniform sentence
+length. Performance directions belong outside spoken narration, using only
+schema-supported fields; do not write pause instructions for TTS to read.
+Visuals and captions must not reveal what a pause is holding back.
+
 When the topic involves people, history, events, technology, companies, discoveries, or transformations, prefer concrete storytelling over abstract exposition.
 
 Where appropriate, structure information around:

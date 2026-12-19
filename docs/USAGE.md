@@ -416,6 +416,7 @@ The `voice:` key in `audio-config.yaml` names the voice, and
 | ------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `voicebox`         | A Voicebox profile name or id                       | A local voicebox-server (`VOICEBOX_URL`, default `127.0.0.1:17493`)                               | Qwen3-TTS, roughly 7× slower than realtime on Apple Silicon |
 | `minimax`          | A MiniMax `voice_setting.voice_id`                  | `MINIMAX_API_KEY`. Voice cloning needs a pay-as-you-go key — Token Plan keys fail with error 2061 | Roughly 2.5× faster than realtime                           |
+| `gemini`           | A Gemini TTS voice name, such as `Charon` or `Kore` | `GEMINI_API_KEY`                                                                                  | Hosted; one request per scene                               |
 | omitted, or `edge` | An Edge TTS voice id, such as `zh-CN-YunjianNeural` | None — the free Edge endpoint                                                                     | Roughly realtime                                            |
 
 Edge TTS is the default because it needs no key and no local service.

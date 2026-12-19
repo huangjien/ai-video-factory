@@ -8,6 +8,10 @@ reported clause with a short lead-in followed by the character's words in
 clause said — same meaning, same voice, no new facts. Keep the length close
 to the original: the narration is a timed script.
 
+Reuse the existing natural speaker attribution where possible; make the
+handoff clear without repeating the name unnecessarily. Never add a spoken
+role-ID prefix, stage direction, invented catchphrase, dialect or judgment.
+
 Output ONLY the rewritten narration, nothing else.
 
 Narration language: {{language}}

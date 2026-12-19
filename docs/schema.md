@@ -279,6 +279,7 @@ tts_provider: voicebox # or "minimax"; omit (or "edge") for Edge TTS
 | ---------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | `voicebox`       | Voicebox profile name or id                                        | local voicebox-server (`VOICEBOX_URL`, default `127.0.0.1:17493`)                               | Qwen3-TTS ~7× slower than realtime (MLX) |
 | `minimax`        | MiniMax `voice_setting.voice_id` (system voice or cloned voice_id) | `MINIMAX_API_KEY`; **voice cloning needs a pay-as-you-go key — Token Plan keys get error 2061** | ~2.5× faster than realtime               |
+| `gemini`         | Gemini TTS voice name (e.g. `Charon`, `Kore`, `Puck`) or `voice_…` id | `GEMINI_API_KEY` | hosted; one request per scene |
 | omitted / `edge` | Edge TTS voice id (e.g. `zh-CN-YunjianNeural`)                     | none (free Edge endpoint)                                                                       | ~realtime                                |
 
 MiniMax cloning flow (verified 2026-10-18): `POST /v1/files/upload`

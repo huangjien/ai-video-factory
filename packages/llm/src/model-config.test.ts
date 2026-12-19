@@ -28,6 +28,7 @@ const EVERY_ENTRY: [Parameters<typeof defaultModel>[0], string][] = [
   ["video", "minimax"],
   ["video", "minimax-h3-lite"],
   ["tts", "minimax"],
+  ["tts", "gemini"],
 ];
 
 describe("config/llm.yaml — the single source of model ids", () => {
@@ -126,6 +127,14 @@ describe("config/llm.yaml — the single source of model ids", () => {
     expect(providerChain(mediaRouting("narration"), "f5tts")).toEqual([
       "f5tts",
       "voicebox",
+      "minimax",
+      "cloudflare-minimax",
+      "cloudflare-melotts",
+      "cloudflare-aura",
+      "edge",
+    ]);
+    expect(providerChain(mediaRouting("narration"), "gemini")).toEqual([
+      "gemini",
       "minimax",
       "cloudflare-minimax",
       "cloudflare-melotts",

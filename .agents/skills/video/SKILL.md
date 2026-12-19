@@ -4,13 +4,16 @@ description: Operate AI Video Factory production workflows for drafting, creatin
 metadata:
   author: local
   source: internal://~/workspace/ai-video-factory
-  last_reviewed: 2026-12-14
+  last_reviewed: 2026-12-19
   local_only: true
 ---
 
 # AI Video Factory
 
 ## Core principles and decision rules
+
+- 后续视频采用本次新版叙事规则（2026-12-19 用户通过新旧 prompts 音频对照并确认）。仅用于今后新制作的内容；不得为采用新技巧而回改、重生成或重新审批已完成、已发布或已通过审批的内容。只有用户明确要求修改的范围才可重开，既定人物、音色和风格继续有效。
+- 起草故事、分配角色配音、翻译或安排剪辑节奏时，读[叙事表演与节奏](references/narrative-performance.md)：用称谓、稳定口吻和音色辨清角色；按情节安排停顿；压缩时保住因果与揭晓。
 
 - `article.md` and `audio-config.yaml` are the human-editable sources. Treat storyboards and render outputs as derived; edit the source and regenerate derived files.
 - 文学作品先核对底本。同语种使用原著，跨语种优先使用经核实且可使用的目标语译著。找不到合适的译著时，直接依据原著自译，并标注自译。保留原著或所选译著的对白、叙述语气和揭晓顺序。篇幅有限时优先删节，保留人物口吻和关键段落。在 `article.md` 记录作者、书名、版本、译者（如有）和出处。

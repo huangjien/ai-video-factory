@@ -32,8 +32,13 @@ contracts, not prose.
    lines of 24 units, at most 185 characters of Latin text. Keep every
    fact — drop filler words, never drop meaning.
 9. Natural spoken register for {{TARGET_LANG}}: narration is
-   text-to-speech input. No markdown, no quotation marks around it, no
-   speaker labels, no parenthetical stage directions.
+   text-to-speech input. No markdown or extra quotation marks wrapping the
+   whole narration. Retain quotation marks for source dialogue. No spoken
+   role-ID prefixes or parenthetical stage directions. Preserve natural
+   speaker attributions and each character's register, especially at handoffs;
+   do not remove identity cues to fit the caption budget. Preserve the purpose
+   of a pause in natural target-language phrasing, without adding pause tags
+   or changing the locked timing fields in rule 5.
 10. Localize PLACEHOLDER PERSONAL NAMES to common {{TARGET_LANG}}
    names — never transliterate them. A Chinese example person
    (小王，小李，老张，张三…) in an English article becomes a common

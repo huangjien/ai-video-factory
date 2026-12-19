@@ -105,6 +105,19 @@ export function edgeSystemVoice(language: string): string {
   return EDGE_SYSTEM_VOICE[language] ?? EDGE_SYSTEM_VOICE["en-US"]!;
 }
 
+/** Gemini TTS prebuilt narrator voices (ai.google.dev/gemini-api/docs/
+ * generate-content/speech-generation, read 2026-12-19). Gemini detects
+ * the input language automatically, so one voice serves both languages;
+ * Charon is the informative narrator profile. */
+export const GEMINI_SYSTEM_VOICE: Record<string, string> = {
+  "zh-CN": "Charon",
+  "en-US": "Charon",
+};
+
+export function geminiSystemVoice(language: string): string {
+  return GEMINI_SYSTEM_VOICE[language] ?? GEMINI_SYSTEM_VOICE["en-US"]!;
+}
+
 /** True when a voice id belongs to Edge TTS. Edge ids are the only ones
  * that encode their locale, so they are also the only ones a reader can
  * check by eye — and the one way to tell "a human pinned the Edge
@@ -124,6 +137,7 @@ export function defaultVoiceForProvider(
   language: string,
 ): string {
   if (provider === "edge") return edgeSystemVoice(language);
+  if (provider === "gemini") return geminiSystemVoice(language);
   if (provider === "cloudflare-melotts") return language.split("-")[0]!;
   if (provider === "cloudflare-aura") return "angus";
   // voicebox takes a PROFILE NAME, not a voice id; there is no sensible
@@ -148,6 +162,9 @@ export function parseTtsChoice(
     // reference clip; a frontmatter `voice:` pointing at another wav
     // (with its .txt transcript) overrides it at make time.
     return { ttsProvider: "f5tts" };
+  }
+  if (choice === "gemini") {
+    return { ttsProvider: "gemini", voice: geminiSystemVoice(language) };
   }
   if (choice === "cloudflare-minimax") {
     return { ttsProvider: choice, voice: minimaxSystemVoice(language) };

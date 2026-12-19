@@ -12,6 +12,10 @@ export {
   splitSentences,
   type EdgeTTSProviderOptions,
 } from "./edge-tts.js";
+export {
+  GeminiTTSProvider,
+  type GeminiTTSProviderOptions,
+} from "./gemini-tts.js";
 export { FakeTTSProvider, type FakeTTSOptions } from "./fake.js";
 export {
   VoiceboxTTSProvider,
@@ -25,6 +29,8 @@ export {
   voiceboxStatus,
   MINIMAX_SYSTEM_VOICE,
   minimaxSystemVoice,
+  GEMINI_SYSTEM_VOICE,
+  geminiSystemVoice,
   EDGE_SYSTEM_VOICE,
   edgeSystemVoice,
   isEdgeVoiceId,

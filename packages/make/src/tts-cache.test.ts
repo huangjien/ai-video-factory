@@ -219,6 +219,7 @@ describe("ttsCacheKey — the model tier", () => {
 
   it("names the default MiniMax tier for the minimax provider", () => {
     expect(ttsCacheModelFor("minimax-tts")).toBe("speech-2.8-hd");
+    expect(ttsCacheModelFor("gemini-tts")).toBe("gemini-3.8-flash-tts");
     expect(ttsCacheModelFor("edge")).toBeUndefined();
     expect(ttsCacheModelFor("voicebox")).toBeUndefined();
   });
@@ -240,6 +241,7 @@ describe("effectiveTtsVoice — the fallback follows the backend", () => {
     expect(effectiveTtsVoice(undefined, "zh-CN", "edge")).toBe(
       "zh-CN-YunjianNeural",
     );
+    expect(effectiveTtsVoice(undefined, "zh-CN", "gemini")).toBe("Charon");
     // No provider stated at all → the configured default backend's voice
     // (routing.narration.default in config/llm.yaml is MiniMax).
     expect(effectiveTtsVoice(undefined, "zh-CN")).toBe(

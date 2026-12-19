@@ -14,10 +14,17 @@ style opinion.
 
 ## Voice
 
-- **Stagey dialogue.** Any character speech written as a quotation, or any
-  writing that performs a character (stage directions, a named speaking
-  register, "X said loudly"), is a finding. This channel relays dialogue
-  through the narrator only.
+- **Stagey dialogue.** Source dialogue and an explicitly selected cast take
+  precedence over the relay-only default. Do not flag faithful source quotes,
+  source attribution or a selected cast. For non-literary stories without a
+  selected character cast, staged character dialogue violates the narrator-led
+  default. Production directions or voice IDs in spoken text are findings.
+- **Speaker clarity.** Flag a specific ambiguous speaker change where a
+  natural attribution is missing; do not demand a tag on every line or invent
+  a character's mannerisms. Check for lost causal links when passages are cut.
+  Judge only evidence available in the draft: do not claim to have heard a
+  pause or measured audio timing from text. Flag captions or visuals that
+  reveal information before the corresponding narration does.
 - **Split personality.** A second narrator voice ("imagine", "as a
   developer", text that addresses the viewer directly) is a finding.
 

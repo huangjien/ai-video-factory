@@ -70,6 +70,7 @@ import {
   isEdgeVoiceId,
   edgeSystemVoice,
   minimaxSystemVoice,
+  geminiSystemVoice,
 } from "@video/tts";
 
 export interface DraftOptions {
@@ -393,6 +394,17 @@ export function resolveNarrationConfig(input: {
         ? draft
         : minimaxSystemVoice(input.language);
     }
+    if (provider === "gemini") {
+      // The drafter writes the MiniMax default voice into every fresh
+      // article; replace that (or an Edge id) with Gemini's narrator, but
+      // keep a Gemini voice the previous article already pinned.
+      const foreign =
+        draft === undefined ||
+        isEdgeVoiceId(draft) ||
+        draft === minimaxSystemVoice("zh-CN") ||
+        draft === minimaxSystemVoice("en-US");
+      return foreign ? geminiSystemVoice(input.language) : draft;
+    }
     // voicebox takes a PROFILE NAME and f5tts ignores the id entirely —
     // neither can be defaulted, so whatever the draft carries stands.
     return draft ?? "";
@@ -603,7 +615,9 @@ export function selectDraftProviders(opts: {
     chain: readonly string[],
     skip: readonly string[],
   ): string | null =>
-    chain.find((name) => allowed(name) && keyed(name) && !skip.includes(name)) ??
+    chain.find(
+      (name) => allowed(name) && keyed(name) && !skip.includes(name),
+    ) ??
     chain.find((name) => allowed(name) && !skip.includes(name)) ??
     null;
 
@@ -611,9 +625,9 @@ export function selectDraftProviders(opts: {
   const author =
     pinned !== undefined
       ? pinned
-      : (opts.poolPick !== null && allowed(opts.poolPick)
-          ? opts.poolPick
-          : pick(opts.authorChain, []));
+      : opts.poolPick !== null && allowed(opts.poolPick)
+        ? opts.poolPick
+        : pick(opts.authorChain, []);
   if (author === null) {
     return {
       author: null,
@@ -1455,7 +1469,7 @@ export function registerDraft(program: Command): void {
     .option("--lang <lang>", "language: zh-CN|en-US (default zh-CN)")
     .option(
       "--tts <choice>",
-      "narration backend stamped into article.md (default in llm.yaml routing.draft_narration): minimax-system | cloudflare-minimax | voicebox:<profile> | f5tts | edge (voice-ask knob; offered automatically when the local voicebox server is up)",
+      "narration backend stamped into article.md (default in llm.yaml routing.draft_narration): minimax-system | gemini | cloudflare-minimax | voicebox:<profile> | f5tts | edge (voice-ask knob; offered automatically when the local voicebox server is up)",
     )
     .option(
       "--duration <seconds>",
@@ -1533,11 +1547,7 @@ export function registerDraft(program: Command): void {
       "--image-provider <provider>",
       "scene-image provider stamped into article.md: minimax | mock | none (default in llm.yaml routing.scene_image)",
       (v) => {
-        const allowed = [
-          "minimax",
-          "mock",
-          "none",
-        ];
+        const allowed = ["minimax", "mock", "none"];
         if (!allowed.includes(v)) {
           throw new Error(
             `--image-provider must be ${allowed.join("|")}, got: ${v}`,

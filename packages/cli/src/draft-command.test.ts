@@ -597,6 +597,28 @@ describe("resolveNarrationConfig", () => {
     ).toEqual({ provider: "edge", voice: "zh-CN-XiaoxiaoNeural" });
   });
 
+  it("selects Gemini and its narrator for --tts gemini or a carried gemini provider", () => {
+    expect(
+      resolveNarrationConfig({ ttsChoice: "gemini", language: "zh-CN" }),
+    ).toEqual({ provider: "gemini", voice: "Charon" });
+    // A carried Gemini provider replaces the drafter's MiniMax default
+    // voice but keeps a Gemini voice that was pinned earlier.
+    expect(
+      resolveNarrationConfig({
+        language: "zh-CN",
+        carriedProvider: "gemini",
+        draftVoice: "Chinese (Mandarin)_Male_Announcer",
+      }),
+    ).toEqual({ provider: "gemini", voice: "Charon" });
+    expect(
+      resolveNarrationConfig({
+        language: "zh-CN",
+        carriedProvider: "gemini",
+        draftVoice: "Kore",
+      }),
+    ).toEqual({ provider: "gemini", voice: "Kore" });
+  });
+
   it("leaves a voicebox profile name alone", () => {
     expect(
       resolveNarrationConfig({

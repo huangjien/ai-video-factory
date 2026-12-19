@@ -113,6 +113,7 @@ const shortsProvider = z.enum([
 ]);
 const ttsProvider = z.enum([
   "minimax",
+  "gemini",
   "cloudflare-minimax",
   "cloudflare-melotts",
   "cloudflare-aura",

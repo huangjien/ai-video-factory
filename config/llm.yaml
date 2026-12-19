@@ -96,6 +96,8 @@ routing:
   audio: &speech_routing
     default: minimax
     fallback:
+      gemini:
+        [minimax, cloudflare-minimax, cloudflare-melotts, cloudflare-aura, edge]
       f5tts:
         [
           voicebox,
@@ -143,6 +145,7 @@ models:
     minimax: MiniMax-Hailuo-2.3
   tts:
     minimax: speech-2.8-hd
+    gemini: gemini-3.8-flash-tts
     cloudflare-minimax: minimax/speech-2.8-hd
     cloudflare-melotts: "@cf/myshell-ai/melotts"
     cloudflare-aura: "@cf/deepgram/aura-1"

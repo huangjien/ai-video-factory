@@ -182,7 +182,7 @@ committed key is a defect — the test suite greps for it.
 | Key | Unlocks | Notes |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | generator pool, images (`--image-provider openai`) | model ids in `config/llm.yaml`; chat also honors `OPENAI_MODEL` |
-| `GEMINI_API_KEY` | generator pool, images (`--image-provider gemini`) | model ids in `config/llm.yaml`; chat also honors `GEMINI_MODEL` |
+| `GEMINI_API_KEY` | generator pool, images (`--image-provider gemini`), TTS (`tts_provider: gemini`) | model ids in `config/llm.yaml`; chat also honors `GEMINI_MODEL` |
 | `GLM_API_KEY` | generator pool, research fallback | model ids in `config/llm.yaml` |
 | `MINIMAX_API_KEY` | **the judge**, images (default provider), BGM (`--music-provider`), TTS (`minimax-system`), web search | model ids in `config/llm.yaml` |
 

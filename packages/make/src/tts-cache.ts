@@ -64,6 +64,7 @@ export function ttsCacheModelFor(providerName: string): string | undefined {
   if (providerName === "cloudflare-minimax-tts")
     return defaultModel("tts", "cloudflare-minimax");
   if (providerName === "minimax-tts") return defaultModel("tts", "minimax");
+  if (providerName === "gemini-tts") return defaultModel("tts", "gemini");
   return undefined;
 }
 
@@ -84,6 +85,7 @@ export function ttsCacheProviderName(
   if (frontmatterTtsProvider === "cloudflare-minimax")
     return "cloudflare-minimax-tts";
   if (frontmatterTtsProvider === "minimax") return "minimax-tts";
+  if (frontmatterTtsProvider === "gemini") return "gemini-tts";
   // Fake runs key their sidecars under "fake" — the table must use the
   // same name or it reports re-synthesis for scenes the run cached.
   if (frontmatterTtsProvider === "fake") return "fake";
@@ -224,7 +226,9 @@ export function ttsCacheInputsFor(
     // a film-wide dict must not re-synthesize scenes it cannot affect.
     pronunciations: settings.pronunciations?.filter((line) => {
       const head = line.split(" -> ")[0]?.trim();
-      return head !== undefined && head !== "" && scene.narration.includes(head);
+      return (
+        head !== undefined && head !== "" && scene.narration.includes(head)
+      );
     }),
     substitutions: settings.substitutions,
   };

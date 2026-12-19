@@ -1026,7 +1026,7 @@ ideas:
       at: 2026-12-13 00:07:18.631000+00:00
   - id: 2026-11-19-说书人传统-the-chinese-oral-storyteller-tradi
     topic: 说书人传统 The Chinese oral storyteller tradition
-    status: idea
+    status: drafted
     source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
     created: 2026-11-19
     note: "A living oral art with famous performers to draw on; explains why one
@@ -1047,6 +1047,11 @@ ideas:
       rank: 3
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    drafting_at: 2026-12-19T15:27:32.067Z
+    project: 说书人传统-the-chinese-oral-storyteller-tradi
+    drafted_at: 2026-12-19T15:38:41.746Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard"],"stopped":"generate-visuals","at":"2026-12-19T16:21:52.301Z"}'
   - id: 2026-11-19-中国画颜色的来源-where-chinese-painting-colors-c
     topic: 中国画颜色的来源 Where Chinese painting colors come from
     status: drafted
@@ -6355,35 +6360,6 @@ ideas:
       rank: 19
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
-  - id: 2026-12-16-长须国-酉阳杂俎-段成式-唐代
-    topic: 《长须国》｜《酉阳杂俎》段成式·唐代
-    status: drafted
-    source: manual
-    created: 2026-12-16
-    note: 书生被请进海底王国当驸马，全国臣民人人一脸长须——结尾反转的海外奇谈。底本
-      https://zh.wikisource.org/wiki/酉陽雜俎（需核对卷次）。
-    anchors:
-      - 长须国
-    lang: zh-CN
-    duration: 200
-    kind: novel
-    judge:
-      score: 71
-      rank: 8
-      eligible: true
-      judged_at: 2026-12-17T17:24:49.068Z
-    project: 长须国
-    drafted_at: 2026-12-18T20:00:53.383Z
-    progress:
-      script-review: 2026-12-18T20:04:22.167Z
-      characters: 2026-12-18T20:18:51.794Z
-      storyboard-frames: 2026-12-19T06:36:38.285Z
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-19T06:40:23.740Z"}'
-      make-zh: 2026-12-19T06:43:29.020Z
-    quality:
-      sfx: real
-      voice: split
-      at: 2026-12-19T06:43:29.047Z
   - id: 2026-12-16-庞阿-幽明录-南朝宋
     topic: 《庞阿》｜《幽明录》·南朝宋
     status: idea
@@ -7660,4 +7636,130 @@ ideas:
     progress:
       publish-wechat-zh: 2026-12-17T09:46:24Z
       closed: 2026-12-18T12:48:59.788Z
+  - id: 2026-12-16-长须国-酉阳杂俎-段成式-唐代
+    topic: 《长须国》｜《酉阳杂俎》段成式·唐代
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 书生被请进海底王国当驸马，全国臣民人人一脸长须——结尾反转的海外奇谈。底本
+      https://zh.wikisource.org/wiki/酉陽雜俎（需核对卷次）。
+    anchors:
+      - 长须国
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 71
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-17T17:24:49.068Z
+    project: 长须国
+    drafted_at: 2026-12-18T20:00:53.383Z
+    progress:
+      script-review: 2026-12-18T20:04:22.167Z
+      characters: 2026-12-18T20:18:51.794Z
+      storyboard-frames: 2026-12-19T06:36:38.285Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-19T06:40:23.740Z"}'
+      make-zh: 2026-12-19T06:43:29.020Z
+      publish-yt-zh: 2026-12-19T15:05:58.789Z
+      publish-yt-en: 2026-12-19T15:06:08.233Z
+      publish-yt-short-zh: 2026-12-19T15:06:15.745Z
+      publish-yt-short-en: 2026-12-19T15:06:19.230Z
+      publish-bili-zh: 2026-12-19T15:05:52.191Z
+      publish-wechat-zh: 2026-12-19T15:12:19Z
+      publish-wechat-short-zh: 2026-12-19T15:20:55Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-19T06:43:29.047Z
+    links:
+      yt-zh: https://youtu.be/NBzRcyqPd_c
+      yt-en: https://youtu.be/vt2Js-gAPGk
+      yt-short-zh: https://youtu.be/JoQp-4imzLA
+      yt-short-en: https://youtu.be/kUBfURety0Y
+      bili-zh: https://www.bilibili.com/video/BV1aNU7zCE9S
+      wechat-zh: https://weixin.qq.com/sph/Ar7HJdGCa
+      wechat-short-zh: https://weixin.qq.com/sph/AKQQjPSfz
+    publish:
+      yt-zh:
+        title: 《长须国》｜段成式·酉阳杂俎
+        description: |-
+          一个士人随新罗使者出海，途中遇风，漂到一处陌生的地方。那里的人个个长着长须，说的话却与唐人相通。
+
+          改编自唐代段成式《酉阳杂俎》。画面与配音使用 AI 辅助制作。
+        topics: []
+        publishedAt: 2026-12-19T15:05:58.789Z
+      yt-en:
+        title: The Kingdom of Long Beards | Duan Chengshi
+        description: >-
+          A scholar sailing with an envoy from Silla is blown off course. In an
+          unfamiliar land, everyone wears a long beard and speaks his language.
+
+
+          Adapted and translated from Duan Chengshi’s Miscellaneous Morsels from
+          Youyang. AI-assisted illustration and voice work.
+        topics: []
+        publishedAt: 2026-12-19T15:06:08.233Z
+      yt-short-zh:
+        title: "《长须国》｜段成式·酉阳杂俎 #Shorts"
+        description: |-
+          一个士人随新罗使者出海，途中遇风，漂到一处陌生的地方。那里的人个个长着长须，说的话却与唐人相通。
+
+          改编自唐代段成式《酉阳杂俎》。画面与配音使用 AI 辅助制作。
+        topics: []
+        publishedAt: 2026-12-19T15:06:15.745Z
+      yt-short-en:
+        title: "The Kingdom of Long Beards | Duan Chengshi #Shorts"
+        description: >-
+          A scholar sailing with an envoy from Silla is blown off course. In an
+          unfamiliar land, everyone wears a long beard and speaks his language.
+
+
+          Adapted and translated from Duan Chengshi’s Miscellaneous Morsels from
+          Youyang. AI-assisted illustration and voice work.
+        topics: []
+        publishedAt: 2026-12-19T15:06:19.230Z
+      bili-zh:
+        title: 《长须国》｜段成式·酉阳杂俎
+        description: |
+          一个士人随新罗使者出海，途中遇风，漂到一处陌生的地方。那里的人个个长着长须，说的话却与唐人相通。
+
+          改编自唐代段成式《酉阳杂俎》。画面与配音使用 AI 辅助制作。
+        topics:
+          - 长须国
+          - 酉阳杂俎
+          - 段成式
+          - 唐代
+          - 志怪
+          - 古典文学
+          - 中国故事
+        publishedAt: 2026-12-19T15:05:52.191Z
+      wechat-zh:
+        title: 长须国段成式
+        description: 一个士人随新罗使者出行，被风吹到了一处陌生地方。那里的人，个个长着长须，说的话却与唐人相通。改编自唐代段成式《酉阳杂俎》，画面与配音使用
+          AI 辅助制作。
+        topics:
+          - 长须国
+          - 酉阳杂俎
+          - 唐代志怪
+        publishedAt: 2026-12-19T15:12:19Z
+        width: 1920
+        height: 1080
+        durationSec: 200.1
+        visible: 1
+      wechat-short-zh:
+        title: 长须国竖屏版
+        description: |-
+          一位士人随新罗使者出海，遇风漂到一处陌生的地方。那里的人个个留着长须，说的话却与唐人相通。
+
+          《长须国》竖屏版，改编自唐代段成式《酉阳杂俎》。画面与配音使用 AI 辅助制作。
+        topics:
+          - 长须国
+          - 酉阳杂俎
+          - 唐代志怪
+        publishedAt: 2026-12-19T15:20:55Z
+        width: 1080
+        height: 1920
+        durationSec: 172.667
+        visible: 1
 

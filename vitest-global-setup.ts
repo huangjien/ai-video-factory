@@ -47,4 +47,9 @@ export default function setup(): void {
   // hermetic — no networked calls — so the suite pins the mode off.
   // A test that exercises the decision layer sets DECISION_MODE itself.
   process.env["DECISION_MODE"] = "off";
+  // 2026-12-19: the credits display points (`video draft`'s provider line,
+  // the quota-failure hint) probe the provider balance APIs. Off by
+  // default so no test touches the network for a credits line; the credits
+  // unit tests call the collector directly with an injected fetch.
+  process.env["VIDEO_CREDITS"] = "off";
 }

@@ -19,7 +19,7 @@ plans:
     window: 5h rolling
     weekly: limited
     covers: [chat]
-    quota_source: "bigmodel.cn 控制台人工查看（无用量 API）"
+    quota_source: "bigmodel.cn 监控 API /api/monitor/usage/quota/limit（`video credits` 已接）；控制台可人工核对"
     note: "周额度有限 → 留给调研/评审等小消耗角色，批量生成不要压在 GLM 上"
   - provider: cloudflare-workers-ai
     plan: workers-ai-free

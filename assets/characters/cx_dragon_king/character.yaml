@@ -1,0 +1,43 @@
+schema: character-profile/1
+id: cx_dragon_king
+name: 海龙王
+identity:
+  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+    palace. No precise reign asserted.
+  role: Chinese mythic sea Dragon King, an adult dignified ruler with a
+    human-shaped body.
+anchors:
+  face:
+    value: Long angular mature face, strong dark brows, two branched deer-like
+      horns, long black beard, upright tall body.
+    basis: inferred
+    note: 原文称海龙王；角、衣色和胡须属于传统绘画式美术推断，不等同后来的送行二龙。
+  costume:
+    value: Muted teal long outer robe with cream inner robe and cuffs, muted
+      gray-ochre waist belt, black closed cloth boots; no crown, weapon or
+      staff.
+    basis: inferred
+    note: 配色与服饰为美术判断，不作原文逐字记载或历史考证结论。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Reliable_Executive
+    provider: minimax
+    rate: -3%
+    note: 候选，待人物审批及试听。稳重低声线承载规则与裁决，和亲切国王的声部区分。
+  en-US:
+    voice_id: English_ManWithDeepVoice
+    provider: minimax
+    rate: -3%
+    note: 候选；英文样句为自译试声，未作为英文定稿。稳重低声线承载规则与裁决，和亲切国王的声部区分。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T20:20:36.370Z

@@ -348,6 +348,34 @@ describe("runBacklogAuto — trigger gates", () => {
     expect(consoleOutput.join("\n")).toMatch(/quota below 80%/);
   });
 
+  it("records the reset time next to each quota window when the reply has one", async () => {
+    seedJudgeCache("2026-11-19-top-idea");
+    seed({});
+    const now = Date.now();
+    const withReset = (async () =>
+      new Response(
+        JSON.stringify({
+          model_remains: [
+            {
+              model_name: "general",
+              current_interval_remaining_percent: 90,
+              current_weekly_remaining_percent: 40,
+              end_time: now + 1 * 3_600_000,
+              weekly_end_time: now + 5.2 * 3_600_000,
+            },
+          ],
+        }),
+        { status: 200 },
+      )) as unknown as typeof fetch;
+    await runBacklogAuto({ cwd: repoRoot, fetchImpl: withReset });
+    const written = vi.mocked(writeRun).mock.calls.at(-1)?.[1] as {
+      error?: string;
+    };
+    expect(written.error).toContain(
+      "quota: 5h 90% (reset 1.0h), week 40% (reset 5.2h) (bar 80%)",
+    );
+  });
+
   it("refuses when MiniMax worked within the hour", async () => {
     const runs = path.join(repoRoot, "runs");
     mkdirSync(runs, { recursive: true });

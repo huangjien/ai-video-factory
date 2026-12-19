@@ -9,6 +9,7 @@ import {
 } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
+import { reportQuotaHint } from "./credits-display.js";
 import {
   recordMakePartial,
   recordProgress,
@@ -180,6 +181,11 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     }
   }
   if (failed.length > 0) {
+    // 2026-12-19 (credits design §3 #4): a quota/balance refusal in a
+    // step appends the failing provider's remaining balance once.
+    await reportQuotaHint(
+      failed.map((step) => `${step.name}: ${step.message ?? ""}`).join(" | "),
+    );
     console.error(
       `\n${command}: ${failed.length} step(s) failed — fix and re-run \`video ${command} ${opts.project}\``,
     );

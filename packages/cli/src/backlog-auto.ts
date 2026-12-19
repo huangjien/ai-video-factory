@@ -13,6 +13,10 @@ import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { Command } from "commander";
 import {
+  fetchMiniMaxQuota,
+  type MiniMaxQuota,
+} from "@video/llm";
+import {
   safeGitHead,
   formatRunId,
   writeRun,
@@ -85,7 +89,18 @@ import {
 export const AUTO_LABEL = "com.aivideofactory.backlog-auto";
 const IDLE_THRESHOLD_MIN = 60;
 const LOCK_STALE_MS = 3 * 60 * 60 * 1000;
-const TOKEN_PLAN_URL = "https://api.minimax.io/v1/token_plan/remains";
+
+/** `, reset 1.0h` — the credit's reset time when the Token Plan reply
+ *  carried one (the 5h window's end_time / the weekly end). */
+function resetNote(hours: number | undefined): string {
+  return hours === undefined ? "" : ` (reset ${hours.toFixed(1)}h)`;
+}
+
+/** The Token Plan quota reader lives in @video/llm (credits.ts) so the
+ *  `video credits` command and this gate read the same numbers. Re-exported
+ *  here for callers that import it from the auto module. */
+export { fetchMiniMaxQuota };
+export type { MiniMaxQuota };
 
 export interface BacklogAutoOptions {
   dryRun?: boolean;
@@ -127,49 +142,6 @@ export interface BacklogAutoOptions {
 }
 
 // --- trigger inputs -----------------------------------------------------
-
-export interface MiniMaxQuota {
-  intervalRemaining: number;
-  weeklyRemaining: number;
-}
-
-/** Read the Token Plan quota. The `general` bucket covers LLM+TTS+image
- *  generation — the services this pipeline actually spends. */
-export async function fetchMiniMaxQuota(
-  fetchImpl: typeof fetch = fetch,
-): Promise<MiniMaxQuota> {
-  const key = process.env["MINIMAX_API_KEY"];
-  if (key === undefined || key === "") {
-    throw new Error(
-      "MINIMAX_API_KEY is not set — cannot read Token Plan quota",
-    );
-  }
-  const res = await fetchImpl(TOKEN_PLAN_URL, {
-    headers: { Authorization: `Bearer ${key}` },
-  });
-  if (!res.ok) {
-    throw new Error(`Token Plan API returned ${res.status}`);
-  }
-  const json = (await res.json()) as {
-    model_remains?: Array<{
-      model_name?: string;
-      current_interval_remaining_percent?: number;
-      current_weekly_remaining_percent?: number;
-    }>;
-  };
-  const general = json.model_remains?.find((m) => m.model_name === "general");
-  if (
-    general === undefined ||
-    typeof general.current_interval_remaining_percent !== "number" ||
-    typeof general.current_weekly_remaining_percent !== "number"
-  ) {
-    throw new Error("Token Plan reply carries no general-bucket percentages");
-  }
-  return {
-    intervalRemaining: general.current_interval_remaining_percent,
-    weeklyRemaining: general.current_weekly_remaining_percent,
-  };
-}
 
 function* filesUnder(dir: string, yamlOnly: boolean): Generator<string> {
   if (!existsSync(dir)) return;
@@ -803,7 +775,7 @@ export async function runBacklogAuto(
     return refuse(`quota unavailable: ${(err as Error).message}`);
   }
   conditions.push(
-    `quota: 5h ${quota.intervalRemaining}%, week ${quota.weeklyRemaining}% (bar ${minRemaining}%)`,
+    `quota: 5h ${quota.intervalRemaining}%${resetNote(quota.intervalResetHours)}, week ${quota.weeklyRemaining}%${resetNote(quota.weeklyResetHours)} (bar ${minRemaining}%)`,
   );
   if (
     quota.intervalRemaining < minRemaining ||

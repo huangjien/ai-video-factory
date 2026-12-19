@@ -1,0 +1,42 @@
+schema: character-profile/1
+id: cx_guide
+name: 龙宫引路人
+identity:
+  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+    palace. No precise reign asserted.
+  role: Human-looking adult palace guide serving the Dragon King, separate from
+    the reporting clerk.
+anchors:
+  face:
+    value: Square jaw, broad nose, short black chin beard and moustache, calm
+      heavy-lidded eyes, sturdy adult body, black hair in a high tied bun.
+    basis: inferred
+    note: “引者曰：此虾王也”有独立说话人；不擅自断定就是报信者。
+  costume:
+    value: Desaturated brown narrow-sleeved robe, cream collar, dark belt and flat
+      black shoes. Empty hands.
+    basis: inferred
+    note: 配色与服饰为美术判断，不作原文逐字记载或历史考证结论。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Sincere_Adult
+    provider: minimax
+    rate: -3%
+    note: 候选，待人物审批及试听。短句务实平稳，与报信吏不同，不增写对白。
+  en-US:
+    voice_id: English_Trustworth_Man
+    provider: minimax
+    rate: -3%
+    note: 候选；英文样句为自译试声，未作为英文定稿。短句务实平稳，与报信吏不同，不增写对白。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T20:20:36.374Z

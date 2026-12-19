@@ -146,6 +146,10 @@ const registrations = [
     load: () =>
       import("./translate-command.js").then((m) => m.registerTranslate),
   },
+  {
+    names: ["credits"],
+    load: () => import("./credits-command.js").then((m) => m.registerCredits),
+  },
 ];
 const firstArg = process.argv[2] ?? "";
 if (firstArg !== "--version" && firstArg !== "-V") {
@@ -163,6 +167,17 @@ if (process.argv.length <= 2) {
 
 try {
   await program.parseAsync(process.argv);
+} catch (err) {
+  // 2026-12-19 (credits design §3 #4): a quota/balance refusal gets the
+  // failing provider's remaining balance appended to the error, once per
+  // run. Dynamic import so a plain `video --help` pays nothing for it.
+  try {
+    const { reportQuotaHint } = await import("./credits-display.js");
+    await reportQuotaHint(err);
+  } catch {
+    /* the hint must never hide the real error */
+  }
+  throw err;
 } finally {
   // Close the shared LLM connection pool (packages/llm/src/http.ts).
   // An idle pooled socket can otherwise hold the event loop open and

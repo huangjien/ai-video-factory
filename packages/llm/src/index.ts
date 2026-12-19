@@ -104,3 +104,18 @@ export {
   GENERATOR_POOL,
   type GeneratorName,
 } from "./generator-pool.js";
+export {
+  CREDIT_ENV_KEYS,
+  CREDIT_LABELS,
+  CREDIT_PROVIDERS,
+  DEFAULT_CREDIT_TIMEOUT_MS,
+  collectCredits,
+  fetchMiniMaxQuota,
+  formatCreditLine,
+  isCreditProvider,
+  type CollectCreditsOptions,
+  type CreditProvider,
+  type MiniMaxQuota,
+  type ProviderCredit,
+} from "./credits.js";
+export { SECRETS_ENV_FILE, readSecretsEnv } from "./secrets-env.js";

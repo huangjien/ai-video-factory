@@ -1,0 +1,46 @@
+schema: character-profile/1
+id: cx_scholar
+name: 士人
+identity:
+  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+    palace. No precise reign asserted.
+  role: Human male scholar from Tang-era literary China, unnamed adult,
+    clean-shaven; an outsider to Changxu.
+anchors:
+  face:
+    value: Oval narrow face, straight brows, dark almond eyes, small straight nose,
+      black hair in a topknot, lean medium-tall body, age about 30.
+    basis: inferred
+    note: 原文仅称士人，年龄、面容、服色均为美术推断；无胡须以区分长须国人。
+  costume:
+    value: "Travel outfit: slate blue-green round-collar long robe, narrow dark
+      belt, simple black soft cap, cream socks, black cloth shoes. Empty hands."
+    basis: inferred
+    note: 全片统一青灰袍；原文没有指定换装，十余年由旁白和子女背侧影交代。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentle_Youth
+    provider: minimax
+    rate: -3%
+    note: 候选，待人物审批及试听。士人温和而能应诺，青年音色与国王、龙王区分。
+  en-US:
+    voice_id: English_WiseScholar
+    provider: minimax
+    rate: -3%
+    note: 候选；英文样句为自译试声，未作为英文定稿。士人温和而能应诺，青年音色与国王、龙王区分。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: approved
+    file: refs/gongbi/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T20:20:36.361Z

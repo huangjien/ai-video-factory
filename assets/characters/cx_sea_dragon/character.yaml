@@ -1,0 +1,32 @@
+schema: character-profile/1
+id: cx_sea_dragon
+name: 送行巨龙
+identity:
+  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+    palace. No precise reign asserted.
+  role: A full-bodied Chinese mythic sea dragon, revealed only in the final shot;
+    animal form, no human body.
+anchors:
+  face:
+    value: Very long sinuous serpentine body, four short clawed legs, single pair
+      deer-like horns, narrow long snout, slim flowing whiskers, muted slate
+      blue-green scales, cream belly, ochre dorsal ridge.
+    basis: inferred
+    note: 原文结尾乃巨龙也；具体龙貌为美术推断，最后才揭示，二龙可左右错位并改变转头角度。
+  costume:
+    value: No clothes, crown, jewelry, weapon or accessories. Whole body in a
+      compact upright S curve, every view shows full tail and four legs.
+    basis: inferred
+    note: 配色与服饰为美术判断，不作原文逐字记载或历史考证结论。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T20:20:36.376Z

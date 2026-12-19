@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: cx_envoy
+name: 长须国随行使者
+identity:
+  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+    palace. No precise reign asserted.
+  role: Human-looking adult attendant of Changxu; a silent background actor
+    prototype, not a Dragon King messenger.
+anchors:
+  face:
+    value: Slender face, long natural black HUMAN beard reaching chest, tied black
+      topknot under a short plain cloth cap, lean adult body.
+    basis: inferred
+    note: 原文两使随士人；用同一群演服饰规范，正片区分两人的脸形与胡须分缕，不以本图声称二使相貌相同。
+  costume:
+    value: Muted sage robe with dark blue edging, dark cloth belt, flat black cloth
+      shoes; empty hands. No horns, scales or animal features.
+    basis: inferred
+    note: 配色与服饰为美术判断，不作原文逐字记载或历史考证结论。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T20:20:36.375Z

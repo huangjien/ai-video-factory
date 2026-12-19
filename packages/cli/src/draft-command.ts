@@ -57,6 +57,7 @@ import { TITLE_STYLES } from "@video/video-components";
 import { resolveProjectDir } from "./project-path.js";
 import { loadReviewPackage } from "./review-command.js";
 import { withProgress } from "./ui.js";
+import { printCreditsFor } from "./credits-display.js";
 import {
   maybeAgentAsk,
   resolveAskTrigger,
@@ -855,6 +856,14 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
       ` · fallback: ${fallbackName ?? "none"}` +
       (loadDraftAllowPaid() ? "" : " · paid: blocked"),
   );
+  // 2026-12-19 (credits design §3 #2): the remaining balance of the
+  // providers in play, right under the selection line. Display only —
+  // a probe that fails is skipped silently and never blocks the draft.
+  await printCreditsFor([
+    chosenName,
+    judgePick.name,
+    ...(fallbackName !== null ? [fallbackName] : []),
+  ]);
   const language = opts.lang ?? "zh-CN";
   const duration = opts.duration ?? 360;
   // No explicit --audience: name the audience the topic's catalogue lane

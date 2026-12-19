@@ -6374,7 +6374,16 @@ ideas:
       judged_at: 2026-12-17T17:24:49.068Z
     project: 长须国
     drafted_at: 2026-12-18T20:00:53.383Z
-    progress: {}
+    progress:
+      script-review: 2026-12-18T20:04:22.167Z
+      characters: 2026-12-18T20:18:51.794Z
+      storyboard-frames: 2026-12-19T06:36:38.285Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-19T06:40:23.740Z"}'
+      make-zh: 2026-12-19T06:43:29.020Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-19T06:43:29.047Z
   - id: 2026-12-16-庞阿-幽明录-南朝宋
     topic: 《庞阿》｜《幽明录》·南朝宋
     status: idea

@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: cx_princess
+name: 长须国公主
+identity:
+  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+    palace. No precise reign asserted.
+  role: Beautiful adult woman of Changxu, wife of the scholar.
+anchors:
+  face:
+    value: Adult feminine oval face, fine arched brows, soft cheeks, black hair in
+      an elegant high bun. About twenty fine long natural black HUMAN beard
+      hairs visibly grow from her CHIN. No moustache, no whisker marks, no
+      antennae.
+    basis: inferred
+    note: 原文“其主甚美，有须数十根”；保留女性面貌及颏部细长胡须，非男性戏装。
+  costume:
+    value: Dusty rose long skirt, cream narrow-sleeved upper garment and muted sage
+      shawl, small plain gold hairpin. Elegant adult female figure, empty hands.
+    basis: inferred
+    note: 配色与服饰为美术判断，不作原文逐字记载或历史考证结论。
+  source:
+    value: Beautiful adult princess, with several tens of beard hairs on her chin.
+    basis: sourced
+    source: 《酉阳杂俎》卷十四：“其主甚美，有须数十根。”
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T20:20:36.369Z

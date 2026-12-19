@@ -1,15 +1,12 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import type { Command } from "commander";
+import { readSecretsEnv, SECRETS_ENV_FILE } from "@video/llm";
 import { findRepoRoot } from "./repo-root.js";
+
+export { readSecretsEnv } from "@video/llm";
 
 export const DEFAULT_HARVEST_LABEL = "com.aivideofactory.backlog-harvest";
 export const DEFAULT_AUTO_LABEL = "com.aivideofactory.backlog-auto";
@@ -298,45 +295,8 @@ const ENV_KEYS = [
 ] as const;
 
 /** The secrets store this repo already documents (`~/.zshrc` sources
- *  every `~/.config/secrets/*.env` into the shell). */
-const SECRETS_ENV_FILE = path.join(homedir(), ".config", "secrets", "ai.env");
-
-/**
- * Read KEY=VALUE pairs out of the secrets store. `export KEY=value` lines
- * are accepted too — the store's own README says to write them that way.
- */
-export function readSecretsEnv(
-  file: string = SECRETS_ENV_FILE,
-): Record<string, string> {
-  const out: Record<string, string> = {};
-  if (!existsSync(file)) return out;
-  let raw: string;
-  try {
-    raw = readFileSync(file, "utf8");
-  } catch {
-    return out;
-  }
-  for (const line of raw.split("\n")) {
-    const trimmed = line.trim();
-    if (trimmed === "" || trimmed.startsWith("#")) continue;
-    const body = trimmed.startsWith("export ")
-      ? trimmed.slice(7).trim()
-      : trimmed;
-    const eq = body.indexOf("=");
-    if (eq <= 0) continue;
-    const key = body.slice(0, eq).trim();
-    if (!/^[A-Z_][A-Z0-9_]*$/.test(key)) continue;
-    let value = body.slice(eq + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"') && value.length >= 2) ||
-      (value.startsWith("'") && value.endsWith("'") && value.length >= 2)
-    ) {
-      value = value.slice(1, -1);
-    }
-    if (value !== "") out[key] = value;
-  }
-  return out;
-}
+ *  every `~/.config/secrets/*.env` into the shell). Its reader lives in
+ *  @video/llm now (`secrets-env.ts`) so the credits probes can share it. */
 
 /**
  * The env baked into the plist. The secrets store wins over the shell:

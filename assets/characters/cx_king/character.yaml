@@ -1,0 +1,43 @@
+schema: character-profile/1
+id: cx_king
+name: 长须国王
+identity:
+  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+    palace. No precise reign asserted.
+  role: Human-looking king of Changxu, older adult.
+anchors:
+  face:
+    value: Broad round face, kindly narrow eyes, graying brows, long natural
+      silver-gray human beard reaching upper chest, hair in a high covered knot,
+      sturdy build.
+    basis: inferred
+    note: 国人皆长须为原文；年龄、胡须颜色与衣色为美术推断，不加虾、甲壳或触角。
+  costume:
+    value: Muted ochre royal robe, restrained dark red collar, narrow jade belt,
+      black low ceremonial cap with a small gold ornament; cloth shoes; empty
+      hands.
+    basis: inferred
+    note: 配色与服饰为美术判断，不作原文逐字记载或历史考证结论。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Humorous_Elder
+    provider: minimax
+    rate: -3%
+    note: 候选，待人物审批及试听。年长国王同时要能笑答和含泪托付，避免整段都作搞笑语气。
+  en-US:
+    voice_id: English_Deep-VoicedGentleman
+    provider: minimax
+    rate: -3%
+    note: 候选；英文样句为自译试声，未作为英文定稿。年长国王同时要能笑答和含泪托付，避免整段都作搞笑语气。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T20:20:36.368Z

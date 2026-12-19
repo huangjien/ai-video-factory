@@ -364,6 +364,9 @@ describe("translateArticle", () => {
       // and left no subtitle. A translation burns the narration.
       expect(article).toContain("language: en-US");
       expect(article).not.toContain("captions_source");
+      // The landscape's visual-approval gate does not travel to the
+      // translation: the translated film reuses the approved pictures.
+      expect(article).not.toContain("require_visual_approval");
       // Structure preserved.
       expect(article).toContain("id: scene_1");
       expect(article).toContain("id: scene_2");

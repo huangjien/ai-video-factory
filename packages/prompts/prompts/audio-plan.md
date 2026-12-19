@@ -22,13 +22,15 @@ Shape:
 }
 
 Rules:
-- Choose a voice that matches the article language; use the default unless
-  a different voice is clearly appropriate. Do not infer a speaker identity
-  from the topic.
+- Preserve explicitly selected narrator and character voices and existing
+  mix intent. For an unspecified voice, choose one that matches the article
+  language; use the default unless a different voice is clearly appropriate.
+  Do not infer a speaker identity from the topic.
 - The voice id must belong to the article's narration backend. The default
   backend is MiniMax (`speech-2.8-hd`), so the default voice is a MiniMax
-  system voice. Emit an Edge voice id ONLY when the article's frontmatter
-  sets `tts_provider: edge` — an Edge id handed to MiniMax fails at
+  system voice. Emit a Gemini voice name ONLY when the article's frontmatter
+  sets `tts_provider: gemini`; emit an Edge voice id ONLY when it sets
+  `tts_provider: edge` — a voice id handed to the wrong backend fails at
   synthesis, not at config time.
 - Music comes ONLY from the local BGM library. There is no music-generation
   service: never invent a tag, never describe a track instead of naming one,
@@ -40,12 +42,22 @@ Rules:
   the stated schema limits.
 - Add sentence pauses only when the narration's sentence density benefits
   from them; do not use pauses to compensate for an overly long scene.
+- The global sentence-pause setting is not a per-beat performance plan.
+  Do not use uniform padding to simulate a speaker handoff, anticipation or
+  a final image hold. Such beats need listening and supported scene timing
+  or editing outside this JSON; do not invent cue fields or promise that
+  TTS will execute arbitrary stage directions.
 - Only suggest SFX on scene boundaries or section transitions, never mid-scene.
-- Use 0-3 SFX cues total. Most videos need only 1-2.
+- Use 0-3 SFX cues total; zero is valid. Do not add a wakewood strike,
+  impact or stinger simply because the article tells a story. A pause,
+  cut or music retreat can mark a section without a sound effect.
 - Use SFX only when they reinforce a meaningful transition or event. Do not
   add decorative sounds just to fill silence.
 - Default voice (MiniMax backend): Chinese (Mandarin)_Male_Announcer (zh-CN)
-  or English_expressive_narrator (en-US). Edge backend only
+  or English_expressive_narrator (en-US). Gemini backend only
+  (tts_provider: gemini): default Charon; prebuilt alternatives include
+  Kore, Puck, Fenrir, Aoede (the model detects language automatically, so
+  one voice serves zh-CN and en-US). Edge backend only
   (tts_provider: edge): zh-CN-YunjianNeural / en-US-ChristopherNeural;
   female alternatives zh-CN-XiaoxiaoNeural, en-US-AriaNeural.
 - Pick the track by MATCHING the article's register against each entry's

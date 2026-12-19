@@ -121,6 +121,17 @@ describe("the sheet prompt is faithful to the anchors", () => {
     expect(prompt).toContain("no calligraphy");
     expect(prompt).toContain("gongbi");
   });
+
+  it("asks for a three-view turnaround, so the anchors have something to be checked against", () => {
+    const root = bibleWith("");
+    const prompt = buildSheetPrompt(profileIn(root), "gongbi");
+    expect(prompt).toContain("three times");
+    expect(prompt).toContain("front view");
+    expect(prompt).toContain("strict side profile");
+    expect(prompt).toContain("back view");
+    expect(prompt).toContain("the same size as each other");
+    expect(prompt).toContain("identical face");
+  });
 });
 
 describe("an approval promotes the sheet to the 正式角色参考", () => {

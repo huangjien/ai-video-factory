@@ -347,6 +347,7 @@ Schema 接受 `0.1` 和 `0.2` 两个版本；0.2 的字段都是可选的，两�
 |---|---|---|---|
 | `voicebox` | Voicebox 的 profile 名或 id | 本地 voicebox-server（`VOICEBOX_URL`，默认 `127.0.0.1:17493`） | Qwen3-TTS，在 Apple Silicon 上约比实时慢 7 倍 |
 | `minimax` | MiniMax 的 `voice_setting.voice_id` | `MINIMAX_API_KEY`。声音克隆需要按量付费的 key——Token Plan key 会报 2061 | 约比实时快 2.5 倍 |
+| `gemini` | Gemini TTS 音色名，例如 `Charon`、`Kore` | `GEMINI_API_KEY` | 托管服务，每个场景一次请求 |
 | 省略，或 `edge` | Edge TTS 的音色 id，例如 `zh-CN-YunjianNeural` | 无需任何配置——微软的免费端点 | 大致实时 |
 
 Edge TTS 是默认，因为它既不要 key也不要本地服务。

@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   MINIMAX_SYSTEM_VOICE,
   VoiceboxTTSProvider,
+  defaultVoiceForProvider,
+  geminiSystemVoice,
   minimaxSystemVoice,
   parseTtsChoice,
   splitSentences,
@@ -464,6 +466,17 @@ describe("parseTtsChoice", () => {
     });
   });
 
+  it("gemini maps to the provider with its language narrator", () => {
+    expect(parseTtsChoice("gemini", "zh-CN")).toEqual({
+      ttsProvider: "gemini",
+      voice: "Charon",
+    });
+    expect(parseTtsChoice("gemini", "en-US")).toEqual({
+      ttsProvider: "gemini",
+      voice: "Charon",
+    });
+  });
+
   it('"edge" and unknown strings both resolve to the edge provider with no voice', () => {
     expect(parseTtsChoice("edge", "zh-CN")).toEqual({ ttsProvider: "edge" });
     expect(parseTtsChoice("anything-else", "en-US")).toEqual({
@@ -484,6 +497,18 @@ describe("minimaxSystemVoice", () => {
     expect(minimaxSystemVoice("ja-JP")).toBe("English_expressive_narrator");
     expect(minimaxSystemVoice("")).toBe("English_expressive_narrator");
     expect(minimaxSystemVoice("fr-FR")).toBe("English_expressive_narrator");
+  });
+});
+
+describe("geminiSystemVoice", () => {
+  it("returns Charon for both shipped languages and unknown languages", () => {
+    expect(geminiSystemVoice("zh-CN")).toBe("Charon");
+    expect(geminiSystemVoice("en-US")).toBe("Charon");
+    expect(geminiSystemVoice("fr-FR")).toBe("Charon");
+  });
+
+  it("defaultVoiceForProvider selects the Gemini voice namespace", () => {
+    expect(defaultVoiceForProvider("gemini", "zh-CN")).toBe("Charon");
   });
 });
 

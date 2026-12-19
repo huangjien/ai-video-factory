@@ -313,6 +313,53 @@ describe("resolveNarration — configured chains and uncommon backends", () => {
     );
   });
 
+  it("gemini serves when its key is available and keeps the frontmatter voice", () => {
+    const d = resolveNarration(
+      {
+        ...base,
+        ttsProvider: "gemini",
+        voice: "Kore",
+        geminiKey: true,
+      },
+      ["gemini", "minimax", "edge"],
+    );
+    expect(d.provider.name).toBe("gemini-tts");
+    expect(d.voice).toBe("Kore");
+    expect(d.warnings).toEqual([]);
+  });
+
+  it("gemini without a key warns and falls back down the chain", () => {
+    const d = resolveNarration(
+      {
+        ...base,
+        ttsProvider: "gemini",
+        voice: "Kore",
+        geminiKey: false,
+      },
+      ["gemini", "edge"],
+    );
+    expect(d.provider.name).toBe("edge");
+    expect(d.voice).toBe("zh-CN-YunjianNeural");
+    expect(d.warnings.join("\n")).toMatch(
+      /tts_provider "gemini" needs GEMINI_API_KEY.*falling back to edge/s,
+    );
+  });
+
+  it("gemini fallback voice maps to the Gemini narrator", () => {
+    const d = resolveNarration(
+      {
+        ...base,
+        ttsProvider: "minimax",
+        voice: "Chinese (Mandarin)_Male_Announcer",
+        minimaxKey: false,
+        geminiKey: true,
+      },
+      ["minimax", "gemini"],
+    );
+    expect(d.provider.name).toBe("gemini-tts");
+    expect(d.voice).toBe("Charon");
+  });
+
   it("cloudflare-minimax honours an explicit availability probe and keeps the frontmatter voice", () => {
     const d = resolveNarration(
       {
@@ -582,9 +629,7 @@ describe("FallbackNarrationProvider", () => {
     const p = new FallbackNarrationProvider(primary, [last]);
     await expect(
       p.synthesize({ text: "hi", voice: "v", language: "zh-CN" }),
-    ).rejects.toThrow(
-      "edge busy",
-    );
+    ).rejects.toThrow("edge busy");
   });
 
   it("throws the no-backend error when every provider is already exhausted", async () => {
@@ -601,8 +646,6 @@ describe("FallbackNarrationProvider", () => {
     // Both marked exhausted; the next call has nobody left to try.
     await expect(
       p.synthesize({ text: "hi", voice: "mm", language: "zh-CN" }),
-    ).rejects.toThrow(
-      /No available fallback TTS backend/,
-    );
+    ).rejects.toThrow(/No available fallback TTS backend/);
   });
 });

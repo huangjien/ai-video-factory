@@ -62,6 +62,7 @@ export const ADVANCED_VERBS: readonly string[] = [
   "validate",
   "prompts",
   "character",
+  "credits",
 ];
 
 /** Human gates documented in the README table. "visuals" is opt-in

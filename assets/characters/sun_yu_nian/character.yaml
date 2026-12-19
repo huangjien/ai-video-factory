@@ -1,0 +1,60 @@
+schema: character-profile/1
+id: sun_yu_nian
+name: 孙禹年
+identity:
+  era_region: 清初山东奂山（今淄博），17世纪
+  role: 山市故事的主人公，与友人登楼饮酒、隔窗观山市的年轻书生
+anchors:
+  silhouette:
+    value: 清瘦挺拔的年轻书生背影，肩窄，站姿松弛微倾；全片只见窗内背影与侧影
+    basis: inferred
+    note: 原文只写"孙公子禹年"与"与同人饮楼上"，未着一字外貌，形体纯为造型判断
+  face_shape:
+    value: 少年相，无须、干净下颌；片中不出现正脸，只在窗玻璃上留半侧轮廓
+    basis: inferred
+    note: 片子用"固定机位＋固定窗框"讲事，人物只作剪影处理
+  hair:
+    value: 脑后束发成髻，一条辫子垂下，不戴帽，鬓角干净
+    basis: inferred
+    note: 清初士人发式并存（方巾、瓜皮帽、垂辫），此处取束发垂辫一种，与送审定妆图一致
+  build_age:
+    value: 二十余岁，身量高而清瘦
+    basis: inferred
+    note: '"孙公子"的称谓与"禹年"的名字指向青年'
+  temperament:
+    value: 好奇而克制；惊疑时不惊叫，先看再说
+    basis: sourced
+    source: 原文"相顾惊疑，念近中无此禅院"——先怀疑、后确认，不曾出声
+  costume:
+    value: 素面青灰长衫（儒衫），深色领缘与束带，白袜黑布鞋，通身无纹饰
+    basis: inferred
+    note: 清初士人常服形制无文献可考，此为美术推断
+  props:
+    value:
+      - 一把素面折扇，握在手里
+    basis: inferred
+    note: 酒具（黑陶酒壶、白瓷酒杯）固定在窗台上，属场景不属人物；定妆图上只留折扇
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: superseded
+    file: refs/ink-wash/v2.jpg
+  - style: ink-wash
+    version: v3
+    status: superseded
+    file: refs/ink-wash/v3.jpg
+  - style: ink-wash
+    version: v4
+    status: superseded
+    file: refs/ink-wash/v4.jpg
+  - style: ink-wash
+    version: v5
+    status: approved
+    file: refs/ink-wash/v5.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-18T18:05:09.159Z

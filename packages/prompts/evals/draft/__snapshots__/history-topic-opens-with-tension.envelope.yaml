@@ -1,10 +1,10 @@
 case: history-topic-opens-with-tension
 agent: draft
-prompt_hash: sha256:683705b03f822315d668e88c0d9de0d82dd96a5b211411be8e635ee779b32f8e
+prompt_hash: sha256:8ad42790745069a743e82f76cbc7cb4558f32ffa73ae415e03353dd7debe0e83
 messages:
   - role: system
-    bytes: 31704
-    content_sha256: sha256:850a73760f289825e6f27a1eb20913a69c1b78a11b60674e9b678131bc217fc7
+    bytes: 32684
+    content_sha256: sha256:8a1dcf1b46b3be6079dd84fc0ce2c0430e21a59b5eb904a4480cb55291b1797a
     blocks:
       - § 1a. HUMAN VOICE (no machine prose)
       - "Endings:"

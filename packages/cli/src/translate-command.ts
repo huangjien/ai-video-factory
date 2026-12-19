@@ -15,6 +15,7 @@ import {
 } from "@video/draft";
 import { resolveProjectDir } from "./project-path.js";
 import { MARK_OK, brandBannerLine } from "./ui.js";
+import { reportQuotaHint } from "./credits-display.js";
 import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
 import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
@@ -178,6 +179,7 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
     }
     return 0;
   } catch (err) {
+    await reportQuotaHint(err);
     if (err instanceof TranslateArticleError) {
       console.error(`translate failed: ${err.message}`);
       for (const v of err.violations) console.error(`  - ${v}`);

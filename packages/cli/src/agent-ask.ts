@@ -340,6 +340,10 @@ export function ttsQuestion(profiles: readonly string[]): AskQuestion {
         value: "minimax-system",
         note: "MiniMax system voice, speech-2.8-hd — best quality, ~0.2× realtime, billed per char",
       },
+      {
+        value: "gemini",
+        note: "Gemini TTS (gemini-3.8-flash-tts) — needs GEMINI_API_KEY",
+      },
       ...profiles.map((p) => ({
         value: `voicebox:${p}`,
         note: `local clone "${p}" — free, ~7× slower than realtime`,

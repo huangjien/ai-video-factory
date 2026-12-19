@@ -1,3 +1,5 @@
+import { generateMotion } from "./motion.js";
+import { projectReferences } from "./project-references.js";
 import { execFile } from "node:child_process";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -370,7 +372,9 @@ async function runTextOverlayPass(projectRoot: string): Promise<string[]> {
   if (!existsSync(storyboardPath)) {
     return ["text-overlay: storyboard.yaml missing — nothing to stamp"];
   }
-  const parsed = parseYaml(readFileSync(storyboardPath, "utf8")) as StoryboardDoc;
+  const parsed = parseYaml(
+    readFileSync(storyboardPath, "utf8"),
+  ) as StoryboardDoc;
   const overlays: string[] = [];
   for (const scene of parsed.scenes ?? []) {
     if (scene.visual?.component !== "ImageBackground") continue;
@@ -863,6 +867,16 @@ export async function runMake(
 
     // 1b. Resync storyboard.yaml durations to actual TTS lengths.
     await step("sync-durations", () => syncSceneDurations(opts.projectRoot));
+
+    if (
+      !opts.fake &&
+      !opts.requireFootage &&
+      process.env.VIDEO_MOTION === "auto"
+    ) {
+      await step("generate-motion", () =>
+        generateMotion(opts.projectRoot, article),
+      );
+    }
 
     // 1c. Captions SRT from the duration-synced storyboard — cue times
     // match the rendered video, not the LLM's duration estimates (§16).
@@ -1647,13 +1661,16 @@ export async function generateSceneVisuals(
   // inside the jpg, so it is an input, not a post-effect.
   const bakeManifest = await loadBakeManifest(imageDir);
 
+  const refs = projectReferences(projectRoot);
   const isMock = opts.provider === "mock";
   const route = mediaRouting("scene_image");
   // `openai` is a chain-of-one: it has no entry in routing.scene_image's
   // fallback tables, so providerChain must not narrow the preference away.
   const preferred = opts.provider as typeof route.default;
   const chain = createImageChain(providerChain(route, preferred));
-  const referenceChain = createImageChain(providerChain(route, preferred, true));
+  const referenceChain = createImageChain(
+    providerChain(route, preferred, true),
+  );
   const reqSize = requestedImageSize(opts.provider, article.frontmatter.format);
   const reqWidth = reqSize.width;
   const reqHeight = reqSize.height;
@@ -1817,7 +1834,7 @@ export async function generateSceneVisuals(
       promptRevision: IMAGE_PROMPT_REVISION,
       bakeDigest: bakeDigestFor(i + 1, bakeManifest),
       sourceDigest: digest,
-      ...(cast === null ? {} : { castDigest: cast.digest }),
+      ...(refs.key(cast?.digest) ? { castDigest: refs.key(cast?.digest) } : {}),
       width: reqWidth,
       height: reqHeight,
     });
@@ -2008,7 +2025,7 @@ export async function generateSceneVisuals(
     // frames returned above: the archive's picture is not ours to animate.
 
     try {
-      const referenceImages = isMock
+      let referenceImages = isMock
         ? undefined
         : (attachedCast?.references ??
           (borrowed !== null && resolution?.mode === "reference"
@@ -2019,6 +2036,25 @@ export async function generateSceneVisuals(
                 },
               ]
             : undefined));
+      if (!isMock && refs.images.length && resolution?.mode !== "direct") {
+        const cap = attachedCastReferences(
+          opts.providerLocked ? referenceChain.slice(0, 1) : referenceChain,
+        );
+        if (!cap)
+          throw Error(
+            "Project references require an image provider supporting references",
+          );
+        const all = [...(referenceImages ?? []), ...refs.images];
+        referenceImages = all.slice(0, cap);
+        if (all.length > cap)
+          lines.push(
+            "Reference limit: kept " +
+              cap +
+              " of " +
+              all.length +
+              " (cast/source first)",
+          );
+      }
       const { bytes, servedBy, fallthroughs } = await heartbeat(
         itemLabel,
         () =>

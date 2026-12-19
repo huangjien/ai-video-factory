@@ -764,3 +764,19 @@ caption` burns the scene's short `caption:` label instead — but that
 
 Apache-2.0 — see [LICENSE](./LICENSE). The published npm package carries the
 same licence.
+
+### 长视频的选择性图生视频
+
+`VIDEO_MOTION=auto video make <project>` 在配音同步后按分镜 visual 中的动作词选择 ImageBackground 镜头。图表、地图、直接借用的图片和已有外部视频跳过生成。默认不发起视频请求，fake、dry-run 和 require-footage 也不会发起。已生成的视频在普通 make 中仍会按现有素材优先级参与渲染。
+
+启用前配置付费的 `MINIMAX_VIDEO_API_KEY`，并安装 ffmpeg、ffprobe。每个入选镜头会调用 MiniMax H3 共 ceil(镜头秒数 / 9) 次，每段 4 到 9 秒。首图短边至少 360 像素，宽高比相对误差上限 10%，解码失败或近乎纯色会停止生成。后续片段使用前段尾帧。查看 `assets/ai-video/scene_N.mp4.motion.json` 可检查镜头参数、分段提示词和缓存信息。修改过的 MP4 视为外部素材。
+
+如需项目级参考图，将可选的 style-master.png、character-master.png、environment.png、architecture.png 放入项目的 `assets/references/`。文生图按上述顺序附加，角色和来源图优先，超过模型上限时截断并记录。参考图会作用于全片，请只放适合所有镜头的图片。更换参考图会使图片缓存失效。
+
+### 动态视频质检与重试
+
+开启自动动态生成后，每个新片段在拼接前会检查可解码性、时长、分辨率和宽高比，并以每秒 5 帧抽查空白、持续冻结、亮度闪烁和相对首帧的明显色偏。拼接后再检查完整解码和时长。抽样可能漏检，也可能把有意静止或光照变化误判为缺陷。
+
+每段默认最多额外生成一次，重试同样计费。用 `VIDEO_MOTION_RETRIES=0` 关闭重试，允许范围为 0 到 3。仅不合格的片段在本次运行中重新生成。全部尝试失败会停止构建并保留已有成片。服务调用失败或审核器出错直接停止。每次尝试的检测结果见 `assets/ai-video/scene_N.mp4.qa.json`。切换审核器、审核模型或质检版本会使已有自动生成缓存失效。
+
+可选语义审核需将 `VIDEO_MOTION_REVIEWER` 设为 `$PWD/scripts/motion-review.py`，并设置 `MOTION_REVIEW_URL`（兼容 OpenAI Chat Completions 的完整地址）、`MOTION_REVIEW_MODEL`，按需配置 `MOTION_REVIEW_KEY`。启用后会向指定端点发送提示词、参考帧和每秒两帧的拼图，检查身份、肢体、建筑、画风及动作。也可指定自有可执行文件，它接收视频和首帧路径，从标准输入读取提示词，向标准输出写入 JSON，例如 `{"issues":["face distortion"]}`，通过时返回空数组。

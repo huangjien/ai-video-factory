@@ -1,3 +1,4 @@
+import { projectReferences } from "./project-references.js";
 /**
  * The image plan — what the run WILL do to the scene pictures, computed
  * offline from the inputs on disk.
@@ -60,6 +61,7 @@ export function planImageScenes(opts: {
       : promptRules(loadLessonStore(wsRoot), "image-prompt"),
   );
   const bakeManifest = loadBakeManifestSync(imageDir);
+  const refs = projectReferences(projectRoot);
   const entries: ImagePlanEntry[] = [];
   opts.article.scenes.forEach((scene, i) => {
     const n = i + 1;
@@ -79,7 +81,7 @@ export function planImageScenes(opts: {
       learnedDigest,
       bakeDigest: bakeDigestFor(n, bakeManifest),
       sourceDigest,
-      ...(cast === null ? {} : { castDigest: cast.digest }),
+      ...(refs.key(cast?.digest) ? { castDigest: refs.key(cast?.digest) } : {}),
       width: reqSize.width,
       height: reqSize.height,
       imageDir,

@@ -3,6 +3,7 @@ import { parseArticle } from "@video/draft";
 import {
   groupRoutesByProvider,
   planSceneImageProviders,
+  providerHonorsStyle,
   sceneCharacterCount,
   sceneProviderOverride,
 } from "./scene-image-routing.js";
@@ -176,6 +177,58 @@ describe("planSceneImageProviders", () => {
       { provider: "minimax", scenes: [1, 3] },
       { provider: "openai", scenes: [2] },
     ]);
+  });
+});
+
+describe("the base model must hold the film's style", () => {
+  it("image-01 only holds flat media; the h3 and OpenAI models hold every preset", () => {
+    expect(providerHonorsStyle("minimax", "flat-vector")).toBe(true);
+    expect(providerHonorsStyle("minimax", "sketch")).toBe(false);
+    expect(providerHonorsStyle("minimax", "gongbi")).toBe(false);
+    expect(providerHonorsStyle("minimax-h3", "sketch")).toBe(true);
+    expect(providerHonorsStyle("openai", "sketch")).toBe(true);
+  });
+
+  it("a style the base cannot draw sends the WHOLE film to the key model", () => {
+    const routes = planSceneImageProviders({
+      article: article("", SCENES),
+      provider: "hybrid",
+      policy: POLICY,
+      style: "sketch",
+    });
+    expect(routes.map((r) => r.provider)).toEqual([
+      "openai",
+      "openai",
+      "openai",
+    ]);
+    expect(routes.every((r) => r.reason === "style-lock")).toBe(true);
+  });
+
+  it("a style the base CAN draw keeps the split", () => {
+    const routes = planSceneImageProviders({
+      article: article("", SCENES),
+      provider: "hybrid",
+      policy: POLICY,
+      style: "flat-vector",
+    });
+    expect(routes.map((r) => r.provider)).toEqual([
+      "minimax",
+      "openai",
+      "minimax",
+    ]);
+  });
+
+  it("a pinned scene keeps its own model even under the style lock", () => {
+    const routes = planSceneImageProviders({
+      article: article("", SCENES),
+      provider: "hybrid",
+      policy: POLICY,
+      style: "sketch",
+      overrides: new Map([[1, "minimax"]]),
+    });
+    expect(routes[0]!.provider).toBe("minimax");
+    expect(routes[0]!.reason).toBe("override");
+    expect(routes[1]!.provider).toBe("openai");
   });
 });
 

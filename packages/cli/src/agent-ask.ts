@@ -196,12 +196,13 @@ const IMAGE_STYLE_CHOICES: readonly { value: string; note: string }[] =
  */
 const IMAGE_PROVIDER_NOTES: Record<string, string> = {
   minimax: "image-01; seconds per scene; needs MINIMAX_API_KEY",
+  hybrid: "base (minimax) for ordinary shots, key (openai) for multi-character / key / rejected ones",
   mock: "deterministic placeholders; no API key, not shippable",
   none: "skip image generation; scenes render as vector shapes",
 };
 
 const IMAGE_PROVIDER_CHOICES: readonly { value: string; note: string }[] = (
-  ["minimax", "mock", "none"] as const
+  ["minimax", "hybrid", "mock", "none"] as const
 ).map((value) => ({
   value,
   note: IMAGE_PROVIDER_NOTES[value] ?? value,

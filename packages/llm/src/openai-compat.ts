@@ -8,30 +8,29 @@ import type {
 import { LLM_TIMEOUT_MS } from "./timeout.js";
 import { chatStream, isHeadersTimeout } from "./stream.js";
 import { llmFetch } from "./http.js";
-import { defaultModel } from "./config.js";
 
-export interface DeepSeekProviderOptions {
-  baseUrl?: string | undefined;
-  defaultModel?: string | undefined;
+export interface OpenAICompatSpec {
+  /** Registry/config name — appears in error messages and run records. */
+  readonly name: string;
+  /** e.g. https://api.deepseek.com — the client posts to `${base}/chat/completions`. */
+  readonly baseUrl: string;
+  /** Env var holding the Bearer key. */
+  readonly keyEnv: string;
+  /** Model id — self-contained in the spec, no models.chat lookup. */
+  readonly model: string;
 }
 
-/** DeepSeek platform (OpenAI-compatible). Served models read
- *  `models.chat.deepseek` from config/llm.yaml — `deepseek-flash`
- *  (DeepSeek-V4.1-Flash) as of 2026-12-20. Pay-as-you-go, billed in CNY
- *  against DEEPSEEK_API_KEY. */
-const DEFAULT_BASE = "https://api.deepseek.com";
+/** Generic OpenAI-compatible chat client, fully parameterized so a new
+ *  provider is a llm.yaml `openai_compat` entry, not code. Headers-timeout
+ *  stream fallback included; provider-specific protocol quirks (thinking
+ *  retries, native APIs) belong in dedicated classes instead. */
+export class OpenAICompatProvider implements Provider {
+  readonly name: string;
+  private readonly spec: OpenAICompatSpec;
 
-/** OpenAI-compatible DeepSeek chat client.
- * Endpoint: `${baseUrl}/chat/completions` · Auth: Bearer `DEEPSEEK_API_KEY`
- */
-export class DeepSeekProvider implements Provider {
-  readonly name = "deepseek";
-  private readonly baseUrl: string;
-  private readonly defaultModel: string;
-
-  constructor(opts: DeepSeekProviderOptions = {}) {
-    this.baseUrl = opts.baseUrl ?? process.env["DEEPSEEK_BASE_URL"] ?? DEFAULT_BASE;
-    this.defaultModel = opts.defaultModel ?? defaultModel("chat", "deepseek");
+  constructor(spec: OpenAICompatSpec) {
+    this.spec = spec;
+    this.name = spec.name;
   }
 
   async chat(req: ChatRequest): Promise<ChatResponse> {
@@ -43,16 +42,21 @@ export class DeepSeekProvider implements Provider {
       reasoningTokens: 0,
       durationMs: 0,
     };
-    const key = process.env["DEEPSEEK_API_KEY"];
+    const key = process.env[this.spec.keyEnv];
     if (!key) {
       const err = new Error(
-        "DEEPSEEK_API_KEY not set in environment",
+        `${this.spec.keyEnv} not set in environment`,
       ) as ChatError;
       err.provider = this.name;
       throw err;
     }
+    const url = `${this.spec.baseUrl.replace(/\/$/, "")}/chat/completions`;
+    const headers = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${key}`,
+    };
     const requestBody = {
-      model: req.model ?? this.defaultModel,
+      model: req.model ?? this.spec.model,
       messages: req.messages,
       ...(req.temperature !== undefined
         ? { temperature: req.temperature }
@@ -63,12 +67,9 @@ export class DeepSeekProvider implements Provider {
     let body: string;
     try {
       telemetry.requests += 1;
-      const res = await llmFetch(`${this.baseUrl}/chat/completions`, {
+      const res = await llmFetch(url, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${key}`,
-        },
+        headers,
         body: JSON.stringify(requestBody),
         // The header wait is bounded by the shared Agent (see
         // packages/llm/src/http.ts), not by undici's 300 s default.
@@ -78,7 +79,7 @@ export class DeepSeekProvider implements Provider {
       if (!res.ok) {
         const excerpt = (await res.text()).slice(0, 200);
         const err = new Error(
-          `DeepSeek API ${res.status}: ${excerpt.slice(0, 80)}`,
+          `${this.name} API ${res.status}: ${excerpt.slice(0, 80)}`,
         ) as ChatError;
         err.provider = this.name;
         err.status = res.status;
@@ -103,11 +104,8 @@ export class DeepSeekProvider implements Provider {
         telemetry.streams += 1;
         telemetry.headersTimeoutRetries += 1;
         const streamed = await chatStream({
-          url: `${this.baseUrl}/chat/completions`,
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${key}`,
-          },
+          url,
+          headers,
           body: requestBody,
           timeoutMs: req.timeoutMs ?? LLM_TIMEOUT_MS,
         });
@@ -132,7 +130,9 @@ export class DeepSeekProvider implements Provider {
     };
     const content = parsed.choices[0]?.message.content;
     if (typeof content !== "string") {
-      const err = new Error("DeepSeek response missing content") as ChatError;
+      const err = new Error(
+        `${this.name} response missing content`,
+      ) as ChatError;
       err.provider = this.name;
       err.body_excerpt = body.slice(0, 200);
       err.telemetry = { ...telemetry };

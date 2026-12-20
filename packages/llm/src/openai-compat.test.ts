@@ -6,8 +6,8 @@ import {
   type ServerResponse,
 } from "node:http";
 import type { AddressInfo } from "node:net";
-import { DeepSeekProvider } from "./deepseek.js";
-import { GENERATOR_POOL, CHAT_PROVIDERS } from "./config.js";
+import { OpenAICompatProvider, type OpenAICompatSpec } from "./openai-compat.js";
+import { GENERATOR_POOL, CHAT_PROVIDERS, declaredCompat } from "./config.js";
 
 const baseReq = { messages: [{ role: "user" as const, content: "hi" }] };
 
@@ -20,15 +20,16 @@ function listen(server: Server): Promise<{ url: string; port: number }> {
   });
 }
 
-describe("DeepSeekProvider — api.deepseek.com (OpenAI-compatible)", () => {
+describe("OpenAICompatProvider — the zero-code provider path", () => {
   let server: Server;
   let baseUrl: string;
   let lastAuth: string | undefined;
+  let lastUrl: string | undefined;
   let lastModel: string | undefined;
   let statusToSend = 200;
   let responseBody: unknown = {
     choices: [
-      { message: { content: "ok-deepseek" }, index: 0, finish_reason: "stop" },
+      { message: { content: "ok-compat" }, index: 0, finish_reason: "stop" },
     ],
     usage: {
       prompt_tokens: 30,
@@ -40,6 +41,7 @@ describe("DeepSeekProvider — api.deepseek.com (OpenAI-compatible)", () => {
   beforeAll(async () => {
     server = createServer((req: IncomingMessage, res: ServerResponse) => {
       lastAuth = req.headers["authorization"] as string | undefined;
+      lastUrl = req.url;
       const chunks: Buffer[] = [];
       req.on("data", (c) => chunks.push(c));
       req.on("end", () => {
@@ -57,50 +59,68 @@ describe("DeepSeekProvider — api.deepseek.com (OpenAI-compatible)", () => {
     await new Promise<void>((r) => server.close(() => r()));
   });
 
-  it("sends Bearer auth and parses the OpenAI-compatible response", async () => {
-    process.env["DEEPSEEK_API_KEY"] = "deepseek-test-key";
-    const p = new DeepSeekProvider({ baseUrl });
-    const r = await p.chat({ ...baseReq, model: "deepseek-flash" });
-    expect(r.content).toBe("ok-deepseek");
-    expect(lastAuth).toBe("Bearer deepseek-test-key");
+  const spec = (overrides: Partial<OpenAICompatSpec> = {}) =>
+    new OpenAICompatProvider({
+      name: "deepseek",
+      baseUrl,
+      keyEnv: "DEEPSEEK_API_KEY",
+      model: "deepseek-flash",
+      ...overrides,
+    });
+
+  it("sends Bearer auth to {base}/chat/completions and parses the response", async () => {
+    process.env["DEEPSEEK_API_KEY"] = "compat-test-key";
+    const r = await spec().chat({ ...baseReq, model: "deepseek-flash" });
+    expect(r.content).toBe("ok-compat");
+    expect(lastAuth).toBe("Bearer compat-test-key");
+    expect(lastUrl).toBe("/chat/completions");
     expect(r.usage).toEqual({ input: 30, output: 18 });
     expect(r.telemetry?.requests).toBe(1);
-    expect(r.telemetry?.durationMs).toBeGreaterThanOrEqual(0);
   });
 
-  it("defaults the model from models.chat.deepseek when none is given", async () => {
-    const p = new DeepSeekProvider({ baseUrl });
-    await p.chat({ ...baseReq });
+  it("uses the spec's model when the request pins none", async () => {
+    await spec().chat({ ...baseReq });
     expect(lastModel).toBe("deepseek-flash");
   });
 
   it("carries the provider name on HTTP errors and keeps telemetry", async () => {
     statusToSend = 402;
     responseBody = { error: { message: "insufficient balance" } };
-    const p = new DeepSeekProvider({ baseUrl });
-    await expect(p.chat(baseReq)).rejects.toMatchObject({
+    await expect(spec().chat(baseReq)).rejects.toMatchObject({
       provider: "deepseek",
       status: 402,
     });
     statusToSend = 200;
     responseBody = {
       choices: [
-        { message: { content: "ok-deepseek" }, index: 0, finish_reason: "stop" },
+        { message: { content: "ok-compat" }, index: 0, finish_reason: "stop" },
       ],
       usage: { prompt_tokens: 30, completion_tokens: 18 },
     };
   });
 
-  it("refuses to call without DEEPSEEK_API_KEY", async () => {
+  it("refuses to call without the spec's key env var", async () => {
     const saved = process.env["DEEPSEEK_API_KEY"];
     delete process.env["DEEPSEEK_API_KEY"];
-    const p = new DeepSeekProvider({ baseUrl });
-    await expect(p.chat(baseReq)).rejects.toThrow("DEEPSEEK_API_KEY not set");
+    await expect(spec().chat(baseReq)).rejects.toThrow(
+      "DEEPSEEK_API_KEY not set",
+    );
     process.env["DEEPSEEK_API_KEY"] = saved;
   });
 
-  it("deepseek is a pool member, a chat provider, and pay-as-you-go", () => {
-    expect(GENERATOR_POOL).toContain("deepseek");
-    expect(CHAT_PROVIDERS).toContain("deepseek");
+  it("deepseek — declared in the repo's llm.yaml — resolves via declaredCompat", () => {
+    const d = declaredCompat("deepseek");
+    expect(d).toBeDefined();
+    expect(d?.model).toBe("deepseek-flash");
+    expect(d?.keyEnv).toBe("DEEPSEEK_API_KEY");
+    expect(d?.paid).toBe(true);
+  });
+
+  it("deepseek counts as a chat provider and as pay-as-you-go", async () => {
+    const { isChatProvider, isPaidProvider } = await import("./config.js");
+    expect(isChatProvider("deepseek")).toBe(true);
+    expect(isPaidProvider("deepseek")).toBe(true);
+    expect(CHAT_PROVIDERS).not.toContain("deepseek"); // builtin-only now
+    expect(GENERATOR_POOL).not.toContain("deepseek");
   });
 });

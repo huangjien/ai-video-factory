@@ -26,24 +26,13 @@ export interface ProviderRef {
 export type ProviderConfig = Record<Role, ProviderRef>;
 
 // Keep the historical default for installations with older config files.
-export const GENERATOR_POOL = [
-  "openai",
-  "gemini",
-  "glm",
-  "deepseek",
-] as const;
+export const GENERATOR_POOL = ["openai", "gemini", "glm"] as const;
 export type GeneratorName = (typeof GENERATOR_POOL)[number];
 
 /** Every chat provider the pipeline can call. The draft generator pool
  *  stays a subset of this — MiniMax is the judge, not a pool member —
  *  but the cost-ordered chains name either. */
-export const CHAT_PROVIDERS = [
-  "openai",
-  "gemini",
-  "glm",
-  "deepseek",
-  "minimax",
-] as const;
+export const CHAT_PROVIDERS = ["openai", "gemini", "glm", "minimax"] as const;
 export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
 
 /** Providers with no subscription: pay-as-you-go or credit-based. Every
@@ -58,8 +47,34 @@ export const PAID_CHAT_PROVIDERS = [
 ] as const;
 export type PaidChatProvider = (typeof PAID_CHAT_PROVIDERS)[number];
 
-export function isPaidProvider(name: string): name is PaidChatProvider {
-  return (PAID_CHAT_PROVIDERS as readonly string[]).includes(name);
+export function isPaidProvider(name: string): boolean {
+  return (
+    (PAID_CHAT_PROVIDERS as readonly string[]).includes(name) ||
+    (declaredCompat(name)?.paid ?? false)
+  );
+}
+
+/** The llm.yaml `openai_compat` entry for a name, with defaults applied.
+ *  Undefined when the name is a builtin-only provider or unknown. */
+export function declaredCompat(name: string): CompatSpec | undefined {
+  const entry = mergedConfig(undefined).openai_compat?.[name];
+  if (entry === undefined) return undefined;
+  return {
+    name,
+    baseUrl: entry.base_url,
+    keyEnv: entry.key_env,
+    model: entry.model,
+    paid: entry.paid ?? false,
+  };
+}
+
+/** True when chatProviderFor can construct the name: a builtin chat
+ *  provider or an openai_compat entry. */
+export function isChatProvider(name: string): boolean {
+  return (
+    (CHAT_PROVIDERS as readonly string[]).includes(name) ||
+    declaredCompat(name) !== undefined
+  );
 }
 
 /** The default cost order: flat plan → weekly-limited plan →
@@ -68,7 +83,6 @@ export function isPaidProvider(name: string): name is PaidChatProvider {
 const DEFAULT_CHAT_CHAIN: readonly ChatProvider[] = [
   "minimax",
   "glm",
-  "deepseek",
   "openai",
   "gemini",
 ];
@@ -81,18 +95,34 @@ export const MODEL_KINDS = ["chat", "image", "video", "tts", "sfx"] as const;
 export type ModelKind = (typeof MODEL_KINDS)[number];
 
 /** The routing, model IDs, and draft settings supplied by one config file. */
+/** A provider declared purely in llm.yaml — an OpenAI-compatible
+ *  endpoint with no dedicated class. Adding one is a config entry, not
+ *  code; chatProviderFor constructs `OpenAICompatProvider` from it. */
+export interface CompatSpec {
+  readonly name: string;
+  readonly baseUrl: string;
+  readonly keyEnv: string;
+  readonly model: string;
+  /** Pay-as-you-go (gated by draft.allow_paid). Plan-backed builtins
+   *  default to false. */
+  readonly paid: boolean;
+}
+
 export interface LlmConfig {
   roles: Partial<ProviderConfig>;
   models: Partial<Record<ModelKind, Record<string, string>>>;
+  openai_compat: Partial<
+    Record<string, { base_url: string; key_env: string; model: string; paid?: boolean | undefined }>
+  >;
   draft?:
     | {
-        generator_pool: GeneratorName[];
+        generator_pool: string[];
         /** The cost-ordered chain the AUTHOR walks when its provider
          *  fails (flat plan → weekly-limited → pay-as-you-go). */
-        author_chain?: ChatProvider[] | undefined;
+        author_chain?: string[] | undefined;
         /** The same for the JUDGE. The judge never shares a provider
          *  with the author — cross-model scoring is the point. */
-        judge_chain?: ChatProvider[] | undefined;
+        judge_chain?: string[] | undefined;
         /** Pay-as-you-go providers are opt-in. With this off, a run that
          *  cannot get a free tier stops with a message instead of
          *  spending. */
@@ -100,7 +130,7 @@ export interface LlmConfig {
       }
     | undefined;
   /** The seats of the backlog ranking panel. */
-  judge_panel?: { seats?: ChatProvider[] | undefined } | undefined;
+  judge_panel?: { seats?: string[] | undefined } | undefined;
   routing?: z.infer<typeof partialRoutingSchema> | undefined;
 }
 
@@ -197,48 +227,115 @@ const partialRoutingSchema = routingSchema.partial();
 /** `config/llm.yaml`, validated once at the boundary. An unknown kind, a
  *  role without a primary, or a blank model id is a parse failure — the
  *  file is hand-edited, and a half-trusted config is worse than a stop. */
-const configFileSchema = z.object({
-  routing: partialRoutingSchema.optional(),
-  roles: z
-    .record(
-      z.enum(ROLE_NAMES),
-      z.object({
-        primary: z.string().trim().min(1),
-        fallback: z.string().trim().min(1).optional(),
-      }),
-    )
-    .optional(),
-  models: z
-    .record(z.enum(MODEL_KINDS), z.record(z.string().trim().min(1)))
-    .optional(),
-  draft: z
-    .object({
-      generator_pool: z
-        .array(z.enum(GENERATOR_POOL))
-        .nonempty()
-        .refine(
-          (providers) => new Set(providers).size === providers.length,
-          "Provider names must be unique",
-        ),
-      /** 2026-12-18 (Plan B): the cost-ordered chain each role walks when
-       *  its provider fails. Order = plan tier: flat plan → weekly-limited
-       *  → pay-as-you-go. */
-      author_chain: z.array(z.enum(CHAT_PROVIDERS)).nonempty().optional(),
-      judge_chain: z.array(z.enum(CHAT_PROVIDERS)).nonempty().optional(),
-      /** Pay-as-you-go is opt-in: with this off a run that cannot get a
-       *  free tier stops with a message instead of spending. */
-      allow_paid: z.boolean().optional(),
-    })
-    .optional(),
-  /** 2026-12-18 (Plan A): the seats of the backlog ranking panel. The
-   *  default is the historical pair; config/llm.yaml names the cheap
-   *  ones. */
-  judge_panel: z
-    .object({
-      seats: z.array(z.enum(CHAT_PROVIDERS)).nonempty().optional(),
-    })
-    .optional(),
-});
+const configFileSchema = z
+  .object({
+    routing: partialRoutingSchema.optional(),
+    roles: z
+      .record(
+        z.enum(ROLE_NAMES),
+        z.object({
+          primary: z.string().trim().min(1),
+          fallback: z.string().trim().min(1).optional(),
+        }),
+      )
+      .optional(),
+    models: z
+      .record(z.enum(MODEL_KINDS), z.record(z.string().trim().min(1)))
+      .optional(),
+    /** Providers that need no code: an OpenAI-compatible endpoint fully
+     *  described here (base URL, key env var, model id, paid-or-plan).
+     *  `chatProviderFor` constructs `OpenAICompatProvider` from the entry. */
+    openai_compat: z
+      .record(
+        z.string().trim().min(1),
+        z
+          .object({
+            base_url: z.string().trim().url(),
+            key_env: z.string().trim().min(1),
+            model: z.string().trim().min(1),
+            paid: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .optional(),
+    draft: z
+      .object({
+        generator_pool: z
+          .array(z.string().trim().min(1))
+          .nonempty()
+          .refine(
+            (providers) => new Set(providers).size === providers.length,
+            "Provider names must be unique",
+          ),
+        /** 2026-12-18 (Plan B): the cost-ordered chain each role walks when
+         *  its provider fails. Order = plan tier: flat plan → weekly-limited
+         *  → pay-as-you-go. */
+        author_chain: z.array(z.string().trim().min(1)).nonempty().optional(),
+        judge_chain: z.array(z.string().trim().min(1)).nonempty().optional(),
+        /** Pay-as-you-go is opt-in: with this off a run that cannot get a
+         *  free tier stops with a message instead of spending. */
+        allow_paid: z.boolean().optional(),
+      })
+      .optional(),
+    /** 2026-12-18 (Plan A): the seats of the backlog ranking panel. The
+     *  default is the historical pair; config/llm.yaml names the cheap
+     *  ones. */
+    judge_panel: z
+      .object({
+        seats: z.array(z.string().trim().min(1)).nonempty().optional(),
+      })
+      .optional(),
+  })
+  .superRefine((cfg, ctx) => {
+    /** Load-time provider resolution (ADR: registry + openai_compat):
+     *  every name the file assigns to a role, pool, chain or seat must
+     *  resolve to a builtin chat provider or an openai_compat entry.
+     *  A typo is a config-load failure, not a runtime surprise. */
+    const known = new Set<string>([
+      ...CHAT_PROVIDERS,
+      ...Object.keys(cfg.openai_compat ?? {}),
+    ]);
+    const where: [string, string][] = [
+      ...Object.entries(cfg.roles ?? {}).flatMap(([role, r]) => [
+        [`roles.${role}.primary`, r.primary] as [string, string],
+        ...(r.fallback !== undefined
+          ? ([[`roles.${role}.fallback`, r.fallback]] as [string, string][])
+          : []),
+      ]),
+      ...(cfg.draft?.generator_pool ?? []).map(
+        (n) => [`draft.generator_pool`, n] as [string, string],
+      ),
+      ...(cfg.draft?.author_chain ?? []).map(
+        (n) => [`draft.author_chain`, n] as [string, string],
+      ),
+      ...(cfg.draft?.judge_chain ?? []).map(
+        (n) => [`draft.judge_chain`, n] as [string, string],
+      ),
+      ...(cfg.judge_panel?.seats ?? []).map(
+        (n) => [`judge_panel.seats`, n] as [string, string],
+      ),
+    ];
+    for (const [path, name] of where) {
+      if (!known.has(name)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: path.split("."),
+          message: `unknown provider "${name}" — declare it under openai_compat or use one of: ${[...known].sort().join(", ")}`,
+        });
+      }
+    }
+    /** Judge ≠ author (cross-model judging, 2026-10-26 design): minimax
+     *  is THE judge, so it never joins the author pool. The old enum
+     *  enforced this accidentally; the open pool keeps it explicitly. */
+    if (cfg.draft?.generator_pool?.includes("minimax")) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["draft", "generator_pool"],
+        message:
+          "minimax is the judge, not a pool member — it must never write what it scores",
+      });
+    }
+  });
 
 /** The original shape put the role names at the top level; such a file
  *  still parses, as roles only. An empty file is an empty config. */
@@ -252,7 +349,8 @@ const configSchema = z.preprocess((value) => {
     !("models" in value) &&
     !("draft" in value) &&
     !("judge_panel" in value) &&
-    !("routing" in value)
+    !("routing" in value) &&
+    !("openai_compat" in value)
   ) {
     return { roles: value };
   }
@@ -313,6 +411,7 @@ function readConfig(file: string): LlmConfig | null {
   return {
     roles: parsed.data.roles ?? {},
     models: parsed.data.models ?? {},
+    openai_compat: parsed.data.openai_compat ?? {},
     draft: parsed.data.draft,
     judge_panel: parsed.data.judge_panel,
     routing: parsed.data.routing,
@@ -337,6 +436,12 @@ function mergedConfig(explicit: string | undefined): LlmConfig {
   return {
     roles: { ...(baseParsed?.roles ?? {}), ...(overrideParsed?.roles ?? {}) },
     models,
+    // Per-provider key merge, like models: an override adds or replaces
+    // individual compat providers without re-stating the rest.
+    openai_compat: {
+      ...(baseParsed?.openai_compat ?? {}),
+      ...(overrideParsed?.openai_compat ?? {}),
+    },
     draft: overrideParsed?.draft ?? baseParsed?.draft,
     judge_panel: overrideParsed?.judge_panel ?? baseParsed?.judge_panel,
     routing: { ...baseParsed?.routing, ...overrideParsed?.routing },
@@ -375,7 +480,7 @@ export function loadProviderConfig(configPath?: string): ProviderConfig {
   return { ...DEFAULT_CONFIG, ...mergedConfig(configPath).roles };
 }
 
-export function loadDraftGeneratorPool(): readonly GeneratorName[] {
+export function loadDraftGeneratorPool(): readonly string[] {
   return mergedConfig(undefined).draft?.generator_pool ?? GENERATOR_POOL;
 }
 
@@ -383,14 +488,14 @@ export function loadDraftGeneratorPool(): readonly GeneratorName[] {
  *  provider fails. The default order is the plan tiers, cheapest first:
  *  a flat plan (MiniMax), a weekly-limited plan (GLM), then the
  *  pay-as-you-go providers. */
-export function loadDraftAuthorChain(): readonly ChatProvider[] {
+export function loadDraftAuthorChain(): readonly string[] {
   return mergedConfig(undefined).draft?.author_chain ?? DEFAULT_CHAT_CHAIN;
 }
 
 /** The same chain for the JUDGE. The judge never shares a provider with
  *  the author — cross-model scoring is the whole point of a second
  *  seat. */
-export function loadDraftJudgeChain(): readonly ChatProvider[] {
+export function loadDraftJudgeChain(): readonly string[] {
   return mergedConfig(undefined).draft?.judge_chain ?? DEFAULT_CHAT_CHAIN;
 }
 
@@ -401,7 +506,7 @@ export function loadDraftAllowPaid(): boolean {
 }
 
 /** The seats of the backlog ranking panel. */
-export function loadJudgePanelSeats(): readonly ChatProvider[] {
+export function loadJudgePanelSeats(): readonly string[] {
   return mergedConfig(undefined).judge_panel?.seats ?? DEFAULT_PANEL_SEATS;
 }
 
@@ -433,7 +538,9 @@ export function modelLabel(
   provider: string | undefined,
 ): string {
   if (provider === undefined) return "unknown";
-  return loadModelConfig()[kind]?.[provider] ?? "unknown";
+  return (
+    loadModelConfig()[kind]?.[provider] ?? declaredCompat(provider)?.model ?? "unknown"
+  );
 }
 
 export function providerForRole(

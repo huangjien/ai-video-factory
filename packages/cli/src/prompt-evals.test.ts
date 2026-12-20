@@ -301,11 +301,14 @@ describe("buildJudgeMessages", () => {
 });
 
 describe("providerInstance", () => {
-  it("maps the two judge providers and rejects anything else", () => {
+  it("maps the judge providers through the registry and rejects unknown names", () => {
     expect(providerInstance("glm").name).toBe("glm");
     expect(providerInstance("minimax").name).toBe("minimax");
-    expect(() => providerInstance("openai")).toThrow(
-      /unsupported judge provider: openai/,
+    // Seat RESTRICTION lives upstream (judge_panel.seats); the dispatch
+    // layer accepts every registered chat provider.
+    expect(providerInstance("deepseek").name).toBe("deepseek");
+    expect(() => providerInstance("bogus")).toThrow(
+      /Unsupported chat provider: bogus/,
     );
   });
 });

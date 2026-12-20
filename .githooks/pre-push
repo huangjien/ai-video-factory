@@ -93,6 +93,44 @@ if [ "$saw_ref" -eq 0 ]; then
 fi
 
 changed=$(sort -u "$pushed" | grep "^${WATCH_PATH}/" || true)
+changed_all=$(sort -u "$pushed")
+
+# ── 2b. generated-docs + render-determinism gate (CI test.yml parity) ───────
+#
+# CI runs `check-render-determinism.mjs` and `generate-command-docs.mjs
+# --check` on every push. A CLI help-text or theme edit that skips local
+# regeneration ships a red build. Run the same two checks here when the push
+# carries anything that feeds them. Fix on failure with: pnpm run docs:commands
+
+if printf '%s\n' "$changed_all" | grep -qE "^(packages/|scripts/|README\.md|docs/)"; then
+  printf '\n%s\n' "${BOLD}pre-push: doc/render gates (CI parity)${OFF}"
+  if ! command -v pnpm >/dev/null 2>&1; then
+    printf '%s\n' "${RED}pre-push: pnpm not found — cannot run doc gates.${OFF}"
+    exit 1
+  fi
+  if ! pnpm run build; then
+    printf '\n%s\n' "${RED}pre-push: build failed — fix it before pushing.${OFF}"
+    exit 1
+  fi
+  if ! node scripts/check-render-determinism.mjs; then
+    printf '\n%s\n' "${RED}pre-push: render-determinism check FAILED — fix before pushing.${OFF}"
+    exit 1
+  fi
+  if ! node scripts/generate-command-docs.mjs --check; then
+    cat >&2 <<EOF
+
+${RED}pre-push: generated docs are STALE — not pushing.${OFF}
+  Regenerate and stage them:
+    pnpm run docs:commands && git add README.md docs/USAGE.md docs/schema.md
+  Hand-edits inside a BEGIN/END generated marker are the usual cause —
+  move them into the description source (packages/cli/src/minimal-api.ts
+  or packages/video-components/src/theme.ts) instead.
+EOF
+    exit 1
+  fi
+  note "pre-push: doc/render gates pass."
+fi
+
 if [ -z "$changed" ]; then
   note "pre-push: no ${WATCH_PATH} changes in this push — prompt evals skipped."
   exit 0

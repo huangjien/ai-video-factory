@@ -49,6 +49,7 @@ interface WechatOptions {
   video?: string;
   cover?: string;
   upload?: boolean;
+  force?: boolean;
 }
 
 async function packageWechat(
@@ -214,8 +215,8 @@ export async function publishWechat(
   const { frontmatter, proseBody } = parseArticleLenient(
     await readFile(path.join(source, "article.md"), "utf8"),
   );
-  if (frontmatter.language !== "zh-CN") {
-    console.log("微信视频号仅发布中文成片，已跳过。");
+  if (frontmatter.language !== "zh-CN" && !opts.force) {
+    console.log("微信视频号仅发布中文成片，已跳过（--force 可越过此守卫）。");
     return;
   }
   const out = await packageWechat(project, opts);
@@ -282,6 +283,10 @@ export function registerWechat(program: Command): void {
     .option(
       "--upload",
       "publish the approved Chinese master through WeChat Channels",
+    )
+    .option(
+      "--force",
+      "allow publishing a non-zh-CN master through the language guard",
     )
     .action(async (project: string, opts: WechatOptions) => {
       try {

@@ -91,6 +91,12 @@ vi.mock("@video/llm", async (importOriginal) => {
     GeminiProvider: FakeProvider,
     GLMProvider: FakeProvider,
     MiniMaxProvider: FakeProvider,
+    // The registry resolves providers through this function, so mock it
+    // directly — replacing the class exports no longer intercepts
+    // construction (registry.ts imports the real classes). Every
+    // construction pushes "glm", matching the pre-registry accounting
+    // where all four classes were this same fake.
+    chatProviderFor: () => new FakeProvider(),
     // Fixed default shape (config.ts DEFAULT_CONFIG) — deterministic,
     // ignores any LL_CONFIG in the environment.
     loadProviderConfig: () => ({

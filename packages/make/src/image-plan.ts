@@ -82,6 +82,7 @@ export function planImageScenes(opts: {
     provider,
     policy: hybridImagePolicy(),
     overrides: readSceneRoutes(projectRoot),
+    style: opts.article.frontmatter.image_style,
   });
   opts.article.scenes.forEach((scene, i) => {
     const n = i + 1;

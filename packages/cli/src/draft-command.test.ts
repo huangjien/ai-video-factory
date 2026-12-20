@@ -684,7 +684,7 @@ describe("runDraft — the --from path and the provider guard", () => {
         model: "bogus" as "glm",
         noWeb: true,
       }),
-    ).rejects.toThrow(/unsupported provider/);
+    ).rejects.toThrow(/Unsupported chat provider/);
   });
 });
 

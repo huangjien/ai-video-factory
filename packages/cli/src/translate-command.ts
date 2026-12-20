@@ -1,8 +1,6 @@
 import type { Command } from "commander";
 import {
-  DeepSeekProvider,
-  GLMProvider,
-  MiniMaxProvider,
+  chatProviderFor,
   defaultModel,
   loadProviderConfig,
   type Provider,
@@ -42,9 +40,7 @@ function defaultVoice(lang: string): string {
 }
 
 function providerInstance(name: string): Provider {
-  if (name === "minimax") return new MiniMaxProvider();
-  if (name === "deepseek") return new DeepSeekProvider();
-  return new GLMProvider();
+  return chatProviderFor(name);
 }
 
 /** The commit the work started from — "unknown" outside a checkout. */

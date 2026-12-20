@@ -5,12 +5,10 @@ import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
 import { existsSync, readFileSync } from "node:fs";
 import {
-  modelLabel,
-  DeepSeekProvider,
-  GLMProvider,
+  chatProviderFor,
   judgePickForName,
   loadProviderConfig,
-  MiniMaxProvider,
+  modelLabel,
   pickJudgeProvider,
 } from "@video/llm";
 import {
@@ -32,10 +30,7 @@ export interface ReviewOptions {
 }
 
 function providerInstance(name: string): Provider {
-  if (name === "glm") return new GLMProvider();
-  if (name === "deepseek") return new DeepSeekProvider();
-  if (name === "minimax") return new MiniMaxProvider();
-  throw new Error(`unsupported provider: ${name}`);
+  return chatProviderFor(name);
 }
 
 /** The project's narration language.

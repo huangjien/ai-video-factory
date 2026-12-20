@@ -4,21 +4,17 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 import { safeGitHead, initState, writeProjectState } from "@video/workflow";
 import {
-  DeepSeekProvider,
-  GLMProvider,
-  MiniMaxProvider,
-  GeminiProvider,
-  OpenAIProvider,
   availableGenerators,
+  chatProviderFor,
   chatProviderHasKey,
   isPaidProvider,
+  judgePickForName,
   loadDraftAllowPaid,
   loadDraftAuthorChain,
   loadDraftJudgeChain,
-  modelLabel,
-  mediaRouting,
-  judgePickForName,
   loadProviderConfig,
+  mediaRouting,
+  modelLabel,
   pickGenerator,
   pickJudgeProvider,
   providerForRole,
@@ -196,12 +192,7 @@ export interface DraftOptions {
 }
 
 export function providerInstance(name: string): Provider {
-  if (name === "glm") return new GLMProvider();
-  if (name === "deepseek") return new DeepSeekProvider();
-  if (name === "minimax") return new MiniMaxProvider();
-  if (name === "openai") return new OpenAIProvider();
-  if (name === "gemini") return new GeminiProvider();
-  throw new Error(`unsupported provider: ${name}`);
+  return chatProviderFor(name);
 }
 
 /** One run record per model call.
@@ -526,9 +517,9 @@ export async function writeAudioConfigIfAbsent(
  *  named provider is honoured verbatim. */
 export function resolvePoolPick(
   model: string | undefined,
-  pool: GeneratorName[],
+  pool: readonly string[],
   rng: () => number = Math.random,
-): GeneratorName | null {
+): string | null {
   if (model !== undefined && model !== "auto") return null;
   return pickGenerator(pool, rng);
 }

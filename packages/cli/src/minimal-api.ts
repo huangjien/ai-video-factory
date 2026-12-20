@@ -26,7 +26,7 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
   {
     invocation: "video story <project> [--plan or --apply]",
     purpose:
-      "Illustrated fiction. Review a single MiniMax plan, then reuse the character looks and dialogue assignments in visuals and make. [Guide](docs/USAGE.md#illustrated-fiction).",
+      "Illustrated fiction. Review a single MiniMax plan, then reuse the character looks and dialogue assignments in visuals and make. **2026-12-20** `image_provider: hybrid` draws the ordinary shots with the cheap model and the hard ones (two characters in a frame, key shots, rejected shots) with the key model. [Guide](docs/USAGE.md#illustrated-fiction).",
   },
   {
     invocation: "video visuals <project>",
@@ -41,7 +41,7 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
   {
     invocation: "video character list / sheet / approve",
     purpose:
-      "manage the 角色圣经 (character bible) shared across films at `<workspace>/assets/characters/` — `list` every character, `sheet <id> <style>` generate a candidate reference sheet (`--provider mock` for offline), `approve <id> <style> <version> --by <name>` promote a candidate to the 正式角色参考 for its art style",
+      "manage the 角色圣经 (character bible) shared across films at `<workspace>/assets/characters/` — `list` every character, `sheet <id> <style>` generate a candidate reference sheet (`--provider mock` for offline; **2026-12-20** `--provider openai` draws the turnaround with the hybrid route's key model), `approve <id> <style> <version> --by <name>` promote a candidate to the 正式角色参考 for its art style",
   },
   {
     invocation: "video prompts / show <name> / path / eval",

@@ -1,0 +1,52 @@
+schema: character-profile/1
+id: yellow_dog
+name: 黄狗（叙述者「我」）
+identity:
+  era_region: 1906 年纽约，廉价公寓三层（欧·亨利原著年代）
+  role: 公寓住户的宠物，全片第一人称叙述者；没有独立台词之外的角色，行走与表达靠旁白
+anchors:
+  face_shape:
+    value: 宽口深鼻的狗脸，琥珀色眼睛，眼角常带一点讨好的斜睨；鼻梁有一道旧疤，嘴角的毛色浅一圈
+    basis: inferred
+    note: 原文只给「a yellow dog」与「cross between an Angora cat and a box of
+      lemons」；狗脸按短毛家犬画，须与猫眼（安哥拉猫）有区别
+  hair:
+    value: 硫磺黄短毛：背脊偏深、腹侧与喉部转白；左耳尖常翻起一个小角
+    basis: sourced
+    source: 原文 “sulphur-coloured son of a door mat”；改编稿 s9 visual「一只耳朵翻起小角」
+  silhouette:
+    value: 半小体型的黄狗，肩高只到男人靴筒；站着时仰头，贴地看时鞋是它的天花板
+    basis: sourced
+    source: 原文 “a cross between an Angora cat and a box of lemons”；改编稿 s17
+      visual「我的高度只够看鞋」
+  costume:
+    value: 一条旧皮项圈，铜扣；第 42 镜之后项圈被摘下抛进街心
+    basis: sourced
+    source: 原文 “took off my collar, and threw it in the street”；改编稿 s42
+      visual「一只皮项圈飞在半空，铜扣转出一道高光」
+  props:
+    value:
+      - 半空中的铜扣皮项圈
+      - 被剪断的麻绳头
+      - 尾巴尖折了两英寸（躲弹簧门留下的）
+    basis: sourced
+    source: 原文 “two inches of tail”（弹簧门折的尾巴）；改编稿 s34 caption「尾巴折了两英寸」、s46
+      visual「空荡荡的断绳头」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Male_Announcer
+    provider: minimax
+    note: 狗的自述人称就是旁白人声：世故、俏皮、带一点看透的懒。备选 Chinese
+      (Mandarin)_Radio_Host（频道故事片常用）——改音色要重做全部 54 段配音
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: 英文旁白同族，避免与角色的男性配角撞音
+variants: []
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T07:54:13.380Z

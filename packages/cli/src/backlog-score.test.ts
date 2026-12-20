@@ -36,6 +36,10 @@ vi.mock("@video/llm", async (importOriginal) => {
     ...actual,
     GLMProvider: makeFake("glm"),
     MiniMaxProvider: makeFake("minimax"),
+    // The registry resolves providers through this function, so mock it
+    // directly — replacing the class exports no longer intercepts
+    // construction (registry.ts imports the real classes).
+    chatProviderFor: (name: string) => new (makeFake(name))(),
   };
 });
 

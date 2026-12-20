@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: neighbor_terrier
+name: 对门的黑棕小猎犬
+identity:
+  era_region: 1906 年纽约，对门住户的猎犬；每天傍晚被牵出门，回来时主人哼着歌
+  role: 走廊对面的小猎犬。给了狗「大自然牌特效药」这条门道的那位
+anchors:
+  face_shape:
+    value: 窄长的猎犬脸，黑色口吻、褐色脸颊，耳朵半立半垂，眼神比狗精明
+    basis: sourced
+    source: 原文 “a lady with a black-and-tan terrier”；改编稿 s30 visual「一只黑棕两色的小猎犬」
+  hair:
+    value: 黑褐两色短毛：背背黑、腹胁褐；腿脚利落，尾巴短而直
+    basis: inferred
+    note: 原文只给 “black-and-tan terrier”；黑褐分区与短直尾按猎犬种画，别画成卷尾
+  silhouette:
+    value: 与黄狗差不多高但更瘦长，站姿挺，重心在前
+    basis: inferred
+    note: 为与叙述者形成对照：一条讲道理、一条讲人情
+  costume:
+    value: 与黄狗同样的一条细皮绳牵引
+    basis: inferred
+    note: 原文：“Her husband strung it and took it out every evening”
+variants: []
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T07:54:13.970Z

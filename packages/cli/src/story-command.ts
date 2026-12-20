@@ -198,6 +198,7 @@ export async function runStory(project: string, opts: Options) {
     provider,
     policy: hybridImagePolicy(),
     overrides: readSceneRoutes(root),
+    style: parsed.frontmatter.image_style,
   });
   const lines = shots.flatMap((s) => s.lines);
   const summary = {

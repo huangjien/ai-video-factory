@@ -33,6 +33,9 @@ export type SceneImageRouteReason =
   | "multi-character"
   /** Hybrid: the author marked this shot as a key shot. */
   | "key-shot"
+  /** Hybrid: the base model cannot draw this film's style — the whole
+   *  film falls back to the key model so it still looks like one film. */
+  | "style-lock"
   /** A model was pinned for this scene (the article's own pin, or the
    *  project's scene-routes file). */
   | "override";
@@ -41,6 +44,39 @@ export interface SceneImageRoute {
   sceneNumber: number;
   provider: ImageProviderName;
   reason: SceneImageRouteReason;
+}
+
+/**
+ * Which models can hold a style contract.
+ *
+ * MiniMax `image-01` draws clean flat/vector media natively and IGNORES a
+ * style contract it does not share: with the `sketch` preset on, its 27
+ * frames of 《黄狗回忆录》 came back as colour photoreal paintings while
+ * the key model's 27 frames were graphite drawings — one film, two
+ * media (2026-12-20). The h3 providers and OpenAI both honour the
+ * presets (measured with `sketch`: an h3 frame and an OpenAI frame are
+ * both drawings).
+ *
+ * "flat-vector" is image-01's own medium, so a film locked to it needs
+ * no fallback.
+ */
+const STYLE_CAPABILITY: Record<string, "all" | "flat-only"> = {
+  minimax: "flat-only",
+  "minimax-h3": "all",
+  "cloudflare-minimax-h3": "all",
+  openai: "all",
+  mock: "all",
+  none: "all",
+};
+
+/** True when the provider can draw the film's style contract. */
+export function providerHonorsStyle(
+  provider: ImageProviderName,
+  style: string | undefined,
+): boolean {
+  const capability = STYLE_CAPABILITY[provider] ?? "all";
+  if (capability === "all") return true;
+  return (style ?? "flat-vector") === "flat-vector";
 }
 
 /** How many characters the scene puts on screen. A story scene names
@@ -90,10 +126,18 @@ export function planSceneImageProviders(opts: {
   provider: ImageProviderName;
   policy?: HybridImagePolicy | undefined;
   overrides?: ReadonlyMap<number, ImageProviderName> | undefined;
+  /** The film's style preset — a base model that cannot draw it sends
+   *  the WHOLE film to the key model (one film, one media). */
+  style?: string | undefined;
 }): SceneImageRoute[] {
   const hybrid = opts.provider === "hybrid";
   const policy = hybrid ? (opts.policy ?? DEFAULT_HYBRID_POLICY) : null;
   const overrides = opts.overrides ?? new Map<number, ImageProviderName>();
+  // The base model has to hold the film's style. image-01 cannot draw a
+  // graphite film, so the base falls back to the key model for EVERY
+  // scene: a film that reads as one film beats a cheap split.
+  const styleLocked =
+    policy !== null && !providerHonorsStyle(policy.base, opts.style);
   return opts.article.scenes.map((scene, i) => {
     const sceneNumber = i + 1;
     const override = sceneProviderOverride(scene);
@@ -104,6 +148,8 @@ export function planSceneImageProviders(opts: {
       return { sceneNumber, provider: pinned, reason: "override" };
     if (!policy)
       return { sceneNumber, provider: opts.provider, reason: "single" };
+    if (styleLocked)
+      return { sceneNumber, provider: policy.key, reason: "style-lock" };
     if (scene.key_shot === true)
       return { sceneNumber, provider: policy.key, reason: "key-shot" };
     if (sceneCharacterCount(scene) >= 2)

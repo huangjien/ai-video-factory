@@ -1,14 +1,13 @@
 import path from "node:path";
 import type { ChatMessage, Provider } from "@video/llm";
-import { ProviderCallError, parseProviderJson, withTimeout } from "@video/llm";
-import { clampRound, chunk } from "@video/shared";
 import {
-  chatWithFallback,
-  extractBalancedJson,
-  DeepSeekProvider,
-  GLMProvider,
-  MiniMaxProvider,
+  ProviderCallError,
+  chatProviderFor,
+  parseProviderJson,
+  withTimeout,
 } from "@video/llm";
+import { clampRound, chunk } from "@video/shared";
+import { chatWithFallback, extractBalancedJson, GLMProvider, MiniMaxProvider } from "@video/llm";
 import type { AgentInput } from "@video/agent-storyboard";
 import {
   buildMessages as buildStoryboardMessages,
@@ -215,10 +214,7 @@ function buildImagePromptMessages(input: Record<string, unknown>) {
 }
 
 export function providerInstance(name: string): Provider {
-  if (name === "glm") return new GLMProvider();
-  if (name === "deepseek") return new DeepSeekProvider();
-  if (name === "minimax") return new MiniMaxProvider();
-  throw new Error(`unsupported judge provider: ${name}`);
+  return chatProviderFor(name);
 }
 
 // ─── Layer 1: structural ─────────────────────────────────────────────────────

@@ -11,11 +11,9 @@ import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { isHeadless } from "./headless.js";
 import { existsSync, readFileSync } from "node:fs";
 import {
-  modelLabel,
-  DeepSeekProvider,
-  GLMProvider,
+  chatProviderFor,
   loadProviderConfig,
-  MiniMaxProvider,
+  modelLabel,
 } from "@video/llm";
 import {
   YOUTUBE_MANAGE_SCOPE,
@@ -126,10 +124,7 @@ export interface YouTubeOptions {
 }
 
 function providerInstance(name: string): Provider {
-  if (name === "glm") return new GLMProvider();
-  if (name === "deepseek") return new DeepSeekProvider();
-  if (name === "minimax") return new MiniMaxProvider();
-  throw new Error(`unsupported provider: ${name}`);
+  return chatProviderFor(name);
 }
 
 /** Where client_secret.json lives unless --client-secret says otherwise. */

@@ -247,6 +247,10 @@ exports[`emitQuestionsDoc > emits the full video-ask/1 envelope (snapshot) 1`] =
           "value": "minimax",
         },
         {
+          "note": "base (minimax) for ordinary shots, key (openai) for multi-character / key / rejected ones",
+          "value": "hybrid",
+        },
+        {
           "note": "deterministic placeholders; no API key, not shippable",
           "value": "mock",
         },

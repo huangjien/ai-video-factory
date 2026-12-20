@@ -31,23 +31,21 @@ import {
   type SceneIdentity,
 } from "@video/draft";
 import {
-  cooldownRemainingMs,
   CooldownActiveError,
-  GeminiProvider,
-  DeepSeekProvider,
   GLMProvider,
+  MiniMaxProvider,
+  chatProviderFor,
   chatWithFallback,
+  cooldownRemainingMs,
+  defaultModel,
   isRateLimitError,
   loadProviderConfig,
-  noteRateLimited,
-  MiniMaxProvider,
-  OpenAIProvider,
-  defaultModel,
   mediaRouting,
+  noteRateLimited,
   providerChain,
   stripReasoning,
-  withRetry,
   type Provider,
+  withRetry,
 } from "@video/llm";
 import {
   joinSpeech,
@@ -1667,12 +1665,7 @@ export function buildCastBlock(
 }
 
 function visualChatProvider(name: string): Provider {
-  if (name === "minimax") return new MiniMaxProvider();
-  if (name === "glm") return new GLMProvider();
-  if (name === "deepseek") return new DeepSeekProvider();
-  if (name === "openai") return new OpenAIProvider();
-  if (name === "gemini") return new GeminiProvider();
-  throw new Error(`Unsupported provider in roles.visual: ${name}`);
+  return chatProviderFor(name);
 }
 
 export async function generateSceneVisuals(
@@ -1741,6 +1734,7 @@ export async function generateSceneVisuals(
     provider: opts.provider,
     policy,
     overrides: readSceneRoutes(projectRoot),
+    style: article.frontmatter.image_style,
   });
   // A model in the route that cannot run must fail BEFORE the spend, not
   // at the first scene that needs it.

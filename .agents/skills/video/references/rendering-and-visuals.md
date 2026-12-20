@@ -235,6 +235,8 @@ The mechanism is declarative: `routing.scene_image.reference_fallback` (llm.yaml
 
 Two failure modes this replaces (both hit one film on 2026-12-12): `expandScenePrompt` dropping `trailingBlockReserve` (brief + cast block crossed the 1500-char cap; every cast scene rejected locally), and the reference cap filtering out the only provider ("no reference-capable image provider available" on every multi-character scene).
 
+**Bind every character who is on stage — even when the picture line does not mention them.** A scene's `characters:` list is what attaches the approved sheet. A scene whose NARRATION puts someone on stage but whose `visual:` line lists only objects is the failure case: with no reference attached, the model invents the person from its own defaults. Measured 2026-12-20《黄狗回忆录》scene 20 ("她把额前一撮乱发掖好", unbound): the frame came back with an invented East Asian woman in a Chinese interior — in a 1906 New York film. Bind the character; the picture line may stay as it is.
+
 **A locked provider that cannot carry every reference now fails loudly.** `image_provider: minimax` (image-01) takes ONE character reference; a scene with two of them used to lose the second silently. The run now stops with the fix in the message (`switch the lock to minimax-h3, cloudflare-minimax-h3 or openai`). `openai` and the h3 providers take many references, so the hybrid route's key model is never the reason a shot fails.
 
 ### The hybrid route — one model for ordinary shots, the key model for the hard ones (2026-12-20)

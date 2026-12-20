@@ -284,13 +284,13 @@ bin/video make "$film"
 
 `image_provider: hybrid` 让每镜自选模型：常规镜头（风景、特写、单人）走便宜的 base，同框多角色、作者标记的关键镜头、以及审核时被否决需要重画的镜头走 key。默认 base 是 `minimax`（image-01），key 是 `openai`；两者写在 `config/llm.yaml` 的 `routing.scene_image.hybrid`。
 
-| 镜头 | 模型 | 原因 |
-|---|---|---|
-| 常规单人镜头 | base（minimax） | 便宜，画面稳定 |
-| 同框两个及以上角色 | key（openai） | image-01 容易漏人 |
-| `key_shot: true` | key（openai） | 作者指定的关键镜头 |
-| 审核否决的镜头 | key（openai） | 便宜模型已经试过，记录在 `assets/images/scene-routes.yaml` |
-| `image_provider: openai` | 指定模型 | 作者逐镜指定，优先级最高 |
+| 镜头                     | 模型            | 原因                                                       |
+| ------------------------ | --------------- | ---------------------------------------------------------- |
+| 常规单人镜头             | base（minimax） | 便宜，画面稳定                                             |
+| 同框两个及以上角色       | key（openai）   | image-01 容易漏人                                          |
+| `key_shot: true`         | key（openai）   | 作者指定的关键镜头                                         |
+| 审核否决的镜头           | key（openai）   | 便宜模型已经试过，记录在 `assets/images/scene-routes.yaml` |
+| `image_provider: openai` | 指定模型        | 作者逐镜指定，优先级最高                                   |
 
 规则只有一份（`packages/make/src/scene-image-routing.ts`），出图、干跑预估表和审稿页读的是同一份，所以表里说的就是会花的钱。
 
@@ -628,6 +628,17 @@ scene rather than silently replaying the old picture.
 
 A character with no profile contributes nothing. That is not an error: a
 scene may name someone who has no 角色档案 yet.
+
+**谁出镜就绑谁，画面对没写人也要绑。** A scene binds its characters in
+the `characters:` list of its scene block (`[{id: yellow_dog}, {id:
+hubby_husband}]`), and the approved sheet rides along as the reference.
+A scene whose NARRATION puts someone on stage but whose `visual:` line
+only lists objects is the dangerous case: the model has no reference, so
+it invents a person — and invents them from its own defaults, not from
+the bible. Measured 2026-12-20《黄狗回忆录》: scene 20 ("她把额前一撮
+乱发掖好") had no binding, and the frame came back with an invented East
+Asian woman in a Chinese interior, in a 1906 New York film. Bind the
+character, even when the picture line does not mention them.
 
 ---
 

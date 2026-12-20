@@ -1,12 +1,10 @@
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import {
+  chatProviderFor,
   chatWithFallback,
   extractFencedYaml,
-  DeepSeekProvider,
-  GLMProvider,
   loadProviderConfig,
-  MiniMaxProvider,
   quoteColonScalars,
 } from "@video/llm";
 import type { ChatMessage, Provider } from "@video/llm";
@@ -368,10 +366,7 @@ export function parseJudgeRanking(
 }
 
 function providerInstance(name: string): Provider {
-  if (name === "glm") return new GLMProvider();
-  if (name === "deepseek") return new DeepSeekProvider();
-  if (name === "minimax") return new MiniMaxProvider();
-  throw new Error(`unknown provider: ${name}`);
+  return chatProviderFor(name);
 }
 
 export async function runBacklogJudge(

@@ -28,6 +28,15 @@ vi.mock("@video/llm", async (importOriginal) => {
     ...actual,
     GLMProvider: OfflineProvider,
     MiniMaxProvider: OfflineMiniMaxProvider,
+    // The registry resolves providers through this function, so mock it
+    // directly — replacing the class exports no longer intercepts
+    // construction (registry.ts imports the real classes). Every
+    // construction lands on an offline provider, mirroring the old
+    // class-level mocks.
+    chatProviderFor: (name: string) =>
+      name === "minimax"
+        ? new OfflineMiniMaxProvider()
+        : new OfflineProvider(),
   };
 });
 

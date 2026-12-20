@@ -196,7 +196,7 @@ describe("youtube command branches", () => {
           cwd: root,
           model: "bogus" as "glm",
         }),
-      ).rejects.toThrow(/unsupported provider/);
+      ).rejects.toThrow(/Unsupported chat provider/);
     });
 
     it("packages an article.md project", async () => {

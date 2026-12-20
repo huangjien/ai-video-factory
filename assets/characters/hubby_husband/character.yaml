@@ -1,0 +1,41 @@
+schema: character-profile/1
+id: hubby_husband
+name: 男主人（我的主人「Hubby」）
+identity:
+  era_region: 1906 年纽约，廉价公寓三层的住户；白日上班，傍晚遛狗，晚上在酒馆喝到烂醉
+  role: 小个子男人。狗的主人。全片他的话都由狗转述，本人没有独立音轨
+anchors:
+  face_shape:
+    value: 小圆脸，下巴刮净；沙色络腮胡从耳下连到下颌，胡尖发黄；门领别一枚旧领扣
+    basis: sourced
+    source: 原文 “He was a little man with sandy hair and whiskers a good deal like
+      mine”；改编稿 s15 visual「沙色络腮胡的下巴」、s26 visual「领口别着一枚旧领扣」
+  hair:
+    value: 沙黄色头发，稀薄，向后梳；与狗的毛色同调
+    basis: sourced
+    source: 原文 “sandy hair and whiskers”；改编稿 s23 visual「狗毛与男人的发色在画面上缘呼应」
+  silhouette:
+    value: 小个子，窄肩，微微驼背；旧皮鞋鞋跟磨偏，走路像跟人行道赔不是
+    basis: sourced
+    source: 改编稿 s17 visual「他的鞋后跟磨偏了，一步一步，像在跟人行道赔不是」
+  costume:
+    value:
+      - 洗得发白的旧西装外套（下摆有一根脱线）
+      - 挽起袖口的旧衬衫
+      - 沙色裤脚与磨旧皮鞋
+    basis: sourced
+    source: 改编稿 s16 visual「男人挽着袖洗碗」、s45 visual「男人外套下摆垂着一根脱线」、s44 visual「裤脚沾着一点泥」
+  props:
+    value:
+      - 末端散毛的麻牵绳
+      - 掌心里的旧领扣
+    basis: sourced
+    source: 改编稿 s35 visual「男人弯腰从桌腿上解下盘着的牵绳」、s49 visual「一根狗绳松垮地拖在身后的石板上」
+variants: []
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T07:54:13.577Z

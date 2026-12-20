@@ -1,7 +1,9 @@
 export {
   CHAT_PROVIDERS,
   MODEL_KINDS,
+  declaredCompat,
   defaultModel,
+  isChatProvider,
   isPaidProvider,
   judgePickForName,
   loadDraftAllowPaid,
@@ -17,6 +19,7 @@ export {
   providerChain,
   repoConfigPath,
   type ChatProvider,
+  type CompatSpec,
   type JudgePick,
   type LlmConfig,
   type ModelKind,
@@ -94,7 +97,16 @@ export {
   type StructuredParser,
 } from "./structured-agent.js";
 export { GLMProvider, type GLMProviderOptions } from "./glm.js";
-export { DeepSeekProvider, type DeepSeekProviderOptions } from "./deepseek.js";
+export {
+  OpenAICompatProvider,
+  type OpenAICompatSpec,
+} from "./openai-compat.js";
+export {
+  CHAT_REGISTRY,
+  chatKeyEnv,
+  chatProviderFor,
+  type ChatRegistryEntry,
+} from "./registry.js";
 export { MiniMaxProvider, type MiniMaxProviderOptions } from "./minimax.js";
 export { OpenAIProvider, type OpenAIProviderOptions } from "./openai.js";
 export { GeminiProvider, type GeminiProviderOptions } from "./gemini.js";

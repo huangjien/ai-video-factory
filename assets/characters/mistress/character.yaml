@@ -1,0 +1,42 @@
+schema: character-profile/1
+id: mistress
+name: 女主人
+identity:
+  era_region: 1906 年纽约，廉价公寓三层的女主人；丈夫上班时独自消磨半天
+  role: 两百磅的太太。狗的女主人。称呼狗「宝贝儿」，对门那只叫「甜心」
+anchors:
+  face_shape:
+    value: 圆润肥厚的脸与手，手背有肉褶；指甲修剪过的短指甲，戴一枚戒指
+    basis: sourced
+    source: 原文 “a 200-pound woman breathing a flavour of Camembert cheese”；改编稿 s22
+      visual「一只戴戒指的胖手按住黄狗的鼻尖」
+  hair:
+    value: 额前一撮总是乱翘的头发——出门前要用手压好，叫人看不出来
+    basis: sourced
+    source: 原文 “fixes her rat so it won’t show”（rat＝蓬松的刘海）；改编稿 s20 visual「把额前一撮乱发掖好」
+  silhouette:
+    value: 庞大的身躯与层层叠叠的裙装；贴地仰拍时裙裾从画面上方压下来
+    basis: sourced
+    source: 改编稿 s10 visual「一位太太庞大的裙装从画面上方压下来，裙裾层层叠叠」
+  costume:
+    value:
+      - 缎面蕾丝长裙与蕾丝袖口、镂空蕾丝领口
+      - 一双黑手套（另一处出现的黑手套老太太是另一个人物，不要混）
+    basis: sourced
+    source: 改编稿 s10 visual「蕾丝领口俯向被夹在胸前的小狗」；原文 “old ladies with black mittens” 是另一人，见
+      s21
+  props:
+    value:
+      - 一摊针线活
+      - 墙上一只挂钟
+    basis: sourced
+    source: 原文 “gets out a lot of sewing for a ten-minute bluff”；改编稿 s20
+      visual「装模作样十分钟」、s35 visual「客厅挂钟指向六点」
+variants: []
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T07:54:13.771Z

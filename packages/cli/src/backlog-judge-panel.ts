@@ -3,14 +3,14 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Command } from "commander";
 import {
-  chatWithFallback,
-  defaultModel,
-  DeepSeekProvider,
-  extractBalancedJson,
-  GeminiProvider,
   GLMProvider,
+  GeminiProvider,
   MiniMaxProvider,
   OpenAIProvider,
+  chatProviderFor,
+  chatWithFallback,
+  defaultModel,
+  extractBalancedJson,
   loadJudgePanelSeats,
   type ChatMessage,
   type ChatProvider,
@@ -64,7 +64,9 @@ import { findRepoRoot } from "./repo-root.js";
 export type Panelist = ChatProvider;
 
 interface Seat {
-  name: Panelist;
+  /** Config-declared names (llm.yaml openai_compat) are valid seats too,
+   *  so the name is a string — the builtin union would forbid deepseek. */
+  name: string;
   /** The env var that says this editor can be asked. */
   key: string;
   provider: () => Provider;
@@ -75,7 +77,7 @@ interface Seat {
  *  `judge_panel.seats` in config/llm.yaml (2026-12-18 Plan A): the paid
  *  editors leave the panel, the plan-backed ones take their seats, and
  *  swapping them is a config edit instead of a code change. */
-const SEAT_BY_NAME: Record<Panelist, Seat> = {
+const SEAT_BY_NAME: Record<string, Seat> = {
   gemini: {
     name: "gemini",
     key: "GEMINI_API_KEY",
@@ -97,7 +99,9 @@ const SEAT_BY_NAME: Record<Panelist, Seat> = {
   deepseek: {
     name: "deepseek",
     key: "DEEPSEEK_API_KEY",
-    provider: () => new DeepSeekProvider(),
+    // Declared under llm.yaml openai_compat since 2026-12-20 — resolved
+    // through the registry like any config-declared provider.
+    provider: () => chatProviderFor("deepseek"),
     temperature: 0.2,
   },
   minimax: {
@@ -108,9 +112,16 @@ const SEAT_BY_NAME: Record<Panelist, Seat> = {
   },
 };
 
-/** The seats this run asks. */
+/** The seats this run asks. A configured name without a seat entry is a
+ *  config bug — fail loudly instead of shipping undefined into the panel. */
 function seats(): readonly Seat[] {
-  return loadJudgePanelSeats().map((name) => SEAT_BY_NAME[name]);
+  return loadJudgePanelSeats().map((name) => {
+    const seat = SEAT_BY_NAME[name];
+    if (seat === undefined) {
+      throw new Error(`unknown judge panel seat: ${name}`);
+    }
+    return seat;
+  });
 }
 
 /** Bumped whenever the prompt changes, so a snapshot cached under the
@@ -285,7 +296,7 @@ const FLAG_ORDER = { open: 0, verify: 1, duplicate: 2 } as const;
  *  averaged in — and with one editor, its word is the panel's. */
 export function rankPanel(
   open: Idea[],
-  replies: Partial<Record<Panelist, PanelReply>>,
+  replies: Partial<Record<string, PanelReply>>,
 ): JudgeRank[] {
   const serving = (Object.keys(replies) as Panelist[]).filter(
     (name) => replies[name] !== undefined,
@@ -601,8 +612,8 @@ async function judge(opts: BacklogPanelOptions): Promise<number> {
   // (2026-11-28: OpenAI's credits ran out, the judge required BOTH
   // responses, and three nightly auto checks did not fire while MiniMax
   // sat idle at 100%).
-  const replies: Partial<Record<Panelist, PanelReply>> = {};
-  const missing: Partial<Record<Panelist, string>> = {};
+  const replies: Partial<Record<string, PanelReply>> = {};
+  const missing: Partial<Record<string, string>> = {};
   await Promise.all(
     seats().map(async (seat) => {
       if ((process.env[seat.key] ?? "").trim() === "") {

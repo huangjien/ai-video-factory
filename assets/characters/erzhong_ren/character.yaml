@@ -1,0 +1,44 @@
+schema: character-profile/1
+id: erzhong_ren
+name: 耳中小人
+identity:
+  era_region: 清初中国北方（改编设定）
+  role: 三寸高的夜叉状小人，独立全身三视图，画满画幅
+anchors:
+  face_shape:
+    value: 成年男性夜叉，灰褐粗糙皮肤，凸目，扁鼻，阔嘴露出两颗向上翻的短白獠牙，尖耳，狰狞的真人电影特效妆
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+  silhouette:
+    value: 精瘦，肩背微弓，长臂，双膝略弯，随时要跑
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+  hair:
+    value: 粗黑短发向后竖起，露出尖耳
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+  costume:
+    value: 暗赭色粗麻短褂，炭黑束脚裤，细麻绳腰带，黑色薄底布鞋
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+  props:
+    value: 双手自然垂下，空手，无饰物
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentle_Youth
+    provider: minimax
+    note: 偏轻的青年声音，贴耳气声，四字清楚，复用同一条录音。
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    note: 偏轻的青年声音，贴耳气声，四字清楚，复用同一条录音。
+variants: []
+references:
+  - style: photoreal
+    version: v1
+    status: approved
+    file: refs/photoreal/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T20:23:41.537Z

@@ -1,0 +1,44 @@
+schema: character-profile/1
+id: tan_jinxuan
+name: 谭晋玄
+identity:
+  era_region: 清初中国北方（改编设定）
+  role: 练习导引术的秀才
+anchors:
+  face_shape:
+    value: 三十岁中国男子，瘦长脸，平直深眉，薄眼皮，右耳轮清晰外露，唇上细短髭
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+  silhouette:
+    value: 清瘦直肩，颈长，神色沉静
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+  hair:
+    value: 黑发收在贴头黑色瓜皮帽内，双耳完全露出
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+  costume:
+    value: 素青灰棉布长衫，右衽，米白细领边，黑布鞋
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+  props:
+    value: 双手自然垂下，空手，无饰物
+    basis: inferred
+    note: 据《耳中人》为本片设计。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentleman
+    provider: minimax
+    note: 成年男声，温和收着说，像怕惊动耳边的声音。
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: 成年男声，温和收着说，像怕惊动耳边的声音。
+variants: []
+references:
+  - style: photoreal
+    version: v1
+    status: approved
+    file: refs/photoreal/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T20:23:41.296Z

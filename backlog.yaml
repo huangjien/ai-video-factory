@@ -129,6 +129,8 @@ ideas:
       yt-en: https://youtu.be/PU6vSrkdyEQ
       wechat-zh: https://weixin.qq.com/sph/A5SkCmt7a
       yt-zh: https://youtu.be/eMpQhS2O7iU
+      wechat-short-zh: https://weixin.qq.com/sph/AGhjMLCJM
+      yt-short-zh: https://youtu.be/Wjy0bocM3RQ
     progress:
       closed: 2026-12-18T12:47:18.126Z
       publish-wechat-zh: 2026-12-19T21:00:10Z
@@ -146,6 +148,20 @@ ideas:
         height: 1080
         visible: 1
         source: eMpQhS2O7iU
+        publishedAt: 2026-12-19T21:00:10Z
+      wechat-short-zh:
+        title: 身体化作世界·竖屏版
+        description: 中国的盘古、印度的原人、北欧的伊米尔——同一个母题：一具身体死后变成世界。为什么三套神话留下了完全不同的秩序？差异不在故事，在神话被谁写、写在哪套制度里。
+        topics:
+          - 神话比较
+          - 中印欧神话
+          - 盘古
+          - 世界神话
+        durationSec: 160.45
+        width: 608
+        height: 1080
+        visible: 1
+        source: Wjy0bocM3RQ
         publishedAt: 2026-12-19T21:00:10Z
   - id: 2026-11-23-中印欧神话对比-2-人神边界与行动伦理-chinese-indian-europ
     topic: "中印欧神话对比 2：人神边界与行动伦理 Chinese-Indian-European myth 2: the human-divine
@@ -477,6 +493,8 @@ ideas:
       yt-en: https://youtu.be/Aw6rr0CXE5g
       bili-zh: https://www.bilibili.com/video/BV15h1wzfEYE
       wechat-zh: https://weixin.qq.com/sph/ACTe0womC
+      wechat-short-zh: https://weixin.qq.com/sph/AvwjTOHrr
+      yt-short-zh: https://youtu.be/fE5KTKcEpDM
     progress:
       publish-wechat-zh: 2026-12-14T18:30:24Z
       closed: 2026-12-18T12:47:21.555Z
@@ -496,6 +514,20 @@ ideas:
         visible: 1
         source: ZI6euqHQYQc
         publishedAt: 2026-12-14T18:30:24Z
+      wechat-short-zh:
+        title: 凭什么由你统治？·竖屏版
+        description: 夺下王位，只能证明你赢了，不能证明你该赢。中国靠德与天命转移，希腊靠共同体的承认，印度赢了也未必合法——三大文明如何替王权寻找正当性。
+        topics:
+          - 神话比较
+          - 王权
+          - 尚书
+          - 印度神话
+        durationSec: 176.657
+        width: 608
+        height: 1080
+        visible: 1
+        source: fE5KTKcEpDM
+        publishedAt: 2026-12-20T19:17:56Z
   - id: 2026-11-23-中印欧神话对比-4-国民性-三种对人的想象-chinese-indian-eur
     topic: "中印欧神话对比 4：国民性——三种对人的想象 Chinese-Indian-European myth 4: national
       character and three images of the human"
@@ -887,6 +919,8 @@ ideas:
       yt-en: https://youtu.be/D005tVU26AM
       bili-zh: https://www.bilibili.com/video/BV1BNy6zTETc
       wechat-zh: https://weixin.qq.com/sph/AoWJdCfQM
+      wechat-short-zh: https://weixin.qq.com/sph/A2lFJypak
+      yt-short-zh: https://youtu.be/iCQSNv_RsFY
     progress:
       publish-wechat-zh: 2026-12-14T18:32:17Z
       closed: 2026-12-18T12:47:24.581Z
@@ -905,6 +939,19 @@ ideas:
         visible: 1
         source: ezgOcXI5l6Y
         publishedAt: 2026-12-14T18:32:17Z
+      wechat-short-zh:
+        title: 循环还是线性？·竖屏版
+        description: 「中国是圆、欧洲是线、印度是正在衰落的圆」——流行概括经不起翻书。三大文明都保留了宇宙层面的循环，又在人类历史层面叠加了不同的方向感。
+        topics:
+          - 神话比较
+          - 时间观
+          - 文明史
+        durationSec: 171.897
+        width: 608
+        height: 1080
+        visible: 1
+        source: iCQSNv_RsFY
+        publishedAt: 2026-12-20T19:19:18Z
   - id: 2026-11-19-玄武门之变-the-xuanwu-gate-incident
     topic: 玄武门之变 The Xuanwu Gate Incident
     status: drafted
@@ -1040,6 +1087,8 @@ ideas:
     links:
       wechat-zh: https://weixin.qq.com/sph/AKsPSKH4c
       yt-zh: https://youtu.be/mq1GAUs7Xtw
+      wechat-short-zh: https://weixin.qq.com/sph/A99mtHoih
+      yt-short-zh: https://youtu.be/JTGdsHJS55I
     publish:
       wechat-zh:
         title: 先看线落在哪
@@ -1055,6 +1104,19 @@ ideas:
         visible: 1
         source: mq1GAUs7Xtw
         publishedAt: 2026-12-19T20:53:49Z
+      wechat-short-zh:
+        title: 线定形·薄染成色·竖屏版
+        description: 把工笔画放大，最先暴露的不是头发丝，而是线有没有落对位置。颜色有多深，不等于细节有多密。
+        topics:
+          - 中国画
+          - 工笔画
+          - 绘画技法
+        durationSec: 175.961
+        width: 608
+        height: 1080
+        visible: 1
+        source: JTGdsHJS55I
+        publishedAt: 2026-12-20T19:26:29Z
   - id: 2026-11-19-为什么静止画面更能讲故事-why-stillness-tells-better-
     topic: 为什么静止画面更能讲故事 Why stillness tells better stories
     status: drafted
@@ -1089,10 +1151,28 @@ ideas:
       publish-zh: 2026-12-13 00:34:16.211000+00:00
       bili-zh: 2026-12-13 00:34:17.255000+00:00
       closed: 2026-12-13 00:44:55.703000+00:00
+      publish-wechat-zh: 2026-12-20T19:54:58Z
     quality:
       sfx: mock
       voice: single
       at: 2026-12-13 00:07:18.631000+00:00
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/Ai3aA88Ao
+      yt-short-zh: https://youtu.be/MIOLznCNJkI
+    publish:
+      wechat-short-zh:
+        title: 两只杯子，一个故事
+        description: 镜头停着不动，两只杯子摆在桌上。多看几秒你会发现：它们并没有在等同一个人。静止画面留给观众的时间，就是故事的第二层。
+        topics:
+          - 视听语言
+          - 剪辑
+          - 故事创作
+        durationSec: 155.202
+        width: 608
+        height: 1080
+        visible: 1
+        source: MIOLznCNJkI
+        publishedAt: 2026-12-20T19:54:58Z
   - id: 2026-11-19-说书人传统-the-chinese-oral-storyteller-tradi
     topic: 说书人传统 The Chinese oral storyteller tradition
     status: drafted
@@ -1463,8 +1543,25 @@ ideas:
     links:
       yt-zh: https://youtu.be/dMElCa6FDU0
       bili-zh: https://www.bilibili.com/video/BV15VyQzhE3w
+      wechat-short-zh: https://weixin.qq.com/sph/A92TH01iu
+      yt-short-zh: https://youtu.be/mXvoS7YUvzs
     progress:
       closed: 2026-12-18T12:47:28.910Z
+      publish-wechat-zh: 2026-12-20T12:00:18Z
+    publish:
+      wechat-short-zh:
+        title: AI画的地图，为什么不能有地名？
+        description: 让 AI 画一张地图，山川画得很像，地名一写就露馅。为什么扩散模型画得出纹理、记不住事实？三层正确架构，一条短片讲清。
+        topics:
+          - 人工智能
+          - AI绘画
+          - 扩散模型
+        durationSec: 169.947
+        width: 608
+        height: 1080
+        visible: 1
+        source: mXvoS7YUvzs
+        publishedAt: 2026-12-20T12:00:18Z
   - id: 2026-11-19-when-ai-grades-its-own-homework
     topic: When AI Grades Its Own Homework
     status: drafted
@@ -1962,8 +2059,24 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV1MC1VznEQs
       yt-zh: https://youtu.be/GxarWGQuO1Q
       yt-en: https://youtu.be/euimTYv85XM
+      wechat-zh: https://weixin.qq.com/sph/AWAVtgQE6
     progress:
       closed: 2026-12-10 06:38:11.672000+00:00
+      publish-wechat-zh: 2026-12-20T12:14:45Z
+    publish:
+      wechat-zh:
+        title: 去重器吞掉全部新点子
+        description: 七十七个候选，误删率百分之百——去重器为什么吞掉了全部新点子？相似度阈值定多严，创新就死多快。一条工程教训。
+        topics:
+          - 算法设计
+          - 去重
+          - 工程教训
+        durationSec: 359.677
+        width: 1920
+        height: 1080
+        visible: 1
+        source: GxarWGQuO1Q
+        publishedAt: 2026-12-20T12:14:45Z
   - id: 2026-11-19-finding-duplicate-text-in-a-language-wit
     topic: Finding duplicate text in a language with no spaces
     status: dropped
@@ -2502,6 +2615,8 @@ ideas:
       yt-zh: https://youtu.be/ZWFHdFKiA-c
       bili-zh: https://www.bilibili.com/video/BV1L9ykzGEvf
       wechat-zh: https://weixin.qq.com/sph/Av4J7gEbQ
+      wechat-short-zh: https://weixin.qq.com/sph/AJVTau4qM
+      yt-short-zh: https://youtu.be/YDYDcVzuuH4
     progress:
       publish-wechat-zh: 2026-12-14T18:28:17Z
       closed: 2026-12-18T12:47:41.586Z
@@ -2520,6 +2635,19 @@ ideas:
         visible: 1
         source: ZWFHdFKiA-c
         publishedAt: 2026-12-14T18:28:17Z
+      wechat-short-zh:
+        title: 影子模式·竖屏版
+        description: 一个AI连续答对一千次，就该拿到退款权限吗？影子模式让AI接触真实输入、只建议不执行——把观察、判断与行动拆开，99%的正确率也可能掩盖高额退款。
+        topics:
+          - AI智能体
+          - 影子模式
+          - 人工智能
+        durationSec: 176.588
+        width: 608
+        height: 1080
+        visible: 1
+        source: YDYDcVzuuH4
+        publishedAt: 2026-12-20T19:20:39Z
   - id: 2026-11-19-the-ai-that-never-crashes-the-pipeline
     topic: The AI that never crashes the pipeline
     status: dropped
@@ -2743,6 +2871,7 @@ ideas:
       yt-short-zh: https://youtu.be/aJvtw0UWXvo
       yt-short-en: https://youtu.be/eOkb2iD6_Ww
       wechat-zh: https://weixin.qq.com/sph/Am3kRm0sU
+      wechat-short-zh: https://weixin.qq.com/sph/A5kOiJd0B
     publish:
       wechat-zh:
         title: AI决策黑匣子怎么回放
@@ -2758,6 +2887,19 @@ ideas:
         visible: 1
         source: ivJf6QE69eE
         publishedAt: 2026-12-14T18:24:03Z
+      wechat-short-zh:
+        title: AI决策黑匣子·竖屏版
+        description: 一笔退款发出去了，系统只留下一行「退款成功」。让AI的每次决策都能回放：逐事件记录现场、快照可校验、只回放不重发。
+        topics:
+          - AI决策
+          - 可解释性
+          - 人工智能
+        durationSec: 175.055
+        width: 608
+        height: 1080
+        visible: 1
+        source: aJvtw0UWXvo
+        publishedAt: 2026-12-20T19:25:01Z
   - id: 2026-11-19-the-cache-that-shipped-a-patchwork-of-er
     topic: The cache that shipped a patchwork of eras
     status: dropped
@@ -2982,8 +3124,24 @@ ideas:
       bili-en: https://www.bilibili.com/video/BV12q1TzFEgN
       yt-zh: https://youtu.be/gCnpPGaTfMU
       yt-en: https://youtu.be/ACWMMWvO7X4
+      wechat-zh: https://weixin.qq.com/sph/A7LR0tYeK
     progress:
       closed: 2026-12-10 06:36:31.758000+00:00
+      publish-wechat-zh: 2026-12-20T12:11:59Z
+    publish:
+      wechat-zh:
+        title: AI 代理协作的三种模式
+        description: 管道式、编排式、白板式——AI 代理协作的三种模式：各自适合什么任务，下一步谁说了算，怎么选。
+        topics:
+          - AI智能体
+          - Agent设计
+          - 人工智能
+        durationSec: 415.057
+        width: 1920
+        height: 1080
+        visible: 1
+        source: gCnpPGaTfMU
+        publishedAt: 2026-12-20T12:11:59Z
   - id: 2026-11-20-why-coups-kept-happening-at-the-same-pal
     topic: Why coups kept happening at the same palace gate
     status: drafted
@@ -3075,6 +3233,8 @@ ideas:
       at: 2026-12-13 16:20:30.418000+00:00
     links:
       wechat-zh: https://weixin.qq.com/sph/AUHx7svDu
+      wechat-short-zh: https://weixin.qq.com/sph/A3riaqQx6
+      yt-short-zh: https://youtu.be/fJuqEDX8ml4
     publish:
       wechat-zh:
         title: 二十二岁的秦王从虎牢到洛阳
@@ -3086,6 +3246,19 @@ ideas:
         durationSec: 360.533333
         visible: 1
         publishedAt: 2026-12-13 11:26:17+00:00
+      wechat-short-zh:
+        title: 二十二岁的李世民·竖屏版
+        description: 公元六二一年，李世民二十二岁，洛阳还没拿下，一支援军又从河北赶来。等到洛阳开门，两位称帝称王的对手都成了俘虏。
+        topics:
+          - 李世民
+          - 唐朝历史
+          - 虎牢之战
+        durationSec: 170.063
+        width: 608
+        height: 1080
+        visible: 1
+        source: fJuqEDX8ml4
+        publishedAt: 2026-12-20T19:22:12Z
     defects:
       - 已发布成片的 SFX whoosh 为静音占位（音效额度不足）；如需真音效需 reset --force 重做混音，已评估不值得
   - id: 2026-11-20-why-the-winning-brother-couldn-t-inherit
@@ -3743,6 +3916,8 @@ ideas:
       yt-zh: https://youtu.be/qbAhL-H8Wgs
       yt-en: https://youtu.be/-mGtu94AcRk
       wechat-zh: https://weixin.qq.com/sph/AVLSF19c7
+      wechat-short-zh: https://weixin.qq.com/sph/ARByV9rpu
+      yt-short-zh: https://youtu.be/qK9o-BBaD9U
     progress:
       closed: 2026-12-08 21:56:00.319000+00:00
       publish-wechat-zh: 2026-12-14T12:29:29.000Z
@@ -3761,6 +3936,18 @@ ideas:
         visible: 1
         source: qbAhL-H8Wgs
         publishedAt: 2026-12-14T12:29:29Z
+      wechat-short-zh:
+        title: 缓存命中的旧图，特写渲染的新图
+        description: 两个镜头都能播放，拼起来才是错片：全图用了旧缓存，特写用了新渲染。把图片字节摘要写进缓存判定，错片从源头消失。
+        topics:
+          - 渲染缓存
+          - 工程教训
+        durationSec: 176.054
+        width: 608
+        height: 1080
+        visible: 1
+        source: qK9o-BBaD9U
+        publishedAt: 2026-12-20T19:53:20Z
   - id: 2026-11-20-how-machines-detect-scene-cuts-and-why-y
     topic: How machines detect scene cuts (and why yours saw none)
     status: dropped
@@ -4102,6 +4289,8 @@ ideas:
       yt-zh: https://youtu.be/O64LikYRHa8
       yt-en: https://youtu.be/oSdFXgNFciI
       wechat-zh: https://weixin.qq.com/sph/Akki5qJWX
+      wechat-short-zh: https://weixin.qq.com/sph/ArsE4dQ9Q
+      yt-short-zh: https://youtu.be/wsNVpe_E6Yc
     progress:
       closed: 2026-12-08 23:02:39.458000+00:00
       publish-wechat-zh: 2026-12-14T12:24:19.000Z
@@ -4120,6 +4309,19 @@ ideas:
         visible: 1
         source: O64LikYRHa8
         publishedAt: 2026-12-14T12:24:19Z
+      wechat-short-zh:
+        title: AI说有九成把握时·竖屏版
+        description: 报「九成把握」的一百道题只答对六十道，就是高估了三十个百分点。把自报概率和真实答案放在一起对账，才知道一个模型是不是真的有数。
+        topics:
+          - AI评估
+          - 概率校准
+          - 人工智能
+        durationSec: 164.281
+        width: 608
+        height: 1080
+        visible: 1
+        source: wsNVpe_E6Yc
+        publishedAt: 2026-12-20T19:23:41Z
   - id: 2026-11-26-换个顺序-ai裁判就会改判吗
     topic: 换个顺序，AI裁判就会改判吗？
     status: drafted
@@ -6446,11 +6648,11 @@ ideas:
       judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-耳中人-蒲松龄
     topic: 《耳中人》｜蒲松龄
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-16
     note: 谭晋玄闭目静坐，耳边响起细如蚊蝇的人声。固定机位拍眼皮开合，让声音随之断续。 按原文顺序揭晓。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第01卷#耳中人
+      https://zh.wikisource.org/wiki/聊齋志異/第01卷#耳中人 B 站审核通过（用户确认）。
     anchors:
       - 耳中人
     lang: zh-CN
@@ -6461,6 +6663,62 @@ ideas:
       rank: 23
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    project: 耳中人
+    drafted_at: 2026-12-20T20:07:45.962Z
+    progress:
+      script-review: 2026-12-20T20:21:43.347Z
+      characters: 2026-12-20T20:23:41.854Z
+      storyboard-frames: 2026-12-20T20:29:52.319Z
+      publish-yt-zh: 2026-12-20T20:42:28.575Z
+      publish-bili-zh: 2026-12-20T20:42:28.575Z
+      publish-zh: 2026-12-20T20:42:28.575Z
+      publish-wechat-zh: 2026-12-20T20:43:37.197Z
+    links:
+      yt-zh: https://youtu.be/oNz-OytBB7w
+      bili-zh: https://www.bilibili.com/video/BV1QLU9zrEHu
+      wechat-zh: https://weixin.qq.com/sph/ALDssmtK5
+    publish:
+      wechat-zh:
+        title: 耳中人 蒲松龄
+        source: 耳中人
+        description: 秀才谭晋玄练功，连三伏天、三九天都没歇过。几个月下来，他觉得这套导引术练出点门道了。
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 耳中人
+          - 志怪故事
+          - AI短片
+        width: 1280
+        height: 720
+        durationSec: 75
+        visible: 1
+        publishedAt: 2026-12-20T20:43:18Z
+        videoId: export/UzFfBgAAxOaJRAFIcHzAkszT4DCaPjmHohicBFB9MLw702AeBQ
+      yt-zh:
+        title: 《耳中人》｜蒲松龄
+        description: |
+          秀才谭晋玄练功，连三伏天、三九天都没歇过。这天，他正盘腿坐着，耳朵里忽然有人说话。声音细得像蚊子哼。
+
+          据蒲松龄《聊斋志异》卷一《耳中人》白话改编。画面与配音使用 AI 制作。
+        width: 1280
+        height: 720
+        durationSec: 75
+      bili-zh:
+        title: 《耳中人》｜蒲松龄
+        description: |
+          秀才谭晋玄练功，连三伏天、三九天都没歇过。这天，他正盘腿坐着，耳朵里忽然有人说话。声音细得像蚊子哼。
+
+          据蒲松龄《聊斋志异》卷一《耳中人》白话改编。画面与配音使用 AI 制作。
+        width: 1280
+        height: 720
+        durationSec: 75
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 耳中人
+          - 志怪故事
+          - AI短片
+          - 古典文学
   - id: 2026-12-16-种梨-蒲松龄
     topic: 《种梨》｜蒲松龄
     status: dropped
@@ -6780,7 +7038,7 @@ ideas:
       judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-庞阿-幽明录-南朝宋
     topic: 《庞阿》｜《幽明录》·南朝宋
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-16
     note: 姑娘每次一见心上人就昏死，家人总能从床边抓到一个会消失的影子——离魂母题最早记载。辑佚本制作前核对。
@@ -6794,6 +7052,48 @@ ideas:
       rank: 21
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    drafting_at: 2026-12-20T13:56:09.368Z
+    project: 庞阿-幽明录-南朝宋
+    drafted_at: 2026-12-20T14:25:40.703Z
+    progress:
+      script-review: 2026-12-20T14:40:14.579Z
+      characters: 2026-12-20T14:44:16.893Z
+      storyboard-frames: 2026-12-20T15:10:48.796Z
+      publish-yt-zh: 2026-12-20T15:23:38.847Z
+      shorts-zh: 2026-12-20T15:23:38.847Z
+      publish-yt-en: 2026-12-20T15:23:38.847Z
+      shorts-en: 2026-12-20T15:23:38.847Z
+      publish-bili-zh: 2026-12-20T15:23:38.847Z
+      publish-zh: 2026-12-20T15:23:38.847Z
+      publish-wechat-zh: 2026-12-20T15:41:16.514Z
+    links:
+      yt-zh: https://youtu.be/2qyApMx9fQU
+      shorts-zh: https://youtu.be/JDRRgO_TTuA
+      yt-en: https://youtu.be/lu14c9UIypQ
+      shorts-en: https://youtu.be/IW0zUzkkRdc
+      bili-zh: https://www.bilibili.com/video/BV1zxUszGECR
+      wechat-zh: https://weixin.qq.com/sph/A4DWgOpuu
+    publish:
+      wechat-zh:
+        title: 庞阿 幽明录 南朝宋
+        source: 庞阿-幽明录-南朝宋
+        description: |-
+          石家姑娘隔着竹帘，偷偷瞧了庞阿一眼。没过多久，他竟在自家门口见到了她。
+          AI 辅助绘制与配音。
+          Song: "Doug Maxwell - Lau Tzu Ehru"
+          Music promoted by BreakingCopyright: https://youtu.be/QRF2zzEFu8c
+        topics:
+          - 幽明录
+          - 庞阿
+          - 六朝志怪
+          - 刘义庆
+          - 古典文学
+        width: 1920
+        height: 1080
+        durationSec: 230.5
+        visible: 1
+        publishedAt: 2026-12-20T15:41:04Z
+        videoId: export/UzFfBgAAxPCJSCpQPVnAkszT4DCaRiEY4hNWmhJx2rFkwcxIvw
   - id: 2026-12-16-欧-亨利-绿门-the-green-door
     topic: 欧·亨利《绿门》The Green Door
     status: drafted
@@ -8469,4 +8769,173 @@ ideas:
         publishedAt: 2026-12-19T21:33:41Z
     progress:
       publish-wechat-zh: 2026-12-19T21:33:41Z
+  - id: 2026-12-20-字幕怎么知道下一秒该换页
+    topic: 字幕怎么知道下一秒该换页？
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/Aaxqlo0s3
+      yt-short-zh: https://youtu.be/j1Na7YL19Ec
+    publish:
+      wechat-short-zh:
+        title: 字幕怎么知道下一秒该换页？
+        description: 字幕换页的时机不是猜的：没有词级时间戳，怎么让每一页都正好落在句尾？工程做法一次讲清。
+        topics:
+          - 字幕
+          - 视频制作
+          - AI配音
+        durationSec: 44.768
+        width: 608
+        height: 1080
+        visible: 1
+        source: j1Na7YL19Ec
+        publishedAt: 2026-12-20T12:01:16Z
+    progress:
+      publish-wechat-zh: 2026-12-20T12:01:16Z
+  - id: 2026-12-20-留白-空处怎么画出一条江
+    topic: 留白：空处怎么画出一条江？
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/ArLSIlpGb
+      yt-short-zh: https://youtu.be/eHEoEUFlzbk
+    publish:
+      wechat-short-zh:
+        title: 留白：空处怎么画出一条江？
+        description: 远岸被雾遮住了，看见的少了，河怎么反而显得更宽？中国画里的留白：不画之处，如何制造纵深、呼吸和距离。
+        topics:
+          - 中国画
+          - 留白
+          - 美术史
+        durationSec: 48.832
+        width: 608
+        height: 1080
+        visible: 1
+        source: eHEoEUFlzbk
+        publishedAt: 2026-12-20T12:02:27Z
+    progress:
+      publish-wechat-zh: 2026-12-20T12:02:27Z
+  - id: 2026-12-20-忙了一天-到底做成了什么
+    topic: 忙了一天，到底做成了什么？
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/AosenUu00
+      yt-short-zh: https://youtu.be/Efbz60tyzgU
+    publish:
+      wechat-short-zh:
+        title: 忙了一天，到底做成了什么？
+        description: 不是身体累，是一天结束想不出自己做成了什么。把做完的事一件件写下来，是恢复的第一步；先看见完成，再谈休息。
+        topics:
+          - 休息
+          - 生活方式
+          - 下班
+        durationSec: 81.293
+        width: 608
+        height: 1080
+        visible: 1
+        source: Efbz60tyzgU
+        publishedAt: 2026-12-20T12:23:28Z
+    progress:
+      publish-wechat-zh: 2026-12-20T12:23:28Z
+  - id: 2026-12-20-ai造成的失业是结构性的吗
+    topic: AI造成的失业是结构性的吗？
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AlWaCcYE6
+      yt-zh: https://youtu.be/SJLtw-Hswss
+    publish:
+      wechat-zh:
+        title: AI造成的失业是结构性的吗？
+        description: 斯坦福研究：年轻从业者就业缺口 19%，资深员工几乎无影响。AI 失业不是匀速替换，是入口被抽走——结构性变化的证据、机制与应对。
+        topics:
+          - AI失业
+          - 就业
+          - 人工智能
+          - 研究
+        durationSec: 329.514
+        width: 1920
+        height: 1080
+        visible: 1
+        source: SJLtw-Hswss
+        publishedAt: 2026-12-20T12:07:14Z
+    progress:
+      publish-wechat-zh: 2026-12-20T12:07:14Z
+  - id: 2026-12-20-软件团队为什么会变难管
+    topic: 软件团队为什么会变难管？
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AyQHu5k5b
+      yt-zh: https://youtu.be/E_SRBP2P-3I
+    publish:
+      wechat-zh:
+        title: 软件团队为什么会变难管？
+        description: 团队变大后，沟通成本、故障半径、决策链路一起变大。把软件团队当分布式系统建模：消息延迟、命令链的代价与七种典型故障，一条短片看懂。
+        topics:
+          - 软件工程
+          - 技术管理
+          - 分布式系统
+        durationSec: 329.468
+        width: 1920
+        height: 1080
+        visible: 1
+        source: E_SRBP2P-3I
+        publishedAt: 2026-12-20T12:09:51Z
+    progress:
+      publish-wechat-zh: 2026-12-20T12:09:51Z
+  - id: 2026-12-20-旗手还是车手-ai时代的编程
+    topic: 旗手还是车手：AI时代的编程
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A3GEbqWGB
+      yt-zh: https://youtu.be/Yf8ONzIxs8A
+    publish:
+      wechat-zh:
+        title: 旗手还是车手：AI时代的编程
+        description: 代码变廉价之后，程序员是旗手还是车手？AI 时代编程的价值转移：从写出代码，到决定写什么、为什么写。
+        topics:
+          - AI编程
+          - 职业发展
+          - 软件工程
+        durationSec: 399.615
+        width: 1280
+        height: 720
+        visible: 1
+        source: Yf8ONzIxs8A
+        publishedAt: 2026-12-20T12:15:40Z
+    progress:
+      publish-wechat-zh: 2026-12-20T12:15:40Z
+  - id: 2026-12-20-模型思维-从业务抽象到可验证设计
+    topic: 模型思维：从业务抽象到可验证设计
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AERE37Tgj
+      yt-zh: https://youtu.be/zZ-5pY9EnR0
+    publish:
+      wechat-zh:
+        title: 模型思维：从业务抽象到可验证设计
+        description: 为什么同一个系统，有人看见代码，有人看见模型？模型思维：从业务抽象到可验证设计——编译器、对象与业务主线，一套看懂系统的方式。
+        topics:
+          - 模型思维
+          - 软件设计
+          - 系统设计
+        durationSec: 670.801
+        width: 1920
+        height: 1080
+        visible: 1
+        source: zZ-5pY9EnR0
+        publishedAt: 2026-12-20T12:18:54Z
+    progress:
+      publish-wechat-zh: 2026-12-20T12:18:54Z
 

@@ -5,6 +5,7 @@ import { clampRound, chunk } from "@video/shared";
 import {
   chatWithFallback,
   extractBalancedJson,
+  DeepSeekProvider,
   GLMProvider,
   MiniMaxProvider,
 } from "@video/llm";
@@ -215,6 +216,7 @@ function buildImagePromptMessages(input: Record<string, unknown>) {
 
 export function providerInstance(name: string): Provider {
   if (name === "glm") return new GLMProvider();
+  if (name === "deepseek") return new DeepSeekProvider();
   if (name === "minimax") return new MiniMaxProvider();
   throw new Error(`unsupported judge provider: ${name}`);
 }

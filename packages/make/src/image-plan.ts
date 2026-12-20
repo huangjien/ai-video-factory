@@ -1,3 +1,4 @@
+import { planStory } from "./story.js";
 import { projectReferences } from "./project-references.js";
 /**
  * The image plan — what the run WILL do to the scene pictures, computed
@@ -13,6 +14,10 @@ import { projectReferences } from "./project-references.js";
  * generation step uses the same judgment (judgeImageSceneCache) with
  * the source digest it resolved; this plan resolves the source digest
  * from the recorded source sidecar, offline.
+ *
+ * The provider is PER SCENE (the hybrid route): the key that decides
+ * whether a picture is fresh names the model that will draw it, so a
+ * route change invalidates exactly the scenes it moves.
  */
 
 import path from "node:path";
@@ -27,12 +32,21 @@ import {
   type ImageCacheVerdict,
 } from "./visual-cache.js";
 import { resolveSceneCast } from "./scene-cast.js";
-import { workspaceRootFor, type ImageProviderName } from "./image-provider.js";
+import {
+  hybridImagePolicy,
+  workspaceRootFor,
+  type ImageProviderName,
+} from "./image-provider.js";
+import { planSceneImageProviders } from "./scene-image-routing.js";
+import { readSceneRoutes } from "./scene-routes.js";
 
 export interface ImagePlanEntry {
   sceneNumber: number;
   verdict: ImageCacheVerdict;
   cacheKey: string;
+  /** The model that will draw this scene (the hybrid route splits the
+   *  film; the provider term of the cache key names it). */
+  provider: ImageProviderName;
   reason?: string | undefined;
 }
 
@@ -52,21 +66,29 @@ export function planImageScenes(opts: {
   const projectRoot = opts.projectRoot;
   const imageDir = path.join(projectRoot, "assets", "images");
   const selfRendered = selfRenderedSceneNumbers(projectRoot);
-  const reqSize = requestedImageSize(provider, opts.article.frontmatter.format);
   const imageStyle = resolveImageStyle(opts.article.frontmatter.image_style);
   const wsRoot = workspaceRootFor(projectRoot);
   const learnedDigest = rulesDigest(
-    wsRoot === null
-      ? ""
-      : promptRules(loadLessonStore(wsRoot), "image-prompt"),
+    wsRoot === null ? "" : promptRules(loadLessonStore(wsRoot), "image-prompt"),
   );
   const bakeManifest = loadBakeManifestSync(imageDir);
   const refs = projectReferences(projectRoot);
   const entries: ImagePlanEntry[] = [];
+  const story = planStory(opts.article);
+  // The hybrid route: the project's own pins (the review loop records a
+  // rejected shot there) move a scene to the key model.
+  const routes = planSceneImageProviders({
+    article: opts.article,
+    provider,
+    policy: hybridImagePolicy(),
+    overrides: readSceneRoutes(projectRoot),
+  });
   opts.article.scenes.forEach((scene, i) => {
     const n = i + 1;
-    const visual = scene.visual ?? "";
-    if (!visual.trim() || selfRendered.has(n)) return;
+    const route = routes[i];
+    const sceneProvider = route?.provider ?? provider;
+    const visual = story?.[i]?.prompt ?? scene.visual ?? "";
+    if (!visual.trim() || (!story && selfRendered.has(n))) return;
     const cast = resolveSceneCast(projectRoot, opts.article, i);
     // A borrowed historical picture is an image input, so the plan reads
     // the digest the LAST run recorded — offline, from the source
@@ -74,22 +96,23 @@ export function planImageScenes(opts: {
     const sourceDigest =
       cast === null ? (readSceneSource(imageDir, n)?.digest ?? "") : "";
     const judgment = judgeImageSceneCache({
+      allowAdopt: !story,
       sceneNumber: n,
       visual,
       imageStyle,
-      provider,
+      provider: sceneProvider,
       learnedDigest,
       bakeDigest: bakeDigestFor(n, bakeManifest),
       sourceDigest,
       ...(refs.key(cast?.digest) ? { castDigest: refs.key(cast?.digest) } : {}),
-      width: reqSize.width,
-      height: reqSize.height,
+      ...requestedImageSize(sceneProvider, opts.article.frontmatter.format),
       imageDir,
     });
     entries.push({
       sceneNumber: n,
       verdict: judgment.verdict,
       cacheKey: judgment.cacheKey,
+      provider: sceneProvider,
       ...(judgment.reason === undefined ? {} : { reason: judgment.reason }),
     });
   });

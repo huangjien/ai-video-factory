@@ -1,0 +1,57 @@
+schema: character-profile/1
+id: kouji_villager
+name: 窗根老汉（村民群像代表）
+identity:
+  era_region: 清代北方村落（《聊斋志异·口技》）
+  role: 求药与围听的村民——scene_4 与抱娃妇人并排蹲窗根，scene_7 竖指噤声，scene_9 低头记药名
+anchors:
+  face_shape:
+    value: 瘦长脸，颧骨高，短山羊须花白；眼窝深，神情又好奇又紧张
+    basis: inferred
+    note: 原文村民未具名未描写，容貌由本片定妆；「好奇又紧张」支撑倾耳寂听整夜的状态
+  hair:
+    value: 灰白头发在头顶绾一个小髻，戴一顶深褐色毡小帽，帽檐推起
+    basis: inferred
+    note: 清代北方村中老者常服
+  silhouette:
+    value: 背微驼，肩窄，蹲姿居多——蹲在窗根下时前倾，耳朵几乎贴上窗纸
+    basis: inferred
+    note: scene_4「众绕门窗，倾耳寂听」的身体姿态
+  costume:
+    value: 褐色粗布短袄（补丁），深灰布裤，草鞋；腰间挂一只旱烟袋，从不点着——怕出声
+    basis: inferred
+    note: 短袄草鞋为村中劳作装束；旱烟袋只挂不抽，呼应「莫敢咳」的静
+  props:
+    value: 腰间旱烟袋（挂在带上）；scene_9 一截炭笔、几张毛边纸（记药名用）
+    basis: inferred
+    note: 改编稿 scene_4/scene_7/scene_9 visual
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Humorous_Elder
+    provider: minimax
+    note: 本片此角色无台词（全程静听）；登记候选备用
+  en-US:
+    voice_id: en-US-RogerNeural
+    provider: edge
+    note: 无台词角色；登记候选备用
+variants:
+  - id: kouji_villager__minguo
+    label: 民国长衫（求药人）
+    anchors:
+      costume:
+        value: 民国装束：深灰色粗布立领长衫，长及小腿，布扣，袖口略挽；黑色圆口布鞋；无帽
+        basis: inferred
+        note: scene_10 求药人服饰（用户指定民国风）
+references:
+  - style: paper-cut
+    version: v1
+    status: superseded
+    file: refs/paper-cut/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T00:14:33.567Z
+  - style: paper-cut
+    version: v2
+    status: approved
+    file: refs/paper-cut/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T00:32:08.603Z

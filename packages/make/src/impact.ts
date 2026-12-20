@@ -44,16 +44,21 @@ import { planImageScenes } from "./image-plan.js";
  */
 
 export interface ImpactOptions {
+  voiceCast?: "auto" | "on" | "off";
   imageProvider?: ImageProviderName;
   fake?: boolean;
 }
 
 export interface MakeImpact {
+  storySegments?: number;
   /** 1-based scene numbers whose image will (re)generate. */
   imageGenerate: number[];
   imageRegenerate: number[]; // existing jpg, stale key
   imageAdopt: number[]; // legacy jpg, no sidecar → kept
   imageCached: number[];
+  /** Which image model serves which scene — the hybrid route splits the
+   *  film, and the table says so before the spend. */
+  imageProviders: { provider: string; scenes: number[] }[];
   /** Scene ids whose narration WAV will (re)synthesize. */
   ttsSynthesize: string[];
   ttsResynth: string[];
@@ -115,6 +120,15 @@ export async function computeMakeImpact(
   // legacy-adoption guard live in one place — the dry-run table, the
   // visuals gate and the generation step read the same verdicts.
   const imagePlan = planImageScenes({ projectRoot, article, provider });
+  const providerScenes = new Map<string, number[]>();
+  for (const entry of imagePlan) {
+    const list = providerScenes.get(entry.provider) ?? [];
+    list.push(entry.sceneNumber);
+    providerScenes.set(entry.provider, list);
+  }
+  const imageProviders = [...providerScenes.entries()].map(
+    ([name, scenes]) => ({ provider: name, scenes }),
+  );
   for (const entry of imagePlan) {
     if (entry.verdict === "generate") imageGenerate.push(entry.sceneNumber);
     else if (entry.verdict === "regenerate")
@@ -188,7 +202,8 @@ export async function computeMakeImpact(
   // it: a scene whose narration will be re-synthesized gets new audio
   // bytes, so its cached frame no longer matches the film (PR 06).
   const ttsVerdictByIndex: string[] = [];
-  for (const scene of ttsScenesFromArticle(article)) {
+  let storySegments = 0;
+  for (const scene of ttsScenesFromArticle(article, opts.voiceCast !== "off")) {
     const judgment = judgeTtsSceneCache({
       scene,
       voice: effectiveVoice,
@@ -212,6 +227,8 @@ export async function computeMakeImpact(
       audioDir,
     });
     ttsVerdictByIndex.push(judgment.verdict);
+    if (judgment.verdict !== "cached")
+      storySegments += scene.lines?.length ?? 0;
     if (judgment.verdict === "cached") ttsCached.push(judgment.sceneId);
     else if (judgment.verdict === "synthesize")
       ttsSynthesize.push(judgment.sceneId);
@@ -375,10 +392,14 @@ export async function computeMakeImpact(
   }
 
   return {
+    ...(article.frontmatter.story && opts.voiceCast !== "off"
+      ? { storySegments }
+      : {}),
     imageGenerate,
     imageRegenerate,
     imageAdopt,
     imageCached,
+    imageProviders,
     ttsSynthesize,
     ttsResynth,
     ttsCached,
@@ -413,6 +434,17 @@ export function formatImpact(impact: MakeImpact): string[] {
     lines.push(
       `  generate: ${impact.imageGenerate.map((n) => `scene_${n}`).join(", ")}`,
     );
+  if (impact.imageProviders.length > 1) {
+    lines.push(
+      "  by provider: " +
+        impact.imageProviders
+          .map(
+            (g) =>
+              `${g.provider} → ${g.scenes.map((n) => `scene_${n}`).join(", ")}`,
+          )
+          .join("; "),
+    );
+  }
   const tts =
     impact.ttsSynthesize.length === 0 &&
     impact.ttsResynth.length === 0 &&
@@ -425,6 +457,12 @@ export function formatImpact(impact: MakeImpact): string[] {
           ? `, ${impact.ttsUndetermined.length} undetermined`
           : "");
   lines.push(tts);
+  if (impact.storySegments !== undefined)
+    lines.push(
+      "story: " +
+        impact.storySegments +
+        " uncached speech segments, no scene prompt expansion or casting adviser",
+    );
   lines.push(impact.mixRemix ? "mix: will re-mix" : "mix: cached");
   if (impact.ttsResynth.length > 0)
     lines.push(`  re-synth: ${impact.ttsResynth.join(", ")}`);

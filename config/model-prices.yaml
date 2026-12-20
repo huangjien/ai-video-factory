@@ -114,6 +114,16 @@ prices:
     plan: cloudflare-workers-ai
     note: "官方 $0.006996/512² tile；1920×1080 ≈ 8 tile ≈ $0.056，比主力贵一个量级，仅留档"
   # ── chat ──
+  - provider: deepseek
+    model: deepseek-flash
+    capability: chat
+    unit: per-1k-tokens
+    tier: 2
+    plan: deepseek
+    source: official
+    verified: "2026-12-20"
+    note: "config/llm.yaml 的 chat.deepseek；单价待人工核实（api.deepseek.com，人民币计费）"
+    pending: true
   - provider: glm
     model: glm-5.4
     capability: chat

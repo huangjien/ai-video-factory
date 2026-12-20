@@ -21,7 +21,10 @@ roles:
   # 2026-12-20 03:11 UTC (429/1310). So every role runs MiniMax first and
   # keeps GLM as the fallback — the plan table says GLM is for small
   # roles, not bulk work.
-  research: { primary: minimax, fallback: glm }
+  # 2026-12-20: deepseek (deepseek-flash, pay-as-you-go CNY) joins —
+  # user request: research/draft/chat 等功能加入 deepseek。research 的
+  # 回退位交给 deepseek（GLM 仍服务 translate/script/storyboard 等回退）。
+  research: { primary: minimax, fallback: deepseek }
   translate: { primary: minimax, fallback: glm }
   script: { primary: minimax, fallback: glm }
   storyboard: { primary: minimax, fallback: glm }
@@ -34,14 +37,17 @@ draft:
   # openai is pay-as-you-go and gemini's credits are spent. GLM writes the
   # article, MiniMax judges it, so the scoring stays cross-model.
   # Randomly select among these providers that have API keys.
-  generator_pool: [glm]
+  # 2026-12-20: deepseek joins the pool (user request) — diversity, not
+  # capability: a different generator per film means a different failure
+  # mode per film.
+  generator_pool: [glm, deepseek]
   # 2026-12-18 (Plan B): the cost-ordered chain each role walks when its
   # provider fails. Order = plan tier: flat plan (MiniMax) → weekly plan
-  # (GLM) → pay-as-you-go (OpenAI, Gemini). The author's fallback never
+  # (GLM) → pay-as-you-go (DeepSeek CNY, OpenAI, Gemini). The author's fallback never
   # lands on the judge, and a paid provider is only reachable when
   # allow_paid is on.
-  author_chain: [minimax, glm, openai, gemini]
-  judge_chain: [minimax, glm, openai, gemini]
+  author_chain: [minimax, glm, deepseek, openai, gemini]
+  judge_chain: [minimax, glm, deepseek, openai, gemini]
   # Pay-as-you-go is opt-in: without it a run that cannot get a free tier
   # stops with a message instead of spending.
   allow_paid: false
@@ -69,6 +75,13 @@ routing:
       minimax: [minimax-h3, cloudflare-minimax-h3]
       minimax-h3: [cloudflare-minimax-h3]
       cloudflare-minimax-h3: [minimax-h3]
+    # 2026-12-20 混合方案（article.md 里 image_provider: hybrid 启用）：
+    # base 画常规镜头（风景、特写、单人），key 画复杂镜头（同框多角色、
+    # 作者标记的关键镜头、审核时被否决需要重画的镜头）。规则在
+    # packages/make/src/scene-image-routing.ts，两侧读同一份策略。
+    hybrid:
+      base: minimax
+      key: openai
   thumbnail:
     default: minimax
     fallback:
@@ -124,6 +137,10 @@ models:
     openai: gpt-6.2-sol
     gemini: gemini-3.5-flash
     minimax: MiniMax-M3
+    # DeepSeek platform, OpenAI-compatible (api.deepseek.com)；
+    # /models 列出的 flash 变体即 deepseek-flash（DeepSeek-V4.1-Flash，
+    # 1M 上下文，badge 1214）。用户 2026-12-20 指名接入。
+    deepseek: deepseek-flash
   image:
     minimax: image-01
     # gpt-image series via OPENAI_API_KEY (2026-12-13: wired into make's

@@ -2,6 +2,7 @@ import { promisify } from "node:util";
 import { execFile } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
+import { frontmatterHasKey } from "@video/draft";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
@@ -364,16 +365,21 @@ export async function mixProject(
     return fail((err as Error).message, [`✗ ${(err as Error).message}`]);
   }
   let sfxCues: { atSec: number; path: string }[];
+  const source = path.join(projectRoot, "article.md");
+  const story =
+    existsSync(source) &&
+    frontmatterHasKey(readFileSync(source, "utf8"), "story");
   let narrationMinimumDurationsSec: (number | undefined)[] | undefined;
   try {
     const overrides = loadStoryboardOverrides(projectRoot);
     if (
-      overrides !== null &&
-      Object.values(overrides.scenes).some(
-        (scene) =>
-          typeof scene["duration"] === "number" ||
-          Array.isArray(scene["animations"]),
-      )
+      story ||
+      (overrides !== null &&
+        Object.values(overrides.scenes).some(
+          (scene) =>
+            typeof scene["duration"] === "number" ||
+            Array.isArray(scene["animations"]),
+        ))
     ) {
       const timings = await readSceneTimings(projectRoot);
       const byNumber = new Map(
@@ -408,8 +414,9 @@ export async function mixProject(
   const videoPath = existsSync(previewPath) ? previewPath : undefined;
 
   try {
-    if (sfxCues.length > 0 || fadeIn > 0 || fadeOut > 0) {
+    if (story || sfxCues.length > 0 || fadeIn > 0 || fadeOut > 0) {
       await mixTracksWithSpec({
+        ...(story ? { stereo: true } : {}),
         narrationPaths,
         ...(narrationMinimumDurationsSec === undefined
           ? {}

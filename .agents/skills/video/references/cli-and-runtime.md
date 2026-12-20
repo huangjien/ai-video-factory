@@ -3,7 +3,11 @@
 ## 4. Provider flags
 
 - LLM: `--model minimax|glm` (default `glm` for draft, review, youtube; `minimax` for storyboard)
-- Image / video: `--image-provider minimax|openai|gemini|mock|none`, `--fake`
+- Image / video: `--image-provider minimax|openai|gemini|hybrid|mock|none`, `--fake`
+  - **`hybrid` (2026-12-20)**: the film is split across two models —
+    `routing.scene_image.hybrid` in llm.yaml names `base` (ordinary
+    shots) and `key` (multi-character, key-shot and rejected shots).
+    Rules: `packages/make/src/scene-image-routing.ts`.
   - **v0.8.1+: `minimax` is the default for `video make` and
     `video visuals`** (gated on `!fake`; `mock` stays the default for
     `video thumbnail`). One resolver — `resolveImageProvider` in

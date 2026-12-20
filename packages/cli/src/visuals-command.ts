@@ -4,9 +4,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import {
   generateSceneVisuals,
+  hybridImagePolicy,
   parseImageSourcesMode,
   readVisualsCheckpoint,
   rejectVisualsScene,
+  writeSceneRoute,
   writeVisualsCheckpoint,
   imageSceneNumbers,
   imageProviderIsPinned,
@@ -60,6 +62,26 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
     readFileSync(articlePath, "utf8"),
   ).article;
 
+  if (article.frontmatter.story) {
+    const { planStory } = await import("@video/make");
+    planStory(article);
+    const provider = resolveImageProvider(
+      opts.fake,
+      opts.imageProvider,
+      article.frontmatter.image_provider,
+    );
+    if (provider !== "none" && provider !== "mock") {
+      const { productionProjectContext, enforceProductionGates } =
+        await import("./production-gates.js");
+      const gate = enforceProductionGates({
+        ...productionProjectContext(projectRoot, opts.cwd),
+        projectArg: opts.project,
+        command: "visuals",
+      });
+      if (gate !== null) return gate;
+    }
+  }
+
   // Rejection path: mark the scene + delete its jpg/sidecar so the next
   // generate pass (this run, below) must recreate it.
   if (opts.rejectScene !== undefined) {
@@ -81,6 +103,22 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
     console.log(
       `✓ scene_${opts.rejectScene} rejected (${opts.reason.trim()}) — regenerating below`,
     );
+    // The hybrid route (2026-12-20): a rejected shot moves to the key
+    // model — the base model already had its chance. The pin is a file,
+    // not a checkpoint field, so it survives the approval that clears
+    // the rejection.
+    const hybridProvider = resolveImageProvider(
+      opts.fake,
+      opts.imageProvider,
+      article.frontmatter.image_provider,
+    );
+    if (hybridProvider === "hybrid") {
+      const policy = hybridImagePolicy();
+      writeSceneRoute(projectRoot, opts.rejectScene, policy.key);
+      console.log(
+        `  · scene_${opts.rejectScene} → ${policy.key} (hybrid key model; edit assets/images/scene-routes.yaml to undo)`,
+      );
+    }
   }
 
   const skipReuse = rejectedSceneNumbers(readVisualsCheckpoint(projectRoot));
@@ -102,8 +140,9 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
     article.frontmatter.image_provider,
   );
   if (provider !== "none") {
+    const policy = hybridImagePolicy();
     console.log(
-      `▷ generate-visuals (${provider}${providerLocked ? ", locked" : ""})`,
+      `▷ generate-visuals (${provider === "hybrid" ? `hybrid, base=${policy.base}, key=${policy.key}` : provider}${providerLocked ? ", locked" : ""})`,
     );
     const outputs = await generateSceneVisuals(projectRoot, article, {
       provider,
@@ -118,6 +157,10 @@ export async function runVisualsCli(opts: VisualsOptions): Promise<number> {
     console.log("▷ generate-visuals skipped (--fake / provider none)");
   }
 
+  if (article.frontmatter.story) {
+    const { runStory } = await import("./story-command.js");
+    await runStory(projectRoot, {});
+  }
   // Contact sheet over whatever images exist now.
   const imageDir = path.join(projectRoot, "assets", "images");
   const captions: Record<string, string> = {};
@@ -196,7 +239,7 @@ export function registerVisuals(program: Command): void {
     .option("--cwd <dir>", "base directory for the project")
     .option(
       "--image-provider <provider>",
-      "image provider: minimax (image-01) | minimax-h3 | cloudflare-minimax-h3 | mock | none",
+      "image provider: minimax (image-01) | minimax-h3 | cloudflare-minimax-h3 | openai | hybrid (base + key per scene) | mock | none",
     )
     .option(
       "--image-sources <mode>",

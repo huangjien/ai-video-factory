@@ -5,6 +5,7 @@ import type { Command } from "commander";
 import {
   chatWithFallback,
   defaultModel,
+  DeepSeekProvider,
   extractBalancedJson,
   GeminiProvider,
   GLMProvider,
@@ -91,6 +92,12 @@ const SEAT_BY_NAME: Record<Panelist, Seat> = {
     name: "glm",
     key: "GLM_API_KEY",
     provider: () => new GLMProvider(),
+    temperature: 0.2,
+  },
+  deepseek: {
+    name: "deepseek",
+    key: "DEEPSEEK_API_KEY",
+    provider: () => new DeepSeekProvider(),
     temperature: 0.2,
   },
   minimax: {

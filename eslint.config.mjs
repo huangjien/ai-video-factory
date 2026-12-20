@@ -28,6 +28,9 @@ export default [
       // snapshots, auto-producer logs and one-off .mjs analysis helpers
       // that live next to them.
       "runs/**",
+      // Render/experiment outputs (git-ignored): final masters, QA reports
+      // and one-off generator scripts the pipeline drops under output/.
+      "output/**",
       // Third-party agent skills ship their own code style (T0.2).
       ".agents/**",
       ".claude/**",

@@ -26,20 +26,36 @@ export interface ProviderRef {
 export type ProviderConfig = Record<Role, ProviderRef>;
 
 // Keep the historical default for installations with older config files.
-export const GENERATOR_POOL = ["openai", "gemini", "glm"] as const;
+export const GENERATOR_POOL = [
+  "openai",
+  "gemini",
+  "glm",
+  "deepseek",
+] as const;
 export type GeneratorName = (typeof GENERATOR_POOL)[number];
 
 /** Every chat provider the pipeline can call. The draft generator pool
  *  stays a subset of this — MiniMax is the judge, not a pool member —
  *  but the cost-ordered chains name either. */
-export const CHAT_PROVIDERS = ["openai", "gemini", "glm", "minimax"] as const;
+export const CHAT_PROVIDERS = [
+  "openai",
+  "gemini",
+  "glm",
+  "deepseek",
+  "minimax",
+] as const;
 export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
 
 /** Providers with no subscription: pay-as-you-go or credit-based. Every
  *  other provider is covered by a plan (MiniMax's Token Plan, GLM's
  *  coding-plus). A chain walk that reaches one of these spends real
- *  money, so it needs `draft.allow_paid` (config/llm.yaml). */
-export const PAID_CHAT_PROVIDERS = ["openai", "gemini"] as const;
+ *  money, so it needs `draft.allow_paid` (config/llm.yaml). DeepSeek is
+ *  pay-as-you-go CNY credit (2026-12-20). */
+export const PAID_CHAT_PROVIDERS = [
+  "openai",
+  "gemini",
+  "deepseek",
+] as const;
 export type PaidChatProvider = (typeof PAID_CHAT_PROVIDERS)[number];
 
 export function isPaidProvider(name: string): name is PaidChatProvider {
@@ -47,10 +63,12 @@ export function isPaidProvider(name: string): name is PaidChatProvider {
 }
 
 /** The default cost order: flat plan → weekly-limited plan →
- *  pay-as-you-go. */
+ *  pay-as-you-go, cheapest credit currency first (DeepSeek CNY before
+ *  the USD providers). */
 const DEFAULT_CHAT_CHAIN: readonly ChatProvider[] = [
   "minimax",
   "glm",
+  "deepseek",
   "openai",
   "gemini",
 ];
@@ -103,6 +121,18 @@ const imageProvider = z.enum([
   "mock",
   "none",
 ]);
+
+/**
+ * The providers a hybrid route may name. `openai` is absent from
+ * `imageProvider` on purpose: it has no fallback entry in the routing
+ * tables, so it is only ever a deliberate choice — the key half of a
+ * hybrid route. */
+const hybridImageProvider = z.enum([
+  "minimax",
+  "minimax-h3",
+  "cloudflare-minimax-h3",
+  "openai",
+]);
 const clipProvider = z.enum(["minimax-h3", "cloudflare-h3-lite"]);
 const shortsProvider = z.enum([
   "mock",
@@ -134,6 +164,17 @@ function route<T extends string>(provider: z.ZodType<T>) {
 function imageRoute<T extends string>(provider: z.ZodType<T>) {
   return route(provider).extend({
     reference_fallback: z.record(provider, z.array(provider)).optional(),
+    /** 2026-12-20: the hybrid scene-image route — `base` draws the
+     *  ordinary shots, `key` draws the hard ones (multi-character
+     *  scenes, author-marked key shots, rejected shots). Enabled by
+     *  `image_provider: hybrid` in article.md. */
+    hybrid: z
+      .object({
+        base: hybridImageProvider,
+        key: hybridImageProvider,
+      })
+      .strict()
+      .optional(),
   });
 }
 

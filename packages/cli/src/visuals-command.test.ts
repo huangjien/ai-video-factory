@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mkdtemp, mkdir, rm, writeFile, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -9,6 +9,10 @@ import {
   registerVisuals,
   runVisualsCli,
 } from "./visuals-command.js";
+
+/** 1x1 red JPEG, base64 — the known-good constant the image tests use. */
+const TINY_JPEG_B64 =
+  "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDs0NDX/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAABAAEDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oACAEBAAA/APn+v//Z";
 
 /**
  * v0.8 plan G4: the visuals approval gate — opt-in via article.md
@@ -177,6 +181,69 @@ describe("G4: visuals CLI verbs", () => {
 });
 
 describe("visuals CLI — argument guards and the contact sheet", () => {
+  it("a rejected shot moves to the hybrid key model — and the pin survives the approval", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "visuals-hybrid-"));
+    const calls: string[] = [];
+    vi.stubEnv("OPENAI_API_KEY", "test-key");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL) => {
+        calls.push(String(input));
+        return Response.json({
+          data: [{ b64_json: TINY_JPEG_B64 }],
+        });
+      }),
+    );
+    try {
+      await mkdir(path.join(dir, "assets", "images"), { recursive: true });
+      await writeFile(
+        path.join(dir, "article.md"),
+        ARTICLE(true).replace(
+          "voice: zh-CN-YunjianNeural",
+          "voice: zh-CN-YunjianNeural\nimage_provider: hybrid",
+        ),
+        "utf8",
+      );
+      await writeFile(path.join(dir, "state.yaml"), "status: DRAFT\n", "utf8");
+      await writeFile(
+        path.join(dir, "assets", "images", "scene_1.jpg"),
+        "jpeg",
+        "utf8",
+      );
+      expect(await approveVisualsCheckpointCli(dir)).toBe(0);
+      expect(
+        await runVisualsCli({
+          project: dir,
+          fake: true,
+          imageProvider: "hybrid",
+          rejectScene: 1,
+          reason: "人物不一致",
+          pythonBin: "/usr/bin/false",
+        }),
+      ).toBe(0);
+      // The pin is a project file, not a checkpoint field: the approval
+      // that clears the rejection must not send the shot back to base.
+      const pins = await readFile(
+        path.join(dir, "assets", "images", "scene-routes.yaml"),
+        "utf8",
+      );
+      expect(pins).toContain("scene_1: openai");
+      // The rejected shot was redrawn by the key model.
+      expect(calls.some((u) => u.includes("/images/generations"))).toBe(true);
+      expect(await approveVisualsCheckpointCli(dir)).toBe(0);
+      expect(
+        await readFile(
+          path.join(dir, "assets", "images", "scene-routes.yaml"),
+          "utf8",
+        ),
+      ).toContain("scene_1: openai");
+    } finally {
+      vi.unstubAllEnvs();
+      vi.unstubAllGlobals();
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it("fails when the project cannot be resolved", async () => {
     const dir = await mkdtemp(path.join(tmpdir(), "visuals-guard-"));
     try {

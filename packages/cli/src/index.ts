@@ -36,6 +36,10 @@ const registrations = [
     load: () => import("./draft-command.js").then((m) => m.registerDraft),
   },
   {
+    names: ["story"],
+    load: () => import("./story-command.js").then((m) => m.registerStory),
+  },
+  {
     names: ["make-footage", "make"],
     load: () => import("./make-command.js").then((m) => m.registerMake),
   },

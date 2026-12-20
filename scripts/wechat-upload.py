@@ -18,6 +18,65 @@ def write_json(path, data):
     temporary.replace(path)
 
 
+def normalize(text):
+    """The platform's body, compared the way it reads: spaces collapsed."""
+    return " ".join((text or "").split())
+
+
+def short_title(item):
+    """The post's short title — the platform keeps it apart from the body."""
+    entries = (item.get("desc") or {}).get("shortTitle") or []
+    for entry in entries:
+        if isinstance(entry, dict) and entry.get("shortTitle"):
+            return str(entry["shortTitle"])
+        if isinstance(entry, str) and entry:
+            return entry
+    return ""
+
+
+def claim_post(items, want):
+    """Find the post that belongs to this upload.
+
+    Three ways to recognise it, strongest first:
+
+      1. the object id a previous receipt recorded — the same cut again;
+      2. the exact body we posted — the common case;
+      3. the same short title, created no earlier than this attempt.
+
+    (3) exists because the platform rewrites the body: it drops a
+    hashtag that is a prefix of another ("#科幻" beside "#科幻创作"),
+    so the body stops matching what we sent — and a body-only match
+    then reports a post that is already live as never confirmed, and
+    the receipt is never written.
+    """
+    object_id = want.get("object_id")
+    if object_id:
+        for item in items:
+            if (item.get("objectId") or item.get("exportId")) == object_id:
+                return item
+    description = normalize(want.get("description") or "")
+    if description:
+        for item in items:
+            text = normalize((item.get("desc") or {}).get("description", ""))
+            if text and text == description:
+                return item
+    title = (want.get("title") or "").strip()
+    since = want.get("since")
+    if title:
+        candidates = []
+        for item in items:
+            if short_title(item).strip() != title:
+                continue
+            created = item.get("createTime") or 0
+            if since is not None and created < since:
+                continue
+            candidates.append((created, item))
+        if candidates:
+            candidates.sort(key=lambda pair: pair[0])
+            return candidates[-1][1]
+    return None
+
+
 def run(directory, cookie_path, request):
     provider = Path(os.environ.get(
         "WECHAT_PUBLISHER_DIR", Path.home() / ".config/ai-video-factory/wechat"
@@ -48,7 +107,13 @@ def run(directory, cookie_path, request):
                 if location or any(body[key] for key in
                                    ("latitude", "longitude", "feedLatitude", "feedLongitude")):
                     raise RuntimeError("unexpected location")
-                write_json(pending, {"account": self.finder_id})
+                write_json(pending, {
+                    "account": self.finder_id,
+                    # When the attempt began: a later run claims the post
+                    # by title only if it was created no earlier than this.
+                    "started_at": getattr(self, "started_at", None),
+                    "title": getattr(self, "title", None),
+                })
             try:
                 return super()._post_json(url, body, *args, **kwargs)
             except RuntimeError as error:
@@ -90,17 +155,36 @@ def run(directory, cookie_path, request):
         print(previous["watchUrl"])
         return
 
+    started = int(time.time())
+    client.started_at = started
+    client.title = request["title"]
+
+    def attempt_floor():
+        """When the attempt that may have created the post began.
+
+        The pending marker carries it, so a later run still recognises
+        the post it published a moment ago.
+        """
+        if pending.exists():
+            try:
+                marked = json.loads(pending.read_text()).get("started_at")
+                if isinstance(marked, int) and marked > 0:
+                    return marked
+            except (OSError, ValueError):
+                pass
+        return started
+
     def find_post():
         for page in range(1, 6):
             items = client.post_list(page_size=20, current_page=page).get("list") or []
-            for item in items:
-                text = (item.get("desc") or {}).get("description", "")
-                object_id = item.get("objectId") or item.get("exportId")
-                if previous.get("objectId"):
-                    if object_id == previous["objectId"]:
-                        return item
-                elif " ".join(text.split()) == " ".join(expected.split()):
-                    return item
+            found = claim_post(items, {
+                "object_id": previous.get("objectId"),
+                "title": request["title"],
+                "description": expected,
+                "since": attempt_floor(),
+            })
+            if found is not None:
+                return found
             if len(items) < 20:
                 break
         return None

@@ -1,0 +1,29 @@
+schema: character-profile/1
+id: kouji_jiugu
+name: 九姑之声（屋内应答，不出画）
+identity:
+  era_region: 清代北方村落（《聊斋志异·口技》）
+  role: 斗室内被「问神」唤出的女声——实为卖药女子口技所拟；原文「九姑之聲清以越」
+anchors:
+  face_shape:
+    value: 不出画，无定妆
+    basis: inferred
+    note: 纯声部角色，画面只以窗纸剪影存在
+voice:
+  zh-CN:
+    voice_id: zh-CN-XiaoxiaoNeural
+    rate: "+0%"
+    provider: edge
+    note: 清亮年轻女声——对应原文「九姑之聲清以越」；与女子本体（Crisp_Girl）听得出是两个人
+  en-US:
+    voice_id: en-US-JennyNeural
+    provider: edge
+    note: 备用
+variants: []
+references:
+  - style: paper-cut
+    version: v1
+    status: approved
+    file: refs/paper-cut/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T00:14:33.833Z

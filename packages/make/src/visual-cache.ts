@@ -437,6 +437,8 @@ export interface ImageSceneJudgment {
 }
 
 export interface ImageCacheJudgeInput {
+  /** Story drafts may be low-res contact-sheet crops. Never adopt those as masters. */
+  allowAdopt?: boolean;
   sceneNumber: number;
   visual: string;
   imageStyle: string;
@@ -498,7 +500,10 @@ export function judgeImageSceneCache(
   if (sidecar === null) {
     // A sidecar-less legacy image cannot be adopted when this scene bakes
     // text: the jpg on disk predates baking and its typography is unknown.
-    const adoptable = input.castDigest === undefined && input.bakeDigest === "";
+    const adoptable =
+      input.allowAdopt !== false &&
+      input.castDigest === undefined &&
+      input.bakeDigest === "";
     if (adoptable) {
       return {
         sceneNumber: input.sceneNumber,
@@ -513,7 +518,10 @@ export function judgeImageSceneCache(
       verdict: "regenerate",
       jpgPath,
       cacheKey,
-      reason: "no sidecar, scene bakes text",
+      reason:
+        input.allowAdopt === false
+          ? "no sidecar for story image"
+          : "no sidecar, scene bakes text",
     };
   }
   return {

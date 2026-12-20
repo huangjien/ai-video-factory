@@ -21,7 +21,12 @@ export const MINIMAL_API_COMMANDS: readonly MinimalApiCommand[] = [
   {
     invocation: "video make <project>",
     purpose:
-      "TTS → audio assets → render → mix (`--dry-run` for a read-only impact table of what would re-run, `--fake` for offline TTS, `--image-provider mock\\|minimax\\|openai\\|gemini\\|none`, `--bgm-dir`/`--sfx-dir <dir>` to use your own music library; **v0.8** scene images are content-keyed so visual edits regenerate; **2026-12-08** every step is journaled under `projects/<slug>/runs/`, `--resume` skips the steps the journal proves are done, and the render tail is content-cached so an unchanged re-run does not re-render)",
+      "TTS → audio assets → render → mix (`--dry-run` for a read-only impact table of what would re-run, `--fake` for offline TTS, `--image-provider mock\\|minimax\\|openai\\|hybrid\\|gemini\\|none`, `--bgm-dir`/`--sfx-dir <dir>` to use your own music library; **v0.8** scene images are content-keyed so visual edits regenerate; **2026-12-08** every step is journaled under `projects/<slug>/runs/`, `--resume` skips the steps the journal proves are done, and the render tail is content-cached so an unchanged re-run does not re-render)",
+  },
+  {
+    invocation: "video story <project> [--plan or --apply]",
+    purpose:
+      "Illustrated fiction. Review a single MiniMax plan, then reuse the character looks and dialogue assignments in visuals and make. [Guide](docs/USAGE.md#illustrated-fiction).",
   },
   {
     invocation: "video visuals <project>",

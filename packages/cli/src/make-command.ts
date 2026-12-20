@@ -197,6 +197,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   if (opts.dryRun === true && !opts.requireFootage) {
     try {
       const impact = await computeMakeImpact(projectRoot, {
+        ...(opts.voiceCast ? { voiceCast: opts.voiceCast } : {}),
         ...(opts.imageProvider !== undefined
           ? { imageProvider: opts.imageProvider }
           : {}),
@@ -271,7 +272,7 @@ export function registerMake(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "scene-image provider: minimax (image-01), minimax-h3, cloudflare-minimax-h3, mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
+      "scene-image provider: minimax (image-01), minimax-h3, cloudflare-minimax-h3, openai, hybrid (base + key per scene), mock, none (--fake implies none). Defaults and per-scene fallback order come from routing.scene_image in llm.yaml",
     )
     .option(
       "--image-sources <mode>",

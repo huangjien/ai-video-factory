@@ -145,6 +145,37 @@ describe("make/mix — mixProject", () => {
     expect(outcome.error).toMatch(/sfx cue key/);
   });
 
+  it("holds story narration to each scene and encodes a stereo track", async () => {
+    writeFileSync(path.join(project, "article.md"), "---\nstory: {}\n---\n");
+    mkdirSync(path.join(project, "storyboard"));
+    writeFileSync(
+      path.join(project, "storyboard", "storyboard.yaml"),
+      "scenes: [{id: scene-01, duration: 2}, {id: scene-02, duration: 2}]",
+    );
+    for (const n of [1, 2])
+      tone(path.join(project, "assets/audio/scene_" + n + ".wav"), 1, 440);
+    tone(path.join(root, "assets/bgm/calm.mp3"), 2, 220);
+    const result = await mixProject(project);
+    expect(result.ok, result.error).toBe(true);
+    const probe = JSON.parse(
+      execFileSync(
+        "ffprobe",
+        [
+          "-v",
+          "error",
+          "-show_entries",
+          "stream=duration,channels",
+          "-of",
+          "json",
+          path.join(project, "output/final-mixed.mp4"),
+        ],
+        { encoding: "utf8" },
+      ),
+    );
+    expect(probe.streams[0].channels).toBe(2);
+    expect(Number(probe.streams[0].duration)).toBeCloseTo(4, 1);
+  }, 30000);
+
   it("mixes the narration with the curated BGM and writes the run record", async () => {
     tone(path.join(project, "assets", "audio", "scene_01.wav"), 2, 440);
     tone(path.join(root, "assets", "bgm", "calm.mp3"), 4, 220);

@@ -53,6 +53,8 @@ export interface SfxCue {
 }
 
 export interface MixWithSpecOptions extends MixOptions {
+  /** Preserve stereo scores. FFmpeg 9.1 can stall encoding mono AAC at 192k. */
+  stereo?: boolean;
   sfxCues?: SfxCue[];
   bgmFadeInSec?: number;
   bgmFadeOutSec?: number;
@@ -357,12 +359,18 @@ export async function mixTracksWithSpec(
   // reusing the same label as BOTH a sidechain input AND an amix input
   // in the same graph; using [0:a] sidesteps it. See
   // buildMixFilterGraph() for the full explanation.
-  const mixInputs = ["[0:a]", `[${bgmLabel}]`, ...sfxMergeLabels].join("");
+  if (opts.stereo) filterParts.push("[0:a]aformat=channel_layouts=stereo[dry]");
+  const mixInputs = [
+    opts.stereo ? "[dry]" : "[0:a]",
+    `[${bgmLabel}]`,
+    ...sfxMergeLabels,
+  ].join("");
   const mixFilter = `${mixInputs}amix=inputs=${2 + sfxMergeLabels.length}:duration=longest:dropout_transition=0:normalize=0[out]`;
   filterParts.push(mixFilter);
 
   const mapArgs: string[] = ["-map", "[out]"];
   const codecArgs: string[] = ["-c:a", "aac", "-b:a", "192k"];
+  if (opts.stereo) codecArgs.push("-ac", "2");
   if (videoIndex !== null) {
     mapArgs.push("-map", `${videoIndex}:v`, "-c:v", "copy");
   }

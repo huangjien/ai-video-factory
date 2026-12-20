@@ -94,6 +94,7 @@ export {
   type StructuredParser,
 } from "./structured-agent.js";
 export { GLMProvider, type GLMProviderOptions } from "./glm.js";
+export { DeepSeekProvider, type DeepSeekProviderOptions } from "./deepseek.js";
 export { MiniMaxProvider, type MiniMaxProviderOptions } from "./minimax.js";
 export { OpenAIProvider, type OpenAIProviderOptions } from "./openai.js";
 export { GeminiProvider, type GeminiProviderOptions } from "./gemini.js";

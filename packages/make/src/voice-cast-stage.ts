@@ -359,15 +359,28 @@ async function revoiceScene(opts: {
 }): Promise<{ segments: number; voices: number }> {
   const roles = opts.decision.dialogue[opts.scene.id] ?? {};
   const segments = segmentsFor(opts.scene.narration, roles);
-  const parts: { file: string; speaker: string }[] = [];
-  for (const [i, segment] of segments.entries()) {
+  return joinSpeech(opts, segments, async (segment) => {
     const voice =
       segment.speaker === "narrator"
         ? { voice: opts.narrator.voice }
         : opts.decision.cast[segment.speaker]!;
-    const done = await opts.synthesize(segment, voice);
+    return (await opts.synthesize(segment, voice)).file;
+  });
+}
+
+/** Join directly authored speech and automatically cast speech identically. */
+export async function joinSpeech<
+  T extends VoiceSegment & { pauseAfter?: number },
+>(
+  opts: { workDir: string; target: string },
+  segments: T[],
+  synthesize: (segment: T, index: number) => Promise<string>,
+) {
+  const parts: { file: string; speaker: string }[] = [];
+  for (const [i, segment] of segments.entries()) {
+    const file = await synthesize(segment, i);
     const wav = path.join(opts.workDir, `${String(i).padStart(4, "0")}.wav`);
-    await toMonoWav(done.file, wav);
+    await toMonoWav(file, wav);
     parts.push({ file: wav, speaker: segment.speaker });
   }
   const list: string[] = [];
@@ -378,9 +391,10 @@ async function revoiceScene(opts: {
         `gap-${String(i).padStart(4, "0")}.wav`,
       );
       const seconds =
-        parts[i - 1]!.speaker === part.speaker
+        segments[i - 1]!.pauseAfter ??
+        (parts[i - 1]!.speaker === part.speaker
           ? PAUSE_SAME_SPEAKER_SEC
-          : PAUSE_SPEAKER_CHANGE_SEC;
+          : PAUSE_SPEAKER_CHANGE_SEC);
       await writeSilence(gap, seconds);
       list.push(gap);
     }

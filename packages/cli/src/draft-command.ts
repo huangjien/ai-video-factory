@@ -4,6 +4,7 @@ import path from "node:path";
 import { existsSync } from "node:fs";
 import { safeGitHead, initState, writeProjectState } from "@video/workflow";
 import {
+  DeepSeekProvider,
   GLMProvider,
   MiniMaxProvider,
   GeminiProvider,
@@ -196,6 +197,7 @@ export interface DraftOptions {
 
 export function providerInstance(name: string): Provider {
   if (name === "glm") return new GLMProvider();
+  if (name === "deepseek") return new DeepSeekProvider();
   if (name === "minimax") return new MiniMaxProvider();
   if (name === "openai") return new OpenAIProvider();
   if (name === "gemini") return new GeminiProvider();
@@ -1545,9 +1547,9 @@ export function registerDraft(program: Command): void {
     )
     .option(
       "--image-provider <provider>",
-      "scene-image provider stamped into article.md: minimax | mock | none (default in llm.yaml routing.scene_image)",
+      "scene-image provider stamped into article.md: minimax | hybrid (base + key per scene) | mock | none (default in llm.yaml routing.scene_image)",
       (v) => {
-        const allowed = ["minimax", "mock", "none"];
+        const allowed = ["minimax", "hybrid", "mock", "none"];
         if (!allowed.includes(v)) {
           throw new Error(
             `--image-provider must be ${allowed.join("|")}, got: ${v}`,

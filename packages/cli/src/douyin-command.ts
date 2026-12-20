@@ -3,7 +3,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
-import { GLMProvider, loadProviderConfig, MiniMaxProvider } from "@video/llm";
+import { DeepSeekProvider,
+  GLMProvider, loadProviderConfig, MiniMaxProvider } from "@video/llm";
 import {
   callDouyin,
   cutVertical,
@@ -38,6 +39,7 @@ export interface DouyinOptions {
 
 function providerInstance(name: string): Provider {
   if (name === "glm") return new GLMProvider();
+  if (name === "deepseek") return new DeepSeekProvider();
   if (name === "minimax") return new MiniMaxProvider();
   throw new Error(`unknown provider: ${name}`);
 }

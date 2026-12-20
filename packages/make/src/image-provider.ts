@@ -12,6 +12,7 @@ export const IMAGE_PROVIDER_VALUES = [
   "minimax-h3",
   "cloudflare-minimax-h3",
   "openai",
+  "hybrid",
   "mock",
   "none",
 ] as const;
@@ -47,6 +48,36 @@ export function imageProviderIsPinned(
   if (explicit !== undefined) return true;
   if (fake) return false;
   return isKnownImageProvider(articleDefault);
+}
+
+/**
+ * The hybrid route's two halves: `base` draws the ordinary shots
+ * (landscape, close-up, single character) and `key` draws the hard ones
+ * (two characters in one frame, an author-marked key shot, a shot the
+ * reviewer rejected). One policy, three readers — the generation step,
+ * the dry-run impact table and the review sheet — so they never
+ * disagree about which model serves a scene.
+ */
+export interface HybridImagePolicy {
+  base: ImageProviderName;
+  key: ImageProviderName;
+}
+
+export const DEFAULT_HYBRID_POLICY: HybridImagePolicy = {
+  base: "minimax",
+  key: "openai",
+};
+
+/** The hybrid policy from `routing.scene_image.hybrid` (llm.yaml).
+ *  Falls back to the default pair when the config has none. */
+export function hybridImagePolicy(): HybridImagePolicy {
+  try {
+    const hybrid = mediaRouting("scene_image").hybrid;
+    if (hybrid === undefined) return DEFAULT_HYBRID_POLICY;
+    return { base: hybrid.base, key: hybrid.key };
+  } catch {
+    return DEFAULT_HYBRID_POLICY;
+  }
 }
 
 /**

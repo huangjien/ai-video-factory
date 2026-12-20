@@ -46,6 +46,7 @@
 | [bgm/japanese-yugen.mp3](../bgm/japanese-yugen.mp3) | `47e9d05f25f7c211a80e7b4870f36a1e1f5ade92f6fd05c29be883159b7b9d30` |
 | [bgm/jazz-the-messenger.license.txt](../bgm/jazz-the-messenger.license.txt) | `e4d115e9b4cf7b898a6799f4ffa60886fc9f2cffeab5071866916622e300e267` |
 | [bgm/jazz-the-messenger.mp3](../bgm/jazz-the-messenger.mp3) | `0a16a0ca0abd8d57e18b9800d660b30d144d94fadf5df0ae588974254ba0a56e` |
+| [bgm/jiuyou-duizhan.mp3](../bgm/jiuyou-duizhan.mp3) | `bd7da327419592fed1511baed4f23c065b38a846f983c90d4667f76c00c34c84` |
 | [bgm/kids-twinkle-twinkle.license.txt](../bgm/kids-twinkle-twinkle.license.txt) | `9496e6533224997cedd6d0b55c3c8894e738153f43c0e7e81df7447ac3799bde` |
 | [bgm/kids-twinkle-twinkle.mp3](../bgm/kids-twinkle-twinkle.mp3) | `7595bfc8ad43dfaf80bf59996e18c6c122bc5c501a095b03a0888a5d12305ddc` |
 | [bgm/light-gravity.license.txt](../bgm/light-gravity.license.txt) | `199f1f3680eb64ec5cbff0813e2d3bedd1ff3b1a6d402c5a38c09653c0f90b01` |
@@ -193,6 +194,16 @@
 | [characters/huashan_old_man/character.yaml](../characters/huashan_old_man/character.yaml) | `509ec8080246444a980c51206387b867a031f5bc2889294b297eaf1580744e9b` |
 | [characters/huashan_old_man/refs/gongbi/v1.jpg](../characters/huashan_old_man/refs/gongbi/v1.jpg) | `f1184b5519dcc347b60b269cfa7dc0e96155f8a8deb1f2f66d6a0ecfcc9f3e71` |
 | [characters/huashan_old_man/refs/gongbi/v2.jpg](../characters/huashan_old_man/refs/gongbi/v2.jpg) | `17b133eb77a353e842bb79fc2102dbb55a32da66d7799ce2f16dc8485908ab37` |
+| [characters/kouji_jiugu/character.yaml](../characters/kouji_jiugu/character.yaml) | `fe5dc3758832c95ebd86617bcf4b2982483f381e2666142f14ea0cc41a894ce7` |
+| [characters/kouji_jiugu/refs/paper-cut/v1.jpg](../characters/kouji_jiugu/refs/paper-cut/v1.jpg) | `22f550f3ca85f403462d658c2950618ac6c401ca97c3684ee428967f716bd7f2` |
+| [characters/kouji_liugu/character.yaml](../characters/kouji_liugu/character.yaml) | `adeef2b090c2e4f7f4de83a8d9fb1831984cf4b86763179c1127d49bea758451` |
+| [characters/kouji_liugu/refs/paper-cut/v1.jpg](../characters/kouji_liugu/refs/paper-cut/v1.jpg) | `22f550f3ca85f403462d658c2950618ac6c401ca97c3684ee428967f716bd7f2` |
+| [characters/kouji_villager/character.yaml](../characters/kouji_villager/character.yaml) | `d5565c23a7eaf2af2df3c68282c729d0f8cf01a01833271ab744c78e4259c3ce` |
+| [characters/kouji_villager/refs/paper-cut/v1.jpg](../characters/kouji_villager/refs/paper-cut/v1.jpg) | `0bc512341657176a6e5c5f06df1a079b3fe345f83429cee8c102defa88e25903` |
+| [characters/kouji_villager/refs/paper-cut/v2.jpg](../characters/kouji_villager/refs/paper-cut/v2.jpg) | `3f76c3dc4b6321c86786bc8d242d42f58583673a0a9ef14b09349f3972e04798` |
+| [characters/kouji_voices/refs/window-placeholder.png](../characters/kouji_voices/refs/window-placeholder.png) | `22f550f3ca85f403462d658c2950618ac6c401ca97c3684ee428967f716bd7f2` |
+| [characters/kouji_woman/character.yaml](../characters/kouji_woman/character.yaml) | `084c85662a8c112d2d5b18055a7fa8bd6795096db101bf0cde32255724b674b8` |
+| [characters/kouji_woman/refs/paper-cut/v1.jpg](../characters/kouji_woman/refs/paper-cut/v1.jpg) | `9c91450e5b34becf15554d48b6d78b46ba9dc1d7a36d9cc52a8be6c5bce2cab9` |
 | [characters/li_shimin/character.yaml](../characters/li_shimin/character.yaml) | `4695396c4a3226a59a31beec329c2a0b31a0289ccdd183ea0ceb7917a4c01453` |
 | [characters/li_shimin/refs/gongbi/v2.jpg](../characters/li_shimin/refs/gongbi/v2.jpg) | `89c0f633c0522e4fbbb46cefc4a49ff7ee46a35f0ce63476cb3cfbdd7389b213` |
 | [characters/li_shimin/refs/gongbi/v3.jpg](../characters/li_shimin/refs/gongbi/v3.jpg) | `46f1ef3b2b19158ce616d1872db219ad652b61f17ae4330ff61eae554917b86f` |

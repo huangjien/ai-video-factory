@@ -18,6 +18,7 @@ const KEY_BY_NAME: Record<GeneratorName, string> = {
   openai: "OPENAI_API_KEY",
   gemini: "GEMINI_API_KEY",
   glm: "GLM_API_KEY",
+  deepseek: "DEEPSEEK_API_KEY",
 };
 
 /** The env var for any chat provider — the cost-ordered chains name

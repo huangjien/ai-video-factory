@@ -1,0 +1,44 @@
+schema: character-profile/1
+id: kouji_woman
+name: 卖药女子（原文未具名）
+identity:
+  era_region: 清代北方村落（《聊斋志异·口技》，地点未写明，按蒲松龄故里风物推定）
+  role: 走方行医的少女；白日不开方，入夜独闭斗室「问神」——满屋神仙 voices 其实全是她一张嘴
+anchors:
+  face_shape:
+    value: 圆脸稚气未脱，眉目干净，眼睛黑亮爱观察，薄唇微抿；神情沉静，不像江湖人倒像学生
+    basis: inferred
+    note: 原文只写「年十有四五」，容貌由本片定妆；「沉静」支撑她独居斗室演一夜的胆气
+  hair:
+    value: 十四五岁未婚少女发式：头发分两侧绾成垂鬟（丫角），系青色头绳，无簪环无脂粉
+    basis: inferred
+    note: 未婚少女垂鬟为清代习惯装束；无饰物呼应「携一药囊」的寒素行头
+  silhouette:
+    value: 身量瘦小挺直，肩背微弓——常年背药囊赶路的体态；站定后不动，像钉在地上
+    basis: inferred
+    note: 背药囊的劳碌与斗室端坐整夜的身体记忆
+  costume:
+    value: 灰蓝粗布上袄（窄袖，袖口向上束起露出内里旧色），靛青布裙，白布袜黑布鞋；肩背一只米白粗布药囊，束口麻绳，囊口露几束干草药
+    basis: inferred
+    note: 「携一药囊，售其医」——药囊是全片标志道具，scene_2 进村、scene_10 授药都在
+  props:
+    value: 粗布药囊（随身）；竹帚（scene_3 扫门口，用完倚在门边）
+    basis: inferred
+    note: 改编稿 scene_2/scene_3/scene_10 visual
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Crisp_Girl
+    provider: minimax
+    note: 清脆的年轻女声——她的问话（「九姑来了吗」「腊梅跟着九姑来了吗」）是她自己的声音，与随后她变出的诸声必须听得出是两个人
+  en-US:
+    voice_id: en-US-AvaNeural
+    provider: edge
+    note: 明快的少女声（若做英文版）；与 JennyNeural（九姑）不撞
+variants: []
+references:
+  - style: paper-cut
+    version: v1
+    status: approved
+    file: refs/paper-cut/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-20T00:14:33.359Z

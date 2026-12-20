@@ -3,6 +3,7 @@ import { parse as parseYaml } from "yaml";
 import {
   chatWithFallback,
   extractFencedYaml,
+  DeepSeekProvider,
   GLMProvider,
   loadProviderConfig,
   MiniMaxProvider,
@@ -368,6 +369,7 @@ export function parseJudgeRanking(
 
 function providerInstance(name: string): Provider {
   if (name === "glm") return new GLMProvider();
+  if (name === "deepseek") return new DeepSeekProvider();
   if (name === "minimax") return new MiniMaxProvider();
   throw new Error(`unknown provider: ${name}`);
 }

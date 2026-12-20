@@ -23,9 +23,10 @@ metadata:
 - 只有用户或操作员明确要求制作 footage 时才调用 `video make-footage`。
 - 首帧即真相：图生视频 take 从关键帧继承一切——画面里不该出现的人/物必须先从关键帧里去掉，只改生成提示词拦不住参考帧；修 take 前先目检首帧，首帧有错就先重出关键帧、再重出 take（2026-12-05《毛大福》scene-14b：清朝官服只改提示词重出一次无效，重出首帧后才修掉）。
 - 定妆时同步选定有台词角色的中英文音色，并记录选声依据。
-- 新项目未指定图片风格时，按[图片风格选用](references/rendering-and-visuals.md#图片风格选用)比较不同预设，多试近期少用且适合题材的风格。
+- 新项目未指定图片风格时，按[图片风格选用](references/rendering-and-visuals.md#图片风格选用)比较不同预设，多试近期少用且适合题材的风格。剪纸（paper-cut）和木刻（woodcut）静态感强、不适合动态展示，少用；仅当题材确实需要且用户点名时才选（2026-12-20 用户反馈）。
 - 用 `video status` 和 run 日志核对进度。在生产日志里补记 CLI 未捕获的操作、用量、耗时和可核实的费用。
 - 首选 MiniMax。手工出图时，先实际尝试主服务。备用服务必须支持场景所需的参考图，以保留角色身份。使用 OpenAI 需要明确选择。
+- 混合方案（2026-12-20 用户确认）：`image_provider: hybrid` 时按镜头选模型——常规镜头走 base（minimax），同框多角色、作者标记的关键镜头、审核否决需要重画的镜头走 key（openai）。规则只有一份（`packages/make/src/scene-image-routing.ts`），出图、干跑预估表和审稿页读同一份。不要自行改写规则；改策略改 `config/llm.yaml` 的 `routing.scene_image.hybrid`。
 - 场景角色多于 1 个时用 H3-Image（2026-12-12 用户规则）：image-01 只收 1 张 subject reference，装不下多角色；`routing.scene_image.reference_fallback` 已把多 reference 场景路由到 `minimax-h3`（edit 端点 1–16 张 reference，每人挂定妆图）。单角色场景仍走 image-01，多张 reference 不再砍成 1 张。
 - For end-to-end creation, follow [the project lifecycle](workflows/project-lifecycle.md). Load it when operating commands or handling draft/review/revise.
 - If a user asks about visuals, image generation, captions, or rendering behavior, load [rendering and visuals](references/rendering-and-visuals.md).

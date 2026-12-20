@@ -33,7 +33,7 @@ The Remotion registry also supports `Paragraph`, `CodeBlock`, `Image`,
 
 新项目未指定 `image_style` 时，先用 `video prompts show image-styles.yaml` 浏览预设。根据题材、时代和情绪，选两到三个画面语言差异明显的候选，其中至少一个近期少用。比如都市悬疑可比较 `film-noir` 与 `german-expressionist-film`，生态未来题材可比较 `solarpunk` 与 `mid-century-modern`。
 
-有试图环节时，用同一代表性镜头比较候选，保持主体、构图、参考图和模型相同。对照人物辨识度、氛围和字幕区，再把选中的风格写进 `article.md` 的 `image_style`。正片沿用选定风格，让不同项目之间有变化，同一部片内保持连贯。
+有试图环节时，用同一代表性镜头比较候选，保持主体、构图、参考图和模型相同。对照人物辨识度、氛围和字幕区，再把选中的风格写进 `article.md` 的 `image_style`。正片沿用选定风格，让不同项目之间有变化，同一部片内保持连贯。剪纸（paper-cut）与木刻（woodcut）静态感强、动态展示效果差，选题时降权，仅当题材确实需要且用户点名时才选（2026-12-20 用户反馈）
 
 新增风格参考[《42 种艺术风格图鉴》](https://vault-studio-psi.vercel.app/md/wiki/sources/42-art-styles)。文人画可从现有 `ink-wash` 入手，工笔用 `gongbi`。苏联蒙太奇主要靠镜头之间的剪辑关系表达。第 33–42 项适用于写作和叙事。
 
@@ -234,6 +234,32 @@ Scene images route by how many cast references they carry:
 The mechanism is declarative: `routing.scene_image.reference_fallback` (llm.yaml) lists H3-Image behind image-01, and `generateWithChain` filters providers by `referenceCount <= maxReferenceImages` — a 3-reference scene silently drops image-01 and lands on H3-Image. `attachedCastReferences(chain)` returns the cap the caller slices to; with H3-Image in the chain the cap is unbounded, so nothing is sliced. The cast block names every attached reference image; characters beyond the cap keep their anchors in the brief only.
 
 Two failure modes this replaces (both hit one film on 2026-12-12): `expandScenePrompt` dropping `trailingBlockReserve` (brief + cast block crossed the 1500-char cap; every cast scene rejected locally), and the reference cap filtering out the only provider ("no reference-capable image provider available" on every multi-character scene).
+
+**A locked provider that cannot carry every reference now fails loudly.** `image_provider: minimax` (image-01) takes ONE character reference; a scene with two of them used to lose the second silently. The run now stops with the fix in the message (`switch the lock to minimax-h3, cloudflare-minimax-h3 or openai`). `openai` and the h3 providers take many references, so the hybrid route's key model is never the reason a shot fails.
+
+### The hybrid route — one model for ordinary shots, the key model for the hard ones (2026-12-20)
+
+`image_provider: hybrid` splits ONE film across two models. Measured on 《酒友》(2026-12-20): MiniMax drew the snow, candle and fox close-ups well but dropped one of two characters in eleven frames and drifted a face between scenes; OpenAI held both characters but costs 79–95% more per frame. The route spends the expensive model only where the cheap one fails.
+
+| Scene | Model | Rule |
+|---|---|---|
+| landscape, close-up, one character | `base` (minimax image-01) | the default |
+| **two or more characters on screen** | `key` (openai) | image-01 drops one of them |
+| `key_shot: true` in the scene block | `key` | the author marked this shot |
+| a shot the reviewer rejected | `key` | the cheap model already had its chance — the pin lives in `assets/images/scene-routes.yaml`, so it survives the approval that clears the rejection |
+| `image_provider: <model>` in the scene block | that model | the author's per-scene pin wins over every rule |
+
+The pair lives in `routing.scene_image.hybrid` (llm.yaml): `base` and `key`. The RULES live in `packages/make/src/scene-image-routing.ts` — one implementation, read by the generation step, the dry-run impact table and the review sheet, so the table can never promise a spend the run does not make.
+
+What the route changes in the rest of the pipeline:
+
+- **The cache key names the model that will draw the scene.** A scene moved to the key model has a different picture identity, so it regenerates; every other scene stays cached.
+- **The style-drift gate accepts the declared pair.** `assertUniformImageServing` still fails on a THIRD model family — the hybrid is a declared mix, not a free-for-all.
+- **The impact table prints the split** (`by provider: minimax → scene_1, scene_3; openai → scene_5`) before the spend.
+- **The review sheet labels every shot** with its model and the reason.
+- **`video visuals --reject <n>` pins the shot to the key model** (hybrid films only) and writes `assets/images/scene-routes.yaml`. The pin is a project file, not a checkpoint field: the approval that clears the rejection must not send the shot back to the cheap model. The article's own per-scene `image_provider:` pin wins over the file.
+- **Credentials are checked before the spend**: a key scene without `OPENAI_API_KEY` fails the run instead of half-drawing the film.
+- Character sheets (定妆图) are the other half of the scheme — `video character sheet <id> --provider openai` draws the turnaround every scene's likeness leans on.
 
 **Iterating on a bad image.** Change one instruction at a time, then
 `video make <project> --dry-run` to see which scene images that change would

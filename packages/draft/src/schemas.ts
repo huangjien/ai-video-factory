@@ -63,6 +63,21 @@ export const ArticleFrontmatterSchema = z
      *  parsing); resolveImageStyle coerces unknown values to
      *  flat-vector at the use site. */
     image_style: z.string().optional(),
+    story: z
+      .object({
+        art: z.string().trim().min(1),
+        roles: z.record(
+          z
+            .object({
+              voice: z.string().trim().min(1).optional(),
+              look: z.string().trim().min(1).optional(),
+              changes: z.record(z.string().trim().min(1)).optional(),
+            })
+            .strict(),
+        ),
+      })
+      .strict()
+      .optional(),
     /** 2026-11-20: video format — the single source for frame dims.
      *  landscape = 1920×1080 (default, all legacy articles), vertical =
      *  1080×1920 (Shorts/抖音). The storyboard compiler, image prompts and
@@ -139,6 +154,27 @@ export const SceneBlockSchema = z
             duration: z.number().int().positive(),
             caption: z.string().min(1),
             visual: z.string().min(1),
+            on_screen: z.array(z.string().min(1)).optional(),
+            pauses: z
+              .array(
+                z
+                  .object({
+                    after: z.string().min(1),
+                    seconds: z.number().positive().max(30),
+                  })
+                  .strict(),
+              )
+              .optional(),
+            speakers: z.array(z.string().min(1)).optional(),
+            /** 2026-12-20 hybrid route: pin this scene's image model
+             *  ("minimax", "openai", …). Typo-tolerant plain string like
+             *  image_style — the use site resolves the name and fails
+             *  loudly on an unknown one. */
+            image_provider: z.string().optional(),
+            /** 2026-12-20 hybrid route: this shot is a key shot, so the
+             *  hybrid's key model draws it. z.unknown + truthiness at the
+             *  use site — same tolerance as require_visual_approval. */
+            key_shot: z.unknown().optional(),
             narration: z.string().min(1),
             /** Explicit component routing (2026-11): names the component
              *  this scene renders as, overriding the keyword classifier.

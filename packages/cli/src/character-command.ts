@@ -239,15 +239,25 @@ export async function runCharacter(
       // from the h3 providers or the reference would fight the scenes'
       // register (2026-12-16 绿门, ghibli).
       opts.provider !== "minimax-h3" &&
-      opts.provider !== "cloudflare-minimax-h3"
+      opts.provider !== "cloudflare-minimax-h3" &&
+      // The hybrid route's key model draws the 定妆 sheet: a turnaround
+      // is the reference every scene leans on, so it gets the model that
+      // keeps a face (2026-12-20 混合方案).
+      opts.provider !== "openai"
     ) {
       console.error(
-        "character: only minimax (image-01) and mock are available",
+        "character: sheet providers are minimax (image-01), minimax-h3, cloudflare-minimax-h3, openai and mock",
       );
       return 1;
     }
+    // `openai` has no entry in routing.character_sheet's fallback table,
+    // so it is a chain-of-one — the same rule the scene-image route uses.
+    const sheetRoute = mediaRouting("character_sheet");
     const chain = createImageChain(
-      providerChain(mediaRouting("character_sheet"), opts.provider),
+      providerChain(
+        sheetRoute,
+        opts.provider as typeof sheetRoute.default | undefined,
+      ),
     );
     const prompt = buildSheetPrompt(profile, resolvedStyle, opts.variant);
     let bytes: Uint8Array;
@@ -311,7 +321,7 @@ export function registerCharacter(program: Command): void {
     )
     .option(
       "--provider <p>",
-      "image provider for a generated sheet: minimax | mock (default in llm.yaml routing.character_sheet)",
+      "image provider for a generated sheet: minimax | minimax-h3 | cloudflare-minimax-h3 | openai | mock (default in llm.yaml routing.character_sheet)",
     )
     .action(
       async (

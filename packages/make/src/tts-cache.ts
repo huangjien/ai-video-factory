@@ -1,3 +1,4 @@
+import { planStory, type StoryLine } from "./story.js";
 import { createHash } from "node:crypto";
 import type { ParsedArticle } from "@video/draft";
 import { defaultModel, mediaRouting } from "@video/llm";
@@ -100,6 +101,7 @@ export function ttsCacheProviderName(
  * identity, not to the render settings.
  */
 export interface TtsScene {
+  lines?: StoryLine[];
   id: string;
   narration: string;
   durationSec: number;
@@ -188,8 +190,13 @@ export interface TtsCacheKeyInput {
  * scene's identity. The render and the dry-run read them through here, so
  * one of them cannot pick up a field the other drops.
  */
-export function ttsScenesFromArticle(article: ParsedArticle): TtsScene[] {
-  return article.scenes.map((s) => ({
+export function ttsScenesFromArticle(
+  article: ParsedArticle,
+  useCast = true,
+): TtsScene[] {
+  const story = useCast ? planStory(article) : undefined;
+  return article.scenes.map((s, i) => ({
+    ...(story ? { lines: story[i]!.lines } : {}),
     id: s.id,
     narration: s.narration,
     durationSec: s.duration,
@@ -213,7 +220,9 @@ export function ttsCacheInputsFor(
 ): TtsCacheKeyInput {
   return {
     narration: scene.narration,
-    voice: settings.voice,
+    voice: scene.lines
+      ? JSON.stringify(["story/1", settings.voice, scene.lines])
+      : settings.voice,
     pauseSec: settings.pauseSec,
     providerName: settings.providerName,
     language: settings.language,

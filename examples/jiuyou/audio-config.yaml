@@ -1,0 +1,9 @@
+voice: Chinese (Mandarin)_Radio_Host
+bgm: jiuyou-duizhan
+bgm_attenuation_db: -14
+bgm_fade_in_sec: 3
+bgm_fade_out_sec: 2.8
+pause_between_sentences_sec: 0.55
+sfx: {}
+tts_text_substitutions:
+  - 四十多石 -> 四十多担

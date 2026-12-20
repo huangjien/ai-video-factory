@@ -1,3 +1,5 @@
+import { planStory } from "./story.js";
+export { planStory } from "./story.js";
 import { generateMotion } from "./motion.js";
 import { projectReferences } from "./project-references.js";
 import { execFile } from "node:child_process";
@@ -32,6 +34,7 @@ import {
   cooldownRemainingMs,
   CooldownActiveError,
   GeminiProvider,
+  DeepSeekProvider,
   GLMProvider,
   chatWithFallback,
   isRateLimitError,
@@ -47,6 +50,7 @@ import {
   type Provider,
 } from "@video/llm";
 import {
+  joinSpeech,
   applyVoiceCast,
   runVoiceCast,
   type SynthesizeSegment,
@@ -131,11 +135,14 @@ import {
 import { planImageScenes, replacedSceneNumbers } from "./image-plan.js";
 import {
   isKnownImageProvider,
+  hybridImagePolicy,
   imageProviderIsPinned,
   resolveImageProvider,
   workspaceRootFor,
   type ImageProviderName,
 } from "./image-provider.js";
+import { planSceneImageProviders } from "./scene-image-routing.js";
+import { readSceneRoutes } from "./scene-routes.js";
 import { inspectFootage } from "@video/video-renderer";
 import {
   imageCacheKey,
@@ -200,11 +207,22 @@ export {
 export { computeMakeImpact, formatImpact } from "./impact.js";
 export {
   isKnownImageProvider,
+  hybridImagePolicy,
   imageProviderIsPinned,
   resolveImageProvider,
   workspaceRootFor,
+  DEFAULT_HYBRID_POLICY,
+  type HybridImagePolicy,
   type ImageProviderName,
 } from "./image-provider.js";
+export {
+  groupRoutesByProvider,
+  planSceneImageProviders,
+  sceneCharacterCount,
+  sceneProviderOverride,
+  type SceneImageRoute,
+  type SceneImageRouteReason,
+} from "./scene-image-routing.js";
 export {
   planOverridesMigration,
   type MigrationEntry,
@@ -235,6 +253,11 @@ export {
   visualsGateState,
   writeVisualsCheckpoint,
 } from "./visual-cache.js";
+export {
+  readSceneRoutes,
+  sceneRoutesPath,
+  writeSceneRoute,
+} from "./scene-routes.js";
 export {
   parseImageSourcesMode,
   resolveHistoricalSources,
@@ -661,6 +684,7 @@ export async function runMake(
   try {
     const parsed = parseArticleWithRecovery(articleMd);
     article = parsed.article;
+    planStory(article);
     if (parsed.recoveredCount > 0) {
       report.steps.push({
         name: "recover-narrations",
@@ -765,6 +789,12 @@ export async function runMake(
       );
       narration.provider = resolved.provider;
       narration.voice = resolved.voice;
+      if (article.frontmatter.story)
+        return [
+          opts.voiceCast === "off"
+            ? "story: narrator only"
+            : "story: authored speakers, no adviser",
+        ];
       voiceCast = await runVoiceCast({
         projectRoot: opts.projectRoot,
         article,
@@ -827,7 +857,11 @@ export async function runMake(
         opts.projectRoot,
         article,
         audioConfig,
-        { fake: opts.fake === true, narration },
+        {
+          fake: opts.fake === true,
+          narration,
+          useCast: opts.voiceCast !== "off",
+        },
         deps.mp3ToWav,
         emit,
       );
@@ -1387,9 +1421,13 @@ export function createImageChain(
  * Throws when this run's scene frames were served by more than one
  * image model. Records with an empty servedBy (legacy sidecars, archive
  * borrows) are skipped: unknown must not fail, known-but-mixed must.
+ *
+ * `allowed` lists the model families a DECLARED route may use — the
+ * hybrid route's base and key models. Every other mix still fails.
  */
 export function assertUniformImageServing(
   servedByScene: readonly { scene: number; servedBy: string }[],
+  opts?: { allowed?: readonly string[] },
 ): void {
   // cloudflare-minimax-h3 IS minimax-h3 behind a gateway — same model, no
   // style consequence. Only a different MODEL FAMILY counts as drift.
@@ -1400,6 +1438,8 @@ export function assertUniformImageServing(
     .map((r) => ({ ...r, family: familyOf(r.servedBy) }));
   const models = [...new Set(known.map((r) => r.family))];
   if (models.length <= 1) return;
+  const allowed = opts?.allowed ?? [];
+  if (models.every((m) => allowed.includes(m))) return;
   const table = models
     .map(
       (m) =>
@@ -1414,6 +1454,30 @@ export function assertUniformImageServing(
       `Pin one model via article.md image_provider (or --image-provider) and re-run — ` +
       `frames already from the right model stay cached.`,
   );
+}
+
+/** The model families a hybrid film may draw with: the base chain and
+ *  the key chain, with the Cloudflare gateway counted as the model
+ *  behind it. Any other model sneaking in still trips the drift gate. */
+function hybridFamilies(
+  policy: { base: ImageProviderName; key: ImageProviderName },
+  route: {
+    default: string;
+    fallback?: Partial<Record<string, string[]>> | undefined;
+    reference_fallback?: Partial<Record<string, string[]>> | undefined;
+  },
+): string[] {
+  const families = new Set<string>();
+  for (const provider of [policy.base, policy.key]) {
+    for (const name of providerChain(
+      route,
+      provider as typeof route.default,
+      true,
+    )) {
+      families.add(name.replace(/^cloudflare-/, ""));
+    }
+  }
+  return [...families];
 }
 
 /** One abandoned chain entry: the provider that was tried (or skipped
@@ -1605,6 +1669,7 @@ export function buildCastBlock(
 function visualChatProvider(name: string): Provider {
   if (name === "minimax") return new MiniMaxProvider();
   if (name === "glm") return new GLMProvider();
+  if (name === "deepseek") return new DeepSeekProvider();
   if (name === "openai") return new OpenAIProvider();
   if (name === "gemini") return new GeminiProvider();
   throw new Error(`Unsupported provider in roles.visual: ${name}`);
@@ -1664,16 +1729,48 @@ export async function generateSceneVisuals(
   const refs = projectReferences(projectRoot);
   const isMock = opts.provider === "mock";
   const route = mediaRouting("scene_image");
-  // `openai` is a chain-of-one: it has no entry in routing.scene_image's
-  // fallback tables, so providerChain must not narrow the preference away.
-  const preferred = opts.provider as typeof route.default;
-  const chain = createImageChain(providerChain(route, preferred));
-  const referenceChain = createImageChain(
-    providerChain(route, preferred, true),
-  );
-  const reqSize = requestedImageSize(opts.provider, article.frontmatter.format);
-  const reqWidth = reqSize.width;
-  const reqHeight = reqSize.height;
+  // The hybrid route (2026-12-20): the film may name "hybrid", and then
+  // EVERY SCENE PICKS ITS MODEL — the cheap one for ordinary shots, the
+  // key one for the hard ones (two characters in a frame, a marked key
+  // shot, a rejected shot). The rule set lives in
+  // scene-image-routing.ts, so the dry-run table and this run agree.
+  const hybrid = opts.provider === "hybrid";
+  const policy = hybridImagePolicy();
+  const routes = planSceneImageProviders({
+    article,
+    provider: opts.provider,
+    policy,
+    overrides: readSceneRoutes(projectRoot),
+  });
+  // A model in the route that cannot run must fail BEFORE the spend, not
+  // at the first scene that needs it.
+  for (const provider of new Set(routes.map((r) => r.provider))) {
+    if (
+      provider === "cloudflare-minimax-h3" &&
+      !hasCloudflareImageCredentials()
+    )
+      throw new Error(
+        "image_provider cloudflare-minimax-h3 requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN",
+      );
+  }
+  // One chain per model in play — a provider instance holds an HTTP
+  // client, so the chain is built once and shared by every scene.
+  const chains = new Map<string, { name: string; provider: ImageProvider }[]>();
+  const chainFor = (
+    provider: ImageProviderName,
+    withReferences = false,
+  ): { name: string; provider: ImageProvider }[] => {
+    const key = `${provider}:${withReferences ? "ref" : "plain"}`;
+    const cached = chains.get(key);
+    if (cached) return cached;
+    // `openai` is a chain-of-one: it has no entry in routing.scene_image's
+    // fallback tables, so providerChain must not narrow the preference away.
+    const built = createImageChain(
+      providerChain(route, provider as typeof route.default, withReferences),
+    );
+    chains.set(key, built);
+    return built;
+  };
 
   // v0.6: image-style preset from article.md frontmatter (`image_style:`),
   // defaulting to flat-vector. Shapes prompt expansion + the fallback line.
@@ -1681,7 +1778,8 @@ export async function generateSceneVisuals(
 
   // Clip briefs and source planning have separate prompt contracts.
   const expansionProvider = isMock ? null : new MiniMaxProvider();
-  const visualRoute = isMock ? null : loadProviderConfig().visual;
+  const story = planStory(article);
+  const visualRoute = isMock || story ? null : loadProviderConfig().visual;
   const imagePromptProvider = visualRoute
     ? visualChatProvider(visualRoute.primary)
     : null;
@@ -1706,7 +1804,7 @@ export async function generateSceneVisuals(
   // fail — a picture archive being down must not fail a render.
   const sourceMode = resolveImageSourcesMode(
     opts.sources,
-    article.frontmatter.historical_images,
+    article.frontmatter.historical_images ?? (story ? "off" : undefined),
   );
   const historical = await resolveHistoricalSources({
     projectRoot,
@@ -1770,16 +1868,28 @@ export async function generateSceneVisuals(
   ): Promise<{ lines: string[]; generated: string | null }> => {
     const lines: string[] = [];
     const scene = article.scenes[i]!;
-    const visual = scene.visual ?? "";
+    const visual = story?.[i]?.prompt ?? scene.visual ?? "";
     if (!visual || visual.trim().length === 0) {
       // A visual-bearing film with a missing visual line would render a
       // self-drawn component — the thing real runs must never ship.
       if (!isMock) failedScenes.push(i + 1);
       return { lines, generated: null };
     }
-    if (selfRendered.has(i + 1)) return { lines, generated: null };
+    if (!story && selfRendered.has(i + 1)) return { lines, generated: null };
 
     const imagePath = path.join(imageDir, `scene_${i + 1}.jpg`);
+    // The hybrid route decides this scene's model; every other film uses
+    // one model for every scene.
+    const route = routes[i];
+    const sceneProvider = route?.provider ?? opts.provider;
+    const chain = chainFor(sceneProvider);
+    const referenceChain = chainFor(sceneProvider, true);
+    const reqSize = requestedImageSize(
+      sceneProvider,
+      article.frontmatter.format,
+    );
+    const reqWidth = reqSize.width;
+    const reqHeight = reqSize.height;
     // A borrowed historical picture is an image INPUT, so it joins the cache
     // key exactly like the visual line does. A different picture means a
     // different image.
@@ -1802,19 +1912,20 @@ export async function generateSceneVisuals(
             identities: cast.identities.slice(0, castCap),
             references: cast.references.slice(0, castCap),
           };
-    // Locked non-h3 providers silently IGNORE extra references
-    // (image-01 caps at one) — under a style lock that means a multi-
-    // character scene quietly loses its likenesses. Fail loudly instead.
+    // A locked provider that cannot take every reference SILENTLY drops
+    // the rest (image-01 caps at one) — under a style lock that means a
+    // multi-character scene quietly loses its likenesses. Fail loudly
+    // instead. The cap is the locked chain's own, so the hybrid route
+    // needs no special case: its key model takes every reference.
     if (
       opts.providerLocked === true &&
-      (attachedCast?.references.length ?? 0) > 1 &&
-      opts.provider !== "minimax-h3" &&
-      opts.provider !== "cloudflare-minimax-h3"
+      cast !== null &&
+      cast.references.length > castCap
     ) {
       throw new Error(
-        `scene_${i + 1}: ${attachedCast?.references.length} character references need an h3 provider ` +
-          `(image-01 keeps only one) — image_provider ${opts.provider} is locked; ` +
-          `switch the lock to minimax-h3 or cloudflare-minimax-h3`,
+        `scene_${i + 1}: ${cast.references.length} character references need a provider that takes them ` +
+          `(image-01 keeps only one) — image_provider ${sceneProvider} is locked; ` +
+          `switch the lock to minimax-h3, cloudflare-minimax-h3 or openai`,
       );
     }
     const resolution = cast === null ? sourceResolutions.get(i + 1) : undefined;
@@ -1829,7 +1940,7 @@ export async function generateSceneVisuals(
       sceneNumber: i + 1,
       visual,
       imageStyle,
-      provider: opts.provider,
+      provider: sceneProvider,
       learnedDigest: rulesDigest(learnedImageRules),
       promptRevision: IMAGE_PROMPT_REVISION,
       bakeDigest: bakeDigestFor(i + 1, bakeManifest),
@@ -1838,8 +1949,10 @@ export async function generateSceneVisuals(
       width: reqWidth,
       height: reqHeight,
     });
-    const cacheKeyFor = (digest: string): string => imageCacheKey(keyInput(digest));
+    const cacheKeyFor = (digest: string): string =>
+      imageCacheKey(keyInput(digest));
     const judgment = judgeImageSceneCache({
+      allowAdopt: !story,
       ...keyInput(sourceDigest),
       imageDir,
     });
@@ -1856,11 +1969,21 @@ export async function generateSceneVisuals(
       return { lines, generated: judgment.jpgPath };
     }
     if (existsSync(judgment.jpgPath)) {
-      if (cast === null) await rm(judgment.jpgPath, { force: true });
+      if (!story && cast === null) await rm(judgment.jpgPath, { force: true });
       lines.push(
         `scene_${i + 1}: stale image — regenerating (${judgment.reason ?? "inputs changed"})`,
       );
     }
+    // The scene will be drawn now — the model must be runnable. A cached
+    // scene never reaches this line, so a re-run of a finished film does
+    // not need the other model's credentials.
+    if (
+      sceneProvider === "openai" &&
+      !(process.env["OPENAI_API_KEY"] ?? "").trim()
+    )
+      throw new Error(
+        `scene_${i + 1}: the hybrid route draws this scene with openai — set OPENAI_API_KEY, or change routing.scene_image.hybrid.key in llm.yaml`,
+      );
 
     const itemLabel = `image scene_${i + 1}`;
     const itemAt = { index: i + 1, total };
@@ -2008,6 +2131,17 @@ export async function generateSceneVisuals(
           IMAGE_PROMPT_BUDGET - promptForImage.length,
         );
     }
+    // The 1500-character cap is MiniMax's (image-01 rejects longer
+    // prompts). The key model takes longer briefs, so the cap is the
+    // base model's rule, not the film's.
+    if (
+      story &&
+      sceneProvider !== "openai" &&
+      promptForImage.length > 1500
+    )
+      throw new Error(
+        scene.id + ": story prompt plus references exceeds 1500 characters",
+      );
     // `direct` mode: the borrowed picture IS the frame. No image model, no
     // spend — the archive's own picture becomes the scene.
     if (borrowed !== null && resolution?.mode === "direct") {
@@ -2088,7 +2222,8 @@ export async function generateSceneVisuals(
       emitItem("done");
       lines.push(
         `assets/images/scene_${i + 1}.jpg` +
-          (servedBy !== opts.provider
+          (hybrid ? ` (${sceneProvider})` : "") +
+          (servedBy !== sceneProvider
             ? ` (served by ${servedBy} fallback)`
             : ""),
       );
@@ -2204,9 +2339,12 @@ export async function generateSceneVisuals(
   // configured provider a chance; anything still missing fails the step
   // loudly. Offline/mock runs use a quiet theme background instead.
   if (!isMock && failedScenes.length > 0) {
+    const tried = [
+      ...new Set([...chains.values()].flat().map((c) => c.name)),
+    ].join(" → ");
     throw new Error(
       `image generation failed for scene(s) ${failedScenes.join(", ")} ` +
-        `(tried: ${chain.map((c) => c.name).join(" → ")}) — refusing to ` +
+        `(tried: ${tried}) — refusing to ` +
         `render a self-drawn fallback component. ` +
         // The billing hint already ends with "then re-run make (cached
         // scenes stay cached)" — appending the generic tail would repeat it.
@@ -2223,7 +2361,13 @@ export async function generateSceneVisuals(
   // minimax-h3 and cloudflare-minimax-h3). Fail the run with the scene
   // table; the fix is a locked provider plus a re-run (cached frames
   // from the right model stay cached).
-  assertUniformImageServing(servedByScene);
+  //
+  // The hybrid route (2026-12-20) is the declared exception: its two
+  // models are the policy's own base and key, so the gate accepts that
+  // pair and still catches any THIRD model sneaking in.
+  assertUniformImageServing(servedByScene, {
+    ...(hybrid ? { allowed: hybridFamilies(policy, route) } : {}),
+  });
 
   if (bakeManifest) {
     const baked = await runBakeText({
@@ -2247,9 +2391,11 @@ export async function generateSceneVisuals(
       );
     }
   }
-  for (const { provider: p } of chain) {
-    if ("dispose" in p && typeof p.dispose === "function") {
-      (p as { dispose: () => void }).dispose();
+  for (const built of chains.values()) {
+    for (const { provider: p } of built) {
+      if ("dispose" in p && typeof p.dispose === "function") {
+        (p as { dispose: () => void }).dispose();
+      }
     }
   }
   return outputs;
@@ -2532,6 +2678,7 @@ async function runTts(
   opts: {
     fake?: boolean;
     narration?: { provider?: TTSProvider; voice?: string };
+    useCast?: boolean;
   },
   convertMp3: (
     mp3Bytes: Uint8Array,
@@ -2565,18 +2712,20 @@ async function runTts(
       : undefined;
   const pronunciations = Array.isArray(audioConfig.pronunciations)
     ? audioConfig.pronunciations.filter(
-        (line): line is string => typeof line === "string" && line.includes(" -> "),
+        (line): line is string =>
+          typeof line === "string" && line.includes(" -> "),
       )
     : undefined;
   const substitutions = Array.isArray(audioConfig.tts_text_substitutions)
     ? audioConfig.tts_text_substitutions.filter(
-        (line): line is string => typeof line === "string" && line.includes(" -> "),
+        (line): line is string =>
+          typeof line === "string" && line.includes(" -> "),
       )
     : undefined;
 
   const result = await synthesizeSceneAudio({
     projectRoot,
-    scenes: ttsScenesFromArticle(article),
+    scenes: ttsScenesFromArticle(article, opts.useCast),
     provider,
     voice,
     language: article.frontmatter.language,
@@ -2705,29 +2854,59 @@ export async function synthesizeSceneAudio(
     emitItem("start");
     let result;
     try {
-      result = await withRetry(
-        () =>
-          heartbeat(
-            itemLabel,
-            () =>
-              params.provider.synthesize({
-                text: applySubstitutions(scene.narration, params.substitutions),
-                voice: params.voice,
-                ...(params.pronunciations?.length
-                  ? { pronunciations: params.pronunciations }
-                  : {}),
-                language: params.language,
-                ...(params.pauseSec !== undefined
-                  ? { pauseBetweenSentencesSec: params.pauseSec }
-                  : {}),
-              }),
-            onEvent,
-          ),
-        // Only the rate limit is retried, and only because the pool can
-        // cause it: concurrent scenes may arrive faster than the provider
-        // allows. Everything else fails exactly as the serial loop did.
-        { isRetriable: ttsCallWasRateLimited },
-      );
+      const speak = (text: string, voice: string) =>
+        withRetry(
+          () =>
+            heartbeat(
+              itemLabel,
+              () =>
+                params.provider.synthesize({
+                  text: applySubstitutions(text, params.substitutions),
+                  voice,
+                  ...(params.pronunciations?.length
+                    ? { pronunciations: params.pronunciations }
+                    : {}),
+                  language: params.language,
+                  ...(params.pauseSec !== undefined
+                    ? { pauseBetweenSentencesSec: params.pauseSec }
+                    : {}),
+                }),
+              onEvent,
+            ),
+          // Only the rate limit is retried, and only because the pool can
+          // cause it: concurrent scenes may arrive faster than the provider
+          // allows. Everything else fails exactly as the serial loop did.
+          { isRetriable: ttsCallWasRateLimited },
+        );
+      const lines = scene.lines;
+      if (!lines?.length) result = await speak(scene.narration, params.voice);
+      else if (lines.length === 1)
+        result = await speak(
+          lines[0]!.text,
+          lines[0]!.speaker === "narrator" ? params.voice : lines[0]!.voice,
+        );
+      else {
+        const workDir = await mkdtemp(path.join(tmpdir(), "story-lines-"));
+        const target = path.join(workDir, "scene.wav");
+        try {
+          await joinSpeech({ workDir, target }, lines, async (line, i) => {
+            const part = await speak(
+              line.text,
+              line.speaker === "narrator" ? params.voice : line.voice,
+            );
+            const file = path.join(workDir, "part-" + i + ".audio");
+            await writeFile(file, part.audio);
+            return file;
+          });
+          const audio = await readFile(target);
+          result = {
+            audio,
+            durationMs: Math.round((await probeAudioDuration(target)) * 1000),
+          };
+        } finally {
+          await rm(workDir, { recursive: true, force: true });
+        }
+      }
     } catch (err) {
       // A pending job's on-disk WAV is stale by definition (its cache key
       // did not match, or it was seeded from another project). Synthesis

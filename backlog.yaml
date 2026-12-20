@@ -127,8 +127,26 @@ ideas:
     drafted_at: 2026-11-23 20:40:22.804000+00:00
     links:
       yt-en: https://youtu.be/PU6vSrkdyEQ
+      wechat-zh: https://weixin.qq.com/sph/A5SkCmt7a
+      yt-zh: https://youtu.be/eMpQhS2O7iU
     progress:
       closed: 2026-12-18T12:47:18.126Z
+      publish-wechat-zh: 2026-12-19T21:00:10Z
+    publish:
+      wechat-zh:
+        title: 身体化作世界
+        description: 中国的盘古、印度的原人、北欧的伊米尔——同一个母题：一具身体死后变成世界。为什么三套神话留下了完全不同的秩序？差异不在故事，在神话被谁写、写在哪套制度里。
+        topics:
+          - 神话比较
+          - 中印欧神话
+          - 盘古
+          - 世界神话
+        durationSec: 350.854
+        width: 1920
+        height: 1080
+        visible: 1
+        source: eMpQhS2O7iU
+        publishedAt: 2026-12-19T21:00:10Z
   - id: 2026-11-23-中印欧神话对比-2-人神边界与行动伦理-chinese-indian-europ
     topic: "中印欧神话对比 2：人神边界与行动伦理 Chinese-Indian-European myth 2: the human-divine
       boundary and action ethics"
@@ -664,6 +682,7 @@ ideas:
       bili-zh: https://www.bilibili.com/video/BV12kyqz5Ede
       wechat-short-zh: https://weixin.qq.com/sph/ArRkXB3M4
       yt-short-zh: https://youtu.be/wWztG0sYZGY
+      wechat-zh: https://weixin.qq.com/sph/AO3Of3pbe
     publish:
       wechat-short-zh:
         title: 神话能决定国民性吗？
@@ -679,6 +698,20 @@ ideas:
         visible: 1
         source: wWztG0sYZGY
         publishedAt: 2026-12-18T09:42:06Z
+      wechat-zh:
+        title: 从神话读国民性，缺了一环
+        description: 「中国人和希腊人不一样」「印度人宿命、欧洲人好斗」——这类判断都从神话推起。但神话推不出国民性，能推出的是“一个社会持续从神话里取用什么”。缺的那一环是制度。
+        topics:
+          - 神话比较
+          - 中印欧神话
+          - 国民性
+          - 文化史
+        durationSec: 301.836
+        width: 1920
+        height: 1080
+        visible: 1
+        source: hh6jMal-EMc
+        publishedAt: 2026-12-19T21:02:13Z
     progress:
       publish-wechat-zh: 2026-12-18T09:42:06Z
       closed: 2026-12-18T12:47:23.137Z
@@ -954,8 +987,25 @@ ideas:
     links:
       yt-zh: https://youtu.be/S1KwgFXZjA0
       bili-zh: https://www.bilibili.com/video/BV1oZyWzdEVY
+      wechat-zh: https://weixin.qq.com/sph/AvAmXWK1Q
     progress:
       closed: 2026-12-18T12:47:27.477Z
+      publish-wechat-zh: 2026-12-19T20:44:44Z
+    publish:
+      wechat-zh:
+        title: 肖像不是本人
+        description: 留存下来的肖像，可能比真实容貌缺失更多。我们看到的“本人”，只是证据允许的一种可能。AI用历史文献加三维复原去还原古人的脸——画面可信，不等于结论可靠。
+        topics:
+          - 历史考证
+          - 面部复原
+          - 考古
+          - 美术史
+        durationSec: 192.981
+        width: 1920
+        height: 1080
+        visible: 1
+        source: S1KwgFXZjA0
+        publishedAt: 2026-12-19T20:44:44Z
   - id: 2026-11-19-工笔画-gongbi-painting-the-engineering-of-l
     topic: 工笔画 Gongbi painting, the engineering of line and layered color
     status: drafted
@@ -986,6 +1036,25 @@ ideas:
       vertical-zh: 2026-12-08 19:35:19.356000+00:00
       vertical-en: 2026-12-08 19:35:19.356000+00:00
       closed: 2026-12-08 19:35:19.356000+00:00
+      publish-wechat-zh: 2026-12-19T20:53:49Z
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AKsPSKH4c
+      yt-zh: https://youtu.be/mq1GAUs7Xtw
+    publish:
+      wechat-zh:
+        title: 先看线落在哪
+        description: 把工笔画放大，最先暴露的不是头发丝，而是线有没有落对位置。颜色有多深，不等于细节有多密。工笔的克制：线定形，薄染成色。
+        topics:
+          - 中国画
+          - 工笔画
+          - 绘画技法
+          - 传统绘画
+        durationSec: 329.932
+        width: 1920
+        height: 1080
+        visible: 1
+        source: mq1GAUs7Xtw
+        publishedAt: 2026-12-19T20:53:49Z
   - id: 2026-11-19-为什么静止画面更能讲故事-why-stillness-tells-better-
     topic: 为什么静止画面更能讲故事 Why stillness tells better stories
     status: drafted
@@ -1051,7 +1120,13 @@ ideas:
     project: 说书人传统-the-chinese-oral-storyteller-tradi
     drafted_at: 2026-12-19T15:38:41.746Z
     progress:
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard"],"stopped":"generate-visuals","at":"2026-12-19T16:21:52.301Z"}'
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-19T21:59:59.642Z"}'
+      make-zh: 2026-12-19T22:05:09.648Z
+      publish-yt-zh: 2026-12-19T22:18:46.055Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-19T22:05:09.676Z
   - id: 2026-11-19-中国画颜色的来源-where-chinese-painting-colors-c
     topic: 中国画颜色的来源 Where Chinese painting colors come from
     status: drafted
@@ -2089,6 +2164,8 @@ ideas:
       yt-zh: https://youtu.be/aHKrd5vX52c
       yt-en: https://youtu.be/wsCACnh7ZWo
       wechat-zh: https://weixin.qq.com/sph/A3PRZhF1s
+      wechat-short-zh: https://weixin.qq.com/sph/APGqxWjAS
+      yt-short-zh: https://youtu.be/RczC3wwt2I8
     progress:
       closed: 2026-12-08 23:06:15.949000+00:00
       publish-wechat-zh: 2026-12-14T12:08:36.000Z
@@ -2107,6 +2184,19 @@ ideas:
         visible: 1
         source: aHKrd5vX52c
         publishedAt: 2026-12-14T12:08:36Z
+      wechat-short-zh:
+        title: 十年不换，是隐患
+        description: 一位将军在同一个岗位待上十年，军队往往不当财富，而当隐患。人是单点故障——轮岗的解法不是让节点更可靠，而是让每个节点都能被替换。
+        topics:
+          - 军事组织
+          - 轮岗
+          - 军队制度
+        durationSec: 147.447
+        width: 608
+        height: 1080
+        visible: 1
+        source: RczC3wwt2I8
+        publishedAt: 2026-12-19T20:51:06Z
   - id: 2026-11-19-为什么航母拦阻着舰是最危险的常规作业
     topic: 为什么航母拦阻着舰是最危险的常规作业
     status: drafted
@@ -2164,8 +2254,25 @@ ideas:
     links:
       yt-zh: https://youtu.be/qWaisavWp3E
       bili-zh: https://www.bilibili.com/video/BV1Dosv67EaV
+      wechat-zh: https://weixin.qq.com/sph/AivTNwrqG
     progress:
       closed: 2026-12-18T12:47:37.363Z
+      publish-wechat-zh: 2026-12-19T21:21:01Z
+    publish:
+      wechat-zh:
+        title: 一本正经的胡说
+        description: 模型为什么会编出像样却不存在的答案？成因不止一个：它本来就没有、没兴趣去查、只信自己、偏好长答案。幻觉不是偶发故障，是机制的一部分——高危区在哪，三条防线怎么设。
+        topics:
+          - AI幻觉
+          - 人工智能
+          - 大模型
+          - 开发者
+        durationSec: 180.465
+        width: 1920
+        height: 1080
+        visible: 1
+        source: qWaisavWp3E
+        publishedAt: 2026-12-19T21:21:01Z
   - id: 2026-11-19-为什么预备役存在
     topic: 为什么预备役存在
     status: drafted
@@ -3832,6 +3939,7 @@ ideas:
       bili-zh: https://www.bilibili.com/video/BV1Dv1pz2EQc
       wechat-short-zh: https://weixin.qq.com/sph/A3cpO1bOk
       yt-short-zh: https://youtu.be/gxqAjY8hdEw
+      wechat-zh: https://weixin.qq.com/sph/AlNFhaX9H
     publish:
       wechat-short-zh:
         title: 火神都干什么活？三份考勤表
@@ -3847,6 +3955,20 @@ ideas:
         visible: 1
         source: gxqAjY8hdEw
         publishedAt: 2026-12-18T09:40:27Z
+      wechat-zh:
+        title: 三份考勤表
+        description: 同挂着火神的名号，差事却完全不一样：一个烧宫室，一个把供品送上神界，一个在火山下打铁，还顺手织网。祝融、阿耆尼、赫淮斯托斯，三份差事拼出同一张分工表。
+        topics:
+          - 神话比较
+          - 火神
+          - 世界神话
+          - 文化史
+        durationSec: 378.625
+        width: 1920
+        height: 1080
+        visible: 1
+        source: fOsZv8YyWBA
+        publishedAt: 2026-12-19T21:30:31Z
     progress:
       publish-wechat-zh: 2026-12-18T09:40:27Z
       closed: 2026-12-18T12:47:50.124Z
@@ -4015,8 +4137,42 @@ ideas:
     links:
       yt-zh: https://youtu.be/GYKHvxE7uy4
       bili-zh: https://www.bilibili.com/video/BV1gc1szUEwK
+      wechat-short-zh: https://weixin.qq.com/sph/AGPm31UjW
+      yt-short-zh: https://youtu.be/Wu2xQmG3uwA
+      wechat-zh: https://weixin.qq.com/sph/A0F47Nomn
     progress:
       closed: 2026-12-18T12:47:52.790Z
+      publish-wechat-zh: 2026-12-19T21:19:11Z
+    publish:
+      wechat-short-zh:
+        title: 答案没换，赢家变了
+        description: 两份回答一个字没改，只交换位置，AI 裁判两次都选第一份，赢的却不是同一个答案。位置偏差怎么测、可靠评审怎么建，一条短片讲清。
+        topics:
+          - AI评估
+          - 位置偏差
+          - 模型评审
+          - 人工智能
+        durationSec: 164.56
+        width: 608
+        height: 1080
+        visible: 1
+        source: Wu2xQmG3uwA
+        publishedAt: 2026-12-19T21:19:11Z
+      wechat-zh:
+        title: 换个顺序，答案就变了
+        description: 同一批评审，两份答案只调换位置，AI
+          裁判就改了判。位置偏差怎么测、可靠评审怎么建？把“裁判”当人来测：换顺序、换措辞、换角色，看它的判断还站不站得住。
+        topics:
+          - AI评估
+          - 位置偏差
+          - 可靠评审
+          - 人工智能
+        durationSec: 363.183
+        width: 1920
+        height: 1080
+        visible: 1
+        source: GYKHvxE7uy4
+        publishedAt: 2026-12-19T21:32:26Z
   - id: 2026-11-26-ai能不能先在暗处试错
     topic: AI能不能先在暗处试错？
     status: drafted
@@ -6072,26 +6228,9 @@ ideas:
     duration: 135
     kind: novel
     drop_reason: 篇目太常见
-  - id: 2026-12-16-酒友-蒲松龄
-    topic: 《酒友》｜蒲松龄
-    status: idea
-    source: manual
-    created: 2026-12-16
-    note: 车生每晚要喝三大杯，床头总有酒。围绕一只酒樽拍夜访，靠斟酒、让座和对饮的细节写交情。 按原文顺序揭晓。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第02卷#酒友
-    anchors:
-      - 酒友
-    lang: zh-CN
-    duration: 180
-    kind: novel
-    judge:
-      score: 54
-      rank: 12
-      eligible: true
-      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-口技-蒲松龄
     topic: 《口技》｜蒲松龄
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-16
     note: 少女背药囊进村，称要等到夜里才能问药方。镜头留在听众一侧，用远近、方位和停顿区分屋里的声音。 按原文顺序揭晓。底本
@@ -6106,6 +6245,39 @@ ideas:
       rank: 6
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    drafting_at: 2026-12-19T21:47:17.308Z
+    project: 口技-蒲松龄
+    drafted_at: 2026-12-19T21:54:36.964Z
+    progress:
+      script-review: 2026-12-19T23:16:40.960Z
+      characters: 2026-12-20T00:14:33.833Z
+      storyboard-frames: 2026-12-20T00:38:25.707Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-20T01:06:59.027Z"}'
+      make-zh: 2026-12-20T00:45:57.340Z
+      publish-bili-zh: 2026-12-20T01:18:22.313Z
+      publish-zh: 2026-12-20T01:18:22.313Z
+      publish-wechat-zh: 2026-12-20T01:19:00.097Z
+      publish-yt-zh: 2026-12-20T01:19:42.578Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-20T01:08:33.071Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1bfUJz5EAT
+      wechat-zh: https://weixin.qq.com/sph/AO7SZTLpS
+      yt-zh: https://youtu.be/5gDozbfruuw
+    publish:
+      wechat-zh:
+        title: 口技蒲松龄 微信视频号
+        source: 口技-蒲松龄
+        description: 二更天，村中一间小屋外挤满了人，没人敢出声。屋里女子轻声问：九姑来了么？黑暗里竟真的有人应了一声：来了。可那屋里，分明只关了她一个人。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 189.733333
+        visible: 1
+        publishedAt: 2026-12-20T01:18:54Z
+        videoId: export/UzFfBgAAxMGJFAQTEHrBkszT4DCaRjGG4RWWF9aRwVVOcFeiTw
   - id: 2026-12-16-小猎犬-蒲松龄
     topic: 《小猎犬》｜蒲松龄
     status: idea
@@ -6533,6 +6705,8 @@ ideas:
     links:
       wechat-zh: https://weixin.qq.com/sph/A4Osm0rJT
       yt-zh: https://youtu.be/IsP26HJg8-E
+      wechat-short-zh: https://weixin.qq.com/sph/APlxs5iFx
+      yt-short-zh: https://youtu.be/Kuw7E2cC1TA
     publish:
       wechat-zh:
         title: 同一只纸袋，两种讲法
@@ -6548,6 +6722,20 @@ ideas:
         visible: 1
         source: IsP26HJg8-E
         publishedAt: 2026-12-18T09:44:51Z
+      wechat-short-zh:
+        title: 同一只纸袋，两种讲法
+        description: 面包店打烊后，门外多了一只纸袋。同一组镜头，可以讲成“夜里回来，面包给你”，也可以讲成“离开之后，什么都没发生”。悬念、背景、局势、转折——同一堆素材，怎么讲决定了你讲什么。
+        topics:
+          - 说书
+          - 悬念
+          - 叙事结构
+          - 故事写作
+        durationSec: 113.662
+        width: 608
+        height: 1080
+        visible: 1
+        source: Kuw7E2cC1TA
+        publishedAt: 2026-12-19T21:28:34Z
     progress:
       publish-wechat-zh: 2026-12-18T09:44:51Z
       closed: 2026-12-18T12:48:03.651Z
@@ -6664,6 +6852,8 @@ ideas:
     links:
       wechat-short-zh: https://weixin.qq.com/sph/A54VXLw08
       yt-short-zh: https://youtu.be/7vuDoNrZwmE
+      wechat-zh: https://weixin.qq.com/sph/AQBdvmKRX
+      yt-zh: https://youtu.be/QbLUm4ntAVs
     publish:
       wechat-short-zh:
         title: 海空军能打伏击吗
@@ -6676,6 +6866,20 @@ ideas:
         height: 1080
         visible: 1
         publishedAt: 2026-12-13T15:59:08.000Z
+      wechat-zh:
+        title: 航母也能打伏击
+        description: 一次伏击，在海上算游击战，在空军里却不算。同一个词，在不同军种里指向完全不同的战术。甲板空旷、视野开阔，航母的伏击条件，天然就与别处不同。
+        topics:
+          - 军事科普
+          - 海军
+          - 空军
+          - 伏击
+        durationSec: 337.386
+        width: 1920
+        height: 1080
+        visible: 1
+        source: QbLUm4ntAVs
+        publishedAt: 2026-12-19T20:49:42Z
     progress:
       publish-wechat-zh: 2026-12-13T15:59:08.000Z
       closed: 2026-12-18T12:48:10.604Z
@@ -7164,6 +7368,49 @@ ideas:
     progress:
       publish-wechat-zh: 2026-12-16T17:13:03Z
       closed: 2026-12-18T12:48:35.706Z
+  - id: 2026-12-18-一次快乐结束以后-它留下了什么
+    topic: 一次快乐结束以后，它留下了什么
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AphcNemgc
+      yt-zh: https://youtu.be/RsmFwOEIxvc
+      wechat-short-zh: https://weixin.qq.com/sph/AsY5Qo2VI
+      yt-short-zh: https://youtu.be/VjhuFGqurEw
+    publish:
+      wechat-zh:
+        title: 一次快乐结束以后，它留下了什么
+        description: 两个周六，同样花十二小时研究
+          AI，到了星期天却留下了不同的东西。聊聊奖励半径、进入成本和「五年测试」：怎么判断一件喜欢的事是在滋养生活，还是在慢慢挤掉生活里的其他东西。
+        topics:
+          - 生活方式
+          - 自我成长
+          - AI
+          - 随笔
+        durationSec: 686.869
+        width: 1920
+        height: 1080
+        visible: 1
+        source: RsmFwOEIxvc
+        publishedAt: 2026-12-16T17:17:02Z
+      wechat-short-zh:
+        title: 两个周六，剩下什么
+        description: 同样两个周六，一个留下了作品，一个只留下了疲惫。差别不只在于努力，更在于“进入成本”有多高：每次开始之前要付的代价，决定了你还愿不愿意开始。
+        topics:
+          - 生活方式
+          - 自我管理
+          - 幸福感
+          - 认知
+        durationSec: 142.663
+        width: 608
+        height: 1080
+        visible: 1
+        source: VjhuFGqurEw
+        publishedAt: 2026-12-19T21:27:18Z
+    progress:
+      publish-wechat-zh: 2026-12-16T17:17:02Z
+      closed: 2026-12-18T12:48:38.686Z
   - id: 2026-12-18-写好小说的本质-减少弃读
     topic: 写好小说的本质：减少弃读
     status: drafted
@@ -7190,33 +7437,6 @@ ideas:
     progress:
       publish-wechat-zh: 2026-12-16T17:13:51Z
       closed: 2026-12-18T12:48:37.237Z
-  - id: 2026-12-18-一次快乐结束以后-它留下了什么
-    topic: 一次快乐结束以后，它留下了什么
-    status: drafted
-    source: manual
-    created: 2026-12-18
-    links:
-      wechat-zh: https://weixin.qq.com/sph/AphcNemgc
-      yt-zh: https://youtu.be/RsmFwOEIxvc
-    publish:
-      wechat-zh:
-        title: 一次快乐结束以后，它留下了什么
-        description: 两个周六，同样花十二小时研究
-          AI，到了星期天却留下了不同的东西。聊聊奖励半径、进入成本和「五年测试」：怎么判断一件喜欢的事是在滋养生活，还是在慢慢挤掉生活里的其他东西。
-        topics:
-          - 生活方式
-          - 自我成长
-          - AI
-          - 随笔
-        durationSec: 686.869
-        width: 1920
-        height: 1080
-        visible: 1
-        source: RsmFwOEIxvc
-        publishedAt: 2026-12-16T17:17:02Z
-    progress:
-      publish-wechat-zh: 2026-12-16T17:17:02Z
-      closed: 2026-12-18T12:48:38.686Z
   - id: 2026-12-18-从prompt到agentic-engineering
     topic: 从Prompt到Agentic Engineering
     status: drafted
@@ -7376,6 +7596,48 @@ ideas:
     progress:
       publish-wechat-zh: 2026-12-16T17:30:05Z
       closed: 2026-12-18T12:48:46.594Z
+  - id: 2026-12-18-快乐的源泉-自动化的真实回报
+    topic: 快乐的源泉｜自动化的真实回报
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AbUbT7f80
+      yt-zh: https://youtu.be/GtuWQy6fbk8
+      wechat-short-zh: https://weixin.qq.com/sph/ADvBr6cts
+      yt-short-zh: https://youtu.be/rbc6-1IEgNg
+    publish:
+      wechat-zh:
+        title: 快乐的源泉｜自动化的真实回报
+        description: 十分钟的活，为什么要花六个小时去自动化？因为把重复劳动做成系统的过程，往往比省下的时间更值钱。聊聊自动化的真实回报到底在哪里。
+        topics:
+          - 自动化
+          - 效率工具
+          - 工程思维
+          - 程序员
+        durationSec: 544.531
+        width: 1920
+        height: 1080
+        visible: 1
+        source: GtuWQy6fbk8
+        publishedAt: 2026-12-17T09:24:18Z
+      wechat-short-zh:
+        title: 同样六小时，第二天不一样
+        description: 同样六小时，凭什么第二天有人充了电、有人更累？奖励半径、进入成本和“五年测试”：怎么判断一件喜欢的事，是在滋养生活还是在慢慢挤干它。
+        topics:
+          - 生活方式
+          - 自我管理
+          - 幸福感
+          - 认知
+        durationSec: 174.568
+        width: 608
+        height: 1080
+        visible: 1
+        source: rbc6-1IEgNg
+        publishedAt: 2026-12-19T21:25:50Z
+    progress:
+      publish-wechat-zh: 2026-12-17T09:24:18Z
+      closed: 2026-12-18T12:48:49.234Z
   - id: 2026-12-18-没有金属的星球-文明走多远
     topic: 没有金属的星球，文明走多远
     status: drafted
@@ -7402,32 +7664,36 @@ ideas:
     progress:
       publish-wechat-zh: 2026-12-16T17:32:37Z
       closed: 2026-12-18T12:48:47.920Z
-  - id: 2026-12-18-快乐的源泉-自动化的真实回报
-    topic: 快乐的源泉｜自动化的真实回报
+  - id: 2026-12-16-酒友-蒲松龄
+    topic: 《酒友》｜蒲松龄
     status: drafted
     source: manual
-    created: 2026-12-18
-    links:
-      wechat-zh: https://weixin.qq.com/sph/AbUbT7f80
-      yt-zh: https://youtu.be/GtuWQy6fbk8
-    publish:
-      wechat-zh:
-        title: 快乐的源泉｜自动化的真实回报
-        description: 十分钟的活，为什么要花六个小时去自动化？因为把重复劳动做成系统的过程，往往比省下的时间更值钱。聊聊自动化的真实回报到底在哪里。
-        topics:
-          - 自动化
-          - 效率工具
-          - 工程思维
-          - 程序员
-        durationSec: 544.531
-        width: 1920
-        height: 1080
-        visible: 1
-        source: GtuWQy6fbk8
-        publishedAt: 2026-12-17T09:24:18Z
+    created: 2026-12-16
+    note: 车生每晚要喝三大杯，床头总有酒。围绕一只酒樽拍夜访，靠斟酒、让座和对饮的细节写交情。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第02卷#酒友
+    anchors:
+      - 酒友
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 54
+      rank: 12
+      eligible: true
+      judged_at: 2026-12-17T17:24:49.068Z
+    project: 酒友-蒲松龄
+    drafted_at: 2026-12-20T01:04:43.708Z
     progress:
-      publish-wechat-zh: 2026-12-17T09:24:18Z
-      closed: 2026-12-18T12:48:49.234Z
+      script-review: 2026-12-20T01:10:22.974Z
+      characters: 2026-12-20T01:20:16.958Z
+      storyboard-frames: 2026-12-20T02:12:47.853Z
+      publish-yt-zh: 2026-12-20T02:44:16.038Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-20T02:56:52.915Z"}'
+      make-zh: 2026-12-20T03:01:44.457Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-20T03:01:44.514Z
   - id: 2026-12-18-失败的新算法-ai时代怎么试错
     topic: 失败的新算法｜AI时代怎么试错
     status: drafted
@@ -7762,4 +8028,195 @@ ideas:
         height: 1920
         durationSec: 172.667
         visible: 1
+  - id: 2026-12-19-科幻作者的三难困境
+    topic: 科幻作者的三难困境
+    status: drafted
+    source: manual
+    created: 2026-12-19
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AKtW7fj87
+      yt-zh: https://youtu.be/E3gYQ4IKmsQ
+    publish:
+      wechat-zh:
+        title: 科幻作者的三难困境
+        description: "科幻最难写的不是设定，是取舍：个人体验、社会命题、宇宙结构，三样都要，篇幅却只够一样。作者的根本挑战，是决定在哪一样上放手。
+          #科幻创作 #写作方法 #创意写作"
+        topics:
+          - 科幻创作
+          - 写作方法
+          - 创意写作
+        durationSec: 421
+        width: 1280
+        height: 720
+        visible: 1
+        source: E3gYQ4IKmsQ
+        publishedAt: 2026-12-19T20:56:13Z
+    progress:
+      publish-wechat-zh: 2026-12-19T20:56:13Z
+  - id: 2026-12-19-同样是逃兵-判罚却不同
+    topic: 同样是逃兵，判罚却不同
+    status: drafted
+    source: manual
+    created: 2026-12-19
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AAbdA99WU
+      yt-zh: https://youtu.be/cMoATuKqiEg
+    publish:
+      wechat-zh:
+        title: 同样是逃兵，判罚却不同
+        description: 同样是逃兵，杀不可赦的敌人和被追击的散兵，判罚可能完全不同。军队怎么分级：看危害、看时机、看战前还是战后。为什么同一件事，战场上和战后的答案不一样？
+        topics:
+          - 军事史
+          - 军队制度
+          - 惩罚机制
+        durationSec: 315.49
+        width: 1920
+        height: 1080
+        visible: 1
+        source: cMoATuKqiEg
+        publishedAt: 2026-12-19T20:47:52Z
+    progress:
+      publish-wechat-zh: 2026-12-19T20:47:52Z
+  - id: 2026-12-19-为什么刷完手机更累-无摩擦快乐不等于真正的休息-程序员下班恢复指南
+    topic: 为什么刷完手机更累？无摩擦快乐不等于真正的休息｜程序员下班恢复指南
+    status: drafted
+    source: manual
+    created: 2026-12-19
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AJiqqb4iN
+      yt-zh: https://youtu.be/0fgrSnnQ6F4
+      wechat-short-zh: https://weixin.qq.com/sph/AxgNzBLJg
+      yt-short-zh: https://youtu.be/ZbifM4QKyHA
+    publish:
+      wechat-zh:
+        title: 为什么刷完手机更累
+        description: 白天执行工作计划，晚上执行恢复计划——你其实一直没下班。
+          刷了四十分钟手机，确实四十分钟没工作，但身体没动，注意力仍在视频、评论、消息和搜索之间切换。这一期聊聊无摩擦快乐和真正的休息：容易享受本身不是问题，真正要警惕的是五个条件叠在一起——低摩擦、即时奖励、无限供应、高频变化、没有自然终点。
+        topics:
+          - 休息
+          - 注意力管理
+          - 数字健康
+          - 程序员生活
+          - 无摩擦快乐
+        durationSec: 476.357
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 0fgrSnnQ6F4
+        publishedAt: 2026-12-12T20:48:47Z
+      wechat-short-zh:
+        title: 休息也有工单
+        description: 最累的一种晚上：白天写代码，晚上还得执行恢复计划。刷了四十分钟手机，不等于真正下了班。恢复要有工单——泡茶、散步、聊天、小睡，先给身体一段不用撑着的时间。
+        topics:
+          - 休息
+          - 恢复
+          - 程序员
+          - 生活方式
+        durationSec: 171.99
+        width: 608
+        height: 1080
+        visible: 1
+        source: ZbifM4QKyHA
+        publishedAt: 2026-12-19T21:23:53Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:48:47Z
+  - id: 2026-12-19-半个天空的红巨星
+    topic: 半个天空的红巨星
+    status: drafted
+    source: manual
+    created: 2026-12-19
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AgurZcgWF
+      yt-zh: https://youtu.be/YZZqGjH3wZs
+    publish:
+      wechat-zh:
+        title: 半个天空的红巨星
+        description: 在地球的天空里，太阳只有拳头大小；在这颗行星上，恒星占据了半个天空。五千年的定居生活，会把人的身体和文明重铸成什么样？
+        topics:
+          - 科幻
+          - 红巨星
+          - 潮汐锁定
+          - 星际移民
+        durationSec: 339.592
+        width: 1920
+        height: 1080
+        visible: 1
+        source: YZZqGjH3wZs
+        publishedAt: 2026-12-19T20:55:10Z
+    progress:
+      publish-wechat-zh: 2026-12-19T20:55:10Z
+  - id: 2026-12-19-第一名被奖励-第二名最累
+    topic: 第一名被奖励，第二名最累
+    status: drafted
+    source: manual
+    created: 2026-12-19
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AdXw63Jh8
+      yt-zh: https://youtu.be/qC6eHCHRbiI
+    publish:
+      wechat-zh:
+        title: 第一名被奖励，第二名最累
+        description: 第一名被奖励，第二名却常常最累：资源不够分，追赶看不见，放弃又不甘心。追赶者的隐形账单——职场里最忙的是他，最先被换掉的也可能是他。
+        topics:
+          - 社会比较
+          - 竞争
+          - 职场观察
+        durationSec: 151.626
+        width: 1920
+        height: 1080
+        visible: 1
+        source: qC6eHCHRbiI
+        publishedAt: 2026-12-19T21:04:44Z
+    progress:
+      publish-wechat-zh: 2026-12-19T21:04:44Z
+  - id: 2026-12-19-没人愿意聊的政治
+    topic: 没人愿意聊的政治
+    status: drafted
+    source: manual
+    created: 2026-12-19
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AqvuOhYKU
+      yt-zh: https://youtu.be/xW1xCLxzGwg
+    publish:
+      wechat-zh:
+        title: 没人愿意聊的政治
+        description: 为什么技术团队里，几乎没人愿意谈政治？因为越是不正式的场合，它越是在明处，决定方案生死。利益博弈从不缺席，只是换了个名字。
+        topics:
+          - 软件工程
+          - 技术管理
+          - 架构决策
+          - 职场
+        durationSec: 265.009
+        width: 1920
+        height: 1080
+        visible: 1
+        source: xW1xCLxzGwg
+        publishedAt: 2026-12-19T21:22:08Z
+    progress:
+      publish-wechat-zh: 2026-12-19T21:22:08Z
+  - id: 2026-12-19-好玩和疲惫差一晚
+    topic: 好玩和疲惫差一晚
+    status: drafted
+    source: manual
+    created: 2026-12-19
+    links:
+      wechat-short-zh: https://weixin.qq.com/sph/AMWGxJ1WE
+      yt-short-zh: https://youtu.be/nLUDxWD1K34
+    publish:
+      wechat-short-zh:
+        title: 好玩和疲惫差一晚
+        description: 玩得开心叫消遣，休息完还有力气做事，才叫恢复。下班后腰酸、眼皮沉，先别给自己加任务。午睡二到三十分钟，晚上困了就把时间留给睡觉。
+        topics:
+          - 休息
+          - 恢复
+          - 生活方式
+          - 健康
+        durationSec: 83.661
+        width: 608
+        height: 1080
+        visible: 1
+        source: nLUDxWD1K34
+        publishedAt: 2026-12-19T21:33:41Z
+    progress:
+      publish-wechat-zh: 2026-12-19T21:33:41Z
 

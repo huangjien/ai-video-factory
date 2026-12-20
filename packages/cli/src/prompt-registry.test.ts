@@ -20,6 +20,9 @@ import "@video/youtube";
 // The eval harness lives in the CLI too and loads `evals-judge` from the
 // registry, so importing it keeps the coverage assertion below honest.
 import "./prompt-evals.js";
+// The story plan (illustrated fiction) lives in the CLI too and loads
+// `story-plan` from the registry.
+import "./story-command.js";
 import { listPromptFiles, loadedPromptNames } from "@video/prompts";
 
 describe("prompt registry coverage", () => {

@@ -246,6 +246,81 @@ scene boundaries. Error-level findings fail the step.
 
 ---
 
+## Illustrated fiction
+
+中文小说可走《酒友》的制作流程。用标准 `article.md` 的 `## Scenes` 保存分镜，配乐和发音修正仍在 `audio-config.yaml`。没有 `story` 的旧项目继续使用原有流程。完整的 24 镜样例见 [《酒友》稿件](../examples/jiuyou/article.md) 和 [配乐配置](../examples/jiuyou/audio-config.yaml)。
+
+### 从已审稿件到成片
+
+起稿时可在原来的 `video draft` 命令追加 `--model minimax --tts minimax-system --image-provider minimax --image-style gongbi`。起稿、审稿和其他独立步骤仍按各自的模型配置运行。先核对底本、对白、角色定妆和每个揭晓节点。小说项目沿用原有人工审核记录。
+
+```sh
+# 把名称换成实际项目目录名
+film=我的故事
+bin/video story "$film" --plan
+```
+
+这一步把现有分镜及场景设定交给 MiniMax 统一规划，保存 `review/story-plan.yaml`。同一份稿件再次运行会读取本地方案。可直接修订其中的 `plan`，再运行同一命令刷新 `review/story.html`。核对角色、换装点、每句引语的归属和配乐。服务端请求重试、出图及语音合成独立计量。
+
+```sh
+# 审完候选方案后应用。该步不联网，会备份 article.md
+bin/video story "$film" --apply
+bin/video make "$film" --dry-run
+bin/video visuals "$film" --image-provider minimax
+```
+
+应用时保留稿件正文、场次、旁白及对白，改用全画幅插图，关闭历史图片和素材检索，启用画面审核。原稿变动后拒绝套用旧方案。检查 `review/story.html` 中的画面及音色分配。使用项目本地音频或曲库标签可直接试听背景音乐。审核页依赖本地素材，移动时保留目录结构。
+
+```sh
+# 画面与分镜获批后执行
+bin/video approve visuals "$film"
+bin/video approve storyboard --cwd "projects/$film"
+bin/video make "$film"
+```
+
+制作过程中使用已保存的分镜提示和音色，跳过逐镜大模型扩写和说话人推断。双人对白直接分段合成，再用 FFmpeg 拼接。改动后可运行 `bin/video story "$film"` 本地复核，再用 `bin/video make "$film" --dry-run` 检查待生成图片、待配音段数和缓存命中。画面发生变化时重新运行 visuals 并审核。若已有稿件手写了 story，可以直接从本地复核开始，省去规划请求。
+
+### 混合方案：按镜头选模型
+
+`image_provider: hybrid` 让每镜自选模型：常规镜头（风景、特写、单人）走便宜的 base，同框多角色、作者标记的关键镜头、以及审核时被否决需要重画的镜头走 key。默认 base 是 `minimax`（image-01），key 是 `openai`；两者写在 `config/llm.yaml` 的 `routing.scene_image.hybrid`。
+
+| 镜头 | 模型 | 原因 |
+|---|---|---|
+| 常规单人镜头 | base（minimax） | 便宜，画面稳定 |
+| 同框两个及以上角色 | key（openai） | image-01 容易漏人 |
+| `key_shot: true` | key（openai） | 作者指定的关键镜头 |
+| 审核否决的镜头 | key（openai） | 便宜模型已经试过，记录在 `assets/images/scene-routes.yaml` |
+| `image_provider: openai` | 指定模型 | 作者逐镜指定，优先级最高 |
+
+规则只有一份（`packages/make/src/scene-image-routing.ts`），出图、干跑预估表和审稿页读的是同一份，所以表里说的就是会花的钱。
+
+- 审稿页每镜标出模型和原因（`openai · 多人同框`）。
+- `video make --dry-run` 多一行 `by provider: minimax → scene_1, scene_3; openai → scene_5`。
+- 换模型会改图片缓存键：改到 key 模型的镜头会重画，其余命中缓存。
+- 画风漂移检查仍然有效，但只放行 base 与 key 两个模型家族；出现第三个模型照样报错。
+- key 模型需要 `OPENAI_API_KEY`，缺密钥时在出图前就报错，不会先花钱再失败。
+- `video visuals --reject <n>` 在混合方案下会把该镜固定到 key 模型，写入 `assets/images/scene-routes.yaml`。这个文件独立于审核回执，批准画面后不会丢失；删掉那一行即可改回 base。稿件里的 `image_provider:` 逐镜指定优先于这个文件。
+
+定妆图（角色三视图）用 `video character sheet <id> --provider openai` 生成；角色库里的定妆图是各镜统一人脸的依据，值得用 key 模型。
+
+### 编辑要点
+
+- `story.art` 只写全片共有的风格和光线。镜头特有的动作和位置写入 `visual`。避免把剧情后段的身份写入全局风格。
+- `story.roles.<角色>.look` 给出初始造型。`changes.scene_22` 从该场次开始替换完整造型，直到下一次变化。场次 ID 对应稿件的 `id`。沿用项目角色库时，保留原有 `cast` 和每镜 `characters` 参考图绑定。外貌文字不保证不同模型画出同一张脸。
+- 每镜 `on_screen` 只写实际出画的角色，空镜填 `[]`。只露出衣袖时，可以在 `visual` 中单独写袖子的材质和颜色，避免生成人脸。
+- `speakers` 按引号顺序填角色 ID。旁白引用填 `narrator`，无引语填 `[]`。角色的 `voice` 与旁白使用同一 TTS 服务。调整某镜的说话人会重做该镜的全部配音段。
+- `pauses` 中的 `after` 必须唯一匹配一段朗读文字，`seconds` 是停顿秒数。镜尾停顿用 `hold_after_sec`。显式传入 `--voice-cast off` 时按整镜旁白合成，跳过分段和段间停顿。
+- `review/story.json` 是本地制作清单，含每段文本、声线和基础画面提示。字符数按替换前文本统计，平台账单另计。关注同音字、量词和姓氏，特别是《酒友》的“四十多石”。示例的朗读替换仍需复听。
+
+### 离线检查
+
+```sh
+bin/video story examples/jiuyou
+bin/video make examples/jiuyou --dry-run
+```
+
+示例会列出 24 镜、34 个语音段、3 个声部。完整演练请在独立的 `video new` 项目中复制示例两份文件，使用 `--image-provider mock` 生成测试图并审核，在 make 上同时使用 `--fake --image-provider mock`。模拟音频是短静音，只检验管线，不代表实际成片时长。样例保留故事和换装规则，重新出图会产生新画面，不会复刻现有成片。
+
 ## 3. The human gates
 
 Gates are workflow state, not a chat-style "please confirm".

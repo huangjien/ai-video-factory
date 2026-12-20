@@ -57,6 +57,31 @@ describe("assertUniformImageServing — the style-drift gate", () => {
       ]),
     ).toThrow(/image style drift[\s\S]*scene\(s\) 16[\s\S]*minimax:|image style drift[\s\S]*minimax-h3/);
   });
+
+  it("a declared hybrid pair passes — the route named both models", () => {
+    expect(
+      assertUniformImageServing(
+        [
+          { scene: 1, servedBy: "minimax" },
+          { scene: 2, servedBy: "openai" },
+        ],
+        { allowed: ["minimax", "minimax-h3", "openai"] },
+      ),
+    ).toBeUndefined();
+  });
+
+  it("a THIRD model still trips the gate under a declared hybrid", () => {
+    expect(() =>
+      assertUniformImageServing(
+        [
+          { scene: 1, servedBy: "minimax" },
+          { scene: 2, servedBy: "openai" },
+          { scene: 3, servedBy: "gemini-image" },
+        ],
+        { allowed: ["minimax", "minimax-h3", "openai"] },
+      ),
+    ).toThrow(/image style drift/);
+  });
 });
 
 describe("the sidecar records which model served the frame", () => {

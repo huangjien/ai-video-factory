@@ -368,6 +368,29 @@ describe("computeMakeImpact", () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+
+  it("the hybrid route's split is in the table before the spend", async () => {
+    const hybrid = ARTICLE.replace(
+      "    visual: 对比要点乙",
+      "    visual: 对比要点乙\n    on_screen: [che, guest]",
+    ).replace(
+      "voice: zh-CN-YunjianNeural",
+      "voice: zh-CN-YunjianNeural\nimage_provider: hybrid",
+    );
+    const dir = await mkProject(hybrid);
+    try {
+      const impact = await computeMakeImpact(dir, { imageProvider: "hybrid" });
+      expect(impact.imageProviders).toEqual([
+        { provider: "minimax", scenes: [1] },
+        { provider: "openai", scenes: [2] },
+      ]);
+      expect(formatImpact(impact).join("\n")).toContain(
+        "by provider: minimax → scene_1; openai → scene_2",
+      );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
 });
 
 // PR 06 (production acceptance): after a narration edit the dry-run

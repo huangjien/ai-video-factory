@@ -6,6 +6,7 @@ import { resolveProjectDir } from "./project-path.js";
 import { existsSync, readFileSync } from "node:fs";
 import {
   modelLabel,
+  DeepSeekProvider,
   GLMProvider,
   judgePickForName,
   loadProviderConfig,
@@ -32,6 +33,7 @@ export interface ReviewOptions {
 
 function providerInstance(name: string): Provider {
   if (name === "glm") return new GLMProvider();
+  if (name === "deepseek") return new DeepSeekProvider();
   if (name === "minimax") return new MiniMaxProvider();
   throw new Error(`unsupported provider: ${name}`);
 }

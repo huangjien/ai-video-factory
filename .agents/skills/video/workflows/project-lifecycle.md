@@ -50,9 +50,10 @@ video draft "<topic>"   # LLM writes article.md + audio-config.yaml + derived st
                         # Flags: --no-review, --min-score <n>, --max-attempts <n>, --candidates <n> (parallel best-of-N; default auto: 2 for duration >= 240 s, else 1);
                         #         --ask/--no-ask (agent questions, §2.6), --bgm <tag|none>
                         # Generator pool (2026-11-21): the article (and the storyboard
-                        # derived from it) is written by a RANDOM pick of openai|gemini|glm —
+                        # derived from it) is written by a RANDOM pick of openai|gemini|glm|deepseek —
                         # whichever hold a key — so no two films fail the same way. The
                         # JUDGE stays minimax, so the grader never reads its own prose.
+                        # 2026-12-20: deepseek（deepseek-flash，按量人民币计费）入池，research 回退位也交给它。
                         # --model <provider> pins one; --model auto asks for the pool.
                         # A pool-picked generator falls back to another pool member.
 video make <project>    # TTS → audio assets → render scenes → mix → final-mixed.mp4

@@ -1,0 +1,8 @@
+Track: 溪山晚照 (Xishan Wanzhao) — B2
+Artist: AI Video Factory
+Source: Original project composition and software-synthesized guzheng. No external recordings or samples.
+Approved: 2026-12-21 by project owner for use in the BGM library.
+Production files: output/guzheng-ab/zheng-b2.py, B2.mid, B2.wav
+Master: B2.mp3, 60 s, 44.1 kHz stereo. No re-encoding.
+SHA-256: 23bf634865807c4cd9982355d557a231a09625d94c8d6757dd1a4a6f28c74b76
+Scope: Project soundtrack use. No public redistribution license granted here.

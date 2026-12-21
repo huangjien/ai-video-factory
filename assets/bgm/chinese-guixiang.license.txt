@@ -1,0 +1,8 @@
+Track: 归乡 (C)
+Artist: AI Video Factory
+Source: Original project composition, software-synthesized guqin and xun, 50 BPM. No third-party samples or recordings.
+Approved: 2026-12-21 by project owner for the BGM library.
+Production files: output/liubang-abc/music.py, output/liubang-abc/C.mid, output/liubang-abc/C.wav
+Master: output/liubang-abc/C.mp3, 60 s, 44.1 kHz stereo. No re-encoding.
+SHA-256: 68aa35118ea2b2c8b47429cad33eda28e6fd2c8882435fda3170a0137ad1dc34
+Scope: Project soundtrack use. No public redistribution license granted here.

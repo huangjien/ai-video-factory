@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: huama_zeng
+name: 曾家主人
+identity:
+  era_region: 明代北方中国，临清与山西（美术设定）
+  role: 崔生的东邻
+anchors:
+  face_shape:
+    value: 五十五岁中国男子，圆脸，眼角下垂，灰白山羊胡
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  silhouette:
+    value: 略胖，肩圆，站姿温和
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  hair:
+    value: 灰发，戴褐色软布便帽
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  costume:
+    value: 浅驼色棉布长袍，深棕滚边，褐布鞋
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  props:
+    value: 空手
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+variants: []
+references:
+  - style: photoreal
+    version: v1
+    status: candidate
+    file: refs/photoreal/v1.jpg
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T11:07:21.448Z

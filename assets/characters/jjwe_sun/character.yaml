@@ -1,0 +1,48 @@
+schema: character-profile/1
+id: jjwe_sun
+name: 孙阿
+identity:
+  era_region: 三国曹魏，洛阳，汉魏服饰
+  role: 太庙西边的歌者，尚未赴任
+anchors:
+  face_shape:
+    value: 三十五岁，窄脸尖下巴，眼尾微挑，薄唇，细短八字髭，神情机敏
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  silhouette:
+    value: 中等个头，瘦长，肩颈舒展
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  hair:
+    value: 素米白布巾包髻，脑后短结
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  costume:
+    value: 浅褐交领右衽长衣，栗色窄滚边，茶色布带，黑布履，不穿官服
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  props:
+    value: 空手，无兵器
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Stubborn_Friend
+    provider: minimax
+    note: 明亮利落，听到任命先确认，再郑重询问，不演成滑稽腔
+  en-US:
+    voice_id: English_Diligent_Man
+    provider: minimax
+    note: 明亮利落，听到任命先确认，再郑重询问，不演成滑稽腔
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: candidate
+    file: refs/gongbi/v1.jpg
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T17:51:21.962Z

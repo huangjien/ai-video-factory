@@ -1,0 +1,8 @@
+Track: 布衣 (A)
+Artist: AI Video Factory
+Source: Original project composition, software-synthesized guzheng and xiao, 66 BPM. No third-party samples or recordings.
+Approved: 2026-12-21 by project owner for the BGM library.
+Production files: output/liubang-abc/music.py, output/liubang-abc/A.mid, output/liubang-abc/A.wav
+Master: output/liubang-abc/A.mp3, 60 s, 44.1 kHz stereo. No re-encoding.
+SHA-256: aa696527b404eb1bc33f2cae84d28c7eb2278632542b68f13c569b7ca9f5b221
+Scope: Project soundtrack use. No public redistribution license granted here.

@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: huama_officer
+name: 晋王府校尉
+identity:
+  era_region: 明代北方中国，临清与山西（美术设定）
+  role: 奉命赶路的武官
+anchors:
+  face_shape:
+    value: 三十七岁中国男子，宽方脸，浓眉短络腮胡，鼻梁直
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  silhouette:
+    value: 高大结实，挺肩直背
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  hair:
+    value: 黑发束入黑色无翅圆顶武帽
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  costume:
+    value: 暗枣红圆领窄袖骑服，黑皮束腰，黑长靴
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  props:
+    value: 腰佩带鞘短刀，手空
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+variants: []
+references:
+  - style: photoreal
+    version: v1
+    status: candidate
+    file: refs/photoreal/v1.jpg
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T11:07:21.244Z

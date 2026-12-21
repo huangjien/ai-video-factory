@@ -1507,6 +1507,7 @@ ideas:
       yt-short-zh: https://youtu.be/-74FHlxI5V0
       yt-short-en: https://youtu.be/V6MZ6Miwg6U
       wechat-zh: https://weixin.qq.com/sph/AixjXLsYy
+      wechat-short-zh: https://weixin.qq.com/sph/AASNtntvu
     publish:
       wechat-zh:
         title: 《步辇图》认得出唐太宗
@@ -1522,6 +1523,19 @@ ideas:
         durationSec: 342.982
         visible: 1
         source: -kItMG9wahU
+        publishedAt: 2026-12-12T20:25:40Z
+      wechat-short-zh:
+        title: 《步辇图》认得出唐太宗
+        description: 《步辇图》里，我们能认出唐太宗，却未必知道唐太宗长什么样。认出画的是谁，和认出一张脸，是两回事。
+        topics:
+          - 步辇图
+          - 唐太宗
+          - 客使图
+          - 美术史
+          - 历史考据
+        durationSec: 169.064
+        visible: 1
+        source: -74FHlxI5V0
         publishedAt: 2026-12-12T20:25:40Z
   - id: 2026-11-19-为什么ai画的地图上不能有地名
     topic: 为什么AI画的地图上不能有地名
@@ -1545,6 +1559,7 @@ ideas:
       bili-zh: https://www.bilibili.com/video/BV15VyQzhE3w
       wechat-short-zh: https://weixin.qq.com/sph/A92TH01iu
       yt-short-zh: https://youtu.be/mXvoS7YUvzs
+      wechat-zh: https://weixin.qq.com/sph/AjiQPGstu
     progress:
       closed: 2026-12-18T12:47:28.910Z
       publish-wechat-zh: 2026-12-20T12:00:18Z
@@ -1561,6 +1576,19 @@ ideas:
         height: 1080
         visible: 1
         source: mXvoS7YUvzs
+        publishedAt: 2026-12-20T12:00:18Z
+      wechat-zh:
+        title: AI画的地图，为什么不能有地名？·横屏版
+        description: 让 AI 画一张地图，山川画得很像，地名一写就露馅。为什么扩散模型画得出纹理、记不住事实？三层正确架构，一条短片讲清。
+        topics:
+          - 人工智能
+          - AI绘画
+          - 扩散模型
+        durationSec: 380.529
+        width: 1920
+        height: 1080
+        visible: 1
+        source: dMElCa6FDU0
         publishedAt: 2026-12-20T12:00:18Z
   - id: 2026-11-19-when-ai-grades-its-own-homework
     topic: When AI Grades Its Own Homework
@@ -3528,6 +3556,7 @@ ideas:
       yt-short-zh: https://youtu.be/QPz_0QbT2NI
       yt-short-en: https://youtu.be/PDQA45JUvJ8
       wechat-zh: https://weixin.qq.com/sph/A1NwklSzg
+      wechat-short-zh: https://weixin.qq.com/sph/AfXT0jdET
     publish:
       wechat-zh:
         title: AI角色为什么会变脸
@@ -3542,6 +3571,19 @@ ideas:
         visible: 1
         source: 5Fa8cG42tK8
         publishedAt: 2026-12-12T21:18:21Z
+      wechat-short-zh:
+        title: AI生成画面里的角色变脸·竖屏版
+        description: 同一件墨青长袍，上一镜推门的是一张脸，下一镜抬头却像换了演员。AI角色在分镜间变脸：不是单张图画坏了，是参考图没有跟上。
+        topics:
+          - AI绘画
+          - 角色一致性
+          - 视频制作
+        durationSec: 172.222
+        width: 608
+        height: 1080
+        visible: 1
+        source: QPz_0QbT2NI
+        publishedAt: 2026-12-21T20:30:25Z
   - id: 2026-11-20-静观运动-为什么镜头越少动越有味道
     topic: 静观运动：为什么镜头越少动越有味道
     status: dropped
@@ -3918,6 +3960,7 @@ ideas:
       wechat-zh: https://weixin.qq.com/sph/AVLSF19c7
       wechat-short-zh: https://weixin.qq.com/sph/ARByV9rpu
       yt-short-zh: https://youtu.be/qK9o-BBaD9U
+      wechat-en: https://weixin.qq.com/sph/AwZaivHX9
     progress:
       closed: 2026-12-08 21:56:00.319000+00:00
       publish-wechat-zh: 2026-12-14T12:29:29.000Z
@@ -3948,6 +3991,23 @@ ideas:
         visible: 1
         source: qK9o-BBaD9U
         publishedAt: 2026-12-20T19:53:20Z
+      wechat-en:
+        title: Why a Render Cache
+        description: A final video can play perfectly and still contain the wrong
+          footage. When one scene reuses a cached MP4 while another scene
+          renders with a replaced image, the finished cut can silently splice
+          two versions together.
+        topics:
+          - RenderCachin
+          - SoftwareEngi
+          - VideoProduct
+          - SHA256
+        durationSec: 403.284
+        width: 1920
+        height: 1080
+        visible: 1
+        source: -mGtu94AcRk
+        publishedAt: 2026-12-12T20:35:40Z
   - id: 2026-11-20-how-machines-detect-scene-cuts-and-why-y
     topic: How machines detect scene cuts (and why yours saw none)
     status: dropped
@@ -4091,6 +4151,8 @@ ideas:
       yt-zh: https://youtu.be/H3jegVHA3bQ
       bili-zh: https://www.bilibili.com/video/BV1cWyuz9E5J
       wechat-zh: https://weixin.qq.com/sph/A1Zmi8MNR
+      wechat-short-zh: https://weixin.qq.com/sph/A1KB86Iv6
+      yt-short-zh: https://youtu.be/JQH7QywxapA
     publish:
       wechat-zh:
         title: 749年，府兵名存实亡
@@ -4106,6 +4168,19 @@ ideas:
         visible: 1
         source: H3jegVHA3bQ
         publishedAt: 2026-12-18T09:49:13Z
+      wechat-short-zh:
+        title: 兵源制度的历史沿革·竖屏版
+        description: 军队缺人，发一纸征兵令就够了吗？从府兵、募兵到义务兵与志愿兵：兵源制度两千年的演变，一条短片讲清。
+        topics:
+          - 兵制史
+          - 军事史
+          - 军队制度
+        durationSec: 159.893
+        width: 608
+        height: 1080
+        visible: 1
+        source: JQH7QywxapA
+        publishedAt: 2026-12-21T20:28:46Z
     progress:
       publish-wechat-zh: 2026-12-18T09:49:13Z
       closed: 2026-12-18T12:47:48.812Z
@@ -4424,6 +4499,7 @@ ideas:
       yt-short-zh: https://youtu.be/viXzZ5sZ_7M
       yt-short-en: https://youtu.be/uqLR4Upp15g
       wechat-zh: https://weixin.qq.com/sph/A9ehWYiPF
+      wechat-short-zh: https://weixin.qq.com/sph/AfHWI5ukG
     publish:
       wechat-zh:
         title: AI能不能先在暗处试错
@@ -4440,6 +4516,19 @@ ideas:
         visible: 1
         source: 5MKuEzE8-GY
         publishedAt: 2026-12-13T15:01:48Z
+      wechat-short-zh:
+        title: AI能不能先在暗处试错？·竖屏版
+        description: 让 AI 先在暗处试错：影子部署让模型接触真实输入、只给建议不动手，逐笔对照新旧决策。上线前的最后一步，是让它在暗处先跑一遍。
+        topics:
+          - AI部署
+          - 影子模式
+          - 人工智能
+        durationSec: 160.659
+        width: 608
+        height: 1080
+        visible: 1
+        source: viXzZ5sZ_7M
+        publishedAt: 2026-12-21T20:27:23Z
   - id: 2026-11-30-欧-亨利-纪念品-the-memento-牧师锁在盒里的-理想爱人-是她自己踢下
     topic: 欧·亨利《纪念品》The Memento：牧师锁在盒里的"理想爱人"，是她自己踢下台的吊袜带
     status: drafted
@@ -6900,7 +6989,7 @@ ideas:
       judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-蒋济亡儿-搜神记-晋
     topic: 《蒋济亡儿》｜《搜神记》·晋
-    status: idea
+    status: drafted
     source: manual
     created: 2026-12-16
     note: 儿子死后托梦：阴间得了差事，但要托关系才能换岗——古今官僚讽刺。底本
@@ -6915,6 +7004,77 @@ ideas:
       rank: 10
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+    project: 蒋济亡儿-搜神记-晋
+    drafted_at: 2026-12-21T17:34:07.635Z
+    progress:
+      script-review: 2026-12-21T17:46:48.281Z
+      characters: 2026-12-21T17:51:22.210Z
+      storyboard-frames: 2026-12-21T17:59:24.369Z
+      make-zh: 2026-12-21T18:14:09.467Z
+      publish-bili-zh: 2026-12-21T18:15:57.852Z
+      publish-zh: 2026-12-21T18:15:57.852Z
+      publish-yt-zh: 2026-12-21T18:16:11.177Z
+      publish-wechat-zh: 2026-12-21T18:17:42.054Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV16XSwzEE2s
+      yt-zh: https://youtu.be/YD-cEiXBH_A
+      wechat-zh: https://weixin.qq.com/sph/AXfoygvKv
+    publish:
+      wechat-zh:
+        title: 蒋济亡儿搜神记晋
+        source: 蒋济亡儿-搜神记-晋
+        description: “娘，我死了还得给人开道。您跟爹说说，给我换个差事吧。”
+        topics:
+          - 搜神记
+          - 干宝
+          - 魏晋志怪
+          - 水墨
+          - 中国古典文学
+        width: 1920
+        height: 1080
+        durationSec: 208.266667
+        visible: 1
+        publishedAt: 2026-12-21T18:17:36Z
+        videoId: export/UzFfBgAAxMCJcBMFQGDDkszT4DCaLvdPOan7MVW_veF43fL4eQ
+      yt-zh:
+        title: 《蒋济亡儿》｜晋·干宝《搜神记》·志怪故事
+        description: |
+          魏国领军将军蒋济的儿子死了。这天夜里，蒋夫人在梦里见到了他。
+          儿子哭着跟她诉苦：活着的时候好歹是将军家的儿子，如今在泰山府当个开道的差役，累得不成样子——娘，您跟爹说说，给我换个差事吧。
+
+          本视频完整讲述这个志怪故事，包括结局；介意剧透，请先看片，再读下文。
+
+          将军不信梦，一句「做梦的事哪能当真」就挡了回去。可儿子的梦一个接一个地来，连太庙西边一个唱歌之人的姓名相貌都说了个清清楚楚。派个人去问问，费什么事呢？这一问，问出了让将军落泪的回话。
+
+          本片据晋·干宝《搜神记》卷十六蒋济亡儿条，由原文自译为现代白话；宣纸水墨淡彩画风，三国曹魏洛阳背景。
+
+          原作：晋·干宝《搜神记》卷十六（蒋济亡儿条），维基文库通行本
+          https://zh.wikisource.org/wiki/搜神記/第16卷
+
+          #搜神记 #志怪故事 #干宝 #民间故事 #有声故事
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 208.266667
+        videoId: YD-cEiXBH_A
+        publishedAt: 2026-12-21T18:16:11.177Z
+      bili-zh:
+        title: 《蒋济亡儿》｜晋·干宝《搜神记》卷十六
+        description: 魏国领军将军蒋济的儿子死了。这天夜里，蒋夫人在梦里见到了他。儿子哭着跟她诉苦：活着时好歹是将军家的儿子，如今在泰山府当个开道的差役，累得不成样子，求母亲让父亲托个人情，换个轻省的活儿。蒋济说，做梦的事，哪能当真。可第二夜的梦接上了第一夜，儿子连该找的人、那人的姓名长相都交代得清清楚楚——派个人去问问，费什么事呢？一位领军将军，就这样被两个梦推着走：从摇头，到落泪，到在自家门口到太庙的长街上每隔十步站一个人，等一个说好的时辰。人死了，还能知道事儿吗？干宝用不到三百字，把这个问题问得让人心里发酸又发暖。全片宣纸水墨淡彩，据原文自译为现代白话讲述。原文出自晋·干宝《搜神记》卷十六“蒋济字子通”条，维基文库通行本。
+        topics:
+          - 搜神记
+          - 干宝
+          - 志怪小说
+          - 鬼故事
+          - 民间故事
+          - 古典文学
+          - 魏晋
+          - 国学
+        width: 1920
+        height: 1080
+        durationSec: 208.266667
+        videoId: BV16XSwzEE2s
+        publishedAt: 2026-12-21T18:15:57.852Z
   - id: 2026-12-16-酆都知县-子不语-袁枚-清代
     topic: 《酆都知县》｜《子不语》袁枚·清代
     status: drafted
@@ -7243,6 +7403,48 @@ ideas:
     progress:
       publish-wechat-zh: 2026-12-18T10:10:17Z
       closed: 2026-12-18T12:48:02.226Z
+  - id: 2026-12-18-中立国为何也会被入侵-两次世界大战中荷兰-爱尔兰-瑞典与瑞士的抉择
+    topic: 中立国为何也会被入侵？两次世界大战中荷兰、爱尔兰、瑞典与瑞士的抉择
+    status: drafted
+    source: manual
+    created: 2026-12-18
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ArAczkx9L
+      yt-zh: https://youtu.be/aga_Zn9xONc
+      wechat-short-zh: https://weixin.qq.com/sph/A2fts3l9y
+      yt-short-zh: https://youtu.be/uXCEhMFBX50
+    publish:
+      wechat-zh:
+        title: 中立国为何也会被入侵？
+        description: 两次世界大战里，有的国家谁也不帮，结果却是两种命运：荷兰被踩过，爱尔兰挨饿，瑞典守住了中立，瑞士成了难民档案馆。同一条边境，为什么通向两种结果？中立从来不是免票。
+        topics:
+          - 中立国
+          - 国际关系
+          - 一战
+          - 二战
+          - 军事史
+        durationSec: 353.083
+        width: 1920
+        height: 1080
+        visible: 1
+        source: aga_Zn9xONc
+        publishedAt: 2026-12-18T09:54:34Z
+      wechat-short-zh:
+        title: 中立国为何也会被入侵？·竖屏版
+        description: 谁也不帮，就能幸免于战争吗？两次世界大战里的中立国：荷兰被踩过，爱尔兰挨饿，瑞典守住，瑞士成了档案馆。中立从来不是免票。
+        topics:
+          - 中立国
+          - 国际关系
+          - 军事史
+        durationSec: 162.749
+        width: 608
+        height: 1080
+        visible: 1
+        source: uXCEhMFBX50
+        publishedAt: 2026-12-21T20:25:55Z
+    progress:
+      publish-wechat-zh: 2026-12-18T09:54:34Z
+      closed: 2026-12-18T12:48:05.106Z
   - id: 2026-12-18-说书的悬念弧线-悬念-背景-局势-转折-回扣开场
     topic: 说书的悬念弧线：悬念—背景—局势—转折—回扣开场
     status: drafted
@@ -7285,33 +7487,6 @@ ideas:
     progress:
       publish-wechat-zh: 2026-12-18T09:44:51Z
       closed: 2026-12-18T12:48:03.651Z
-  - id: 2026-12-18-中立国为何也会被入侵-两次世界大战中荷兰-爱尔兰-瑞典与瑞士的抉择
-    topic: 中立国为何也会被入侵？两次世界大战中荷兰、爱尔兰、瑞典与瑞士的抉择
-    status: drafted
-    source: manual
-    created: 2026-12-18
-    links:
-      wechat-zh: https://weixin.qq.com/sph/ArAczkx9L
-      yt-zh: https://youtu.be/aga_Zn9xONc
-    publish:
-      wechat-zh:
-        title: 中立国为何也会被入侵？
-        description: 两次世界大战里，有的国家谁也不帮，结果却是两种命运：荷兰被踩过，爱尔兰挨饿，瑞典守住了中立，瑞士成了难民档案馆。同一条边境，为什么通向两种结果？中立从来不是免票。
-        topics:
-          - 中立国
-          - 国际关系
-          - 一战
-          - 二战
-          - 军事史
-        durationSec: 353.083
-        width: 1920
-        height: 1080
-        visible: 1
-        source: aga_Zn9xONc
-        publishedAt: 2026-12-18T09:54:34Z
-    progress:
-      publish-wechat-zh: 2026-12-18T09:54:34Z
-      closed: 2026-12-18T12:48:05.106Z
   - id: 2026-12-18-全麻醒来还是你-传送到火星后-还是原来的你吗-科幻身份难题
     topic: 全麻醒来还是你？传送到火星后，还是原来的你吗？｜科幻身份难题
     status: drafted
@@ -8226,6 +8401,7 @@ ideas:
     links:
       wechat-zh: https://weixin.qq.com/sph/AHPP0PFzW
       yt-zh: https://youtu.be/_4u2JT3V2mQ
+      wechat-extended-zh: https://weixin.qq.com/sph/AO55pnWPk
     publish:
       wechat-zh:
         title: 没有金属的星球，文明走多远
@@ -8241,6 +8417,19 @@ ideas:
         visible: 1
         source: _4u2JT3V2mQ
         publishedAt: 2026-12-16T17:32:37Z
+      wechat-extended-zh:
+        title: 无金属文明：石头与光的技术树
+        description: 思想实验只拧动一个变量：地壳里没有金属。黑曜石刀刃比钢刀更锋利，机械止步于木轴陶轮，电力止步于火花——一个无金属文明的技术树，能长到多高？
+        topics:
+          - 思想实验
+          - 文明史
+          - 科幻
+        durationSec: 641.544
+        width: 1280
+        height: 720
+        visible: 1
+        source: kYLqLLNX_pg
+        publishedAt: 2026-12-21T20:14:13Z
     progress:
       publish-wechat-zh: 2026-12-16T17:32:37Z
       closed: 2026-12-18T12:48:47.920Z
@@ -8793,6 +8982,26 @@ ideas:
         publishedAt: 2026-12-20T12:01:16Z
     progress:
       publish-wechat-zh: 2026-12-20T12:01:16Z
+  - id: 2026-12-20-八成镜头一动不动-故事靠什么抓住观众
+    topic: 八成镜头一动不动，故事靠什么抓住观众？
+    status: dropped
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 制作工具默认每镜要配2–5个动画，这套规则却最多只留一个，这个正面冲突本身就是开场悬念，再用静止、慢推、微动三版并排对比当场验证；叙事思维类内容在B站平均观看47.4，有现成受众。
+      —
+      解释以静止为默认的讲法：每镜最多一种轻变化——缓慢推进、极慢平移或雨丝烛火这类环境微动——把观看时间留给画中细节，让旁白的停顿与画面一起推进故事。
+      (from docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - 《玄武门》样片
+      - 缓慢推进（8–15秒缩放1–2%）
+      - 环境微动（雨丝、灯笼、烛火、薄雾）
+      - Motion Agent
+    judge:
+      score: 1
+      rank: 143
+      eligible: false
+      judged_at: 2026-12-21T01:00:05.654Z
+    drop_reason: judge 2026-12-21 判定与已发布成片重复(eligible=false);2026-12-21 观看数据清理
   - id: 2026-12-20-留白-空处怎么画出一条江
     topic: 留白：空处怎么画出一条江？
     status: drafted
@@ -8890,6 +9099,24 @@ ideas:
         publishedAt: 2026-12-20T12:09:51Z
     progress:
       publish-wechat-zh: 2026-12-20T12:09:51Z
+  - id: 2026-12-20-三分钟的故事-为什么开头那幅画要在结尾回来
+    topic: 三分钟的故事，为什么开头那幅画要在结尾回来？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 首尾同一幅画的呼应可以现场演示——把开场画面在结尾重新亮出，观众立刻体会悬念如何被兑现；叙事思维类内容在B站平均观看47.4。 —
+      拆解单集的五步讲法：用具体人物或物件立下悬念、交代时地人、铺陈局势、在选择与转折前后留出停顿，最后回到开场意象回应最初的问题。 (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - 开场立悬念
+      - 选择与转折
+      - 回到开场意象
+      - 《玄武门》样片
+    judge:
+      score: 95
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
   - id: 2026-12-20-旗手还是车手-ai时代的编程
     topic: 旗手还是车手：AI时代的编程
     status: drafted
@@ -8914,6 +9141,24 @@ ideas:
         publishedAt: 2026-12-20T12:15:40Z
     progress:
       publish-wechat-zh: 2026-12-20T12:15:40Z
+  - id: 2026-12-20-不靠脸-观众凭什么认出同一个角色
+    topic: 不靠脸，观众凭什么认出同一个角色？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 李世民的青年秦王与后期皇帝两副外观共用同一个角色身份，正好检验换年龄不换辨识度，而观众认人靠轮廓、发式和服饰而非精确五官这一点自带揭秘感。 —
+      解释跨镜头认人的关键在轮廓、脸型、发式、体态、服饰和标志道具这些锚点：细微五官差异可以接受，锚点明显漂移才退回重画。 (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - 李世民（li_shimin）
+      - 青年秦王
+      - 后期皇帝
+      - 角色圣经
+    judge:
+      score: 80
+      rank: 30
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
   - id: 2026-12-20-模型思维-从业务抽象到可验证设计
     topic: 模型思维：从业务抽象到可验证设计
     status: drafted
@@ -8938,4 +9183,4190 @@ ideas:
         publishedAt: 2026-12-20T12:18:54Z
     progress:
       publish-wechat-zh: 2026-12-20T12:18:54Z
+  - id: 2026-12-20-工笔是什么-为什么一部片子只许用一种画
+    topic: 工笔是什么？为什么一部片子只许用一种画？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 同一段夜景用工笔与水墨各做一版并排对比，能直观看到换画种就换质感，说明锁死画风是为保住整部片子的完整；艺术考古与文明类内容在B站平均观看42.3。
+      — 讲清淡彩工笔的克制线描、低饱和分层设色和把细节集中在焦点的画法，以及为什么连雾、远山、夜色都必须用同一种画法完成、全片不切换画种。 (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - 淡彩工笔
+      - 水墨
+      - 木刻
+      - 《玄武门》样片
+    judge:
+      score: 90
+      rank: 16
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-史料没写到的地方-画唐朝的人该怎么办
+    topic: 史料没写到的地方，画唐朝的人该怎么办？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 哪些细节有据可查、哪些纯属想象，逐项拆开的过程自带悬念，也回答了观众看历史插画时最想问的这画到底有几分真；艺术考古与文明类内容在B站平均观看42.3。
+      — 介绍给历史人物和古地图造型时的诚实做法：脸貌、服饰、道具逐项标注是史料依据还是美术推断，资料不足就明说是创作选择，不讲成确定史实。 (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - 史料依据与美术推断
+      - 李世民
+      - 李渊
+      - 《玄武门》样片
+    judge:
+      score: 96
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一张不写地名的地图-怎么讲清楚一场征战
+    topic: 一张不写地名的地图，怎么讲清楚一场征战？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 画面里不能出现可读文字这条硬约束，反而逼出了图不带字、名字用嘴说的简洁解法，约束变成风格是最有讲头的反转，案例又是唐代征战这种自带画面感的题材。 —
+      以《玄武门》那幅征战路线图为例：每集最多一幅图解插页，地图只画路线、山河和标记点，方向依史料核对但不画比例尺，地名全部交给旁白说出。 (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - scene-08征战路线图
+      - 图解插页
+      - 《玄武门》样片
+    judge:
+      score: 89
+      rank: 17
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一支五分钟的片子-到底需要多少字-多少幅画
+    topic: 一支五分钟的片子，到底需要多少字、多少幅画？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 一张时长、字数、画面数的换算表演算给观众看，数字感强又反直觉——原来旁白只该占六成时间，其余都留给停顿和看画；叙事思维与数学类内容在B站平均观看47.4。
+      —
+      把每分钟220–240字的语速、旁白占成片55–70%的比例和每幅画停留8–15秒这三组数字串起来，现场算出三分钟、五分钟、八分钟各需要多少旁白和画面。
+      (from docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - 每分钟220–240字
+      - 旁白占成片55–70%
+      - 每幅画停留8–15秒
+      - 《玄武门》样片
+    judge:
+      score: 91
+      rank: 14
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一幅画为什么只准有一个强调色
+    topic: 一幅画为什么只准有一个强调色？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 同一幅画做单强调色与多强调色两版对比，观众能立刻看到视线被谁抢走，配色规矩的效果当场可见；艺术考古与文明类内容在B站平均观看42.3。 —
+      解释跨集共用的配色规矩：旧纸、墨黑、烟灰打底，青灰和赭黄按时代、地点和光线微调，朱砂只作少量点睛，相邻场景变色必须有光线或情节依据。 (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - "旧纸 #E8E0CF"
+      - "朱砂 #A54A3D"
+      - "青灰 #657B78"
+      - "赭黄 #B38A56"
+    judge:
+      score: 90
+      rank: 15
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-工笔画风的频道-为什么偏偏禁用书法字
+    topic: 工笔画风的频道，为什么偏偏禁用书法字？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 中式画风配书法字看似天经地义，这条禁令天然制造反差，而答案落在任何画面上都读得清、又不抢画本身，前后对比即可验证。 —
+      解释文字系统的取舍：片名短暂叠在开场画上后淡出、不做片头卡，字幕用墨色无衬线字加浅色描边贴着画面走、不加底板，层级靠字号、字重和留白建立。
+      (from docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - paper-light主题
+      - 无衬线字体
+      - 字幕安全区
+    judge:
+      score: 78
+      rank: 32
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一个人的声音-怎么转述所有人的对白
+    topic: 一个人的声音，怎么转述所有人的对白？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md
+    created: 2026-12-20
+    note: 同一句对白用一人转述与多人分声各放一版，听感差异立现，能直观说明为什么不换声反而让故事更像被讲述而不是被表演。 —
+      讲述说书式旁白的做法：全频道用同一位讲述者，声音特征、语速和停顿习惯保持稳定，人物对白不换配音员分演，而由讲述者转述。 (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-design.md)
+    anchors:
+      - 说书感
+      - Voicebox
+      - 《玄武门》样片
+    judge:
+      score: 94
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-不给ai看参考图-怎么保证每张画里都是同一个李世民
+    topic: 不给AI看参考图，怎么保证每张画里都是同一个李世民？
+    status: dropped
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
+    created: 2026-12-20
+    note: 戏剧性在于漂移——同一张脸在不同镜头里悄悄变形——而联系表就是抓出漂移的侦探工具，属于观众已有的AI与软件工程赛道（B站平均18.8次观看、微信20次）。
+      —
+      本集讲清楚在图像模型不接收参考图的条件下如何维持角色一致性：用文字锚点钉住李世民的脸型、发式、体态、服饰与道具，区分青年秦王与后期皇帝两个时期变体，所有候选参考图须经人工在联系表上核对批准才成为正式资产。
+      (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md)
+    anchors:
+      - 李世民
+      - 青年秦王
+      - 角色圣经
+      - 联系表
+    judge:
+      score: 3
+      rank: 140
+      eligible: false
+      judged_at: 2026-12-21T01:00:05.654Z
+    drop_reason: judge 2026-12-21 判定与已发布成片重复(eligible=false);2026-12-21 观看数据清理
+  - id: 2026-12-20-为什么让画面几乎不动
+    topic: 为什么让画面几乎不动？
+    status: dropped
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
+    created: 2026-12-20
+    note: 每个规则都有可见的对照物——静帧与2%慢推的并排比较、因会拖垮整幅画而被搁置的雨丝实验——加上每分钟220–240字的旁白语速，静本身成了可拆解的手艺；属'其他'赛道（微信平均71.9次观看）。
+      —
+      本集解释'静止优先'的设计：镜头默认完全静止，每镜最多一种低幅变化（如1–2%的慢推），雨丝、灯笼这类局部微动在拿不到独立可控的图层时直接放弃，因为让单张平面图局部动起来会让整幅画变形。
+      (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md)
+    anchors:
+      - 《玄武门》样片
+      - 慢推
+      - 雨丝或灯笼微动
+      - 说书旁白
+    judge:
+      score: 1
+      rank: 142
+      eligible: false
+      judged_at: 2026-12-21T01:00:05.654Z
+    drop_reason: judge 2026-12-21 判定与已发布成片重复(eligible=false);2026-12-21 观看数据清理
+  - id: 2026-12-20-不知道每个字念到哪一秒-字幕怎么对上旁白
+    topic: 不知道每个字念到哪一秒，字幕怎么对上旁白？
+    status: dropped
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
+    created: 2026-12-20
+    note: 反差在于看似严丝合缝的字幕其实是一套有纪律的估算，本集可以让字幕时间条对着真实音频伸缩，演示误差从哪里来、如何被压住；属AI可靠性与决策赛道（微信平均66.3次观看）。
+      —
+      本集解释语音合成不提供词级时间信息时的字幕做法：按句读和停顿把整段旁白切成最多两行的字幕块，再按文字长度在各场景实测音频时长内按比例分配显示时间——这是承认近似的方案，靠人工校准，从不宣称做到词级同步。
+      (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md)
+    anchors:
+      - 字幕cue
+      - 句读/停顿切分
+      - SRT
+      - 《玄武门》样片
+    judge:
+      score: 3
+      rank: 139
+      eligible: false
+      judged_at: 2026-12-21T01:00:05.654Z
+    drop_reason: judge 2026-12-21 判定与已发布成片重复(eligible=false);2026-12-21 观看数据清理
+  - id: 2026-12-20-为什么第一幅画面就是悬念-而不是片名
+    topic: 为什么第一幅画面就是悬念，而不是片名？
+    status: proposed
+    source: harvest:docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md
+    created: 2026-12-20
+    note: 结构本身就是演示素材：先放被移除的独立标题卡与悬念画的对照，再回放结尾如何回答第一镜，外加一个反差细节——满屏中国画的频道却禁止画面出现书法字；属'其他'赛道（微信平均71.9次观看、B站33.1次）。
+      —
+      本集解释频道的开场规则：首镜是一幅悬念叙事画，片名以无衬线字短暂叠在留白处后淡出，没有独立标题卡和常驻角标，章节提示只在段落转换确有帮助时出现——它服务于单集'悬念—背景—局势—选择/转折—回扣开场'的叙事弧线。
+      (from
+      docs/plans/2026-10-19-chinese-storybook-visual-dna-implementation-plan.md)
+    anchors:
+      - 《玄武门》
+      - 悬念叙事画
+      - 回扣开场
+      - 无衬线片名
+    judge:
+      score: 97
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-the-fix-that-needed-no-new-code-was
+    topic: Why the fix that needed no new code was the most dangerous option
+    status: proposed
+    source: harvest:docs/plans/2026-10-26-cross-model-judging-design.md
+    created: 2026-12-20
+    note: A three-way decision with costs and risks laid out builds to the reveal
+      that the cheapest-looking option trades a visible problem for an invisible
+      quality regression on the pipeline's most sensitive output. — Faced with
+      three ways to keep scorer and writer apart, the team rejected a larger
+      per-stage configuration scheme that could still silently reintroduce
+      self-judging and a zero-logic option that quietly changed the default
+      writing model for every user, choosing a small in-code rule so the
+      guarantee holds by design rather than by coincidence. (from
+      docs/plans/2026-10-26-cross-model-judging-design.md)
+    anchors:
+      - pickJudgeProvider
+      - research role
+      - script role
+      - AI_Video_Factory_Design_and_Plan_v1.1.md
+    judge:
+      score: 57
+      rank: 62
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-机器出错时-为什么宁可停下也不悄悄猜
+    topic: 机器出错时，为什么宁可停下也不悄悄猜？
+    status: proposed
+    source: harvest:docs/plans/2026-11-18-backlog-feature-design.md
+    created: 2026-12-20
+    note: 文档给出四个可逐案重演的出错瞬间——AI 输出解析失败、YAML 损坏、排名缓存过期、草稿卡死超 24
+      小时——每个都能对照如果悄悄猜会发生什么；AI 可靠性与决策方向在微信平均 66.3 次观看。 —
+      这条自动化流水线在出错时处处选择停下并留下证据——AI 输出解析失败就原文存档后退出，文件损坏就报出行号且绝不自动重写，AI
+      排名过期就重跑或停摆而不沿用旧结果。 (from docs/plans/2026-11-18-backlog-feature-design.md)
+    anchors:
+      - 响亮降级
+      - backlog.yaml
+      - runs/
+    judge:
+      score: 80
+      rank: 29
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-为什么打分交给规则-只让-ai-回答一个问题
+    topic: 为什么打分交给规则，只让 AI 回答一个问题？
+    status: proposed
+    source: harvest:docs/plans/2026-11-18-backlog-feature-design.md
+    created: 2026-12-20
+    note: 可以用文档里那条带笔记、锚点与长草稿的示例点子现场演示规则算什么、AI 只答什么，而分数从不落盘、旧排名一失效就停用这两个细节还能充当反转；AI
+      可靠性与决策方向在微信平均 66.3 次观看。 —
+      给点子库排序时，新旧、完整程度、是否与旧作重复这些机械因素全交给固定规则计算，语言模型只回答哪个点子最值得做，分数每次重算从不保存，模型的排名也必须与当前输入指纹一致才可采用。
+      (from docs/plans/2026-11-18-backlog-feature-design.md)
+    anchors:
+      - backlog.yaml
+      - runs/backlog-judge.yaml
+      - video backlog score
+    judge:
+      score: 65
+      rank: 51
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-ai-挖来的选题-为什么必须等人点头
+    topic: AI 挖来的选题，为什么必须等人点头？
+    status: proposed
+    source: harvest:docs/plans/2026-11-18-backlog-feature-design.md
+    created: 2026-12-20
+    note: 无人值守的每周挖掘与未批准即拒绝的硬闸门形成机器提议、人否决的张力，可先演示一次被拒绝的取材、再演示人批准后如何放行；同属观众在微信上会看的 AI
+      可靠性与决策方向（平均 66.3 次观看）。 —
+      机器每周自动翻查旧计划与经验笔记抽出新选题，但每条都先停在待批准状态，取材命令默认拒绝未经人批准的条目——机器提议，人保留放行与否决。 (from
+      docs/plans/2026-11-18-backlog-feature-design.md)
+    anchors:
+      - video backlog harvest
+      - docs/plans/
+      - learnings/
+      - video draft --from-backlog
+    judge:
+      score: 92
+      rank: 12
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-为什么自动查重把5条真选题全扔了
+    topic: 为什么自动查重把5条真选题全扔了？
+    status: dropped
+    source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
+    created: 2026-12-20
+    note: 77次误报对5条真选题的真实数字构成天然的开场悬念，而『宁可错杀的硬闸』改成『警告+人工批准』的前后对比正落在观众爱看的『AI可靠性与决策』栏目里（微信均播66.3）。
+      —
+      一次真实试跑中，用关键词重叠判断新选题是否与旧项目重复的自动预检在停用词噪声下误报77次、把5条真选题全部跳过，团队于是把『命中即拦』降级为写进备注的警告，改由人工批准定夺。
+      (from docs/plans/2026-11-18-backlog-feature-implementation-plan.md)
+    anchors:
+      - 重叠预检
+      - CJK bigram
+      - 停用词/虚词过滤
+      - 2026-11-19 首次 dry-run
+    judge:
+      score: 2
+      rank: 141
+      eligible: false
+      judged_at: 2026-12-21T01:00:05.654Z
+    drop_reason: judge 2026-12-21 判定与已发布成片重复(eligible=false);2026-12-21 观看数据清理
+  - id: 2026-12-20-为什么无人值守的自动生产器一出错就彻底停工
+    topic: 为什么无人值守的自动生产器一出错就彻底停工？
+    status: proposed
+    source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
+    created: 2026-12-20
+    note: 每道门槛背后都有一个可讲的小故事——比如语音合成不留运行记录、只能靠音频和场景图的修改时间判断机器是否真闲着——而『失败即停、绝不偷换下一个点子』与『自动重试到底』的直觉形成戏剧性反差；同属『AI可靠性与决策』栏目（微信均播66.3）。
+      —
+      设计蓝图中的自动生产器要等四道门槛全部满足才开工——接口空闲满60分钟、预算余量不低于80%、没有残留锁、没有卡住的条目——一旦任一环节失败就停在原地等人处理，原则是绝不静默烧掉下一个选题。
+      (from docs/plans/2026-11-18-backlog-feature-implementation-plan.md)
+    anchors:
+      - video backlog auto
+      - 玄武门之变
+      - sticky-failure
+      - Token Plan 配额
+    judge:
+      score: 84
+      rank: 24
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一堆选题里-下一条视频该做哪个
+    topic: 一堆选题里，下一条视频该做哪个？
+    status: proposed
+    source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
+    created: 2026-12-20
+    note: 『怎么从点子堆里挑下一条』是每个创作者都有的问题，这期可以把四项固定分、一次性批量评审、按来源回算的漏斗画成一张决策图，还有评审缓存靠指纹校验防过期这样的细节做钩子；与频道常做的『AI与软件工程』题材同路（B站均播18.8、微信20）。
+      —
+      计划给每条选题算一个由新鲜度、完整度、重叠清洁度、状态加权而来的固定分数，可选再让语言模型做一次批量排名，并按来源回算成稿、成片、发布三档命中率，检验哪类点子真能走完全程。
+      (from docs/plans/2026-11-18-backlog-feature-implementation-plan.md)
+    anchors:
+      - backlog-score 打分分量
+      - runs/backlog-judge.yaml
+      - draft/rendered/published 三档命中率
+      - backlog stats
+    judge:
+      score: 66
+      rank: 49
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-哪些判断该交给ai-哪些必须写成死规则
+    topic: 哪些判断该交给AI，哪些必须写成死规则？
+    status: proposed
+    source: harvest:docs/plans/2026-11-18-backlog-feature-implementation-plan.md
+    created: 2026-12-20
+    note: 张力在于『能交给AI的』和『敢交给AI的』并不重合，文档给出一条可逐条检验的分界线——凡是能写成规则的绝不花钱让模型去猜——加上『文件损坏时宁可报错也不重写』的数据保全选择，足以支撑一期关于人机分工的论证型节目（『AI与软件工程』栏目，微信均播20）。
+      —
+      计划划了一条清晰的分界线：选题的状态流转、打分权重、数据对账一律写成确定性规则，大模型只负责两处真正的语言判断——从旧文档抽取选题、给候选排名——而人工维护的唯一数据文件一旦损坏就立刻报错、绝不擅自重写。
+      (from docs/plans/2026-11-18-backlog-feature-implementation-plan.md)
+    anchors:
+      - backlog.yaml
+      - backlog/1 状态机
+      - harvest 抽取
+      - --judge 排名
+    judge:
+      score: 56
+      rank: 64
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-the-search-for-a-tang-emperor-re
+    topic: Why did the search for a Tang emperor return a Song one?
+    status: proposed
+    source: harvest:docs/plans/2026-11-19-historical-picture-retrieval-design.md
+    created: 2026-12-20
+    note: Two instantly legible mis-hits — an emperor from the wrong dynasty and a
+      mall standing in for a Tang market — let the episode show the failure in a
+      single frame before explaining the fix, and the question sits in the
+      channel's AI可靠性与决策 lane, which averages 66.3 views on WeChat. — Hunting a
+      portrait of the Tang emperor Li Zhi (唐高宗 李治) turned up 'Gaozong of
+      Song.jpg' — a different dynasty's ruler with the same temple name — and a
+      modern shopping mall for the Tang capital's West Market, because Chinese
+      subject names and English file titles cannot be bridged by string
+      matching, so a judgment step was added that picks the picture truly
+      depicting the subject or answers 'none', on the rule that a wrong picture
+      on screen is worse than no picture. (from
+      docs/plans/2026-11-19-historical-picture-retrieval-design.md)
+    anchors:
+      - 唐高宗 李治
+      - Gaozong of Song.jpg
+      - 唐长安城 西市
+      - Wikimedia Commons
+    judge:
+      score: 70
+      rank: 44
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-stop-letting-ai-paint-a-history-film
+    topic: Why stop letting AI paint a history film?
+    status: proposed
+    source: harvest:docs/plans/2026-11-19-historical-picture-retrieval-design.md
+    created: 2026-12-20
+    note: "The episode is a before-and-after: the same scenes painted from one-line
+      directions versus frames borrowed from real archives with an attribution
+      paper trail behind each one, a contrast aimed at the audience that watches
+      艺术考古与文明 (42.3 average views on Bilibili). — For a history film,
+      AI-generated scene images of real people, artifacts and battles are often
+      wrong, always synthetic and never traceable, so the production rebuilt its
+      picture pipeline around archives like Wikimedia Commons that hold the
+      actual portraits, prints and maps — each with a license on record — tested
+      on a 26-scene live run of the Xuanwu Gate (玄武门) film. (from
+      docs/plans/2026-11-19-historical-picture-retrieval-design.md)"
+    anchors:
+      - 玄武门
+      - Wikimedia Commons
+      - text-to-image
+      - ATTRIBUTION.md
+    judge:
+      score: 72
+      rank: 41
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-does-a-more-detailed-archive-search
+    topic: Why does a more detailed archive search find nothing?
+    status: proposed
+    source: harvest:docs/plans/2026-11-19-historical-picture-retrieval-design.md
+    created: 2026-12-20
+    note: The reveal that adding detail destroys results can be diagrammed term by
+      term, and a second twist — the project's own cast sheets answer every
+      query, so 'the search returned something' proves nothing — gives the
+      episode a genuine second act, in the shape of the 叙事思维与数学 lane (47.4
+      average views on Bilibili). — Archive search ANDs its terms, so the bare
+      name 唐太宗 returns five portraits while the richer query '唐太宗入军图 尉迟乙僧 绢本设色'
+      returns none, forcing the hunt to widen in steps — planned query, then
+      bare subject, then single terms — until a real archive hit ends the
+      ladder. (from
+      docs/plans/2026-11-19-historical-picture-retrieval-design.md)
+    anchors:
+      - 唐太宗
+      - 唐太宗入军图 尉迟乙僧
+      - Wikimedia Commons
+      - query ladder
+    judge:
+      score: 69
+      rank: 45
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-does-an-image-model-really-look-at-the-p
+    topic: Does an image model really look at the picture you hand it?
+    status: proposed
+    source: harvest:docs/plans/2026-11-19-historical-picture-retrieval-design.md
+    created: 2026-12-20
+    note: "Silent failure is the hook: a model can accept a picture, ignore it and
+      return a confident result with no error message, so an on-screen
+      comparison of the same portrait request with and without a reference
+      across providers carries the episode, in the AI可靠性与决策 lane that averages
+      66.3 views on WeChat. — Only one image model, MiniMax-H3, can actually
+      take a reference picture — image-01, gpt-image and Gemini would silently
+      ignore it — so those providers are skipped rather than tried, and the
+      project's cast sheets are used as reference only, because showing the
+      drawing instead of the person is not what a portrait scene needs. (from
+      docs/plans/2026-11-19-historical-picture-retrieval-design.md)"
+    anchors:
+      - MiniMax-H3
+      - image-01
+      - gpt-image
+      - Gemini
+    judge:
+      score: 38
+      rank: 90
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-doesn-t-a-dead-archive-ruin-the-film
+    topic: Why doesn't a dead archive ruin the film?
+    status: proposed
+    source: harvest:docs/plans/2026-11-19-historical-picture-retrieval-design.md
+    created: 2026-12-20
+    note: The episode can stage four deliberate failures in a row and show the same
+      film coming out intact each time, a break-it-on-purpose demonstration with
+      built-in suspense, in the AI与软件工程 lane (20 average views on WeChat, 18.8
+      on Bilibili). — Every step of the picture hunt can fail — a failed plan, a
+      dead archive, a missing license, a failed download — and each failure just
+      writes a log line while the run continues as if the feature did not exist,
+      so no scene ever fails because a picture archive was down. (from
+      docs/plans/2026-11-19-historical-picture-retrieval-design.md)
+    anchors:
+      - Wikimedia Commons
+      - MediaWiki
+      - PLAN-RETRIEVE-MATCH-RESOLVE flow
+      - scene_N.source.json
+    judge:
+      score: 38
+      rank: 89
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-do-vertical-videos-float-on-a-blurre
+    topic: Why Do Vertical Videos Float on a Blurred Copy of Themselves?
+    status: proposed
+    source: harvest:docs/plans/2026-11-20-douyin-publishing.md
+    created: 2026-12-20
+    note: "One split-screen demonstration — the same film letterboxed, then
+      blurred-backed, then cropped — makes the trade-off visible in seconds, and
+      this everyday-tech question sits in the channel's most-published lane (其他:
+      98 films on YouTube averaging 22.8 views, 71.9 on WeChat). — The episode
+      explains what happens when a wide 16:9 documentary is turned into a 9:16
+      phone video: either the whole film is shrunk over a blurred backdrop so
+      nothing is cropped, or the frame is centre-cropped to fill the screen at
+      the cost of roughly 43% of the picture's width — which ruins an explainer
+      by cutting away its on-screen text. (from
+      docs/plans/2026-11-20-douyin-publishing.md)"
+    anchors:
+      - Douyin
+      - 9:16 vertical format
+      - inset mode
+      - crop=ih*9/16:ih
+    judge:
+      score: 76
+      rank: 35
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-what-happens-when-the-ai-writing-a-video
+    topic: What Happens When the AI Writing a Video's Title Has a Bad Day?
+    status: proposed
+    source: harvest:docs/plans/2026-11-20-douyin-publishing.md
+    created: 2026-12-20
+    note: "The engine is the reveal that every dramatic failure mode ends in the
+      same unglamorous safe draft that ships anyway, and the never-fail
+      reliability angle matches a lane the audience demonstrably engages with
+      (AI可靠性与决策 on WeChat: avg 66.3 views, 1.3 likes). — The episode follows why
+      the AI agent that writes a post's title, caption and hashtags is built so
+      it can never fail outright: a provider outage, a content filter or garbled
+      output all give way to a plain automatic draft assembled from the film's
+      own text with no model involved, because a published post is worth more
+      than a polished title — and on Douyin a failed post means re-uploading the
+      entire video. (from docs/plans/2026-11-20-douyin-publishing.md)"
+    anchors:
+      - buildFallbackPackage
+      - LLM agent
+      - article.md
+      - Douyin
+    judge:
+      score: 50
+      rank: 72
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-the-same-documentary-needs-a-differe
+    topic: Why the Same Documentary Needs a Different Title on Your Phone
+    status: proposed
+    source: harvest:docs/plans/2026-11-20-douyin-publishing.md
+    created: 2026-12-20
+    note: "Laying two write-ups of the same film side by side — a summary-style
+      title against a scroll-stopping hook, constrained by hard limits like a
+      55-character title and five hashtags of 20 characters — gives the episode
+      a concrete comparison, with the channel's own live example
+      「流传千年的肖像，可能比头骨更会骗人」 and its hashtags as the showpiece. — The episode
+      explains how one film is re-pitched for Douyin by treating the platform as
+      a phone: the title works as a hook rather than a summary, the caption
+      stays short rather than essay-length, the hashtags are the words a viewer
+      would actually search, and everything is written in the video's own
+      language. (from docs/plans/2026-11-20-douyin-publishing.md)"
+    anchors:
+      - Douyin
+      - douyin.md prompt
+      - 文案 (caption)
+      - 话题 (hashtags)
+    judge:
+      score: 74
+      rank: 38
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-can-t-you-just-crop-a-wide-video-int
+    topic: Why Can't You Just Crop a Wide Video Into a Vertical One?
+    status: proposed
+    source: harvest:docs/plans/2026-11-20-vertical-support-plan.md
+    created: 2026-12-20
+    note: The episode can run a side-by-side reveal — a chopped center crop against
+      an AI-generated true vertical of the same scene — and the channel's
+      general-audience lane is its strongest on WeChat (51 films, ~72 avg views)
+      and Bilibili (58 films, ~33). — Because a video's framing is decided when
+      its images are generated — the image prompts explicitly demand a 16:9
+      landscape frame — a center crop is a blind chop that throws away the
+      composition, and a true vertical version has to be generated and laid out
+      in 9:16 from the start. (from
+      docs/plans/2026-11-20-vertical-support-plan.md)
+    anchors:
+      - ffmpeg center crop (crop=ih*9/16)
+      - MiniMax true-vertical generation
+      - shorts-hook
+      - 9:16 vertical image generation (1080×1920)
+    judge:
+      score: 77
+      rank: 34
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-can-videos-auto-publish-to-youtube-b
+    topic: Why Can Videos Auto-Publish to YouTube but Not TikTok?
+    status: proposed
+    source: harvest:docs/plans/2026-11-20-vertical-support-plan.md
+    created: 2026-12-20
+    note: The engine is a stark contrast — one platform's automatic 60-second rule
+      versus another's app-review gate — capped by the human ritual of uploading
+      private and flipping to public by hand, a story suited to the channel's
+      broad 'other' audience (Bilibili ~33 avg views per film). — YouTube
+      accepts an upload and automatically files any vertical clip of 60 seconds
+      or less as a Short, while TikTok's official Content Posting API requires
+      an approved app and unofficial routes are judged too risky, so the team
+      built the record-keeping and deferred actual posting pending account and
+      API access. (from docs/plans/2026-11-20-vertical-support-plan.md)
+    anchors:
+      - YouTube Shorts
+      - TikTok Content Posting API
+      - tiktok/package.json
+      - --upload --privacy private
+    judge:
+      score: 76
+      rank: 36
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-one-setting-need-fixing-in-five
+    topic: Why Did One Setting Need Fixing in Five Places?
+    status: proposed
+    source: harvest:docs/plans/2026-11-20-vertical-support-plan.md
+    created: 2026-12-20
+    note: It plays as a detective audit — a board of what adapts on its own versus
+      five hardcoded spots that would silently stay landscape — for the
+      channel's AI and software engineering lane, which already engages on
+      Bilibili (13 films, ~19 avg views, 0.7 likes) and WeChat (9 films, ~20 avg
+      views). — An audit found that most on-screen geometry already scales from
+      a single render plan, but the frame's width and height had been written
+      separately into the compile template, the image prompts, the starter
+      project files and the image-generation requests, so one 'format' flag in
+      the source article was made the single place everything else derives from.
+      (from docs/plans/2026-11-20-vertical-support-plan.md)
+    anchors:
+      - article.md frontmatter format field
+      - draft/src/schemas.ts
+      - draft/src/image-prompt.ts
+      - new-command.ts
+    judge:
+      score: 41
+      rank: 86
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-deliberately-support-only-two-screen
+    topic: Why Deliberately Support Only Two Screen Shapes?
+    status: proposed
+    source: harvest:docs/plans/2026-11-20-vertical-support-plan.md
+    created: 2026-12-20
+    note: The 72-to-42-pixel badge calculation gives the episode a concrete,
+      drawable moment showing exactly where math ends and human judgment begins,
+      pitched to the channel's steady AI and software engineering viewers
+      (WeChat ~20 and Bilibili ~19 avg views per film). — To prevent a
+      combinatorial explosion of untested combinations, the team capped support
+      at exactly landscape and vertical, because proportions scale by arithmetic
+      while readability — a 72-pixel badge shrinking to 42 pixels, line breaks
+      on a narrow screen — can only be judged by eye for each format. (from
+      docs/plans/2026-11-20-vertical-support-plan.md)
+    anchors:
+      - "format: landscape | vertical"
+      - captionStyle.ts frame-ratio geometry
+      - brand corner badge 72px scaled by width/1920
+      - vertical preview walkthrough
+    judge:
+      score: 22
+      rank: 113
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-the-newest-file-give-an-outdated
+    topic: Why did the newest file give an outdated answer?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-backlog-judge-cache-design.md
+    created: 2026-12-20
+    note: A detective-style diagnosis with a clean before-and-after — a growing pile
+      of timestamped files versus one verified snapshot — shows why 'most
+      recent' and 'still true' are different questions, fitting the channel's
+      AI与软件工程 lane (about 19-20 average views on Bilibili and WeChat). — A tool
+      that asks an AI to rank its saved story ideas kept reusing outdated
+      rankings because each saved result ignored some of the inputs that shaped
+      it, and the reader simply took the newest readable file without checking
+      it still matched the current list. (from
+      docs/plans/2026-11-21-backlog-judge-cache-design.md)
+    anchors:
+      - backlog judge
+      - backlog auto
+      - runs/backlog-judge-<64-hex>.yaml
+      - modification time scan
+    judge:
+      score: 63
+      rank: 54
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-when-the-ai-fails-is-nothing-better-than
+    topic: When the AI fails, is nothing better than the last good answer?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-backlog-judge-cache-design.md
+    created: 2026-12-20
+    note: The deliberately counterintuitive trade-off — destroying your last good
+      result so a stale one can never resurface — gives the episode a real
+      decision to argue over, in the AI可靠性与决策 lane where the channel's WeChat
+      films average about 66 views. — The redesigned tool overwrites its last
+      good ranking with a failure record whenever a refresh fails or the list
+      changes mid-run, and selection stops outright rather than risk falling
+      back to an older ranking that no longer matches the list. (from
+      docs/plans/2026-11-21-backlog-judge-cache-design.md)
+    anchors:
+      - runs/backlog-judge.yaml
+      - failure record
+      - atomic rename
+      - backlog auto
+    judge:
+      score: 42
+      rank: 84
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-do-you-check-an-ai-s-ranking-before
+    topic: How do you check an AI's ranking before trusting it?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-backlog-judge-cache-design.md
+    created: 2026-12-20
+    note: Viewers leave with a reusable audit checklist — every item once, no
+      duplicate ranks, no gaps — and the preserved raw reply is a showable
+      artifact of a model failing mid-task, in the AI可靠性与决策 lane that averages
+      about 66 views per WeChat film. — A model's ranking is accepted only if it
+      covers every open entry exactly once with unique, contiguous ranks; a
+      malformed reply is stored raw as a failure diagnostic rather than being
+      partially used. (from docs/plans/2026-11-21-backlog-judge-cache-design.md)
+    anchors:
+      - unique contiguous ranks
+      - malformed model output
+      - raw reply
+      - backlog-score.ts
+    judge:
+      score: 48
+      rank: 76
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-can-one-fingerprint-tell-you-whether-any
+    topic: Can one fingerprint tell you whether anything changed?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-backlog-judge-cache-design.md
+    created: 2026-12-20
+    note: The reveal that renaming the model or editing the prompt counts as 'a
+      different question' turns abstract hashing into a rule of thumb the
+      audience can reuse, in the AI与软件工程 lane (about 19-20 average views on
+      Bilibili and WeChat). — The fix hashes everything that can shape the
+      result — entry IDs, topics, notes, anchors, the analytics report,
+      already-produced stories, even the model and prompt version — into one
+      deterministic fingerprint, so any change forces a fresh ranking. (from
+      docs/plans/2026-11-21-backlog-judge-cache-design.md)
+    anchors:
+      - fingerprint
+      - canonical serialization
+      - prompt/schema version
+      - provider/model
+    judge:
+      score: 16
+      rank: 121
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-when-an-ai-gives-a-bad-answer-why-not-ju
+    topic: When an AI gives a bad answer, why not just ask another one?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md
+    created: 2026-12-20
+    note: The episode turns on a sharp contrast — an outage hands the question to
+      the next AI, while a wrong answer stubbornly stays visible as a blank —
+      and it sits in the channel's AI-reliability lane, which averages 66.3
+      views per film on WeChat. — When one AI service is down, the setup quietly
+      moves on to the next provider, but when an answer comes back garbled,
+      partial, or unconfident it is reported as a flagged blank rather than
+      retried elsewhere — and the episode explains why outages and bad answers
+      deserve opposite treatment. (from
+      docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md)
+    anchors:
+      - Gemini → OpenAI → MiniMax order
+      - service-level failure vs. quality signal
+      - null slot
+      - pinned provider selection
+    judge:
+      score: 25
+      rank: 108
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-ask-1-000-questions-in-one-go-instea
+    topic: Why ask 1,000 questions in one go instead of one at a time?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md
+    created: 2026-12-20
+    note: Two before-and-after cases — rubric axes scored by separate calls versus
+      one request, and triage findings checked one call at a time versus one
+      batch — make the savings visible; it sits in the AI & software engineering
+      lane (20 avg views on WeChat, 18.8 on Bilibili). — The episode explains
+      how one shared input — a report, an essay, a file — can face up to 1,000
+      separately identified questions in a single request, with usage recorded
+      once and answers mapped back by ID, and why an oversized batch is rejected
+      rather than silently trimmed. (from
+      docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md)
+    anchors:
+      - DecisionBatchRequest
+      - 1,000-question ceiling
+      - prompt-eval rubric axes
+      - QA triage findings
+    judge:
+      score: 23
+      rank: 111
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-does-the-ai-only-advise-while-fixed
+    topic: Why does the AI only advise while fixed rules still decide?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md
+    created: 2026-12-20
+    note: The tension between an AI that comments and rules that decide carries the
+      episode, with the quiet reveal that every AI judgment is being logged in
+      shadow, building a track record in plain sight; it sits in the
+      AI-reliability lane (66.3 avg views on WeChat). — The episode explains why
+      an AI's triage opinions are attached only as advisory notes while
+      deterministic levels and gates keep the final say, and why its judgments
+      are still recorded in shadow form even though nothing acts on them. (from
+      docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md)
+    anchors:
+      - advisory metadata
+      - deterministic levels and gates
+      - shadow/advisory recording
+      - DECISION_MODE
+    judge:
+      score: 40
+      rank: 87
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-would-a-tool-refuse-your-request-ins
+    topic: Why would a tool refuse your request instead of dumbing it down?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md
+    created: 2026-12-20
+    note: The demonstration writes itself — send a photo question to a text-only
+      model and get a clean refusal instead of a plausible-sounding answer about
+      a secondhand description — and it sits in the AI & software engineering
+      lane (WeChat avg 20 views, Bilibili avg 18.8). — The episode explains the
+      rule that each AI states what inputs it can actually take — text, image,
+      audio, video, or PDF — and that a request either goes intact to one that
+      can handle it or comes back as a clear refusal, never quietly rewritten (a
+      photo converted into a text description) to fit a weaker model. (from
+      docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md)
+    anchors:
+      - provider input modality declaration
+      - text/image/audio/video/PDF support table
+      - no implicit conversion to text
+    judge:
+      score: 58
+      rank: 61
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-what-should-a-tool-remember-about-the-fi
+    topic: What should a tool remember about the files you send to an AI?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md
+    created: 2026-12-20
+    note: A keep-versus-never-keep ledger — a fingerprint standing in for the file
+      itself — makes an invisible privacy decision concrete, and the
+      explicit-send rule dramatizes the price of convenience; it sits in the AI
+      & software engineering lane (WeChat avg 20 views, Bilibili avg 18.8). —
+      The episode explains what gets recorded when local files are sent to a
+      cloud AI — filenames, MIME types, input digests, and answers, but never
+      the raw media or base64 — and why the send is a deliberate, explicit
+      command rather than an automatic step. (from
+      docs/plans/2026-11-21-gemini-decisions-default-and-multimodal-design.md)
+    anchors:
+      - input digests
+      - video decision inspect
+      - MIME types
+      - base64
+    judge:
+      score: 36
+      rank: 92
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-为什么让-ai-提建议-却绝不让它拍板
+    topic: 为什么让 AI 提建议，却绝不让它拍板？
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-implementation-plan.md
+    created: 2026-12-20
+    note: 看点在强烈反差——AI
+      一次就能读完整份报告，却被设计成无论成败都改不动任何结论，失败时静默退回原流程；该题正落在观众明确消费的'AI可靠性与决策'栏目（微信端均播
+      66.3、均赞 1.3）。 — 跟踪一份质检报告的处理过程：AI 对每条问题给出分诊建议，但原始严重级别、确定性闸门和最终结论保持原样，即使整批
+      AI 调用失败，既有的规则与人工流程也照常走完。 (from
+      docs/plans/2026-11-21-gemini-decisions-implementation-plan.md)
+    anchors:
+      - QA report findings
+      - deterministic gates
+      - GD-07
+    judge:
+      score: 85
+      rank: 22
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-ai-答得不好-为什么不换一家重试
+    topic: AI 答得不好，为什么不换一家重试？
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-implementation-plan.md
+    created: 2026-12-20
+    note: 可以画成一棵决策树逐案演示——缺密钥跳过、服务报错顺延、答案畸形即停、媒体请求先过滤掉纯文本供应商——同一套系统对'坏了'和'答错'给出截然不同的处置；属观众稳定观看的'AI可靠性与决策'方向（微信端均播
+      66.3）。 — 梳理默认路由规则：调用顺序固定为
+      Google、OpenAI、MiniMax，只有服务不可用或报错才顺延下一家，答案无效或缺题就停在原地不换供应商，显式指定的模型也绝不自动切换。
+      (from docs/plans/2026-11-21-gemini-decisions-implementation-plan.md)
+    anchors:
+      - Google → OpenAI → MiniMax
+      - fallback
+      - GD-02
+    judge:
+      score: 92
+      rank: 13
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-测试全部通过-为什么还可能偷偷打了一次真实-ai
+    topic: 测试全部通过，为什么还可能偷偷打了一次真实 AI？
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-implementation-plan.md
+    created: 2026-12-20
+    note: 这是一个带悬念的侦探式小故事——号称全模拟的测试套件差点凭环境里的真密钥打出一发真实请求——落点是观众可复用的一招：想确保测试不打真接口，先把钥匙拿走；对应'AI与软件工程'栏目（微信端均播
+      20、B 站均播 18.8）。 — 重建这次交付验证：为证明 123 项决策测试只靠模拟应答、不碰真实服务，团队先把三家供应商的 API
+      密钥从环境中显式移除再跑测试与构建，起因是一个旧测试会读取环境里的 Gemini 密钥，首次运行时可能已发出过一次真实请求。 (from
+      docs/plans/2026-11-21-gemini-decisions-implementation-plan.md)
+    anchors:
+      - env -u GEMINI_API_KEY
+      - pnpm vitest run
+      - 旧 QA fallback 测试
+      - GD-10
+    judge:
+      score: 9
+      rank: 131
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-把一段私密视频发给-ai-之后-日志里会留下什么
+    topic: 把一段私密视频发给 AI 之后，日志里会留下什么？
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-implementation-plan.md
+    created: 2026-12-20
+    note: 可做成直观的前后对照画面——磁盘上的完整文件对日志里的一行指纹——回答观众切身的'我的文件去哪了、留下什么'；同属'AI与软件工程'方向（微信端均播
+      20、B 站 18.8）。 — 沿着 inspect 命令走一遍隐私边界：媒体只在用户显式调用时发送，日志只保留 MIME
+      类型、文件名和摘要哈希，绝不写入原始字节、base64 或完整内容，默认输出也不回显原始输入。 (from
+      docs/plans/2026-11-21-gemini-decisions-implementation-plan.md)
+    anchors:
+      - video decision inspect
+      - MIME
+      - 摘要哈希
+      - GD-08
+    judge:
+      score: 12
+      rank: 127
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-处理不了的请求-为什么宁可报错也不硬做
+    topic: 处理不了的请求，为什么宁可报错也不硬做？
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-gemini-decisions-implementation-plan.md
+    created: 2026-12-20
+    note: 冲突极具画面感——同一个视频投向三家供应商，两家必须当场亮红灯而非悄悄降级——由此讲清'诚实的拒绝优于静默的劣化'这条工程原则；同属'AI与软件工程'方向（微信端均播
+      20、B 站 18.8）。 — 看能力过滤的规则：只支持文本的 OpenAI 与 MiniMax
+      批量适配器遇到图片、音频或视频请求，必须在发请求前明确拒绝，不得把媒体转成文字或伪装成已处理，媒体请求只交给支持多模态输入的 Google。
+      (from docs/plans/2026-11-21-gemini-decisions-implementation-plan.md)
+    anchors:
+      - GD-04
+      - OpenAI 与 MiniMax batch adapter
+      - 能力过滤
+    judge:
+      score: 57
+      rank: 63
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-does-a-few-seconds-of-grainy-archiva
+    topic: Why does a few seconds of grainy archival footage count as proof when a
+      perfect picture doesn't?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-public-domain-video-scenes-design.md
+    created: 2026-12-20
+    note: The camera can simply show the contrast — a slow-panning generated still
+      beside real ship or aircraft film — and the five-scene cap gives the
+      episode a concrete number to argue over, in the channel's 其他 lane where
+      wechat films average 71.9 views and bilibili's 33.1. — The episode follows
+      the decision to ration genuine public-domain clips to at most five scenes
+      per film, on the argument that a real moving image carries evidence a
+      generated still cannot, while too much archival grain against clean
+      generated art reads as noise rather than deliberate proof. (from
+      docs/plans/2026-11-21-public-domain-video-scenes-design.md)
+    anchors:
+      - Ken Burns effect
+      - newsreels
+      - public-domain video
+      - Wikimedia Commons
+    judge:
+      score: 78
+      rank: 33
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-would-a-filmmaking-tool-rather-show
+    topic: Why would a filmmaking tool rather show no archival footage than the
+      wrong footage?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-public-domain-video-scenes-design.md
+    created: 2026-12-20
+    note: The veto moment carries the story — a clip that clears every legal hurdle
+      is discarded anyway for depicting the wrong subject or decade — and the
+      reliability theme sits in the AI可靠性与决策 lane, where the channel's wechat
+      films average 66.3 views. — The episode explains the second check that
+      re-examines every legally usable candidate against the scene's subject and
+      era and is allowed to pick nothing at all, because a wrong subject on
+      screen is judged worse than a generated still. (from
+      docs/plans/2026-11-21-public-domain-video-scenes-design.md)
+    anchors:
+      - video-source-match.md
+      - Wikimedia Commons
+      - era and subject check
+    judge:
+      score: 71
+      rank: 42
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-can-one-archive-s-licenses-be-checke
+    topic: Why can one archive's licenses be checked automatically while another's
+      can't?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-public-domain-video-scenes-design.md
+    created: 2026-12-20
+    note: It stages a clean four-way verdict — Commons admitted while archive.org's
+      prose records, CC-BY's unmaintained credit lines, and copyrighted modern
+      broadcast footage are each rejected for a stated, checkable reason — in
+      the AI与软件工程 lane where bilibili films average 18.8 views. — The episode
+      compares Wikimedia Commons's per-file structured license fields — which
+      let a filter mechanically admit only public-domain, CC0, or PDM video —
+      with archive.org's prose license records, which cannot be gated by machine
+      and were therefore ruled out of the first version. (from
+      docs/plans/2026-11-21-public-domain-video-scenes-design.md)
+    anchors:
+      - Wikimedia Commons
+      - archive.org
+      - extmetadata
+      - CC0
+    judge:
+      score: 22
+      rank: 112
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-demand-a-credit-record-for-footage-t
+    topic: Why demand a credit record for footage that legally needs no credit?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-public-domain-video-scenes-design.md
+    created: 2026-12-20
+    note: "The tension is the hook and the reveal is the resolution: records that
+      machines write and check — down to a fingerprint of the original download
+      — cannot rot the way a human-maintained credit line does. — The episode
+      explores the apparent contradiction of rejecting CC-BY video because
+      on-screen credit lines go unmaintained, while the same process refuses to
+      render any public-domain clip that lacks an automatically written
+      provenance record and attribution-table row. (from
+      docs/plans/2026-11-21-public-domain-video-scenes-design.md)"
+    anchors:
+      - CC-BY
+      - ATTRIBUTION.md
+      - scene-video-source/1
+      - sha256
+    judge:
+      score: 36
+      rank: 93
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-does-a-grainy-4-3-newsreel-become-a
+    topic: How does a grainy 4:3 newsreel become a vertical clip — identically every
+      time, with no AI?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-public-domain-video-scenes-design.md
+    created: 2026-12-20
+    note: "One clip can be shown mutating step by step — original, cropped,
+      silenced, trimmed — and the trim-to-scene-length choice doubles as the
+      story of how a missing loop option was designed out of existence rather
+      than worked around. — The episode diagrams the fixed recipe that turns any
+      public-domain clip into a phone-shaped scene background: a 1080×1920
+      center crop, sound stripped, 30 frames per second, and a trim to the exact
+      length of its scene, all deterministic steps with no language model
+      involved. (from
+      docs/plans/2026-11-21-public-domain-video-scenes-design.md)"
+    anchors:
+      - ffmpeg
+      - ffprobe
+      - OffthreadVideo
+    judge:
+      score: 69
+      rank: 46
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-what-did-shipping-the-first-real-film-ch
+    topic: What did shipping the first real film change about the plan?
+    status: proposed
+    source: harvest:docs/plans/2026-11-21-public-domain-video-scenes-design.md
+    created: 2026-12-20
+    note: "Both versions of every decision are on the record, and the failed load
+      gives the episode a concrete bug to trace from a video that never appears
+      on screen to the discovered directory mismatch and its two-part fix. — The
+      episode reconstructs the documented gap between the written design and
+      what actually shipped: sidecars that became JSON because the sibling
+      package's convention won, footage binding that moved from compile time to
+      render time, and a bundler that served files from the wrong directory
+      until the path was set explicitly. (from
+      docs/plans/2026-11-21-public-domain-video-scenes-design.md)"
+    anchors:
+      - renderPlanToVideo
+      - publicDir
+      - OffthreadVideo
+      - scene-video-source/1
+    judge:
+      score: 43
+      rank: 83
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-packing-a-working-program-into-o
+    topic: Why did packing a working program into one package break it in three
+      places?
+    status: proposed
+    source: harvest:docs/plans/2026-11-22-public-distribution-options.md
+    created: 2026-12-20
+    note: The episode plays as a detective story — three failures invisible until a
+      clean-directory install surfaced them, each traced and fixed, with proof
+      in the form of an actual 16-second rendered video — and it fits the
+      channel's AI与软件工程 lane, which averages 18.8 views per film on bilibili and
+      20 on WeChat. — When a video-making tool built from 28 internal pieces was
+      squeezed into a single self-contained package, only installing it into a
+      genuinely empty folder exposed three parts that had silently stopped
+      working — each one a piece that reached for a file sitting next to where
+      it used to live. (from
+      docs/plans/2026-11-22-public-distribution-options.md)
+    anchors:
+      - esbuild
+      - Root.js
+      - prompts/*.md
+      - scripts/*.py
+    judge:
+      score: 64
+      rank: 52
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-it-s-public-on-github-so-why-can-t-stran
+    topic: It's public on GitHub — so why can't strangers legally reuse it?
+    status: proposed
+    source: harvest:docs/plans/2026-11-22-public-distribution-options.md
+    created: 2026-12-20
+    note: The reveal that 'public' and 'reusable' are opposites by default lands as
+      a real surprise, and the case carries stark on-screen evidence — a
+      repository with 0 stars, 0 forks and three releases containing nothing
+      downloadable — while suiting the channel's catch-all 其他 lane, which
+      averages 71.9 views per film on WeChat and 33.1 on bilibili. — A code
+      repository can be visible to the whole world while granting strangers no
+      legal right to modify or redistribute it, because without a LICENSE file
+      copyright defaults to all rights reserved — which is why adding Apache-2.0
+      was called the single most important item on this project's list. (from
+      docs/plans/2026-11-22-public-distribution-options.md)
+    anchors:
+      - Apache-2.0
+      - LICENSE file
+      - huangjien/ai-video-factory
+      - all rights reserved
+    judge:
+      score: 75
+      rank: 37
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-publish-one-package-instead-of-twent
+    topic: Why publish one package instead of twenty-eight?
+    status: proposed
+    source: harvest:docs/plans/2026-11-22-public-distribution-options.md
+    created: 2026-12-20
+    note: A live race drives the episode — the memo warns that anyone could claim
+      the free @video name before publication, costing a rename and a
+      deprecation notice — and the countable 28-versus-1 arithmetic is easy to
+      diagram for the channel's AI与软件工程 viewers on bilibili (18.8 average views
+      per film). — Splitting the tool into 28 separately named public packages
+      would have handed name-squatters 28 targets and forced every version to
+      stay aligned forever, so the memo chose a single package whose one name
+      can be claimed early. (from
+      docs/plans/2026-11-22-public-distribution-options.md)
+    anchors:
+      - "@video scope"
+      - npm
+      - typosquat targets
+      - "@video-factory"
+    judge:
+      score: 19
+      rank: 117
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-six-ways-to-hand-out-software-how-do-you
+    topic: "Six ways to hand out software: how do you choose?"
+    status: proposed
+    source: harvest:docs/plans/2026-11-22-public-distribution-options.md
+    created: 2026-12-20
+    note: Setting the six methods side by side lets the episode price each one on
+      screen — a 1 GB Docker image, a Mac-only Homebrew tap, a registry that
+      corporate proxies can block — turning an invisible everyday decision into
+      a visible trade-off for the channel's AI与软件工程 audience (20 average views
+      per film on WeChat). — Making a free tool genuinely installable means
+      matching how it is handed out to who is receiving it — a developer wanting
+      a one-line install, a reader who just wants to browse, a server needing a
+      self-contained copy — and this memo weighs six channels before
+      recommending two to start with. (from
+      docs/plans/2026-11-22-public-distribution-options.md)
+    anchors:
+      - npm
+      - install.sh
+      - Homebrew tap huangjien/tap
+      - Docker image
+    judge:
+      score: 27
+      rank: 105
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-you-installed-it-so-why-are-pieces-still
+    topic: You installed it — so why are pieces still missing?
+    status: proposed
+    source: harvest:docs/plans/2026-11-22-public-distribution-options.md
+    created: 2026-12-20
+    note: The distance between 'installed' and 'actually usable' structures the
+      episode as a checklist viewers can follow item by item, with the 171 MB
+      exclusion as a size-versus-completeness choice anyone can picture — a
+      hands-on software story for the channel's AI与软件工程 lane, which engages on
+      WeChat (20 average views per film). — Even after a verified clean install
+      the published tool leaves deliberate gaps — a 171 MB music library stays
+      out, the studio mode only works from a full source checkout, a web browser
+      downloads on first render, and real films need the user's own provider
+      keys. (from docs/plans/2026-11-22-public-distribution-options.md)
+    anchors:
+      - --bgm-dir
+      - video studio
+      - Remotion
+      - headless Chrome
+    judge:
+      score: 17
+      rank: 120
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-one-ai-translation-take-589-seco
+    topic: Why did one AI translation take 589 seconds — and only 43 once it stopped
+      thinking?
+    status: proposed
+    source: harvest:docs/plans/2026-11-28-llm-thinking-budget-design.md
+    created: 2026-12-20
+    note: The episode can replay a controlled experiment in which a single hidden
+      setting is the only difference between a ten-minute stall and a 43-second
+      success, and it sits in the AI and software engineering lane the audience
+      already watches (61 YouTube films; 13 Bilibili films averaging 18.8
+      views). — When an AI model was told to skip its hidden 'thinking' step
+      before translating a 25 KB article, the identical request dropped from 589
+      seconds to 43 — the model had been burning 76,817 reasoning tokens on a
+      task whose structure is already fixed by the input, leaving nothing to
+      plan. (from docs/plans/2026-11-28-llm-thinking-budget-design.md)
+    anchors:
+      - GLM-5.4
+      - MiniMax-M3
+      - reasoning tokens
+      - thinking disabled field
+    judge:
+      score: 67
+      rank: 48
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-when-does-an-ai-actually-need-to-think
+    topic: When does an AI actually need to think?
+    status: proposed
+    source: harvest:docs/plans/2026-11-28-llm-thinking-budget-design.md
+    created: 2026-12-20
+    note: "Three tasks respond three different ways to one switch, giving the
+      episode a clean compare-and-contrast spine and a counterintuitive reveal:
+      the 'wasted' thinking was secretly doing the creative planning. — The same
+      off-switch that rescued translation would ruin drafting — with thinking
+      disabled, generated articles collapsed to 19 scenes and 215 seconds
+      against a 480-second target because the model plans its scene budget while
+      thinking — while grading was essentially unchanged (88.4 to 88.8, within
+      noise). (from docs/plans/2026-11-28-llm-thinking-budget-design.md)"
+    anchors:
+      - 19-scene collapsed draft
+      - 480-second draft target
+      - article-review.ts
+      - judge score 88.4 vs 88.8
+    judge:
+      score: 52
+      rank: 69
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-the-ai-turn-a-whiteboard-into-a
+    topic: Why did the AI turn a whiteboard into a Blackboard?
+    status: proposed
+    source: harvest:docs/plans/2026-11-28-llm-thinking-budget-design.md
+    created: 2026-12-20
+    note: One mistranslated word makes an abstract quality problem concrete and
+      screen-friendly, and the story carries both a satisfying before-and-after
+      fix and an honest loose end, in a reliability lane where WeChat viewers
+      average 66.3 views. — A test of the sped-up translation caught the Chinese
+      word for whiteboard (白板) rendered as 'Blackboard' where the published
+      version said 'Whiteboard' — the root cause was a prompt with no
+      terminology-consistency rule, and adding one fixed it (Whiteboard 12
+      times, Blackboard 0), though a proper-noun drift from Miss Landry to Miss
+      Langtry remains unsolved. (from
+      docs/plans/2026-11-28-llm-thinking-budget-design.md)
+    anchors:
+      - Whiteboard vs. Blackboard
+      - Miss Landry (O. Henry character)
+      - terminology rule 10b
+      - translate-article.md
+    judge:
+      score: 48
+      rank: 75
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-do-you-prove-the-76-second-translati
+    topic: How do you prove the 76-second translation is as good as the 15-minute one?
+    status: proposed
+    source: harvest:docs/plans/2026-11-28-llm-thinking-budget-design.md
+    created: 2026-12-20
+    note: It turns the invisible fear that 'faster probably means worse' into a
+      suspenseful pass-or-fail gauntlet run twice — first on a 32-scene article,
+      then a 42-scene one — in the AI reliability and decision lane that
+      performs on WeChat (66.3 average views). — After switching translation to
+      the fast no-thinking setting, quality had to be proven against a fixed
+      checklist — under 180 seconds end to end, zero reasoning tokens, zero
+      structure warnings, every fact anchor (release-42, 420, Azure, the URL)
+      preserved, visual lines byte-identical to the published English version,
+      plus human spot-checks of names, numbers, and prose style. (from
+      docs/plans/2026-11-28-llm-thinking-budget-design.md)
+    anchors:
+      - vertical slice acceptance criteria
+      - "fact anchors: release-42, 420, Azure, URL"
+      - published English version baseline
+      - byte-identical visual lines
+    judge:
+      score: 34
+      rank: 95
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-stuck-or-working-the-ai-job-that-stayed
+    topic: Stuck or working? The AI job that stayed silent for 40 minutes
+    status: proposed
+    source: harvest:docs/plans/2026-11-28-llm-thinking-budget-design.md
+    created: 2026-12-20
+    note: The episode dramatizes two symptoms that look identical from the outside —
+      a call that never returns versus one that returns a wall of thought and no
+      translation — and shows the before-and-after of blind troubleshooting
+      versus minute-level, logged failures. — Long translation calls had no
+      per-call time or output limit and printed nothing until finished, so a
+      runaway call could sit silently for 40 minutes looking dead while
+      debugging went blind — the fix was per-call limits, a saved record of
+      every run, a progress line before and after each model call, and a
+      readable error when the model returns only thoughts with an empty
+      translation. (from docs/plans/2026-11-28-llm-thinking-budget-design.md)
+    anchors:
+      - LLM_TIMEOUT_MS 40-minute constant
+      - translate-command.ts
+      - run records
+      - reasoning-only reply with empty body
+    judge:
+      score: 52
+      rank: 70
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-the-leaf-that-must-not-move-when-animati
+    topic: "The leaf that must not move: when animation betrays the story"
+    status: proposed
+    source: harvest:docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md
+    created: 2026-12-20
+    note: It can show one devastating before-and-after — narration saying he painted
+      it while the picture shows it falling — turning a famous story twist into
+      visual proof of the rule, in the narrative-thinking lane that averages
+      47.4 views per film on bilibili. — When an AI video generator turned
+      Behrman's painted leaf — the revelation at the heart of 'The Last Leaf' —
+      into a real leaf drifting in the wind, it contradicted the scene's own
+      narration, showing why a scene whose subject is an artwork, a document, or
+      a memory must keep that subject still. (from
+      docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md)
+    anchors:
+      - Behrman
+      - scene 19
+      - the-last-leaf-extended
+      - H3-Lite clip
+    judge:
+      score: 73
+      rank: 39
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-ai-video-redraws-your-picture-instea
+    topic: Why AI video redraws your picture instead of animating it
+    status: proposed
+    source: harvest:docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md
+    created: 2026-12-20
+    note: The episode has a measurable villain — divergence from the intended
+      picture climbing from 1.9 to 39 during the AI stretch — and a trap worth
+      showing frame by frame, seamless joins hiding a redrawn character, in the
+      AI-reliability lane that averages 66.3 views per film on wechat. —
+      Frame-by-frame comparison showed the AI-generated middle of one scene did
+      not set the drawn picture in motion but re-framed it — the girl drifted
+      toward frame right, the shot tightened, and the same character was drawn
+      differently for nine seconds — while the clip's ending inherited the
+      damage because it is the AI segment's own last frame. (from
+      docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md)
+    anchors:
+      - scene-03
+      - composition drift
+      - mean pixel difference
+      - hybrid
+    judge:
+      score: 24
+      rank: 110
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-a-12-zoom-can-still-look-like-a-froz
+    topic: Why a 12% zoom can still look like a frozen frame
+    status: proposed
+    source: harvest:docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md
+    created: 2026-12-20
+    note: A counterintuitive geometry lesson with a perfect side-by-side demo — the
+      same image at 7 versus 57 pixels of travel — gives the reveal a number and
+      a face, fitting the narrative-and-math lane that averages 47.4 views per
+      film on bilibili. — The camera push enlarged the still image by 12% but
+      shifted it only 7 pixels across a 1920-wide frame, so it read as 'the
+      picture got bigger' rather than a moving camera; making the travel a share
+      of the frame width — 57 pixels, about 3% — made the motion measurable
+      (37.8 versus 0.08) while cropping only the outermost margin. (from
+      docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md)
+    anchors:
+      - kenBurnsScale
+      - ImageBackground
+      - Ken Burns push
+      - scene-03 still
+    judge:
+      score: 73
+      rank: 40
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-the-1-45-experiment-that-answered-a-17-5
+    topic: The $1.45 experiment that answered a $17.52 question
+    status: proposed
+    source: harvest:docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md
+    created: 2026-12-20
+    note: It turns an accounting table into drama — four approaches, their measured
+      motion, and their price, with the cheapest option winning on evidence
+      rather than taste — and it lands in the AI-reliability lane averaging 66.3
+      views per film on wechat. — To decide whether AI-generated backgrounds
+      were worth paying for across a 438-second film, the team spent $1.45 on
+      test clips and measured how much visible motion each approach actually
+      delivered, finding the free slow push reads as camera movement while full
+      AI video costs $17.52 and is reserved for the seconds where motion itself
+      carries meaning. (from
+      docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md)
+    anchors:
+      - H3-Lite 768P
+      - experiments/ai-video
+      - the-last-leaf-extended
+      - Ken Burns push
+    judge:
+      score: 59
+      rank: 60
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-ai-footage-can-t-borrow-the-public-d
+    topic: Why AI footage can't borrow the public-domain stamp
+    status: proposed
+    source: harvest:docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md
+    created: 2026-12-20
+    note: It offers a concrete comparison — two kinds of receipt for two kinds of
+      clip, one enforced with a licence, the other with a record of what made it
+      — and a timely stake as generated footage spreads, in the AI-reliability
+      lane averaging 66.3 views per film on wechat. — The production rules keep
+      archival footage and AI-generated clips in separate places with different
+      paperwork — a licence for the former, a record naming the model, prompt,
+      date, and cost for the latter — because labeling a generated clip as
+      public-domain footage would be a false provenance claim. (from
+      docs/plans/2026-11-29-scene-motion-policy-still-push-over-ai-video.md)
+    anchors:
+      - scene-video-source/1
+      - scene-ai-video/1
+      - PD / CC0 / PDM
+      - provenance
+    judge:
+      score: 71
+      rank: 43
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-同一次-ai-生成-为什么有时近乎免费-有时真金白银
+    topic: 同一次 AI 生成，为什么有时近乎免费、有时真金白银？
+    status: proposed
+    source: harvest:docs/plans/2026-12-06-model-prices-design.md
+    created: 2026-12-20
+    note: 核心反差是标价与边际成本的错位——价格表上写着一个数，套餐窗口下实际是另一个数；可以完整跟拍一个 5
+      小时窗口从充裕到耗尽报错、再到自动切换付费渠道的全过程，还有一条硬规则可做戏剧支点：绝不为省额度而降质量。 — 解释套餐额度如何改写 AI
+      的真实成本——5 小时滚动窗口内聊天、配音、绘图的边际成本近乎为零，所以选模型先看额度窗口再看单价，窗口耗尽（2056
+      错误）才落到按量付费，有限的周额度和免费日额度只留给小任务与草稿。 (from
+      docs/plans/2026-12-06-model-prices-design.md)
+    anchors:
+      - MiniMax coding plan
+      - GLM coding plus
+      - Cloudflare Workers AI
+      - 2056 错误
+    judge:
+      score: 83
+      rank: 25
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一张价格表-为什么机器只准打报告-不许动笔
+    topic: 一张价格表，为什么机器只准打报告、不许动笔？
+    status: proposed
+    source: harvest:docs/plans/2026-12-06-model-prices-design.md
+    created: 2026-12-20
+    note: 同一套系统把账本放心交给机器、却把价格牢牢留在人手，这个不对称本身就是看点；每月机器出报告、人来过目改表并刷新核实日期的例行动作可以整段重现，且选题落在频道表现好的
+      AI 可靠性与决策方向（微信端该类目均播放 66.3）。 —
+      讲一套人机分工写数的纪律——真实花费账本只由机器按实测用量自动记录，模型单价只由人工核实后写入，机器每月拉取聚合源也只生成差异报告、永不自动改价，理由是自动排序必须建立在人工判断而不是稀疏遥测上。
+      (from docs/plans/2026-12-06-model-prices-design.md)
+    anchors:
+      - video prices check
+      - OpenRouter pricing
+      - LiteLLM JSON
+      - launchd 月任务
+    judge:
+      score: 82
+      rank: 27
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-为什么好的自动化要学会拒绝干活
+    topic: 为什么好的自动化要学会拒绝干活？
+    status: proposed
+    source: harvest:docs/plans/2026-12-06-model-prices-design.md
+    created: 2026-12-20
+    note: 把停下来设计成正确行为而不是故障，是观众少见的视角；预算、过期、缺核实三个具体拒绝场景给出清晰的段落结构，且同属 AI
+      可靠性与决策方向（微信端均播放 66.3），有真实受众基础。 — 看三个被刻意设计的拒绝时刻——本月已花加本次预估超过 60
+      美元预算就拒绝运行，价格核实超过 90 天后依赖它的检查直接拒绝工作，缺少核实日期的条目拒绝加载——原则是宁可没有价格，也不要过期价格。 (from
+      docs/plans/2026-12-06-model-prices-design.md)
+    anchors:
+      - budget.monthly_usd 60
+      - warn_at 0.8
+      - verified 30/90 天超期分级
+      - 宁可没有价格，不要过期价格
+    judge:
+      score: 85
+      rank: 23
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一份会自动更新的公开-ai-账单页-是怎么做出来的
+    topic: 一份会自动更新的公开 AI 账单页，是怎么做出来的？
+    status: proposed
+    source: harvest:docs/plans/2026-12-06-model-prices-design.md
+    created: 2026-12-20
+    note: 公开账本自带透明度的看点——观众能直接看到哪个模型担任何种角色、每条价格是哪天核实的、当月还剩多少预算；页面本身上半角色表、下半价格加账本的版式就是现成的可视化素材。
+      — 跟随把模型清单、人工核实的价格表和当月真实账本搬上公开网页的过程——同步时统一转成 JSON
+      推送到数据接口，页面同屏展示角色到主备模型的对照表、按能力分组的价格（带核实日期与档位）、当月账本与预算余量。 (from
+      docs/plans/2026-12-06-model-prices-design.md)
+    anchors:
+      - config/model-prices.json
+      - config/llm.json
+      - data.huangjien.com
+      - video prices publish
+    judge:
+      score: 83
+      rank: 26
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-can-t-a-written-style-brief-make-an
+    topic: Why can't a written style brief make an AI image match the film — but one
+      real frame can?
+    status: proposed
+    source: harvest:docs/plans/2026-12-07-thumbnail-style-reference-design.md
+    created: 2026-12-20
+    note: It carries a built-in before-and-after — the same film's text-only
+      thumbnail beside the reference-frame version — plus the twist that the
+      wrong model would have misread the frame because its only reference slot
+      expects a character's face, and it sits in the AI-and-software-engineering
+      lane where the Bilibili audience engages (avg 18.8 views, 0.7 likes). —
+      The episode explains why an image generator given only a written style
+      description drifts off-look while one handed an actual frame from the film
+      — treated as an edit that keeps its medium, palette, linework and lighting
+      while recomposing — stays on-style, told through a thumbnail generator
+      whose text-only output kept reading as a different film. (from
+      docs/plans/2026-12-07-thumbnail-style-reference-design.md)
+    anchors:
+      - minimax-h3
+      - image-01
+      - scene_1.jpg
+      - H3 edit mode
+    judge:
+      score: 37
+      rank: 91
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-would-a-generator-refuse-to-make-any
+    topic: Why would a generator refuse to make anything rather than quietly make
+      the wrong thing?
+    status: proposed
+    source: harvest:docs/plans/2026-12-07-thumbnail-style-reference-design.md
+    created: 2026-12-20
+    note: The episode can walk the failure moment beat by beat — primary model
+      fails, backup fails, then the fork between quietly producing plausible but
+      wrong art and halting with a hint — turning an abstract reliability
+      principle into one visible decision, in the AI-reliability-and-decision
+      lane where the WeChat audience engages most per film (avg 66.3 views, 1.3
+      likes). — Follows the decision that when both reference-capable image
+      models fail, thumbnail generation returns nothing and a hint to retry,
+      rather than silently falling back to text-only art — a deliberate refusal
+      to ship the off-style output the whole change was made to eliminate. (from
+      docs/plans/2026-12-07-thumbnail-style-reference-design.md)
+    anchors:
+      - minimax-h3
+      - cloudflare-minimax-h3
+      - --no-auto-reference
+      - thumbnail.reference_fallback
+    judge:
+      score: 60
+      rank: 58
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-do-you-tell-a-person-s-real-choice-f
+    topic: How do you tell a person's real choice from a built-in default that looks
+      the same?
+    status: proposed
+    source: harvest:docs/plans/2026-12-07-thumbnail-style-reference-design.md
+    created: 2026-12-20
+    note: "A reconstructable near-miss — a design that would have mistaken a default
+      for human intent, fixed by tracking where a setting came from instead of
+      what it said — gives the episode a concrete reveal about why origin
+      matters more than value, in the AI-and-software-engineering lane with real
+      Bilibili and WeChat engagement (avg 18.8 and 20 views). — Explains the
+      rule that an automatic pick must always step aside for a person's explicit
+      instruction, and the trap it dodged on the upload path: a provider setting
+      that looked like a deliberate choice was actually a built-in default, so
+      intent had to be recorded explicitly rather than inferred from the
+      setting's mere presence. (from
+      docs/plans/2026-12-07-thumbnail-style-reference-design.md)"
+    anchors:
+      - resolveThumbnailReference
+      - providerExplicit
+      - autoReference
+      - --reference
+    judge:
+      score: 29
+      rank: 102
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-ai-评审为什么会把同一条选题数两遍
+    topic: AI 评审为什么会把同一条选题数两遍？
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 一个有确切日期、可复现的 AI
+      失误加上「调大上限治标不治本」的反直觉结论，天然是一集事故解剖；此题落在观众有互动记录的「AI可靠性与决策」赛道（wechat 平均播放
+      66.3）。 — 2026-11-25 的评审里，打分模型只被喂了分析报告的前 6000
+      个字符，结果把同一条选题列了两次——本集解释证据被硬切如何悄悄扭曲 AI 的判断，以及为什么解法不是把上限调大，而是让证据变成按需可取的行。
+      (from docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - 2026-11-25 评审事故
+      - evidenceExcerpt()
+      - backlog-score.ts
+      - 6000 字符截断
+    judge:
+      score: 94
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-抄了六次全表-为什么还是答不出-发布第三天有多少播放
+    topic: 抄了六次全表，为什么还是答不出「发布第三天有多少播放」？
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 2297 行重复快照对「一张表加 N
+      次观测」的压缩对比可以一图讲清，而「视频发布后的走势」正是每个观众都好奇的问题；属观众稳定观看的「AI与软件工程」赛道（bilibili/wechat
+      平均播放 18.8/20）。 — 六份分析快照每份都重抄当时全部作品的数据（从 272 行涨到 484
+      行），「与上次相比」只能硬比对两整份文件——本集讲为什么全量副本永远变不成时间序列，以及「每次观测记一行」如何让「第 N 天」类问题变得一句话可查。
+      (from docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - video_metrics
+      - observed_at
+      - channel-analytics-pull.ts
+      - 481 部作品
+    judge:
+      score: 13
+      rank: 126
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-148-条选题要不要搬进数据库-一次三选一的裁决
+    topic: 148 条选题要不要搬进数据库：一次三选一的裁决
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 一张写着「迁移面最大、Git
+      约定被破坏」却仍坚持一次切干净的对照表自带决策张力，损失清单给了明确的前后对比；属频道持续投产的「AI与软件工程」赛道（youtube 61
+      部、wechat 平均播放 20）。 —
+      一个单人频道在「文本文件照旧、数据库当唯一真源、只把分析数据入库」之间选了改动最大的方案——本集跟随这次取舍，讲清换来了什么（随时可查、可回溯），又永久失去了什么（直接编辑、逐行对比的合并）。
+      (from docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - backlog.yaml
+      - 选项 B
+      - Cloudflare 灾备通道
+      - docs/USAGE.md §15
+    judge:
+      score: 6
+      rank: 136
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-宁可停机也不放行-一道闸门为什么必须-失败即关闭
+    topic: 宁可停机也不放行：一道闸门为什么必须「失败即关闭」？
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 「缺失不等于空库」的新旧对照加上「宁可停机，不放行付费生产」这句原则，能撑起一集关于失败方向的安全课；同属「AI可靠性与决策」赛道（wechat
+      平均播放 66.3）。 —
+      小说审批闸门读不出选题池时直接退出、拒绝进入付费生产，而换成数据库后「文件缺失就当是空的」这个旧习惯必须改成「库打不开就报错退出」，否则 148
+      条选题会无声消失——本集讲「出错时往哪边倒」这道安全选择题。 (from
+      docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - make-command.ts
+      - exit 2
+      - loadBacklogStore
+      - fail closed
+    judge:
+      score: 81
+      rank: 28
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-每次保存都重写整个文件-另一条记录是怎么被悄悄吞掉的
+    topic: 每次保存都重写整个文件，另一条记录是怎么被悄悄吞掉的？
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 同一个仓库里就有对照组——评审缓存用「先写临时文件再改名」而选题池直接覆写——让「原子写」这个抽象概念有了可指认的具体反例；「AI与软件工程」赛道在
+      bilibili/wechat 有稳定观看。 — 264 KB
+      的选题池每次写入都整份重写，冲突时按「最后写入者赢」，并发会静默丢掉另一条记录，而且是直接覆写原文件、中途失败就留下坏档——本集拆解这条丢失链，并讲「只写变化的行、要么全成要么全不成」如何堵住它。
+      (from docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - saveBacklogStore()
+      - writeFileSync
+      - last-writer-wins
+      - backlog-judge-cache.ts
+    judge:
+      score: 10
+      rank: 130
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一条选题里的两种时间-人写的字段-机器盖的章
+    topic: 一条选题里的两种时间：人写的字段，机器盖的章
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 「一句查询问出哪些评分高但没投」的前后悬念加上 86/148
+      条带评分的具体数字，让数据建模这个冷题目有了可感的赌注；「AI与软件工程」为频道常设赛道（youtube 61 部）。 — 148 条选题中，人写的
+      8
+      个字段与机器随时间盖上的评分、进度、发布回执混在同一份文档的可变状态里，让「哪些评分高却没投产」这类问题无法直接问——本集讲把回执拆成一条条只增不改的记录后，哪些问题第一次变得可问。
+      (from docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - idea_events
+      - publish_receipts
+      - "judge:"
+      - backlog.yaml
+    judge:
+      score: 45
+      rank: 79
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-修好了却像没修-缓存为什么还记得旧排名
+    topic: 修好了却像没修：缓存为什么还记得旧排名？
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 「修复静默失效」是工程师与普通用户都懂的恐惧，文档原话「这是最容易漏的一步」自带警示片的悬念；属「AI可靠性与决策」赛道（wechat 平均播放
+      66.3）。 —
+      评审缓存把整份报告的内容算进「指纹」，一旦喂给模型的证据从「截断文本」换成「按维度聚合的行」，旧指纹会让过期排名被原样复用——本集讲设计文档亲口点名的「最容易漏的一步」：换证据必须同步换版本。
+      (from docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - judgeFingerprint()
+      - JUDGE_PROMPT_VERSION
+      - backlog-judge-cache.ts
+    judge:
+      score: 15
+      rank: 123
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-两份拷贝不一致时-听谁的
+    topic: 两份拷贝不一致时，听谁的？
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 从「文件赢」到「库永远赢」的规则反转是天然的中段反转，四行对账表可直接画成决策图，每个有过「冲突副本」经验的观众都能代入；「AI与软件工程」赛道有稳定观看记录。
+      —
+      数据库先以镜像身份上线，为此定下对账规则：文件摘要没变由库回答，文件被手改则文件赢并重建，库打不开也退回文件；切为唯一真源后规则反转为「库永远赢」——本集讲这些冲突裁决如何随信任转移而改写。
+      (from docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - video db verify
+      - sha256 摘要
+      - ideas.ordinal
+      - 阶段 1b
+    judge:
+      score: 31
+      rank: 99
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-拿-文件在不在-当进度板-一个人如何追踪-148-条选题
+    topic: 拿「文件在不在」当进度板：一个人如何追踪 148 条选题
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 文件树可以直接搬上屏幕——「看到 bvid.txt 就算发布了」既直观又带点荒诞，是全部候选里最可视化的案例；「AI与软件工程」为频道常设赛道。 —
+      今天判断一条选题是已起草、已渲染还是已发布，靠的是看 article.md、final-mixed.mp4、bvid.txt
+      这几个文件存不存在——本集展示这套约定的聪明与脆弱，以及改由数据库直接回答后的差别。 (from
+      docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - backlog-stats.ts
+      - article.md
+      - output/final-mixed.mp4
+      - bilibili/bvid.txt
+    judge:
+      score: 10
+      rank: 129
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-动工前的体检-10-个问题里-哪-6-个是文件永远答不了的
+    topic: 动工前的体检：10 个问题里，哪 6 个是文件永远答不了的？
+    status: proposed
+    source: harvest:docs/plans/2026-12-11-backlog-analytics-db-design.md
+    created: 2026-12-20
+    note: 「先证明值得做再动手」的反套路顺序和一份诚实的「修不了」清单让本集有观点而非教程，「中位数就是噪声」还能勾连观众自己的数据直觉；「AI与软件工程」赛道有持续投产与观看记录。
+      — 设计动工前先做了一轮数据体检：10 个高频问题里 3 个完全答不了、3 个只能半答——本集跟随这次体检，说明数据库要解决的是这 6
+      条而非「文件存不下」，也坦白它修不了的瓶颈：拉取权限缺失、只有 3–6 部片的赛道连中位数都是噪声。 (from
+      docs/plans/2026-12-11-backlog-analytics-db-design.md)
+    anchors:
+      - 阶段 0 数据体检
+      - 附录 A
+      - YouTube Analytics API
+      - 10 条高频问题
+    judge:
+      score: 13
+      rank: 125
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-把仓库从零克隆一遍-数据库还剩下什么
+    topic: 把仓库从零克隆一遍,数据库还剩下什么?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-design.md
+    created: 2026-12-20
+    note: 删光重建的压力测试是一个可以完整复现的现场实验——观众亲眼看到「最重要的那部分数据」恰恰是没备份的部分,并直接改变了整个迁移的先后顺序;属观众有实测观看的
+      AI与软件工程 赛道(bilibili 均播 18.8、微信均播 20)。 — 在一台干净机器上重新克隆仓库再重建数据库,实测只回来 148 条
+      idea,视频、播放观测、运行记录、评审排名一条都没有——因为它们的源文件既不在 Git
+      里也不在任何备份通道里;本集解释为什么这条「重建路径」必须在把数据库升为唯一权威之前先造出来。 (from
+      docs/plans/2026-12-13-backlog-db-truth-design.md)
+    anchors:
+      - 新克隆 db import 实测(148 条 idea / 0 视频 / 0 观测 / 0 run / 0 评审)
+      - .gitignore 中的 docs/analytics 与 runs/
+      - Cloudflare data API 的 assets/ 通道(单文件上限 25 MB)
+      - node:sqlite backup() 与空目录恢复演练
+    judge:
+      score: 11
+      rank: 128
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-答案明明都在-为什么查出来是-0-行
+    topic: 答案明明都在,为什么查出来是 0 行?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-design.md
+    created: 2026-12-20
+    note: 106 行→22 行→0 行的逐级坍缩可以画成一张漏斗图,162/162 的反转是高潮,后面还藏着两重余波——原设计要给微信 id
+      加前缀归一化,实测会造出 export/export/ 断掉 38 条本来能连的记录,另有 37
+      条短链因源文件已删成为只能如实标注的永久缺口(AI与软件工程 赛道,bilibili 均播 18.8、微信均播 20)。 —
+      为回答「每部片子花了多少、哪条赛道回本」而设计的三表连接实测返回 0 行,断在三处——词条不一致、一列两义、缺连接键;真正的连接键原来藏在普通链接
+      URL 里的平台视频号,按它重连后 162 条全部命中。 (from
+      docs/plans/2026-12-13-backlog-db-truth-design.md)
+    anchors:
+      - publish_receipts.source 一列两义(YouTube id 与项目 slug 混用)
+      - run_steps.project 与 ideas.project 的 slug 词条不一致
+      - links.url 里的 YouTube 11 位 id 与 Bilibili BV 号
+      - 162/162 条链接命中 videos 行
+    judge:
+      score: 8
+      rank: 133
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-报告里的-2-502-次播放是怎么被乘出来的
+    topic: 报告里的 2,502 次播放是怎么被乘出来的?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-design.md
+    created: 2026-12-20
+    note: 一笔乘法就能在屏幕上当场还原假数的诞生,而后续修正揭示了第二层陷阱——provider
+      一行里费用按全部步骤算、播放只按能连上视频的项目算,两批项目被混进同一行(0.2252+2.0699=2.2951)(AI与软件工程
+      赛道,bilibili 均播 18.8、微信均播 20)。 — 当同一个视频被多条 idea 连接时,费用与播放会在汇总里被重复累加——报告中的
+      0.759 美元实为 0.1265×6,2,502 次播放实为 278×9;按「一个视频在一个项目里只算一次」重算后才是真账。 (from
+      docs/plans/2026-12-13-backlog-db-truth-design.md)
+    anchors:
+      - 扇出(fan-out)造成的假数
+      - 0.759 = 0.1265 × 6,2,502 = 278 × 9
+      - providerPerformance 与 unattributedSpend 两张表
+      - 问题 6/7 旧数字作废
+    judge:
+      score: 87
+      rank: 19
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-换上了数据库-为什么还是会悄悄丢数据
+    topic: 换上了数据库,为什么还是会悄悄丢数据?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-design.md
+    created: 2026-12-20
+    note: 双写者现场重演自带戏剧性——A 改标题、B 改状态,A
+      的修改凭空消失;「换成数据库就修好并发」的直觉被实测推翻,这个反转足以贯穿全片(AI与软件工程 赛道,bilibili 均播 18.8、微信均播
+      20)。 —
+      两个写者各自「读取—修改—保存」时,后写的会覆盖先写的;把真源从文件换到数据库并没有修好这件事,只是把「整份文件丢」缩小成「整行丢」,真正的修法是让每次写入只声明它要改的字段。
+      (from docs/plans/2026-12-13-backlog-db-truth-design.md)
+    anchors:
+      - load → mutate → save 并发丢写复现
+      - payload = excluded.payload 的整行覆盖
+      - json_set 按字段写入
+      - last-writer-wins(state.yaml 既有约定)
+    judge:
+      score: 86
+      rank: 21
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-被写进计划的那个-bug-为什么从未发作
+    topic: 被写进计划的那个 bug,为什么从未发作?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-design.md
+    created: 2026-12-20
+    note: 这是一出「先量后修」的侦探戏——10 份报告的字符数逐行摊开,被写进计划的「活
+      bug」当场死亡,但换证据源的收益(行数由型号决定而非字符数)依然成立,动机错了结论却还对(AI与软件工程 赛道,bilibili 均播
+      18.8、微信均播 20)。 — 概要设计把「6000 字符截断」列为阶段 2 的主要动机,但对全部 10 份评审报告实测后,最大摘要只有
+      3,433 字符,上限从未触发;真正发生过的事故是 2026-11-25 按字符数截断落在表格中间,修法是改在「## 2.」处断开。 (from
+      docs/plans/2026-12-13-backlog-db-truth-design.md)
+    anchors:
+      - evidenceExcerpt(backlog-score.ts:215)
+      - 2026-11-25 表格中间截断事故
+      - judgeFingerprint 覆盖新证据源
+      - JUDGE_PROMPT_VERSION 从 2 升到 3
+    judge:
+      score: 7
+      rank: 134
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-数据都空了-为什么校验还说一切正常
+    topic: 数据都空了,为什么校验还说一切正常?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-design.md
+    created: 2026-12-20
+    note: 「清空—运行—绿灯照常亮」三步演示自带冲击力,并与「导入只增不减」构成一对互证:工具的盲区比数据事故本身更隐蔽(AI与软件工程
+      赛道,bilibili 均播 18.8、微信均播 20)。 — 实测清空 analytics、judge、run 相关表之后,video db
+      verify 仍输出「no drift」并正常退出——因为校验只覆盖 ideas 一张表,其余九张表丢了它也看不见。 (from
+      docs/plans/2026-12-13-backlog-db-truth-design.md)
+    anchors:
+      - video db verify 假绿(清空后仍 no drift、exit 0)
+      - 校验范围只覆盖 ideas 表
+      - video db import 不收敛(孤儿行只增不减)
+      - 阶段 2 验收要求覆盖全部 10 张表
+    judge:
+      score: 87
+      rank: 20
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-磁盘上有-142-条-数据库里只剩-1-条
+    topic: 磁盘上有 142 条,数据库里只剩 1 条
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-design.md
+    created: 2026-12-20
+    note: 142 对 1 的落差是现成的数字钩子,跟着导入路径逐行走一遍就能看到数据在哪一步被落下,结尾还可用修复前后的对比收束(AI与软件工程
+      赛道,bilibili 均播 18.8、微信均播 20)。 — 评审的「重复选题」证据在数据库里只剩 1 条,而磁盘上 15 份完整排名文件里有
+      142 条——因为导入程序只读了两个缓存文件,没读 runs 目录下的完整
+      ranking.json;补上这条路,「按赛道汇总的重复检测」才真能回答。 (from
+      docs/plans/2026-12-13-backlog-db-truth-design.md)
+    anchors:
+      - importJudgeRun 只读两个缓存文件(db-command.ts:110-113)
+      - runs/backlog-judge/<ts>/ranking.json
+      - retells 重复选题证据
+      - 问题 9 按赛道汇总重复检测
+    judge:
+      score: 8
+      rank: 132
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-can-a-check-report-all-clear-while-2
+    topic: How can a check report all-clear while 2,832 records are missing?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-plan.md
+    created: 2026-12-20
+    note: The episode can run the identical command before and after on camera — '✓
+      no drift' with exit 0 becomes '✗ 10 difference(s)' with exit 1 while
+      nothing changed but the check itself — and the false-pass theme sits in
+      the channel's reliability lane, where wechat films average 66.3 views. —
+      Explains how a consistency check that compared only one of ten tables kept
+      printing success and exiting cleanly even after five tables had been
+      wiped, and how re-arming it to compare every table by each row's identity
+      turned the same emptied database into a ten-difference alarm. (from
+      docs/plans/2026-12-13-backlog-db-truth-plan.md)
+    anchors:
+      - video db verify
+      - SOURCE_TABLES
+      - video_metrics
+      - judge_rankings
+    judge:
+      score: 46
+      rank: 78
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-did-one-number-get-silently-multipli
+    topic: How did one number get silently multiplied by six?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-plan.md
+    created: 2026-12-20
+    note: Viewers can unmask the lie with pen and paper (0.759 really is 0.1265
+      times six), and the companion repair — splitting 2.2951 dollars of spend
+      into 0.2252 tied to published videos and 2.0699 spent on projects that
+      never produced one — shows honest totals being rebuilt, decision-grade
+      material for the reliability lane (wechat avg 66.3 views). — Explains how
+      a planned summary's claim that 0.759 dollars earned 2,502 plays was
+      produced by a data join that multiplied one video's figures across every
+      project it appeared in, and how recounting with one video counted once per
+      project yields the true 0.1265 dollars and 278 plays. (from
+      docs/plans/2026-12-13-backlog-db-truth-plan.md)
+    anchors:
+      - 扇出
+      - providerPerformance
+      - 0.759 = 0.1265 × 6
+      - minimax
+    judge:
+      score: 34
+      rank: 96
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-the-tidy-up-that-would-have-broken-38-wo
+    topic: The tidy-up that would have broken 38 working links
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-plan.md
+    created: 2026-12-20
+    note: It is a countable near-miss — a plausible assumption written into the
+      plan, one simple measurement, 38 working connections saved — and the
+      measure-before-you-build story plays to the reliability lane the audience
+      demonstrably watches (wechat avg 66.3 views). — Tells how a planned
+      clean-up step assumed WeChat video IDs needed an export/ prefix added,
+      until measuring all 50 upload records showed the prefix was already there
+      and the fix would have produced export/export/ addresses, severing 38
+      links that currently connect. (from
+      docs/plans/2026-12-13-backlog-db-truth-plan.md)
+    anchors:
+      - upload.json
+      - objectId
+      - export/export/
+      - wechat 短链
+    judge:
+      score: 44
+      rank: 81
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-when-merging-the-same-change-gives-two-d
+    topic: When merging the same change gives two different answers
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-plan.md
+    created: 2026-12-20
+    note: The four one-line merge examples are ready-made on-screen micro-demos —
+      the same patch yields three different results depending on what it lands
+      on — and the fear of a file saying one thing while the database says
+      another is universal, with the catch-it-by-testing arc fitting the
+      reliability lane (wechat avg 66.3 views). — Explains how a merge written
+      for the file side and a merge written for the database side could quietly
+      disagree because SQLite's json_patch deletes on nested nulls where the
+      standard RFC 7396 says replace, and how 200 random documents paired with
+      200 random patches pinned both sides to one rule on the very first run.
+      (from docs/plans/2026-12-13-backlog-db-truth-plan.md)
+    anchors:
+      - SQLite json_patch
+      - RFC 7396
+      - 属性测试
+      - patchIdeas
+    judge:
+      score: 32
+      rank: 98
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-replacing-where-the-data-lives-without-c
+    topic: Replacing where the data lives without changing a single byte
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-plan.md
+    created: 2026-12-20
+    note: The byte count becomes a running on-screen gauge of danger — every earlier
+      stage exists so this switch cannot corrupt the file — and the plan's own
+      dependency chain shows why the riskiest step is scheduled last; the
+      software-craft lane holds a steady audience (AI与软件工程 on bilibili, avg 18.8
+      views). — Follows the staged plan that makes the database the only place a
+      one-person video pipeline's backlog is written, with the YAML file
+      becoming something the database generates — on the condition that the
+      generated file stays byte-for-byte identical to today's (213,635 bytes
+      equals 213,635), and with a missing database now a hard stop rather than a
+      quietly empty store. (from docs/plans/2026-12-13-backlog-db-truth-plan.md)
+    anchors:
+      - backlog.yaml
+      - BYTE-IDENTICAL
+      - saveBacklogStore
+      - loadBacklogStore
+    judge:
+      score: 28
+      rank: 104
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-do-you-write-only-what-changed-when
+    topic: How do you write only what changed when nobody reports changes?
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-plan.md
+    created: 2026-12-20
+    note: The two-writer demo is instantly felt — writer A changes a title, writer B
+      changes a status, and under the current code A's title is silently lost —
+      while the 5-line before-and-after diff proves untouched entries stay
+      untouched, a natural fit for the software-engineering lane (AI与软件工程 on
+      bilibili, avg 18.8 views). — Explains how the system infers each writer's
+      edits by remembering the version it saw at load time and subtracting at
+      save time — because none of the 16 write points declares what it touched —
+      at a measured cost of a 0.3 ms extra copy against a 2.2 ms load. (from
+      docs/plans/2026-12-13-backlog-db-truth-plan.md)
+    anchors:
+      - saveBacklogStore
+      - WeakMap
+      - patchIdeas
+      - backlog.yaml
+    judge:
+      score: 29
+      rank: 103
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-one-fact-should-live-in-only-one-pla
+    topic: Why one fact should live in only one place
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-plan.md
+    created: 2026-12-20
+    note: "Each case names the concrete wreck a duplicate would have caused —
+      re-read IDs drifting apart, doubled publication records, resurrected
+      scores — and the rule transfers directly to any household spreadsheet
+      where the same number is typed twice, principles-with-cases fare for the
+      software-engineering lane (bilibili avg 18.8 views). — Explains the plan's
+      guiding rule through three of its decisions: a video's ID is read from the
+      URL that already contains it rather than from a second file, a new
+      publications table is rejected because the links table already records the
+      same event, and a merge-everything write is rejected because deliberately
+      cleared scores would quietly survive. (from
+      docs/plans/2026-12-13-backlog-db-truth-plan.md)"
+    anchors:
+      - 同一个事实两个家
+      - links 表
+      - publications 表
+      - upsertIdeas
+    judge:
+      score: 20
+      rank: 116
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-the-stricter-design-that-would-have-eras
+    topic: The stricter design that would have erased 37 known gaps
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-backlog-db-truth-plan.md
+    created: 2026-12-20
+    note: The punchline reframes a virtue as a hazard — a cleaner, stricter design
+      deletes the evidence of what you don't know — and it pairs with the
+      decision to keep the 37 rows listed rather than fake them,
+      honest-accounting material that plays to the reliability lane (wechat avg
+      66.3 views). — Explains why requiring a video ID on a new records table
+      would have locked out the 37 published WeChat short links that carry no
+      recoverable ID — making the known gap vanish from every report — while a
+      nullable column keeps the honest gap list a single query away. (from
+      docs/plans/2026-12-13-backlog-db-truth-plan.md)
+    anchors:
+      - video_id IS NULL
+      - links 表
+      - wechat 短链
+      - 缺口清单
+    judge:
+      score: 45
+      rank: 80
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-为什么给-ai-看一张活狮子的照片-它反而画不出死狮子
+    topic: 为什么给 AI 看一张活狮子的照片，它反而画不出死狮子？
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-image-generation-rework-fix-plan.md
+    created: 2026-12-20
+    note: 看点是反直觉的修复——不是改文字、而是删掉那张参考图，失败帧与摘参考后一次通过的同一镜头可以并排呈现；该题落在有观看数据的 AI可靠性与决策
+      赛道（wechat 篇均播放 66.3、点赞 1.3）。 —
+      解释图像模型的一个怪癖：参考图里的姿态会压过文字指令——死亡镜头挂上活狮参考图后，写再多否定词也没用，最后的解法是在角色状态与参考图相反的镜头上干脆不挂参考，交给画面文字描述主导。
+      (from docs/plans/2026-12-13-image-generation-rework-fix-plan.md)
+    anchors:
+      - cloudflare-minimax-h3 的 H3 edit 端点
+      - PAT-h3-reference-pose-bleed
+      - 《公主与美洲狮》死狮镜头
+      - 缺耳揭晓纪律
+    judge:
+      score: 98
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-ai-不听-画成木刻版画-时-该改提示词还是换个模型
+    topic: AI 不听「画成木刻版画」时，该改提示词还是换个模型？
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-image-generation-rework-fix-plan.md
+    created: 2026-12-20
+    note: 同一句风格指令得到 21 张漂移对 46
+      张零漂移的天然对照，而「这些镜头为何被送进会漂移的模型」（分流只看参考图张数、不看画风）自带揭底；同属有观看数据的 AI可靠性与决策
+      赛道（wechat 篇均播放 66.3）。 — 追踪一次风格漂移事故的结论：image-01 在木刻画风下 33 张有 21 张漂回写实，而返工的
+      46 张换到另一家模型后全部一次通过，团队由此记下经验——治风格漂移首选换供应商、其次才改提示词，因为提示词在扩写过程中会不可靠地丢掉否定词。
+      (from docs/plans/2026-12-13-image-generation-rework-fix-plan.md)
+    anchors:
+      - image-01
+      - PAT-image-rework-style-drift
+      - woodcut 木刻画风
+      - config/llm.yaml 中只按参考图数量分流的 scene_image
+    judge:
+      score: 97
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-为什么给-ai-的角色设定里要写-深棕-不是金色
+    topic: 为什么给 AI 的角色设定里要写「深棕（不是金色）」？
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-image-generation-rework-fix-plan.md
+    created: 2026-12-20
+    note: 张力在于一个形容词就能换掉主角发色、把狮子染红——约 15 张身份漂移返工图配上三组改写前后的措辞对照，就是现成的画面素材。 —
+      讲清颜色词如何决定角色长相：不带对冲的形容词会被误读，「橄榄色」这类多语言歧义词直接弃用，动物毛色还要避开该画风调色板的主色——木刻的大红会把浅褐色动物染红，所以要写成「土黄、非红、无条纹无斑纹」。
+      (from docs/plans/2026-12-13-image-generation-rework-fix-plan.md)
+    anchors:
+      - 角色档案 puma_josefa、givens、lion
+      - 身份漂移（金发、红狮、脸部色块）
+      - 木刻调色板主色 block red
+      - PAT-literal-color-anchors
+    judge:
+      score: 79
+      rank: 31
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-66-个镜头画了-111-次图-为什么放量前必须先出-6-张小样
+    topic: 66 个镜头画了 111 次图：为什么放量前必须先出 6 张小样？
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-image-generation-rework-fix-plan.md
+    created: 2026-12-20
+    note: 浪费账本身就是钩子——平均每镜 1.79 次调用、一半以上镜头返工过，而「不超过 6 张代表镜」的挑选规则还能画成一张流程图，与浪费数据做前后对账。
+      — 讲一道质检工序怎么运作：全片铺开前先挑不超过 6
+      张代表镜（每个说话角色各一张＋状态特殊角色＋空景）单独出图、肉眼审风格与身份，通过后才放量，且小样就是最终帧、不重复计费；它的由来是上一部片子
+      111 次调用中 45 张返工、四成出图被浪费。 (from
+      docs/plans/2026-12-13-image-generation-rework-fix-plan.md)
+    anchors:
+      - 小样门（IR-02）
+      - production/shots.json
+      - 《公主与美洲狮》66 镜 / 111 次调用
+      - 首帧一次通过率 48% 对 85% 目标
+    judge:
+      score: 49
+      rank: 74
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-111-次-ai-出图-事后为什么对不上账
+    topic: 111 次 AI 出图，事后为什么对不上账？
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-image-generation-rework-fix-plan.md
+    created: 2026-12-20
+    note: 反转在钱上——救回全片的 46 张返工走的是套餐内近乎零成本的一家，而直连端点承担的首轮出图与失败重试才是烧钱的部分，这一切在补上记录之前无从证明。
+      —
+      复盘一次账目盲区：出图时「哪家模型出的」只打进控制台，磁盘记录里只有哈希和时间戳，事后无法按供应商对账；修法是生成当场把每镜的供应商写进缓存和运行记录，再按单价自动估算成本记入生产日志，单价未核实的条目标「≈」。
+      (from docs/plans/2026-12-13-image-generation-rework-fix-plan.md)
+    anchors:
+      - servedBy 落盘（IR-05）
+      - assets/images/scene_N.cache.json
+      - config/model-prices.yaml
+      - IR-06 成本自动落账
+    judge:
+      score: 47
+      rank: 77
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-只在木刻上验证过的修法-要不要推广到水墨和工笔
+    topic: 只在木刻上验证过的修法，要不要推广到水墨和工笔？
+    status: proposed
+    source: harvest:docs/plans/2026-12-13-image-generation-rework-fix-plan.md
+    created: 2026-12-20
+    note: 这是一道能摆到观众面前的取舍题——按对称性该一视同仁，证据却只覆盖一种画风、另一种画风战绩清白，而裁决记录至今留白待批，正好留给观众自己下判断。 —
+      跟一次「推广边界」的裁决：让版画族画风换模型起步的方案只在木刻上实证过，水墨、剪纸按同类「调色板锁定」推定纳入，而工笔用 image-01
+      从无漂移记录，团队倾向先不纳入、等出现反例再改。 (from
+      docs/plans/2026-12-13-image-generation-rework-fix-plan.md)
+    anchors:
+      - IR-01 裁决点①②
+      - style_defaults（woodcut、ink-wash、paper-cut、gongbi）
+      - 调色板锁定类画风
+      - gongbi 工笔无漂移记录
+    judge:
+      score: 53
+      rank: 68
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-refreshing-the-website-depend-on
+    topic: Why did refreshing the website depend on someone remembering?
+    status: proposed
+    source: harvest:docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md
+    created: 2026-12-20
+    note: The before-and-after is the whole arc — a copy that goes stale whenever a
+      human forgets versus one that refreshes on every change — and it sits
+      squarely in the channel's software-engineering lane, where bilibili
+      averages 18.8 views across 13 films. — The website reads a mirrored copy
+      of the database that only refreshed when a human remembered to run the
+      upload command by hand, so the design attaches the upload to the trigger
+      that already fires after every change — making freshness a matter of when
+      the copy runs, not what it contains. (from
+      docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md)
+    anchors:
+      - video db push
+      - syncBacklogQuietly
+      - BacklogTab
+      - imported_at
+    judge:
+      score: 64
+      rank: 53
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-replace-the-whole-table-instead-of-u
+    topic: Why replace the whole table instead of updating one row?
+    status: proposed
+    source: harvest:docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md
+    created: 2026-12-20
+    note: A diagrammable trade-off — brute-force simplicity versus wasted writes,
+      defused by one hash line — plus the counterintuitive rule that a failed
+      push must keep the old hash so the next change retries, gives the episode
+      a mechanism to build on screen in the channel's software-engineering lane
+      (61 YouTube films, wechat average 20 views). — Every push deletes and
+      re-inserts whole tables in one transaction because a full snapshot leaves
+      no diff logic to get wrong, and the design skips identical payloads by
+      comparing a saved hash of the outgoing file, recording the new hash only
+      after the server confirms success. (from
+      docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md)
+    anchors:
+      - snapshot swap (delete + chunked inserts)
+      - data/.mirror-push.sha256
+      - sha256 dedup
+      - X-Factory-Content-Hash
+    judge:
+      score: 18
+      rank: 118
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-does-the-uploader-refuse-to-run-unti
+    topic: Why does the uploader refuse to run until the server is ready?
+    status: proposed
+    source: harvest:docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md
+    created: 2026-12-20
+    note: One contract yields two payoffs — a two-way abort gate with an exact error
+      message to quote on screen, and coverage that grows 'for free' — a reveal
+      structure well suited to the channel's software-engineering lane (bilibili
+      average 18.8 views). — Before exporting anything the uploader fetches the
+      server's published schema manifest and aborts on a mismatch in either
+      direction ('deploy the updated worker first'), and because the export
+      follows that manifest, new tables added to the website would start
+      mirroring with zero changes to the uploader. (from
+      docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md)
+    anchors:
+      - GET /api/v1/factory/schema
+      - schema manifest
+      - X-Factory-Schema-Version
+      - deploy the updated worker first
+    judge:
+      score: 39
+      rank: 88
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-what-should-happen-when-a-data-upload-fa
+    topic: What should happen when a data upload fails? Nothing, on purpose.
+    status: proposed
+    source: harvest:docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md
+    created: 2026-12-20
+    note: The five-row failure table — unset token, unreachable server, schema
+      mismatch, mid-import rollback, deleted hash file — each with a stated
+      behavior and repair, hands the episode a run of concrete mini-cases behind
+      a counterintuitive thesis, in a reliability theme the channel's software
+      lane already carries. — A failed push never crashes the command that
+      triggered it — it prints one line, is retried by the next change, and
+      leaves the website honestly showing its old last-import time, since the
+      mirror's timestamp is advanced only after every table has landed. (from
+      docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md)
+    anchors:
+      - DATA_API_TOKEN
+      - imported_at
+      - best-effort quiet sync
+      - mirror state recorded last
+    judge:
+      score: 26
+      rank: 107
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-what-breaks-when-you-copy-a-database
+    topic: What breaks when you copy a database?
+    status: proposed
+    source: harvest:docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md
+    created: 2026-12-20
+    note: "A dated war story — the 2026-12-15 date-binding failure that bit the
+      receipts path — anchors a checklist of three traps (missing values, two
+      timestamp shapes, cumulative rows), each with a rule the audience can
+      reuse, in the channel's software-engineering lane. — Mirroring a real
+      database surfaces three traps the design answers explicitly: WeChat short
+      links with missing ids stay null and display as 'unlinked' rather than
+      inventing a join, timestamps pass through exactly as stored after a
+      date-object failure on 2026-12-15, and cumulative metrics snapshots are
+      all kept with filtering left to the reader. (from
+      docs/plans/2026-12-16-factory-db-cloudflare-mirror-sync-design.md)"
+    anchors:
+      - WeChat short links (platform/video_id NULL)
+      - 2026-12-15 receipts path failure
+      - video_metrics cumulative snapshots
+      - unlinked
+    judge:
+      score: 43
+      rank: 82
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-what-does-0-left-reset-in-5-2-hours-actu
+    topic: What does '0% left, reset in 5.2 hours' actually mean?
+    status: proposed
+    source: harvest:docs/plans/2026-12-19-provider-credits-design.md
+    created: 2026-12-20
+    note: Every subscriber has felt a plan die mid-task, and the reveal that '0%
+      left' is a clock rather than a wallet gets a concrete payoff in the
+      backlog automation that gates its runs on a quota bar of 80% and now shows
+      the reset countdown; fits the channel's AI与软件工程 lane (61 YouTube films,
+      bilibili avg 18.8 views). — Using real provider readouts as the case, the
+      episode explains how subscription AI quotas meter usage — rolling
+      five-hour and weekly windows with visible reset countdowns, separate
+      buckets for general use and video generation — and how that differs from a
+      plain money balance, as one provider still uses. (from
+      docs/plans/2026-12-19-provider-credits-design.md)
+    anchors:
+      - MiniMax general and video quota buckets
+      - GLM 5h/week/MCP-month windows
+      - quota reset times (reset 5.2h, 148.1h)
+      - 429/402 insufficient-quota errors
+    judge:
+      score: 27
+      rank: 106
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-one-broken-service-shouldn-t-take-do
+    topic: Why one broken service shouldn't take down the other four
+    status: proposed
+    source: harvest:docs/plans/2026-12-19-provider-credits-design.md
+    created: 2026-12-20
+    note: "The failure catalog is demoable one mishap at a time — remove a key,
+      return a 500, kill the browser — while the same five-line table keeps
+      coming back, a satisfying on-screen resilience loop; the AI与软件工程 lane has
+      an established audience (61 YouTube films, 18.8 avg views on bilibili). —
+      Through a tool that queries five AI providers at once, the episode shows
+      what it takes for one provider's missing key, server error, timeout, or
+      dead browser to stay confined to a single line of output: independent
+      15-second timeouts, concurrent lookups, per-provider error messages, and a
+      failing exit code only when every provider fails. (from
+      docs/plans/2026-12-19-provider-credits-design.md)"
+    anchors:
+      - per-provider 15 s timeout
+      - no key (VAR unset) / HTTP 500 / chrome unavailable errors
+      - exit code non-zero only when all fail
+      - collectCredits fake-fetch test
+    judge:
+      score: 62
+      rank: 56
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-a-program-reads-a-web-page-that-only
+    topic: How a program reads a web page that only your logged-in browser can see
+    status: proposed
+    source: harvest:docs/plans/2026-12-19-provider-credits-design.md
+    created: 2026-12-20
+    note: "Every step can be drawn as a sequence — port discovery, tab matching,
+      WebSocket connection, iframe context hunt — and the human touches (reusing
+      a real logged-in Chrome profile, killing only the process it started) give
+      the mechanism stakes; it continues the channel's AI与软件工程 lane (61 YouTube
+      films, bilibili avg 18.8 views). — The episode reconstructs, step by step,
+      how a script reads a billing page that exists only inside a logged-in
+      browser: launching Chrome with a debugging port, discovering that port
+      from a file on disk, connecting over a WebSocket, and evaluating the
+      page's visible text — for one provider, first hunting down an embedded
+      payments iframe. (from docs/plans/2026-12-19-provider-credits-design.md)"
+    anchors:
+      - Chrome DevTools Protocol (CDP)
+      - DevToolsActivePort file
+      - Runtime.evaluate document.body.innerText
+      - payments.google.com iframe
+    judge:
+      score: 30
+      rank: 101
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-韩信和福尔摩斯-为什么能共用同一张人物配方
+    topic: 韩信和福尔摩斯，为什么能共用同一张人物配方？
+    status: proposed
+    source: harvest:docs/plans/2026-12-20-novel-writing-design.md
+    created: 2026-12-20
+    note: 让韩信与基督山伯爵、福尔摩斯同台本身就是强画面，而「英雄、导师、阴影、捣蛋鬼等 8
+      个原型反复出现」这条线索正落在频道数据最好的神话比较赛道（微信均值 283 次观看）。 — 一个中文小说语料库把 49
+      个历史与文学人物拆成同一套配方——人物原型、核心驱动力、心理张力、语言模式、成长弧——本集以「韩信 ×
+      反叛者原型」这一具体组合为例，看一个会成长的角色是怎么被造出来的。 (from
+      docs/plans/2026-12-20-novel-writing-design.md)
+    anchors:
+      - 韩信
+      - character_templates
+      - 林黛玉
+      - archetypes（hero / mentor / rebel / shadow 等 8 种）
+    judge:
+      score: 6
+      rank: 135
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-ai-写长篇小说-为什么不把全书都喂给它
+    topic: AI 写长篇小说，为什么不把全书都喂给它？
+    status: proposed
+    source: harvest:docs/plans/2026-12-20-novel-writing-design.md
+    created: 2026-12-20
+    note: 「记得越多反而写得越崩」是可现场演示的反直觉结论，而编辑器里「保存即批准、不保存即回滚」提供了一个人机权力交接的具体仪式；该题契合频道
+      AI可靠性与决策 赛道（微信均值 66.3 次观看）。 — 一套已建成的 AI 写作系统防长篇跑偏的办法是「绝不把整本书塞给
+      AI」——每次写作只给人物设定摘要、卷大纲、本章细纲、滚动前情和上一章结尾，再由审稿 AI 与人工门禁双重把关。 (from
+      docs/plans/2026-12-20-novel-writing-design.md)
+    anchors:
+      - pi-novel-scribe
+      - Canon Change
+      - canon_approve
+      - 滚动 recap
+    judge:
+      score: 93
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-东西方的故事骨架-是同一副吗
+    topic: 东西方的故事骨架，是同一副吗？
+    status: proposed
+    source: harvest:docs/plans/2026-12-20-novel-writing-design.md
+    created: 2026-12-20
+    note: 把一部观众熟悉的片子同时按东方「起承转合」与西方节拍表拆解对照，是能全程画图的对表式叙事；该题落在频道叙事思维与数学赛道（B 站均值 47.4
+      次观看）。 — 一个正在使用的写作语料库把 13 种叙事结构并排收录——三幕式、英雄之旅 12 阶段、Save the Cat 15
+      拍、起承转合、丹·哈蒙 8 步、费希特曲线——本集将它们逐拍对表，看东西方在哪里把故事切在同一处、哪里切得不同。 (from
+      docs/plans/2026-12-20-novel-writing-design.md)
+    anchors:
+      - story_lines
+      - 英雄之旅 12 阶段
+      - Save the Cat 15 拍
+      - 起承转合
+    judge:
+      score: 88
+      rank: 18
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-五组校验和-如何叫停一次重写
+    topic: 五组校验和，如何叫停一次重写
+    status: proposed
+    source: harvest:docs/plans/2026-12-20-novel-writing-design.md
+    created: 2026-12-20
+    note: 这是一集有翻案时刻的决策故事——「自己重建」的旧结论被一张五连 SAME 的哈希对表当场推翻——成本对照表可直接上屏；频道 AI与软件工程
+      赛道有稳定受众（微信均值 20、B 站均值 18.8 次观看）。 —
+      一个团队原打算在自己的视频工具仓库里重建整套小说写作系统，直到实测对方数据库发现系统早已建成、读的就是同一份语料（五张表 SHA256
+      逐字节相同），重建等于白写约 3000 行、还让两边的提示词调优从此各改各的。 (from
+      docs/plans/2026-12-20-novel-writing-design.md)
+    anchors:
+      - pi-novel-scribe
+      - scribe.db
+      - ai-video-factory
+      - SHA256 快照比对
+    judge:
+      score: 15
+      rank: 122
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-一个句子怎么长成一部长篇
+    topic: 一个句子怎么长成一部长篇？
+    status: proposed
+    source: harvest:docs/plans/2026-12-20-novel-writing-design.md
+    created: 2026-12-20
+    note: 「屏幕上摆三稿、只留一稿」让每一轮放大都成为同一个可视化循环，把人的判断在自动化写作中的位置演出来；人工拍板这一面契合频道 AI可靠性与决策
+      赛道（微信均值 66.3 次观看）。 —
+      雪花法靠层层放大写小说——一句话精炼成段落、扩成一页、再合成梗概——而语料库里的雪花提示词在每步都返回三个候选建议，正好接成「AI 提 3
+      案、人删到剩 1 案」的人机分工。 (from docs/plans/2026-12-20-novel-writing-design.md)
+    anchors:
+      - Snowflake 方法
+      - snowflake.refine
+      - suggestions 三选项
+      - prompts 表
+    judge:
+      score: 68
+      rank: 47
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-写作库里买得到南极-为什么买不到一部宪法
+    topic: 写作库里买得到南极，为什么买不到一部宪法？
+    status: proposed
+    source: harvest:docs/plans/2026-12-20-novel-writing-design.md
+    created: 2026-12-20
+    note: 「冥王星有档案、宪法没条目」的空货架对比是可展示的揭晓，而庆历新政、淮海战役等八个现成历史场面给了本集可以直接开场的案例。 —
+      盘点一个小说语料库会发现：物理设定琳琅满目（南极、冥王星、马里亚纳海沟、侏罗纪丛林），政体与权力结构却是零条目——政治只以王安石变法、玄武门之变这类具体政争场景的形式散落其间。
+      (from docs/plans/2026-12-20-novel-writing-design.md)
+    anchors:
+      - scene_templates
+      - 王安石变法
+      - 玄武门之变
+      - world_building
+    judge:
+      score: 14
+      rank: 124
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-when-the-data-kills-the-idea
+    topic: When the data kills the idea
+    status: proposed
+    source: harvest:docs/plans/v0.12/milestone-v0.12-decision-surfaces.md
+    created: 2026-12-20
+    note: "Three different kinds of death — failing the test, being untestable,
+      testing too wrong — plus the earlier batch where two of four candidates
+      were retired or cancelled the same way, let the episode build a ledger of
+      ideas pruned by their own experiments; the AI可靠性与决策 lane engages on WeChat
+      (66.3 average views, 3 films). — A measurement-first rule decided the fate
+      of the team's own proposals: motion-prescreen measured 0.511 and was
+      retired, image-brief expansion was cancelled because no test corpus
+      existed to measure it, and an article-judge score measured 0.366 error and
+      was then not built. (from
+      docs/plans/v0.12/milestone-v0.12-decision-surfaces.md)"
+    anchors:
+      - motion-prescreen
+      - image-brief expansion skip
+      - article-judge dimension score
+      - accuracy gate
+    judge:
+      score: 24
+      rank: 109
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-won-t-the-team-call-finished-work-co
+    topic: Why won't the team call finished work 'complete'?
+    status: proposed
+    source: harvest:docs/plans/v0.12/milestone-v0.12-decision-surfaces.md
+    created: 2026-12-20
+    note: The reveal that a single word in a status file quietly decides what
+      version the world installs turns a release checklist into a story about
+      honest status reporting, with a reconstructable three-week gap between
+      'done' and 'shipped'; the AI与软件工程 lane averages 18.8 views on Bilibili and
+      20 on WeChat. — The build was done and verified on 2026-11-16 yet stayed
+      marked 'Planned' until 2026-12-08, because the team defines 'Complete' as
+      shipped — git tag plus GitHub Release — and an automated script reads that
+      one status line to drive the package version. (from
+      docs/plans/v0.12/milestone-v0.12-decision-surfaces.md)
+    anchors:
+      - sync_version.sh --from-gsd
+      - GitHub Release
+      - CONTRIBUTING.md release process
+      - v0.12 tag
+    judge:
+      score: 17
+      rank: 119
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-should-a-new-ai-judge-work-in-secret
+    topic: Why should a new AI judge work in secret before it's allowed to decide
+      anything?
+    status: dropped
+    source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
+    created: 2026-12-20
+    note: The reveal is that the whole milestone is designed to change no visible
+      behaviour — the screen story is a judge logging silent, scored opinions
+      until it earns real power or gets retired — and it sits in the channel's
+      AI-reliability lane, where WeChat films average 66.3 views. — Every new
+      place where this video tool asks an AI judge a question starts in 'shadow'
+      — consulted and logged but never allowed to change an output — until its
+      own test set clears 90% accuracy and a Brier score of 0.25 or better in a
+      measured run against a live provider. (from
+      docs/plans/v0.12/v0.12-decision-surfaces-plan.md)
+    anchors:
+      - shadow mode
+      - Brier score
+      - min-accuracy 0.90
+      - decision-log.jsonl
+    judge:
+      score: 4
+      rank: 138
+      eligible: false
+      judged_at: 2026-12-21T01:00:05.654Z
+    drop_reason: judge 2026-12-21 判定与已发布成片重复(eligible=false);2026-12-21 观看数据清理
+  - id: 2026-12-20-the-ai-judge-that-turned-out-to-be-a-coi
+    topic: The AI judge that turned out to be a coin flip
+    status: proposed
+    source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
+    created: 2026-12-20
+    note: A rare complete arc for an AI story — installed, proven indistinguishable
+      from a coin, removed — unfolding inside the very plan that set out to
+      expand AI judging, in the AI-reliability lane where the channel's WeChat
+      films average 66.3 views. — The milestone's own summary records that a
+      per-scene judge, built to decide whether a video scene's motion plan was
+      already good enough or needed a cloud pass, was hooked up, measured at
+      chance — no better than guessing — and retired. (from
+      docs/plans/v0.12/v0.12-decision-surfaces-plan.md)
+    anchors:
+      - motion-prescreen
+      - deterministic baseline
+      - cloud motion agent
+      - keep vs refine
+    judge:
+      score: 51
+      rank: 71
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-should-an-ai-answer-with-odds-instead-of
+    topic: Should an AI answer with odds instead of certainties?
+    status: dropped
+    source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
+    created: 2026-12-20
+    note: The motivating case is a rubric judge whose grades today are bare numbers
+      with no confidence attached — the plan names calibration, not cost, as the
+      prize — and the episode can visualise a forecaster being scored on how
+      honest its odds were (AI-reliability lane, WeChat avg 66.3 views). —
+      Instead of one verdict, this decision format returns a choice bundled with
+      the probability of every alternative, a score computed as a
+      probability-weighted average that can land between two grades, and a
+      truth-likelihood where 0.5 officially means 'does not know'. (from
+      docs/plans/v0.12/v0.12-decision-surfaces-plan.md)
+    anchors:
+      - probability-weighted average
+      - noul
+      - Brier score
+      - prompt-evals rubric judge
+    judge:
+      score: 5
+      rank: 137
+      eligible: false
+      judged_at: 2026-12-21T01:00:05.654Z
+    drop_reason: judge 2026-12-21 判定与已发布成片重复(eligible=false);2026-12-21 观看数据清理
+  - id: 2026-12-20-why-is-a-missing-price-safer-than-a-wron
+    topic: Why is a missing price safer than a wrong one?
+    status: proposed
+    source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
+    created: 2026-12-20
+    note: A small rule with a big on-screen idea — unknown must never masquerade as
+      zero — whose visible consequence is a leaderboard that looks complete
+      while silently never ranking; it fits the channel's software-engineering
+      lane (Bilibili avg 18.8, WeChat avg 20 views). — Every price in the
+      project's price table is unknown, so the comparison bench prints 'n/a'
+      where cost should be and its ranking rule never reaches the cost
+      tiebreaker — and the planned fix insists a price that cannot be verified
+      stays unknown rather than becoming a zero, because a wrong published price
+      is worse than none. (from
+      docs/plans/v0.12/v0.12-decision-surfaces-plan.md)
+    anchors:
+      - prices.yaml
+      - cost_per_decision
+      - gpt-6-luna
+      - MiniMax-M3.1-Flash
+    judge:
+      score: 20
+      rank: 115
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-fix-a-score-that-already-passes
+    topic: Why fix a score that already passes?
+    status: proposed
+    source: harvest:docs/plans/v0.12/v0.12-decision-surfaces-plan.md
+    created: 2026-12-20
+    note: "A detective-story premise with real stakes for trust: one test score
+      exists in three places, two of them disagree, and the episode can trace
+      how a headline number drifts from the very table it cites —
+      software-engineering lane (Bilibili avg 18.8, WeChat avg 20 views). — A
+      shipped release note credits the AI provider with 0.924 accuracy while the
+      bench's own table and its arithmetic both give 0.930 (174 of 187); both
+      clear the 0.9 gate so nothing downstream changes, yet the published figure
+      is still wrong and the plan requires all three places to agree. (from
+      docs/plans/v0.12/v0.12-decision-surfaces-plan.md)"
+    anchors:
+      - RELEASES.md
+      - 174/187
+      - the 0.9 gate
+      - v0.11 decision-provider plan
+    judge:
+      score: 21
+      rank: 114
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-should-an-ai-rewrite-your-script-without
+    topic: Should an AI rewrite your script without asking?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/follow-up-acceptance.md
+    created: 2026-12-20
+    note: The reveal that the tool now refuses its own out-of-date suggestion and
+      cannot touch the author's text without an explicit apply turns a quiet
+      behavior change into a story about consent and control over AI edits, and
+      it sits in the channel's AI可靠性与决策 lane, which averages 66.3 views per film
+      on WeChat. — The episode follows how a video tool's voice-over stage
+      stopped silently rewriting the article text and instead produces a
+      suggestion that is only written with an explicit apply command, and is
+      rejected outright if the text has changed since the suggestion was made.
+      (from docs/plans/video-build-migration/evidence/follow-up-acceptance.md)
+    anchors:
+      - video voice-cast
+      - article.md
+      - --apply
+      - 配音顾问
+    judge:
+      score: 50
+      rank: 73
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-do-automated-rebuilds-erase-human-ed
+    topic: Why do automated rebuilds erase human edits?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/follow-up-acceptance.md
+    created: 2026-12-20
+    note: A timeline the viewer can watch — 8 seconds stretched to 12, snapped back
+      to 8 on restore, finally holding at 12 inside a 17-second cut — gives the
+      episode a visible before-and-after for the quiet loss of human work, and
+      it fits the AI与软件工程 lane, which averages 18.8 views per film on Bilibili.
+      — The episode reconstructs the case of a scene an editor lengthened from 8
+      to 12 seconds, which a restore operation silently reverted to 8, and
+      follows the fix under which the manual timing survives into a final cut
+      whose audio and video tracks both run 17 seconds. (from
+      docs/plans/video-build-migration/evidence/follow-up-acceptance.md)
+    anchors:
+      - Storyboard 人工时长
+      - overrides-survive
+      - Remotion
+      - FFmpeg
+    judge:
+      score: 66
+      rank: 50
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-one-path-skip-the-approval-check
+    topic: Why did one path skip the approval check?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/follow-up-acceptance.md
+    created: 2026-12-20
+    note: The contrast between two ways of running the same command — one route
+      locked, one wide open — gives the episode a simple visual for why a
+      checkpoint is only as strong as its weakest entry point, and it sits in
+      the AI可靠性与决策 lane, which averages 66.3 views per film on WeChat. — When
+      approval was missing, running the pipeline by passing the English-language
+      directory directly reported success with exit code 0 while the other
+      invocation refused with exit code 2, and the episode follows the fix that
+      makes every route, including a standalone resume, refuse until approval
+      receipts are supplied and validates the vertical cut before it calls the
+      summarization model. (from
+      docs/plans/video-build-migration/evidence/follow-up-acceptance.md)
+    anchors:
+      - 英文版审批
+      - --lang en-US
+      - resume
+      - dry-run
+    judge:
+      score: 55
+      rank: 65
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-do-you-prove-a-fix-works-without-pai
+    topic: How do you prove a fix works without paid services?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/follow-up-acceptance.md
+    created: 2026-12-20
+    note: The trade-off between a fully real environment and a zero-cost one, plus
+      the discipline of re-running cases only after the final build, turns a
+      checklist into a story about what counts as proof before anything ships,
+      and it fits the AI与软件工程 lane, which averages 18.8 views per film on
+      Bilibili and 20 on WeChat. — The episode walks through re-verifying three
+      repairs on a temporary project using the real command-line tool, FFmpeg
+      and Remotion with only the voice advisor replaced by a local stub — 628
+      passing tests and 18 offline scenarios, then a re-run of three real CLI
+      cases and 48 targeted tests after the final build. (from
+      docs/plans/video-build-migration/evidence/follow-up-acceptance.md)
+    anchors:
+      - scripts/migration/verify.mjs
+      - 本地配音顾问 stub
+      - FFmpeg
+      - Remotion
+    judge:
+      score: 33
+      rank: 97
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-did-an-unchanged-program-benchmark-2
+    topic: Why Did an Unchanged Program Benchmark 256 ms Faster?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/pr01-evidence.md
+    created: 2026-12-20
+    note: "Fits the channel's 叙事思维与数学 lane where bilibili films average 47.4 views,
+      and the episode can replay both measurements side by side for a clean
+      reveal: identical code timed two ways differs by 256 ms, far beyond the
+      allowed budget of max(100 ms, 15%). — A speed comparison showed a video
+      tool's dry run dropping from a 490 ms baseline to 234 ms with no
+      production code changed, and the episode explains how the older number was
+      inflated by extra timing wrappers — a shell pipeline plus /usr/bin/time —
+      placed around the very thing being measured. (from
+      docs/plans/video-build-migration/evidence/pr01-evidence.md)"
+    anchors:
+      - evidence/pr01-perf.json
+      - /usr/bin/time wrapper overhead
+      - execFile direct timing
+      - dry-run-fresh scenario
+    judge:
+      score: 62
+      rank: 55
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-how-do-you-prove-a-program-never-called
+    topic: How Do You Prove a Program Never Called the Network?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/pr01-evidence.md
+    created: 2026-12-20
+    note: Sits in the AI可靠性与决策 lane where the channel's wechat films average 66.3
+      views, and the on-screen device is a tripwire that must read zero in every
+      scenario — proving a negative is a tension a general audience can follow
+      without any technical background. — The episode explains how testers
+      verified an offline claim by redirecting every provider endpoint to a
+      local counter server that blocks and counts requests, stripping
+      credential-shaped variables from the environment, and asserting zero
+      external calls in all seven scenarios. (from
+      docs/plans/video-build-migration/evidence/pr01-evidence.md)
+    anchors:
+      - local counter server
+      - env sanitization
+      - verify.mjs offline runner
+      - external-call cap of 0
+    judge:
+      score: 35
+      rank: 94
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-when-the-progress-log-says-done-but-the
+    topic: When the Progress Log Says 'Done' but the File Is Broken
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/pr01-evidence.md
+    created: 2026-12-20
+    note: Also in the AI可靠性与决策 lane (wechat avg 66.3 views), it works as a detective
+      story about failures surfacing far from their cause, and the source flags
+      the conflict as still unresolved — the predicted target of a future fix —
+      so the episode can end on a live bug rather than a tidy resolution. — The
+      episode follows a documented case where the progress journal marks
+      text-to-speech as complete while the WAV on disk is truncated, so nothing
+      regenerates the audio and the build only fails later, at the ffmpeg mixing
+      step. (from docs/plans/video-build-migration/evidence/pr01-evidence.md)
+    anchors:
+      - missing-asset scenario
+      - journal-vs-input conflict
+      - truncated WAV
+      - ffmpeg mix failure
+    judge:
+      score: 41
+      rank: 85
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-ctrl-c-mid-render-how-a-killed-build-res
+    topic: "Ctrl-C Mid-Render: How a Killed Build Resumes Without Paying Twice"
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/pr01-evidence.md
+    created: 2026-12-20
+    note: "In the AI与软件工程 lane (bilibili avg 18.8, wechat avg 20 views), the
+      kill-and-revive sequence gives a literal before-and-after to film, and the
+      zero-paid-calls result turns resume mechanics into a money question: never
+      being charged twice for work already done. — The episode reconstructs an
+      interrupted video build — killed with SIGINT at render start, exiting 130
+      — and shows how a resume flag completes a valid 10-second 1080p MP4 from
+      recorded progress, with a repeat build making zero paid calls. (from
+      docs/plans/video-build-migration/evidence/pr01-evidence.md)"
+    anchors:
+      - resume-interrupt scenario
+      - SIGINT at render start
+      - --resume flag
+      - exit code 130
+    judge:
+      score: 54
+      rank: 67
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-would-a-video-machine-refuse-to-make
+    topic: Why Would a Video Machine Refuse to Make a Video?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/pr01-evidence.md
+    created: 2026-12-20
+    note: Another AI可靠性与决策 fit (wechat avg 66.3 views), its hook is the deliberate
+      refusal — a machine that treats producing nothing as the correct answer —
+      dramatized through the two concrete gate cases and their distinct exit
+      codes from the scenario table. — The episode examines fail-closed behavior
+      in an automated video pipeline, which exits with code 1 and produces no
+      file when the storyboard is not approved, and exits with code 2 when its
+      backlog store is corrupt — refusing to guess in either case. (from
+      docs/plans/video-build-migration/evidence/pr01-evidence.md)
+    anchors:
+      - missing-approval scenario
+      - corrupt-backlog scenario
+      - fail-closed store gate
+      - backlog.yaml
+    judge:
+      score: 59
+      rank: 59
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-prove-the-block-with-a-failing-test
+    topic: Why prove the block with a failing test first?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/pr02-evidence.md
+    created: 2026-12-20
+    note: "Viewers watch proof happen instead of being promised: the verbatim red
+      run with two named failing tests, then the same suites at 67 passed, is a
+      showable before-and-after of evidence; the AI与软件工程 lane already has an
+      audience (bilibili avg 18.8, wechat avg 20 views). — The episode follows
+      how engineers first wrote tests that failed because a blocked project
+      still reached the paid pipeline, swapped the pipeline for a stand-in to
+      prove it was never touched, and only then changed the code until every
+      test passed. (from
+      docs/plans/video-build-migration/evidence/pr02-evidence.md)"
+    anchors:
+      - workflow-commands.test.ts
+      - exits 2 on a corrupt backlog store
+      - Red → green
+      - runMake
+    judge:
+      score: 61
+      rank: 57
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-did-the-new-safety-check-make-everything
+    topic: Did the new safety check make everything slower?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/pr02-evidence.md
+    created: 2026-12-20
+    note: "Safety usually demands a speed price, and here the counter-evidence is
+      numeric and demonstrable on screen: +18 ms and +30 ms inside the stated
+      budget, a 0 ms delta on the dry-run path, and a reasoned split between
+      measurement noise and real cost; it sits in the AI与软件工程 lane (wechat avg
+      20, bilibili avg 18.8 views). — The episode explains how a team checked
+      whether a newly added approval check cost time by timing blocked runs
+      against a baseline on the same machine, applying a budget of max(100
+      milliseconds, 15%), and tracing the small differences to startup jitter
+      rather than the check itself. (from
+      docs/plans/video-build-migration/evidence/pr02-evidence.md)"
+    anchors:
+      - max(100 ms, 15%) budget
+      - Node-startup jitter
+      - dry-run median 234 ms
+      - scripts/migration/verify.mjs
+    judge:
+      score: 31
+      rank: 100
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-why-does-the-same-interrupt-test-fail-on
+    topic: Why does the same interrupt test fail only sometimes?
+    status: proposed
+    source: harvest:docs/plans/video-build-migration/evidence/pr02-evidence.md
+    created: 2026-12-20
+    note: "A small detective story about randomness: the same Ctrl-C leaves two
+      different signatures depending on timing, and the reveal is that one
+      outcome can legitimately wear two faces; it fits the AI与软件工程 lane
+      (bilibili avg 18.8, wechat avg 20 views). — The episode explains why a
+      test that interrupts a running command can fail two different ways — the
+      process dying by signal or exiting with code 130, depending on where the
+      interrupt lands — and how treating both as the same outcome made the test
+      stable four out of four runs. (from
+      docs/plans/video-build-migration/evidence/pr02-evidence.md)"
+    anchors:
+      - resume-interrupt
+      - SIGINT
+      - exit 130
+    judge:
+      score: 55
+      rank: 66
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+  - id: 2026-12-20-洪水来了-为什么大禹在挖河-摩奴在造船-丢卡利翁在扔石头
+    topic: 洪水来了：为什么大禹在挖河，摩奴在造船，丢卡利翁在扔石头？
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-20
+    note: 挖河、造船、扔石头是三种可以直接搬上画面的动作，且与已发布的'时间与灾难'一集不重复——不问时间的形状，只问幸存者被派了什么差事；神话比较正是频道播放最高的领域（播放/天
+      0.9 对中位 0.3）。 —
+      同一场灭世洪水中，大禹受命疏导河道，摩奴靠神鱼预警登船逃生，丢卡利翁夫妇漂到山顶后靠扔石头重造人类——本集解释三种传统分别给幸存者派了什么活，以及为什么差这么多。
+      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.9（频道中位 0.3）；微信视频号 新发布 2 部、最高 294 播放（频道中位
+      12）
+    anchors:
+      - 大禹治水与鲧窃息壤（《山海经·海内经》）
+      - 摩奴与神鱼的洪水故事（《百道梵书》）
+      - 丢卡利翁与皮拉（奥维德《变形记》第一卷）
+    judge:
+      score: 100
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+    drafting_at: 2026-12-21T01:16:12.983Z
+    project: 洪水来了-为什么大禹在挖河-摩奴在造船-丢卡利翁在扔石头
+    drafted_at: 2026-12-21T01:25:07.482Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-21T01:25:07.581Z"}'
+      make-zh: 2026-12-21T01:31:38.551Z
+      translate-en: 2026-12-21T01:33:09.837Z
+      publish-wechat-zh: 2026-12-21T01:33:22.101Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-21T01:33:22.263Z"}'
+      make-en: 2026-12-21T01:38:02.533Z
+      publish-zh: 2026-12-21T01:39:20.684Z
+      publish-yt-zh: 2026-12-21T01:41:04.268Z
+      publish-yt-en: 2026-12-21T01:42:56.575Z
+      vertical-zh: 2026-12-21T01:52:45.055Z
+      vertical-en: 2026-12-21T02:07:48.080Z
+      shorts-zh: 2026-12-21T13:13:07.236Z
+      shorts-en: 2026-12-21T13:13:14.656Z
+      closed: 2026-12-21T15:26:49.015Z
+    quality:
+      sfx: mock
+      voice: single
+      at: 2026-12-21T01:38:02.565Z
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AbKJS5R6O
+      bili-zh: https://www.bilibili.com/video/BV1kkUZzzEsa
+      yt-zh: https://youtu.be/4ge1WV8CVC8
+      yt-en: https://youtu.be/74PDQeFDd6I
+      shorts-zh: https://youtu.be/nZEDSLM3TMM
+      shorts-en: https://youtu.be/bjVN1JcNcK8
+    publish:
+      wechat-zh:
+        title: 洪水来了为什么大禹在挖河摩奴在造
+        source: 洪水来了-为什么大禹在挖河-摩奴在造船-丢卡利翁在扔石头
+        description: 同一场灭世洪水，中国的大禹在挖河，印度的摩奴在造船，希腊的丢卡利翁在往身后扔石头。水是一样的水，派给幸存者的活儿，却是三份完全不同的工作。为什么？
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 366.8
+        visible: 1
+        publishedAt: 2026-12-21T01:33:16Z
+        videoId: export/UzFfBgAAxP6JZG84WB3AkszT4DCaK4fqEwxLD9pP63OSRdJahg
+  - id: 2026-12-20-战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场
+    topic: 战败的神去哪儿了：蚩尤、弗栗多与堤丰的下场
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-20
+    note: 败神的再就业、污名化与火山封印给出三条能逐一顺着文献追下去的具体线索，讲的不是已发表过的创世秩序类型学，而是秩序建成之后如何处置输家；该领域在视频号最高
+      294 播放、对频道中位 12，观众显然要这类内容。 —
+      本集追踪三位败给主神的大对头的战后待遇：蚩尤被秦汉官方重新聘用为兵主，弗栗多连同'阿修罗'一词被降格成恶魔代称，堤丰则被压在埃特纳火山下继续当怪兽之父。
+      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.9（频道中位 0.3）；微信视频号 新发布 2 部、最高 294 播放（频道中位
+      12）
+    anchors:
+      - 《史记·封禅书》中的兵主蚩尤
+      - 因陀罗与巨蛇弗栗多（《梨俱吠陀》）
+      - 堤丰与埃特纳火山
+    judge:
+      score: 99
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+    drafting_at: 2026-12-21T20:22:43.548Z
+    project: 战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场
+    drafted_at: 2026-12-21T20:28:07.042Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-21T21:11:05.564Z"}'
+      make-zh: 2026-12-21T21:19:23.194Z
+      translate-en: 2026-12-21T21:20:35.906Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-21T21:21:41.650Z"}'
+      make-en: 2026-12-21T21:31:23.555Z
+      publish-bili-zh: 2026-12-21T21:32:10.164Z
+      publish-zh: 2026-12-21T21:32:10.164Z
+      publish-yt-en: 2026-12-21T21:32:47.953Z
+      publish-yt-zh: 2026-12-21T21:33:18.268Z
+      publish-wechat-zh: 2026-12-21T21:34:08.057Z
+      vertical-zh: 2026-12-21T21:38:28.594Z
+      vertical-en: 2026-12-21T21:50:18.881Z
+      shorts-en: 2026-12-21T21:50:34.145Z
+      shorts-zh: 2026-12-21T21:50:35.767Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-21T21:31:23.591Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1iPSNzUEKw
+      yt-en: https://youtu.be/duyCtTiHuYg
+      yt-zh: https://youtu.be/H1u774y_vEA
+      wechat-zh: https://weixin.qq.com/sph/AbZ5bQZWG
+      shorts-en: https://youtu.be/9gdAYq7sX4Q
+      shorts-zh: https://youtu.be/oqZZc7VdTRM
+    publish:
+      wechat-zh:
+        title: 战败的神去哪儿了
+        source: 战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场
+        description: 战败不等于退场：蚩尤进了秦汉兵神祭祀，阿修罗被叫成“魔”，堤丰仍压在埃特纳山下生怪兽。神话为什么不把败者直接抹掉？答案藏在三种不同的战后处置里：被安置，被改写，或被囚禁。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 385.266667
+        visible: 1
+        publishedAt: 2026-12-21T21:34:01Z
+        videoId: export/UzFfBgAAxMuJXFhXBQrDkszT4DCa93ff3cUDtpDT54pqozLeqg
+  - id: 2026-12-20-为什么药的起源故事里-总有一位神先中毒
+    topic: 为什么药的起源故事里，总有一位神先中毒？
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-20
+    note: 毒与药装在同一只杯子里，画面极好讲——吞毒的青颈、试毒的农皇、劈向医神的雷霆；它比已发布的'人神边界'主题更小更具体，是一个未被拍过的案例，而该领域播放/天
+      0.9 是频道中位的三倍。 —
+      神农以身试百草，湿婆替众神吞下搅乳海搅出的毒汁，阿斯克勒庇俄斯因把死人救活而被宙斯用雷劈死——本集解释为什么三大传统都把药的诞生讲成一位神替人先受毒。
+      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.9（频道中位 0.3）；微信视频号 新发布 2 部、最高 294 播放（频道中位
+      12）
+    anchors:
+      - 神农尝百草（《淮南子·修务训》）
+      - 搅乳海与湿婆饮毒（青颈传说）
+      - 阿斯克勒庇俄斯被宙斯雷击
+    judge:
+      score: 99
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-21T01:00:05.654Z
+    drafting_at: 2026-12-21T11:02:44.778Z
+    project: 为什么药的起源故事里-总有一位神先中毒
+    drafted_at: 2026-12-21T11:21:55.161Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-21T15:33:27.506Z"}'
+      make-zh: 2026-12-21T15:39:15.074Z
+      translate-en: 2026-12-21T15:41:05.781Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-21T15:41:11.534Z"}'
+      make-en: 2026-12-21T15:47:16.421Z
+      publish-bili-zh: 2026-12-21T15:48:01.229Z
+      publish-zh: 2026-12-21T15:48:01.229Z
+      publish-yt-zh: 2026-12-21T15:48:58.478Z
+      publish-wechat-zh: 2026-12-21T15:49:01.475Z
+      publish-yt-en: 2026-12-21T15:49:36.755Z
+      vertical-zh: 2026-12-21T15:54:59.631Z
+      vertical-en: 2026-12-21T16:01:58.911Z
+      shorts-en: 2026-12-21T16:02:07.119Z
+      shorts-zh: 2026-12-21T16:02:09.024Z
+      closed: 2026-12-21T16:24:56.734Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-21T15:47:16.452Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV13DSAzzEQy
+      yt-zh: https://youtu.be/GduVU9Ead2g
+      wechat-zh: https://weixin.qq.com/sph/AX6T7w25W
+      yt-en: https://youtu.be/QbBwbfgXeh0
+      shorts-en: https://youtu.be/NX6jaoPGPlc
+      shorts-zh: https://youtu.be/2egM7YXuC8s
+    publish:
+      wechat-zh:
+        title: 为什么药的起源总有一位神先中毒
+        source: 为什么药的起源故事里-总有一位神先中毒
+        description: 神农一天中毒七十次，湿婆把能毁灭世界的毒汁吞进喉咙，阿斯克勒庇俄斯把死人救活，却被宙斯一记雷电劈死。为什么三大文明讲药的起源，都让一位神先替人受毒？
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 369.333333
+        visible: 1
+        publishedAt: 2026-12-21T15:48:55Z
+        videoId: export/UzFfBgAAxMmJWB4LRnPDkszT4DCaDfh7BGqCkaoZdUslWW-Kmw
+  - id: 2026-12-21-山魈-蒲松龄
+    topic: 《山魈》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 165
+    anchors:
+      - 山魈
+    note: 书生回到久无人住的寺院书房，亲手闩上门。让山门声、房门声和靴声由远及近，镜头留在床边。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第01卷#山魈
+    judge:
+      score: 78
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-义鼠-蒲松龄
+    topic: 《义鼠》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 75
+    anchors:
+      - 义鼠
+    note: 一条蛇吞了两只老鼠中的一只。固定洞口机位，拍另一只老鼠每次等到蛇身进去一半才冲上去的时机。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第02卷#義鼠
+    judge:
+      score: 81
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-造畜-蒲松龄
+    topic: 《造畜》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 125
+    anchors:
+      - 造畜
+    note: 扬州客店来了五头驴，客人临走特意叮嘱别给吃喝。保留开篇对骗术的交代，随后跟着店主从日头下走到水槽边。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第02卷#造畜
+    judge:
+      score: 78
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-蛰龙-蒲松龄
+    topic: 《蛰龙》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 90
+    anchors:
+      - 蛰龙
+    note: 阴雨天，书页上爬过一粒萤火似的亮点，纸却焦了。用同一个门框拍两次送客，突出书生第二次的郑重。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第03卷#蟄龍
+    judge:
+      score: 22
+      rank: 16
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-鸲鹆-蒲松龄
+    topic: 《鸲鹆》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 165
+    anchors:
+      - 鸲鹆
+    note: 盘缠花光，养了几年的八哥竟劝主人把自己卖了。八哥说话越利落，主人越舍不得，保留城西二十里的约定。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第03卷#鴝鵒
+    judge:
+      score: 50
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-鼠戏-蒲松龄
+    topic: 《鼠戏》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 60
+    anchors:
+      - 鼠戏
+    note: 长安街头，艺人把一座小戏楼架在肩上。鼓板响起才转向背囊，按唱词节拍安排台上动作。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第04卷#鼠戲
+    judge:
+      score: 34
+      rank: 12
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-棋鬼-蒲松龄
+    topic: 《棋鬼》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 240
+    anchors:
+      - 棋鬼
+    note: 重阳山上对弈，一个衣衫破旧的读书人站在旁边看得入迷。拍他从推辞到连败的神色变化，让落子声带动节奏。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第04卷#棋鬼
+    judge:
+      score: 41
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-木雕美人-蒲松龄
+    topic: 《木雕美人》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 80
+    anchors:
+      - 木雕美人
+    note: 泺口河边，一个人背着竹箱，牵着两条大狗。先拍开箱和上鞍，再从观众视角看木偶表演。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第05卷#木雕美人
+    judge:
+      score: 44
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-酒虫-蒲松龄
+    topic: 《酒虫》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 160
+    anchors:
+      - 酒虫
+    note: 刘家有三百亩田，一半种黍，他独自喝酒就能喝完一瓮。用空酒瓮和僧人的问话带出故事，保留篇末两种解释。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第05卷#酒蟲
+    judge:
+      score: 31
+      rank: 13
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-钱流-蒲松龄
+    topic: 《钱流》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 45
+    anchors:
+      - 钱流
+    note: 杜和在园里看见铜钱像水一样流过。俯拍从两手捧到整个人扑下去，结尾再切回手心。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第05卷#錢流
+    judge:
+      score: 25
+      rank: 15
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-镜听-蒲松龄
+    topic: 《镜听》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 170
+    anchors:
+      - 镜听
+    note: 郑家父母偏爱长子，连两个儿媳也受着不同的待遇。先拍一家人如何相待，再让除夕夜听见的那句话贯穿后段。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第07卷#鏡聽
+    judge:
+      score: 75
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-画马-蒲松龄
+    topic: 《画马》｜蒲松龄
+    status: drafted
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 165
+    anchors:
+      - 画马
+    note: 崔生每天早晨都看见一匹陌生的马卧在露水里，赶走了还来。第一次就拍清那截像被火燎过的尾巴，暂不解释。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第08卷#畫馬
+    project: 画马
+    drafted_at: 2026-12-21T10:56:26.115Z
+    progress:
+      script-review: 2026-12-21T10:59:13.675Z
+      characters: 2026-12-21T11:07:21.917Z
+      storyboard-frames: 2026-12-21T11:40:22.245Z
+      publish-yt-zh: 2026-12-21T11:53:45.394Z
+      publish-bili-zh: 2026-12-21T11:53:45.490Z
+      publish-zh: 2026-12-21T11:53:45.490Z
+      publish-wechat-zh: 2026-12-21T12:03:54.376Z
+    links:
+      yt-zh: https://youtu.be/9gqrfhguZv0
+      bili-zh: https://www.bilibili.com/video/BV1ZeSczkEUF
+      wechat-zh: https://weixin.qq.com/sph/AG5GLdbc0
+    publish:
+      yt-zh:
+        title: 《画马》｜蒲松龄
+        description: |
+          临清有个姓崔的读书人，家里穷得连院墙都修不起。偏偏这破院子，天天早上都有匹马。白天赶走，夜里它又回来了。
+
+          据蒲松龄《聊斋志异》卷八《画马》白话改编。水墨画面与配音使用 AI 制作。
+        width: 1280
+        height: 720
+        durationSec: 165
+      bili-zh:
+        title: 《画马》｜蒲松龄
+        description: |
+          临清有个姓崔的读书人，家里穷得连院墙都修不起。偏偏这破院子，天天早上都有匹马。白天赶走，夜里它又回来了。
+
+          据蒲松龄《聊斋志异》卷八《画马》白话改编。水墨画面与配音使用 AI 制作。
+        width: 1280
+        height: 720
+        durationSec: 165
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 画马
+          - 水墨动画
+          - 志怪故事
+          - 古典文学
+          - AI短片
+      wechat-zh:
+        title: 画马 蒲松龄
+        source: 画马
+        description: 临清有个姓崔的读书人，家里穷得连院墙都修不起。偏偏这破院子，天天早上都有匹马。
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 画马
+          - 水墨动画
+          - 志怪故事
+        width: 1280
+        height: 720
+        durationSec: 165
+        visible: 1
+        publishedAt: 2026-12-21T12:03:43Z
+        videoId: export/UzFfBgAAxMiJXGEgK1XDkszT4DCaA2d07Jksk5zzHNK65Qt5rg
+  - id: 2026-12-21-鸿-蒲松龄
+    topic: 《鸿》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 75
+    anchors:
+      - 鸿
+    note: 猎人捕到一只雁，另一只一路跟到了他家。先用空中的叫声交代距离，第二天让镜头慢慢降到猎人脚边。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第08卷#鴻
+    judge:
+      score: 59
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-大鼠-蒲松龄
+    topic: 《大鼠》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 105
+    anchors:
+      - 大鼠
+    note: 宫里有只老鼠长得跟猫一样大。将白猫送进屋后，观众跟着门外的人从缝里看，几案上下的追逐逐次改变节奏。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第09卷#大鼠
+    judge:
+      score: 91
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-疲龙-蒲松龄
+    topic: 《疲龙》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 150
+    anchors:
+      - 疲龙
+    note: 出使琉球的海船上方，一条巨龙从云里跌下来，把下巴搁在船上。用船沿和龙眼同框拍出疲惫，保留船夫撒米一段。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第10卷#疲龍
+    judge:
+      score: 72
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-拆楼人-蒲松龄
+    topic: 《拆楼人》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 95
+    anchors:
+      - 拆楼人
+    note: 何家新楼上梁，宾客举杯时，主人忽然看见一位故人。开场先交代早年卖油人的遭遇，再让贺喜声与主人的反应错开。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第11卷#拆樓人
+    judge:
+      score: 41
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-21-古瓶-蒲松龄
+    topic: 《古瓶》｜蒲松龄
+    status: proposed
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 155
+    anchors:
+      - 古瓶
+    note: 村里一口井干了，两个人下井清淤。镜头贴着井底，按挖掘顺序逐件呈现物件，出井后再换叙述视角。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第12卷#古瓶
+    judge:
+      score: 28
+      rank: 14
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+  - id: 2026-12-20-开会三小时谁也没说服谁
+    topic: 开会三小时谁也没说服谁？
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AR40M37fR
+      yt-zh: https://youtu.be/h_uZlbAvT2U
+    publish:
+      wechat-zh:
+        title: 开会三小时谁也没说服谁？
+        description: 开会三小时谁也没说服谁？先分清你们在吵哪一层：事实的误会、立场的价值观、位置的利益——三层分歧，三种解法。
+        topics:
+          - 沟通
+          - 职场
+          - 冲突解决
+        durationSec: 145.636
+        width: 1920
+        height: 1080
+        visible: 1
+        source: h_uZlbAvT2U
+        publishedAt: 2026-12-21T20:04:38Z
+    progress:
+      publish-wechat-zh: 2026-12-21T20:04:38Z
+  - id: 2026-12-20-如何构建一个科幻宇宙
+    topic: 如何构建一个科幻宇宙
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AnRHvEkSb
+      yt-zh: https://youtu.be/UeKwybvMIdg
+    publish:
+      wechat-zh:
+        title: 如何构建一个科幻宇宙
+        description: 个人、文明、宇宙——三个尺度上的科幻宇宙搭建：从个体命运到世界规则，每一层放什么，故事才立得住。
+        topics:
+          - 科幻
+          - 世界观构建
+          - 创意写作
+        durationSec: 517.294
+        width: 1280
+        height: 720
+        visible: 1
+        source: UeKwybvMIdg
+        publishedAt: 2026-12-21T20:05:29Z
+    progress:
+      publish-wechat-zh: 2026-12-21T20:05:29Z
+  - id: 2026-12-20-20-tons-stopped-in
+    topic: 20 Tons Stopped in
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/Ajq2MEKOr
+      yt-en: https://youtu.be/0Vtl3bsi7lU
+    publish:
+      wechat-en:
+        title: 20 Tons Stopped in
+        description: A 20-ton fighter touching down at over 200 km/h on a steel deck
+          that pitches, rolls and heaves with the swell — and coming to a stop
+          in about three seconds. Not an emergency procedure, but a routine an
+          aircraft carrier repeats dozens to a hundred times a day.
+        topics:
+          - Aviation
+          - AircraftCarr
+          - NavalAviatio
+          - Engineering
+          - MilitaryTech
+        durationSec: 187.687
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 0Vtl3bsi7lU
+        publishedAt: 2026-12-12T20:39:52Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:39:52Z
+  - id: 2026-12-20-how-to-verify-a
+    topic: How to Verify a
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/AVOQutsW6
+      yt-en: https://youtu.be/0pZj0EYXpWA
+    publish:
+      wechat-en:
+        title: How to Verify a
+        description: Could three ancient stories reveal three different tests of royal
+          legitimacy?
+        topics:
+          - AncientHisto
+          - Mythology
+          - Shun
+          - Mahabharata
+          - Heracles
+        durationSec: 163.283
+        width: 608
+        height: 1080
+        visible: 1
+        source: 0pZj0EYXpWA
+        publishedAt: 2026-12-12T20:52:19Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:52:19Z
+  - id: 2026-12-20-o-henry
+    topic: O. Henry
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/Aqu2m6tXX
+      yt-en: https://youtu.be/0TTFvMn4U_U
+    publish:
+      wechat-en:
+        title: O. Henry
+        description: "A 1901 ten-dollar bill tells its own story: wagered at a gambling
+          table, folded into an old man's church donation, then landed before a
+          poor mother at one in the morning. An O. Henry short, told in
+          English."
+        topics: []
+        durationSec: 153.275
+        width: 608
+        height: 1080
+        visible: 1
+        source: 0TTFvMn4U_U
+        publishedAt: 2026-12-12T20:37:31Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:37:31Z
+  - id: 2026-12-20-十则围之-的数学原理
+    topic: 「十则围之」的数学原理
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AjFDmQaEK
+      yt-zh: https://youtu.be/0p4h_hg93fQ
+    publish:
+      wechat-zh:
+        title: 「十则围之」的数学原理
+        description: 《孙子兵法·谋攻篇》的「十则围之，五则攻之，倍则分之」，表面是兵力口诀，实为一道数学命题。本视频用运筹学视角逐层拆解这段两千五百年前的古文：
+        topics:
+          - 孙子兵法
+          - 运筹学
+          - 兰彻斯特方程
+          - AI智能体
+        durationSec: 266.983
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 0p4h_hg93fQ
+        publishedAt: 2026-12-12T20:50:51Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:50:51Z
+  - id: 2026-12-20-海军组织单位详解
+    topic: 海军组织单位详解
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AflTETCfI
+      yt-zh: https://youtu.be/18BfR7ajQMI
+    publish:
+      wechat-zh:
+        title: 海军组织单位详解
+        description: 同样是几百人的战斗集体，陆军的营通常按人员规模编组；而海军的一艘驱逐舰，本身就是一座会移动的作战平台。本期视频拆解海军的组织逻辑：舰艇内部如何按航海、动力、武器、通信等专业分部门，舰艇、分队、支队、舰队之间是什么关系，以及为什么行政隶属与作战指挥是两套不同的线。
+          我们以航母打击群为样本，看一艘核动力航母如何按任务配属巡洋舰、驱逐舰、舰载机联队与补给舰；再解释海军围绕舰艇编组的三个原因：舰艇本身是复杂的作战系统、单一舰艇难以独立完成所有任务、远海长期部署需要补给与维修支撑。
+          最后一点辨析：舰艇、编队、舰队这些词并非在所有国家都构成严格固定的上下级关系。看海军组织，要看职能，别只看名称。 美国海军
+        topics:
+          - 海军
+          - 航母打击群
+          - 军事科普
+          - 舰艇编队
+        durationSec: 255.071
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 18BfR7ajQMI
+        publishedAt: 2026-12-12T21:00:39Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:00:39Z
+  - id: 2026-12-20-为什么军队从不发现金奖励英雄
+    topic: 为什么军队从不发现金奖励英雄
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A7TFgRkUl
+      yt-zh: https://youtu.be/0cRiNHBbfX8
+    publish:
+      wechat-zh:
+        title: 为什么军队从不发现金奖励英雄
+        description: 为什么现代军队几乎不按战场表现发现金？一名士兵冒着炮火冲锋，带回来的可能只是一枚勋章。这背后是一场跨越三千年的组织实验：从战利品、军饷、雇佣军合同，到法国大革命后的国家认同与分层奖励——而它的结论，出奇精确地映射到你正在搭建的
+          AI Agent 系统上。
+        topics:
+          - AIAgent
+          - 多智能体
+          - 激励机制
+          - 组织设计
+        durationSec: 675.213
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 0cRiNHBbfX8
+        publishedAt: 2026-12-12T20:45:30Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:45:30Z
+  - id: 2026-12-20-存款利率跌破1
+    topic: 存款利率跌破1%
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AT7TtK6A6
+      yt-zh: https://youtu.be/5IayIsz_kCg
+    publish:
+      wechat-zh:
+        title: 存款利率跌破1%
+        description: 2025年5月，多家国有大行同步下调存款挂牌利率，一年期定存跌破1%——存一万块，一年利息不到一百。可真正被改变的，不只是存款，而是我们给未来的回报定的价格。
+        topics:
+          - 低利率
+          - 长期主义
+          - 职业规划
+          - 学医
+          - 利率
+        durationSec: 215.203
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 5IayIsz_kCg
+        publishedAt: 2026-12-12T21:22:27Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:22:27Z
+  - id: 2026-12-20-最后一个人
+    topic: 最后一个人
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/Adlctr4xm
+      yt-zh: https://youtu.be/2BcrZFWEImw
+    publish:
+      wechat-zh:
+        title: 最后一个人
+        description: 地球上只剩最后一个人，他坐在房间里。这时，响起了敲门声。十一秒的微型故事。
+        topics: []
+        durationSec: 10.194
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 2BcrZFWEImw
+        publishedAt: 2026-12-12T21:03:00Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:03:00Z
+  - id: 2026-12-20-the-best-language
+    topic: The 'Best Language'
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/AUSxWwbcW
+      yt-en: https://youtu.be/-Og49qmWZA0
+    publish:
+      wechat-en:
+        title: The 'Best Language'
+        description: Somewhere tonight, two engineers are arguing about whether PHP is
+          the best language — and they will have the exact same argument next
+          quarter, because the question itself is broken. This video traces the
+          cognitive journey from endless technical debate to real engineering
+          judgment.
+        topics:
+          - SoftwareEngi
+          - CriticalThin
+          - EngineeringJ
+          - Programming
+        durationSec: 300.861
+        width: 1920
+        height: 1080
+        visible: 1
+        source: -Og49qmWZA0
+        publishedAt: 2026-12-12T20:31:03Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:31:03Z
+  - id: 2026-12-20-为什么预备役存在
+    topic: 为什么预备役存在？
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AyXYDmtdS
+      yt-zh: https://youtu.be/1qkV68gbnBU
+    publish:
+      wechat-zh:
+        title: 为什么预备役存在？
+        description: 为什么一个国家会同时保有常备军和预备役？从普鲁士的兰德韦尔到今天，用两分钟理解这项制度的历史与成本。 历史画作：Gustav
+          Graef，公有领域，Wikimedia Commons。
+          法律依据：https://www.mod.gov.cn/gfbw/fgwx/flfg/4929602.html
+        topics: []
+        durationSec: 127.965
+        width: 608
+        height: 1080
+        visible: 1
+        source: 1qkV68gbnBU
+        publishedAt: 2026-12-12T21:01:56Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:01:56Z
+  - id: 2026-12-20-an-ambush-at-sea-or
+    topic: An Ambush at Sea or
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/AVLl1wRg4
+      yt-en: https://youtu.be/5LE11_8ylP4
+    publish:
+      wechat-en:
+        title: An Ambush at Sea or
+        description: At Midway and in Operation Bolo, historical accounts use the word
+          “ambush.” What does that tell us about a single engagement? What would
+          we need to know about a whole campaign? Privateering and the history
+          of aviation reveal where the analogy breaks down.
+        topics: []
+        durationSec: 338.779
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 5LE11_8ylP4
+        publishedAt: 2026-12-12T21:24:32Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:24:32Z
+  - id: 2026-12-20-中印欧神话对比-谁跨过人神边界
+    topic: 中印欧神话对比②：谁跨过人神边界
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ArsZ8CKit
+      yt-zh: https://youtu.be/-4IBxXkpBmw
+    publish:
+      wechat-zh:
+        title: 中印欧神话对比②：谁跨过人神边界
+        description: 同样是英雄，为什么有人等待封神，有人本来就是神，还有人必须拿死亡换取荣耀？
+        topics: []
+        durationSec: 179.049
+        width: 608
+        height: 1080
+        visible: 1
+        source: -4IBxXkpBmw
+        publishedAt: 2026-12-12T20:23:59Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:23:59Z
+  - id: 2026-12-20-需求永远在变
+    topic: 需求永远在变
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AYQr5sPB2
+      yt-zh: https://youtu.be/-GzLqCeJeys
+    publish:
+      wechat-zh:
+        title: 需求永远在变
+        description: 需求永远在变，架构怎么调都不合适，好点子也总没人响应？一位架构师在研讨会上点破真相：有些需求变化的根源，是软件背后生意的变化。
+        topics:
+          - 认知升级
+          - 程序员
+          - 架构师
+          - 思维模型
+          - 开发者成长
+        durationSec: 265.799
+        width: 1920
+        height: 1080
+        visible: 1
+        source: -GzLqCeJeys
+        publishedAt: 2026-12-12T20:54:55Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:54:55Z
+  - id: 2026-12-20-why-should-you-rule
+    topic: Why Should You Rule
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/Adu1neKKS
+      yt-en: https://youtu.be/-Dw9qXGhr4I
+    publish:
+      wechat-en:
+        title: Why Should You Rule
+        description: "Winning a throne proves only that you won—not that you were meant
+          to rule. This video compares how Chinese, Greek, and Indian myths
+          answer the legitimacy question: virtue and Heaven’s mandate in China;
+          force, fate, and communal recognition in Greece; and dharma in India."
+        topics:
+          - ChineseMytho
+          - GreekMytholo
+          - IndianMythol
+          - PoliticalLeg
+        durationSec: 167.16
+        width: 608
+        height: 1080
+        visible: 1
+        source: -Dw9qXGhr4I
+        publishedAt: 2026-12-12T20:27:21Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:27:21Z
+  - id: 2026-12-20-布里尔分数
+    topic: 布里尔分数
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A3J6a3Lt4
+      yt-zh: https://youtu.be/2ddM6UCvc0I
+    publish:
+      wechat-zh:
+        title: 布里尔分数
+        description: 两个 AI 同样答对三题，为什么更自信的那个分数更差？用四道题理解布里尔分数，以及如何检查 AI 报出的概率。
+        topics: []
+        durationSec: 158.732
+        width: 608
+        height: 1080
+        visible: 1
+        source: 2ddM6UCvc0I
+        publishedAt: 2026-12-12T21:04:31Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:04:31Z
+  - id: 2026-12-20-the-cactus
+    topic: The Cactus
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/AX1JIlr5h
+      yt-en: https://youtu.be/32pRbGXON4g
+    publish:
+      wechat-en:
+        title: The Cactus
+        description: Back from a wedding, Trysdale stands by his bachelor table, slowly
+          pulling off his gloves. A strange cactus sits in a red pot. In the
+          minutes it takes, one whole courtship replays in his head. An O. Henry
+          short story, read aloud.
+        topics:
+          - OHenry
+          - TheCactus
+          - ShortStory
+          - ClassicLiter
+          - Audiobook
+        durationSec: 644.029
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 32pRbGXON4g
+        publishedAt: 2026-12-12T21:07:25Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:07:25Z
+  - id: 2026-12-20-朝鲜战争从未正式结束
+    topic: 朝鲜战争从未正式结束
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/ArhyAQG4F
+      yt-zh: https://youtu.be/-3clHp-UXaU
+    publish:
+      wechat-zh:
+        title: 朝鲜战争从未正式结束
+        description: 枪声停了70多年，这场战争却从未结束。
+          1953年的《朝鲜停战协定》只是一份“停火协议”：它划出了4公里宽的非军事区，却从未带来和平条约。韩国总统李承晚拒绝签字，1954年日内瓦会议破裂——半岛从此被“挂起”在一个既非战争、也非和平的临界状态。
+          停火不等于和平：这是世界上最漫长的一次“暂停”。
+        topics: []
+        durationSec: 170.643
+        width: 608
+        height: 1080
+        visible: 1
+        source: -3clHp-UXaU
+        publishedAt: 2026-12-12T20:22:27Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:22:27Z
+  - id: 2026-12-20-gongbi-painting
+    topic: Gongbi Painting
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/ALAZFpBmQ
+      yt-en: https://youtu.be/3vZhaJoTXnY
+    publish:
+      wechat-en:
+        title: Gongbi Painting
+        description: Zoom into a gongbi painting, and the first flaw you find may not be
+          a badly drawn hair but a line that didn't land where it should.
+          Misplace the line, and the richer the color, the more the error shows.
+        topics:
+          - Gongbi
+          - ChinesePaint
+          - ArtTutorial
+          - InkWash
+        durationSec: 338.593
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 3vZhaJoTXnY
+        publishedAt: 2026-12-12T21:15:51Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:15:51Z
+  - id: 2026-12-20-reliable-ai-agents
+    topic: Reliable AI Agents
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/ACV5GkR5n
+      yt-en: https://youtu.be/-cwAjUZ6lTc
+    publish:
+      wechat-en:
+        title: Reliable AI Agents
+        description: Nationality is context—not a preference. An AI may confidently
+          choose Margherita for Carlo simply because he is Italian, but that
+          answer has no evidence behind it.
+        topics:
+          - AIAgents
+          - PromptEngine
+          - ContextEngin
+          - DevOps
+          - ReliableAI
+        durationSec: 540.328
+        width: 1920
+        height: 1080
+        visible: 1
+        source: -cwAjUZ6lTc
+        publishedAt: 2026-12-12T20:32:57Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:32:57Z
+  - id: 2026-12-20-ai-定价转变
+    topic: AI 定价转变
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AmzOualEf
+      yt-zh: https://youtu.be/0_PkAM91V20
+    publish:
+      wechat-zh:
+        title: AI 定价转变
+        description: AI
+          正在把软件从“人操作的工具”变成“自己执行工作的东西”——当产品开始承担劳动本身，按席位定价就悄悄不再衡量客户真正购买的东西。本期视频拆解这场定价转变：席位定价为何失灵、五种候选价值单位、token
+          为什么只是成本而不是价值，以及为什么“验证过的工作”才是今天最站得住的计费事件。
+        topics:
+          - AI定价
+          - SaaS
+          - 智能体
+          - AI经济学
+          - 执行经济
+        durationSec: 326.031
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 0_PkAM91V20
+        publishedAt: 2026-12-12T20:58:20Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:58:20Z
+  - id: 2026-12-20-conscription-is-not
+    topic: Conscription Is Not
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-en: https://weixin.qq.com/sph/AWlR6luzQ
+      yt-en: https://youtu.be/5HsSNjlvahg
+    publish:
+      wechat-en:
+        title: Conscription Is Not
+        description: A conscription order is only the first step. This video explains
+          military manpower systems — the machinery states use to decide who
+          serves, who collects recruits, and how service is sustained, replaced,
+          and ended.
+        topics:
+          - MilitaryHist
+          - Conscription
+          - Mobilization
+          - DefensePolic
+        durationSec: 256.952
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 5HsSNjlvahg
+        publishedAt: 2026-12-12T21:20:03Z
+    progress:
+      publish-wechat-zh: 2026-12-12T21:20:03Z
+  - id: 2026-12-20-ai-时代软件工程的-11-个转变
+    topic: AI 时代软件工程的 11 个转变
+    status: drafted
+    source: manual
+    created: 2026-12-20
+    links:
+      wechat-zh: https://weixin.qq.com/sph/A1EJ2Mui8
+      yt-zh: https://youtu.be/0__M-C_qE_4
+    publish:
+      wechat-zh:
+        title: AI 时代软件工程的 11 个转变
+        description: AI 一天生成的代码，可能超过你一个月的产出。但真正重要的变化，不是代码变多了——而是当生产代码变得廉价，软件工程的瓶颈会转移到哪里。
+        topics:
+          - AI编程
+          - 软件工程
+          - 程序员
+          - AIAgent
+        durationSec: 255.559
+        width: 1920
+        height: 1080
+        visible: 1
+        source: 0__M-C_qE_4
+        publishedAt: 2026-12-12T20:42:45Z
+    progress:
+      publish-wechat-zh: 2026-12-12T20:42:45Z
 

@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: huama_mule
+name: 灰骡
+identity:
+  era_region: 明代北方中国，临清与山西（美术设定）
+  role: 成年灰骡，四足牲畜
+anchors:
+  face_shape:
+    value: 长直驴耳，灰白嘴圈，黑眼睛
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  silhouette:
+    value: 比黑马矮壮，腹圆，腿结实
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  hair:
+    value: 鼠灰短毛，直立黑色短鬃，长尾末端黑毛，无白斑
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  costume:
+    value: 无鞍具
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  props:
+    value: 空背
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+variants: []
+references:
+  - style: photoreal
+    version: v2
+    status: candidate
+    file: refs/photoreal/v2.jpg
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T11:07:20.829Z

@@ -2,7 +2,7 @@
 
 This directory is the project's **single source of truth for BGM music**.
 Every video we generate picks its background music from here (no live
-generation, no outside download). The 33 tracks cover distinct types / modes
+generation, no outside download). The 38 indexed tracks cover distinct types / modes
 so the audio-plan agent can pick a mood without overlap.
 
 ## Naming convention
@@ -39,6 +39,11 @@ The slug is a lowercased, hyphen-joined token from the original track title.
 | `dramatic-this-too-shall-pass` | dramatic / emotional peak | This Too Shall Pass | Scott Buckley | LlU2X2AWhho |
 | `dark-shattered-glass` | dark / mysterious | Shattered Glass | Cjbeards | lRwq7pfA4Gg |
 | `suspense-faith` | suspense / spy | FAITH | yenss | VZzyKHoBKtQ |
+| `chinese-buyi` | chinese / guzheng and xiao | 布衣 | AI Video Factory | Original A |
+| `chinese-peixian` | chinese / pipa and dizi | 沛县 | AI Video Factory | Original B |
+| `chinese-fanju` | chinese / suspense and reversals | 翻局 | AI Video Factory | Original V8.3 |
+| `chinese-guixiang` | chinese / guqin and xun | 归乡 | AI Video Factory | Original C |
+| `chinese-xishan-wanzhao` | chinese / slow guzheng | 溪山晚照 | AI Video Factory | Original B2 |
 | `chinese-lau-tzu-ehru` | chinese / erhu | Lau Tzu Ehru | Doug Maxwell | QRF2zzEFu8c |
 | `japanese-yugen` | japanese / soft | Yugen | Keys of Moon | MM2-z8inpY8 |
 | `samurai-a-just-ronin` | samurai / duel | A Just Ronin | SolasComposer | EmkO1W6asvM |
@@ -50,7 +55,7 @@ The slug is a lowercased, hyphen-joined token from the original track title.
 
 ## Source playlist
 
-All tracks came from two curated "No Copyright Music" playlists:
+The original 33 playlist tracks came from two curated "No Copyright Music" playlists:
 
 - <https://www.youtube.com/playlist?list=PL_k9bFPONrNfrmOXvxU3FijljSFUCc-Rm>
   — "No Copyright Music" / "背景音樂 無版權音樂 免費音樂" (the first 17 tracks).
@@ -58,7 +63,7 @@ All tracks came from two curated "No Copyright Music" playlists:
   — a 213-track non-copyrighted library (the epic / sad / dark / oriental /
     romantic / corporate set, added 2026-11-11).
 
-Each `*.license.txt` cites the source video ID, the artist, and the
+Each playlist track’s `*.license.txt` cites the source video ID, the artist, and the
 no-copyright status. Verify before any commercial distribution.
 
 ## How a track gets chosen
@@ -135,7 +140,7 @@ yt-dlp -x --audio-format mp3 --audio-quality 192K \
   "https://www.youtube.com/watch?v=<id>"
 ```
 
-A 192 kbps mp3 keeps the whole library (34 tracks) at ~170 MB; the original
+A 192 kbps mp3 keeps the whole library at ~170 MB; the original
 `AudioAssetError("directory not found")` is the easiest way to spot a
 track that's missing during a refetch.
 

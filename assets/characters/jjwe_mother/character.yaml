@@ -1,0 +1,56 @@
+schema: character-profile/1
+id: jjwe_mother
+name: 蒋夫人
+identity:
+  era_region: 三国曹魏，洛阳，汉魏服饰
+  role: 亡子的母亲
+anchors:
+  face_shape:
+    value: 四十九岁，长圆脸，眼尾细纹，细弯眉，眼皮微肿
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  silhouette:
+    value: 中等身量，窄肩，双手交叠于腹前
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  hair:
+    value: 乌发向后梳，在后颈盘起素净低髻，发簪完全隐入头发，背面只见光洁的黑发，严禁文字标注
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  costume:
+    value: 灰青色交领右衽长衣，墨绿缘边，浅灰长裙，青布履
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  props:
+    value: 空手，无兵器
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Mature_Woman
+    provider: minimax
+    note: 柔和中低音，复述儿子的话时加重问句，克制哽咽
+  en-US:
+    voice_id: English_CalmWoman
+    provider: minimax
+    note: 柔和中低音，复述儿子的话时加重问句，克制哽咽
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: candidate
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: candidate
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: candidate
+    file: refs/gongbi/v3.jpg
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T17:51:21.547Z

@@ -1,0 +1,48 @@
+schema: character-profile/1
+id: jjwe_son
+name: 蒋家亡子
+identity:
+  era_region: 三国曹魏，洛阳，汉魏服饰
+  role: 在泰山府开道的青年差役
+anchors:
+  face_shape:
+    value: 二十二岁，宽额似父，眉形似母，眼窝深陷，清瘦无须，面色疲惫，正常人肤色
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  silhouette:
+    value: 身量偏高，削肩微驼，手指轻攥衣角
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  hair:
+    value: 黑发束小髻，旧灰布带扎紧
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  costume:
+    value: 洗旧的灰蓝粗麻交领右衽短褐到大腿，袖缘磨白，麻绳束腰，深灰长裤绑腿，草履
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  props:
+    value: 空手，无兵器
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentle_Youth
+    provider: minimax
+    note: 偏轻的青年声，前两梦带喘，末句平静报喜
+  en-US:
+    voice_id: English_ReservedYoungMan
+    provider: minimax
+    note: 偏轻的青年声，前两梦带喘，末句平静报喜
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: candidate
+    file: refs/gongbi/v1.jpg
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T17:51:21.756Z

@@ -134,6 +134,69 @@ export async function pushMirror(opts: {
       }
     }
 
+    // The merge diff: per-row content hashes of the last successful push
+    // (data/.mirror-push.rows.json, table → row key → sha). A mutation
+    // then costs a handful of D1 row writes instead of rewriting every
+    // mirrored row — the old snapshot swap on each quiet-hook fire was
+    // what blew through D1's daily rows-written quota. Local SQLite
+    // reads are free; only the changed lines cross the wire. A missing
+    // state file (first push, an older push that predates it) self-heals
+    // by carrying every row once as upserts.
+    const rowStatePath = path.join(repoRoot, "data", ".mirror-push.rows.json");
+    let rowState: Record<string, Record<string, string>> = {};
+    try {
+      rowState = JSON.parse(
+        readFileSync(rowStatePath, "utf8"),
+      ) as typeof rowState;
+    } catch {
+      // no per-row state yet — the merge carries every row once
+    }
+    const changedLines: string[] = [];
+    const changedTables: string[] = [];
+    const freshRowState: Record<string, Record<string, string>> = {};
+    for (const line of lines) {
+      const parsedLine = JSON.parse(line) as {
+        table: string;
+        row: Record<string, unknown>;
+      };
+      const spec = manifest.tables[parsedLine.table];
+      if (spec === undefined) continue;
+      const key = JSON.stringify(
+        spec.key.map((column) => parsedLine.row[column] ?? null),
+      );
+      const sha = sha256Hex(JSON.stringify(parsedLine.row));
+      const bucket = (freshRowState[parsedLine.table] ??= {});
+      bucket[key] = sha;
+      if (opts.force !== true && rowState[parsedLine.table]?.[key] === sha) {
+        continue;
+      }
+      if (!changedTables.includes(parsedLine.table)) {
+        changedTables.push(parsedLine.table);
+      }
+      changedLines.push(line);
+    }
+    let pushLines = changedLines;
+    let mode: "full" | "merge" = "merge";
+    if (opts.force === true) {
+      // An explicit repair swaps every declared table, so a mirror whose
+      // D1 was rebuilt converges even on rows the diff sees as unchanged.
+      mode = "full";
+      pushLines = lines;
+    } else if (changedLines.length === 0) {
+      if (lines.length === 0) {
+        // A source with no rows converges through a full swap, whose
+        // delete is what empties a stale mirror. Merge never deletes,
+        // so this is the one path that may.
+        mode = "full";
+      } else {
+        return {
+          status: "unchanged",
+          detail: "no row differs from the last push",
+        };
+      }
+    }
+    const pushBody = pushLines.length > 0 ? `${pushLines.join("\n")}\n` : "";
+
     let result: { counts?: Record<string, number>; importedAt?: string };
     try {
       const res = await fetchImpl(new URL("factory/import", endpoint), {
@@ -141,10 +204,14 @@ export async function pushMirror(opts: {
         headers: {
           ...auth,
           "Content-Type": "application/x-ndjson",
-          "X-Factory-Tables": Object.keys(manifest.tables).join(","),
+          "X-Factory-Tables":
+            mode === "full"
+              ? Object.keys(manifest.tables).join(",")
+              : changedTables.join(","),
           "X-Factory-Schema-Version": String(sourceVersion),
+          "X-Factory-Mode": mode,
         },
-        body,
+        body: pushBody,
         redirect: "error",
         signal: AbortSignal.timeout(MIRROR_TIMEOUT_MS),
       });
@@ -165,6 +232,11 @@ export async function pushMirror(opts: {
     try {
       mkdirSync(path.dirname(state), { recursive: true });
       writeFileSync(state, `${digest}\n`, "utf8");
+      writeFileSync(
+        rowStatePath,
+        `${JSON.stringify(freshRowState)}\n`,
+        "utf8",
+      );
     } catch {
       // the import happened; an unpersisted hash only costs a re-push
     }

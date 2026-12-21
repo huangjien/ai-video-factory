@@ -95,6 +95,8 @@ afterEach(() => {
 });
 
 const stateFile = () => path.join(repoRoot, "data", ".mirror-push.sha256");
+const rowsStateFile = () =>
+  path.join(repoRoot, "data", ".mirror-push.rows.json");
 
 describe.skipIf(!sqliteAvailable())("pushMirror", () => {
   it("pushes the rows, then records the content hash", async () => {
@@ -161,6 +163,135 @@ describe.skipIf(!sqliteAvailable())("pushMirror", () => {
     expect(second).toHaveBeenCalledTimes(2);
     const body = (second.mock.calls[1]![1] as RequestInit).body as string;
     expect(body).toContain("2026-12-17-demo-2");
+  });
+
+  it("a merge push sends only the changed rows and updates the row state", async () => {
+    expect(await runDbImport({ cwd: repoRoot })).toBe(0);
+    const first = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(importOk());
+    await pushMirror({ cwd: repoRoot, fetchImpl: first });
+    const firstRowState = readFileSync(rowsStateFile(), "utf8");
+
+    // The same idea, one field changed: the diff carries that row alone.
+    seedBacklogFromYaml(
+      repoRoot,
+      BACKLOG_YAML.replace("status: idea", "status: drafted"),
+    );
+    expect(await runDbImport({ cwd: repoRoot })).toBe(0);
+    const second = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(importOk());
+    const result = await pushMirror({ cwd: repoRoot, fetchImpl: second });
+    expect(result.status).toBe("synced");
+    const [putUrl, putInit] = second.mock.calls[1] as [URL, RequestInit];
+    expect(putUrl.toString()).toBe(
+      "https://data.example.test/api/v1/factory/import",
+    );
+    const headers = putInit.headers as Record<string, string>;
+    expect(headers["X-Factory-Mode"]).toBe("merge");
+    expect(headers["X-Factory-Tables"]).toBe("ideas");
+    const body = putInit.body as string;
+    expect(body).toContain("2026-12-16-demo-1");
+    expect(body.trim().split("\n")).toHaveLength(1);
+    expect(readFileSync(rowsStateFile(), "utf8")).not.toBe(firstRowState);
+  });
+
+  it("a refused merge keeps the row state so the retry resends the rows", async () => {
+    expect(await runDbImport({ cwd: repoRoot })).toBe(0);
+    const first = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(importOk());
+    await pushMirror({ cwd: repoRoot, fetchImpl: first });
+    const rowStateBefore = readFileSync(rowsStateFile(), "utf8");
+
+    seedBacklogFromYaml(
+      repoRoot,
+      BACKLOG_YAML.replace("status: idea", "status: drafted"),
+    );
+    expect(await runDbImport({ cwd: repoRoot })).toBe(0);
+    const refused = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(jsonResponse({ error: "internal_error" }, 500));
+    expect((await pushMirror({ cwd: repoRoot, fetchImpl: refused })).status).toBe(
+      "failed",
+    );
+    expect(readFileSync(rowsStateFile(), "utf8")).toBe(rowStateBefore);
+
+    const retry = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(importOk());
+    await pushMirror({ cwd: repoRoot, fetchImpl: retry });
+    const body = (retry.mock.calls[1]![1] as RequestInit).body as string;
+    expect(body).toContain("2026-12-16-demo-1");
+    expect(body.trim().split("\n")).toHaveLength(1);
+  });
+
+  it("a missing row state self-heals by resending every row as a merge", async () => {
+    expect(await runDbImport({ cwd: repoRoot })).toBe(0);
+    const first = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(importOk());
+    await pushMirror({ cwd: repoRoot, fetchImpl: first });
+    rmSync(rowsStateFile());
+
+    seedBacklogFromYaml(
+      repoRoot,
+      `${BACKLOG_YAML}
+  - id: 2026-12-17-demo-2
+    topic: 夜星子
+    status: idea
+    source: manual
+    created: "2026-12-17"
+`,
+    );
+    expect(await runDbImport({ cwd: repoRoot })).toBe(0);
+    const second = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(importOk());
+    await pushMirror({ cwd: repoRoot, fetchImpl: second });
+    const headers = (second.mock.calls[1]![1] as RequestInit)
+      .headers as Record<string, string>;
+    expect(headers["X-Factory-Mode"]).toBe("merge");
+    expect(headers["X-Factory-Tables"]).toBe("ideas,links");
+    const body = (second.mock.calls[1]![1] as RequestInit).body as string;
+    expect(body).toContain("2026-12-16-demo-1");
+    expect(body).toContain("2026-12-17-demo-2");
+    expect(body).toContain("yt-zh");
+  });
+
+  it("force repair sends every row in full-swap mode", async () => {
+    expect(await runDbImport({ cwd: repoRoot })).toBe(0);
+    const first = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(importOk());
+    await pushMirror({ cwd: repoRoot, fetchImpl: first });
+
+    const second = vi
+      .fn()
+      .mockResolvedValueOnce(jsonResponse(MANIFEST))
+      .mockResolvedValueOnce(importOk());
+    const result = await pushMirror({
+      cwd: repoRoot,
+      fetchImpl: second,
+      force: true,
+    });
+    expect(result.status).toBe("synced");
+    const headers = (second.mock.calls[1]![1] as RequestInit)
+      .headers as Record<string, string>;
+    expect(headers["X-Factory-Mode"]).toBe("full");
+    expect(headers["X-Factory-Tables"]).toBe("ideas,links");
+    const body = (second.mock.calls[1]![1] as RequestInit).body as string;
+    expect(body).toContain("2026-12-16-demo-1");
+    expect(body).toContain("yt-zh");
   });
 
   it("force pushes even when the hash already matches", async () => {

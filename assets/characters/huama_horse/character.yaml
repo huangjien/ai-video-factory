@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: huama_horse
+name: 黑马
+identity:
+  era_region: 明代北方中国，临清与山西（美术设定）
+  role: 同一匹成年黑马，侧面头朝左，左肩朝向镜头
+anchors:
+  face_shape:
+    value: 细长黑脸，额鼻纯黑，眼睛深褐
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  silhouette:
+    value: 健壮匀称，肩高腿长，四蹄黑色
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  hair:
+    value: 纯黑亮毛，唯一的白斑在左前腿上方肩胛正中，手掌大的白月牙。鬃毛黑。尾巴极短，只到大腿中段，末梢焦短参差，远高于飞节
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  costume:
+    value: 裸马，无任何鞍具
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  props:
+    value: 左肩白色弯月和烧短的黑马尾是关键，侧面必须清楚可见
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+variants: []
+references:
+  - style: photoreal
+    version: v3
+    status: candidate
+    file: refs/photoreal/v3.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T11:07:20.620Z

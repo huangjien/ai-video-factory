@@ -162,6 +162,8 @@
 | [characters/dress_parade_sister/refs/editorial/v6.jpg](../characters/dress_parade_sister/refs/editorial/v6.jpg) | `6b4f38af269bd992907c9815f82928ab4efb9e803672eab390bf774bb4cf70eb` |
 | [characters/ertong_totao/character.yaml](../characters/ertong_totao/character.yaml) | `2634c2edf7f363606e18d70499ec2e459ee4a2ca6ea8bb00111163590c073bd8` |
 | [characters/ertong_totao/refs/gongbi/v1.jpg](../characters/ertong_totao/refs/gongbi/v1.jpg) | `36bdf0316364b4bba3d928beb32428f0d11429f4b024e8e6d67817f7eb540288` |
+| [characters/erzhong_ren/character.yaml](../characters/erzhong_ren/character.yaml) | `c11b75cecfaeb3709d5651a713bedc3a59f4c47c393845ec3c5bea08388c589e` |
+| [characters/erzhong_ren/refs/photoreal/v1.jpg](../characters/erzhong_ren/refs/photoreal/v1.jpg) | `aeac0e39f637cb623df55860be5c11a6ac35cfe972ec63ac5820de3c11374879` |
 | [characters/fengdu_baogong/character.yaml](../characters/fengdu_baogong/character.yaml) | `e0f6cf23f3b3fb18944c1f1a241240ce549afc9193a4b1ed4d093529b11d5930` |
 | [characters/fengdu_baogong/refs/gongbi/v1.jpg](../characters/fengdu_baogong/refs/gongbi/v1.jpg) | `dcbc974a380c04d7bd42d56b1615d85ae8077024c1aa1766063088eddf7a2260` |
 | [characters/fengdu_baogong/refs/gongbi/v2.jpg](../characters/fengdu_baogong/refs/gongbi/v2.jpg) | `1e2e1d55a2fa4efdb6fd56063f050f6aad579cb102864612ecbc49389b19396d` |
@@ -194,6 +196,8 @@
 | [characters/huashan_old_man/character.yaml](../characters/huashan_old_man/character.yaml) | `509ec8080246444a980c51206387b867a031f5bc2889294b297eaf1580744e9b` |
 | [characters/huashan_old_man/refs/gongbi/v1.jpg](../characters/huashan_old_man/refs/gongbi/v1.jpg) | `f1184b5519dcc347b60b269cfa7dc0e96155f8a8deb1f2f66d6a0ecfcc9f3e71` |
 | [characters/huashan_old_man/refs/gongbi/v2.jpg](../characters/huashan_old_man/refs/gongbi/v2.jpg) | `17b133eb77a353e842bb79fc2102dbb55a32da66d7799ce2f16dc8485908ab37` |
+| [characters/hubby_husband/character.yaml](../characters/hubby_husband/character.yaml) | `898c284c9933a5e2e7fccaf40b9b85dd224298544d92120d7a9d1c2c7dc0ad88` |
+| [characters/hubby_husband/refs/sketch/v1.png](../characters/hubby_husband/refs/sketch/v1.png) | `c98e25a5f82acb17b5aab01e77e696bffd928141ac90bf0fe6e0e4aec0d31296` |
 | [characters/kouji_jiugu/character.yaml](../characters/kouji_jiugu/character.yaml) | `fe5dc3758832c95ebd86617bcf4b2982483f381e2666142f14ea0cc41a894ce7` |
 | [characters/kouji_jiugu/refs/paper-cut/v1.jpg](../characters/kouji_jiugu/refs/paper-cut/v1.jpg) | `22f550f3ca85f403462d658c2950618ac6c401ca97c3684ee428967f716bd7f2` |
 | [characters/kouji_liugu/character.yaml](../characters/kouji_liugu/character.yaml) | `adeef2b090c2e4f7f4de83a8d9fb1831984cf4b86763179c1127d49bea758451` |
@@ -212,6 +216,8 @@
 | [characters/mao_dafu/refs/gongbi/v1.jpg](../characters/mao_dafu/refs/gongbi/v1.jpg) | `73a1cd211e97708b571bef33772eedc7bcd73c8158593343961df8a88b8ddbfe` |
 | [characters/messenger_boy_01/character.yaml](../characters/messenger_boy_01/character.yaml) | `f097fd42294d7aac00ad0d54a6590cbe234c45ba69cdd001538004254743c92c` |
 | [characters/messenger_boy_01/refs/photoreal/v1.jpg](../characters/messenger_boy_01/refs/photoreal/v1.jpg) | `ae6640f77f462b6b52dc335add34d23880d1f1b2664b15cb3cef9901301e3672` |
+| [characters/mistress/character.yaml](../characters/mistress/character.yaml) | `914c637c2121e6d731830e1331a85c88d70fde509be2bcbb10d4caf1e8abc04d` |
+| [characters/mistress/refs/sketch/v1.png](../characters/mistress/refs/sketch/v1.png) | `c875278e402b58d2593e5fc2a7506361e894ada5415bf8764cfdddbce3b207e5` |
 | [characters/msq_chalmers/character.yaml](../characters/msq_chalmers/character.yaml) | `78ed6c7a99250a63b2bd00cd4ff96c786396922b5afd56c4526b5285648e7371` |
 | [characters/msq_chalmers/refs/editorial/v1.jpg](../characters/msq_chalmers/refs/editorial/v1.jpg) | `9fa0ab6e4958ba83b07b1d74aabad6589c1c054578a8131944aa6fb3bbcc9c91` |
 | [characters/msq_phillips/character.yaml](../characters/msq_phillips/character.yaml) | `a9649998f05832b941823accea45caefb34406d521c3a6ccc413b94edaa89c68` |
@@ -233,6 +239,8 @@
 | [characters/msq_reineman/refs/editorial/v1.jpg](../characters/msq_reineman/refs/editorial/v1.jpg) | `7927565f2a5028a485b6598f7413a3e32a1420e198200a896fa370f170e24c23` |
 | [characters/msq_reineman/refs/editorial/v2.jpg](../characters/msq_reineman/refs/editorial/v2.jpg) | `04418ab40fe1d8923bbc04b19e3517359941ad4e5411d42ded6b036d8b04af85` |
 | [characters/msq_reineman/refs/editorial/v3.jpg](../characters/msq_reineman/refs/editorial/v3.jpg) | `65a8c713eda75d35536bbea908188047965887941c083420c14c72bd8eae9f25` |
+| [characters/neighbor_terrier/character.yaml](../characters/neighbor_terrier/character.yaml) | `e3793100d557653cc35d370f1b57046e518fc2c6933bfd7c5727a07d86c55dce` |
+| [characters/neighbor_terrier/refs/sketch/v1.png](../characters/neighbor_terrier/refs/sketch/v1.png) | `bb9d0422e00cccdcc56dcfdba4440b5d06b8b5996a083da480367ef5d9251fc2` |
 | [characters/older_man_01/character.yaml](../characters/older_man_01/character.yaml) | `593f97af304e557ea004d17ded9401b8aadabfe08dd43f41320f2a6d2b2b3f15` |
 | [characters/older_man_01/refs/manga/v1.png](../characters/older_man_01/refs/manga/v1.png) | `ecfddf127c47e557a20cc0adb85fc4c517ef564a33bf6022d326b72d3ab1906e` |
 | [characters/older_man_01/refs/manga/v2.jpg](../characters/older_man_01/refs/manga/v2.jpg) | `4491a1523c10482d579baa020cceab86804fc5978cd829fb0796dd9288b9b786` |
@@ -286,6 +294,8 @@
 | [characters/sun_yu_nian/refs/ink-wash/v3.jpg](../characters/sun_yu_nian/refs/ink-wash/v3.jpg) | `bf0c1a35cd39528e27a585b50aa831cb430fdae7cc899c4daf6dda7356e29a74` |
 | [characters/sun_yu_nian/refs/ink-wash/v4.jpg](../characters/sun_yu_nian/refs/ink-wash/v4.jpg) | `76da112b7de4ef1f866e16952e12a7c19f896d23164574fa9e5c62fc7742657a` |
 | [characters/sun_yu_nian/refs/ink-wash/v5.jpg](../characters/sun_yu_nian/refs/ink-wash/v5.jpg) | `9fad39ec4a2997ce76809d6ac98277711ce67c229b117b279f568c3217cdced9` |
+| [characters/tan_jinxuan/character.yaml](../characters/tan_jinxuan/character.yaml) | `d6e5a6d95ca1674dbadfe664a59063cf8a4bf40957dd8ed0068bb30f8f64baf5` |
+| [characters/tan_jinxuan/refs/photoreal/v1.jpg](../characters/tan_jinxuan/refs/photoreal/v1.jpg) | `f58650858b0a71bb5dd16e4def6b7d53f041b4ce0c13833b0742d0542a9140a5` |
 | [characters/the_brother/character.yaml](../characters/the_brother/character.yaml) | `a7eac7e007974e51ffb53a6805c56ae56b70d633700f2bc86ceed5c9dfb734a8` |
 | [characters/the_brother/refs/editorial/v1.jpg](../characters/the_brother/refs/editorial/v1.jpg) | `aedffadded1f826ac1d74eac7bfb5437b99e88cc1e8d42e870881c4550bc2e9b` |
 | [characters/the_brother/refs/editorial/v2.jpg](../characters/the_brother/refs/editorial/v2.jpg) | `1b6ea12fcf5cab52c07b02495c59efdee6c1d717ded5ed92565f73df23f31b3e` |
@@ -305,6 +315,8 @@
 | [characters/wolf_02/character.yaml](../characters/wolf_02/character.yaml) | `0eab975f500fe04d9b2bdb82f53475f896eeae8859ce22916fa3954ea57eb63f` |
 | [characters/wolf_02/refs/gongbi/v1.jpg](../characters/wolf_02/refs/gongbi/v1.jpg) | `344d1fca16cb3e7e02ed80138e06ee99073f6c9d57beef138b1ab0371804b683` |
 | [characters/wolf_02/refs/gongbi/v2.jpg](../characters/wolf_02/refs/gongbi/v2.jpg) | `a814b26029612ef70cd121395b5f01d01095cfceabd0674847ce5a8dc1ccaa34` |
+| [characters/yellow_dog/character.yaml](../characters/yellow_dog/character.yaml) | `9aee0a2d68baf6591c1c44fc55b27f87a86d3b4fd0c7cfebe5227cc8a81280d5` |
+| [characters/yellow_dog/refs/sketch/v1.png](../characters/yellow_dog/refs/sketch/v1.png) | `4cd20874f97b26570c43fc26a586f6bcdd8ad08a7d030c2d422008718d43063f` |
 | [characters/young_man_01/character.yaml](../characters/young_man_01/character.yaml) | `cc557a7955056970b745b89e0cff196353dd30b50eacbe364e20eb947f8b97e6` |
 | [characters/young_man_01/refs/manga/v1.jpg](../characters/young_man_01/refs/manga/v1.jpg) | `9bc533d24840220506dc3ea194080d998f2e6db0c4b81c9568186c3e2bb2cb83` |
 | [characters/young_man_01/refs/watercolor/v1.jpg](../characters/young_man_01/refs/watercolor/v1.jpg) | `dae1409a56e5300709023f989ad959ead7f15ca7e0a0fd1de559de1e7ee1b174` |

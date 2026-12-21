@@ -1,0 +1,48 @@
+schema: character-profile/1
+id: jjwe_jiang
+name: 蒋济
+identity:
+  era_region: 三国曹魏，洛阳，汉魏服饰
+  role: 魏国领军将军，父亲
+anchors:
+  face_shape:
+    value: 五十二岁，宽额方颌，平直浓眉，短髭和齐整短须，鬓角微白
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  silhouette:
+    value: 高大肩宽，背直，双手自然垂下
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  hair:
+    value: 黑色软帻裹发，后脑束结
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  costume:
+    value: 深赭红素绢交领右衽长袍，玄色宽缘，暗棕革带，黑履
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+  props:
+    value: 空手，无兵器
+    basis: inferred
+    note: 据干宝《搜神记》卷十六设计。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Sincere_Adult
+    provider: minimax
+    note: 沉稳低声，落泪时短暂失声，托人时恢复平常口吻
+  en-US:
+    voice_id: English_Deep-VoicedGentleman
+    provider: minimax
+    note: 沉稳低声，落泪时短暂失声，托人时恢复平常口吻
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: candidate
+    file: refs/gongbi/v1.jpg
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T17:51:21.315Z

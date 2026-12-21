@@ -1,0 +1,8 @@
+Track: 沛县 (B)
+Artist: AI Video Factory
+Source: Original project composition, software-synthesized pipa and dizi, 100 BPM. No third-party samples or recordings.
+Approved: 2026-12-21 by project owner for the BGM library.
+Production files: output/liubang-abc/music.py, output/liubang-abc/B.mid, output/liubang-abc/B.wav
+Master: output/liubang-abc/B.mp3, 60 s, 44.1 kHz stereo. No re-encoding.
+SHA-256: 3eab44cccc9565a06db74f289f2cacdf1d678fcc7e168fba7047b9a75b728ec0
+Scope: Project soundtrack use. No public redistribution license granted here.

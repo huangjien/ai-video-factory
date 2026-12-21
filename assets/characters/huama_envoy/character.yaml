@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: huama_envoy
+name: 王府来人
+identity:
+  era_region: 明代北方中国，临清与山西（美术设定）
+  role: 替王府议价的管事
+anchors:
+  face_shape:
+    value: 四十岁中国男子，窄脸，短髭，下巴微有胡茬
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  silhouette:
+    value: 身材瘦高，端正拘谨
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  hair:
+    value: 黑色无翅折角布帽
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  costume:
+    value: 深松绿圆领长袍，黑革带，皂靴
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+  props:
+    value: 空手，不佩刀
+    basis: inferred
+    note: 据蒲松龄《画马》设计。
+variants: []
+references:
+  - style: photoreal
+    version: v1
+    status: candidate
+    file: refs/photoreal/v1.jpg
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-21T11:07:21.662Z

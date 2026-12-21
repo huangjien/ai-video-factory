@@ -70,6 +70,7 @@ minimumReleaseAgeExclude:
   - "@typescript/typescript-win32-x64@7.1.2"
   - fast-check@5.0.1
   - typescript@7.1.2
+  - globals@17.15.1
 
 # @remotion/renderer pins ws to exactly 8.21.0, which is affected by
 # GHSA-37g9-w4hg-h9qr (remote memory-exhaustion DoS via unbounded

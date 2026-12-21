@@ -1,0 +1,8 @@
+Track: 翻局 (V8.3)
+Artist: AI Video Factory
+Source: Original project composition, software-synthesized pipa, erhu, guzheng, drums and clappers, F-sharp minor, 115.2 BPM. No third-party samples or recordings.
+Approved: 2026-12-21 by project owner for the BGM library.
+Production files: output/fanju/v83/score.py, output/fanju/v83/fanju.mid, output/fanju/v83/fanju-v83.wav
+Master: output/fanju/v83/fanju-v83.mp3, 96.6 s, 44.1 kHz stereo. No re-encoding.
+SHA-256: eef6f377b8fa371b8beff21c95aa106a86ac051764f1e00b31ee25c9a30f2d16
+Scope: Project soundtrack use. No public redistribution license granted here.

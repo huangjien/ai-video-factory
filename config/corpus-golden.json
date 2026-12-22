@@ -1,0 +1,33 @@
+{
+  "schema": "corpus-golden/1",
+  "minHitRate": 0.8,
+  "cases": [
+    {
+      "query": "战场上以少胜多的谋略",
+      "topN": 1,
+      "expect": [{ "table": "scene_templates", "title": "鸿门宴" }]
+    },
+    {
+      "query": "勾起悬念的开头",
+      "table": "writing_patterns",
+      "topN": 1,
+      "expect": [{ "table": "writing_patterns", "title": "贪小便宜" }]
+    },
+    {
+      "query": "骄傲自满导致败亡的人物",
+      "table": "character_templates",
+      "topN": 1,
+      "expect": [{ "table": "character_templates", "title": "唐寅" }]
+    },
+    {
+      "query": "春节家庭冲突的叙事结构",
+      "topN": 2,
+      "expect": [{ "table": "story_lines", "title": "起承转合" }]
+    },
+    {
+      "query": "文章开篇怎么抓住读者注意力",
+      "topN": 3,
+      "expect": [{ "table": "prompts" }]
+    }
+  ]
+}

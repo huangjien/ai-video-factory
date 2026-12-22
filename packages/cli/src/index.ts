@@ -129,6 +129,10 @@ const registrations = [
     load: () => import("./db-command.js").then((m) => m.registerDb),
   },
   {
+    names: ["corpus"],
+    load: () => import("./corpus-command.js").then((m) => m.registerCorpus),
+  },
+  {
     names: ["prices"],
     load: () => import("./prices-command.js").then((m) => m.registerPrices),
   },

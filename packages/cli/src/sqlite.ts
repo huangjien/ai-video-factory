@@ -32,8 +32,16 @@ export function sqliteAvailable(): boolean {
 
 /** Open a database file. Throws `SqliteUnavailableError` when the
  *  runtime has no `node:sqlite`. */
-export function openSqlite(file: string): DatabaseSync {
-  let sqlite: { DatabaseSync: new (path: string) => DatabaseSync };
+export function openSqlite(
+  file: string,
+  options?: { readOnly?: boolean | undefined },
+): DatabaseSync {
+  let sqlite: {
+    DatabaseSync: new (
+      path: string,
+      options?: { readOnly?: boolean | undefined },
+    ) => DatabaseSync;
+  };
   try {
     sqlite = requireModule("node:sqlite");
   } catch (err) {
@@ -42,5 +50,7 @@ export function openSqlite(file: string): DatabaseSync {
         "the backlog database needs Node 23.4+ (or 22.5+ with --experimental-sqlite)",
     );
   }
-  return new sqlite.DatabaseSync(file);
+  return options === undefined
+    ? new sqlite.DatabaseSync(file)
+    : new sqlite.DatabaseSync(file, options);
 }

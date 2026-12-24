@@ -12,10 +12,7 @@ import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { Command } from "commander";
-import {
-  fetchMiniMaxQuota,
-  type MiniMaxQuota,
-} from "@video/llm";
+import { fetchMiniMaxQuota, type MiniMaxQuota } from "@video/llm";
 import {
   safeGitHead,
   formatRunId,
@@ -1241,7 +1238,7 @@ async function recordRun(
       actor: "agent" as const,
       tool: "video-backlog",
       input_commit: safeGitHead(repoRoot),
-      input_files: ["backlog.yaml"],
+      input_files: ["backlog.yaml", "backlog-archive.yaml"],
       output_files:
         slug !== undefined && status === "succeeded"
           ? [

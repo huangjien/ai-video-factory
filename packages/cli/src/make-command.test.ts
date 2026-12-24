@@ -1,9 +1,8 @@
 import { describe, expect, it, beforeAll, afterAll, vi } from "vitest";
 import { mkdtemp, mkdir, rm, symlink, writeFile } from "node:fs/promises";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { parse as parseYaml } from "yaml";
 import { parseArticle, articleToStoryboardYaml } from "@video/draft";
 import {
   approveCheckpoint,
@@ -12,7 +11,7 @@ import {
 } from "@video/workflow";
 import { runMakeCli } from "./make-command.js";
 import { seedBacklogFromYaml } from "./test-backlog-seed.js";
-import { initBacklogStore } from "./backlog-store.js";
+import { initBacklogStore, loadBacklogStore } from "./backlog-store.js";
 
 const ARTICLE = `---
 project: mk-demo
@@ -181,10 +180,8 @@ ideas:
       fake: true,
     });
     expect(code).toBe(1);
-    const store = parseYaml(
-      readFileSync(path.join(partialRoot, "backlog.yaml"), "utf8"),
-    ) as { ideas: { progress?: Record<string, string> }[] };
-    const partial = store.ideas[0]?.progress?.["make-zh.partial"];
+    const partial =
+      loadBacklogStore(partialRoot).ideas[0]?.progress?.["make-zh.partial"];
     expect(partial).toBeTypeOf("string");
     const parsed = JSON.parse(partial ?? "{}") as {
       done: string[];
@@ -193,7 +190,9 @@ ideas:
     expect(parsed.done.length).toBeGreaterThan(3);
     expect(parsed.stopped).toBe("render-preview");
     // The coarse whole-make receipt stays absent — the make did not finish.
-    expect(store.ideas[0]?.progress?.["make-zh"]).toBeUndefined();
+    expect(
+      loadBacklogStore(partialRoot).ideas[0]?.progress?.["make-zh"],
+    ).toBeUndefined();
   });
 });
 
@@ -342,12 +341,10 @@ ${progress}
         fake: true,
       });
       expect(code).toBe(0);
-      const entry = parseYaml(
-        readFileSync(path.join(novelRoot, "backlog.yaml"), "utf8"),
-      ).ideas[0];
-      expect(entry.quality.sfx).toBe("mock");
-      expect(entry.quality.voice).toBe("single");
-      expect(entry.progress["make-zh"]).toBeDefined();
+      const entry = loadBacklogStore(novelRoot).ideas[0]!;
+      expect(entry.quality?.sfx).toBe("mock");
+      expect(entry.quality?.voice).toBe("single");
+      expect(entry.progress?.["make-zh"]).toBeDefined();
     },
   );
 });

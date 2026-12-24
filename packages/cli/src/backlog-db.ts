@@ -915,19 +915,24 @@ export function tableKey(table: string, row: Record<string, unknown>): string {
 export function verifyStore(db: DatabaseSync, store: BacklogStore): string[] {
   const drift: string[] = [];
   const inDb = new Map(readIdeas(db).map((entry) => [entry.id, entry]));
-  const inStore = new Map(store.ideas.map((entry) => [entry.id, entry]));
-  for (const [id, entry] of inStore) {
-    const mirrored = inDb.get(id);
+  const seen = new Set<string>();
+  for (const entry of store.ideas) {
+    if (seen.has(entry.id)) {
+      drift.push(`duplicate in exports: ${entry.id}`);
+      continue;
+    }
+    seen.add(entry.id);
+    const mirrored = inDb.get(entry.id);
     if (mirrored === undefined) {
-      drift.push(`missing in db: ${id}`);
+      drift.push(`missing in db: ${entry.id}`);
       continue;
     }
     if (entryPayload(mirrored) !== entryPayload(entry)) {
-      drift.push(`differs: ${id}`);
+      drift.push(`differs: ${entry.id}`);
     }
   }
   for (const id of inDb.keys()) {
-    if (!inStore.has(id)) {
+    if (!seen.has(id)) {
       drift.push(`only in db: ${id}`);
     }
   }

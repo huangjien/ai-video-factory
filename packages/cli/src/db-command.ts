@@ -19,7 +19,7 @@ import { syncDatabaseExportToCloudflare } from "./backlog-cloud.js";
 import { pushMirror, syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import type { BacklogStore } from "./backlog-store.js";
 import type { BacklogEntry } from "./backlog-store.js";
-import { loadBacklogStore, readBacklogFile } from "./backlog-store.js";
+import { loadBacklogStore, readBacklogExports } from "./backlog-store.js";
 import type { AnalyticsSnapshot } from "./channel-analytics-analysis.js";
 import {
   backlogDbPath,
@@ -319,11 +319,10 @@ export async function runDbImport(
     return 1;
   }
   try {
-    // The file, raw: the import's job is "the file → the database".
-    // Reading through the mirror would copy the mirror's order back.
-    // The ideas are NOT imported: the database is their source, and
-    // backlog.yaml is its export. Rebuilding them is `video db restore`.
-    const store = readBacklogFile(repoRoot);
+    // The files, raw: the export is not the store, so the ideas are NOT
+    // imported here; they already live in the database. Reading validates
+    // both generated exports. Rebuilding ideas is `video db restore`.
+    const store = readBacklogExports(repoRoot);
     const ideas = readIdeas(handle);
     console.log(`✓ ideas: ${ideas.length} (the database is their source)`);
 
@@ -495,9 +494,9 @@ export function runDbVerify(opts: { cwd?: string | undefined } = {}): number {
     return 1;
   }
   try {
-    // The file is read raw — the mirror reconciles on a normal load, and
+    // The files are read raw — the mirror reconciles on a normal load, and
     // verify must see the difference, not the reconciled state.
-    const store = readBacklogFile(repoRoot);
+    const store = readBacklogExports(repoRoot);
     // Every table the sources own, not just the ideas: an empty
     // observation table used to look like agreement. The entries come
     // from the database — it is their source — and the export is
@@ -509,7 +508,7 @@ export function runDbVerify(opts: { cwd?: string | undefined } = {}): number {
     for (const line of drift) console.log(`  ! ${line}`);
     console.log(
       drift.length === 0
-        ? "✓ no drift — the database and backlog.yaml agree"
+        ? "✓ no drift — the database and backlog exports agree"
         : `✗ ${drift.length} difference(s) — the database wins`,
     );
     for (const [table, n] of Object.entries(tableCounts(handle))) {

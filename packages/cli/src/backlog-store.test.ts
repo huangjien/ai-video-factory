@@ -15,6 +15,7 @@ import type { BacklogStore } from "./backlog-store.js";
 import { openBacklogDb, readIdeas } from "./backlog-db.js";
 import { sqliteAvailable } from "./sqlite.js";
 import {
+  archivePath,
   assertTransition,
   canTransition,
   initBacklogStore,
@@ -88,12 +89,54 @@ describe("loadBacklogStore — the database is the store", () => {
 });
 
 describe("init and round-trip", () => {
-  it("creates the database and the export with the schema header", () => {
+  it("creates the database and both exports with the schema header", () => {
     initBacklogStore(repoRoot);
     expect(existsSync(path.join(repoRoot, "backlog.yaml"))).toBe(true);
+    expect(existsSync(archivePath(repoRoot))).toBe(true);
     expect(readFileSync(path.join(repoRoot, "backlog.yaml"), "utf8")).toMatch(
       /schema: backlog\/1/,
     );
+    expect(readFileSync(archivePath(repoRoot), "utf8")).toMatch(
+      /schema: backlog\/1/,
+    );
+  });
+
+  it("splits open entries into backlog.yaml and terminal ones into the archive", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(
+      entry({ id: "open-idea", status: "idea" }),
+      entry({ id: "open-proposed", status: "proposed" }),
+      entry({ id: "open-drafting", status: "drafting" }),
+      entry({ id: "done", status: "drafted" }),
+      entry({ id: "gone", status: "dropped" }),
+    );
+    saveBacklogStore(repoRoot, store);
+    const open = readFileSync(path.join(repoRoot, "backlog.yaml"), "utf8");
+    const archive = readFileSync(archivePath(repoRoot), "utf8");
+    expect(open).toContain("open-idea");
+    expect(open).toContain("open-proposed");
+    expect(open).toContain("open-drafting");
+    expect(open).not.toContain("id: done");
+    expect(open).not.toContain("id: gone");
+    expect(archive).toContain("id: done");
+    expect(archive).toContain("id: gone");
+    expect(archive).not.toContain("open-idea");
+  });
+
+  it("moves an entry to the archive when it becomes terminal", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(entry({ id: "a", status: "drafting" }));
+    saveBacklogStore(repoRoot, store);
+    expect(readFileSync(path.join(repoRoot, "backlog.yaml"), "utf8")).toContain(
+      "id: a",
+    );
+    const writer = loadBacklogStore(repoRoot);
+    writer.ideas[0]!.status = "drafted";
+    saveBacklogStore(repoRoot, writer);
+    expect(
+      readFileSync(path.join(repoRoot, "backlog.yaml"), "utf8"),
+    ).not.toContain("id: a");
+    expect(readFileSync(archivePath(repoRoot), "utf8")).toContain("id: a");
   });
 
   it("round-trips entries including the long content block", () => {
@@ -553,7 +596,10 @@ describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
     const store = loadBacklogStore(repoRoot);
     store.ideas[0]!.status = "dropped";
     saveBacklogStore(repoRoot, store);
-    expect(readFileSync(path.join(repoRoot, "backlog.yaml"), "utf8")).toContain(
+    expect(
+      readFileSync(path.join(repoRoot, "backlog.yaml"), "utf8"),
+    ).not.toContain("id: a");
+    expect(readFileSync(archivePath(repoRoot), "utf8")).toContain(
       "status: dropped",
     );
   });

@@ -5,10 +5,15 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  syncBacklogArchiveToCloudflare,
   syncBacklogToCloudflare,
   syncDatabaseExportToCloudflare,
 } from "./backlog-cloud.js";
-import { initBacklogStore } from "./backlog-store.js";
+import {
+  initBacklogStore,
+  loadBacklogStore,
+  saveBacklogStore,
+} from "./backlog-store.js";
 
 let repoRoot: string;
 
@@ -42,6 +47,40 @@ describe("syncBacklogToCloudflare", () => {
     vi.stubEnv("DATA_API_TOKEN", "");
     const result = await syncBacklogToCloudflare(repoRoot);
     expect(result.status).toBe("skipped");
+  });
+
+  it("uploads only the open entries to /backlog", async () => {
+    const store = loadBacklogStore(repoRoot);
+    store.ideas.push(
+      {
+        id: "open",
+        topic: "open idea",
+        status: "idea",
+        source: "manual",
+        created: "2026-12-24",
+      },
+      {
+        id: "done",
+        topic: "done idea",
+        status: "drafted",
+        source: "manual",
+        created: "2026-12-24",
+      },
+    );
+    saveBacklogStore(repoRoot, store);
+    let uploaded = "";
+    await syncBacklogToCloudflare(
+      repoRoot,
+      fetchReturning(async (url, init) => {
+        if (init?.method === "PUT") {
+          uploaded = new TextDecoder().decode(init.body as Uint8Array);
+          return jsonResponse("{}", 201);
+        }
+        return jsonResponse("not_found", 404);
+      }),
+    );
+    expect(uploaded).toContain("id: open");
+    expect(uploaded).not.toContain("id: done");
   });
 
   it("uploads when the remote copy does not exist", async () => {
@@ -86,6 +125,48 @@ describe("syncBacklogToCloudflare", () => {
     );
     expect(result.status).toBe("failed");
     expect(result.detail).toContain("403");
+  });
+});
+
+describe("syncBacklogArchiveToCloudflare", () => {
+  it("puts the archive export in the assets namespace", async () => {
+    const store = loadBacklogStore(repoRoot);
+    store.ideas.push(
+      {
+        id: "open",
+        topic: "open idea",
+        status: "idea",
+        source: "manual",
+        created: "2026-12-24",
+      },
+      {
+        id: "done",
+        topic: "done idea",
+        status: "drafted",
+        source: "manual",
+        created: "2026-12-24",
+      },
+    );
+    saveBacklogStore(repoRoot, store);
+    const puts: { url: string; init?: RequestInit }[] = [];
+    const result = await syncBacklogArchiveToCloudflare(
+      repoRoot,
+      fetchReturning(async (url, init) => {
+        if (init?.method === "PUT") {
+          puts.push({ url: String(url), init });
+          return jsonResponse("{}", 201);
+        }
+        return jsonResponse("not_found", 404);
+      }),
+    );
+    expect(result.status).toBe("synced");
+    expect(puts).toHaveLength(1);
+    expect(puts[0]?.url).toBe(
+      "https://data.example.com/api/v1/assets/backlog-archive.yaml",
+    );
+    const body = new TextDecoder().decode(puts[0]?.init?.body as Uint8Array);
+    expect(body).toContain("id: done");
+    expect(body).not.toContain("id: open");
   });
 });
 

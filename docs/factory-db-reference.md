@@ -244,8 +244,8 @@ already made": join to `links`/`videos` on the slug's platform and id.
 | `key` | TEXT PK | |
 | `value` | TEXT NOT NULL | |
 
-One row today: `backlog_yaml_sha256`, the digest of the `backlog.yaml`
-export the database last wrote.
+One row today: `backlog_yaml_sha256`, the digest of the two generated YAML
+exports (`backlog.yaml` + `backlog-archive.yaml`) the database last wrote.
 
 ### `schema_version`
 

@@ -3,14 +3,16 @@ import { sha256Hex } from "@video/shared";
 import type { Command } from "commander";
 import { stringify as yamlStringify } from "yaml";
 import { exportStore, openBacklogDb } from "./backlog-db.js";
+import { splitBacklogStore } from "./backlog-store.js";
 import { findRepoRoot } from "./repo-root.js";
 
 /**
- * `backlog.yaml` → the Cloudflare data API (the same service
- * `pnpm data:sync` fills with projects/ and assets/). The store is the
- * source of truth for `backlog status` and the judge, so every pipeline
- * operation that mutates it pushes the file up right after — the remote
- * copy is the disaster-recovery record, not a derived view.
+ * `backlog.yaml` (open) and `backlog-archive.yaml` (archive) → the
+ * Cloudflare data API (the same service `pnpm data:sync` fills with
+ * projects/ and assets/). The store is the source of truth for `backlog
+ * status` and the judge, so every pipeline operation that mutates it
+ * pushes both exports up right after — the remote copies are the
+ * disaster-recovery record, not a derived view.
  *
  * Endpoint/token: `DATA_API_URL` (default
  * https://data.huangjien.com/api/v1/) and `DATA_API_TOKEN` (write scope —
@@ -26,6 +28,7 @@ export interface CloudSyncResult {
 /** The data API's base URL, shared by every push path. */
 export const DEFAULT_ENDPOINT = "https://data.huangjien.com/api/v1/";
 const REMOTE_PATH = "backlog";
+const REMOTE_ARCHIVE_PATH = "assets/backlog-archive.yaml";
 const TIMEOUT_MS = 30_000;
 
 /** Push a file to the data API, when its content differs from the
@@ -128,18 +131,19 @@ export async function syncBytesToCloudflare(
   }
 }
 
-/** Push the store to the data API: the database's export of it, which
- *  is what `backlog.yaml` holds — a hand edit to that file is not the
- *  store, and the remote copy is the disaster-recovery record. */
-export async function syncBacklogToCloudflare(
+async function syncBacklogExport(
   repoRoot: string,
-  fetchImpl: typeof fetch = fetch,
+  scope: "open" | "archive",
+  remotePath: string,
+  fetchImpl: typeof fetch,
 ): Promise<CloudSyncResult> {
   let bytes: Uint8Array;
   try {
     const db = openBacklogDb(repoRoot);
     try {
-      bytes = new TextEncoder().encode(yamlStringify(exportStore(db)) + "\n");
+      const split = splitBacklogStore(exportStore(db));
+      const store = scope === "open" ? split.open : split.archive;
+      bytes = new TextEncoder().encode(yamlStringify(store) + "\n");
     } finally {
       db.close();
     }
@@ -152,10 +156,28 @@ export async function syncBacklogToCloudflare(
   }
   return syncBytesToCloudflare(
     bytes,
-    REMOTE_PATH,
+    remotePath,
     "application/yaml",
     fetchImpl,
   );
+}
+
+/** Push the open backlog export (`backlog.yaml`) to the data API's
+ *  `backlog` namespace. */
+export async function syncBacklogToCloudflare(
+  repoRoot: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<CloudSyncResult> {
+  return syncBacklogExport(repoRoot, "open", REMOTE_PATH, fetchImpl);
+}
+
+/** Push the archive export (`backlog-archive.yaml`) to the data API's
+ *  assets namespace — the existing file endpoint, no extra worker route. */
+export async function syncBacklogArchiveToCloudflare(
+  repoRoot: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<CloudSyncResult> {
+  return syncBacklogExport(repoRoot, "archive", REMOTE_ARCHIVE_PATH, fetchImpl);
 }
 
 /** The database's export to the data API's assets namespace. The
@@ -173,14 +195,15 @@ export async function syncDatabaseExportToCloudflare(
   return syncFileToCloudflare(file, remotePath, contentType, fetchImpl);
 }
 
-/** File name the sync pushes, exported for tests. */
+/** File names the sync pushes, exported for tests. */
 export const CLOUD_BACKLOG_PATH = REMOTE_PATH;
+export const CLOUD_BACKLOG_ARCHIVE_PATH = REMOTE_ARCHIVE_PATH;
 
 export function registerBacklogSync(backlog: Command): void {
   backlog
     .command("sync")
     .description(
-      "push backlog.yaml to the Cloudflare data API (the store is the source of truth — status and the judge read it, not the projects/ tree)",
+      "push the open backlog.yaml and archive backlog-archive.yaml to the Cloudflare data API (the store is the source of truth — status and the judge read it, not the projects/ tree)",
     )
     .option(
       "--cwd <dir>",
@@ -188,10 +211,19 @@ export function registerBacklogSync(backlog: Command): void {
     )
     .action(async (opts: { cwd?: string }) => {
       const root = findRepoRoot(opts.cwd ?? process.cwd());
-      const result = await syncBacklogToCloudflare(root);
-      console.log(
-        `${result.status === "synced" ? "✓" : result.status === "failed" ? "✗" : "·"} backlog → cloudflare: ${result.status}${result.detail === "" ? "" : ` — ${result.detail}`}`,
-      );
-      process.exitCode = result.status === "failed" ? 1 : 0;
+      const results: [string, CloudSyncResult][] = [
+        ["backlog", await syncBacklogToCloudflare(root)],
+        ["backlog-archive", await syncBacklogArchiveToCloudflare(root)],
+      ];
+      for (const [label, result] of results) {
+        console.log(
+          `${result.status === "synced" ? "✓" : result.status === "failed" ? "✗" : "·"} ${label} → cloudflare: ${result.status}${result.detail === "" ? "" : ` — ${result.detail}`}`,
+        );
+      }
+      process.exitCode = results.some(
+        ([, result]) => result.status === "failed",
+      )
+        ? 1
+        : 0;
     });
 }

@@ -4,6 +4,7 @@ import path from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import {
   DEFAULT_ENDPOINT,
+  syncBacklogArchiveToCloudflare,
   syncBacklogToCloudflare,
   type CloudSyncResult,
 } from "./backlog-cloud.js";
@@ -232,11 +233,7 @@ export async function pushMirror(opts: {
     try {
       mkdirSync(path.dirname(state), { recursive: true });
       writeFileSync(state, `${digest}\n`, "utf8");
-      writeFileSync(
-        rowStatePath,
-        `${JSON.stringify(freshRowState)}\n`,
-        "utf8",
-      );
+      writeFileSync(rowStatePath, `${JSON.stringify(freshRowState)}\n`, "utf8");
     } catch {
       // the import happened; an unpersisted hash only costs a re-push
     }
@@ -255,12 +252,12 @@ export async function pushMirror(opts: {
   }
 }
 
-/** Fire-and-forget sync for pipeline call sites: the YAML record and
- *  the D1 mirror ride the same hook, in that order, and a failed push
- *  is one error line, never a failed operation — the record is already
- *  local. Under vitest the pushes are skipped entirely: tests seed
- *  throwaway stores, and a live token in the environment must never
- *  write one to the production data API. */
+/** Fire-and-forget sync for pipeline call sites: the open YAML, the
+ *  archive YAML and the D1 mirror ride the same hook, in that order, and
+ *  a failed push is one error line, never a failed operation — the
+ *  record is already local. Under vitest the pushes are skipped
+ *  entirely: tests seed throwaway stores, and a live token in the
+ *  environment must never write one to the production data API. */
 export function syncStoreToCloudflareQuietly(
   repoRoot: string,
   opts?: { fetchImpl?: typeof fetch | undefined },
@@ -271,6 +268,14 @@ export function syncStoreToCloudflareQuietly(
     .then((yamlResult) => {
       if (yamlResult.status === "failed") {
         console.error(`  ! backlog → cloudflare failed: ${yamlResult.detail}`);
+      }
+      return syncBacklogArchiveToCloudflare(repoRoot, fetchImpl);
+    })
+    .then((archiveResult) => {
+      if (archiveResult.status === "failed") {
+        console.error(
+          `  ! backlog-archive → cloudflare failed: ${archiveResult.detail}`,
+        );
       }
       return pushMirror({ repoRoot, fetchImpl });
     })

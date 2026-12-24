@@ -969,11 +969,13 @@ code without the tests failing.
 ## 15. The idea backlog
 
 Topics worth filming go into the backlog store — a SQLite database at
-`data/factory.db` — and `backlog.yaml` at the repo root is its export: what
-people read, what Git diffs, what the backup channel carries. The database
-is the source of truth; a hand edit to `backlog.yaml` is not a change to the
-store (the next write rewrites the file). Everything else (scores, hit
-rates) is derived at read time and never written back.
+`data/factory.db` — and two generated exports at the repo root: `backlog.yaml`
+holds only the open entries (`proposed`, `idea`, `drafting` — the active
+queue), while `backlog-archive.yaml` holds the terminal ones (`drafted`,
+`dropped`). The database is the source of truth and keeps every entry; both
+files are rewritten from it on every save, and a hand edit to either file is
+not a change to the store. Everything else (scores, hit rates) is derived at
+read time and never written back.
 
 ```bash
 video backlog add "为什么停火线能冻结几十年" --note "监督机制+利益冻结" --anchor "板门店停战协议
@@ -984,7 +986,7 @@ video backlog record <id-or-project> script-review characters   # stamp novel-ga
 video backlog harvest               # LLM extracts candidates from docs/plans + learnings → proposed
 video backlog stats                 # which idea sources become published videos
 video backlog schedule --install    # weekly launchd auto-harvest (VIDEO_ASK=off)
-video backlog sync                  # push backlog.yaml to the Cloudflare data API
+video backlog sync                  # push backlog.yaml (open) + backlog-archive.yaml (archive)
 video draft --from-backlog <id>     # pick: draft the idea, stamp it drafted, link the project
 ```
 
@@ -1007,7 +1009,7 @@ and the auto-producer draft it at that length instead of the drafter's
 
 The store is the source of truth for `backlog status`: every pipeline
 operation (`make`, `translate`, the bilibili publish, the judge) stamps a
-stage receipt into the database and pushes its export to the Cloudflare data
+stage receipt into the database and pushes its exports to the Cloudflare data
 API (`DATA_API_TOKEN`, same endpoint as `pnpm data:sync`). A deleted
 `projects/<id>/` directory is not re-derived from disk — the record stands,
 and `backlog status` names the recovery instead of advising a make that
@@ -1157,9 +1159,9 @@ word never reaches the panel. The judge only flags; `video backlog drop <id>` is
 finished film, refreshes the ranking when its inputs change, and skips
 production when no idea qualifies.
 
-Each judge verdict is stamped into `backlog.yaml` — one `judge:` block per
-entry (`score` 1–100, `rank`, `eligible`, `judged_at`) — and the store is
-pushed to Cloudflare. An entry with a score is never re-computed: the next
+Each judge verdict is stamped into the store — one `judge:` block per entry
+(`score` 1–100, `rank`, `eligible`, `judged_at`), exported for open entries
+in `backlog.yaml` — and the store is pushed to Cloudflare. An entry with a score is never re-computed: the next
 `video backlog judge` ranks only the unjudged ideas, and `video backlog
 auto` picks straight from the stored scores without calling the editors at
 all. `video backlog judge --refresh` clears the stored scores first, so the

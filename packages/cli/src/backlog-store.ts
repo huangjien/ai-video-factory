@@ -25,24 +25,32 @@ import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import { slugifyProjectName } from "./project-path.js";
 
 /**
- * `backlog.yaml` — the repo-root idea store (design:
- * docs/plans/2026-11-18-backlog-feature-design.md). The ONLY stored
- * state is this file; scores, ordering and stats are derived at read
- * time and never written back.
+ * `backlog.yaml` (open entries) and `backlog-archive.yaml` (terminal
+ * entries) — the generated exports of the repo-root idea store (designs:
+ * docs/plans/2026-11-18-backlog-feature-design.md,
+ * docs/plans/2026-12-13-backlog-db-truth-design.md,
+ * docs/plans/2026-12-24-backlog-open-archive-design.md). The database is
+ * the authority; the files are split by lifecycle.
  */
 
 export const BACKLOG_SCHEMA = "backlog/1";
 export const BACKLOG_FILE = "backlog.yaml";
+export const BACKLOG_ARCHIVE_FILE = "backlog-archive.yaml";
 
 export type BacklogStatus =
   "proposed" | "idea" | "drafting" | "drafted" | "dropped";
 
-export const BACKLOG_STATUSES: BacklogStatus[] = [
+export const OPEN_BACKLOG_STATUSES: BacklogStatus[] = [
   "proposed",
   "idea",
   "drafting",
-  "drafted",
-  "dropped",
+];
+
+export const ARCHIVE_BACKLOG_STATUSES: BacklogStatus[] = ["drafted", "dropped"];
+
+export const BACKLOG_STATUSES: BacklogStatus[] = [
+  ...OPEN_BACKLOG_STATUSES,
+  ...ARCHIVE_BACKLOG_STATUSES,
 ];
 
 /** One platform upload, as the publisher recorded it: the short title,
@@ -159,6 +167,29 @@ export function backlogPath(repoRoot: string): string {
   return path.join(repoRoot, BACKLOG_FILE);
 }
 
+export function archivePath(repoRoot: string): string {
+  return path.join(repoRoot, BACKLOG_ARCHIVE_FILE);
+}
+
+/** Split a store into its two generated exports: the active queue
+ *  (`backlog.yaml`) and the terminal archive (`backlog-archive.yaml`).
+ *  The split is exclusive and exhaustive for every valid status. */
+export function splitBacklogStore(store: BacklogStore): {
+  open: BacklogStore;
+  archive: BacklogStore;
+} {
+  const open: BacklogEntry[] = [];
+  const archive: BacklogEntry[] = [];
+  for (const entry of store.ideas) {
+    if (OPEN_BACKLOG_STATUSES.includes(entry.status)) open.push(entry);
+    else archive.push(entry);
+  }
+  return {
+    open: { schema: store.schema, ideas: open },
+    archive: { schema: store.schema, ideas: archive },
+  };
+}
+
 /** The harvester files a keyword-overlap advisory into a note under this
  *  marker (backlog-harvest.ts). It is bookkeeping about the catalogue —
  *  shingle hits, not the idea — so nothing that reads a note as the idea
@@ -225,10 +256,23 @@ function remember(store: BacklogStore): BacklogStore {
   return store;
 }
 
-/** The file as the store — parsed and validated, with no mirror in the
- *  way. `video db verify` compares the database against exactly this. */
+/** `backlog.yaml` (open entries) as a store — parsed and validated. */
 export function readBacklogFile(repoRoot: string): BacklogStore {
-  const file = backlogPath(repoRoot);
+  return readStoreFile(backlogPath(repoRoot));
+}
+
+export function readBacklogArchiveFile(repoRoot: string): BacklogStore {
+  return readStoreFile(archivePath(repoRoot));
+}
+
+/** The database compared against the union of both generated exports. */
+export function readBacklogExports(repoRoot: string): BacklogStore {
+  const open = readBacklogFile(repoRoot);
+  const archive = readBacklogArchiveFile(repoRoot);
+  return { schema: BACKLOG_SCHEMA, ideas: [...open.ideas, ...archive.ideas] };
+}
+
+function readStoreFile(file: string): BacklogStore {
   if (!existsSync(file)) return { schema: BACKLOG_SCHEMA, ideas: [] };
   return parseBacklogFile(file, readFileSync(file, "utf8"));
 }
@@ -390,10 +434,8 @@ export function saveBacklogStore(repoRoot: string, store: BacklogStore): void {
       const intent = diffStore(baseline.entries, store.ideas);
       writeIntent(db, intent, store);
     }
-    // The YAML is the export: the database says what the file says.
-    const text = yamlStringify(exportStore(db)) + "\n";
-    writeFileSync(backlogPath(repoRoot), text, "utf8");
-    writeMeta(db, MIRROR_DIGEST_KEY, fileDigest(text));
+    // The YAML files are the exports: the database says what they say.
+    writeBacklogExports(repoRoot, db);
   } finally {
     db.close();
   }
@@ -665,15 +707,21 @@ export function initBacklogStore(repoRoot: string): BacklogStore {
   const db = openBacklogDb(repoRoot, { create: true });
   try {
     upsertIdeas(db, []);
-    writeFileSync(
-      backlogPath(repoRoot),
-      yamlStringify(exportStore(db)) + "\n",
-      "utf8",
-    );
+    writeBacklogExports(repoRoot, db);
   } finally {
     db.close();
   }
   return remember({ schema: BACKLOG_SCHEMA, ideas: [] });
+}
+
+/** Write both generated exports from the database (open + archive). */
+function writeBacklogExports(repoRoot: string, db: DatabaseSync): void {
+  const { open, archive } = splitBacklogStore(exportStore(db));
+  const openText = yamlStringify(open) + "\n";
+  const archiveText = yamlStringify(archive) + "\n";
+  writeFileSync(backlogPath(repoRoot), openText, "utf8");
+  writeFileSync(archivePath(repoRoot), archiveText, "utf8");
+  writeMeta(db, MIRROR_DIGEST_KEY, fileDigest(openText + archiveText));
 }
 
 export function loadBacklogEntry(

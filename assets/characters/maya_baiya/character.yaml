@@ -1,0 +1,40 @@
+schema: character-profile/1
+id: maya_baiya
+name: 白鸭
+identity:
+  era_region: 清代·北方县邑西郊白家庄（《聊斋志异》卷五）
+  role: 被偷被烹的白鸭；其羽毛成为天罚的载体，是全篇的视觉枢纽
+anchors:
+  face_shape:
+    value: 一只真实的白鸭——禽类四足站姿，鸭掌蹼，非拟人、不穿任何衣物、无人类站姿；圆头白鸭，扁喙橙黄，眼小而亮；ink-wash
+      下以一团湿白留形，喙部一点浓墨
+    basis: inferred
+    note: 原文仅「鸭」；白色为水墨可读性的定妆设定。
+  silhouette:
+    value: 体态丰圆，颈弯成 S 形，尾羽上翘；双足禽类站姿（绝无人类手臂或衣袍）
+    basis: inferred
+    note: 与人身新生的「茸生鸭毛」在形上呼应——同一团白。
+  hair:
+    value: 通身白羽，翅尖数根硬翎以重墨提形
+    basis: inferred
+    note: 水墨表现设定。
+  costume:
+    value: 无（羽即为衣）
+    basis: sourced
+    source: 原文「茸生鸭毛」——人身上生出的正是这种白羽
+  props:
+    value: 翎毛数支（飘落画面用）；梦中告诫者原文无形象描写，留白不入画
+    basis: sourced
+    source: 原文「盗邻鸭烹之」；梦中人不着形象（原文无描写，留白处理）
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-23T18:50:47.048Z

@@ -261,6 +261,33 @@ function findScenesYamlBlock(
  *  visual, and the structure check rejects a perfectly good translation.
  *  A model that drops the `visual:` key outright is repaired the same way
  *  (the key is re-inserted after the scene's `id:` line). */
+/** Repair plain YAML scalars the model emitted for translated scene
+ *  fields. An English caption like `Cache: 68 GB, volumes: 4 GB` is
+ *  invalid YAML unquoted (`: ` starts a nested mapping); quote only the
+ *  lines YAML would otherwise reject or mangle, leaving safe scalars and
+ *  block scalars untouched. */
+function normalizeTranslatedScalars(translatedMd: string): string {
+  const block = findScenesYamlBlock(translatedMd);
+  if (!block) return translatedMd;
+  const yaml = block.yaml
+    .split("\n")
+    .map((line) => {
+      const m = /^(\s*(?:caption|narration|title):\s*)(.+)$/.exec(line);
+      if (!m || m[1] === undefined || m[2] === undefined) return line;
+      const value = m[2];
+      if (/^[|>"'\[{&*!]/.test(value)) return line;
+      const quoted = pinYamlValue(value);
+      return quoted === value ? line : `${m[1]}${quoted}`;
+    })
+    .join("\n");
+  if (yaml === block.yaml) return translatedMd;
+  return (
+    translatedMd.slice(0, block.start) +
+    yaml +
+    translatedMd.slice(block.start + block.yaml.length)
+  );
+}
+
 function pinVisualLines(
   translatedMd: string,
   canonical: ParsedArticle,
@@ -1098,6 +1125,7 @@ export async function translateArticle(
         `translation came back empty from ${provider.name} — the model spent its whole output budget on reasoning (usage: ${JSON.stringify(res.usage)})`,
       );
     }
+    translatedMd = normalizeTranslatedScalars(translatedMd);
     const pin = pinVisualLines(translatedMd, canonical);
     translatedMd = pin.text;
     violations = [

@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: maiyou_ren
+name: 卖油人
+identity:
+  era_region: 清·蒲松龄《聊斋志异·拆楼人》所写明代秦中与何家
+  role: 秦中卖油小贩，因薄罪回话戆直被何冏卿杖杀；何家上梁之日出现在席前（无台词）
+anchors:
+  face_shape:
+    value: 黝黑脸膛，风吹日晒的粗粝肤色，眉粗眼直，嘴唇微厚，一副直愣愣的相貌
+    basis: sourced
+    source: 改编稿 scene_1「晒得黝黑的脸，嘴唇微张」、scene_8「黝黑脸膛」
+  silhouette:
+    value: 中等身材，肩背被挑担压得微驼，双手粗大
+    basis: inferred
+    note: 常年挑担走街的卖油小贩体态
+  hair:
+    value: 黑发用黑色布巾束起，额前露出
+    basis: inferred
+    note: 原文未写发式；明代市井小贩日常装束
+  costume:
+    value: 褐色粗布短褂，腰间系布带，深色长裤和布鞋
+    basis: sourced
+    source: 改编稿 scene_1「穿褐色粗布短褂」、scene_8「仍是先前那件褐色粗布短褂」
+  props:
+    value: 竹扁担和两只结着麻绳的黑釉油坛（县衙一场）；上梁日入门时两手空着
+    basis: sourced
+    source: 改编稿 scene_1「竹扁担和两只结着麻绳的黑釉油坛」
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T06:53:24.599Z

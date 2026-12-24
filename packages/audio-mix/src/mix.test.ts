@@ -87,6 +87,62 @@ describe("mixTracks (todo 1) — ffmpeg amix + sidechain ducking", () => {
     expect(parseFloat(stream.duration)).toBeGreaterThanOrEqual(1.9);
   });
 
+  it("resamples mixed-rate narrations before concatenating (24 kHz + 44.1 kHz)", async () => {
+    const dirMixed = mkdtempSync(path.join(tmpdir(), "video-mix-rate-"));
+    const low = path.join(dirMixed, "low.wav");
+    const high = path.join(dirMixed, "high.wav");
+    for (const [file, rate, freq] of [
+      [high, 44100, 440],
+      [low, 24000, 880],
+    ] as const) {
+      execFileSync(
+        "ffmpeg",
+        [
+          "-y",
+          "-f",
+          "lavfi",
+          "-i",
+          `sine=frequency=${freq}:duration=2`,
+          "-ar",
+          String(rate),
+          "-ac",
+          "1",
+          file,
+        ],
+        { stdio: "ignore" },
+      );
+    }
+    const bgmMixed = path.join(dirMixed, "bgm.wav");
+    writeFileSync(bgmMixed, wavSilence(2, 220));
+    const outPath = path.join(dirMixed, "out.wav");
+    await mixTracks({
+      narrationPaths: [high, low],
+      bgmPath: bgmMixed,
+      bgmAttenuationDb: -100,
+      outPath,
+    });
+    const probe = JSON.parse(
+      execFileSync(
+        "ffprobe",
+        [
+          "-v",
+          "error",
+          "-select_streams",
+          "a:0",
+          "-show_entries",
+          "stream=duration",
+          "-of",
+          "json",
+          outPath,
+        ],
+        { encoding: "utf8" },
+      ),
+    );
+    // 2 s + 2 s at one timeline. The concat demuxer played the 24 kHz file
+    // at 44.1 kHz and produced ~3.09 s.
+    expect(parseFloat(probe.streams[0].duration)).toBeGreaterThanOrEqual(3.9);
+  });
+
   it("supports multiple narration files concatenated into the mix", async () => {
     const outPath = path.join(dir, "out-multi.wav");
     await mixTracks({

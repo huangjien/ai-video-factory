@@ -1,5 +1,5 @@
 schema: model-prices/1
-updated: "2026-12-06"
+updated: "2026-12-24"
 # 价格表：人工核实为准（A）；账本（C）由 make 聚合后追加在 ledger 段。
 # source: measured > official > third-party；price 缺省 = 待核实（消费方按 unknown 处理，绝不当 0）。
 # tier: 人工档位 1=首选 2=备选 3=兜底（tier+price 参与链序，capability 约束仍先行）。
@@ -216,6 +216,17 @@ prices:
     plan: cloudflare-workers-ai
     note: "input $0.95/M、output $4.00/M；需 Workers Paid 或 AI Gateway 预付"
   # ── tts（条目顺序即网站展示链顺序）──
+  - provider: gemini
+    model: gemini-3.8-flash-tts
+    capability: tts
+    unit: per-minute
+    price: 0.0135
+    currency: usd
+    tier: 2
+    source: official
+    source_url: "https://ai.google.dev/gemini-api/docs/pricing"
+    verified: "2026-12-24"
+    note: "$9/M audio tokens（≈$0.00225/10s 音频 = $0.0135/分钟）+ $0.50/M 文本输入，2026-12-31 前；2027-01-01 起音频翻倍至 $18/M（$0.027/分钟），Batch 半价；有免费档（限速）"
   - provider: minimax
     model: speech-2.8-hd
     capability: tts

@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: maya_xiangmin
+name: 白家庄村民某
+identity:
+  era_region: 清代·北方县邑西郊白家庄（《聊斋志异》卷五）
+  role: 偷鸭煮食的村民，故事受罚者；由狡黠到窘迫再到老实
+anchors:
+  face_shape:
+    value: 三十上下瘦长脸，无须，塌肩缩脖，眼神躲闪；求人时眉飞色舞，被拆穿时五官皱作一团
+    basis: inferred
+    note: 原文仅称「居民某」，无外貌记载；面相为定妆设定。
+  silhouette:
+    value: 偏瘦单薄，微微弓背，双手惯于拢在袖中；挠痒时动作急促局促
+    basis: inferred
+    note: 「至夜觉肤痒」「某益窘」的动作节奏设定。
+  hair:
+    value: 杂色短发挽髻，插一根木簪，鬓边散乱
+    basis: inferred
+    note: 清代北方农家便服发式设定。
+  costume:
+    value: 洗得发白的灰褐粗布短褐——上衣仅及胯、不过膝，内着长裤，腰系粗布带，裤脚扎紧，布鞋沾泥；不是长衫
+    basis: inferred
+    note: 与邻翁的深色长衫形成身份与节奏对比。
+  props:
+    value: 空陶碗与鸭骨（第一场）；衣襟下隐现的鸭毛斑（病中标志，ink-wash 下以淡墨点表现）
+    basis: sourced
+    source: 原文「盗邻鸭烹之」「茸生鸭毛，触之则痛」
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-23T18:50:46.594Z

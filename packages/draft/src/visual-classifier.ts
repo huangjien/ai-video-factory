@@ -22,7 +22,11 @@
  */
 
 /** The component names an article's `component:` field may name. */
-export const ROUTABLE_COMPONENTS = ["Title", "ImageBackground"] as const;
+export const ROUTABLE_COMPONENTS = [
+  "Title",
+  "ImageBackground",
+  "CodeBlock",
+] as const;
 
 /** A component name as it travels through the draft pipeline. Deliberately
  *  a string: hand-edited storyboards and the image switch may carry names

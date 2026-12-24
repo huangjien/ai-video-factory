@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: gongren_ming
+name: 宫人（内侍）
+identity:
+  era_region: 明代万历宫廷（《聊斋志异·大鼠》）
+  role: 旁观者与见证人；门缝偷看、开门急看鼠首，替观众执行「潜窥」与「启扉」两个动作
+anchors:
+  face_shape:
+    value: 中年男性面孔，无须（内侍），眉目平平不抢戏；惊时嘴微张
+    basis: inferred
+    note: 原文只言「眾」「宮人」；定为宫中内侍，无须是宦官定妆设定
+  hair:
+    value: 头戴乌纱小帽，帽檐齐眉，两翅贴后
+    basis: inferred
+    note: 明代内侍常服冠帽的通行画法，水墨中仅两三笔示意
+  silhouette:
+    value: 身形瘦长微驼，袖手侍立；偷看时半蹲侧身贴门，开门时双手推扉身体前倾
+    basis: inferred
+    note: 「闔其扉，潛窺之」「啟扉急視」两个动作的体态需要
+  costume:
+    value: 青灰曳撒，立领窄袖，腰间一条乌角带；衣色近墨，与白猫灰鼠拉开层次
+    basis: inferred
+    note: 明代内侍常服的简化水墨画法，不绣纹不描金
+  props:
+    value: 无随身道具；门扉是它的动作道具
+    basis: inferred
+    note: 只做窥与启两个动作
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-22T09:01:25.732Z

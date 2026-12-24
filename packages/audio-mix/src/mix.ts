@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { promisify } from "node:util";
-import { mkdir, mkdtemp, writeFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
 import { probeAudioDuration } from "@video/media";
 
@@ -70,11 +70,31 @@ async function concatNarration(
 ): Promise<string> {
   const tmpNarration = path.join(tmpDir, "narration.wav");
   const lengths = opts.narrationMinimumDurationsSec;
+  // Always resample through the concat FILTER. The concat demuxer copies
+  // the first file's stream parameters onto every later file: a 24 kHz
+  // Gemini narration followed by a 44.1 kHz Edge dub (or vice versa) was
+  // played at the wrong rate and truncated the mixed track (2026-12-24:
+  // a 167 s film shipped with a 117 s audio stream). One input needs no
+  // concat filter, just the same resample.
   let args: string[];
-  if (lengths?.some((duration) => duration !== undefined)) {
+  if (opts.narrationPaths.length === 1) {
+    args = ["-i", opts.narrationPaths[0]!];
+    const duration = lengths?.[0];
+    if (
+      typeof duration === "number" &&
+      Number.isFinite(duration) &&
+      duration > 0
+    ) {
+      args = [
+        ...args,
+        "-af",
+        `aformat=sample_rates=44100:channel_layouts=mono,asetpts=PTS-STARTPTS,apad=whole_dur=${duration}`,
+      ];
+    }
+  } else {
     const labels = opts.narrationPaths.map((_, index) => `[scene${index}]`);
     const filters = labels.map((label, index) => {
-      const duration = lengths[index];
+      const duration = lengths?.[index];
       const pad =
         typeof duration === "number" &&
         Number.isFinite(duration) &&
@@ -91,16 +111,6 @@ async function concatNarration(
       "-map",
       "[out]",
     ];
-  } else {
-    const listFile = path.join(tmpDir, "list.txt");
-    await writeFile(
-      listFile,
-      opts.narrationPaths
-        .map((file) => `file '${file.replace(/'/g, "'\\''")}'`)
-        .join("\n"),
-      "utf8",
-    );
-    args = ["-f", "concat", "-safe", "0", "-i", listFile];
   }
   await execFileAsync(
     "ffmpeg",

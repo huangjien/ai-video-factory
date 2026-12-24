@@ -13,6 +13,12 @@ export interface CodeBlockProps {
   /** Optional file name / path rendered in a "window chrome" bar
    *  above the code (e.g. `agent.ts` or `src/agent.py`). */
   fileName?: string;
+  /** Show the left gutter with 1-based line numbers (default true).
+   *  Terminal transcripts set false so the chrome reads as a shell. */
+  lineNumbers?: boolean;
+  /** Layout variant: the default code-editor card, or a larger terminal
+   *  window over a computer-desktop backdrop. */
+  layout?: "editor" | "terminal";
   startFrame: number;
   durationInFrames: number;
   frame: number;
@@ -92,8 +98,11 @@ export const CodeBlock: FC<CodeBlockProps> = ({
   code,
   highlightLines = [],
   fileName,
+  lineNumbers = true,
+  layout = "editor",
   frame,
 }) => {
+  const terminal = layout === "terminal";
   const lines = code.split("\n");
   const opacity = fade(frame);
   const lineNumberWidth = 48;
@@ -106,14 +115,127 @@ export const CodeBlock: FC<CodeBlockProps> = ({
         opacity,
       }}
     >
+      {terminal ? (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(135deg, #07111C 0%, #0D1D2B 50%, #102A33 100%)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "radial-gradient(circle at 18% 28%, rgba(34,255,34,0.12), transparent 36%), radial-gradient(circle at 82% 72%, rgba(56,189,248,0.16), transparent 40%)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
+              backgroundSize: "72px 72px",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 46,
+              backgroundColor: "rgba(4,10,16,0.72)",
+              borderBottom: "1px solid rgba(255,255,255,0.08)",
+              display: "flex",
+              alignItems: "center",
+              padding: "0 26px",
+              gap: 12,
+            }}
+          >
+            <span
+              style={{
+                width: 12,
+                height: 12,
+                borderRadius: "50%",
+                backgroundColor: "#33FF66",
+              }}
+            />
+            <span
+              style={{
+                width: 86,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: "rgba(255,255,255,0.18)",
+              }}
+            />
+            <span style={{ flex: 1 }} />
+            <span
+              style={{
+                width: 54,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: "rgba(255,255,255,0.16)",
+              }}
+            />
+            <span
+              style={{
+                width: 22,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: "rgba(255,255,255,0.12)",
+              }}
+            />
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              bottom: 28,
+              left: 28,
+              display: "flex",
+              gap: 12,
+              padding: "12px 14px",
+              borderRadius: 18,
+              backgroundColor: "rgba(5,12,18,0.58)",
+              border: "1px solid rgba(255,255,255,0.12)",
+              boxShadow: "0 12px 32px rgba(0,0,0,0.35)",
+            }}
+          >
+            {["#4E8CFF", "#33C27F", "#F4B740", "#A855F7", "#EC4899", "#22D3EE"].map(
+              (c, i) => (
+                <span
+                  key={i}
+                  style={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: 10,
+                    backgroundColor: c,
+                    boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
+                  }}
+                />
+              ),
+            )}
+          </div>
+        </>
+      ) : null}
       <div
         style={{
-          width: 1480,
-          backgroundColor: "#1E1E1E",
-          borderRadius: 12,
-          border: `1px solid ${theme.colors.secondary}33`,
-          boxShadow:
-            "0 24px 56px rgba(0,0,0,0.32), 0 4px 12px rgba(0,0,0,0.18)",
+          position: "relative",
+          zIndex: 1,
+          width: terminal ? 1680 : 1480,
+          minHeight: terminal ? 320 : undefined,
+          backgroundColor: terminal ? "#0C110D" : "#1E1E1E",
+          borderRadius: terminal ? 16 : 12,
+          border: terminal
+            ? `1px solid ${theme.colors.accent}44`
+            : `1px solid ${theme.colors.secondary}33`,
+          boxShadow: terminal
+            ? "0 32px 80px rgba(0,0,0,0.55), 0 6px 18px rgba(0,0,0,0.4)"
+            : "0 24px 56px rgba(0,0,0,0.32), 0 4px 12px rgba(0,0,0,0.18)",
           overflow: "hidden",
         }}
       >
@@ -124,53 +246,49 @@ export const CodeBlock: FC<CodeBlockProps> = ({
         {fileName !== undefined ? (
           <div
             style={{
-              padding: "10px 18px",
-              backgroundColor: "#252526",
-              borderBottom: "1px solid #333",
+              padding: terminal ? "14px 24px" : "10px 18px",
+              backgroundColor: terminal ? "#151D16" : "#252526",
+              borderBottom: terminal
+                ? "1px solid rgba(34,255,34,0.16)"
+                : "1px solid #333",
               display: "flex",
               alignItems: "center",
-              gap: 12,
-              color: "#9CDCFE",
+              gap: terminal ? 14 : 12,
+              color: terminal ? "#8FE39A" : "#9CDCFE",
               fontFamily: theme.typography.code.fontFamily,
-              fontSize: 16,
+              fontSize: terminal ? 18 : 16,
             }}
           >
-            <div style={{ display: "flex", gap: 6 }}>
-              <span
-                style={{
-                  width: 11,
-                  height: 11,
-                  borderRadius: "50%",
-                  backgroundColor: "#FF5F57",
-                }}
-              />
-              <span
-                style={{
-                  width: 11,
-                  height: 11,
-                  borderRadius: "50%",
-                  backgroundColor: "#FEBC2E",
-                }}
-              />
-              <span
-                style={{
-                  width: 11,
-                  height: 11,
-                  borderRadius: "50%",
-                  backgroundColor: "#28C840",
-                }}
-              />
+            <div style={{ display: "flex", gap: 7 }}>
+              {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
+                <span
+                  key={c}
+                  style={{
+                    width: terminal ? 13 : 11,
+                    height: terminal ? 13 : 11,
+                    borderRadius: "50%",
+                    backgroundColor: c,
+                  }}
+                />
+              ))}
             </div>
-            <div style={{ marginLeft: 8, fontSize: 15 }}>{fileName}</div>
+            <div
+              style={{
+                marginLeft: 8,
+                fontSize: terminal ? 17 : 15,
+              }}
+            >
+              {fileName}
+            </div>
           </div>
         ) : null}
         <div
           style={{
-            padding: "24px 0",
+            padding: terminal ? "34px 0" : "24px 0",
             fontFamily: theme.typography.code.fontFamily,
-            fontSize: 26,
-            lineHeight: 1.45,
-            color: "#D4D4D4",
+            fontSize: terminal ? 34 : 26,
+            lineHeight: terminal ? 1.5 : 1.45,
+            color: terminal ? "#E6F2E6" : "#D4D4D4",
           }}
         >
           {lines.map((line, i) => {
@@ -180,8 +298,8 @@ export const CodeBlock: FC<CodeBlockProps> = ({
                 key={i}
                 style={{
                   display: "flex",
-                  paddingLeft: 18,
-                  paddingRight: 18,
+                  paddingLeft: terminal ? 28 : 18,
+                  paddingRight: terminal ? 28 : 18,
                   backgroundColor: isHighlighted
                     ? `${theme.colors.accent}1A`
                     : "transparent",
@@ -190,18 +308,20 @@ export const CodeBlock: FC<CodeBlockProps> = ({
                     : "3px solid transparent",
                 }}
               >
-                <span
-                  style={{
-                    width: lineNumberWidth,
-                    color: isHighlighted ? theme.colors.accent : "#6B7280",
-                    fontWeight: 600,
-                    textAlign: "right",
-                    paddingRight: 16,
-                    userSelect: "none",
-                  }}
-                >
-                  {i + 1}
-                </span>
+                {lineNumbers ? (
+                  <span
+                    style={{
+                      width: lineNumberWidth,
+                      color: isHighlighted ? theme.colors.accent : "#6B7280",
+                      fontWeight: 600,
+                      textAlign: "right",
+                      paddingRight: 16,
+                      userSelect: "none",
+                    }}
+                  >
+                    {i + 1}
+                  </span>
+                ) : null}
                 <span style={{ flex: 1, whiteSpace: "pre" }}>
                   {tokenize(line).map((tok, j) => (
                     <span

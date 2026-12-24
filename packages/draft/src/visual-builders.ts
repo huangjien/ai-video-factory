@@ -209,6 +209,17 @@ const buildImageBackground: VisualPropsBuilder = (scene) => {
   };
 };
 
+const buildCodeBlock: VisualPropsBuilder = (scene) => ({
+  code: scene.code ?? scene.caption,
+  ...(scene.code_file_name !== undefined
+    ? { fileName: scene.code_file_name }
+    : {}),
+  ...(scene.code_line_numbers !== undefined
+    ? { lineNumbers: scene.code_line_numbers }
+    : {}),
+  ...(scene.code_layout !== undefined ? { layout: scene.code_layout } : {}),
+});
+
 // ---------------------------------------------------------------------------
 // DoodleScene — hand-drawn canvas (v0.2 renderer family). Shapes are picked
 // deterministically from the scene text (seeded — no Math.random), spread
@@ -284,4 +295,5 @@ export const VISUAL_BUILDERS: Record<string, VisualPropsBuilder> = {
   Title: buildTitle,
   DoodleScene: buildDoodleScene,
   ImageBackground: buildImageBackground,
+  CodeBlock: buildCodeBlock,
 };

@@ -47,24 +47,25 @@ openai_compat:
     paid: true
 
 draft:
-  # 2026-12-18 (Plan A): OpenAI and Gemini leave the author pool —
-  # openai is pay-as-you-go and gemini's credits are spent. GLM writes the
-  # article, MiniMax judges it, so the scoring stays cross-model.
-  # Randomly select among these providers that have API keys.
-  # 2026-12-20: deepseek joins the pool (user request) — diversity, not
-  # capability: a different generator per film means a different failure
-  # mode per film.
-  generator_pool: [glm, deepseek]
-  # 2026-12-18 (Plan B): the cost-ordered chain each role walks when its
-  # provider fails. Order = plan tier: flat plan (MiniMax) → weekly plan
-  # (GLM) → pay-as-you-go (DeepSeek CNY, OpenAI, Gemini). The author's fallback never
-  # lands on the judge, and a paid provider is only reachable when
-  # allow_paid is on.
-  author_chain: [minimax, glm, deepseek, openai, gemini]
+  # 2026-12-22 (user decision): premium models write round one — GPT and
+  # Gemini lead the pool. A faithful first draft avoids regeneration
+  # rounds, so the TOTAL bill drops even though each call costs more
+  # (evidence 2026-12-22: minimax's 大鼠 draft failed the fiction gate on
+  # beat fidelity; gpt-6.3-astra's 不拿武器的军官 passed clean in one
+  # round). GLM/DeepSeek/MiniMax drop out of first-round authoring and
+  # only serve as fallback when both premium tiers fail. When the loop
+  # regenerates, the surgical reviser redesigns only the failing part
+  # (draft-article-revise.md contract) — the same premium provider runs
+  # it. Judge stays MiniMax: cross-model scoring on a flat plan.
+  # 2026-12-18 (Plan A) and 2026-12-20 (deepseek diversity) are reversed
+  # by this change; history kept in git.
+  generator_pool: [openai, gemini]
+  # Fallback order when the pool pick fails: premium tiers first, cheap
+  # plans last. The author's fallback never lands on the judge.
+  author_chain: [openai, gemini, glm, deepseek, minimax]
   judge_chain: [minimax, glm, deepseek, openai, gemini]
-  # Pay-as-you-go is opt-in: without it a run that cannot get a free tier
-  # stops with a message instead of spending.
-  allow_paid: false
+  # Premium drafting is pay-as-you-go — the gate stays open (2026-12-22).
+  allow_paid: true
 
 # 2026-12-18 (Plan A): the seats of the backlog ranking panel. The paid
 # editors leave; MiniMax (flat plan) and GLM (weekly plan) take the seats.
@@ -148,7 +149,7 @@ models:
   # the article judge (minimax), research, scripts, storyboards, reviews.
   chat:
     glm: glm-5.4
-    openai: gpt-6.2-sol
+    openai: gpt-6.3-astra
     gemini: gemini-3.5-flash
     minimax: MiniMax-M3
     # deepseek 的模型 id 自包含在下方 openai_compat.deepseek.model ——

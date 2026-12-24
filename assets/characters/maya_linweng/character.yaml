@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: maya_linweng
+name: 邻翁
+identity:
+  era_region: 清代·北方县邑西郊白家庄（《聊斋志异》卷五）
+  role: 失鸭的邻家老翁，素雅量——丢了东西从不声张；全篇喜剧的慢节奏一极
+anchors:
+  face_shape:
+    value: 六十开外圆脸老者，眉白须长，眼角耷拉含笑；听人说话时眯眼慢慢摇头，笑起来先动嘴角后出声
+    basis: inferred
+    note: 原文仅「邻翁」；「素雅量，每失物未尝征于声色」转译为宽厚面相设定。
+  silhouette:
+    value: 微胖敦实，站姿安稳，双手好背在身后；动作永远比村民慢半拍
+    basis: inferred
+    note: 与村民「益窘」的急促节奏做对比的定妆设定。
+  hair:
+    value: 白发挽髻罩瓜皮小帽，长髯稀疏下垂
+    basis: inferred
+    note: 清代北方老农常见装束设定。
+  costume:
+    value: 深蓝色布面长衫，外罩酱色坎肩，布鞋干净；袖口宽大，笑时好拢袖
+    basis: inferred
+    note: 与村民短褐区分身份与年辈。
+  props:
+    value: 一只白鸭（开场被偷，仅在回忆画面）；笑时抬起的一根手指（「谁有闲气骂恶人」的伴奏）
+    basis: sourced
+    source: 原文「盗邻鸭」「翁笑曰：谁有閒氣罵惡人。卒不罵」「翁乃罵」
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-23T18:50:46.824Z

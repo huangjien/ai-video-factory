@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: chang_e
+name: 嫦娥
+identity:
+  era_region: 上古神话·汉代典故（《淮南子·览冥训》）
+  role: 偷服不死药奔月者，「长生到手之后是孤独」的第一主角
+anchors:
+  face_shape:
+    value: 二十余岁女子，眉目清冷沉静，唇色微淡，神色里有一层不肯说破的怅然
+    basis: inferred
+    source: 原文无外貌记载；「应悔偷灵药，碧海青天夜夜心」（李商隐《嫦娥》）定情绪基调
+    note: 全片她是被同情的对象，不做妖妃化处理。
+  silhouette:
+    value: 身形颀长，飘带长裙，动态多为离地悬浮或独坐倚栏，衣带永远向月亮方向流动
+    basis: sourced
+    source: 改编稿 scene_1「双脚已经离开庭院的石阶，飘起的衣带指向画面右上方的圆月」
+  hair:
+    value: 黑发绾高髻，插素色玉簪，发丝整齐不散
+    basis: inferred
+    note: 汉代女子高髻形制设定。
+  costume:
+    value: 浅青色交领长裙，宽袖束腰，裙裾及地，衣料有绢的轻透感
+    basis: sourced
+    source: 改编稿 scene_1/scene_4「浅青色交领长裙」
+  props:
+    value: 盛不死药的小玉盏（scene_1）；月宫白石栏杆与桂花（scene_4）
+    basis: sourced
+    source: 改编稿 scene_1「盛药的小玉盏」、scene_4「白石栏杆」「桂花」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-22T21:46:48.697Z

@@ -1156,6 +1156,10 @@ export async function deriveStoryboardSync(
           visual: s.visual,
           narration: s.narration,
           component: s.component,
+          code: s.code,
+          code_file_name: s.code_file_name,
+          code_line_numbers: s.code_line_numbers,
+          code_layout: s.code_layout,
         })),
       }),
     )

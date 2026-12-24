@@ -340,6 +340,29 @@ describe("translateArticle", () => {
     }
   });
 
+  it("quotes translated captions whose English text contains a colon", async () => {
+    const root = await makeProject();
+    try {
+      const res = await translateArticle({
+        projectRoot: root,
+        targetLang: "en-US",
+        provider: fakeProvider(() =>
+          TRANSLATED().replace(
+            "caption: Title scene",
+            "caption: Cache: 68 GB, volumes: 4 GB",
+          ),
+        ),
+        voice: "en-US-ChristopherNeural",
+      });
+      const article = readFileSync(res.articlePath, "utf8");
+      expect(article).toContain(
+        'caption: "Cache: 68 GB, volumes: 4 GB"',
+      );
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("creates an l10n workdir with pinned visuals, rewritten frontmatter, swapped voice, and its own copy of the image store", async () => {
     const root = await makeProject();
     await writeFile(

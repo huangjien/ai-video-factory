@@ -1,0 +1,51 @@
+schema: character-profile/1
+id: rahu
+name: 罗睺
+identity:
+  era_region: 印度神话·阿修罗
+  role: 偷饮甘露被斩成两截、只剩一颗头颅仍追逐日月——「长生到手之后是残缺」的主角
+anchors:
+  face_shape:
+    value: 阿修罗面容，怒目獠牙，头戴金饰，表情里怒意大于痛苦；断头形态下颈断口平整如切，不做血腥特写
+    basis: sourced
+    source: 改编稿 scene_16「只留下了一颗头」「仇恨倒跟着那颗头活了下来」
+    note: 原典他有那伽（龙蛇）血统。
+  silhouette:
+    value: 完整形态是魁梧的阿修罗身形（甘露宴上）；被斩后只剩一颗头颅与一条龙尾虚影，在星空中拖出弧线追逐日月
+    basis: sourced
+    source: 改编稿 scene_14「把一只浅金杯送到唇边」、scene_17「他追上来，一口吞下太阳（或月亮）」
+  hair:
+    value: 黑发怒张如焰，缠少量金饰
+    basis: inferred
+    note: 阿修罗的神性残余与野性并存。
+  costume:
+    value: 印度式神装：靛蓝与茜红配色，金璎珞与臂钏，腰间金带；颈部断口下缘残留一圈金璎珞（断头形态仅存此一处衣装痕迹）
+    basis: inferred
+    note: 甘露宴上的盛装；不用中式交领，区别于嫦娥的汉代服饰体系。
+  props:
+    value: 浅金甘露杯（scene_14 他举杯饮到一半）
+    basis: sourced
+    source: 改编稿 scene_14「把一只浅金杯送到唇边」
+variants:
+  - id: rahu__severed-head
+    label: 断头形态（甘露宴被斩之后，只剩头颅追日月）
+    anchors:
+      silhouette:
+        value: 一颗悬浮的头颅，没有身体；颈断口平整，断口边缘残留一圈金璎珞，头后拖着一条渐淡的龙尾虚影
+        basis: sourced
+        source: 改编稿 scene_16「只留下了一颗头」、scene_17 追逐日月
+      costume:
+        value: 无身体无衣装，仅颈部断口边缘一圈金璎珞
+        basis: inferred
+        note: 断口处理干净，画面不做血腥。
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-22T21:46:49.141Z
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg

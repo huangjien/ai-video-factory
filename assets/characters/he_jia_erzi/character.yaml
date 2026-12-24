@@ -1,0 +1,43 @@
+schema: character-profile/1
+id: he_jia_erzi
+name: 何家儿子
+identity:
+  era_region: 清·蒲松龄《聊斋志异·拆楼人》所写明代何家
+  role: 何冏卿之妾所生子；长大后最顽、荡其家，后佣为人役，每得钱数文辄买香油食之（无台词）
+anchors:
+  face_shape:
+    value: 青年男子，脸形清瘦，眉眼间带几分何冏卿的瘦长轮廓，神情轻浮顽劣
+    basis: inferred
+    note: 原文未写相貌；依「最顽，荡其家」及父子视觉线索设定
+  silhouette:
+    value: 清瘦身形，做佣工后肩背微躬、多蹲姿
+    basis: inferred
+    note: 败家后沦落为佣工的身份落差
+  hair:
+    value: 黑发束成小髻，未加冠
+    basis: inferred
+    note: 无官职的市井青年发式
+  costume:
+    value: 败家时穿旧的靛青直身长衣；佣工时穿磨旧褐色短褐
+    basis: sourced
+    source: 改编稿 scene_12「磨旧的衣摆」、scene_13「穿着磨旧的短褐」
+  props:
+    value: 几枚铜钱、小瓷瓶香油（油铺一场）
+    basis: sourced
+    source: 改编稿 scene_13「把几枚铜钱排在木板上」「舀起一勺香油往小瓷瓶里灌」
+variants:
+  - id: he_jia_erzi__laborer
+    label: 佣工（败家之后）
+    period: 荡其家之后
+    anchors:
+      costume:
+        value: 磨旧的褐色短褐，深色长裤，布鞋
+        basis: sourced
+        source: 改编稿 scene_13「穿着磨旧的短褐」
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T06:53:24.815Z

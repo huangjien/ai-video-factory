@@ -1,0 +1,53 @@
+schema: character-profile/1
+id: tithonus
+name: 提托诺斯
+identity:
+  era_region: 希腊神话·特洛伊王子
+  role: 得到宙斯应允的永生却漏掉「不老」——「长生到手之后是衰败」的主角
+anchors:
+  face_shape:
+    value: 老者面容，深陷的眼窝与铍褶里仍留着年轻人轮廓的残影，眼神疲惫而清醒
+    basis: sourced
+    source: 改编稿 scene_9「他老了，一天比一天老」「还留着一点年轻人的影子」
+    note: 原型故事他本是美少年；画面要同时读出「曾是青年」与「如今极老」。
+  silhouette:
+    value: 佝偻收窄的身形，裹在宽大旧袍里显得空荡，像衣服忘了带上人
+    basis: inferred
+    note: 「他向宙斯讨一个说法」的段落需要能撑起整个画面的孤独姿态。
+  hair:
+    value: 全白稀疏长发与长须，发丝干枯
+    basis: sourced
+    source: 改编稿 scene_9「头发白了，牙齿掉了，声音也哑了」
+  costume:
+    value: 褪色的希腊式长袍（希顿），边缘磨破，袍色从原本的贵胄深色洗成灰白
+    basis: inferred
+    note: 特洛伊王子出身与漫长岁月的磨损对比。
+  props:
+    value: 蝉（他最终缩小成的那只小虫，停在他肩头或窗棂）
+    basis: sourced
+    source: 改编稿 scene_10「变成了一只蝉，在枝头没完没了地叫」
+variants:
+  - id: tithonus__young
+    label: 年轻形态（厄俄斯初遇时的特洛伊王子）
+    period: 特洛伊王朝时期
+    anchors:
+      face_shape:
+        value: 二十余岁青年，面容俊朗，下颌干净无须，眼神明亮温和
+        basis: sourced
+        source: 改编稿 scene_10「年轻王子」「深褐色的卷发」
+        note: 原型即被厄俄斯爱上的美少年。
+      hair:
+        value: 深褐色浓密卷发，被海风吹起，无白发
+        basis: sourced
+        source: 改编稿 scene_10「深褐色的卷发被海风吹起」
+      silhouette:
+        value: 挺拔青年身形，与厄俄斯并肩而坐
+        basis: sourced
+        source: 改编稿 scene_10「两人并肩坐在大海尽头的岩岸上」
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-22T21:46:48.926Z

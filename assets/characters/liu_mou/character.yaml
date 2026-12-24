@@ -1,0 +1,60 @@
+schema: character-profile/1
+id: liu_mou
+name: 刘某
+identity:
+  era_region: 清初·蒲松龄《聊斋志异·酒虫》所写山东长山富户
+  role: 长山刘氏，生得肥胖、嗜酒，每独酌辄尽一瓮；被番僧点破肚里有酒虫，引出虫后厌酒体瘦、家道日贫
+anchors:
+  face_shape:
+    value: 圆脸丰颊，又白又胖，眉目温和，带着嗜酒的懒散富态
+    basis: sourced
+    source: 改编稿 scene_2「圆脸丰颊」「生得又白又胖」、scene_5「低头看看自己的肚子」
+  silhouette:
+    value: 体形肥胖，腹部隆起，动作迟缓
+    basis: sourced
+    source: 原文「體肥嗜飲」；改编稿 scene_2「隆起肚子」、scene_7「圆滚滚的肚子」
+  hair:
+    value: 清初山东男子发式，前额剃发、脑后垂辫，常戴一顶深褐布帽
+    basis: inferred
+    note: 原文未写发式；故事为清初山东长山，按当时男子常服设定
+  costume:
+    value: 靛青棉布长衫，宽大松软，靛青布裤，黑布鞋
+    basis: sourced
+    source: 改编稿 scene_2「靛青布长衫」「棉布细密的经纬」、scene_8「靛青布衫」
+  props:
+    value: 褐釉大酒瓮、粗瓷酒碗（独饮场景）
+    basis: sourced
+    source: 改编稿 scene_1「褐釉大酒瓮」、scene_2「粗瓷酒碗」
+voice:
+  zh-CN:
+    voice_id: zh-CN-YunxiNeural
+    provider: edge
+    note: 热心憨厚的男声——合嗜酒富户的憨态；旁白用 Gemini Charon（角色档案暂不支持 gemini 声部，走 Edge 声部）
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: warm, casual 男声——对应中文憨厚声线；英文旁白同为 Charon
+variants:
+  - id: liu_mou__gaunt
+    label: 取虫后（消瘦）
+    period: 取出酒虫之后
+    anchors:
+      face_shape:
+        value: 面颊清瘦，神色憔悴，眉宇低沉
+        basis: sourced
+        source: 改编稿 scene_17「消瘦下来的刘某」「皱着眉」、scene_19「瘦削的刘某」
+      silhouette:
+        value: 身形消瘦，原先的长衫松垮垮垂在肩头
+        basis: sourced
+        source: 改编稿 scene_17「原先紧绷的靛青长衫如今松垮垮地垂在肩头」
+      costume:
+        value: 同一件靛青棉布长衫，如今松垮旧暗，靛青布裤，黑布鞋
+        basis: sourced
+        source: 改编稿 scene_17「靛青长衫」、scene_19「空落落的堂屋」
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T10:22:35.008Z

@@ -183,6 +183,15 @@ export const SceneBlockSchema = z
              *  back to keyword classification. Optional — most scenes
              *  are generated illustrations. */
             component: z.string().optional(),
+            /** Code text for an explicit `component: CodeBlock` scene. */
+            code: z.string().min(1).optional(),
+            /** Window-chrome label for a CodeBlock scene (e.g. "terminal"). */
+            code_file_name: z.string().min(1).optional(),
+            /** Line-number gutter; set false for terminal transcripts. */
+            code_line_numbers: z.boolean().optional(),
+            /** CodeBlock layout: "terminal" enlarges the window and draws
+             *  a desktop backdrop (default "editor"). */
+            code_layout: z.enum(["editor", "terminal"]).optional(),
             /** CS-12: the characters on screen, cited by their stable
              *  character-bible id and (optionally) the appearance variant.
              *  The image brief then splices that character's anchors in, so

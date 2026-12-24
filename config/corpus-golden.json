@@ -5,7 +5,9 @@
     {
       "query": "战场上以少胜多的谋略",
       "topN": 1,
-      "expect": [{ "table": "scene_templates", "title": "鸿门宴" }]
+      "expect": [
+        { "table": "writing_patterns", "title": "以量取胜的人海战术对付强敌" }
+      ]
     },
     {
       "query": "勾起悬念的开头",

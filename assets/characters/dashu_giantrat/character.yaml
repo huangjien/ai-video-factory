@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: dashu_giantrat
+name: 大鼠
+identity:
+  era_region: 明代万历宫廷（《聊斋志异·大鼠》，宫中为害）
+  role: 反派；性烈好斗，先扑后衰，力竭被歼；全片无台词，动作叙事
+anchors:
+  face_shape:
+    value: 面长吻尖，两颗绿豆眼窄而亮，怒时龇出细齿；须长过体半，根根见墨
+    basis: inferred
+    note: 原文未写五官；凶相由龇齿与窄瞳示意，「怒奔之」需怒相可用
+  hair:
+    value: 通体灰褐短毛，背脊一道深墨从颈到尾；腹侧转灰白
+    basis: inferred
+    note: 原文未记毛色；灰褐与狮猫雪白成画面两极
+  silhouette:
+    value: 体量大与猫等：肩背几乎同高，硕腹下垂接近地面；奔扑时后腿蹬直全身拉长，喘时腹部一起一伏
+    basis: sourced
+    source: 原文「大與貓等」「碩腹似喘」「鼠跳擲漸遲」
+  costume:
+    value: 无衣饰
+    basis: inferred
+    note: 宫中鼠，不另加饰物
+  props:
+    value: 无随身道具
+    basis: inferred
+    note: 空手斗猫
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-22T09:01:25.511Z

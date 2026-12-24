@@ -105,8 +105,9 @@ ink-wash:
     - Keep the main person, animal, or object at a readable foreground or middle-ground scale. Give it a clear silhouette and visible gesture; do not turn a central person into a tiny distant traveler.
     - Use open negative space and a few deliberate brush marks. Let mist and landscape frame the focal subject instead of competing with it.
     - Use one quiet light direction and simple layered depth. Avoid calligraphy, seals, writing, decorative marks, or photorealistic detail.
+    - The result must read as a painting on paper at first glance. If it could pass for a photograph or a 3D render, the style has failed — push the brushwork and flat washes harder.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
-  promptSuffix: expressive ink-wash painting, black brush contours and controlled gray washes on warm rice paper, readable foreground subject with clear silhouette and gesture, misty landscape kept subordinate, restrained cinnabar accent, generous negative space, quiet lower third, no text, no letters, no calligraphy, no seals
+  promptSuffix: 'traditional Chinese ink-wash painting on rice paper — this is a PAINTING, not a photograph — visible brush strokes, ink gradations and paper grain everywhere, no photographic realism, no photorealistic textures, no 3D rendering, no cinematic depth of field, no lens blur, black brush contours and controlled gray washes, readable foreground subject with clear silhouette and gesture, misty landscape kept subordinate, restrained cinnabar accent, generous negative space, quiet lower third, no text, no letters, no calligraphy, no seals'
 clay-3d:
   systemBlock: |-
     Style: CLAY 3D STOP-MOTION (soft handcrafted mode).

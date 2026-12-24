@@ -208,9 +208,11 @@ values fall back to `paper-light` (the v0.4.3 default) at render time and
 ### Sync to the website Data API
 
 The [assets wiki](assets/wiki/index.md) tracks each file by path and SHA-256.
-After editing assets, run `pnpm assets:wiki` and commit the updated index with
-the files. CI checks the index against the checkout. Update the linked catalog
-notes when a change affects usage, licensing, or casting guidance.
+After editing assets, run `pnpm assets:wiki` (the `.githooks/pre-commit` hook
+also refreshes and stages it whenever a commit includes `assets/`). CI
+regenerates the index itself, so a missed refresh never fails a push. Update
+the linked catalog notes when a change affects usage, licensing, or casting
+guidance.
 
 Load a Data API token with write access into `DATA_API_TOKEN` to sync:
 

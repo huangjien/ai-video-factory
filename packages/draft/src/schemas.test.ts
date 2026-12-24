@@ -439,6 +439,37 @@ describe("articleToStoryboardYaml (VDSL sync)", () => {
     expect(parsed.scenes[0]?.visual.component).toBe("ImageBackground");
   });
 
+  it("explicit CodeBlock emits the authored code prop", () => {
+    const withCode: ParsedArticle = {
+      ...fixture,
+      scenes: fixture.scenes.map((s, i) =>
+        i === 1
+          ? {
+              ...s,
+              component: "CodeBlock",
+              code: "docker volume prune",
+              code_file_name: "terminal",
+              code_line_numbers: false,
+              code_layout: "terminal",
+            }
+          : s,
+      ),
+    };
+    const yaml = articleToStoryboardYaml(withCode);
+    const parsed = parseYaml(yaml) as {
+      scenes: {
+        visual: { component: string; props: Record<string, unknown> };
+      }[];
+    };
+    expect(parsed.scenes[1]?.visual.component).toBe("CodeBlock");
+    expect(parsed.scenes[1]?.visual.props["code"]).toBe(
+      "docker volume prune",
+    );
+    expect(parsed.scenes[1]?.visual.props["fileName"]).toBe("terminal");
+    expect(parsed.scenes[1]?.visual.props["lineNumbers"]).toBe(false);
+    expect(parsed.scenes[1]?.visual.props["layout"]).toBe("terminal");
+  });
+
   it("unknown component name warns and falls back to keyword classification", () => {
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
     const typo: ParsedArticle = {

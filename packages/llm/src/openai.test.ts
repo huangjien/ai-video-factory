@@ -16,6 +16,7 @@ import {
 import type { AddressInfo } from "node:net";
 import type { ChatError } from "./provider.js";
 import { OpenAIProvider } from "./openai.js";
+import { defaultModel } from "./config.js";
 
 const baseReq = { messages: [{ role: "user" as const, content: "hi" }] };
 
@@ -104,7 +105,7 @@ describe("OpenAIProvider — OpenAI chat completions wire protocol", () => {
     process.env["OPENAI_API_KEY"] = "k";
     const p = new OpenAIProvider({ baseUrl });
     await p.chat({ ...baseReq });
-    expect(JSON.parse(lastBody!).model).toBe("gpt-6.2-sol");
+    expect(JSON.parse(lastBody!).model).toBe(defaultModel("chat", "openai"));
   });
 
   it("honors OPENAI_MODEL env over the config default", async () => {

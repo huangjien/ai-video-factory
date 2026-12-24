@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#
+# pre-commit — keep assets/wiki/index.md in sync with committed assets.
+#
+# The wiki ignores derived stale snapshots; whenever a commit stages a file
+# under assets/, regenerate the index from the working tree and stage it in the
+# same commit. Enable once with `git config core.hooksPath .githooks`.
+#
+# Escape hatches: `git commit --no-verify`, or `SKIP_ASSETS_WIKI=1 git commit`.
+
+set -uo pipefail
+
+if [ -n "${CI:-}" ]; then
+  exit 0
+fi
+if [ -n "${SKIP_ASSETS_WIKI:-}" ]; then
+  echo "pre-commit: SKIP_ASSETS_WIKI set — assets wiki not refreshed." >&2
+  exit 0
+fi
+
+repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$repo_root" || exit 0
+
+if ! git diff --cached --name-only -- assets/ | grep -q .; then
+  exit 0
+fi
+
+if ! node scripts/assets-wiki.mjs; then
+  echo "pre-commit: could not refresh assets/wiki/index.md — commit blocked." >&2
+  exit 1
+fi
+git add assets/wiki/index.md

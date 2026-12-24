@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: shimao_lioncat
+name: 狮猫
+identity:
+  era_region: 明代万历宫廷（《聊斋志异·大鼠》，异国所贡）
+  role: 破鼠患的主角；以战略退避耗尽大鼠体力，一击制胜；全片无台词，动作叙事
+anchors:
+  face_shape:
+    value: 圆中带方的猫脸，金色竖瞳，眼神沉静不看猎物，下颌收一道短须线；鼻头深赭
+    basis: inferred
+    note: 原文只记「獅貓」；「形状像虎」的面相由虎纹与宽颚示意，不画真实狮脸
+  hair:
+    value: 通体雪白长毛，颈后蓬起一圈狮类鬃毛领；尾粗而长，尾尖染极淡的墨灰
+    basis: sourced
+    source: 原文「獅貓，毛白如雪」；鬃毛领为「狮猫」名实的定妆设定
+  silhouette:
+    value: 体格如小虎：肩背宽厚，四腿粗壮低伏，蹲定时前肩高后臀低；纵跳时全身展开成弓
+    basis: sourced
+    source: 原文「形狀像虎」及「貓避登几上……貓則躍下」「貓即疾下」的动作需要
+  costume:
+    value: 无衣饰，纯白长毛即全部外观；几案木纹与雪白毛色形成画面对比
+    basis: inferred
+    note: 宫廷室内场景，不另加饰物，保持水墨留白
+  props:
+    value: 无随身道具
+    basis: inferred
+    note: 空手斗鼠，不借外物
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-22T09:01:25.240Z

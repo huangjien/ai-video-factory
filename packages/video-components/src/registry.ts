@@ -74,6 +74,8 @@ const codeBlockProps = z
     /** Optional file name / path rendered in a window-chrome bar
      *  above the code (e.g. "src/agent.ts"). */
     fileName: z.string().optional(),
+    lineNumbers: z.boolean().default(true),
+    layout: z.enum(["editor", "terminal"]).default("editor"),
   })
   .passthrough();
 

@@ -1,0 +1,44 @@
+schema: character-profile/1
+id: fan_seng
+name: 番僧
+identity:
+  era_region: 清初·蒲松龄《聊斋志异·酒虫》所写山东长山
+  role: 一位外来番僧，一眼看出刘某身有异疾——肚里有酒虫；施术引出酒虫，取虫而去
+anchors:
+  face_shape:
+    value: 西域/藏地番僧相貌，高鼻深目、眉骨突出、颧骨略高，肤色微黧，颔下留短须，神情沉静而带几分莫测
+    basis: inferred
+    note: 原文称「一番僧」，改编稿作「外来的僧人」；按西域/藏地僧人相貌设定
+  silhouette:
+    value: 清瘦挺拔，站姿静定
+    basis: inferred
+    note: 原文未写体态；按行脚僧人设定
+  hair:
+    value: 光头，无冠无帽
+    basis: inferred
+    note: 僧人不蓄发；原文未写，按僧人身分设定
+  costume:
+    value: 赭红色（赤褐）粗麻旧僧衣，藏地番僧式斜披，宽袖，腰束布带，足穿旧布鞋
+    basis: sourced
+    source: 改编稿 scene_1「穿赭色僧衣」、scene_5「赭色旧僧衣」「粗麻纹理」、scene_15「赭色麻衣」
+voice:
+  zh-CN:
+    voice_id: zh-CN-YunjianNeural
+    provider: edge
+    note: 沉稳从容的成年男声——合僧人点破病因的笃定与莫测；旁白用 Gemini Charon
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    note: calm, mature 男声——对应中文沉稳声线；英文旁白同为 Charon
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T10:22:35.228Z

@@ -15,6 +15,9 @@ contracts, not prose.
    - article title, hook, section headings and prose
    - each scene's `narration:` text
    - each scene's `caption:` text
+   - each scene's `code:` text when present: translate prose and labels,
+     but keep shell commands, flags, paths, JSON keys, symbols and
+     indentation unchanged
    - frontmatter `topic:`/`audience:` if present
 3. NEVER translate, reword, or reformat the `visual:` value or the
    `component:` field of any scene. Copy both byte-identical. They are

@@ -1,0 +1,56 @@
+schema: character-profile/1
+id: he_jiongqing
+name: 何冏卿
+identity:
+  era_region: 清·蒲松龄《聊斋志异·拆楼人》所写明代官宦人家（秦中县令→铨司）
+  role: 平阴人，初任秦中县令时杖杀卖油人；后官至铨司，建楼上梁之日见卖油人入门、妾生子，叹「楼工未成，拆楼人已至矣」
+anchors:
+  face_shape:
+    value: 瘦长脸，眉骨略高，颧骨清削，眼神冷峻；中年蓄一绺略花白长须
+    basis: sourced
+    source: 改编稿 scene_2「瘦长脸，眉骨略高，唇上留着两撇短须」、scene_11「瘦长的脸和花白长须」
+  silhouette:
+    value: 清瘦挺直，站姿端凝，官宦气度
+    basis: inferred
+    note: 原文未写体态；按县令、铨司的官员身份设定端正身姿
+  hair:
+    value: 乌纱帽，帽下露黑发两鬓，颔下一绺略显花白的长须
+    basis: sourced
+    source: 改编稿 scene_2「乌纱帽」；长须见 scene_4「一绺长须」与 scene_11「花白长须」
+  costume:
+    value: 深青色圆领官袍，织纹细密，革带乌靴
+    basis: sourced
+    source: 改编稿 scene_2「深青官袍」、scene_3「宽大的青色袍袖」、scene_4「织纹细密的深色官袍」
+  props:
+    value: 白瓷酒杯（上梁宴场景，自 scene_7 至 scene_11 持于手中）
+    basis: sourced
+    source: 改编稿 scene_7「白瓷杯停在胸前」、scene_11「白瓷杯沿只露出一道细弧」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Reliable_Executive
+    provider: minimax
+    note: 沉稳有威的中年男声——合官至铨司的威仪与上梁日那句冷下来的惊疑；与旁白 Male_Announcer 区分
+  en-US:
+    voice_id: English_ManWithDeepVoice
+    provider: minimax
+    note: deep, commanding 成年男声——对应中文的沉稳官威；与英文旁白区分
+variants:
+  - id: he_jiongqing__magistrate
+    label: 秦中县令（青壮年）
+    period: 任秦中县令时
+    anchors:
+      face_shape:
+        value: 青壮年，瘦长脸，眉骨略高，唇上两撇短须，无须长髯
+        basis: sourced
+        source: 改编稿 scene_2「年轻的何冏卿」「唇上留着两撇短须」
+      costume:
+        value: 深青官袍，乌纱帽，革带
+        basis: sourced
+        source: 改编稿 scene_2「深青官袍」「乌纱帽」
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T06:53:24.380Z

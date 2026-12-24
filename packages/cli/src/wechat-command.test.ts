@@ -47,7 +47,12 @@ vi.mock("@video/qa", () => ({
   writeQaArtifacts: async () => ({ findings: qaState.findings }),
 }));
 
-import { publishWechat, registerWechat } from "./wechat-command.js";
+import {
+  publishWechat,
+  registerWechat,
+  wechatPreflight,
+  wechatUploadTitle,
+} from "./wechat-command.js";
 
 let consoleOutput: string[] = [];
 let consoleErrors: string[] = [];
@@ -337,6 +342,61 @@ describe("wechat packaging (registerWechat without --upload)", () => {
   });
 });
 
+describe("wechat preflight", () => {
+  it("pads a short title with the 微信视频号 suffix and leaves long titles alone", () => {
+    expect(wechatUploadTitle("《大鼠》｜蒲松龄")).toBe("大鼠蒲松龄 微信视频号");
+    expect(wechatUploadTitle("欧·亨利：忙碌经纪人的罗曼史")).toBe(
+      "欧亨利忙碌经纪人的罗曼史",
+    );
+  });
+
+  it("flags missing topics, short titles and a landscape master", () => {
+    expect(
+      wechatPreflight({
+        title: "《大鼠》｜蒲松龄",
+        topics: [],
+        width: 1920,
+        height: 1080,
+      }),
+    ).toHaveLength(3);
+    expect(
+      wechatPreflight({
+        title: "毛大福｜蒲松龄",
+        topics: ["聊斋志异", "蒲松龄", "毛大福"],
+        width: 1080,
+        height: 1920,
+      }),
+    ).toEqual([]);
+  });
+
+  it("prints the preflight warnings and writes them into CHECKLIST.md", async () => {
+    const { root, proj } = mkFixture();
+    writeFileSync(
+      path.join(proj, "article.md"),
+      ARTICLE.replace(/^# .+$/m, "# 大鼠"),
+    );
+    writeFileSync(
+      path.join(proj, "bilibili", "package.yaml"),
+      "tags:\n  - 聊斋\n",
+    );
+    await runWechat(root, ["demo"]);
+
+    const output = consoleOutput.join("\n");
+    expect(output).toMatch(/微信发布前检查/);
+    expect(output).toMatch(/话题只有 1 个/);
+    expect(output).toMatch(/补成「大鼠 微信视频号」/);
+    expect(output).toMatch(/横屏 1920×1080/);
+
+    const checklist = readFileSync(
+      path.join(proj, "wechat", "CHECKLIST.md"),
+      "utf8",
+    );
+    expect(checklist).toContain("发布前检查");
+    expect(checklist).toContain("本次检查");
+    expect(checklist).toContain("话题只有 1 个");
+  });
+});
+
 describe("publishWechat", () => {
   function stubCookie(existing: boolean): string {
     const cookie = path.join(
@@ -358,6 +418,23 @@ describe("publishWechat", () => {
     await publishWechat("demo", { cwd: root });
     expect(consoleOutput.join("\n")).toMatch(/仅发布中文成片/);
     expect(existsSync(path.join(proj, "wechat"))).toBe(false);
+  });
+
+  it("prints the preflight warnings before uploading", async () => {
+    const { root, proj } = mkFixture();
+    writeYouTubeCover(proj);
+    writeFileSync(
+      path.join(proj, "article.md"),
+      ARTICLE.replace(/^# .+$/m, "# 大鼠"),
+    );
+    stubCookie(true);
+    vi.stubEnv("WECHAT_PYTHON", "python3");
+    captureConsole();
+    await publishWechat("demo", { cwd: root });
+    expect(consoleOutput.join("\n")).toMatch(/微信发布前检查/);
+    const [, args] = execFileMock.mock.calls[0] as [string, string[]];
+    const request = JSON.parse(args[3]!) as { title: string };
+    expect(request.title).toBe("大鼠 微信视频号");
   });
 
   it("runs QA, then hands the package to wechat-upload.py with the cookie", async () => {

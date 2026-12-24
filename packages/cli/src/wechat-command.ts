@@ -14,6 +14,48 @@ import { wechatCookieFile, wechatPython } from "./wechat-local.js";
 const execFileAsync = promisify(execFile);
 const assistantUrl = "https://channels.weixin.qq.com/";
 
+/** The short title the Channels uploader accepts: punctuation stripped, and
+ *  when the result is under six characters the publish payload appends
+ *  " 微信视频号" — an auto-suffix that reads like a fallback, not a hook. */
+export function wechatUploadTitle(title: string): string {
+  const shortTitle = title.replace(/[^\p{L}\p{N}\s]/gu, "").trim();
+  return clampChars(
+    [...shortTitle].length >= 6
+      ? shortTitle
+      : `${shortTitle} 微信视频号`.trim(),
+    16,
+  );
+}
+
+/** Pre-publish warnings from the 12 月 聊斋 batch on WeChat Channels:
+ *  the low-view uploads (大鼠 10, 口技 7) carried zero topics and a
+ *  suffix-padded title; the high-view ones (毛大福 1298, 耳中人 623,
+ *  画马 515) carried 5 topics, and the top one was 9:16 full-screen. */
+export function wechatPreflight(input: {
+  title: string;
+  topics: string[];
+  width: number;
+  height: number;
+}): string[] {
+  const issues: string[] = [];
+  if (input.topics.length < 3) {
+    issues.push(
+      `话题只有 ${input.topics.length} 个（建议 3–5 个）：在 bilibili/package.yaml 的 tags 或 article.md 补关键词`,
+    );
+  }
+  if ([...input.title.replace(/[^\p{L}\p{N}\s]/gu, "").trim()].length < 6) {
+    issues.push(
+      `短标题「${input.title}」不足 6 字，发布后会被补成「${wechatUploadTitle(input.title)}」；改成 6–16 字钩子标题`,
+    );
+  }
+  if (input.width > input.height) {
+    issues.push(
+      `成片是横屏 ${input.width}×${input.height}；竖屏 9:16 在信息流里满屏更占优（有 vertical/ 时加 --vertical）`,
+    );
+  }
+  return issues;
+}
+
 async function optionalText(file: string): Promise<string> {
   try {
     return await readFile(file, "utf8");
@@ -168,6 +210,12 @@ async function packageWechat(
 
   const videoPath = path.relative(out, video);
   const coverPath = path.relative(out, cover);
+  const preflight = wechatPreflight({
+    title,
+    topics,
+    width: media.width,
+    height: media.height,
+  });
   await Promise.all([
     writeFile(
       path.join(out, "package.yaml"),
@@ -188,6 +236,16 @@ async function packageWechat(
       [
         "# 微信视频号发布清单",
         "",
+        "发布前检查：",
+        "- [ ] 话题 3–5 个：post.txt 末尾已带 #，发表页确认识别",
+        `- [ ] 短标题 6–16 字：发布标题为「${wechatUploadTitle(title)}」`,
+        "- [ ] 封面用一句 8–12 字大字标题或钩子，缩到信息流缩略图仍读得清",
+        "- [ ] 竖屏 9:16 满屏更占优；横屏需确认主体和字幕在信息流可读",
+        "- [ ] 动态描述前两行有钩子",
+        "",
+        ...(preflight.length > 0
+          ? ["⚠ 本次检查：", ...preflight.map((w) => `- ${w}`), ""]
+          : []),
         `1. 打开 [视频号助手](${assistantUrl})，用创建视频号的微信号扫码，选择对应账号。`,
         `2. 上传成片 \`${videoPath}\`（${media.width}×${media.height}），设置封面 \`${coverPath}\`。`,
         `3. 短标题使用「${title}」，动态描述贴入 \`post.txt\` 的内容，并确认话题识别。`,
@@ -201,6 +259,10 @@ async function packageWechat(
   console.log(
     `已生成微信视频号发布包 ${out}（${media.width}×${media.height}）`,
   );
+  if (preflight.length > 0) {
+    console.log("⚠ 微信发布前检查：");
+    for (const issue of preflight) console.log(`  - ${issue}`);
+  }
   return out;
 }
 
@@ -241,15 +303,9 @@ export async function publishWechat(
   const cookie = wechatCookieFile();
   if (!(await isFile(cookie)))
     throw new Error(`微信视频号登录凭据缺失：${cookie}`);
-  const shortTitle = metadata.title.replace(/[^\p{L}\p{N}\s]/gu, "").trim();
   const request = {
     ...metadata,
-    title: clampChars(
-      [...shortTitle].length >= 6
-        ? shortTitle
-        : `${shortTitle} 微信视频号`.trim(),
-      16,
-    ),
+    title: wechatUploadTitle(metadata.title),
     video,
     cover: path.resolve(out, metadata.cover),
     collection: /欧[·・\s]?亨利|O[.\s]+Henry/i.test(

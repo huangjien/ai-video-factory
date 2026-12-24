@@ -205,20 +205,25 @@ export const CodeBlock: FC<CodeBlockProps> = ({
               boxShadow: "0 12px 32px rgba(0,0,0,0.35)",
             }}
           >
-            {["#4E8CFF", "#33C27F", "#F4B740", "#A855F7", "#EC4899", "#22D3EE"].map(
-              (c, i) => (
-                <span
-                  key={i}
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 10,
-                    backgroundColor: c,
-                    boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
-                  }}
-                />
-              ),
-            )}
+            {[
+              "#4E8CFF",
+              "#33C27F",
+              "#F4B740",
+              "#A855F7",
+              "#EC4899",
+              "#22D3EE",
+            ].map((c, i) => (
+              <span
+                key={i}
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 10,
+                  backgroundColor: c,
+                  boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
+                }}
+              />
+            ))}
           </div>
         </>
       ) : null}

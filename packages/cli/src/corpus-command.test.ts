@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type Mock,
+} from "vitest";
 import {
   existsSync,
   mkdirSync,
@@ -36,7 +44,11 @@ function jsonResponse(payload: unknown, status = 200): Response {
 }
 
 function importOk(counts: Record<string, number>) {
-  return jsonResponse({ counts, embedded: counts, importedAt: "2026-12-22T10:00:00.000Z" });
+  return jsonResponse({
+    counts,
+    embedded: counts,
+    importedAt: "2026-12-22T10:00:00.000Z",
+  });
 }
 
 /** Seed a minimal corpus snapshot: every registered table, 1-2 rows. */
@@ -85,7 +97,8 @@ afterEach(() => {
   rmSync(repoRoot, { recursive: true, force: true });
 });
 
-const rowsStateFile = () => path.join(repoRoot, "data", ".corpus-push.rows.json");
+const rowsStateFile = () =>
+  path.join(repoRoot, "data", ".corpus-push.rows.json");
 
 function putCall(
   fetchImpl: Mock,
@@ -130,29 +143,31 @@ describe.skipIf(!sqliteAvailable())("pushCorpus", () => {
       .split("\n")
       .map((line) => JSON.parse(line) as { table: string; row: object });
     expect(parsed).toHaveLength(6);
-    expect(Object.keys(CORPUS_TABLES)).toEqual(
-      Object.keys(CORPUS_TABLES),
-    );
+    expect(Object.keys(CORPUS_TABLES)).toEqual(Object.keys(CORPUS_TABLES));
     for (const { table, row } of parsed) {
       const columns = CORPUS_TABLES[table];
       expect(columns).toBeDefined();
       expect(Object.keys(row)).toEqual([...(columns ?? [])]);
     }
     expect(body).not.toContain("embedding");
-    expect(JSON.parse(readFileSync(rowsStateFile(), "utf8"))["story_lines"]?.["sl-1"]).toMatch(
-      /^[0-9a-f]{64}$/,
-    );
+    expect(
+      JSON.parse(readFileSync(rowsStateFile(), "utf8"))["story_lines"]?.[
+        "sl-1"
+      ],
+    ).toMatch(/^[0-9a-f]{64}$/);
   });
 
   it("an unchanged snapshot costs no request", async () => {
-    const first = vi
-      .fn()
-      .mockResolvedValueOnce(importOk({ story_lines: 2 }));
+    const first = vi.fn().mockResolvedValueOnce(importOk({ story_lines: 2 }));
     await pushCorpus({ dbPath, cwd: repoRoot, fetchImpl: first });
     expect(first).toHaveBeenCalledTimes(1);
 
     const second = vi.fn();
-    const result = await pushCorpus({ dbPath, cwd: repoRoot, fetchImpl: second });
+    const result = await pushCorpus({
+      dbPath,
+      cwd: repoRoot,
+      fetchImpl: second,
+    });
     expect(result.status).toBe("unchanged");
     expect(second).toHaveBeenCalledTimes(0);
   });
@@ -162,11 +177,17 @@ describe.skipIf(!sqliteAvailable())("pushCorpus", () => {
     await pushCorpus({ dbPath, cwd: repoRoot, fetchImpl: first });
 
     const db = openSqlite(dbPath);
-    db.prepare("UPDATE story_lines SET content = '十年磨一剑成' WHERE id = 'sl-2'").run();
+    db.prepare(
+      "UPDATE story_lines SET content = '十年磨一剑成' WHERE id = 'sl-2'",
+    ).run();
     db.close();
 
     const second = vi.fn().mockResolvedValueOnce(importOk({ story_lines: 1 }));
-    const result = await pushCorpus({ dbPath, cwd: repoRoot, fetchImpl: second });
+    const result = await pushCorpus({
+      dbPath,
+      cwd: repoRoot,
+      fetchImpl: second,
+    });
     expect(result.status).toBe("synced");
     const { headers, body } = putCall(second);
     expect(headers["X-Corpus-Tables"]).toBe("story_lines");
@@ -187,9 +208,11 @@ describe.skipIf(!sqliteAvailable())("pushCorpus", () => {
       );
     }
     db.close();
-    const fetchImpl = vi.fn().mockImplementation(() =>
-      Promise.resolve(importOk({ story_lines: 120 })),
-    );
+    const fetchImpl = vi
+      .fn()
+      .mockImplementation(() =>
+        Promise.resolve(importOk({ story_lines: 120 })),
+      );
     const result = await pushCorpus({ dbPath, cwd: repoRoot, fetchImpl });
     expect(result.status).toBe("synced");
     expect(fetchImpl).toHaveBeenCalledTimes(2);
@@ -221,7 +244,11 @@ describe.skipIf(!sqliteAvailable())("pushCorpus", () => {
     rmSync(rowsStateFile());
 
     const second = vi.fn().mockResolvedValueOnce(importOk({ story_lines: 2 }));
-    const result = await pushCorpus({ dbPath, cwd: repoRoot, fetchImpl: second });
+    const result = await pushCorpus({
+      dbPath,
+      cwd: repoRoot,
+      fetchImpl: second,
+    });
     expect(result.status).toBe("synced");
     const { headers, body } = putCall(second);
     expect(headers["X-Corpus-Tables"]).toBe(
@@ -236,13 +263,19 @@ describe.skipIf(!sqliteAvailable())("pushCorpus", () => {
     const stateBefore = readFileSync(rowsStateFile(), "utf8");
 
     const db = openSqlite(dbPath);
-    db.prepare("UPDATE story_lines SET content = '改稿' WHERE id = 'sl-1'").run();
+    db.prepare(
+      "UPDATE story_lines SET content = '改稿' WHERE id = 'sl-1'",
+    ).run();
     db.close();
 
     const refused = vi
       .fn()
       .mockResolvedValueOnce(jsonResponse({ error: "internal_error" }, 500));
-    const result = await pushCorpus({ dbPath, cwd: repoRoot, fetchImpl: refused });
+    const result = await pushCorpus({
+      dbPath,
+      cwd: repoRoot,
+      fetchImpl: refused,
+    });
     expect(result.status).toBe("failed");
     expect(result.detail).toContain("HTTP 500");
     expect(readFileSync(rowsStateFile(), "utf8")).toBe(stateBefore);
@@ -283,7 +316,9 @@ describe.skipIf(!sqliteAvailable())("pushCorpus", () => {
   it("runCorpusPush prints one summary line and maps failure to exit code 1", async () => {
     const logs: string[] = [];
     console.log = (line: unknown) => logs.push(String(line));
-    const fetchImpl = vi.fn().mockResolvedValueOnce(importOk({ story_lines: 2 }));
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValueOnce(importOk({ story_lines: 2 }));
     expect(
       await runCorpusPush({ dbPath, cwd: repoRoot, fetchImpl }),
       `logs=${JSON.stringify(logs)}`,
@@ -328,10 +363,17 @@ describe("runCorpusSearch", () => {
     const logs: string[] = [];
     console.log = (line: unknown) => logs.push(String(line));
     expect(
-      await runCorpusSearch({ query: "复仇", k: 3, table: "story_lines", fetchImpl }),
+      await runCorpusSearch({
+        query: "复仇",
+        k: 3,
+        table: "story_lines",
+        fetchImpl,
+      }),
     ).toBe(0);
     const [url, init] = fetchImpl.mock.calls[0] as [URL, RequestInit];
-    expect(url.toString()).toBe("https://data.example.test/api/v1/corpus/search");
+    expect(url.toString()).toBe(
+      "https://data.example.test/api/v1/corpus/search",
+    );
     expect(init.method).toBe("POST");
     expect(JSON.parse(init.body as string)).toEqual({
       query: "复仇",
@@ -347,12 +389,22 @@ describe("runCorpusSearch", () => {
 
   it("--json prints the raw response", async () => {
     const payload = {
-      matches: [{ table: "prompts", id: "pr-1", score: 0.5, title: "outline", snippet: "大纲" }],
+      matches: [
+        {
+          table: "prompts",
+          id: "pr-1",
+          score: 0.5,
+          title: "outline",
+          snippet: "大纲",
+        },
+      ],
     };
     const fetchImpl = vi.fn().mockResolvedValueOnce(jsonResponse(payload));
     const logs: string[] = [];
     console.log = (line: unknown) => logs.push(String(line));
-    expect(await runCorpusSearch({ query: "大纲", json: true, fetchImpl })).toBe(0);
+    expect(
+      await runCorpusSearch({ query: "大纲", json: true, fetchImpl }),
+    ).toBe(0);
     expect(JSON.parse(logs.join("\n"))).toEqual(payload);
   });
 
@@ -361,7 +413,9 @@ describe("runCorpusSearch", () => {
       .fn()
       .mockResolvedValueOnce(jsonResponse({ matches: [] }));
     await runCorpusSearch({ query: "凡问", fetchImpl });
-    expect(JSON.parse((fetchImpl.mock.calls[0]![1] as RequestInit).body as string)).toEqual({
+    expect(
+      JSON.parse((fetchImpl.mock.calls[0]![1] as RequestInit).body as string),
+    ).toEqual({
       query: "凡问",
       k: 8,
     });
@@ -369,9 +423,7 @@ describe("runCorpusSearch", () => {
 
   it("an out-of-range k is an error", async () => {
     const fetchImpl = vi.fn();
-    expect(
-      await runCorpusSearch({ query: "凡问", k: 40, fetchImpl }),
-    ).toBe(1);
+    expect(await runCorpusSearch({ query: "凡问", k: 40, fetchImpl })).toBe(1);
     expect(fetchImpl).toHaveBeenCalledTimes(0);
   });
 
@@ -416,17 +468,35 @@ describe("evalCorpus", () => {
         ],
       }),
     );
-    const reply = vi.fn().mockImplementation((_url: URL, init?: RequestInit) => {
-      const body = JSON.parse(String(init?.body)) as { query: string };
-      const hit = body.query !== "注定落空";
-      return Promise.resolve(
-        jsonResponse({
-          matches: hit
-            ? [{ table: "story_lines", id: "sl-1", title: "起承转合", score: 0.9, snippet: "s" }]
-            : [{ table: "prompts", id: "pr-9", title: "别的", score: 0.9, snippet: "s" }],
-        }),
-      );
-    });
+    const reply = vi
+      .fn()
+      .mockImplementation((_url: URL, init?: RequestInit) => {
+        const body = JSON.parse(String(init?.body)) as { query: string };
+        const hit = body.query !== "注定落空";
+        return Promise.resolve(
+          jsonResponse({
+            matches: hit
+              ? [
+                  {
+                    table: "story_lines",
+                    id: "sl-1",
+                    title: "起承转合",
+                    score: 0.9,
+                    snippet: "s",
+                  },
+                ]
+              : [
+                  {
+                    table: "prompts",
+                    id: "pr-9",
+                    title: "别的",
+                    score: 0.9,
+                    snippet: "s",
+                  },
+                ],
+          }),
+        );
+      });
     const result = await evalCorpus({ cwd: repoRoot, fetchImpl: reply });
     expect(result.hits).toHaveLength(2);
     expect(result.hits.filter((entry) => entry.hit)).toHaveLength(1);

@@ -44,9 +44,7 @@ function hostOf(url: string): string | null {
 
 /** The path part of a URL, without the leading slash. */
 function pathOf(url: string): string {
-  const match = /^[a-z][a-z0-9+.-]*:\/\/[^/?#]*(\/[^?#]*)?/i.exec(
-    url.trim(),
-  );
+  const match = /^[a-z][a-z0-9+.-]*:\/\/[^/?#]*(\/[^?#]*)?/i.exec(url.trim());
   return (match?.[1] ?? "").replace(/^\/+/, "");
 }
 

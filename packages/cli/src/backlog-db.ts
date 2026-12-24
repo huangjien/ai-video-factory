@@ -71,14 +71,14 @@ export const MIRROR_DIGEST_KEY = "backlog_yaml_sha256";
 export const EXPORTED_STORE_SCHEMA = "backlog/1";
 
 export class BacklogDbError extends Error {
-constructor(message: string) {
-  super(message);
-  this.name = "BacklogDbError";
-}
+  constructor(message: string) {
+    super(message);
+    this.name = "BacklogDbError";
+  }
 }
 
 export function backlogDbPath(repoRoot: string): string {
-return path.join(repoRoot, BACKLOG_DB_DIR, BACKLOG_DB_FILE);
+  return path.join(repoRoot, BACKLOG_DB_DIR, BACKLOG_DB_FILE);
 }
 
 /** Open the database, creating it when asked. A missing file without
@@ -87,47 +87,47 @@ return path.join(repoRoot, BACKLOG_DB_DIR, BACKLOG_DB_FILE);
  *  a mirror in this phase, and `video db import` can rebuild it from the
  *  tracked sources. */
 export function openBacklogDb(
-repoRoot: string,
-opts: { create?: boolean; rebuild?: boolean } = {},
+  repoRoot: string,
+  opts: { create?: boolean; rebuild?: boolean } = {},
 ): DatabaseSync {
-const file = backlogDbPath(repoRoot);
-if (!existsSync(file) && opts.create !== true) {
-  throw new BacklogDbError(
-    `no database at ${file} — run \`video db restore <export>\` to rebuild it`,
-  );
-}
-if (opts.create === true) {
-  mkdirSync(path.dirname(file), { recursive: true });
-}
-try {
-  return openAndMigrate(file);
-} catch (err) {
-  if (opts.rebuild !== true) throw err;
-  rmSync(file, { force: true });
-  return openAndMigrate(file);
-}
+  const file = backlogDbPath(repoRoot);
+  if (!existsSync(file) && opts.create !== true) {
+    throw new BacklogDbError(
+      `no database at ${file} — run \`video db restore <export>\` to rebuild it`,
+    );
+  }
+  if (opts.create === true) {
+    mkdirSync(path.dirname(file), { recursive: true });
+  }
+  try {
+    return openAndMigrate(file);
+  } catch (err) {
+    if (opts.rebuild !== true) throw err;
+    rmSync(file, { force: true });
+    return openAndMigrate(file);
+  }
 }
 
 function openAndMigrate(file: string): DatabaseSync {
-const db = openSqlite(file);
-// WAL keeps a reader from blocking the writer; the busy timeout turns
-// "database is locked" into a short wait instead of an error.
-db.exec("PRAGMA journal_mode = WAL");
-db.exec("PRAGMA busy_timeout = 5000");
-db.exec("PRAGMA foreign_keys = ON");
-try {
-  migrateBacklogDb(db);
-} catch (err) {
-  db.close();
-  throw err;
-}
-return db;
+  const db = openSqlite(file);
+  // WAL keeps a reader from blocking the writer; the busy timeout turns
+  // "database is locked" into a short wait instead of an error.
+  db.exec("PRAGMA journal_mode = WAL");
+  db.exec("PRAGMA busy_timeout = 5000");
+  db.exec("PRAGMA foreign_keys = ON");
+  try {
+    migrateBacklogDb(db);
+  } catch (err) {
+    db.close();
+    throw err;
+  }
+  return db;
 }
 
 /** The DDL. Every statement is `IF NOT EXISTS`, so migrating an existing
  *  database is a no-op and the version table says which shape it has. */
 export function migrateBacklogDb(db: DatabaseSync): void {
-db.exec(`
+  db.exec(`
   CREATE TABLE IF NOT EXISTS schema_version (
     version INTEGER NOT NULL
   );
@@ -272,48 +272,48 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS run_steps_stage ON run_steps(stage);
 `);
 
-// v1 → v2: the entries keep their file order, so the mirror serves the
-// same order the YAML does. A database created before this column
-// gets it here, once.
-const columns = db
-  .prepare("PRAGMA table_info(ideas)")
-  .all()
-  .map((row) => String(row["name"]));
-if (!columns.includes("ordinal")) {
-  db.exec("ALTER TABLE ideas ADD COLUMN ordinal INTEGER");
-}
+  // v1 → v2: the entries keep their file order, so the mirror serves the
+  // same order the YAML does. A database created before this column
+  // gets it here, once.
+  const columns = db
+    .prepare("PRAGMA table_info(ideas)")
+    .all()
+    .map((row) => String(row["name"]));
+  if (!columns.includes("ordinal")) {
+    db.exec("ALTER TABLE ideas ADD COLUMN ordinal INTEGER");
+  }
 
-// v2 → v3: `links` learns the platform's own video id, so an idea
-// joins to its published video. A database created before these
-// columns gets them here, once, and the existing rows are backfilled
-// from the URLs they already carry.
-const linkColumns = db
-  .prepare("PRAGMA table_info(links)")
-  .all()
-  .map((row) => String(row["name"]));
-if (!linkColumns.includes("platform")) {
-  db.exec("ALTER TABLE links ADD COLUMN platform TEXT");
-}
-if (!linkColumns.includes("video_id")) {
-  db.exec("ALTER TABLE links ADD COLUMN video_id TEXT");
-}
-// Rows written before these columns existed carry no id. Fill them
-// from what the row already carries — the URL, and the publish
-// receipt for the same lane. Filling only the gaps keeps this
-// idempotent and cheap: a row that already knows its id is left
-// alone.
-backfillLinkIds(db);
+  // v2 → v3: `links` learns the platform's own video id, so an idea
+  // joins to its published video. A database created before these
+  // columns gets them here, once, and the existing rows are backfilled
+  // from the URLs they already carry.
+  const linkColumns = db
+    .prepare("PRAGMA table_info(links)")
+    .all()
+    .map((row) => String(row["name"]));
+  if (!linkColumns.includes("platform")) {
+    db.exec("ALTER TABLE links ADD COLUMN platform TEXT");
+  }
+  if (!linkColumns.includes("video_id")) {
+    db.exec("ALTER TABLE links ADD COLUMN video_id TEXT");
+  }
+  // Rows written before these columns existed carry no id. Fill them
+  // from what the row already carries — the URL, and the publish
+  // receipt for the same lane. Filling only the gaps keeps this
+  // idempotent and cheap: a row that already knows its id is left
+  // alone.
+  backfillLinkIds(db);
 
-const row = db.prepare("SELECT version FROM schema_version").get();
-if (row === undefined) {
-  db.prepare("INSERT INTO schema_version (version) VALUES (?)").run(
-    BACKLOG_DB_SCHEMA_VERSION,
-  );
-} else if (Number(row["version"]) < BACKLOG_DB_SCHEMA_VERSION) {
-  db.prepare("UPDATE schema_version SET version = ?").run(
-    BACKLOG_DB_SCHEMA_VERSION,
-  );
-}
+  const row = db.prepare("SELECT version FROM schema_version").get();
+  if (row === undefined) {
+    db.prepare("INSERT INTO schema_version (version) VALUES (?)").run(
+      BACKLOG_DB_SCHEMA_VERSION,
+    );
+  } else if (Number(row["version"]) < BACKLOG_DB_SCHEMA_VERSION) {
+    db.prepare("UPDATE schema_version SET version = ?").run(
+      BACKLOG_DB_SCHEMA_VERSION,
+    );
+  }
 }
 
 /**
@@ -330,68 +330,68 @@ if (row === undefined) {
  * derived keeps NULL — the gap stays countable rather than guessed.
  */
 function backfillLinkIds(db: DatabaseSync): void {
-const rows = db
-  .prepare(
-    `SELECT l.idea_id AS idea_id, l.lane AS lane, l.url AS url,
+  const rows = db
+    .prepare(
+      `SELECT l.idea_id AS idea_id, l.lane AS lane, l.url AS url,
             l.platform AS platform, l.video_id AS video_id,
             json_extract(r.payload, '$.videoId') AS receipt_video_id
      FROM links l
      LEFT JOIN publish_receipts r
        ON r.idea_id = l.idea_id AND r.lane = l.lane
      WHERE l.platform IS NULL OR l.video_id IS NULL`,
-  )
-  .all();
-const update = db.prepare(
-  "UPDATE links SET platform = ?, video_id = ? WHERE idea_id = ? AND lane = ?",
-);
-for (const row of rows) {
-  const url = typeof row["url"] === "string" ? row["url"] : "";
-  const ref = publishRefOf(url);
-  const receiptId = row["receipt_video_id"];
-  update.run(
-    ref?.platform ??
-      (typeof row["platform"] === "string" ? row["platform"] : null),
-    ref?.videoId ??
-      (typeof receiptId === "string" && receiptId !== "" ? receiptId : null),
-    String(row["idea_id"]),
-    String(row["lane"]),
+    )
+    .all();
+  const update = db.prepare(
+    "UPDATE links SET platform = ?, video_id = ? WHERE idea_id = ? AND lane = ?",
   );
-}
+  for (const row of rows) {
+    const url = typeof row["url"] === "string" ? row["url"] : "";
+    const ref = publishRefOf(url);
+    const receiptId = row["receipt_video_id"];
+    update.run(
+      ref?.platform ??
+        (typeof row["platform"] === "string" ? row["platform"] : null),
+      ref?.videoId ??
+        (typeof receiptId === "string" && receiptId !== "" ? receiptId : null),
+      String(row["idea_id"]),
+      String(row["lane"]),
+    );
+  }
 }
 
 /** A value the database keeps about itself — which file digest it
  *  mirrors, for instance. */
 export function readMeta(db: DatabaseSync, key: string): string | undefined {
-const row = db.prepare("SELECT value FROM meta WHERE key = ?").get(key);
-if (row === undefined) return undefined;
-return typeof row["value"] === "string" ? row["value"] : undefined;
+  const row = db.prepare("SELECT value FROM meta WHERE key = ?").get(key);
+  if (row === undefined) return undefined;
+  return typeof row["value"] === "string" ? row["value"] : undefined;
 }
 
 export function writeMeta(db: DatabaseSync, key: string, value: string): void {
-db.prepare(
-  "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-).run(key, value);
+  db.prepare(
+    "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+  ).run(key, value);
 }
 
 /** A row comes back as `Record<string, SQLOutputValue>` — narrow the
  *  column at the boundary instead of casting the row. */
 function rowText(
-row: Record<string, SQLOutputValue>,
-key: string,
+  row: Record<string, SQLOutputValue>,
+  key: string,
 ): string | undefined {
-const value = row[key];
-return typeof value === "string" ? value : undefined;
+  const value = row[key];
+  return typeof value === "string" ? value : undefined;
 }
 
 /** The entry as JSON — the authoritative copy in `ideas.payload`. */
 function entryPayload(entry: BacklogEntry): string {
-return JSON.stringify(entry);
+  return JSON.stringify(entry);
 }
 
 /** The statement that writes one entry's row: the columns the queries
  *  read beside the payload. */
 function ideaRowWriter(db: DatabaseSync): StatementSync {
-return db.prepare(`
+  return db.prepare(`
   INSERT INTO ideas
     (id, ordinal, topic, status, project, source, created,
      judge_score, judge_rank, judge_eligible, judged_at, payload)
@@ -414,99 +414,99 @@ return db.prepare(`
 /** The statements that write the nested maps of one entry: the stage
  *  receipts, the publish receipts and the links. */
 interface ChildWriters {
-clearEvents: StatementSync;
-writeEvent: StatementSync;
-clearReceipts: StatementSync;
-writeReceipt: StatementSync;
-clearLinks: StatementSync;
-writeLink: StatementSync;
+  clearEvents: StatementSync;
+  writeEvent: StatementSync;
+  clearReceipts: StatementSync;
+  writeReceipt: StatementSync;
+  clearLinks: StatementSync;
+  writeLink: StatementSync;
 }
 
 function childWriters(db: DatabaseSync): ChildWriters {
-return {
-  clearEvents: db.prepare("DELETE FROM idea_events WHERE idea_id = ?"),
-  writeEvent: db.prepare(
-    "INSERT OR IGNORE INTO idea_events (idea_id, stage, at) VALUES (?, ?, ?)",
-  ),
-  clearReceipts: db.prepare("DELETE FROM publish_receipts WHERE idea_id = ?"),
-  writeReceipt: db.prepare(`
+  return {
+    clearEvents: db.prepare("DELETE FROM idea_events WHERE idea_id = ?"),
+    writeEvent: db.prepare(
+      "INSERT OR IGNORE INTO idea_events (idea_id, stage, at) VALUES (?, ?, ?)",
+    ),
+    clearReceipts: db.prepare("DELETE FROM publish_receipts WHERE idea_id = ?"),
+    writeReceipt: db.prepare(`
     INSERT INTO publish_receipts
       (idea_id, lane, title, description, topics, duration_sec, width, height,
        collection, visible, source, published_at, payload)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `),
-  clearLinks: db.prepare("DELETE FROM links WHERE idea_id = ?"),
-  writeLink: db.prepare(
-    "INSERT INTO links (idea_id, lane, url, platform, video_id) VALUES (?, ?, ?, ?, ?)",
-  ),
-};
+    clearLinks: db.prepare("DELETE FROM links WHERE idea_id = ?"),
+    writeLink: db.prepare(
+      "INSERT INTO links (idea_id, lane, url, platform, video_id) VALUES (?, ?, ?, ?, ?)",
+    ),
+  };
 }
 
 /** Write one entry's row: the columns beside the payload, and the
  *  payload itself — the authoritative copy of the entry. */
 function writeIdeaRow(
-row: StatementSync,
-entry: BacklogEntry,
-ordinal: number,
-payload: string,
+  row: StatementSync,
+  entry: BacklogEntry,
+  ordinal: number,
+  payload: string,
 ): void {
-row.run(
-  entry.id,
-  ordinal,
-  entry.topic,
-  entry.status,
-  entry.project ?? null,
-  entry.source ?? null,
-  entry.created,
-  entry.judge?.score ?? null,
-  entry.judge?.rank ?? null,
-  entry.judge?.eligible === true ? 1 : null,
-  entry.judge?.judged_at ?? null,
-  payload,
-);
+  row.run(
+    entry.id,
+    ordinal,
+    entry.topic,
+    entry.status,
+    entry.project ?? null,
+    entry.source ?? null,
+    entry.created,
+    entry.judge?.score ?? null,
+    entry.judge?.rank ?? null,
+    entry.judge?.eligible === true ? 1 : null,
+    entry.judge?.judged_at ?? null,
+    payload,
+  );
 }
 
 /** The nested maps as the database keeps them. They are rewritten whole:
  *  they are small, and a receipt map with one key removed must not leave
  *  a stale row. */
 function writeChildRows(writers: ChildWriters, entry: BacklogEntry): void {
-writers.clearEvents.run(entry.id);
-for (const [stage, at] of Object.entries(entry.progress ?? {})) {
-  writers.writeEvent.run(entry.id, stage, at);
-}
-writers.clearReceipts.run(entry.id);
-for (const [lane, receipt] of Object.entries(entry.publish ?? {})) {
-  writers.writeReceipt.run(
-    entry.id,
-    lane,
-    receipt.title,
-    receipt.description ?? null,
-    receipt.topics === undefined ? null : JSON.stringify(receipt.topics),
-    receipt.durationSec ?? null,
-    receipt.width ?? null,
-    receipt.height ?? null,
-    receipt.collection ?? null,
-    receipt.visible ?? null,
-    receipt.source ?? null,
-    receipt.publishedAt ?? null,
-    JSON.stringify(receipt),
-  );
-}
-writers.clearLinks.run(entry.id);
-for (const [lane, url] of Object.entries(entry.links ?? {})) {
-  const ref = publishRefOf(url);
-  // A wechat link is a short share code and carries no platform
-  // id; the publish receipt for the same lane does. One fact,
-  // one home: the receipt is where the publisher recorded it.
-  const receipt = entry.publish?.[lane];
-  writers.writeLink.run(
-    entry.id,
-    lane,
-    url,
-    ref?.platform ?? null,
-    ref?.videoId ?? receipt?.videoId ?? null,
-  );
-}
+  writers.clearEvents.run(entry.id);
+  for (const [stage, at] of Object.entries(entry.progress ?? {})) {
+    writers.writeEvent.run(entry.id, stage, at);
+  }
+  writers.clearReceipts.run(entry.id);
+  for (const [lane, receipt] of Object.entries(entry.publish ?? {})) {
+    writers.writeReceipt.run(
+      entry.id,
+      lane,
+      receipt.title,
+      receipt.description ?? null,
+      receipt.topics === undefined ? null : JSON.stringify(receipt.topics),
+      receipt.durationSec ?? null,
+      receipt.width ?? null,
+      receipt.height ?? null,
+      receipt.collection ?? null,
+      receipt.visible ?? null,
+      receipt.source ?? null,
+      receipt.publishedAt ?? null,
+      JSON.stringify(receipt),
+    );
+  }
+  writers.clearLinks.run(entry.id);
+  for (const [lane, url] of Object.entries(entry.links ?? {})) {
+    const ref = publishRefOf(url);
+    // A wechat link is a short share code and carries no platform
+    // id; the publish receipt for the same lane does. One fact,
+    // one home: the receipt is where the publisher recorded it.
+    const receipt = entry.publish?.[lane];
+    writers.writeLink.run(
+      entry.id,
+      lane,
+      url,
+      ref?.platform ?? null,
+      ref?.videoId ?? receipt?.videoId ?? null,
+    );
+  }
 }
 
 /** Write the entries, touching only the rows whose payload changed.
@@ -518,61 +518,61 @@ for (const [lane, url] of Object.entries(entry.links ?? {})) {
  *  row is replaced, not merged. The incremental write — one writer's
  *  changed fields — is `patchIdeas`. */
 export function upsertIdeas(
-db: DatabaseSync,
-entries: BacklogEntry[],
-yamlDigest?: string,
+  db: DatabaseSync,
+  entries: BacklogEntry[],
+  yamlDigest?: string,
 ): { written: number; unchanged: number } {
-const select = db.prepare("SELECT payload, ordinal FROM ideas WHERE id = ?");
-const write = ideaRowWriter(db);
-const children = childWriters(db);
-const prune = db.prepare("DELETE FROM ideas WHERE id = ?");
+  const select = db.prepare("SELECT payload, ordinal FROM ideas WHERE id = ?");
+  const write = ideaRowWriter(db);
+  const children = childWriters(db);
+  const prune = db.prepare("DELETE FROM ideas WHERE id = ?");
 
-let written = 0;
-let unchanged = 0;
-const keep = new Set(entries.map((entry) => entry.id));
-withTransaction(db, () => {
-  for (const [ordinal, entry] of entries.entries()) {
-    const payload = entryPayload(entry);
-    const existing = select.get(entry.id);
-    // The ordinal is part of the comparison: a database created before
-    // the column existed has NULL there, and those rows must be
-    // rewritten once or the mirror would serve the entries in id order
-    // instead of the file's order.
-    const sameOrdinal =
-      existing !== undefined && Number(existing["ordinal"] ?? -1) === ordinal;
-    if (
-      existing !== undefined &&
-      rowText(existing, "payload") === payload &&
-      sameOrdinal
-    ) {
-      unchanged += 1;
-      continue;
+  let written = 0;
+  let unchanged = 0;
+  const keep = new Set(entries.map((entry) => entry.id));
+  withTransaction(db, () => {
+    for (const [ordinal, entry] of entries.entries()) {
+      const payload = entryPayload(entry);
+      const existing = select.get(entry.id);
+      // The ordinal is part of the comparison: a database created before
+      // the column existed has NULL there, and those rows must be
+      // rewritten once or the mirror would serve the entries in id order
+      // instead of the file's order.
+      const sameOrdinal =
+        existing !== undefined && Number(existing["ordinal"] ?? -1) === ordinal;
+      if (
+        existing !== undefined &&
+        rowText(existing, "payload") === payload &&
+        sameOrdinal
+      ) {
+        unchanged += 1;
+        continue;
+      }
+      writeIdeaRow(write, entry, ordinal, payload);
+      writeChildRows(children, entry);
+      written += 1;
     }
-    writeIdeaRow(write, entry, ordinal, payload);
-    writeChildRows(children, entry);
-    written += 1;
-  }
-  // The list is the store: entries that left it are gone, receipts and
-  // all.
-  let pruned = false;
-  for (const row of db.prepare("SELECT id FROM ideas").all()) {
-    const id = String(row["id"]);
-    if (keep.has(id)) continue;
-    prune.run(id);
-    pruned = true;
-    children.clearEvents.run(id);
-    children.clearReceipts.run(id);
-    children.clearLinks.run(id);
-  }
-  if (yamlDigest !== undefined) {
-    if (readMeta(db, MIRROR_DIGEST_KEY) !== yamlDigest) {
-      writeMeta(db, MIRROR_DIGEST_KEY, yamlDigest);
+    // The list is the store: entries that left it are gone, receipts and
+    // all.
+    let pruned = false;
+    for (const row of db.prepare("SELECT id FROM ideas").all()) {
+      const id = String(row["id"]);
+      if (keep.has(id)) continue;
+      prune.run(id);
+      pruned = true;
+      children.clearEvents.run(id);
+      children.clearReceipts.run(id);
+      children.clearLinks.run(id);
     }
-  } else if (written > 0 || pruned) {
-    db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
-  }
-});
-return { written, unchanged };
+    if (yamlDigest !== undefined) {
+      if (readMeta(db, MIRROR_DIGEST_KEY) !== yamlDigest) {
+        writeMeta(db, MIRROR_DIGEST_KEY, yamlDigest);
+      }
+    } else if (written > 0 || pruned) {
+      db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
+    }
+  });
+  return { written, unchanged };
 }
 
 /** A field-level change for one entry: the fields this writer touched,
@@ -614,46 +614,46 @@ export function patchIdeas(
   let written = 0;
   let unchanged = 0;
   withTransaction(db, () => {
-  for (const patch of patches) {
-    const document = JSON.stringify(patch.fields);
-    const existing = select.get(patch.id);
-    const mergedRow =
-      existing === undefined
-        ? mergeIntoNothing.get(document)
-        : merge.get(document, patch.id);
-    const merged = rowText(mergedRow ?? {}, "merged") ?? "{}";
-    const entry = JSON.parse(merged) as BacklogEntry;
-    // An entry without a place of its own goes to the end of the
-    // list: the database keeps the order it has.
-    const ordinal =
-      patch.ordinal ??
-      Number(
-        db
-          .prepare("SELECT coalesce(max(ordinal), -1) + 1 AS next FROM ideas")
-          .get()?.["next"] ?? 0,
-      );
-    // The ordinal is part of the comparison: a row without one must be
-    // rewritten once or the mirror would serve the entries in id order
-    // instead of the file's order.
-    const sameOrdinal =
-      existing !== undefined && Number(existing["ordinal"] ?? -1) === ordinal;
-    if (
-      existing !== undefined &&
-      rowText(existing, "payload") === merged &&
-      sameOrdinal
-    ) {
-      unchanged += 1;
-      continue;
+    for (const patch of patches) {
+      const document = JSON.stringify(patch.fields);
+      const existing = select.get(patch.id);
+      const mergedRow =
+        existing === undefined
+          ? mergeIntoNothing.get(document)
+          : merge.get(document, patch.id);
+      const merged = rowText(mergedRow ?? {}, "merged") ?? "{}";
+      const entry = JSON.parse(merged) as BacklogEntry;
+      // An entry without a place of its own goes to the end of the
+      // list: the database keeps the order it has.
+      const ordinal =
+        patch.ordinal ??
+        Number(
+          db
+            .prepare("SELECT coalesce(max(ordinal), -1) + 1 AS next FROM ideas")
+            .get()?.["next"] ?? 0,
+        );
+      // The ordinal is part of the comparison: a row without one must be
+      // rewritten once or the mirror would serve the entries in id order
+      // instead of the file's order.
+      const sameOrdinal =
+        existing !== undefined && Number(existing["ordinal"] ?? -1) === ordinal;
+      if (
+        existing !== undefined &&
+        rowText(existing, "payload") === merged &&
+        sameOrdinal
+      ) {
+        unchanged += 1;
+        continue;
+      }
+      writeIdeaRow(write, entry, ordinal, merged);
+      writeChildRows(children, entry);
+      written += 1;
     }
-    writeIdeaRow(write, entry, ordinal, merged);
-    writeChildRows(children, entry);
-    written += 1;
-  }
-  if (written > 0) {
-    // The file is still the source in this phase: the mirror must
-    // catch up on the next read rather than claim it is in sync.
-    db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
-  }
+    if (written > 0) {
+      // The file is still the source in this phase: the mirror must
+      // catch up on the next read rather than claim it is in sync.
+      db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
+    }
   });
   return { written, unchanged };
 }
@@ -665,14 +665,14 @@ export function removeIdeas(db: DatabaseSync, ids: string[]): number {
   const children = childWriters(db);
   let removed = 0;
   withTransaction(db, () => {
-  for (const id of ids) {
-    drop.run(id);
-    children.clearEvents.run(id);
-    children.clearReceipts.run(id);
-    children.clearLinks.run(id);
-    removed += 1;
-  }
-  db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
+    for (const id of ids) {
+      drop.run(id);
+      children.clearEvents.run(id);
+      children.clearReceipts.run(id);
+      children.clearLinks.run(id);
+      removed += 1;
+    }
+    db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
   });
   return removed;
 }
@@ -684,18 +684,18 @@ export function pruneIdeas(db: DatabaseSync, keep: Set<string>): number {
   const children = childWriters(db);
   let pruned = 0;
   withTransaction(db, () => {
-  for (const row of db.prepare("SELECT id FROM ideas").all()) {
-    const id = String(row["id"]);
-    if (keep.has(id)) continue;
-    drop.run(id);
-    children.clearEvents.run(id);
-    children.clearReceipts.run(id);
-    children.clearLinks.run(id);
-    pruned += 1;
-  }
-  if (pruned > 0) {
-    db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
-  }
+    for (const row of db.prepare("SELECT id FROM ideas").all()) {
+      const id = String(row["id"]);
+      if (keep.has(id)) continue;
+      drop.run(id);
+      children.clearEvents.run(id);
+      children.clearReceipts.run(id);
+      children.clearLinks.run(id);
+      pruned += 1;
+    }
+    if (pruned > 0) {
+      db.prepare("DELETE FROM meta WHERE key = ?").run(MIRROR_DIGEST_KEY);
+    }
   });
   return pruned;
 }
@@ -820,14 +820,14 @@ export function pruneTable(
   const where = shape.columns.map((column) => `${column} = ?`).join(" AND ");
   const drop = db.prepare(`DELETE FROM ${table} WHERE ${where}`);
   withTransaction(db, () => {
-  for (const key of stale) {
-    const row = present.get(key)!;
-    drop.run(
-      ...shape.columns.map(
-        (column) => (row[column] ?? null) as SQLInputValue,
-      ),
-    );
-  }
+    for (const key of stale) {
+      const row = present.get(key)!;
+      drop.run(
+        ...shape.columns.map(
+          (column) => (row[column] ?? null) as SQLInputValue,
+        ),
+      );
+    }
   });
   return stale.length;
 }
@@ -1265,27 +1265,27 @@ export function exportManifestRows(
 export function restoreRows(db: DatabaseSync, lines: string[]): number {
   let written = 0;
   withTransaction(db, () => {
-  for (const line of lines) {
-    const parsed = JSON.parse(line) as {
-      table?: unknown;
-      row?: Record<string, unknown>;
-    };
-    const table = parsed.table;
-    const row = parsed.row;
-    if (
-      typeof table !== "string" ||
-      typeof row !== "object" ||
-      row === null
-    ) {
-      throw new BacklogDbError(`not an export line: ${line.slice(0, 80)}`);
+    for (const line of lines) {
+      const parsed = JSON.parse(line) as {
+        table?: unknown;
+        row?: Record<string, unknown>;
+      };
+      const table = parsed.table;
+      const row = parsed.row;
+      if (
+        typeof table !== "string" ||
+        typeof row !== "object" ||
+        row === null
+      ) {
+        throw new BacklogDbError(`not an export line: ${line.slice(0, 80)}`);
+      }
+      const columns = Object.keys(row);
+      const placeholders = columns.map(() => "?").join(", ");
+      db.prepare(
+        `INSERT OR REPLACE INTO ${table} (${columns.join(", ")}) VALUES (${placeholders})`,
+      ).run(...columns.map((column) => (row[column] ?? null) as SQLInputValue));
+      written += 1;
     }
-    const columns = Object.keys(row);
-    const placeholders = columns.map(() => "?").join(", ");
-    db.prepare(
-      `INSERT OR REPLACE INTO ${table} (${columns.join(", ")}) VALUES (${placeholders})`,
-    ).run(...columns.map((column) => (row[column] ?? null) as SQLInputValue));
-    written += 1;
-  }
   });
   return written;
 }

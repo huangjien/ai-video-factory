@@ -10,8 +10,6 @@ import {
 } from "./l10n-vertical-reuse.js";
 import { runVisualsCli } from "./visuals-command.js";
 
-
-
 const ARTICLE = (language: string) => `---
 project: reuse-film
 language: ${language}
@@ -70,9 +68,9 @@ function runVisuals(project: string): Promise<number> {
 describe("baseVerticalRootFor — l10n-vertical path mapping", () => {
   it("maps <p>/l10n/<lang>/vertical to the sibling base vertical", () => {
     const film = path.join("projects", "film");
-    expect(baseVerticalRootFor(path.join(film, "l10n", "en-US", "vertical"))).toBe(
-      path.join(film, "vertical"),
-    );
+    expect(
+      baseVerticalRootFor(path.join(film, "l10n", "en-US", "vertical")),
+    ).toBe(path.join(film, "vertical"));
   });
 
   it("returns null for anything that is not an l10n vertical", () => {
@@ -181,7 +179,11 @@ describe("reuseBaseVerticalFrames", () => {
       const baseImages = path.join(root, "vertical", "assets", "images");
       await mkdir(baseImages, { recursive: true });
       await writeFile(path.join(baseImages, "scene_1.jpg"), Buffer.from("F1"));
-      await writeFile(path.join(baseImages, "bake.json"), '{"scenes":{}}', "utf8");
+      await writeFile(
+        path.join(baseImages, "bake.json"),
+        '{"scenes":{}}',
+        "utf8",
+      );
       const l10nRoot = path.join(root, "l10n", "en-US", "vertical");
       const images = path.join(l10nRoot, "assets", "images");
 
@@ -213,11 +215,19 @@ describe("reuseBaseVerticalFrames", () => {
         expect(result.reusedScenes).toEqual([]);
         expect(result.lines).toEqual([]);
         expect(
-          await readFile(path.join(root, "vertical", "assets", "images", "scene_1.jpg")),
+          await readFile(
+            path.join(root, "vertical", "assets", "images", "scene_1.jpg"),
+          ),
         ).toEqual(Buffer.from("F1"));
         expect(
           existsSync(
-            path.join(root, "vertical", "assets", "images", "scene_1.cache.json"),
+            path.join(
+              root,
+              "vertical",
+              "assets",
+              "images",
+              "scene_1.cache.json",
+            ),
           ),
         ).toBe(false);
       }
@@ -236,7 +246,9 @@ describe("runVisualsCli — l10n vertical reuses base frames", () => {
       await mkVisualsProject(base, "zh-CN");
       expect(await runVisuals(base)).toBe(0);
       const baseImages = path.join(base, "assets", "images");
-      expect(existsSync(path.join(baseImages, "scene_1.cache.json"))).toBe(true);
+      expect(existsSync(path.join(baseImages, "scene_1.cache.json"))).toBe(
+        true,
+      );
 
       const s1 = Buffer.from("sentinel-frame-1-not-a-jpeg");
       const s2 = Buffer.from("sentinel-frame-2-not-a-jpeg");
@@ -252,7 +264,9 @@ describe("runVisualsCli — l10n vertical reuses base frames", () => {
       const images = path.join(l10n, "assets", "images");
       expect(await readFile(path.join(images, "scene_1.jpg"))).toEqual(s1);
       expect(await readFile(path.join(images, "scene_2.jpg"))).toEqual(s2);
-      expect(await readFile(path.join(images, "scene_1.cache.json"), "utf8")).toBe(
+      expect(
+        await readFile(path.join(images, "scene_1.cache.json"), "utf8"),
+      ).toBe(
         await readFile(path.join(baseImages, "scene_1.cache.json"), "utf8"),
       );
       expect(existsSync(path.join(images, "scene_3.jpg"))).toBe(true);
@@ -261,7 +275,9 @@ describe("runVisualsCli — l10n vertical reuses base frames", () => {
       const lines = log.mock.calls.map((call) => call.join(" "));
       expect(lines).toContain("  · scene_1.jpg (reused from base vertical)");
       expect(lines).toContain("  · scene_2.jpg (reused from base vertical)");
-      expect(lines).not.toContain("  · scene_3.jpg (reused from base vertical)");
+      expect(lines).not.toContain(
+        "  · scene_3.jpg (reused from base vertical)",
+      );
     } finally {
       log.mockRestore();
       await rm(film, { recursive: true, force: true });
@@ -303,9 +319,13 @@ describe("runVisualsCli — l10n vertical reuses base frames", () => {
       expect(
         Buffer.compare(await readFile(path.join(images, "scene_1.jpg")), s1),
       ).not.toBe(0);
-      expect(await readFile(path.join(images, "scene_2.jpg"))).toEqual(baseScene2);
+      expect(await readFile(path.join(images, "scene_2.jpg"))).toEqual(
+        baseScene2,
+      );
       const lines = log.mock.calls.map((call) => call.join(" "));
-      expect(lines).not.toContain("  · scene_1.jpg (reused from base vertical)");
+      expect(lines).not.toContain(
+        "  · scene_1.jpg (reused from base vertical)",
+      );
       expect(lines).toContain("  · scene_2.jpg (reused from base vertical)");
     } finally {
       log.mockRestore();

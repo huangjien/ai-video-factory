@@ -226,7 +226,8 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
         ? "real"
         : opts.sfxProvider === "mock"
           ? "mock"
-          : process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN
+          : process.env.CLOUDFLARE_ACCOUNT_ID &&
+              process.env.CLOUDFLARE_API_TOKEN
             ? "real"
             : "mock";
     const voice =

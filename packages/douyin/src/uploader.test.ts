@@ -110,7 +110,9 @@ describe("exchangeCodeForToken", () => {
   });
 
   it("omits openId when the response has none", async () => {
-    const { fetch } = fetchScript([() => json(200, { data: { access_token: "at2" } })]);
+    const { fetch } = fetchScript([
+      () => json(200, { data: { access_token: "at2" } }),
+    ]);
     const result = await exchangeCodeForToken({
       clientKey: "k",
       clientSecret: "s",
@@ -142,7 +144,8 @@ describe("exchangeCodeForToken", () => {
         ]).fetch,
       }),
     ).rejects.toSatisfy(
-      (e: DouyinUploadError) => e.apiCode === "10007" && e instanceof DouyinUploadError,
+      (e: DouyinUploadError) =>
+        e.apiCode === "10007" && e instanceof DouyinUploadError,
     );
   });
 });
@@ -160,7 +163,10 @@ describe("uploadDouyin", () => {
       () =>
         json(200, {
           data: {
-            video: { video_id: "vid9", upload_url: "https://upload.douyin.com/one-time" },
+            video: {
+              video_id: "vid9",
+              upload_url: "https://upload.douyin.com/one-time",
+            },
           },
         }),
       () => json(200, {}),
@@ -208,8 +214,7 @@ describe("uploadDouyin", () => {
   it("omits the topics field when the package has none", async () => {
     const dir = makeTmp("dy-notopics-");
     const { fetch, calls } = fetchScript([
-      () =>
-        json(200, { data: { video_id: "v", upload_url: "https://u/1" } }),
+      () => json(200, { data: { video_id: "v", upload_url: "https://u/1" } }),
       () => json(200, {}),
       () => json(200, { data: { item_id: "i" } }),
     ]);
@@ -246,9 +251,9 @@ describe("uploadDouyin", () => {
     const coverPart = form?.get("cover");
     expect(coverPart).toBeInstanceOf(File);
     expect((coverPart as File).name).toBe("cover.jpg");
-    expect(Buffer.from(await (coverPart as File).arrayBuffer()).toString()).toBe(
-      "jpeg-bytes",
-    );
+    expect(
+      Buffer.from(await (coverPart as File).arrayBuffer()).toString(),
+    ).toBe("jpeg-bytes");
 
     // A coverPath that does not exist is skipped, not a crash.
     const { fetch: fetch2, calls: calls2 } = fetchScript([
@@ -304,17 +309,21 @@ describe("uploadDouyin", () => {
         pkg: PKG,
         accessToken: "t",
         fetchImpl: fetchScript([
-          () => json(200, { error_code: 10010, description: "access_token无效" }),
+          () =>
+            json(200, { error_code: 10010, description: "access_token无效" }),
         ]).fetch,
       }),
     ).rejects.toSatisfy(
-      (e: DouyinUploadError) => e.apiCode === "10010" && e instanceof DouyinUploadError,
+      (e: DouyinUploadError) =>
+        e.apiCode === "10010" && e instanceof DouyinUploadError,
     );
   });
 
   it("throws when create succeeds but returns no upload_url", async () => {
     const dir = makeTmp("dy-nourl-");
-    const { fetch } = fetchScript([() => json(200, { data: { video_id: "v" } })]);
+    const { fetch } = fetchScript([
+      () => json(200, { data: { video_id: "v" } }),
+    ]);
     await expect(
       uploadDouyin({
         videoPath: videoPath(dir),

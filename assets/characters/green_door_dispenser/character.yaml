@@ -8,7 +8,8 @@ anchors:
   face_shape:
     value: 巨人身材的黑人男子，闪亮厚重的黑面孔，宽鼻，短黑须；神情在殷勤与近乎轻蔑的冷冷一瞥之间切换
     basis: sourced
-    source: 原文 "A giant negro... shining and massive black countenance... a look of
+    source:
+      原文 "A giant negro... shining and massive black countenance... a look of
       cold, almost contemptuous disdain"
   hair:
     value: 短黑发，军帽压顶
@@ -17,12 +18,14 @@ anchors:
   silhouette:
     value: 巨人般的身形立在砖柱旁，向人群殷勤递卡，站姿自有威严
     basis: sourced
-    source: 原文 "the Ethiopian displayed a natural barbaric dignity as he stood,
+    source:
+      原文 "the Ethiopian displayed a natural barbaric dignity as he stood,
       offering the cards suavely"
   costume:
     value: 红色绣花外套、黄色裤子、军帽——「fantastically dressed」
     basis: sourced
-    source: 原文 "fantastically dressed in a red embroidered coat, yellow trousers and
+    source:
+      原文 "fantastically dressed in a red embroidered coat, yellow trousers and
       a military cap"
   props:
     value: 一叠牙医广告卡片、（夹发的）剧院新戏卡片

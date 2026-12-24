@@ -124,15 +124,31 @@
       "before": {
         "correctBinding": false,
         "final": [
-          { "derivedId": "scene-01", "actualArticleId": "scene_2", "duration": 13.28 },
-          { "derivedId": "scene-02", "actualArticleId": "scene_1", "duration": 12 }
+          {
+            "derivedId": "scene-01",
+            "actualArticleId": "scene_2",
+            "duration": 13.28
+          },
+          {
+            "derivedId": "scene-02",
+            "actualArticleId": "scene_1",
+            "duration": 12
+          }
         ]
       },
       "after": {
         "correctBinding": true,
         "final": [
-          { "derivedId": "scene-01", "actualArticleId": "scene_2", "duration": 11 },
-          { "derivedId": "scene-02", "actualArticleId": "scene_1", "duration": 13.28 }
+          {
+            "derivedId": "scene-01",
+            "actualArticleId": "scene_2",
+            "duration": 11
+          },
+          {
+            "derivedId": "scene-02",
+            "actualArticleId": "scene_1",
+            "duration": 13.28
+          }
         ],
         "note": "the hand-edited duration and the animation follow the scene's content, not the position"
       }

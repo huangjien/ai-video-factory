@@ -207,9 +207,9 @@ export function extractOverrides(
       base["visual"] as { props?: Record<string, unknown> } | undefined
     )?.props;
     if (prevProps) {
-      const intoProps: Record<string, unknown> | undefined = (
-        into["visual"] as { props?: Record<string, unknown> } | undefined
-      )?.props ?? {};
+      const intoProps: Record<string, unknown> | undefined =
+        (into["visual"] as { props?: Record<string, unknown> } | undefined)
+          ?.props ?? {};
       // GENERATED visual props — never extracted. `text` is the title
       // text (from the caption), `props` guards against nesting churn.
       const generatedProps = new Set([

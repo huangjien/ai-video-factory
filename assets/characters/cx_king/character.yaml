@@ -2,7 +2,8 @@ schema: character-profile/1
 id: cx_king
 name: 长须国王
 identity:
-  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+  era_region:
+    Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
     palace. No precise reign asserted.
   role: Human-looking king of Changxu, older adult.
 anchors:

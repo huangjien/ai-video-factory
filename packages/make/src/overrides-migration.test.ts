@@ -109,7 +109,12 @@ describe("planOverridesMigration — legacy keys follow their scene", () => {
     // No storyboard to match by content: the position is the only
     // evidence — the key moves, but it is flagged for a human check.
     expect(plan.mapping).toEqual([
-      { from: "scene-01", to: "scene_1", fields: ["duration"], verified: false },
+      {
+        from: "scene-01",
+        to: "scene_1",
+        fields: ["duration"],
+        verified: false,
+      },
     ]);
     expect(plan.unresolved).toEqual(["scene-01"]);
     expect(plan.doc.scenes["scene_1"]).toEqual({ duration: 13.28 });

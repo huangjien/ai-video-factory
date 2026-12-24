@@ -52,10 +52,8 @@ export interface CollectCreditsOptions {
 export const DEFAULT_CREDIT_TIMEOUT_MS = 15_000;
 
 const DEEPSEEK_BALANCE_URL = "https://api.deepseek.com/user/balance";
-const MINIMAX_TOKEN_PLAN_URL =
-  "https://api.minimax.io/v1/token_plan/remains";
-const GLM_QUOTA_URL =
-  "https://open.bigmodel.cn/api/monitor/usage/quota/limit";
+const MINIMAX_TOKEN_PLAN_URL = "https://api.minimax.io/v1/token_plan/remains";
+const GLM_QUOTA_URL = "https://open.bigmodel.cn/api/monitor/usage/quota/limit";
 
 export function isCreditProvider(name: string): name is CreditProvider {
   return (CREDIT_PROVIDERS as readonly string[]).includes(name);
@@ -85,7 +83,8 @@ interface TokenPlanReply {
 }
 
 function hoursUntil(epochMs: unknown, nowMs: number): number | undefined {
-  if (typeof epochMs !== "number" || !Number.isFinite(epochMs)) return undefined;
+  if (typeof epochMs !== "number" || !Number.isFinite(epochMs))
+    return undefined;
   return Math.max(0, (epochMs - nowMs) / 3_600_000);
 }
 
@@ -146,7 +145,8 @@ function minimaxLine(body: TokenPlanReply, nowMs: number): string {
       `${m.model_name ?? "?"}: ${m.current_interval_remaining_percent}% 5h-left${reset} | ${m.current_weekly_remaining_percent}% week-left`,
     );
   }
-  if (parts.length === 0) throw new Error("Token Plan reply carries no model rows");
+  if (parts.length === 0)
+    throw new Error("Token Plan reply carries no model rows");
   return parts.join(" | ");
 }
 
@@ -164,13 +164,20 @@ interface GlmLimit {
   nextResetTime?: number;
 }
 
-function glmLine(body: { data?: { limits?: GlmLimit[] } }, nowMs: number): string {
+function glmLine(
+  body: { data?: { limits?: GlmLimit[] } },
+  nowMs: number,
+): string {
   const parts: string[] = [];
   for (const item of body.data?.limits ?? []) {
-    const label =
-      GLM_LIMIT_LABELS[`${item.type}/${item.unit}/${item.number}`];
+    const label = GLM_LIMIT_LABELS[`${item.type}/${item.unit}/${item.number}`];
     const used = item.percentage;
-    if (label === undefined || typeof used !== "number" || used < 0 || used > 100) {
+    if (
+      label === undefined ||
+      typeof used !== "number" ||
+      used < 0 ||
+      used > 100
+    ) {
       continue;
     }
     const part =
@@ -186,7 +193,9 @@ function deepseekLine(body: {
   balance_infos?: { currency?: string; total_balance?: string }[];
 }): string {
   const parts = (body.balance_infos ?? [])
-    .filter((b) => typeof b.currency === "string" && b.total_balance !== undefined)
+    .filter(
+      (b) => typeof b.currency === "string" && b.total_balance !== undefined,
+    )
     .map((b) => `${b.currency} ${b.total_balance}`);
   if (parts.length === 0) throw new Error("no balance_infos in the reply");
   return parts.join(" + ");
@@ -231,10 +240,14 @@ async function probe(
       MINIMAX_TOKEN_PLAN_URL,
       key,
       timeoutMs,
-    )) as TokenPlanReply & { base_resp?: { status_code?: number; status_msg?: string } };
+    )) as TokenPlanReply & {
+      base_resp?: { status_code?: number; status_msg?: string };
+    };
     const status = body.base_resp?.status_code;
     if (status !== undefined && status !== 0) {
-      throw new Error(`console session problem: ${body.base_resp?.status_msg ?? status}`);
+      throw new Error(
+        `console session problem: ${body.base_resp?.status_msg ?? status}`,
+      );
     }
     return minimaxLine(body, nowMs);
   }

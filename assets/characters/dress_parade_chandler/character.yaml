@@ -27,7 +27,8 @@ anchors:
   costume:
     value: 晚礼服：黑色晚礼服外套、白浆硬领、立领丝质领结、马甲与长裤同色；出场时熨得笔挺
     basis: inferred
-    note: 原文只记「patent leather shoes」「low-cut vest」「his regalia of millionaires and
+    note:
+      原文只记「patent leather shoes」「low-cut vest」「his regalia of millionaires and
       presidents」；具体剪裁为本片设定。晚礼服是他租来的一晚，不是他日常的衣服。
   props:
     value:

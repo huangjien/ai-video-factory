@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: qigui_lianggong
+name: 梁公
+identity:
+  era_region: 清初·扬州（《聊斋志异·棋鬼》改编）
+  role: 解组乡居的督同将军，全片唯一贯穿的活人视角；故事的发现者、追问者与叹息者
+anchors:
+  face_shape:
+    value: 五十上下男子，方面阔额，眉目温和有威，蓄修剪整齐的短须，眼神沉稳
+    basis: inferred
+    source: 原文「公禮之」「起扶之」「駭疑」「嘆曰」——行止有礼而历任武职
+    note: 武人出身但久历文酒之游，威而不悍。
+  silhouette:
+    value: 身量中等偏壮，站姿挺拔，常俯身观棋或欠身让座，动作从容
+    basis: sourced
+    source: 改编稿 scene_4「微微欠身，摊开手掌指向棋盘」、scene_12「弯腰去扶」
+  hair:
+    value: 灰黑掺半的头发绾髻，居家不冠，鬓角见霜
+    basis: inferred
+    source: 解组乡居、日携棋酒游林丘——居家士人装束，不着官服
+  costume:
+    value: 褐色直裰长袍，素色绦带束腰，袖口宽博，足蹬皂靴；无补丁、料子挺括，是全片衣着最齐整的人
+    basis: inferred
+    source: 原文「解組鄉居，日攜棋酒」；与书生的悬鹑百结形成全片最核心的视觉对比
+    note: 衣着对比是叙事装置：齐整者反而不恋棋，破衣者舍命贪棋。
+  props:
+    value: 山顶石桌上的棋笥与酒壶（多镜）；厅堂木椅与合盖木棋罐（scene_22/26）
+    basis: sourced
+    source: 改编稿 scene_2「桌角搁着一壶老酒」、scene_26「目光落向案头合着盖子的木棋罐」
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T20:17:47.317Z

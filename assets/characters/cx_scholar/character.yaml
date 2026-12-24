@@ -2,13 +2,15 @@ schema: character-profile/1
 id: cx_scholar
 name: 士人
 identity:
-  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+  era_region:
+    Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
     palace. No precise reign asserted.
   role: Human male scholar from Tang-era literary China, unnamed adult,
     clean-shaven; an outsider to Changxu.
 anchors:
   face:
-    value: Oval narrow face, straight brows, dark almond eyes, small straight nose,
+    value:
+      Oval narrow face, straight brows, dark almond eyes, small straight nose,
       black hair in a topknot, lean medium-tall body, age about 30.
     basis: inferred
     note: 原文仅称士人，年龄、面容、服色均为美术推断；无胡须以区分长须国人。

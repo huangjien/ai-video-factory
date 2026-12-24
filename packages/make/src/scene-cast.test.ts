@@ -2,11 +2,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArticle } from "@video/draft";
-import {
-  clearAllCooldowns,
-  mediaRouting,
-  providerChain,
-} from "@video/llm";
+import { clearAllCooldowns, mediaRouting, providerChain } from "@video/llm";
 import { expect, it, vi } from "vitest";
 import { createImageChain, generateWithChain } from "./index.js";
 import { resolveSceneCast } from "./scene-cast.js";
@@ -14,7 +10,8 @@ import { resolveSceneCast } from "./scene-cast.js";
 // The cooldown registry persists across processes (state file in tmp);
 // a real 429 from an earlier run on the "minimax" chain name must not
 // route these tests to a different provider.
-process.env["LLM_COOLDOWN_FILE"] = `/tmp/llm-cooldown-scene-cast-${Date.now()}.json`;
+process.env["LLM_COOLDOWN_FILE"] =
+  `/tmp/llm-cooldown-scene-cast-${Date.now()}.json`;
 clearAllCooldowns();
 
 it("resolves story-local names to the same pinned image and hashes changes", () => {
@@ -155,9 +152,7 @@ it("falls back to the same model on Cloudflare when the primary quota fails", as
     const urls = fetchMock.mock.calls.map(([url]) => String(url));
     expect(urls[0]).toContain("api.minimax.io");
     expect(urls[1]).toContain("cloudflare.com");
-    for (const name of [
-      "gemini",
-    ]) {
+    for (const name of ["gemini"]) {
       expect(() => createImageChain([name as never])).toThrow(
         /Disabled image provider/,
       );

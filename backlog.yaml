@@ -145,6 +145,61 @@ ideas:
       rank: 19
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
+  - id: 2026-12-21-棋鬼-蒲松龄
+    topic: 《棋鬼》｜蒲松龄
+    status: drafted
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 240
+    project: 棋鬼-蒲松龄
+    links:
+      bili: BV1wcSaziEuL
+      yt-zh: Hy09fcZddi8
+      yt-en: x-3pxURQPao
+      short-zh: 2mOSUeiyZBg
+      short-en: qfOO60nCXOc
+      wechat-zh: https://weixin.qq.com/sph/AGLgBFWvq
+    publish:
+      bilibili-zh:
+        bvid: BV1wcSaziEuL
+        public: true
+        publishedAt: 2026-12-24
+      yt-zh:
+        videoId: Hy09fcZddi8
+        privacy: private
+        publishedAt: 2026-12-24
+      yt-en:
+        videoId: x-3pxURQPao
+        privacy: private
+        publishedAt: 2026-12-24
+      short-zh:
+        videoId: 2mOSUeiyZBg
+        privacy: private
+        publishedAt: 2026-12-24
+      short-en:
+        videoId: qfOO60nCXOc
+        privacy: private
+        publishedAt: 2026-12-24
+      wechat-zh:
+        shortUrl: https://weixin.qq.com/sph/AGLgBFWvq
+        objectId: export/UzFfBgAAxOWSOAQFQxvPkszT4DCaUeOrT0TlrRo4QNyDuu0k1A
+        visibleType: 1
+        publishedAt: 2026-12-24
+    anchors:
+      - 棋鬼
+    note: 重阳山上对弈，一个衣衫破旧的读书人站在旁边看得入迷。拍他从推辞到连败的神色变化，让落子声带动节奏。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第04卷#棋鬼
+    judge:
+      score: 41
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+    progress:
+      script-review: 2026-12-24T20:13:16.399Z
+      characters: 2026-12-24T20:17:58.811Z
+      storyboard-frames: 2026-12-24T20:47:32.454Z
   - id: 2026-12-21-山魈-蒲松龄
     topic: 《山魈》｜蒲松龄
     status: proposed
@@ -228,23 +283,6 @@ ideas:
     judge:
       score: 34
       rank: 12
-      eligible: true
-      judged_at: 2026-12-21T11:00:04.131Z
-  - id: 2026-12-21-棋鬼-蒲松龄
-    topic: 《棋鬼》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 240
-    anchors:
-      - 棋鬼
-    note: 重阳山上对弈，一个衣衫破旧的读书人站在旁边看得入迷。拍他从推辞到连败的神色变化，让落子声带动节奏。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第04卷#棋鬼
-    judge:
-      score: 41
-      rank: 10
       eligible: true
       judged_at: 2026-12-21T11:00:04.131Z
   - id: 2026-12-21-木雕美人-蒲松龄

@@ -120,8 +120,7 @@ function shortsReceiptLink(filmRoot: string): string | null {
       if (receipt.watchUrl !== undefined && receipt.watchUrl !== "") {
         return receipt.watchUrl;
       }
-    } catch {
-    }
+    } catch {}
   }
   return null;
 }

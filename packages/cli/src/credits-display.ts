@@ -80,9 +80,7 @@ export function isQuotaFailureMessage(message: string): boolean {
 }
 
 /** Which credits provider the error came from, when it can be told. */
-export function quotaFailureProvider(
-  err: unknown,
-): CreditProvider | undefined {
+export function quotaFailureProvider(err: unknown): CreditProvider | undefined {
   if (err !== null && typeof err === "object") {
     const e = err as { provider?: unknown; providerName?: unknown };
     if (typeof e.provider === "string" && isCreditProvider(e.provider)) {
@@ -128,12 +126,8 @@ export async function reportQuotaHint(
       ...(opts.fetchImpl !== undefined ? { fetchImpl: opts.fetchImpl } : {}),
     });
     const detail = credit?.ok === true ? `  ${credit.text}` : "";
-    console.error(
-      `  ! quota/balance — ${CREDIT_LABELS[provider]}${detail}`,
-    );
-    console.error(
-      "    `video credits` — every provider's remaining balance",
-    );
+    console.error(`  ! quota/balance — ${CREDIT_LABELS[provider]}${detail}`);
+    console.error("    `video credits` — every provider's remaining balance");
   } catch {
     /* a hint must never mask the real error */
   }

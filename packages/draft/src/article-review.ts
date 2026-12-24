@@ -203,9 +203,7 @@ export function gradeFor(score: number): "A" | "B" | "C" | "D" | "F" {
 const zIndicator = z.object({
   id: z.string(),
   /** 0-5 integer. The model may emit floats; we round. Clamp on out-of-range. */
-  score: z.coerce
-    .number()
-    .transform((n) => clampRound(n, 0, 5)),
+  score: z.coerce.number().transform((n) => clampRound(n, 0, 5)),
   reason: z.string().default(""),
 });
 
@@ -1039,7 +1037,9 @@ function feedbackBlock(prev: ScoredAttempt, minScore: number): string {
  * unreviewed. */
 const HOOK_LINE_RE = /^>\s*\*\*Hook\*\*[^\n]*?[:：][ \t]*(.*)$/m;
 
-export function hookGateProblem(markdown: string): "missing" | "placeholder" | null {
+export function hookGateProblem(
+  markdown: string,
+): "missing" | "placeholder" | null {
   const m = markdown.match(HOOK_LINE_RE);
   if (m === null) return "missing";
   const text = (m[1] ?? "").trim();

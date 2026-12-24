@@ -2,10 +2,7 @@ import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import { sha256Hex } from "@video/shared";
-import {
-  DEFAULT_ENDPOINT,
-  type CloudSyncResult,
-} from "./backlog-cloud.js";
+import { DEFAULT_ENDPOINT, type CloudSyncResult } from "./backlog-cloud.js";
 import { findRepoRoot } from "./repo-root.js";
 import { openSqlite } from "./sqlite.js";
 import type { Command } from "commander";
@@ -185,7 +182,10 @@ export async function pushCorpus(opts: {
       changedLines.push(line);
     }
     if (changedLines.length === 0) {
-      return { status: "unchanged", detail: "no row differs from the last push" };
+      return {
+        status: "unchanged",
+        detail: "no row differs from the last push",
+      };
     }
     // Each import request spends a Worker invocation's subrequest budget
     // (one AI call + one Vectorize upsert per embed batch, plus D1), so
@@ -247,7 +247,10 @@ export async function pushCorpus(opts: {
     // the next push retries the very same rows.
     try {
       mkdirSync(path.dirname(rowStatePath), { recursive: true });
-      writeFileSync(rowStatePath, `${JSON.stringify(freshRowState, null, 2)}\n`);
+      writeFileSync(
+        rowStatePath,
+        `${JSON.stringify(freshRowState, null, 2)}\n`,
+      );
     } catch (err) {
       return {
         status: "synced",
@@ -294,7 +297,9 @@ export async function searchCorpus(opts: {
   const fetchImpl = opts.fetchImpl ?? fetch;
   const token = (process.env["DATA_API_TOKEN"] ?? "").trim();
   if (token === "") {
-    throw new Error("DATA_API_TOKEN not set — a corpus search needs credentials");
+    throw new Error(
+      "DATA_API_TOKEN not set — a corpus search needs credentials",
+    );
   }
   const endpoint = new URL(process.env["DATA_API_URL"] ?? DEFAULT_ENDPOINT);
   if (!endpoint.pathname.endsWith("/")) endpoint.pathname += "/";
@@ -356,7 +361,10 @@ function expectHit(
 
 /** Score one golden case: does any expectation row appear in the top
  *  `topN` results (default 1)? */
-function caseHit(payload: { matches: CorpusSearchMatch[] }, kase: CorpusGoldenCase): boolean {
+function caseHit(
+  payload: { matches: CorpusSearchMatch[] },
+  kase: CorpusGoldenCase,
+): boolean {
   const topN = kase.topN ?? 1;
   const hits = payload.matches.slice(0, topN);
   return kase.expect.some((expect) =>
@@ -371,7 +379,9 @@ function parseGoldenFile(raw: string, goldenPath: string): CorpusGoldenFile {
   try {
     parsed = JSON.parse(raw);
   } catch (err) {
-    throw new Error(`${goldenPath}: not valid JSON (${(err as Error).message})`);
+    throw new Error(
+      `${goldenPath}: not valid JSON (${(err as Error).message})`,
+    );
   }
   const file = parsed as CorpusGoldenFile;
   if (file.schema !== "corpus-golden/1") {
@@ -486,7 +496,9 @@ export async function runCorpusSearch(opts: {
       console.log("no matches");
     } else {
       for (const match of payload.matches) {
-        console.log(`${match.score}  [${match.table}] ${match.title} — ${match.snippet}`);
+        console.log(
+          `${match.score}  [${match.table}] ${match.title} — ${match.snippet}`,
+        );
       }
     }
     return 0;
@@ -505,10 +517,18 @@ export function registerCorpus(program: Command): void {
 
   corpus
     .command("push")
-    .description("push the corpus snapshot's rows to the data API's corpus import")
-    .option("--db <path>", "corpus snapshot database (default: the wst scribe snapshot)")
+    .description(
+      "push the corpus snapshot's rows to the data API's corpus import",
+    )
+    .option(
+      "--db <path>",
+      "corpus snapshot database (default: the wst scribe snapshot)",
+    )
     .option("--force", "send every row, not just the changed ones")
-    .option("--cwd <dir>", "repo root for the state file (default: walk up to pnpm-workspace.yaml)")
+    .option(
+      "--cwd <dir>",
+      "repo root for the state file (default: walk up to pnpm-workspace.yaml)",
+    )
     .action(async (opts: { db?: string; force?: boolean; cwd?: string }) => {
       process.exitCode = await runCorpusPush({ ...opts, dbPath: opts.db });
     });
@@ -518,11 +538,24 @@ export function registerCorpus(program: Command): void {
     .description(
       "score the golden query set against live search; exit 1 below the bar",
     )
-    .option("--golden <path>", "golden set file (default: config/corpus-golden.json)")
-    .option("--min <rate>", "minimum hit rate to pass (default: the file's)", Number)
-    .option("--cwd <dir>", "repo root for the golden file (default: walk up to pnpm-workspace.yaml)")
+    .option(
+      "--golden <path>",
+      "golden set file (default: config/corpus-golden.json)",
+    )
+    .option(
+      "--min <rate>",
+      "minimum hit rate to pass (default: the file's)",
+      Number,
+    )
+    .option(
+      "--cwd <dir>",
+      "repo root for the golden file (default: walk up to pnpm-workspace.yaml)",
+    )
     .action(async (opts: { golden?: string; min?: number; cwd?: string }) => {
-      process.exitCode = await runCorpusEval({ ...opts, goldenPath: opts.golden });
+      process.exitCode = await runCorpusEval({
+        ...opts,
+        goldenPath: opts.golden,
+      });
     });
 
   corpus

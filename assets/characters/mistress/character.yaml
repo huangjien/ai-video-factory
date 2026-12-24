@@ -8,7 +8,8 @@ anchors:
   face_shape:
     value: 圆润肥厚的脸与手，手背有肉褶；指甲修剪过的短指甲，戴一枚戒指
     basis: sourced
-    source: 原文 “a 200-pound woman breathing a flavour of Camembert cheese”；改编稿 s22
+    source:
+      原文 “a 200-pound woman breathing a flavour of Camembert cheese”；改编稿 s22
       visual「一只戴戒指的胖手按住黄狗的鼻尖」
   hair:
     value: 额前一撮总是乱翘的头发——出门前要用手压好，叫人看不出来
@@ -23,7 +24,8 @@ anchors:
       - 缎面蕾丝长裙与蕾丝袖口、镂空蕾丝领口
       - 一双黑手套（另一处出现的黑手套老太太是另一个人物，不要混）
     basis: sourced
-    source: 改编稿 s10 visual「蕾丝领口俯向被夹在胸前的小狗」；原文 “old ladies with black mittens” 是另一人，见
+    source:
+      改编稿 s10 visual「蕾丝领口俯向被夹在胸前的小狗」；原文 “old ladies with black mittens” 是另一人，见
       s21
   props:
     value:

@@ -110,10 +110,12 @@ describe("generateSceneVisuals — the hybrid route", () => {
     expect(calls.some((u) => u.includes("/v1/image_generation"))).toBe(true);
     expect(calls.some((u) => u.includes("/images/generations"))).toBe(true);
     // The base model drew one scene, the key model one scene.
-    expect(
-      calls.filter((u) => u.includes("/v1/image_generation")).length,
-    ).toBe(1);
-    expect(calls.filter((u) => u.includes("/images/generations")).length).toBe(1);
+    expect(calls.filter((u) => u.includes("/v1/image_generation")).length).toBe(
+      1,
+    );
+    expect(calls.filter((u) => u.includes("/images/generations")).length).toBe(
+      1,
+    );
     // Each frame records the model that drew it.
     expect(
       readImageCacheSidecar(path.join(dir, "assets", "images", "scene_1.jpg"))
@@ -134,17 +136,16 @@ describe("generateSceneVisuals — the hybrid route", () => {
     );
     const dir = await makeProject(article);
 
-    await generateSceneVisuals(
-      dir,
-      parseArticleWithRecovery(article).article,
-      { provider: "hybrid", providerLocked: true },
-    );
+    await generateSceneVisuals(dir, parseArticleWithRecovery(article).article, {
+      provider: "hybrid",
+      providerLocked: true,
+    });
 
     // The graphite film goes entirely to the key model: image-01 would
     // have drawn its frames in colour photoreal.
-    expect(
-      calls.filter((u) => u.includes("/images/generations")).length,
-    ).toBe(2);
+    expect(calls.filter((u) => u.includes("/images/generations")).length).toBe(
+      2,
+    );
     expect(calls.filter((u) => u.includes("/v1/image_generation")).length).toBe(
       0,
     );

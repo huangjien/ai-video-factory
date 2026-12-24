@@ -106,9 +106,9 @@ describe("CloudflareSpeechProvider", () => {
     stubCredentials();
     vi.stubGlobal(
       "fetch",
-      vi.fn<typeof fetch>().mockResolvedValue(
-        new Response("quota exhausted", { status: 429 }),
-      ),
+      vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(new Response("quota exhausted", { status: 429 })),
     );
     const provider = new CloudflareSpeechProvider("cloudflare-aura");
     const err = await provider
@@ -137,7 +137,9 @@ describe("CloudflareSpeechProvider", () => {
     probeMock.mockResolvedValue(null);
     vi.stubGlobal(
       "fetch",
-      vi.fn<typeof fetch>().mockResolvedValue(new Response(new Uint8Array([1]))),
+      vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(new Response(new Uint8Array([1]))),
     );
     const provider = new CloudflareSpeechProvider("cloudflare-melotts");
     await expect(

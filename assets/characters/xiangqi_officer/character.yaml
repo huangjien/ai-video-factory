@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: xiangqi_officer
+name: 军官
+identity:
+  era_region: 一九三〇年代末的中欧
+  role: 年长的政府办事军官
+anchors:
+  ethnicity:
+    value: 欧洲白人男性，中欧人；苍白肤色，灰蓝色眼睛，高颧骨，薄嘴唇
+    basis: inferred
+    note: 全片人物为欧洲白人；军官为中欧白人
+  age:
+    value: 五十岁上下
+    basis: inferred
+  face_shape:
+    value: 瘦长而冷硬的脸，短下巴，剃得很干净但透着青茬，表情克制
+    basis: inferred
+  hair:
+    value: 深棕色短发，梳得贴头，鬓角修整
+    basis: inferred
+  silhouette:
+    value: 中等偏瘦身形，站姿笔挺，动作僵硬
+    basis: inferred
+  costume:
+    value: 深灰色粗呢西装大衣，白衬衫，深色领带
+    basis: inferred
+  props:
+    value: 夹在腋下的黑皮公文包
+    basis: inferred
+variants: []
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T20:38:20.079Z

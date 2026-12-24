@@ -462,9 +462,7 @@ describe("articleToStoryboardYaml (VDSL sync)", () => {
       }[];
     };
     expect(parsed.scenes[1]?.visual.component).toBe("CodeBlock");
-    expect(parsed.scenes[1]?.visual.props["code"]).toBe(
-      "docker volume prune",
-    );
+    expect(parsed.scenes[1]?.visual.props["code"]).toBe("docker volume prune");
     expect(parsed.scenes[1]?.visual.props["fileName"]).toBe("terminal");
     expect(parsed.scenes[1]?.visual.props["lineNumbers"]).toBe(false);
     expect(parsed.scenes[1]?.visual.props["layout"]).toBe("terminal");

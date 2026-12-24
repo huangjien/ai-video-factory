@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: qigui_macheng
+name: 马成
+identity:
+  era_region: 清初·梁府马夫兼冥间勾役（《聊斋志异·棋鬼》改编）
+  role: 走无常的差人；阴阳两界的信使，身世真相的讲述者
+anchors:
+  face_shape:
+    value: 四十上下男子，肤色深，面庞敦实，浓眉，下颌宽厚，少言，答话时垂目
+    basis: inferred
+    source: 原文「圉役」「攝牒作勾役」——多年马夫兼冥差的劳作者
+  silhouette:
+    value: 肩宽背厚，手大指粗，站姿笔直，双手常垂在身侧或贴腿
+    basis: inferred
+    source: 圉役养马、阴间当差，都是站立使力的行当
+  hair:
+    value: 黑发绾髻罩青布巾，巾角向后
+    basis: inferred
+    source: 劳役之人用布巾束发，便于做工
+  costume:
+    value: 青灰粗布短衣，扎袖口，腰束布带，下身缚裤绑腿，足蹬麻鞋；衣料粗硬带磨损，无补丁
+    basis: inferred
+    source: 改编稿 scene_14「寻常马夫的粗布短衣」
+    note: 与梁公同属齐整一方，但料子和式样是仆役层；与书生形成另一个极端。
+  props:
+    value: 阳间：马缰、料桶；阴间当差：搭肩麻绳（勾魂索）与盖朱印的公文卷（scene_14/24）
+    basis: sourced
+    source: 改编稿 scene_14「盖有朱红大印的公文」、scene_24「默默将手中的麻绳松开」
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T20:17:56.007Z

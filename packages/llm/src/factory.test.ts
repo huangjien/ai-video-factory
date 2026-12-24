@@ -17,9 +17,9 @@ describe("parseProviderJson", () => {
   });
 
   it("throws the pinned no-JSON message with the provider named", () => {
-    expect(() => parseProviderJson("no object here", "glm", ProbeError)).toThrow(
-      /no JSON object in judge response/,
-    );
+    expect(() =>
+      parseProviderJson("no object here", "glm", ProbeError),
+    ).toThrow(/no JSON object in judge response/);
   });
 
   it("throws the pinned parse-failure message carrying the cause", () => {

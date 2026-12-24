@@ -296,7 +296,13 @@ describe("the adviser's answer is cached across rebuilds", () => {
         reported: [],
       });
     };
-    await runVoiceCast({ ...base, projectRoot: dir, article, chat, synthesize: null });
+    await runVoiceCast({
+      ...base,
+      projectRoot: dir,
+      article,
+      chat,
+      synthesize: null,
+    });
     expect(calls).toBe(1);
     const changed = {
       ...article,
@@ -708,11 +714,7 @@ describe("readVoiceCastRecord — an unreadable record must not reach the mixer"
   it("returns null for a missing or malformed file", async () => {
     const dir = await project({ scene_1: "x" });
     expect(await readVoiceCastRecord(dir, "d1")).toBeNull();
-    await writeFile(
-      path.join(dir, "voice-cast.json"),
-      "{ not json",
-      "utf8",
-    );
+    await writeFile(path.join(dir, "voice-cast.json"), "{ not json", "utf8");
     expect(await readVoiceCastRecord(dir, "d1")).toBeNull();
   });
 

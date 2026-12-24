@@ -2,17 +2,20 @@ schema: character-profile/1
 id: cx_clerk
 name: 龙宫报信吏
 identity:
-  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+  era_region:
+    Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
     palace. No precise reign asserted.
   role: Human-looking adult palace reporting clerk serving the Dragon King.
 anchors:
   face:
-    value: Long rectangular face, thin straight brows, small neat black moustache,
+    value:
+      Long rectangular face, thin straight brows, small neat black moustache,
       black hair concealed in low black cloth cap, lean upright body.
     basis: inferred
     note: 原文有回报与查勘使者，外貌未载；此为固定报信演员造型，不加新台词。
   costume:
-    value: Smoke-gray narrow-sleeved round-collar robe with desaturated blue trim,
+    value:
+      Smoke-gray narrow-sleeved round-collar robe with desaturated blue trim,
       black belt and cloth shoes. Empty hands. No scroll or writing.
     basis: inferred
     note: 配色与服饰为美术判断，不作原文逐字记载或历史考证结论。

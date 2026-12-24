@@ -84,7 +84,9 @@ export async function runStoryboardMigrate(
     );
   }
   if (plan.mapping.length === 0 && plan.unresolved.length === 0) {
-    console.log("  nothing to migrate — the document is already keyed by scene");
+    console.log(
+      "  nothing to migrate — the document is already keyed by scene",
+    );
     return 0;
   }
   if (opts.apply !== true) {
@@ -113,12 +115,14 @@ export function registerStoryboard(program: Command): void {
     .argument("<project>", "project name or directory")
     .option("--cwd <dir>", "the projects directory to look in")
     .option("--apply", "write the migrated document (default: preview only)")
-    .action(async (project: string, options: { cwd?: string; apply?: boolean }) => {
-      const code = await runStoryboardMigrate({
-        project,
-        ...(options.cwd === undefined ? {} : { cwd: options.cwd }),
-        ...(options.apply === true ? { apply: true } : {}),
-      });
-      if (code !== 0) process.exitCode = code;
-    });
+    .action(
+      async (project: string, options: { cwd?: string; apply?: boolean }) => {
+        const code = await runStoryboardMigrate({
+          project,
+          ...(options.cwd === undefined ? {} : { cwd: options.cwd }),
+          ...(options.apply === true ? { apply: true } : {}),
+        });
+        if (code !== 0) process.exitCode = code;
+      },
+    );
 }

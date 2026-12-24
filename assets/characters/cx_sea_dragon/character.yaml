@@ -2,13 +2,16 @@ schema: character-profile/1
 id: cx_sea_dragon
 name: 送行巨龙
 identity:
-  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+  era_region:
+    Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
     palace. No precise reign asserted.
-  role: A full-bodied Chinese mythic sea dragon, revealed only in the final shot;
+  role:
+    A full-bodied Chinese mythic sea dragon, revealed only in the final shot;
     animal form, no human body.
 anchors:
   face:
-    value: Very long sinuous serpentine body, four short clawed legs, single pair
+    value:
+      Very long sinuous serpentine body, four short clawed legs, single pair
       deer-like horns, narrow long snout, slim flowing whiskers, muted slate
       blue-green scales, cream belly, ochre dorsal ridge.
     basis: inferred

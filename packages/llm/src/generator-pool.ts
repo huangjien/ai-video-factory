@@ -10,7 +10,11 @@
  * cross-model judge scores what it did not write.
  */
 
-import { GENERATOR_POOL, loadDraftGeneratorPool, type GeneratorName } from "./config.js";
+import {
+  GENERATOR_POOL,
+  loadDraftGeneratorPool,
+  type GeneratorName,
+} from "./config.js";
 import { chatKeyEnv } from "./registry.js";
 export { GENERATOR_POOL, type GeneratorName } from "./config.js";
 

@@ -29,13 +29,17 @@ const { positionals, values } = parseArgs({
 
 const [prompt, outPath] = positionals;
 if (!prompt || !outPath) {
-  console.error('usage: node scripts/cf-sfx.mjs "text prompt" out.wav [--seconds N] [--loop]');
+  console.error(
+    'usage: node scripts/cf-sfx.mjs "text prompt" out.wav [--seconds N] [--loop]',
+  );
   process.exit(2);
 }
 const account = process.env.CLOUDFLARE_ACCOUNT_ID;
 const token = process.env.CLOUDFLARE_API_TOKEN;
 if (!account || !token) {
-  console.error("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN missing (ai.env)");
+  console.error(
+    "CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN missing (ai.env)",
+  );
   process.exit(2);
 }
 const duration = Math.min(30, Math.max(0.5, Number(values.seconds) || 3));
@@ -60,7 +64,9 @@ const response = await fetch(
   },
 );
 if (!response.ok) {
-  console.error(`ai/run HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`);
+  console.error(
+    `ai/run HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`,
+  );
   process.exit(1);
 }
 // REVIEW — claims about Cloudflare Workers AI's response shape, unverified today: "Workers AI nests the output: { result: { state, result: { audio } } }" (payload read as .result.result.audio with a .result.audio fallback).
@@ -85,11 +91,28 @@ const dir = await mkdtemp(path.join(tmpdir(), "cf-sfx-"));
 try {
   const src = path.join(dir, "in.mp3");
   await writeFile(src, mp3);
-  await execFileAsync("ffmpeg", ["-y", "-i", src, "-c:a", "pcm_s16le", "-ar", "44100", outPath]);
+  await execFileAsync("ffmpeg", [
+    "-y",
+    "-i",
+    src,
+    "-c:a",
+    "pcm_s16le",
+    "-ar",
+    "44100",
+    outPath,
+  ]);
 } finally {
   await rm(dir, { recursive: true, force: true }).catch(() => {});
 }
 const { stdout } = await execFileAsync("ffprobe", [
-  "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", outPath,
+  "-v",
+  "error",
+  "-show_entries",
+  "format=duration",
+  "-of",
+  "csv=p=0",
+  outPath,
 ]);
-console.log(`✓ ${outPath} (${Number(stdout.trim()).toFixed(1)}s) — $0.002/s → $${(duration * 0.002).toFixed(3)}`);
+console.log(
+  `✓ ${outPath} (${Number(stdout.trim()).toFixed(1)}s) — $0.002/s → $${(duration * 0.002).toFixed(3)}`,
+);

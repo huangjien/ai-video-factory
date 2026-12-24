@@ -8,7 +8,8 @@ anchors:
   face_shape:
     value: 小圆脸，下巴刮净；沙色络腮胡从耳下连到下颌，胡尖发黄；门领别一枚旧领扣
     basis: sourced
-    source: 原文 “He was a little man with sandy hair and whiskers a good deal like
+    source:
+      原文 “He was a little man with sandy hair and whiskers a good deal like
       mine”；改编稿 s15 visual「沙色络腮胡的下巴」、s26 visual「领口别着一枚旧领扣」
   hair:
     value: 沙黄色头发，稀薄，向后梳；与狗的毛色同调

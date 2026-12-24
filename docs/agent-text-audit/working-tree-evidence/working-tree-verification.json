@@ -9,11 +9,7 @@
     "caption": true
   },
   "facts": {
-    "absentSample": [
-      11,
-      17,
-      31
-    ],
+    "absentSample": [11, 17, 31],
     "fallbackStream": {
       "codec_name": "h264",
       "width": 320,
@@ -22,21 +18,9 @@
       "duration": "2.000000"
     },
     "captionBrightPixels": 32,
-    "availableSample": [
-      0,
-      0,
-      253
-    ],
-    "mixedSample": [
-      0,
-      0,
-      253
-    ],
-    "mixedSecondSample": [
-      253,
-      253,
-      0
-    ],
+    "availableSample": [0, 0, 253],
+    "mixedSample": [0, 0, 253],
+    "mixedSecondSample": [253, 253, 0],
     "mixedStream": {
       "codec_name": "h264",
       "width": 320,

@@ -257,7 +257,10 @@ describe("MiniMaxProvider (todo 2) — platform.minimax.io docs", () => {
   it("falls back to a stream when the provider stalls past the headers timeout", async () => {
     process.env["MINIMAX_API_KEY"] = "test-key";
     const s = await stallThenSse(() =>
-      sseBody({ content: "Hello", usage: { prompt_tokens: 5, completion_tokens: 9 } }),
+      sseBody({
+        content: "Hello",
+        usage: { prompt_tokens: 5, completion_tokens: 9 },
+      }),
     );
     try {
       const p = new MiniMaxProvider({ apiHost: s.url });

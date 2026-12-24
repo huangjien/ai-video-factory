@@ -1,0 +1,41 @@
+schema: character-profile/1
+id: qigui_shusheng
+name: 棋鬼书生
+identity:
+  era_region: 清初·湖襄书生（《聊斋志异·棋鬼》改编）
+  role: 痴棋忘生的鬼；前半段的悬念焦点（不知来历的旁观者），后半段被讲述的对象
+anchors:
+  face_shape:
+    value: 三十上下男子，清瘦苍白，颧骨微凸，眉目温和娟秀，神情易从谦抑翻成炽热；面上无须，下颌光洁，全片任何镜头都不得给书生画胡须
+    basis: sourced
+    source: 原文「目面寒儉……然意態溫雅，有文士風」；改编稿 scene_6「懊恼得脸颊发热」
+    note: 两副神情的落差是表演核心：让座时谦逊，落子后眼里只有棋盘。
+  silhouette:
+    value: 身形单薄颀长，肩窄背微弓，立于局侧时前倾俯身，久站不动
+    basis: sourced
+    source: 原文「逡巡局側，耽玩不去」；改编稿 scene_1「站在棋盘旁边，看得出了神」
+  hair:
+    value: 稀疏乱发束一小髻，以褪色布带缠束，鬓发干枯
+    basis: inferred
+    source: 「懸鶉結焉」——衣尚百结，冠履更无从谈起
+  costume:
+    value: 灰白旧布长衫，补丁摞补丁（肩、肘、膝最密），补丁一律用同色系旧布（灰、赭、墨），针脚粗线可见，绝不用红色或其他鲜艳颜色；衣色磨得发白但干净无污；磨穿的布鞋露出脚趾侧
+    basis: sourced
+    source: 原文「懸鶉結焉，然意態溫雅」；改编稿 scene_1「粗布袖口的布屑补丁」、scene_4「层层补缀」
+    note: 破而整洁——穷到极致却仍守书生体面，与「温雅」互证。
+  props:
+    value: 无。全场唯一一无所有的人；棋子只在别人递给他时才在手中（scene_5 拈子）
+    basis: sourced
+    source: 改编稿 scene_5「伸出两指从木棋罐中拈起一枚黑子」
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T20:17:51.998Z

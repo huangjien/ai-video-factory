@@ -1,0 +1,51 @@
+schema: character-profile/1
+id: xiangqi_b_doctor
+name: B博士
+identity:
+  era_region: 一九三〇年代末的奥地利（维也纳）与开往南美的邮轮
+  role: 维也纳律师，因不愿交出委托人的秘密被纳粹单独囚禁
+anchors:
+  ethnicity:
+    value: 欧洲白人男性，奥地利人；白皙偏蜡黄的肤色，深眼窝，灰蓝色眼睛，高而直的鼻梁
+    basis: inferred
+    note: 全片人物为欧洲白人；角色的维也纳律师身份
+  age:
+    value: 五十岁上下，面容清瘦憔悴
+    basis: inferred
+  face_shape:
+    value: 瘦长脸，颧骨突出，双颊凹陷，下巴略尖，嘴角下垂，眼神警觉而疲惫
+    basis: inferred
+  hair:
+    value: 深棕色短发向后梳理，两鬓与额角已灰白，发际线略高
+    basis: inferred
+  silhouette:
+    value: 身形瘦削，肩背微驼，站姿拘谨，坐着时习惯双手交叠或按住膝盖
+    basis: inferred
+  costume:
+    value: 剪裁朴素的浅灰色旧西装，白衬衫，深色领带
+    basis: inferred
+  props:
+    value: 右手手背上一道陈旧浅白色伤疤
+    basis: inferred
+variants:
+  - id: xiangqi_b_doctor__cell
+    label: 囚室（皱白衬衫）
+    period: 一九三八年旅馆囚室
+    anchors:
+      costume:
+        value: 皱巴巴的旧白衬衫，深色旧长裤，赤脚；面容更加憔悴
+        basis: inferred
+  - id: xiangqi_b_doctor__hospital
+    label: 医院（病号服）
+    period: 囚室失控之后
+    anchors:
+      costume:
+        value: 浅灰白色病号服，右手缠着白色绷带
+        basis: inferred
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T20:38:19.222Z

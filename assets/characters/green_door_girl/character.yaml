@@ -18,12 +18,14 @@ anchors:
   silhouette:
     value: 纤细、虚弱到站立不稳，靠扶门沿才撑住；吃过后神态渐渐有生气
     basis: sourced
-    source: 原文 "white-faced and tottering. She loosed the knob and swayed weakly,
+    source:
+      原文 "white-faced and tottering. She loosed the knob and swayed weakly,
       groping with one hand"；改编稿 s14–s15 visual
   costume:
     value: 浅灰棉布衫/素色粉棉裙（居家便装），蕾丝高领；无珠宝、无外套
     basis: sourced
-    source: 改编稿 s14 visual「浅灰棉布衫」、s20 visual；原文只写 "plain figure dressed in a pink
+    source:
+      改编稿 s14 visual「浅灰棉布衫」、s20 visual；原文只写 "plain figure dressed in a pink
       silk" 属另一角色语境，此处按居家 Poverty 细节推断
   props:
     value: 薄床罩的小床、褪色沙发、桌上纸包吃食、一杯牛奶

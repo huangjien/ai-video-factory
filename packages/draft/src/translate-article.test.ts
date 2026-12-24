@@ -355,9 +355,7 @@ describe("translateArticle", () => {
         voice: "en-US-ChristopherNeural",
       });
       const article = readFileSync(res.articlePath, "utf8");
-      expect(article).toContain(
-        'caption: "Cache: 68 GB, volumes: 4 GB"',
-      );
+      expect(article).toContain('caption: "Cache: 68 GB, volumes: 4 GB"');
     } finally {
       await rm(root, { recursive: true, force: true });
     }

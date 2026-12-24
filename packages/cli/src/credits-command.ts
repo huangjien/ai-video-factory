@@ -39,7 +39,9 @@ export function parseCreditProvider(value: string): CreditProvider | undefined {
   return undefined;
 }
 
-export async function runCredits(opts: CreditsCliOptions = {}): Promise<number> {
+export async function runCredits(
+  opts: CreditsCliOptions = {},
+): Promise<number> {
   let providers: readonly CreditProvider[] | undefined;
   if (opts.provider !== undefined) {
     const parsed = parseCreditProvider(opts.provider);
@@ -55,7 +57,9 @@ export async function runCredits(opts: CreditsCliOptions = {}): Promise<number> 
     ...(providers !== undefined ? { providers } : {}),
     ...(opts.fetchImpl !== undefined ? { fetchImpl: opts.fetchImpl } : {}),
     ...(opts.timeoutMs !== undefined ? { timeoutMs: opts.timeoutMs } : {}),
-    ...(opts.secretsFile !== undefined ? { secretsFile: opts.secretsFile } : {}),
+    ...(opts.secretsFile !== undefined
+      ? { secretsFile: opts.secretsFile }
+      : {}),
   });
   if (opts.json === true) {
     console.log(JSON.stringify(credits, null, 2));

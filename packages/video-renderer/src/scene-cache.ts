@@ -313,12 +313,7 @@ export function scenePicturePath(
   const idNum = sceneId.match(/scene[-_]?(\d+)/)?.[1];
   const n = String(idNum ? parseInt(idNum, 10) : index + 1);
   for (const ext of [".jpg", ".jpeg", ".png", ".webp"]) {
-    const file = path.join(
-      projectRoot,
-      "assets",
-      "images",
-      `scene_${n}${ext}`,
-    );
+    const file = path.join(projectRoot, "assets", "images", `scene_${n}${ext}`);
     if (existsSync(file)) return file;
   }
   return null;
@@ -356,11 +351,7 @@ export function sceneRenderTerms(
   const pictureSrc =
     inputs.component === "Title"
       ? (inputs.imageSrc ??
-        scenePicturePath(
-          inputs.projectRoot,
-          inputs.sceneId,
-          inputs.sceneIndex,
-        ))
+        scenePicturePath(inputs.projectRoot, inputs.sceneId, inputs.sceneIndex))
       : inputs.component === "VideoBackground"
         ? null // the still is not painted — the clip is
         : inputs.imageSrc;

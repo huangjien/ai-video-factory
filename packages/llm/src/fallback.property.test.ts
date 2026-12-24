@@ -12,7 +12,8 @@ it("dispatches transient, quota, and permanent failures with the right retry and
   // AND across the property's own cases: the fixed provider name means a
   // 429 case opens a window that would gate the 400/500 cases after it.
   // A per-run state file isolates both directions.
-  process.env["LLM_COOLDOWN_FILE"] = `/tmp/llm-cooldown-fallback-${Date.now()}-${Math.random()}.json`;
+  process.env["LLM_COOLDOWN_FILE"] =
+    `/tmp/llm-cooldown-fallback-${Date.now()}-${Math.random()}.json`;
   clearAllCooldowns();
   vi.useFakeTimers();
   try {

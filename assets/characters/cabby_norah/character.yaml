@@ -21,12 +21,14 @@ anchors:
   costume:
     value: 一身寻常的粉绸连身裙，长袖，高蕾丝立领一直扣到颈下、完全不露颈项；头发绾起并完全盖住两侧耳廓；双手捧一只薄皮钱袋；不露耳、无饰物、无文字
     basis: sourced
-    source: 原文 "a pink silk of the kind that is tempered by the word 'foulard'"；改编稿
+    source:
+      原文 "a pink silk of the kind that is tempered by the word 'foulard'"；改编稿
       s25 visual「一身寻常的粉绸」
   props:
     value: 薄皮钱袋，袋口露出几枚一分硬币和一两个一角（硬币，不是纸币）；不画领车牌上的文字
     basis: sourced
-    source: 原文 "a collection of small coins in a thin purse"、"number—34"；改编稿 s21/s23
+    source:
+      原文 "a collection of small coins in a thin purse"、"number—34"；改编稿 s21/s23
       visual
 voice:
   zh-CN:

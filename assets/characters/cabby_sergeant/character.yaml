@@ -8,7 +8,8 @@ anchors:
   face_shape:
     value: 只留灰白八字胡，下巴与两颊剃净、不留络腮胡；眼神锐利，见过世面的倦意
     basis: sourced
-    source: 原文 "A gray-moustached sergeant looked keenly across the desk"；改编稿 s36
+    source:
+      原文 "A gray-moustached sergeant looked keenly across the desk"；改编稿 s36
       visual「灰胡子巡佐锐利地望过来」
   hair:
     value: 灰白短发（推断：原文只写胡子，按同龄警员形象补全）

@@ -494,7 +494,9 @@ describe("quoted lines in Chinese corner brackets", () => {
   });
 
   it("splits the narration into the speaker's line without the marks", () => {
-    const segments = segmentsFor("他说：「你来了。」然后走开了。", { 0: "老生" });
+    const segments = segmentsFor("他说：「你来了。」然后走开了。", {
+      0: "老生",
+    });
     expect(segments).toEqual([
       { speaker: "narrator", text: "他说：" },
       { speaker: "老生", text: "你来了。" },

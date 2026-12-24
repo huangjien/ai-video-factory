@@ -31,9 +31,7 @@ function listen(server: Server): Promise<{ url: string }> {
 }
 
 const FRESH_OK_BODY = {
-  candidates: [
-    { content: { parts: [{ text: "hello" }] } },
-  ],
+  candidates: [{ content: { parts: [{ text: "hello" }] } }],
   usageMetadata: {
     promptTokenCount: 12,
     candidatesTokenCount: 7,

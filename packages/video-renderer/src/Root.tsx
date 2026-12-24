@@ -208,11 +208,9 @@ export const Root = ({ renderPlan }: RootProps) => {
   // after the last scene): the closing frame FREEZES there, then the
   // edge fade takes it to black. Frames in that window draw the last
   // scene at its final local frame.
-  const filmTotalFrames =
-    renderPlan.filmTotalFrames ?? renderPlan.totalFrames;
+  const filmTotalFrames = renderPlan.filmTotalFrames ?? renderPlan.totalFrames;
   const tailFrames = renderPlan.filmTailFrames ?? 0;
-  const closer =
-    renderPlan.scenes[renderPlan.scenes.length - 1] ?? null;
+  const closer = renderPlan.scenes[renderPlan.scenes.length - 1] ?? null;
   if (!closer) return null;
   const lastEnd = closer.startFrame + closer.durationInFrames;
   const sceneIdx = renderPlan.scenes.findIndex(
@@ -236,8 +234,13 @@ export const Root = ({ renderPlan }: RootProps) => {
   // Drawing clamps to the scene's last real frame (the frozen ending);
   // the fade runs over the FULL window so it darkens only inside the
   // appended tail, never while the scene is still playing.
-  const tailOfScene = tailFramesForScene(renderPlan, scene.startFrame + scene.durationInFrames);
-  const drawEnd = inTail ? scene.durationInFrames : scene.durationInFrames - tailOfScene;
+  const tailOfScene = tailFramesForScene(
+    renderPlan,
+    scene.startFrame + scene.durationInFrames,
+  );
+  const drawEnd = inTail
+    ? scene.durationInFrames
+    : scene.durationInFrames - tailOfScene;
   const localFrame = Math.min(frame - scene.startFrame, drawEnd - 1);
   const drawScene = { ...scene, durationInFrames: drawEnd };
 

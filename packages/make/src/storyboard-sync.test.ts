@@ -144,8 +144,7 @@ describe("rendered storyboard timing overrides", () => {
         captions: { speech_sec: 14 },
       });
       expect(
-        parseYaml(await readFile(overrides, "utf8")).scenes["scene_1"]
-          .duration,
+        parseYaml(await readFile(overrides, "utf8")).scenes["scene_1"].duration,
       ).toBe(12);
     } finally {
       await rm(dir, { recursive: true, force: true });

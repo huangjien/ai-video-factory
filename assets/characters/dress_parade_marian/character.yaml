@@ -18,14 +18,16 @@ anchors:
   hair:
     value: 深栗色头发在脑后盘起，鬓边留几缕碎发；上街时用一条旧布把头发拢住
     basis: inferred
-    note: 原文只写「her glossy dark-brown hair showed its coils beneath a cheap hat of
+    note:
+      原文只写「her glossy dark-brown hair showed its coils beneath a cheap hat of
       black straw」。
   costume:
     value:
       - 上街装扮：素净的黑色旧连衣裙，深色裙身浆洗得发白，配一顶黑草帽，帽上只有一条天鹅绒带子和一个绒结
       - 家中装扮：深色丝质长裙，领口别一枚素净胸针，头发重新梳整
     basis: inferred
-    note: 原文记「inexpensively clothed in a plain black dress」「a cheap hat of black
+    note:
+      原文记「inexpensively clothed in a plain black dress」「a cheap hat of black
       straw whose only ornament was a velvet ribbon and bow」「My costume and
       Marie's hat were just what I needed」。两套服装是本片的身份机关——同一件草帽在街上是伪装，在门厅里什么也不是。
   props:

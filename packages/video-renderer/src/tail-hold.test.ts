@@ -29,17 +29,17 @@ describe("tailFramesForScene — the closing hold belongs to one scene", () => {
     // is 1200 — still nowhere near 9351. Rev 21 compared the film total
     // against the composition-local end instead, got 8805 tail frames,
     // and every scene rendered blank.
-    expect(
-      tailFramesForScene({ ...FILM, frameOffsetFrames: 600 }, 600),
-    ).toBe(0);
+    expect(tailFramesForScene({ ...FILM, frameOffsetFrames: 600 }, 600)).toBe(
+      0,
+    );
   });
 
   it("is the tail for the closing scene in its sliced composition", () => {
     // slicePlanScene folds the tail INTO the closer's duration, so the
     // sliced closer's absolute end reaches the film total.
-    expect(
-      tailFramesForScene({ ...FILM, frameOffsetFrames: 9351 }, 654),
-    ).toBe(54);
+    expect(tailFramesForScene({ ...FILM, frameOffsetFrames: 9351 }, 654)).toBe(
+      54,
+    );
   });
 
   it("is 0 when the plan carries no tail", () => {
@@ -51,11 +51,11 @@ describe("tailFramesForScene — the closing hold belongs to one scene", () => {
 
   it("falls back to totalFrames when the plan predates film fields", () => {
     // A legacy plan (no filmTotalFrames): the film is the composition.
-    expect(tailFramesForScene({ totalFrames: 774, filmTailFrames: 54 }, 720)).toBe(
-      54,
-    );
-    expect(tailFramesForScene({ totalFrames: 774, filmTailFrames: 54 }, 600)).toBe(
-      0,
-    );
+    expect(
+      tailFramesForScene({ totalFrames: 774, filmTailFrames: 54 }, 720),
+    ).toBe(54);
+    expect(
+      tailFramesForScene({ totalFrames: 774, filmTailFrames: 54 }, 600),
+    ).toBe(0);
   });
 });

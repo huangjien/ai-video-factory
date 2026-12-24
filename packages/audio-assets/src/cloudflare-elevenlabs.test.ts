@@ -1,8 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  AudioAssetError,
-  type AudioAssetProvider,
-} from "./schemas.js";
+import { AudioAssetError, type AudioAssetProvider } from "./schemas.js";
 import { CloudflareElevenLabsSfxProvider } from "./cloudflare-elevenlabs.js";
 
 /** Contract tests for the Cloudflare Workers AI SFX provider. The two-hop
@@ -23,10 +20,9 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 function bytesResponse(bytes: Uint8Array, status = 200): Response {
-  return new Response(
-    new Blob([bytes.slice().buffer as ArrayBuffer]),
-    { status },
-  );
+  return new Response(new Blob([bytes.slice().buffer as ArrayBuffer]), {
+    status,
+  });
 }
 
 type RecordedCall = { url: string; init: RequestInit };
@@ -40,14 +36,22 @@ function installFetch(opts: {
   audioStatus?: number;
 }): RecordedCall[] {
   const calls: RecordedCall[] = [];
-  const fake = async (url: string | URL | globalThis.Request, init?: RequestInit) => {
+  const fake = async (
+    url: string | URL | globalThis.Request,
+    init?: RequestInit,
+  ) => {
     calls.push({ url: String(url), init: init ?? {} });
     if (calls.length === 1) {
       if (opts.resultStatus !== undefined && opts.resultStatus !== 200)
         return jsonResponse(opts.resultBody ?? {}, opts.resultStatus);
-      return jsonResponse(opts.resultBody ?? { result: { audio: "https://cdn.example/eff.mp3" } });
+      return jsonResponse(
+        opts.resultBody ?? { result: { audio: "https://cdn.example/eff.mp3" } },
+      );
     }
-    return bytesResponse(opts.audioBytes ?? new Uint8Array([1, 2, 3]), opts.audioStatus ?? 200);
+    return bytesResponse(
+      opts.audioBytes ?? new Uint8Array([1, 2, 3]),
+      opts.audioStatus ?? 200,
+    );
   };
   globalThis.fetch = fake as typeof fetch;
   return calls;
@@ -98,7 +102,9 @@ describe("CloudflareElevenLabsSfxProvider", () => {
     expect(r.bytes).toEqual(mp3);
     expect(r.contentType).toBe("audio/mpeg");
     expect(r.durationSec).toBeNull();
-    expect(r.source).toBe("cloudflare-elevenlabs:elevenlabs/eleven-text-to-sound-v3");
+    expect(r.source).toBe(
+      "cloudflare-elevenlabs:elevenlabs/eleven-text-to-sound-v3",
+    );
     expect(r.license).toContain("ElevenLabs");
   });
 

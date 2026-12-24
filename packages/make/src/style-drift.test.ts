@@ -55,7 +55,9 @@ describe("assertUniformImageServing — the style-drift gate", () => {
         { scene: 18, servedBy: "minimax" },
         { scene: 19, servedBy: "minimax" },
       ]),
-    ).toThrow(/image style drift[\s\S]*scene\(s\) 16[\s\S]*minimax:|image style drift[\s\S]*minimax-h3/);
+    ).toThrow(
+      /image style drift[\s\S]*scene\(s\) 16[\s\S]*minimax:|image style drift[\s\S]*minimax-h3/,
+    );
   });
 
   it("a declared hybrid pair passes — the route named both models", () => {

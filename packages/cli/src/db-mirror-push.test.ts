@@ -217,9 +217,9 @@ describe.skipIf(!sqliteAvailable())("pushMirror", () => {
       .fn()
       .mockResolvedValueOnce(jsonResponse(MANIFEST))
       .mockResolvedValueOnce(jsonResponse({ error: "internal_error" }, 500));
-    expect((await pushMirror({ cwd: repoRoot, fetchImpl: refused })).status).toBe(
-      "failed",
-    );
+    expect(
+      (await pushMirror({ cwd: repoRoot, fetchImpl: refused })).status,
+    ).toBe("failed");
     expect(readFileSync(rowsStateFile(), "utf8")).toBe(rowStateBefore);
 
     const retry = vi
@@ -257,8 +257,10 @@ describe.skipIf(!sqliteAvailable())("pushMirror", () => {
       .mockResolvedValueOnce(jsonResponse(MANIFEST))
       .mockResolvedValueOnce(importOk());
     await pushMirror({ cwd: repoRoot, fetchImpl: second });
-    const headers = (second.mock.calls[1]![1] as RequestInit)
-      .headers as Record<string, string>;
+    const headers = (second.mock.calls[1]![1] as RequestInit).headers as Record<
+      string,
+      string
+    >;
     expect(headers["X-Factory-Mode"]).toBe("merge");
     expect(headers["X-Factory-Tables"]).toBe("ideas,links");
     const body = (second.mock.calls[1]![1] as RequestInit).body as string;
@@ -285,8 +287,10 @@ describe.skipIf(!sqliteAvailable())("pushMirror", () => {
       force: true,
     });
     expect(result.status).toBe("synced");
-    const headers = (second.mock.calls[1]![1] as RequestInit)
-      .headers as Record<string, string>;
+    const headers = (second.mock.calls[1]![1] as RequestInit).headers as Record<
+      string,
+      string
+    >;
     expect(headers["X-Factory-Mode"]).toBe("full");
     expect(headers["X-Factory-Tables"]).toBe("ideas,links");
     const body = (second.mock.calls[1]![1] as RequestInit).body as string;

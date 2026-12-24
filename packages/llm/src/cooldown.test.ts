@@ -19,7 +19,8 @@ let fileCounter = 0;
 
 /** Each test gets its own state file so cases never share windows. */
 function isolateStateFile(): void {
-  process.env[FILE_ENV] = `/tmp/llm-cooldown-test-${Date.now()}-${(fileCounter += 1)}.json`;
+  process.env[FILE_ENV] =
+    `/tmp/llm-cooldown-test-${Date.now()}-${(fileCounter += 1)}.json`;
   clearAllCooldowns();
 }
 
@@ -36,13 +37,22 @@ function okProvider(name: string): Provider {
       return {
         content: "ok",
         usage: { input: 1, output: 1 },
-        telemetry: { requests: 1, streams: 0, headersTimeoutRetries: 0, reasoningTokens: 0, durationMs: 1 },
+        telemetry: {
+          requests: 1,
+          streams: 0,
+          headersTimeoutRetries: 0,
+          reasoningTokens: 0,
+          durationMs: 1,
+        },
       };
     },
   };
 }
 
-function rateLimitedProvider(name: string, message = "429 rate limit exceeded"): Provider {
+function rateLimitedProvider(
+  name: string,
+  message = "429 rate limit exceeded",
+): Provider {
   return {
     name,
     async chat(): Promise<ChatResponse> {
@@ -72,8 +82,14 @@ describe("parseRetryHintMs", () => {
   });
 
   it("reads prose windows from providers", () => {
-    expect(parseRetryHintMs({ message: "try again in 5 minutes" })).toBe(300_000);
-    expect(parseRetryHintMs({ message: "Token Plan usage limit reached: 请于 60 秒后重试" })).toBe(60_000);
+    expect(parseRetryHintMs({ message: "try again in 5 minutes" })).toBe(
+      300_000,
+    );
+    expect(
+      parseRetryHintMs({
+        message: "Token Plan usage limit reached: 请于 60 秒后重试",
+      }),
+    ).toBe(60_000);
   });
 
   it("returns null when no window is named", () => {
@@ -82,7 +98,9 @@ describe("parseRetryHintMs", () => {
   });
 
   it("clamps absurd hints to 24h", () => {
-    expect(parseRetryHintMs({ message: '{"retry_after": 100000000}' })).toBeLessThanOrEqual(24 * 60 * 60 * 1000);
+    expect(
+      parseRetryHintMs({ message: '{"retry_after": 100000000}' }),
+    ).toBeLessThanOrEqual(24 * 60 * 60 * 1000);
   });
 });
 
@@ -92,7 +110,9 @@ describe("noteRateLimited / cooldownRemainingMs", () => {
     const remaining = until - Date.now();
     expect(remaining).toBeLessThanOrEqual(DEFAULT_COOLDOWN_MS);
     expect(remaining).toBeGreaterThan(DEFAULT_COOLDOWN_MS - 5_000);
-    expect(cooldownRemainingMs("minimax")).toBeGreaterThan(DEFAULT_COOLDOWN_MS - 5_000);
+    expect(cooldownRemainingMs("minimax")).toBeGreaterThan(
+      DEFAULT_COOLDOWN_MS - 5_000,
+    );
   });
 
   it("prefers a longer provider-advertised window over the floor", () => {
@@ -124,9 +144,15 @@ describe("noteRateLimited / cooldownRemainingMs", () => {
 
   it("isRateLimitError matches status, body, and envelope shapes", () => {
     expect(isRateLimitError({ status: 429 })).toBe(true);
-    expect(isRateLimitError({ message: "MiniMax API 429: rate_limit_error" })).toBe(true);
-    expect(isRateLimitError({ message: "Token Plan usage limit reached" })).toBe(true);
-    expect(isRateLimitError({ message: 'base_resp status_code 2056 quota' })).toBe(true);
+    expect(
+      isRateLimitError({ message: "MiniMax API 429: rate_limit_error" }),
+    ).toBe(true);
+    expect(
+      isRateLimitError({ message: "Token Plan usage limit reached" }),
+    ).toBe(true);
+    expect(
+      isRateLimitError({ message: "base_resp status_code 2056 quota" }),
+    ).toBe(true);
     expect(isRateLimitError({ message: "invalid request" })).toBe(false);
   });
 });

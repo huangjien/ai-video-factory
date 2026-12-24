@@ -40,11 +40,7 @@ export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
  *  coding-plus). A chain walk that reaches one of these spends real
  *  money, so it needs `draft.allow_paid` (config/llm.yaml). DeepSeek is
  *  pay-as-you-go CNY credit (2026-12-20). */
-export const PAID_CHAT_PROVIDERS = [
-  "openai",
-  "gemini",
-  "deepseek",
-] as const;
+export const PAID_CHAT_PROVIDERS = ["openai", "gemini", "deepseek"] as const;
 export type PaidChatProvider = (typeof PAID_CHAT_PROVIDERS)[number];
 
 export function isPaidProvider(name: string): boolean {
@@ -112,7 +108,15 @@ export interface LlmConfig {
   roles: Partial<ProviderConfig>;
   models: Partial<Record<ModelKind, Record<string, string>>>;
   openai_compat: Partial<
-    Record<string, { base_url: string; key_env: string; model: string; paid?: boolean | undefined }>
+    Record<
+      string,
+      {
+        base_url: string;
+        key_env: string;
+        model: string;
+        paid?: boolean | undefined;
+      }
+    >
   >;
   draft?:
     | {
@@ -539,7 +543,9 @@ export function modelLabel(
 ): string {
   if (provider === undefined) return "unknown";
   return (
-    loadModelConfig()[kind]?.[provider] ?? declaredCompat(provider)?.model ?? "unknown"
+    loadModelConfig()[kind]?.[provider] ??
+    declaredCompat(provider)?.model ??
+    "unknown"
   );
 }
 

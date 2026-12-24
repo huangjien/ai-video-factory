@@ -296,11 +296,15 @@ describe("setVideoPrivacy / deleteVideo", () => {
         privacyStatus: "public",
         fetchImpl: fetch,
       }),
-    ).rejects.toThrow(/setVideoPrivacy failed: 403 \(forbidden\).*no YouTube channel/s);
+    ).rejects.toThrow(
+      /setVideoPrivacy failed: 403 \(forbidden\).*no YouTube channel/s,
+    );
   });
 
   it("DELETEs the video resource", async () => {
-    const { fetch, calls } = fetchScript([() => new Response(null, { status: 204 })]);
+    const { fetch, calls } = fetchScript([
+      () => new Response(null, { status: 204 }),
+    ]);
     await deleteVideo({
       accessToken: "at1",
       videoId: "vid/del",
@@ -456,17 +460,24 @@ describe("uploadVideo (gaps)", () => {
   });
 
   it("wraps a token endpoint network failure", async () => {
-    const { fetch } = fetchScript([() => {
-      throw new TypeError("ECONNREFUSED");
-    }]);
-    await expect(
-      refreshAccessToken(CREDS, fetch),
-    ).rejects.toThrow(YouTubeUploadError);
-    await expect(
-      refreshAccessToken(CREDS, fetchScript([() => {
+    const { fetch } = fetchScript([
+      () => {
         throw new TypeError("ECONNREFUSED");
-      }]).fetch,
-    )).rejects.toThrow(/token endpoint unreachable: ECONNREFUSED/);
+      },
+    ]);
+    await expect(refreshAccessToken(CREDS, fetch)).rejects.toThrow(
+      YouTubeUploadError,
+    );
+    await expect(
+      refreshAccessToken(
+        CREDS,
+        fetchScript([
+          () => {
+            throw new TypeError("ECONNREFUSED");
+          },
+        ]).fetch,
+      ),
+    ).rejects.toThrow(/token endpoint unreachable: ECONNREFUSED/);
   });
 });
 
@@ -480,13 +491,8 @@ describe("readPreparedProject / uploadPreparedProject (gaps)", () => {
       path.join(dir, "youtube", "package.yaml"),
       "title: [unclosed\n",
     );
-    await expect(readPreparedProject(dir)).rejects.toThrow(
-      /not valid YAML/,
-    );
-    writeFileSync(
-      path.join(dir, "youtube", "package.yaml"),
-      "chapters: []\n",
-    );
+    await expect(readPreparedProject(dir)).rejects.toThrow(/not valid YAML/);
+    writeFileSync(path.join(dir, "youtube", "package.yaml"), "chapters: []\n");
     await expect(readPreparedProject(dir)).rejects.toThrow(
       /no title\/description/,
     );
@@ -513,9 +519,7 @@ describe("readPreparedProject / uploadPreparedProject (gaps)", () => {
     );
     writeFileSync(path.join(dir, "output", "final-mixed.mp4"), "x");
     const prepared = await readPreparedProject(dir);
-    expect(prepared.chapters).toEqual([
-      { timestamp: "00:00", title: "good" },
-    ]);
+    expect(prepared.chapters).toEqual([{ timestamp: "00:00", title: "good" }]);
     rmSync(dir, { recursive: true, force: true });
   });
 
@@ -523,7 +527,10 @@ describe("readPreparedProject / uploadPreparedProject (gaps)", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "yt-jpg-"));
     mkdirSync(path.join(dir, "youtube"));
     mkdirSync(path.join(dir, "output"));
-    writeFileSync(path.join(dir, "youtube", "package.yaml"), "title: t\ndescription: d\n");
+    writeFileSync(
+      path.join(dir, "youtube", "package.yaml"),
+      "title: t\ndescription: d\n",
+    );
     writeFileSync(path.join(dir, "output", "final-mixed.mp4"), "x");
     writeFileSync(path.join(dir, "youtube", "thumbnail.png"), "png");
     writeFileSync(path.join(dir, "youtube", "thumbnail.jpg"), "jpg");
@@ -550,7 +557,10 @@ describe("readPreparedProject / uploadPreparedProject (gaps)", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "yt-jpgonly-"));
     mkdirSync(path.join(dir, "youtube"));
     mkdirSync(path.join(dir, "output"));
-    writeFileSync(path.join(dir, "youtube", "package.yaml"), "title: t\ndescription: d\n");
+    writeFileSync(
+      path.join(dir, "youtube", "package.yaml"),
+      "title: t\ndescription: d\n",
+    );
     writeFileSync(path.join(dir, "output", "final-mixed.mp4"), "x");
     writeFileSync(path.join(dir, "youtube", "thumbnail.jpg"), "jpg");
     const { fetch, calls } = fetchScript([
@@ -576,7 +586,10 @@ describe("readPreparedProject / uploadPreparedProject (gaps)", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "yt-thumbfail-"));
     mkdirSync(path.join(dir, "youtube"));
     mkdirSync(path.join(dir, "output"));
-    writeFileSync(path.join(dir, "youtube", "package.yaml"), "title: t\ndescription: d\n");
+    writeFileSync(
+      path.join(dir, "youtube", "package.yaml"),
+      "title: t\ndescription: d\n",
+    );
     writeFileSync(path.join(dir, "output", "final-mixed.mp4"), "x");
     writeFileSync(path.join(dir, "youtube", "thumbnail.png"), "png");
     const { fetch } = fetchScript([

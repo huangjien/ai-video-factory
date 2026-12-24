@@ -372,9 +372,7 @@ describe("GLMProvider (todo 3) — docs.z.ai/devpack", () => {
       req.on("end", () => {
         res.statusCode = 400;
         res.setHeader("Content-Type", "application/json");
-        res.end(
-          JSON.stringify({ error: { message: "thinking.type 不支持" } }),
-        );
+        res.end(JSON.stringify({ error: { message: "thinking.type 不支持" } }));
       });
     });
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
@@ -408,9 +406,9 @@ describe("GLMProvider (todo 3) — docs.z.ai/devpack", () => {
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
     const port = (server.address() as AddressInfo).port;
     const p = new GLMProvider({ baseUrl: `http://127.0.0.1:${port}` });
-    const err = await p.chat({ ...baseReq, thinking: "disabled" }).catch(
-      (e) => e,
-    );
+    const err = await p
+      .chat({ ...baseReq, thinking: "disabled" })
+      .catch((e) => e);
     expect(err.status).toBe(500);
     expect(err.telemetry).toMatchObject({ requests: 1 });
     expect(calls).toBe(1);
@@ -438,9 +436,9 @@ describe("GLMProvider (todo 3) — docs.z.ai/devpack", () => {
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
     const port = (server.address() as AddressInfo).port;
     const p = new GLMProvider({ baseUrl: `http://127.0.0.1:${port}` });
-    await expect(
-      p.chat({ ...baseReq, thinking: "disabled" }),
-    ).rejects.toThrow(/GLM API 500/);
+    await expect(p.chat({ ...baseReq, thinking: "disabled" })).rejects.toThrow(
+      /GLM API 500/,
+    );
     expect(calls).toBe(2);
     await new Promise<void>((r) => server.close(() => r()));
   });
@@ -448,7 +446,10 @@ describe("GLMProvider (todo 3) — docs.z.ai/devpack", () => {
   it("falls back to a stream when the provider stalls past the headers timeout", async () => {
     process.env["GLM_API_KEY"] = "glm-test-key";
     const s = await stallThenSse(() =>
-      sseBody({ content: "ok-glm", usage: { prompt_tokens: 5, completion_tokens: 9 } }),
+      sseBody({
+        content: "ok-glm",
+        usage: { prompt_tokens: 5, completion_tokens: 9 },
+      }),
     );
     try {
       const p = new GLMProvider({ baseUrl: s.url });

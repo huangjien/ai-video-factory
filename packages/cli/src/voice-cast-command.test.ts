@@ -33,7 +33,10 @@ vi.mock("@video/make", () => ({
     (proposeRewrites as (...x: unknown[]) => unknown)(...a),
 }));
 
-import { runVoiceCastCommand, registerVoiceCast } from "./voice-cast-command.js";
+import {
+  runVoiceCastCommand,
+  registerVoiceCast,
+} from "./voice-cast-command.js";
 import { seedBacklogFromYaml } from "./test-backlog-seed.js";
 import { Command } from "commander";
 
@@ -310,11 +313,15 @@ describe("runVoiceCastCommand — applying (--apply)", () => {
   it("refuses a proposal whose root is not an object", async () => {
     const { root, proj } = mkFixture();
     writeProposal(proj, null);
-    expect(await runVoiceCastCommand("demo", { cwd: root, apply: true })).toBe(1);
+    expect(await runVoiceCastCommand("demo", { cwd: root, apply: true })).toBe(
+      1,
+    );
     expect(consoleErrors.join("\n")).toMatch(/Invalid proposal/);
 
     writeProposal(proj, "just a string");
-    expect(await runVoiceCastCommand("demo", { cwd: root, apply: true })).toBe(1);
+    expect(await runVoiceCastCommand("demo", { cwd: root, apply: true })).toBe(
+      1,
+    );
     expect(consoleErrors.join("\n")).toMatch(/Invalid proposal/);
     expect(applyRewrite).not.toHaveBeenCalled();
   });
@@ -325,14 +332,18 @@ describe("runVoiceCastCommand — applying (--apply)", () => {
       sourceSha256: ARTICLE_SHA,
       narrations: { scene_1: "   " },
     });
-    expect(await runVoiceCastCommand("demo", { cwd: root, apply: true })).toBe(1);
+    expect(await runVoiceCastCommand("demo", { cwd: root, apply: true })).toBe(
+      1,
+    );
     expect(consoleErrors.join("\n")).toMatch(/Invalid proposal/);
 
     writeProposal(proj, {
       sourceSha256: ARTICLE_SHA,
       narrations: ["第一场的话。"],
     });
-    expect(await runVoiceCastCommand("demo", { cwd: root, apply: true })).toBe(1);
+    expect(await runVoiceCastCommand("demo", { cwd: root, apply: true })).toBe(
+      1,
+    );
     expect(consoleErrors.join("\n")).toMatch(/Invalid proposal/);
     expect(applyRewrite).not.toHaveBeenCalled();
   });

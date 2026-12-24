@@ -91,8 +91,7 @@ describe("parseCommonsResponse", () => {
   });
 
   it("skips a page without imageinfo instead of failing the batch", () => {
-    const page = (response() as { query: { pages: unknown[] } }).query
-      .pages[0];
+    const page = (response() as { query: { pages: unknown[] } }).query.pages[0];
     const out = parseCommonsResponse(
       { query: { pages: [{ pageid: 2, title: "File:Broken.jpg" }, page] } },
       "q",
@@ -117,9 +116,7 @@ describe("parseCommonsResponse", () => {
     const c = out[0]!;
     // No thumburl: the master file URL is the file URL.
     expect(c.fileUrl).toBe("https://upload.wikimedia.org/Scan.tiff");
-    expect(c.pageUrl).toBe(
-      "https://commons.wikimedia.org/wiki/File:Scan.tiff",
-    );
+    expect(c.pageUrl).toBe("https://commons.wikimedia.org/wiki/File:Scan.tiff");
     expect(c.digestKey).toBe(
       "https://upload.wikimedia.org/Scan.tiff|CC-BY-4.0",
     );
@@ -193,9 +190,9 @@ describe("CommonsPictureSource", () => {
   it("honors a custom thumbnail width and the default API base", async () => {
     stubJson(response());
     const source = new CommonsPictureSource({ thumbWidth: 800 });
-    const asked = await source.search("q", searchOpts).then(
-      () => String(fetchMock.mock.calls[0]?.[0]),
-    );
+    const asked = await source
+      .search("q", searchOpts)
+      .then(() => String(fetchMock.mock.calls[0]?.[0]));
     expect(asked).toContain("iiurlwidth=800");
     expect(asked.startsWith("https://commons.wikimedia.org/w/api.php?")).toBe(
       true,

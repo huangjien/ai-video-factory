@@ -21,7 +21,8 @@ anchors:
   hair:
     value: 一头灰棕偏浅的长发，不梳不剪，结成一团贴在头顶和鬓角，像常年压着帽子的形状，发梢打绺；鬓角与额发都未修，贴在脸侧
     basis: sourced
-    source: O. Henry, "A Madison Square Arabian Night" (1907)——「pale brown hair,
+    source:
+      O. Henry, "A Madison Square Arabian Night" (1907)——「pale brown hair,
       long matted and conformed to the contour of a constantly worn hat」
     note: 这团乱发是他落魄的可见标记；与查默斯梳得整齐的短发并置，一眼就分得出两个人的处境。
   costume:
@@ -29,7 +30,8 @@ anchors:
       - 磨旧的深褐色粗呢外套，扣到领口，领口只露出一线白衬衫领
       - 袖口磨薄，外套下摆起毛
     basis: sourced
-    source: O. Henry, "A Madison Square Arabian Night" (1907)——「a shabby coat ...
+    source:
+      O. Henry, "A Madison Square Arabian Night" (1907)——「a shabby coat ...
       buttoned high, but a quarter inch of redeeming collar showed above it」
     note: 「露出的一线领子」是原文的原文——他是落魄的人，但还记得要体面。这是全片最能认出他的两件东西之一。
   props:

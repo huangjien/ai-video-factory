@@ -8,7 +8,8 @@ anchors:
   face_shape:
     value: 白人青年，二十多岁，温和认真的眼睛，五官端正干净，下巴剃净
     basis: sourced
-    source: 原文 "The young adventurer was of pleasing presence, and moved serenely
+    source:
+      原文 "The young adventurer was of pleasing presence, and moved serenely
       and watchfully"；族裔契约为出图要求（人物不得为亚裔）
   hair:
     value: 深棕色自然卷发，从磨旧的毡帽帽檐下露出来
@@ -21,7 +22,8 @@ anchors:
   costume:
     value: 深灰粗呢外套，旧毡帽，领带用一枚黄玉(topaz)戒指固定——不别领针
     basis: sourced
-    source: 原文 "He wore his tie drawn through a topaz ring instead of fastened with
+    source:
+      原文 "He wore his tie drawn through a topaz ring instead of fastened with
       a stick pin"；改编稿 s4 visual「深灰粗呢外套」
   props:
     value: 两张印着 The Green Door 的卡片、衣袋、路角的煤气街灯

@@ -24,7 +24,8 @@ anchors:
   props:
     value: 三八口径步枪；侧鞍小马；她那只白猫
     basis: sourced
-    source: 原文 ".38 calibre" 与 "her virgin-pony... sidesaddle"；改编稿 scene_16/22/58
+    source:
+      原文 ".38 calibre" 与 "her virgin-pony... sidesaddle"；改编稿 scene_16/22/58
       visual「侧鞍」、scene_63「三八口径」、scene_8 白猫
 voice:
   zh-CN:

@@ -22,7 +22,6 @@ import {
   isTransientImageProviderError,
 } from "./index.js";
 
-
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
 
 const REQ = {
@@ -58,9 +57,7 @@ const cdnJpeg = (): Response =>
 
 /** Intercept the global fetch the providers use; returns every URL seen,
  *  so tests can assert which providers were (not) called. */
-function stubFetch(
-  handler: (url: string) => Response,
-): { calls: string[] } {
+function stubFetch(handler: (url: string) => Response): { calls: string[] } {
   const calls: string[] = [];
   vi.stubGlobal(
     "fetch",
@@ -113,8 +110,7 @@ describe("image chain quota failover — 2026-12-16 偷桃", () => {
     expect(result.fallthroughs).toEqual([
       {
         name: "minimax-h3",
-        line:
-          "provider minimax-h3 rate-limited/quota — falling back to cloudflare-minimax-h3",
+        line: "provider minimax-h3 rate-limited/quota — falling back to cloudflare-minimax-h3",
       },
     ]);
     // ONE h3 attempt — no same-provider retry inside one scene job.
@@ -128,7 +124,8 @@ describe("image chain quota failover — 2026-12-16 偷桃", () => {
     vi.stubEnv("CLOUDFLARE_API_TOKEN", "tok");
     noteRateLimited("minimax-h3", { status: 429, message: "429 rate limit" });
     const { calls } = stubFetch((url) => {
-      if (url.includes("/v1/images/")) throw new Error(`h3 must not be called: ${url}`);
+      if (url.includes("/v1/images/"))
+        throw new Error(`h3 must not be called: ${url}`);
       if (url.includes("/ai/run")) return cfRunOk();
       return cdnJpeg();
     });
@@ -169,8 +166,7 @@ describe("image chain quota failover — 2026-12-16 偷桃", () => {
     expect(result.fallthroughs).toEqual([
       {
         name: "minimax-h3",
-        line:
-          "provider minimax-h3 rate-limited/quota — falling back to cloudflare-minimax-h3",
+        line: "provider minimax-h3 rate-limited/quota — falling back to cloudflare-minimax-h3",
       },
     ]);
   });
@@ -271,7 +267,9 @@ describe("image chain quota failover — 2026-12-16 偷桃", () => {
         { scenes: [], frontmatter: {} } as unknown as ParsedArticle,
         { provider: "cloudflare-minimax-h3" },
       ),
-    ).rejects.toThrow(/requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN/);
+    ).rejects.toThrow(
+      /requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN/,
+    );
   });
 });
 
@@ -280,10 +278,14 @@ describe("isTransientImageProviderError", () => {
     expect(isTransientImageProviderError({ status: 429 })).toBe(true);
     expect(isTransientImageProviderError({ status: 402 })).toBe(true);
     expect(
-      isTransientImageProviderError({ message: "Token Plan usage limit reached" }),
+      isTransientImageProviderError({
+        message: "Token Plan usage limit reached",
+      }),
     ).toBe(true);
     expect(
-      isTransientImageProviderError(new CooldownActiveError("minimax-h3", 600_000)),
+      isTransientImageProviderError(
+        new CooldownActiveError("minimax-h3", 600_000),
+      ),
     ).toBe(true);
     expect(isTransientImageProviderError({ status: 400 })).toBe(false);
     expect(

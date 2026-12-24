@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { attachedCastReferences, buildCastBlock, IMAGE_PROMPT_BUDGET } from "./index.js";
+import {
+  attachedCastReferences,
+  buildCastBlock,
+  IMAGE_PROMPT_BUDGET,
+} from "./index.js";
 import type { SceneIdentity } from "@video/draft";
 
 const identity = (id: string, name: string): SceneIdentity => ({
@@ -83,17 +87,13 @@ describe("attachedCastReferences", () => {
 
   it("counts only reference-capable providers", () => {
     expect(
-      attachedCastReferences([
-        { provider: { supportsReferences: false } },
-      ]),
+      attachedCastReferences([{ provider: { supportsReferences: false } }]),
     ).toBe(0);
   });
 
   it("a provider without a cap takes every reference", () => {
     expect(
-      attachedCastReferences([
-        { provider: { supportsReferences: true } },
-      ]),
+      attachedCastReferences([{ provider: { supportsReferences: true } }]),
     ).toBe(Number.POSITIVE_INFINITY);
   });
 

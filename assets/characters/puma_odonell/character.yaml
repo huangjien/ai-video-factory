@@ -25,7 +25,8 @@ anchors:
   props:
     value: 皱边毡帽；腰间皮枪套插六响枪；靴后马刺
     basis: sourced
-    source: 原文 "with a six-shooter at his belt, and spurs on his boots"；改编稿 scene_1
+    source:
+      原文 "with a six-shooter at his belt, and spurs on his boots"；改编稿 scene_1
       visual「皱边毡帽、皮枪套、马刺」
 voice:
   zh-CN:

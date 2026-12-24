@@ -10,11 +10,7 @@ import { recordProgress } from "./backlog-store.js";
 import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { isHeadless } from "./headless.js";
 import { existsSync, readFileSync } from "node:fs";
-import {
-  chatProviderFor,
-  loadProviderConfig,
-  modelLabel,
-} from "@video/llm";
+import { chatProviderFor, loadProviderConfig, modelLabel } from "@video/llm";
 import {
   YOUTUBE_MANAGE_SCOPE,
   YOUTUBE_UPLOAD_SCOPE,
@@ -91,9 +87,7 @@ function readUploadReceipt(receiptPath: string): UploadReceipt | null {
  *  digest must be the digest of the file on disk. Null when the film was
  *  never published, or when the file changed since (a new cut is a new
  *  film and must be published again). */
-export function publishedReceipt(
-  projectRoot: string,
-): UploadReceipt | null {
+export function publishedReceipt(projectRoot: string): UploadReceipt | null {
   const digest = fileSha256(
     path.join(projectRoot, "output", "final-mixed.mp4"),
   );

@@ -8,8 +8,12 @@ import {
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
-import { runStoryboardMigrate } from "./storyboard-command.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Command } from "commander";
+import {
+  registerStoryboard,
+  runStoryboardMigrate,
+} from "./storyboard-command.js";
 
 /**
  * PR 08 (production acceptance): the plan asks for an explicit
@@ -111,5 +115,112 @@ describe("video storyboard-migrate", () => {
     expect(
       readFileSync(path.join(project, "storyboard", "overrides.yaml"), "utf8"),
     ).toContain("scene_1");
+  });
+});
+
+/**
+ * Guard branches: an unresolvable project, a project without an
+ * article, a project without overrides, and the commander wiring
+ * (`--cwd`, `--apply`, exit code).
+ */
+describe("video storyboard-migrate — guard branches", () => {
+  let logs: string[];
+  let errors: string[];
+  let cwd: string;
+
+  beforeEach(() => {
+    logs = [];
+    errors = [];
+    cwd = mkdtempSync(path.join(tmpdir(), "storyboard-migrate-guard-"));
+    dirs.push(cwd);
+    vi.spyOn(console, "log").mockImplementation((...args: unknown[]) => {
+      logs.push(args.map(String).join(" "));
+    });
+    vi.spyOn(console, "error").mockImplementation((...args: unknown[]) => {
+      errors.push(args.map(String).join(" "));
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  /** A project root with `storyboard.yaml` but (by default) no article. */
+  function seedProject({
+    article,
+    overrides,
+  }: { article?: boolean; overrides?: string } = {}) {
+    const project = path.join(cwd, "projects", "bare");
+    mkdirSync(path.join(project, "storyboard"), { recursive: true });
+    writeFileSync(
+      path.join(project, "storyboard", "storyboard.yaml"),
+      "shots: []\n",
+      "utf8",
+    );
+    if (article !== false) {
+      writeFileSync(path.join(project, "article.md"), ARTICLE, "utf8");
+    }
+    if (overrides !== undefined) {
+      writeFileSync(
+        path.join(project, "storyboard", "overrides.yaml"),
+        overrides,
+        "utf8",
+      );
+    }
+    return project;
+  }
+
+  it("fails with exit code 1 for a project that cannot be resolved", async () => {
+    expect(await runStoryboardMigrate({ project: "nope", cwd })).toBe(1);
+    expect(errors.join("\n")).toContain("no project matching");
+  });
+
+  it("fails with exit code 1 when article.md is missing", async () => {
+    seedProject({ article: false });
+    expect(await runStoryboardMigrate({ project: "bare", cwd })).toBe(1);
+    expect(errors.join("\n")).toContain("article.md not found");
+  });
+
+  it("reports nothing to do when there is no overrides.yaml", async () => {
+    const project = seedProject();
+    expect(await runStoryboardMigrate({ project: "bare", cwd })).toBe(0);
+    expect(logs.join("\n")).toContain(
+      "no storyboard/overrides.yaml — nothing to migrate",
+    );
+    expect(existsSync(path.join(project, "storyboard", "overrides.yaml"))).toBe(
+      false,
+    );
+  });
+
+  it("registers the command: preview writes nothing, --apply writes", async () => {
+    const project = seedProject({ overrides: LEGACY });
+    const program = new Command();
+    registerStoryboard(program);
+
+    await program.parseAsync(["storyboard-migrate", "bare", "--cwd", cwd], {
+      from: "user",
+    });
+    expect(
+      readFileSync(path.join(project, "storyboard", "overrides.yaml"), "utf8"),
+    ).toBe(LEGACY);
+    expect(process.exitCode).toBeUndefined();
+
+    await program.parseAsync(
+      ["storyboard-migrate", "bare", "--cwd", cwd, "--apply"],
+      { from: "user" },
+    );
+    expect(
+      readFileSync(path.join(project, "storyboard", "overrides.yaml"), "utf8"),
+    ).toContain("scene_1");
+  });
+
+  it("sets the exit code through the command on a failed resolution", async () => {
+    const program = new Command();
+    registerStoryboard(program);
+    await program.parseAsync(["storyboard-migrate", "ghost", "--cwd", cwd], {
+      from: "user",
+    });
+    expect(process.exitCode).toBe(1);
+    process.exitCode = undefined;
   });
 });

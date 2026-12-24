@@ -13,7 +13,8 @@ anchors:
   silhouette:
     value: 瘦高，站得笔直，动作轻而没有声音；端东西时手稳得像放在水平面上
     basis: sourced
-    source: O. Henry, "A Madison Square Arabian Night" (1907)——「as though he ushered
+    source:
+      O. Henry, "A Madison Square Arabian Night" (1907)——「as though he ushered
       a cardinal—or held in charge a burglar」
     note: 原文用「领来一位红衣主教——又像押来一个贼」来写他待客的分寸，这一层端得住的分寸就是他的体态。
   hair:

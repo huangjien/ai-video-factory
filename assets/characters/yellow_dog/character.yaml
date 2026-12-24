@@ -30,7 +30,8 @@ anchors:
       - 被剪断的麻绳头
       - 尾巴尖折了两英寸（躲弹簧门留下的）
     basis: sourced
-    source: 原文 “two inches of tail”（弹簧门折的尾巴）；改编稿 s34 caption「尾巴折了两英寸」、s46
+    source:
+      原文 “two inches of tail”（弹簧门折的尾巴）；改编稿 s34 caption「尾巴折了两英寸」、s46
       visual「空荡荡的断绳头」
 voice:
   zh-CN:

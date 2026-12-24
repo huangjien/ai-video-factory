@@ -87,7 +87,11 @@ function loadProvider(
  * provider bodies phrase the same refusal many ways. */
 export function isRateLimitError(err: unknown): boolean {
   if (!err || typeof err !== "object") return false;
-  const e = err as { status?: unknown; message?: unknown; body_excerpt?: unknown };
+  const e = err as {
+    status?: unknown;
+    message?: unknown;
+    body_excerpt?: unknown;
+  };
   if (typeof e.status === "number") {
     if (e.status === 429 || e.status === 402 || e.status === 403) return true;
   }
@@ -112,15 +116,16 @@ export function isRateLimitError(err: unknown): boolean {
  *  - prose: "try again in 5 minutes", "retry after 30s", "请于 60 秒后重试"
  * Units are seconds unless the text says minutes/ms; bare numbers inside
  * JSON bodies are read as seconds (the RFC and both providers agree). */
-export function parseRetryHintMs(err: unknown, now = Date.now()): number | null {
-  const e = err as
-    | {
-        headers?: unknown;
-        message?: unknown;
-        body_excerpt?: unknown;
-        retryAfterMs?: unknown;
-      }
-    | null;
+export function parseRetryHintMs(
+  err: unknown,
+  now = Date.now(),
+): number | null {
+  const e = err as {
+    headers?: unknown;
+    message?: unknown;
+    body_excerpt?: unknown;
+    retryAfterMs?: unknown;
+  } | null;
   if (!e || typeof e !== "object") return null;
   // Callers that already parsed a header may hand the ms directly.
   if (typeof e.retryAfterMs === "number" && e.retryAfterMs > 0) {
@@ -149,9 +154,18 @@ export function parseRetryHintMs(err: unknown, now = Date.now()): number | null 
         : "";
   if (text === "") return null;
   const patterns: { re: RegExp; unit: "s" | "ms" | "min" }[] = [
-    { re: /retry[-_ ]?after["':\s=]+(\d+(?:\.\d+)?)\s*(ms|milliseconds)/i, unit: "ms" },
-    { re: /retry[-_ ]?after["':\s=]+(\d+(?:\.\d+)?)(\s*(m|min|minutes?))?/i, unit: "s" },
-    { re: /try again in\s+(\d+(?:\.\d+)?)\s*(ms|milliseconds|minutes?|m|min|s|sec|seconds?)/i, unit: "s" },
+    {
+      re: /retry[-_ ]?after["':\s=]+(\d+(?:\.\d+)?)\s*(ms|milliseconds)/i,
+      unit: "ms",
+    },
+    {
+      re: /retry[-_ ]?after["':\s=]+(\d+(?:\.\d+)?)(\s*(m|min|minutes?))?/i,
+      unit: "s",
+    },
+    {
+      re: /try again in\s+(\d+(?:\.\d+)?)\s*(ms|milliseconds|minutes?|m|min|s|sec|seconds?)/i,
+      unit: "s",
+    },
     { re: /请于\s*(\d+)\s*秒/, unit: "s" },
     { re: /(\d+)\s*秒(后|之后)(再|重试)/, unit: "s" },
     { re: /x-ratelimit-(?:reset|retry)["':\s=]+(\d+(?:\.\d+)?)/i, unit: "s" },
@@ -193,10 +207,7 @@ export function noteRateLimited(
   now = Date.now(),
 ): number {
   const hint = parseRetryHintMs(err, now);
-  const ms = Math.min(
-    Math.max(DEFAULT_COOLDOWN_MS, hint ?? 0),
-    MAX_HINT_MS,
-  );
+  const ms = Math.min(Math.max(DEFAULT_COOLDOWN_MS, hint ?? 0), MAX_HINT_MS);
   const until = now + ms;
   const previous = loadProvider(provider, readState());
   const effective = previous && previous.until > until ? previous.until : until;
@@ -207,7 +218,10 @@ export function noteRateLimited(
 
 /** Milliseconds until `provider` may be retried again; 0 when clear.
  * Expired windows are dropped from the state file on read. */
-export function cooldownRemainingMs(provider: string, now = Date.now()): number {
+export function cooldownRemainingMs(
+  provider: string,
+  now = Date.now(),
+): number {
   const entry = loadProvider(provider, readState());
   if (entry === undefined) return 0;
   if (entry.until <= now) {

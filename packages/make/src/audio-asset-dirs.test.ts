@@ -185,7 +185,12 @@ describe("runAudioAssets with cloudflare-elevenlabs SFX generation", () => {
       );
     }
     return new Response(
-      new Blob([mp3Bytes.buffer.slice(mp3Bytes.byteOffset, mp3Bytes.byteOffset + mp3Bytes.byteLength) as ArrayBuffer]),
+      new Blob([
+        mp3Bytes.buffer.slice(
+          mp3Bytes.byteOffset,
+          mp3Bytes.byteOffset + mp3Bytes.byteLength,
+        ) as ArrayBuffer,
+      ]),
       { status: 200 },
     );
   };
@@ -258,7 +263,10 @@ describe("runAudioAssets with cloudflare-elevenlabs SFX generation", () => {
     expect(modelBody.model).toBe("elevenlabs/eleven-text-to-sound-v3");
     const outDir = path.join(root, "assets", "audio-assets", "sfx");
     for (const tag of ["whoosh", "ding"]) {
-      const header = readFileSync(path.join(outDir, `${tag}.wav`)).subarray(0, 4);
+      const header = readFileSync(path.join(outDir, `${tag}.wav`)).subarray(
+        0,
+        4,
+      );
       expect(header.toString("ascii")).toBe("RIFF");
     }
     expect(outputs.join("\n")).toContain("cloudflare-elevenlabs");
@@ -272,7 +280,9 @@ describe("runAudioAssets with cloudflare-elevenlabs SFX generation", () => {
     await runAudioAssets(root, GEN_CONFIG, { sfxDir: genSfxLib });
     expect(calls).toHaveLength(0);
     expect(
-      existsSync(path.join(root, "assets", "audio-assets", "sfx", "whoosh.wav")),
+      existsSync(
+        path.join(root, "assets", "audio-assets", "sfx", "whoosh.wav"),
+      ),
     ).toBe(true);
   });
 
@@ -281,9 +291,13 @@ describe("runAudioAssets with cloudflare-elevenlabs SFX generation", () => {
     process.env.CLOUDFLARE_API_TOKEN = "tok";
     globalThis.fetch = fakeFetch as typeof fetch;
     const root = path.join(genDir, "projects", "forced-mock");
-    await runAudioAssets(root, { sfx: { scene_1: "whoosh" } }, {
-      sfxProvider: "mock",
-    });
+    await runAudioAssets(
+      root,
+      { sfx: { scene_1: "whoosh" } },
+      {
+        sfxProvider: "mock",
+      },
+    );
     expect(calls).toHaveLength(0);
     expect(
       readFileSync(

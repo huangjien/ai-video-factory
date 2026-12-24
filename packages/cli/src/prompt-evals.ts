@@ -7,7 +7,12 @@ import {
   withTimeout,
 } from "@video/llm";
 import { clampRound, chunk } from "@video/shared";
-import { chatWithFallback, extractBalancedJson, GLMProvider, MiniMaxProvider } from "@video/llm";
+import {
+  chatWithFallback,
+  extractBalancedJson,
+  GLMProvider,
+  MiniMaxProvider,
+} from "@video/llm";
 import type { AgentInput } from "@video/agent-storyboard";
 import {
   buildMessages as buildStoryboardMessages,
@@ -466,11 +471,7 @@ export async function scoreAgainstRubric(
     messages: buildJudgeMessages(agent, axes, output),
     response_format: { type: "json_object" },
   });
-  const raw = parseProviderJson(
-    out.response.content,
-    out.provider,
-    JudgeError,
-  );
+  const raw = parseProviderJson(out.response.content, out.provider, JudgeError);
   return parseJudgeReply(raw, axes);
 }
 

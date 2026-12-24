@@ -8,7 +8,8 @@ anchors:
   face_shape:
     value: 圆脸，下颌柔和，眉形比妹妹略浓；神情是惯于操心的那种安然，笑起来眼角有细纹
     basis: inferred
-    note: 原文只写「a handsome young lady in an elaborate house dress」和「smiled the
+    note:
+      原文只写「a handsome young lady in an elaborate house dress」和「smiled the
       other」，不记五官；面相为本片造型设定。
   silhouette:
     value: 二十多岁，身形中等偏高，肩背端正；站着或坐着时都稳，是家里拿主意的那个人
@@ -21,7 +22,8 @@ anchors:
   costume:
     value: 深黑丝绒家常长裙，高领，衣领与袖口有精细的浅色镶边，胸前别一枚素净胸针，深色裙身垂坠
     basis: sourced
-    source: O. Henry, "Lost on Dress Parade" (1906)——"a handsome young lady in an
+    source:
+      O. Henry, "Lost on Dress Parade" (1906)——"a handsome young lady in an
       elaborate house dress"
     note: 「elaborate house
       dress」是原文原话——家中的讲究，与妹妹身上那件借来的旧裙相对。第一版参考图画成了蓝绿色连衣裙，与「深黑」的锚点不符，所以改成深黑并重出。

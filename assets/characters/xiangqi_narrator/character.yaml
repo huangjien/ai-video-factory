@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: xiangqi_narrator
+name: 叙述者
+identity:
+  era_region: 一九三〇年代末的邮轮（从纽约开往布宜诺斯艾利斯）
+  role: 船上旅客，象棋爱好者，故事的讲述者
+anchors:
+  ethnicity:
+    value: 欧洲白人男性，浅色皮肤，棕色眼睛，直鼻梁
+    basis: inferred
+    note: 全片人物为欧洲白人；叙述者为船上欧洲旅客
+  age:
+    value: 四十岁上下
+    basis: inferred
+  face_shape:
+    value: 略长的椭圆脸，面容温和，额前几缕碎发，唇上刮净
+    basis: inferred
+  hair:
+    value: 棕色短发梳向一侧，鬓角整齐
+    basis: inferred
+  silhouette:
+    value: 中等身形，肩略宽，举止沉稳，听人说话时爱微微前倾
+    basis: inferred
+  costume:
+    value: 深蓝色呢料西装外套，浅灰色马甲，白衬衫，暗红色领带
+    basis: inferred
+  accessories:
+    value: 细金属边圆框眼镜，镜片泛浅光
+    basis: inferred
+variants: []
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T20:38:19.649Z

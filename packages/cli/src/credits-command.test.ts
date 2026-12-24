@@ -207,9 +207,9 @@ describe("display point #4 — quota failure hint", () => {
     expect(isQuotaFailureMessage("OpenAI API 429: no credits remaining")).toBe(
       true,
     );
-    expect(
-      isQuotaFailureMessage("Your prepayment credits are depleted"),
-    ).toBe(true);
+    expect(isQuotaFailureMessage("Your prepayment credits are depleted")).toBe(
+      true,
+    );
     expect(isQuotaFailureMessage("HTTP 402: insufficient balance")).toBe(true);
     expect(isQuotaFailureMessage("model returned invalid JSON")).toBe(false);
   });

@@ -119,9 +119,9 @@ describe("CloudflareH3LiteVideoProvider", () => {
   it("rejects a receipt that has an id but no download URL", async () => {
     stubCredentials();
     const provider = new CloudflareH3LiteVideoProvider();
-    await expect(
-      provider.generate(REQUEST, { id: "cf-4" }),
-    ).rejects.toThrow(/receipt has no download URL/);
+    await expect(provider.generate(REQUEST, { id: "cf-4" })).rejects.toThrow(
+      /receipt has no download URL/,
+    );
   });
 
   it("fails loudly when the Cloudflare credentials are missing", async () => {
@@ -140,9 +140,9 @@ describe("CloudflareH3LiteVideoProvider", () => {
     stubCredentials();
     vi.stubGlobal(
       "fetch",
-      vi.fn<typeof fetch>().mockResolvedValue(
-        new Response("model not entitled", { status: 403 }),
-      ),
+      vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(new Response("model not entitled", { status: 403 })),
     );
     const provider = new CloudflareH3LiteVideoProvider();
     await expect(provider.generate(REQUEST)).rejects.toThrow(
@@ -154,9 +154,11 @@ describe("CloudflareH3LiteVideoProvider", () => {
     stubCredentials();
     vi.stubGlobal(
       "fetch",
-      vi.fn<typeof fetch>().mockResolvedValue(
-        taskAt("result.result", { id: "cf-5", status: "running" }),
-      ),
+      vi
+        .fn<typeof fetch>()
+        .mockResolvedValue(
+          taskAt("result.result", { id: "cf-5", status: "running" }),
+        ),
     );
     const provider = new CloudflareH3LiteVideoProvider();
     await expect(provider.generate(REQUEST)).rejects.toThrow(
@@ -201,13 +203,16 @@ describe("CloudflareH3LiteVideoProvider", () => {
     stubCredentials();
     vi.stubGlobal(
       "fetch",
-      vi.fn<typeof fetch>().mockResolvedValueOnce(
-        taskAt("result.result", {
-          id: "cf-8",
-          status: "succeeded",
-          content: { url: DOWNLOAD_URL },
-        }),
-      ).mockResolvedValueOnce(new Response("expired", { status: 403 })),
+      vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(
+          taskAt("result.result", {
+            id: "cf-8",
+            status: "succeeded",
+            content: { url: DOWNLOAD_URL },
+          }),
+        )
+        .mockResolvedValueOnce(new Response("expired", { status: 403 })),
     );
     const provider = new CloudflareH3LiteVideoProvider();
     const generation = provider.generate(REQUEST);

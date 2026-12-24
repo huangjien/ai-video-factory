@@ -130,7 +130,10 @@ it("the review sheet names the model of every shot under the hybrid route", asyn
       await readFile(path.join(root, "review", "story.json"), "utf8"),
     ) as { summary: { imageProviders: string[] } };
     expect(json.summary.imageProviders).toEqual(["minimax", "openai"]);
-    const html = await readFile(path.join(root, "review", "story.html"), "utf8");
+    const html = await readFile(
+      path.join(root, "review", "story.html"),
+      "utf8",
+    );
     expect(html).toContain("openai · 多人同框");
     expect(html).toContain("minimax · 常规");
   } finally {

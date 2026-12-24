@@ -5,6 +5,9 @@
     "rootDir": "src"
   },
   "include": ["src"],
-  "references": [    { "path": "../shared" },
-{ "path": "../llm" }, { "path": "../prompts" }]
+  "references": [
+    { "path": "../shared" },
+    { "path": "../llm" },
+    { "path": "../prompts" }
+  ]
 }

@@ -2,13 +2,7 @@
   "ts": "2026-12-13T10:03:03.662Z",
   "gitSha": "7f03b6de66b96c194d6e4b6a24bdf2c3c70cce33",
   "runs": 5,
-  "times": [
-    232,
-    233,
-    234,
-    235,
-    235
-  ],
+  "times": [232, 233, 234, 235, 235],
   "medianMs": 234,
   "compare": {
     "baselineMs": 234,

@@ -34,9 +34,7 @@ vi.mock("@video/llm", async (importOriginal) => {
     // construction lands on an offline provider, mirroring the old
     // class-level mocks.
     chatProviderFor: (name: string) =>
-      name === "minimax"
-        ? new OfflineMiniMaxProvider()
-        : new OfflineProvider(),
+      name === "minimax" ? new OfflineMiniMaxProvider() : new OfflineProvider(),
   };
 });
 

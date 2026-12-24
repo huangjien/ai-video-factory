@@ -326,8 +326,7 @@ export async function computeMakeImpact(
       // be regenerated (new image bytes). Both make the cached frame
       // wrong, so the scene will render.
       const narrationChanges =
-        ttsVerdictByIndex[i] !== undefined &&
-        ttsVerdictByIndex[i] !== "cached";
+        ttsVerdictByIndex[i] !== undefined && ttsVerdictByIndex[i] !== "cached";
       const pictureChanges = pictureChangeNumbers.has(i + 1);
       if (fresh && !narrationChanges && !pictureChanges)
         scenesCached.push(scene.id);

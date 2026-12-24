@@ -73,11 +73,7 @@ const saved: Record<string, string | undefined> = {};
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(NOW);
-  for (const key of [
-    "DEEPSEEK_API_KEY",
-    "MINIMAX_API_KEY",
-    "GLM_API_KEY",
-  ]) {
+  for (const key of ["DEEPSEEK_API_KEY", "MINIMAX_API_KEY", "GLM_API_KEY"]) {
     saved[key] = process.env[key];
   }
   process.env["DEEPSEEK_API_KEY"] = "k-deepseek";
@@ -98,8 +94,10 @@ function routedFetch(
 ): typeof fetch {
   return (async (input: string | URL | Request) => {
     const url = typeof input === "string" ? input : String(input);
-    if (url.includes("deepseek")) return overrides.deepseek ?? jsonResponse(DEEPSEEK_OK);
-    if (url.includes("minimax")) return overrides.minimax ?? jsonResponse(MINIMAX_OK);
+    if (url.includes("deepseek"))
+      return overrides.deepseek ?? jsonResponse(DEEPSEEK_OK);
+    if (url.includes("minimax"))
+      return overrides.minimax ?? jsonResponse(MINIMAX_OK);
     if (url.includes("bigmodel")) return overrides.glm ?? jsonResponse(GLM_OK);
     throw new Error(`unexpected url ${url}`);
   }) as unknown as typeof fetch;

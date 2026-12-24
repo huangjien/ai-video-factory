@@ -2,7 +2,8 @@ schema: character-profile/1
 id: cx_shrimp
 name: 锅中红虾
 identity:
-  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+  era_region:
+    Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
     palace. No precise reign asserted.
   role: A live red shrimp, about the length of a human forearm, representing the
     large shrimp pointed out in the pot.
@@ -14,7 +15,8 @@ anchors:
     basis: inferred
     note: 原文五六头色赤大如臂，并被指为虾王；不自创可辨公主虾或给虾戴王冠，不在第14镜揭晓前出现。
   costume:
-    value: No clothes, crown, jewelry, human face, human hands or fantasy ornaments.
+    value:
+      No clothes, crown, jewelry, human face, human hands or fantasy ornaments.
       Entire animal visible, same neutral curved body in three views.
     basis: inferred
     note: 配色与服饰为美术判断，不作原文逐字记载或历史考证结论。

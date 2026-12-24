@@ -2,7 +2,8 @@ schema: character-profile/1
 id: cx_dragon_king
 name: 海龙王
 identity:
-  era_region: Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
+  era_region:
+    Tang-era Chinese literary tale; Fusang island kingdom and Sea Dragon
     palace. No precise reign asserted.
   role: Chinese mythic sea Dragon King, an adult dignified ruler with a
     human-shaped body.

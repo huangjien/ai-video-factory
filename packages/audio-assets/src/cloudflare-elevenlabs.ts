@@ -51,8 +51,7 @@ export class CloudflareElevenLabsSfxProvider implements AudioAssetProvider {
       this.opts.endpoint ??
       `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/ai/run`;
     const seconds = clampDuration(this.opts.durationSec ?? opts.durationSec);
-    const text =
-      opts.prompt ?? this.opts.prompt ?? `${opts.tag} sound effect`;
+    const text = opts.prompt ?? this.opts.prompt ?? `${opts.tag} sound effect`;
     let response: Response;
     try {
       response = await doFetch(endpoint, {

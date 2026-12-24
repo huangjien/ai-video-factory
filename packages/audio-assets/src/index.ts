@@ -8,9 +8,7 @@ export {
   type BgmOptions,
   type SfxOptions,
 } from "./schemas.js";
-export {
-  CloudflareElevenLabsSfxProvider,
-} from "./cloudflare-elevenlabs.js";
+export { CloudflareElevenLabsSfxProvider } from "./cloudflare-elevenlabs.js";
 export {
   FileBasedAudioAssetProvider,
   MockAudioAssetProvider,

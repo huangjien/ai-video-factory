@@ -3,10 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
-import {
-  chatProviderFor,
-  loadProviderConfig,
-} from "@video/llm";
+import { chatProviderFor, loadProviderConfig } from "@video/llm";
 import { callBilibili, renderChecklist } from "@video/bilibili";
 import { parseArticleWithRecovery } from "@video/draft";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";

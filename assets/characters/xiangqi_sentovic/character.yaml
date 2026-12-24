@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: xiangqi_sentovic
+name: 米尔科·森托维奇
+identity:
+  era_region: 一九三〇年代末的欧洲与开往南美的邮轮
+  role: 国际象棋世界冠军
+anchors:
+  ethnicity:
+    value: 欧洲白人男性，南斯拉夫人；苍白肤色，深陷的黑褐色眼睛，宽鼻，方下巴
+    basis: inferred
+    note: 全片人物为欧洲白人；角色的南斯拉夫棋手身份
+  age:
+    value: 三十出头
+    basis: inferred
+  face_shape:
+    value: 方脸，额头宽，眉骨低平，眼神空洞而冷，嘴唇厚而紧抿，脸上没有表情
+    basis: inferred
+  hair:
+    value: 黑色短卷发，向后梳得整齐油亮，鬓角修短
+    basis: inferred
+  silhouette:
+    value: 身材高大结实，肩宽背直，坐姿板正，下巴微抬
+    basis: inferred
+  costume:
+    value: 挺括的深灰三件套西装，白衬衫，深色领带，银质袖扣
+    basis: inferred
+  props:
+    value: 手边常放一卷折起的报纸
+    basis: inferred
+variants: []
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T20:38:19.434Z

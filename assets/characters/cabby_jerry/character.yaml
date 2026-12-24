@@ -8,23 +8,27 @@ anchors:
   face_shape:
     value: 四十出头、壮实红润的圆脸，脸颊有肉；一只胡萝卜似的红鼻子；上唇浓密的深棕色八字髭，下巴与两颊刮净、只覆短青茬；眼角几道浅纹
     basis: sourced
-    source: 原文 "his nose like a carrot, battered by the frolicsome, athletic progeny
+    source:
+      原文 "his nose like a carrot, battered by the frolicsome, athletic progeny
       of millionaries and by contumacious fares"；改编稿 s10
       visual「胡萝卜鼻子」、s38「通红的手、指节粗大」
   hair:
     value: 深棕色乱发、夹少量灰白（以棕色为主），压在一顶旧高帽下；帽子磨出浅坑、常歪向一边
     basis: sourced
-    source: 原文 "high hat, battered by the winds and rains of many years"；改编稿 s10
+    source:
+      原文 "high hat, battered by the winds and rains of many years"；改编稿 s10
       visual「帽顶经雨水压出的浅坑」
   silhouette:
     value: 四十多岁壮实身形，肩膀厚、腰背有力，扑活计时像水手攀桅索；酒劲上头时脚步发飘，抓消防栓才站稳——旧的是帽子，不是人
     basis: sourced
-    source: 原文 Jerry "carrying a load"、"like a sailor shinning up the ratlins"；改编稿
+    source:
+      原文 Jerry "carrying a load"、"like a sailor shinning up the ratlins"；改编稿
       s11–12 visual
   costume:
     value: 铜扣绿呢外套（麦加里咖啡馆一带人人称羡），旧高帽
     basis: sourced
-    source: 原文 "brass-buttoned green coat, admired in the vicinity of McGary's"；改编稿
+    source:
+      原文 "brass-buttoned green coat, admired in the vicinity of McGary's"；改编稿
       s10 visual「铜扣绿外套」
   props:
     value: 黑漆双轮马车（车壁亮得收进窗影）、皮缰绳、马鞭；那匹喂足燕麦的栗色马

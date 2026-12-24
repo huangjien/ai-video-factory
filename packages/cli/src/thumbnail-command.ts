@@ -164,8 +164,7 @@ export async function generateThumbnailImage(opts: {
 
   // Run record (provider: mock, no LLM tokens)
   const runId = formatRunId("thumbnail");
-  const promptHash =
-    sha256Hex(prompt, "sha256:");
+  const promptHash = sha256Hex(prompt, "sha256:");
   const record = {
     run_id: runId,
     stage: "thumbnail",

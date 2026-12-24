@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: xiangqi_mcconnor
+name: 麦康纳
+identity:
+  era_region: 一九三〇年代末的邮轮（从纽约开往布宜诺斯艾利斯）
+  role: 船上旅客，好胜的业余棋手
+anchors:
+  ethnicity:
+    value: 欧洲裔白人男性，红润的脸，蓝灰色眼睛，宽鼻
+    basis: inferred
+    note: 全片人物为欧洲白人；麦康纳为船上欧洲裔旅客
+  age:
+    value: 五十岁上下
+    basis: inferred
+  face_shape:
+    value: 圆脸，双下巴，浓密的棕色八字胡，脸颊微红
+    basis: inferred
+  hair:
+    value: 花白短发，头顶略稀
+    basis: inferred
+  silhouette:
+    value: 身材魁梧，肩膀宽厚，动作夸张
+    basis: inferred
+  costume:
+    value: 深褐色粗呢西装，格纹马甲，浅色衬衫，暗金表链
+    basis: inferred
+  props:
+    value: 一只棕色皮夹和一条皱巴巴的白手帕
+    basis: inferred
+variants: []
+references:
+  - style: sketch
+    version: v1
+    status: approved
+    file: refs/sketch/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T20:38:19.866Z

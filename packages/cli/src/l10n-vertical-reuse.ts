@@ -1,7 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
-
 /** `<p>/l10n/<lang>/vertical` → the sibling base `<p>/vertical`. Null for
  *  anything else — a plain project, the base vertical itself, deeper
  *  nests. Null ⇒ the caller must not touch anything (zero behavior
@@ -87,8 +86,7 @@ export function reuseBaseVerticalFrames(
       mkdirSync(imageDir, { recursive: true });
       copyFileSync(baseBake, targetBake);
       lines.push("assets/images/bake.json (reused from base vertical)");
-    } catch {
-    }
+    } catch {}
   }
 
   for (const n of copyable) {
@@ -105,8 +103,7 @@ export function reuseBaseVerticalFrames(
     } catch {
       try {
         rmSync(targetJpg, { force: true });
-      } catch {
-      }
+      } catch {}
       continue;
     }
     reusedScenes.push(n);

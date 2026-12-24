@@ -109,7 +109,8 @@ export function planOverridesMigration(opts: {
     const index = Number(key.slice("scene-".length)) - 1;
     const prevScene = previous[index];
     const narration = narrationOf(prevScene ?? current[index]);
-    const owner = narration === "" ? undefined : ownerByNarration.get(narration);
+    const owner =
+      narration === "" ? undefined : ownerByNarration.get(narration);
     if (owner === undefined) {
       // The content does not name the scene (the storyboard may still
       // hold a placeholder). The position is the only evidence left —

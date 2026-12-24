@@ -67,7 +67,12 @@ function passingJudge(): string {
     findings: [],
     risk_flags: [],
     limitations: [],
-    summary: { strengths: [], main_weaknesses: [], conclusion: "", confidence: 0.5 },
+    summary: {
+      strengths: [],
+      main_weaknesses: [],
+      conclusion: "",
+      confidence: 0.5,
+    },
     comment: "ok",
   });
 }
@@ -99,9 +104,11 @@ describe("hook hard gate in runScoredDraft", () => {
     expect(judgeCalls).toHaveLength(1);
     expect(result.markdown).toMatch(/^>\s*\*\*Hook\*\*.*[:：]/m);
     expect(result.markdown).not.toContain("待编辑");
-    expect(drafter.requests.some((r) => r.messages.some((m) => m.content.includes("Hook 行")))).toBe(
-      true,
-    );
+    expect(
+      drafter.requests.some((r) =>
+        r.messages.some((m) => m.content.includes("Hook 行")),
+      ),
+    ).toBe(true);
   });
 
   it("classifies hook problems on the rendered markdown", () => {
@@ -110,7 +117,9 @@ describe("hook hard gate in runScoredDraft", () => {
     expect(hookGateProblem("> **Hook** (≤20s): 待编辑：写一句话开场")).toBe(
       "placeholder",
     );
-    expect(hookGateProblem("> **Hook** (≤20s): 一个留有问题的开场钩子")).toBeNull();
+    expect(
+      hookGateProblem("> **Hook** (≤20s): 一个留有问题的开场钩子"),
+    ).toBeNull();
   });
 
   it("rejects a placeholder-hook draft before the judge and regenerates (empty field variant)", async () => {

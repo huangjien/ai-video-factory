@@ -24,7 +24,11 @@ import { readSceneSource } from "@video/image-sources";
 import { isTitleStyle, TITLE_FONTS } from "@video/video-components";
 import { sharedBrowser, type BrowserPool } from "./browser.js";
 import { resolveRootSourcePath } from "./root-source.js";
-import { RENDERER_REVISION, sceneClipPath, scenePicturePath } from "./scene-cache.js";
+import {
+  RENDERER_REVISION,
+  sceneClipPath,
+  scenePicturePath,
+} from "./scene-cache.js";
 import {
   slicePlanScene,
   type RenderPlan,

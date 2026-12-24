@@ -191,7 +191,6 @@ interface StoryboardDoc {
 const storyboardPathOf = (projectRoot: string): string =>
   path.join(projectRoot, "storyboard", "storyboard.yaml");
 
-
 export {
   ttsCacheKey,
   ttsCacheInputsFor,
@@ -1349,13 +1348,11 @@ export async function syncStoryboardFromArticle(
   return sync.notes;
 }
 
-
 /** Target length of ONE image-to-video clip, in seconds — the timeline a
  *  `scene_N.clip.prompt.txt` brief must fill. Image-to-video models
  *  generate ~5s clips (MiniMax Hailuo: 6s@1080P, 10s@768P); a 16-44s scene
  *  is covered by several clips of the same brief, not by one long timeline.
  *  Kept in step with the shorts path's default (`video shorts` → 5s). */
-
 
 /**
  * Generate an AI image for each scene's `visual:` description and save
@@ -1410,7 +1407,7 @@ export function createImageChain(
       if (name === "minimax-h3")
         return [{ name, provider: new MiniMaxH3ImageProvider() }];
       if (name === "cloudflare-minimax-h3") {
-          if (!hasCloudflareImageCredentials()) return [];
+        if (!hasCloudflareImageCredentials()) return [];
         return [{ name, provider: new CloudflareMinimaxH3ImageProvider() }];
       }
       throw new Error(`Disabled image provider: ${name}.`);
@@ -2132,11 +2129,7 @@ export async function generateSceneVisuals(
     // The 1500-character cap is MiniMax's (image-01 rejects longer
     // prompts). The key model takes longer briefs, so the cap is the
     // base model's rule, not the film's.
-    if (
-      story &&
-      sceneProvider !== "openai" &&
-      promptForImage.length > 1500
-    )
+    if (story && sceneProvider !== "openai" && promptForImage.length > 1500)
       throw new Error(
         scene.id + ": story prompt plus references exceeds 1500 characters",
       );
@@ -3221,10 +3214,9 @@ export async function runAudioAssets(
           ? fileBased()
           : mock();
       const r = await provider.pickSoundEffect({ tag });
-      const bytes =
-        r.source.startsWith("cloudflare-elevenlabs:")
-          ? await mp3BytesToWav(r.bytes)
-          : r.bytes;
+      const bytes = r.source.startsWith("cloudflare-elevenlabs:")
+        ? await mp3BytesToWav(r.bytes)
+        : r.bytes;
       await writeFile(out, bytes);
       outputs.push(
         `assets/audio-assets/sfx/${tag}.wav [${sceneId}] (${r.source}, ${r.license})`,
@@ -3364,7 +3356,6 @@ async function runMix(
 function isTrackPath(track: string): boolean {
   return /[\\/]/.test(track) || /\.(wav|mp3|m4a|ogg|flac)$/i.test(track);
 }
-
 
 /**
  * Resolve ONE `bgm_tracks` window to a real audio file.

@@ -642,23 +642,17 @@
         },
         {
           "what": "warm table: all scenes cached and mix cached",
-          "pass": [
-            "mix: cached"
-          ],
+          "pass": ["mix: cached"],
           "detail": "render=render: all 2 scenes cached mix=cached run2=cached makeKey=5882e027a7a9023672b4d31d1583e3d75c375260220fced96c8b5f3a60db3884 impactLine=[impactmix] key=5882e027a7a9023672b4d31d1583e3d75c375260220fced96c8b5f3a60db3884 prev=ac86713b0a46 stored={\n--- impact block ---\nimpact (nothing executed):\n  images: all 0 cached\n  tts: all 2 cached\n  mix: cached\n  render: all 2 scenes cached\n\nmake: done\n[impactmix] key=5882e027a7a9023672b4d31d1583e3d75c375260220fced96c8b5f3a60db3884 prev=ac86713b0a46 stored={\n  \"key\": \"5882e027a7a9023672b4d31d1583e3d75c375260220fced96c8b5f3a60db3884\",\n  \"revision\": \"tail-cache/1\",\n  \"output\":\n\n--- sidecar ---\n{\n  \"key\": \"5882e027a7a9023672b4d31d1583e3d75c375260220fced96c8b5f3a60db3884\",\n  \"revision\": \"tail-cache/1\",\n  \"output\": \"646207:1797163754097.2522\"\n}\n\n--- anchor stamp ---\n646207:1797163754097.2522\n--- live probe ---\nnode:internal/modules/package_json_reader:378\n  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);\n        ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find package '@video/make' imported from /Users/huangjien/orca/workspaces/ai-video-factory/pstack1-pr06/[eval1]\n    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:378:9)\n    at packageResolve (node:internal/modules/esm/resolve:751:25)\n    at moduleResolve (node:internal/modules/esm/resolve:840:18)\n    at defaultResolve (node:internal/modules/esm/resolve:973:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:756:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:776:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:814:56)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:655:27)\n    at node:internal/modules/esm/loader:687:32\n    at TracingChannel.tracePromise (node:diagnostics_channel:582:22) {\n  code: 'ERR_MODULE_NOT_FOUND'\n}\n\nNode.js v26.15.0\n\n--- contributions ---\ncontent audio-config d7965b9b07a9 37:1797163747293.6174\ncontent storyboard 114aed37f6f3 979:1797163747832.41\ncontent preview ac86713b0a46 644785:1797163753313.7517\nstamp scene_1.wav 3380638ded61 300:1797163747834.21\nstamp scene_2.wav 3380638ded61 300:1797163747834.2434\nstamp bgm-placeholder dd9165ab3909 8044:1797163747895.0586"
         },
         {
           "what": "storyboard content edit flips the mix prediction (scene fragments unaffected by a trailing comment)",
-          "pass": [
-            "mix: will re-mix"
-          ],
+          "pass": ["mix: will re-mix"],
           "detail": "render=render: all 2 scenes cached mix=will re-mix"
         },
         {
           "what": "resume re-renders and re-mixes, table returns to all cached",
-          "pass": [
-            "mix: cached"
-          ],
+          "pass": ["mix: cached"],
           "detail": "resume exit=0; render=render: all 2 scenes cached mix=cached"
         },
         {

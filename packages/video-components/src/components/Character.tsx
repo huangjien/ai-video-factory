@@ -124,4 +124,3 @@ export const Character: FC<CharacterProps> = ({
     </AbsoluteFill>
   );
 };
-

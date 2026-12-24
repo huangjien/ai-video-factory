@@ -54,5 +54,7 @@ export function chatProviderFor(name: string): Provider {
 /** The env var a provider authenticates with, or undefined when the
  *  name is not resolvable. */
 export function chatKeyEnv(name: string): string | undefined {
-  return CHAT_REGISTRY[name as ChatProvider]?.keyEnv ?? declaredCompat(name)?.keyEnv;
+  return (
+    CHAT_REGISTRY[name as ChatProvider]?.keyEnv ?? declaredCompat(name)?.keyEnv
+  );
 }

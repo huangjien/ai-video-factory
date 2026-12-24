@@ -32,38 +32,6 @@ ideas:
       rank: 16
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
-  - id: 2026-12-16-欧-亨利-带天窗的房间-the-skylight-room
-    topic: 欧·亨利《带天窗的房间》The Skylight Room
-    status: idea
-    source: manual
-    created: 2026-12-16
-    note: 租房人跟着房东一层层往上走，房间越来越小。夜里从天窗望出去，给那颗星留一个长镜头。英文底本见 The Four
-      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
-    anchors:
-      - The Skylight Room
-    lang: zh-CN
-    kind: novel
-    judge:
-      score: 67
-      rank: 9
-      eligible: true
-      judged_at: 2026-12-17T17:24:49.068Z
-  - id: 2026-12-16-欧-亨利-一个未完的故事-an-unfinished-story
-    topic: 欧·亨利《一个未完的故事》An Unfinished Story
-    status: idea
-    source: manual
-    created: 2026-12-16
-    note: 从女店员多尔西每周六美元的工资拍起。让房租、饭钱和一顿晚餐的邀约落在同一张桌上。英文底本见 The Four
-      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
-    anchors:
-      - An Unfinished Story
-    lang: zh-CN
-    kind: novel
-    judge:
-      score: 58
-      rank: 11
-      eligible: true
-      judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-小猎犬-蒲松龄
     topic: 《小猎犬》｜蒲松龄
     status: idea
@@ -79,23 +47,6 @@ ideas:
     judge:
       score: 13
       rank: 22
-      eligible: true
-      judged_at: 2026-12-17T17:24:49.068Z
-  - id: 2026-12-16-骂鸭-蒲松龄
-    topic: 《骂鸭》｜蒲松龄
-    status: idea
-    source: manual
-    created: 2026-12-16
-    note: 村民偷吃邻家的鸭子，入夜浑身发痒。以挠痒的小动作起戏，后半段靠两人截然不同的说话节奏做喜剧。 按原文顺序揭晓。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第05卷#罵鴨
-    anchors:
-      - 骂鸭
-    lang: zh-CN
-    duration: 90
-    kind: novel
-    judge:
-      score: 50
-      rank: 13
       eligible: true
       judged_at: 2026-12-17T17:24:49.068Z
   - id: 2026-12-16-卖胡粉女子-幽明录-南朝宋
@@ -260,23 +211,6 @@ ideas:
     judge:
       score: 22
       rank: 16
-      eligible: true
-      judged_at: 2026-12-21T11:00:04.131Z
-  - id: 2026-12-21-鸲鹆-蒲松龄
-    topic: 《鸲鹆》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 165
-    anchors:
-      - 鸲鹆
-    note: 盘缠花光，养了几年的八哥竟劝主人把自己卖了。八哥说话越利落，主人越舍不得，保留城西二十里的约定。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第03卷#鴝鵒
-    judge:
-      score: 50
-      rank: 8
       eligible: true
       judged_at: 2026-12-21T11:00:04.131Z
   - id: 2026-12-21-鼠戏-蒲松龄

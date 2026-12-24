@@ -6671,6 +6671,101 @@ ideas:
         visible: 1
         publishedAt: 2026-12-20T10:26:16Z
         videoId: export/UzFfBgAAxPiJJA4xIgXBkszT4DCa7P8G0xXSiOwtNObbLmwyyA
+  - id: 2026-12-16-欧-亨利-带天窗的房间-the-skylight-room
+    topic: 欧·亨利《带天窗的房间》The Skylight Room
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 租房人跟着房东一层层往上走，房间越来越小。夜里从天窗望出去，给那颗星留一个长镜头。英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - The Skylight Room
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 67
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-17T17:24:49.068Z
+    project: 带天窗的房间-欧亨利
+    drafted_at: 2026-12-24T16:28:04.252Z
+    progress:
+      make-zh: 2026-12-24T16:28:25.386Z
+      translate-en: 2026-12-24T16:28:25.386Z
+      make-en: 2026-12-24T16:28:25.386Z
+      publish-yt-zh: 2026-12-24T16:28:25.386Z
+      publish-yt-en: 2026-12-24T16:28:25.386Z
+      publish-wechat-zh: 2026-12-24T16:28:25.386Z
+      publish-bili-zh: 2026-12-24T16:28:25.386Z
+      publish-zh: 2026-12-24T16:28:25.386Z
+      closed: 2026-12-24T16:34:15.233Z
+    links:
+      yt-zh: https://youtu.be/w-D90iAimqk
+      yt-en: https://youtu.be/mAjI-gpHMJA
+      wechat-zh: https://weixin.qq.com/sph/AQFVGNLsg
+      bili-zh: https://www.bilibili.com/video/BV1tkUXzNEC6
+    publish:
+      wechat-zh:
+        title: 带天窗的房间
+        source: 带天窗的房间-欧亨利
+        description: 在十九世纪末的纽约寄宿公寓里，越往高处走，房间就越小，价格也越便宜。直到顶楼那间只有七英尺乘八英尺的狭缝里，抬头只能看见天窗上的一方夜空。
+        topics:
+          - 欧亨利
+          - 带天窗的房间
+          - 欧美文学
+          - 短篇小说
+          - 经典文学
+        width: 1920
+        height: 1080
+        durationSec: 262.666667
+        visible: 1
+        publishedAt: 2026-12-23T13:13:54Z
+        videoId: export/UzFfBgAAxPCJDEgBezvNkszT4DCayDSWoBFE9asGSIAe0hKBxQ
+  - id: 2026-12-16-欧-亨利-一个未完的故事-an-unfinished-story
+    topic: 欧·亨利《一个未完的故事》An Unfinished Story
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 从女店员多尔西每周六美元的工资拍起。让房租、饭钱和一顿晚餐的邀约落在同一张桌上。英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - An Unfinished Story
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 58
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-17T17:24:49.068Z
+    project: 一个未完的故事-欧亨利
+    drafted_at: 2026-12-24T16:28:06.960Z
+    progress:
+      make-zh: 2026-12-24T16:28:25.215Z
+      translate-en: 2026-12-24T16:28:25.215Z
+      make-en: 2026-12-24T16:28:25.215Z
+      publish-yt-zh: 2026-12-24T16:28:25.215Z
+      publish-yt-en: 2026-12-24T16:28:25.215Z
+      publish-wechat-zh: 2026-12-24T16:28:25.215Z
+      publish-bili-zh: 2026-12-24T16:28:25.215Z
+      publish-zh: 2026-12-24T16:28:25.215Z
+      closed: 2026-12-24T16:31:11.199Z
+    links:
+      yt-zh: https://youtu.be/BYZqbM6orcY
+      yt-en: https://youtu.be/FJBqVny7rMc
+      wechat-zh: https://weixin.qq.com/sph/AnMW470rV
+      bili-zh: https://www.bilibili.com/video/BV1UuSHzJEGB
+    publish:
+      wechat-zh:
+        title: 一个未完的故事
+        source: 一个未完的故事-欧亨利
+        description: 科学家们正忙着证明上帝就是镭或以太。我不打算记录一个女孩怎样维持生存。我只想说：在太初能量总账上，唯独纽约女店员的账目最难算。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 238.166667
+        visible: 1
+        publishedAt: 2026-12-23T18:25:35Z
+        videoId: export/UzFfBgAAxJWJDEJYAF7MkszT4DCamJD0Vdf3nEwiE73yzO8-rg
   - id: 2026-12-16-耳中人-蒲松龄
     topic: 《耳中人》｜蒲松龄
     status: drafted
@@ -6807,6 +6902,53 @@ ideas:
         visible: 1
         publishedAt: 2026-12-20T01:18:54Z
         videoId: export/UzFfBgAAxMGJFAQTEHrBkszT4DCaRjGG4RWWF9aRwVVOcFeiTw
+  - id: 2026-12-16-骂鸭-蒲松龄
+    topic: 《骂鸭》｜蒲松龄
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 村民偷吃邻家的鸭子，入夜浑身发痒。以挠痒的小动作起戏，后半段靠两人截然不同的说话节奏做喜剧。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第05卷#罵鴨
+    anchors:
+      - 骂鸭
+    lang: zh-CN
+    duration: 90
+    kind: novel
+    judge:
+      score: 50
+      rank: 13
+      eligible: true
+      judged_at: 2026-12-17T17:24:49.068Z
+    project: 骂鸭-蒲松龄
+    drafted_at: 2026-12-24T16:27:59.009Z
+    progress:
+      make-zh: 2026-12-24T16:28:25.487Z
+      publish-yt-zh: 2026-12-24T16:28:25.487Z
+      publish-wechat-zh: 2026-12-24T16:28:25.487Z
+      publish-bili-zh: 2026-12-24T16:28:25.487Z
+      publish-zh: 2026-12-24T16:28:25.487Z
+      closed: 2026-12-24T16:36:40.199Z
+    links:
+      yt-zh: https://youtu.be/kYP2OuhwfBU
+      wechat-zh: https://weixin.qq.com/sph/AHK2rUyXV
+      bili-zh: https://www.bilibili.com/video/BV1w6SnzgEDz
+    publish:
+      wechat-zh:
+        title: 骂鸭蒲松龄 微信视频号
+        source: 骂鸭-蒲松龄
+        description: 邑西白家庄的一名村民偷煮了邻居的鸭子，夜里皮肤剧痒，天亮时竟然长出了浑身细毛。梦中有人告诉他，只有求得失主开口责骂，这身鸭毛才能脱落。
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 骂鸭
+          - 文言小说
+          - 古典文学
+        width: 1920
+        height: 1080
+        durationSec: 253.633333
+        visible: 1
+        publishedAt: 2026-12-23T19:48:56Z
+        videoId: export/UzFfBgAAxO-JFG1fXVTMkszT4DCa2J-rkaRZmQ-3FDg2rLfATg
   - id: 2026-12-16-山市-蒲松龄
     topic: 《山市》｜蒲松龄
     status: drafted
@@ -8764,6 +8906,46 @@ ideas:
         publishedAt: 2026-12-19T21:33:41Z
     progress:
       publish-wechat-zh: 2026-12-19T21:33:41Z
+  - id: 2026-12-24-ai-写长篇小说-为什么不把全书都喂给它
+    topic: AI 写长篇小说，为什么不把全书都喂给它？
+    status: drafted
+    source: manual
+    created: 2026-12-24
+    duration: 360
+    project: ai-写长篇小说-为什么不把全书都喂给它-记得越多反而写得越崩-是可现场演示的反
+    drafted_at: 2026-12-24T16:28:08.861Z
+    progress:
+      make-zh: 2026-12-24T16:28:25.032Z
+      translate-en: 2026-12-24T16:28:25.032Z
+      vertical-zh: 2026-12-24T16:28:25.032Z
+      publish-yt-zh: 2026-12-24T16:28:25.032Z
+      shorts-zh: 2026-12-24T16:28:25.032Z
+      publish-wechat-zh: 2026-12-24T16:28:25.032Z
+      publish-bili-zh: 2026-12-24T16:28:25.032Z
+      publish-zh: 2026-12-24T16:28:25.032Z
+      closed: 2026-12-24T16:28:56.697Z
+    links:
+      yt-zh: https://youtu.be/UI55e5GCRi8
+      shorts-zh: https://youtu.be/skoDFvbilTA
+      wechat-zh: https://weixin.qq.com/sph/AoVvi0hlq
+      bili-zh: https://www.bilibili.com/video/BV1ZQUUzrEVn
+    publish:
+      wechat-zh:
+        title: AI 写长篇小说为什么不把全书都
+        source: ai-写长篇小说-为什么不把全书都喂给它-记得越多反而写得越崩-是可现场演示的反
+        description: 你把前面三十章一字不落地交给 AI，结果下一章，女主角说出了一个只有读者才知道的秘密。AI 明明记对了，小说怎么反而写崩了？
+        topics:
+          - AI写作
+          - 长篇小说
+          - 上下文窗口
+          - 大语言模型
+          - 长上下文
+        width: 1920
+        height: 1080
+        durationSec: 377.466667
+        visible: 1
+        publishedAt: 2026-12-23T06:35:51Z
+        videoId: export/UzFfBgAAxMuJHEM1PGnNkszT4DCa9-PX7qUm1dxqXfdtBMaPGA
   - id: 2026-12-20-字幕怎么知道下一秒该换页
     topic: 字幕怎么知道下一秒该换页？
     status: drafted
@@ -8861,6 +9043,46 @@ ideas:
         publishedAt: 2026-12-20T12:07:14Z
     progress:
       publish-wechat-zh: 2026-12-20T12:07:14Z
+  - id: 2026-12-24-ai-工作方式的五个层次-从问命令到组织工作
+    topic: AI 工作方式的五个层次：从问命令到组织工作
+    status: drafted
+    source: manual
+    created: 2026-12-24
+    duration: 600
+    project: ai-工作方式的五个层次
+    drafted_at: 2026-12-24T16:28:10.717Z
+    progress:
+      make-zh: 2026-12-24T16:28:25.137Z
+      translate-en: 2026-12-24T16:28:25.137Z
+      make-en: 2026-12-24T16:28:25.137Z
+      publish-yt-zh: 2026-12-24T16:28:25.137Z
+      publish-yt-en: 2026-12-24T16:28:25.137Z
+      publish-wechat-zh: 2026-12-24T16:28:25.137Z
+      publish-bili-zh: 2026-12-24T16:28:25.137Z
+      publish-zh: 2026-12-24T16:28:25.137Z
+      closed: 2026-12-24T16:29:55.785Z
+    links:
+      yt-zh: https://youtu.be/uEBW-Kk041Q
+      yt-en: https://youtu.be/hHxeacJyCvo
+      wechat-zh: https://weixin.qq.com/sph/Aw94Z98PI
+      bili-zh: https://www.bilibili.com/video/BV11nSWzSEMz
+    publish:
+      wechat-zh:
+        title: AI 工作方式的五个层次
+        source: ai-工作方式的五个层次
+        description: Docker 所在的磁盘快满了。你问 AI 要了一条清理命令，复制到终端，回车执行。十年前用搜索引擎的时候，你做的事情有多大区别？
+        topics:
+          - AIAgent
+          - 大模型
+          - 智能体
+          - 程序员
+          - 运维
+        width: 1920
+        height: 1080
+        durationSec: 685
+        visible: 1
+        publishedAt: 2026-12-23T22:51:41Z
+        videoId: export/UzFfBgAAxOySDFQ2SXnMkszT4DCaYdYohMWuPELEUZHrtYb-VQ
   - id: 2026-12-20-软件团队为什么会变难管
     topic: 软件团队为什么会变难管？
     status: drafted
@@ -8933,6 +9155,352 @@ ideas:
         publishedAt: 2026-12-20T12:18:54Z
     progress:
       publish-wechat-zh: 2026-12-20T12:18:54Z
+  - id: 2026-12-24-给-ai-看了活狮子-死狮子反而画不出来了
+    topic: 给 AI 看了活狮子，死狮子反而画不出来了
+    status: drafted
+    source: manual
+    created: 2026-12-24
+    duration: 360
+    project: 为什么给-ai-看一张活狮子的照片-它反而画不出死狮子
+    drafted_at: 2026-12-24T16:28:12.626Z
+    progress:
+      make-zh: 2026-12-24T16:28:25.290Z
+      translate-en: 2026-12-24T16:28:25.290Z
+      make-en: 2026-12-24T16:28:25.290Z
+      vertical-zh: 2026-12-24T16:28:25.290Z
+      vertical-en: 2026-12-24T16:28:25.290Z
+      publish-yt-zh: 2026-12-24T16:28:25.290Z
+      publish-yt-en: 2026-12-24T16:28:25.290Z
+      publish-wechat-zh: 2026-12-24T16:28:25.290Z
+      publish-bili-zh: 2026-12-24T16:28:25.290Z
+      publish-zh: 2026-12-24T16:28:25.290Z
+      closed: 2026-12-24T16:31:56.217Z
+    links:
+      yt-zh: https://youtu.be/B48SfV6RGc0
+      yt-en: https://youtu.be/C3r4RJNWlu0
+      wechat-zh: https://weixin.qq.com/sph/A3buthZ9a
+      bili-zh: https://www.bilibili.com/video/BV1U9SHzJEag
+    publish:
+      wechat-zh:
+        title: 给 AI 看了活狮子死狮子反而画
+        source: 为什么给-ai-看一张活狮子的照片-它反而画不出死狮子
+        description: 狮子已经死了，AI 却还让它抬着头。提示词里连“不许抬头”都写了，怎么偏偏删掉那张活狮子的参考图，画面才对了？
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 387.3
+        visible: 1
+        publishedAt: 2026-12-24T01:20:04Z
+        videoId: export/UzFfBgAAxPSJcFA4SG7MkszT4DCaqI4kfro0LKJvCyqDx7Wftg
+  - id: 2026-12-21-鸲鹆-蒲松龄
+    topic: 《鸲鹆》｜蒲松龄
+    status: drafted
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 165
+    anchors:
+      - 鸲鹆
+    note: 盘缠花光，养了几年的八哥竟劝主人把自己卖了。八哥说话越利落，主人越舍不得，保留城西二十里的约定。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第03卷#鴝鵒
+    judge:
+      score: 50
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+    project: 鸲鹆-蒲松龄-盘缠花光-养了几年的八哥竟劝主人把自己卖了-八哥说话越利落-主人越
+    drafted_at: 2026-12-24T16:28:00.695Z
+    progress:
+      make-zh: 2026-12-24T16:28:25.561Z
+      publish-yt-zh: 2026-12-24T16:28:25.561Z
+      publish-wechat-zh: 2026-12-24T16:28:25.561Z
+      publish-bili-zh: 2026-12-24T16:28:25.561Z
+      publish-zh: 2026-12-24T16:28:25.561Z
+      closed: 2026-12-24T16:28:32.674Z
+    links:
+      yt-zh: https://youtu.be/ciw87-dmVys
+      wechat-zh: https://weixin.qq.com/sph/Axi939B8d
+      bili-zh: https://www.bilibili.com/video/BV16yS8ztEr6
+    publish:
+      wechat-zh:
+        title: 鸲鹆蒲松龄 微信视频号
+        source: 鸲鹆-蒲松龄-盘缠花光-养了几年的八哥竟劝主人把自己卖了-八哥说话越利落-主人越
+        description: 出门在外，盘缠花光了。养了几年的八哥，忽然开口跟主人商量：“你怎么不把我卖了呢？”
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 168.833333
+        visible: 1
+        publishedAt: 2026-12-24T16:00:30Z
+        videoId: export/UzFfBgAAxPuJQEAfaUPPkszT4DCa83hVj7CeGkkLMv66lGfX-Q
+  - id: 2026-12-24-王安石变法能当小说模板吗
+    topic: 王安石变法能当小说模板吗？
+    status: drafted
+    source: manual
+    created: 2026-12-24
+    duration: 360
+    project: 王安石变法能当小说模板吗-拿着鸿门宴-巫蛊之乱这些现成场面逐个追问-它到底能给小
+    drafted_at: 2026-12-24T16:28:14.413Z
+    progress:
+      closed: 2026-12-24T16:36:07.956Z
+  - id: 2026-12-21-酒虫-蒲松龄
+    topic: 《酒虫》｜蒲松龄
+    status: drafted
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 160
+    anchors:
+      - 酒虫
+    note: 刘家有三百亩田，一半种黍，他独自喝酒就能喝完一瓮。用空酒瓮和僧人的问话带出故事，保留篇末两种解释。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第05卷#酒蟲
+    judge:
+      score: 31
+      rank: 13
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+    project: 酒虫-蒲松龄-刘家有三百亩田-一半种黍-他独自喝酒就能喝完一瓮-用空酒瓮和僧人的
+    drafted_at: 2026-12-24T09:51:06.922Z
+    progress:
+      script-review: 2026-12-24T10:19:30.365Z
+      characters: 2026-12-24T10:22:35.504Z
+      storyboard-frames: 2026-12-24T10:26:55.903Z
+      make-zh.partial: '{"done":["voice-cast-dub","voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-24T10:27:15.444Z"}'
+      make-zh: 2026-12-24T10:30:19.698Z
+      publish-bili-zh: 2026-12-24T10:43:34.109Z
+      publish-zh: 2026-12-24T10:43:34.109Z
+      publish-yt-zh: 2026-12-24T10:44:54.541Z
+      publish-wechat-zh: 2026-12-24T10:47:11.358Z
+      closed: 2026-12-24T16:36:12.134Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-24T10:34:49.779Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV133SxzvEdz
+      yt-zh: https://youtu.be/J9PVQo3fE5I
+      wechat-zh: https://weixin.qq.com/sph/Ay82swgPM
+    publish:
+      wechat-zh:
+        title: 酒虫蒲松龄 微信视频号
+        source: 酒虫-蒲松龄-刘家有三百亩田-一半种黍-他独自喝酒就能喝完一瓮-用空酒瓮和僧人的
+        description: 一瓮酒，又叫刘某一个人喝干了。有个僧人见了刘某，却问：“你喝酒，是不是从来没醉过？”
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 162.133333
+        visible: 1
+        publishedAt: 2026-12-24T10:47:05Z
+        videoId: export/UzFfBgAAxPaJYAQbei_MkszT4DCa1yZjanM-tQbHN95GwI_EGA
+  - id: 2026-12-21-拆楼人-蒲松龄
+    topic: 《拆楼人》｜蒲松龄
+    status: drafted
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 95
+    anchors:
+      - 拆楼人
+    note: 何家新楼上梁，宾客举杯时，主人忽然看见一位故人。开场先交代早年卖油人的遭遇，再让贺喜声与主人的反应错开。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第11卷#拆樓人
+    judge:
+      score: 41
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+    project: 拆楼人-蒲松龄-何家新楼上梁-宾客举杯时-主人忽然看见一位故人-开场先交代早年卖
+    drafted_at: 2026-12-24T06:48:41.501Z
+    progress:
+      script-review: 2026-12-24T06:50:43.492Z
+      characters: 2026-12-24T06:53:27.948Z
+      storyboard-frames: 2026-12-24T07:09:17.656Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-24T07:09:21.504Z"}'
+      make-zh: 2026-12-24T07:11:03.015Z
+      publish-wechat-zh: 2026-12-24T07:51:49.685Z
+      publish-bili-zh: 2026-12-24T07:52:39.631Z
+      publish-zh: 2026-12-24T07:52:39.631Z
+      publish-yt-zh: 2026-12-24T07:55:55.441Z
+      closed: 2026-12-24T16:35:03.360Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-24T07:11:03.059Z
+    links:
+      wechat-zh: https://weixin.qq.com/sph/AOL2k7SEA
+      bili-zh: https://www.bilibili.com/video/BV1uqS4ziEWC
+      yt-zh: https://youtu.be/DwRPXEp08xA
+    publish:
+      wechat-zh:
+        title: 拆楼人蒲松龄
+        source: 拆楼人-蒲松龄-何家新楼上梁-宾客举杯时-主人忽然看见一位故人-开场先交代早年卖
+        description: 一个卖油的，犯了点小罪。只因回话太直，县令听着不恭顺，一怒之下，竟叫人活活把他打死了。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 106.633333
+        visible: 1
+        publishedAt: 2026-12-24T07:51:43Z
+        videoId: export/UzFfBgAAxJWJKBQ5YTvMkszT4DCaWAeKI4_hlwEFR9ZU2dHezg
+  - id: 2026-12-21-太阳太烫了怎么办-后羿射日-宙斯劈车-毗首羯磨削日
+    topic: 太阳太烫了怎么办：后羿射日、宙斯劈车、毗首羯磨削日
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-21
+    note: "三个故事各有一场能直接演出来的灾难戏，后羿射日又是中国观众最熟悉的神话场面，而目录里还没有任何太阳主题；该领域微信播放/天34.5远超频道中位2\
+      .5。 — 对比三个太阳失灵的神话——十日并出、法厄同把太阳车开翻、苏利耶亮得连妻子都逃走——看三种文化分别派谁把太阳修回正常。 — ⚠
+      possible overlap: 战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场 (宙斯、神话) [按需采集·神话比较；锚点待核实] 微信视频号
+      播放/天 34.5（频道中位 2.5）；YouTube 播放/天 0.6（频道中位 0.3）"
+    anchors:
+      - 后羿射日（《淮南子·本经训》）
+      - 法厄同 Phaethon（奥维德《变形记》）
+      - 毗首羯磨为苏利耶削光（Vishvakarma 与 Surya，《毗湿奴往世书》）
+    judge:
+      score: 99
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-22T20:53:39.600Z
+    drafting_at: 2026-12-23T19:47:47.193Z
+    project: 太阳太烫了怎么办-后羿射日-宙斯劈车-毗首羯磨削日
+    drafted_at: 2026-12-23T19:52:11.432Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-23T19:59:19.376Z"}'
+      make-zh: 2026-12-23T20:06:01.908Z
+      publish-bili-zh: 2026-12-23T20:22:40.752Z
+      publish-zh: 2026-12-23T20:22:40.752Z
+      publish-yt-zh: 2026-12-23T20:23:42.025Z
+      publish-wechat-zh: 2026-12-23T20:24:32.643Z
+      closed: 2026-12-24T16:33:44.306Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-23T20:06:01.946Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1ZDSnzaEfx
+      yt-zh: https://youtu.be/vdK9E3Va40M
+      wechat-zh: https://weixin.qq.com/sph/AQo9CsZVA
+    publish:
+      wechat-zh:
+        title: 太阳太烫了怎么办后羿射日宙斯劈车
+        source: 太阳太烫了怎么办-后羿射日-宙斯劈车-毗首羯磨削日
+        description: 太阳太烫了，后羿拉开了弓，宙斯举起了雷霆。印度神话里，太阳神的岳父却把女婿架上了车床。怎么修个太阳，连木匠的手艺都用上了？
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 395.866667
+        visible: 1
+        publishedAt: 2026-12-23T20:24:26Z
+        videoId: export/UzFfBgAAxPiJcDhHVUjMkszT4DCa12zXuIAiPWCALbA8fD1RdQ
+  - id: 2026-12-21-人类的第一堆火-偷来的-捎来的-还是自己钻出来的
+    topic: 人类的第一堆火：偷来的、捎来的，还是自己钻出来的？
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-21
+    note: "与已发布的火神分工一集只共享题材不共享问题——那集讲火神的差事，这集讲火的来历与代价，偷、捎、钻三种答案结构清楚且各有名场面；本领域微信播放/天\
+      34.5远超频道中位2.5。 —
+      解释三种神话给出的火的来历——普罗米修斯从神那里偷、玛塔利湿万替人从天上捎、燧人氏自己钻木造出来——以及每种来历背后人与神谁欠谁。 — ⚠
+      possible overlap: 战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场 (解释、三种、神话); 镜听-蒲松龄 (自己、出来、解释)
+      [按需采集·神话比较；锚点待核实] 微信视频号 播放/天 34.5（频道中位 2.5）；YouTube 播放/天 0.6（频道中位 0.3）"
+    anchors:
+      - 普罗米修斯盗火（赫西俄德《神谱》）
+      - 玛塔利湿万 Mātariśvan（《梨俱吠陀》）
+      - 燧人氏钻木取火（《韩非子·五蠹》）
+    judge:
+      score: 98
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-22T20:53:39.600Z
+    drafting_at: 2026-12-23T23:12:07.792Z
+    project: 人类的第一堆火-偷来的-捎来的-还是自己钻出来的
+    drafted_at: 2026-12-23T23:15:48.347Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-23T23:26:38.295Z"}'
+      make-zh: 2026-12-23T23:31:01.105Z
+      publish-bili-zh: 2026-12-23T23:38:38.507Z
+      publish-zh: 2026-12-23T23:38:38.507Z
+      publish-yt-zh: 2026-12-23T23:40:09.860Z
+      publish-wechat-zh: 2026-12-23T23:40:23.726Z
+      closed: 2026-12-24T16:33:16.314Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-23T23:31:01.142Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1RASWzwE5B
+      yt-zh: https://youtu.be/xklqn0Zdjwg
+      wechat-zh: https://weixin.qq.com/sph/AE0bGcGSr
+    publish:
+      wechat-zh:
+        title: 人类的第一堆火偷来的捎来的还是自
+        source: 人类的第一堆火-偷来的-捎来的-还是自己钻出来的
+        description: 你家灶里烧的火，要是从天上偷来的，你欠谁一份人情？要是当初有人替你把火捎下来，那笔账又该怎么算？
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 240.866667
+        visible: 1
+        publishedAt: 2026-12-23T23:40:17Z
+        videoId: export/UzFfBgAAxOGJYAlcAnLMkszT4DCah3fOpukfinEpI0OJC6v-dw
+  - id: 2026-12-21-拿到不死药之后呢-嫦娥-提托诺斯与罗睺的三种结局
+    topic: 拿到不死药之后呢：嫦娥、提托诺斯与罗睺的三种结局
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-21
+    note: "长生是中文观众共鸣最强的母题之一，三个结局各有一个能演出来的残忍转折，且频道尚无任何不死主题；本领域微信播放/天34.5远超频道中位2.5。 —
+      跟着三个碰过长生的角色走完下半场——吞药后独守月宫的嫦娥、永生却不停变老最后被关进小屋的提托诺斯、偷喝甘露被当场砍头的罗睺——看神话为什么总把长生\
+      写成陷阱。 — ⚠ possible overlap: 战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场 (三种、结局、着三)
+      [按需采集·神话比较；锚点待核实] 微信视频号 播放/天 34.5（频道中位 2.5）；YouTube 播放/天 0.6（频道中位 0.3）"
+    anchors:
+      - 嫦娥奔月（《淮南子·览冥训》）
+      - 提托诺斯 Tithonus（《荷马颂歌·致阿佛洛狄忒》）
+      - 搅拌乳海与罗睺 Rahu（《摩诃婆罗多·初篇》）
+    judge:
+      score: 100
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-22T20:53:39.600Z
+    drafting_at: 2026-12-22T21:11:10.331Z
+    project: 拿到不死药之后呢-嫦娥-提托诺斯与罗睺的三种结局
+    drafted_at: 2026-12-22T21:16:41.395Z
+    kind: novel
+    progress:
+      script-review: 2026-12-22T21:40:14.131Z
+      characters: 2026-12-22T21:46:49.641Z
+      storyboard-frames: 2026-12-22T21:53:09.786Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-22T21:57:02.117Z"}'
+      make-zh: 2026-12-22T21:57:53.517Z
+      vertical-zh: 2026-12-23T06:57:18.218Z
+      publish-wechat-zh: 2026-12-23T07:50:50.676Z
+      closed: 2026-12-24T16:35:29.805Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-22T21:57:53.557Z
+    links:
+      publish-wechat-zh: https://weixin.qq.com/sph/AtueHmIlF
+    publish:
+      publish-wechat-zh:
+        watchUrl: https://weixin.qq.com/sph/AtueHmIlF
+        objectId: export/UzFfBgAAxJKSXFJMK2HNkszT4DCajpc10NCwTYXKtNpiE4c4qQ
+        visibleType: 1
+        location: null
+        title: 拿到不死药之后呢?三种神话结局
+        description: "同一个命题,三种神话答案:嫦娥飞向了月亮,提托诺斯老在永恒里,罗睺化作天上的影子。长生到手之后,才是神话里最险的一关。 #神话
+          #嫦娥 #民间故事"
+        topics:
+          - 神话
+          - 嫦娥
+          - 民间故事
+        width: 1080
+        height: 1920
+        duration_sec: 174
+        collection: 神话比较
+        publishedAt: 2026-12-23T07:52:28.000Z
+    defects:
+      - 微信合集「神话比较」待补挂:新片审核中,mod_collection_feed 暂拒(2026-12-23 三轮 25 分钟未过);审核通过后用
+        collection_add.js 或手动在创作中心加
   - id: 2026-12-20-洪水来了-为什么大禹在挖河-摩奴在造船-丢卡利翁在扔石头
     topic: 洪水来了：为什么大禹在挖河，摩奴在造船，丢卡利翁在扔石头？
     status: drafted
@@ -9114,55 +9682,6 @@ ideas:
         visible: 1
         publishedAt: 2026-12-21T15:48:55Z
         videoId: export/UzFfBgAAxMmJWB4LRnPDkszT4DCaDfh7BGqCkaoZdUslWW-Kmw
-  - id: 2026-12-21-酒虫-蒲松龄
-    topic: 《酒虫》｜蒲松龄
-    status: drafted
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 160
-    anchors:
-      - 酒虫
-    note: 刘家有三百亩田，一半种黍，他独自喝酒就能喝完一瓮。用空酒瓮和僧人的问话带出故事，保留篇末两种解释。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第05卷#酒蟲
-    judge:
-      score: 31
-      rank: 13
-      eligible: true
-      judged_at: 2026-12-21T11:00:04.131Z
-    project: 酒虫-蒲松龄-刘家有三百亩田-一半种黍-他独自喝酒就能喝完一瓮-用空酒瓮和僧人的
-    drafted_at: 2026-12-24T09:51:06.922Z
-    progress:
-      script-review: 2026-12-24T10:19:30.365Z
-      characters: 2026-12-24T10:22:35.504Z
-      storyboard-frames: 2026-12-24T10:26:55.903Z
-      make-zh.partial: '{"done":["voice-cast-dub","voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-24T10:27:15.444Z"}'
-      make-zh: 2026-12-24T10:30:19.698Z
-      publish-bili-zh: 2026-12-24T10:43:34.109Z
-      publish-zh: 2026-12-24T10:43:34.109Z
-      publish-yt-zh: 2026-12-24T10:44:54.541Z
-      publish-wechat-zh: 2026-12-24T10:47:11.358Z
-    quality:
-      sfx: real
-      voice: single
-      at: 2026-12-24T10:34:49.779Z
-    links:
-      bili-zh: https://www.bilibili.com/video/BV133SxzvEdz
-      yt-zh: https://youtu.be/J9PVQo3fE5I
-      wechat-zh: https://weixin.qq.com/sph/Ay82swgPM
-    publish:
-      wechat-zh:
-        title: 酒虫蒲松龄 微信视频号
-        source: 酒虫-蒲松龄-刘家有三百亩田-一半种黍-他独自喝酒就能喝完一瓮-用空酒瓮和僧人的
-        description: 一瓮酒，又叫刘某一个人喝干了。有个僧人见了刘某，却问：“你喝酒，是不是从来没醉过？”
-        topics: []
-        width: 1920
-        height: 1080
-        durationSec: 162.133333
-        visible: 1
-        publishedAt: 2026-12-24T10:47:05Z
-        videoId: export/UzFfBgAAxPaJYAQbei_MkszT4DCa1yZjanM-tQbHN95GwI_EGA
   - id: 2026-12-21-镜听-蒲松龄
     topic: 《镜听》｜蒲松龄
     status: drafted
@@ -9312,55 +9831,6 @@ ideas:
         visible: 1
         publishedAt: 2026-12-22T10:59:10Z
         videoId: export/UzFfBgAAxPyJZG9ZF3bCkszT4DCaRXX5hLUnX5tnKQT9lat96w
-  - id: 2026-12-21-拆楼人-蒲松龄
-    topic: 《拆楼人》｜蒲松龄
-    status: drafted
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 95
-    anchors:
-      - 拆楼人
-    note: 何家新楼上梁，宾客举杯时，主人忽然看见一位故人。开场先交代早年卖油人的遭遇，再让贺喜声与主人的反应错开。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第11卷#拆樓人
-    judge:
-      score: 41
-      rank: 11
-      eligible: true
-      judged_at: 2026-12-21T11:00:04.131Z
-    project: 拆楼人-蒲松龄-何家新楼上梁-宾客举杯时-主人忽然看见一位故人-开场先交代早年卖
-    drafted_at: 2026-12-24T06:48:41.501Z
-    progress:
-      script-review: 2026-12-24T06:50:43.492Z
-      characters: 2026-12-24T06:53:27.948Z
-      storyboard-frames: 2026-12-24T07:09:17.656Z
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-24T07:09:21.504Z"}'
-      make-zh: 2026-12-24T07:11:03.015Z
-      publish-wechat-zh: 2026-12-24T07:51:49.685Z
-      publish-bili-zh: 2026-12-24T07:52:39.631Z
-      publish-zh: 2026-12-24T07:52:39.631Z
-      publish-yt-zh: 2026-12-24T07:55:55.441Z
-    quality:
-      sfx: real
-      voice: split
-      at: 2026-12-24T07:11:03.059Z
-    links:
-      wechat-zh: https://weixin.qq.com/sph/AOL2k7SEA
-      bili-zh: https://www.bilibili.com/video/BV1uqS4ziEWC
-      yt-zh: https://youtu.be/DwRPXEp08xA
-    publish:
-      wechat-zh:
-        title: 拆楼人蒲松龄
-        source: 拆楼人-蒲松龄-何家新楼上梁-宾客举杯时-主人忽然看见一位故人-开场先交代早年卖
-        description: 一个卖油的，犯了点小罪。只因回话太直，县令听着不恭顺，一怒之下，竟叫人活活把他打死了。
-        topics: []
-        width: 1920
-        height: 1080
-        durationSec: 106.633333
-        visible: 1
-        publishedAt: 2026-12-24T07:51:43Z
-        videoId: export/UzFfBgAAxJWJKBQ5YTvMkszT4DCaWAeKI4_hlwEFR9ZU2dHezg
   - id: 2026-12-20-开会三小时谁也没说服谁
     topic: 开会三小时谁也没说服谁？
     status: drafted
@@ -9974,160 +10444,6 @@ ideas:
         publishedAt: 2026-12-12T20:42:45Z
     progress:
       publish-wechat-zh: 2026-12-12T20:42:45Z
-  - id: 2026-12-21-太阳太烫了怎么办-后羿射日-宙斯劈车-毗首羯磨削日
-    topic: 太阳太烫了怎么办：后羿射日、宙斯劈车、毗首羯磨削日
-    status: drafted
-    source: demand:神话比较
-    created: 2026-12-21
-    note: "三个故事各有一场能直接演出来的灾难戏，后羿射日又是中国观众最熟悉的神话场面，而目录里还没有任何太阳主题；该领域微信播放/天34.5远超频道中位2\
-      .5。 — 对比三个太阳失灵的神话——十日并出、法厄同把太阳车开翻、苏利耶亮得连妻子都逃走——看三种文化分别派谁把太阳修回正常。 — ⚠
-      possible overlap: 战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场 (宙斯、神话) [按需采集·神话比较；锚点待核实] 微信视频号
-      播放/天 34.5（频道中位 2.5）；YouTube 播放/天 0.6（频道中位 0.3）"
-    anchors:
-      - 后羿射日（《淮南子·本经训》）
-      - 法厄同 Phaethon（奥维德《变形记》）
-      - 毗首羯磨为苏利耶削光（Vishvakarma 与 Surya，《毗湿奴往世书》）
-    judge:
-      score: 99
-      rank: 2
-      eligible: true
-      judged_at: 2026-12-22T20:53:39.600Z
-    drafting_at: 2026-12-23T19:47:47.193Z
-    project: 太阳太烫了怎么办-后羿射日-宙斯劈车-毗首羯磨削日
-    drafted_at: 2026-12-23T19:52:11.432Z
-    progress:
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-23T19:59:19.376Z"}'
-      make-zh: 2026-12-23T20:06:01.908Z
-      publish-bili-zh: 2026-12-23T20:22:40.752Z
-      publish-zh: 2026-12-23T20:22:40.752Z
-      publish-yt-zh: 2026-12-23T20:23:42.025Z
-      publish-wechat-zh: 2026-12-23T20:24:32.643Z
-    quality:
-      sfx: real
-      voice: single
-      at: 2026-12-23T20:06:01.946Z
-    links:
-      bili-zh: https://www.bilibili.com/video/BV1ZDSnzaEfx
-      yt-zh: https://youtu.be/vdK9E3Va40M
-      wechat-zh: https://weixin.qq.com/sph/AQo9CsZVA
-    publish:
-      wechat-zh:
-        title: 太阳太烫了怎么办后羿射日宙斯劈车
-        source: 太阳太烫了怎么办-后羿射日-宙斯劈车-毗首羯磨削日
-        description: 太阳太烫了，后羿拉开了弓，宙斯举起了雷霆。印度神话里，太阳神的岳父却把女婿架上了车床。怎么修个太阳，连木匠的手艺都用上了？
-        topics: []
-        width: 1920
-        height: 1080
-        durationSec: 395.866667
-        visible: 1
-        publishedAt: 2026-12-23T20:24:26Z
-        videoId: export/UzFfBgAAxPiJcDhHVUjMkszT4DCa12zXuIAiPWCALbA8fD1RdQ
-  - id: 2026-12-21-拿到不死药之后呢-嫦娥-提托诺斯与罗睺的三种结局
-    topic: 拿到不死药之后呢：嫦娥、提托诺斯与罗睺的三种结局
-    status: drafted
-    source: demand:神话比较
-    created: 2026-12-21
-    note: "长生是中文观众共鸣最强的母题之一，三个结局各有一个能演出来的残忍转折，且频道尚无任何不死主题；本领域微信播放/天34.5远超频道中位2.5。 —
-      跟着三个碰过长生的角色走完下半场——吞药后独守月宫的嫦娥、永生却不停变老最后被关进小屋的提托诺斯、偷喝甘露被当场砍头的罗睺——看神话为什么总把长生\
-      写成陷阱。 — ⚠ possible overlap: 战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场 (三种、结局、着三)
-      [按需采集·神话比较；锚点待核实] 微信视频号 播放/天 34.5（频道中位 2.5）；YouTube 播放/天 0.6（频道中位 0.3）"
-    anchors:
-      - 嫦娥奔月（《淮南子·览冥训》）
-      - 提托诺斯 Tithonus（《荷马颂歌·致阿佛洛狄忒》）
-      - 搅拌乳海与罗睺 Rahu（《摩诃婆罗多·初篇》）
-    judge:
-      score: 100
-      rank: 1
-      eligible: true
-      judged_at: 2026-12-22T20:53:39.600Z
-    drafting_at: 2026-12-22T21:11:10.331Z
-    project: 拿到不死药之后呢-嫦娥-提托诺斯与罗睺的三种结局
-    drafted_at: 2026-12-22T21:16:41.395Z
-    kind: novel
-    progress:
-      script-review: 2026-12-22T21:40:14.131Z
-      characters: 2026-12-22T21:46:49.641Z
-      storyboard-frames: 2026-12-22T21:53:09.786Z
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-22T21:57:02.117Z"}'
-      make-zh: 2026-12-22T21:57:53.517Z
-      vertical-zh: 2026-12-23T06:57:18.218Z
-      publish-wechat-zh: 2026-12-23T07:50:50.676Z
-    quality:
-      sfx: real
-      voice: split
-      at: 2026-12-22T21:57:53.557Z
-    links:
-      publish-wechat-zh: https://weixin.qq.com/sph/AtueHmIlF
-    publish:
-      publish-wechat-zh:
-        watchUrl: https://weixin.qq.com/sph/AtueHmIlF
-        objectId: export/UzFfBgAAxJKSXFJMK2HNkszT4DCajpc10NCwTYXKtNpiE4c4qQ
-        visibleType: 1
-        location: null
-        title: 拿到不死药之后呢?三种神话结局
-        description: "同一个命题,三种神话答案:嫦娥飞向了月亮,提托诺斯老在永恒里,罗睺化作天上的影子。长生到手之后,才是神话里最险的一关。 #神话
-          #嫦娥 #民间故事"
-        topics:
-          - 神话
-          - 嫦娥
-          - 民间故事
-        width: 1080
-        height: 1920
-        duration_sec: 174
-        collection: 神话比较
-        publishedAt: 2026-12-23T07:52:28.000Z
-    defects:
-      - 微信合集「神话比较」待补挂:新片审核中,mod_collection_feed 暂拒(2026-12-23 三轮 25 分钟未过);审核通过后用
-        collection_add.js 或手动在创作中心加
-  - id: 2026-12-21-人类的第一堆火-偷来的-捎来的-还是自己钻出来的
-    topic: 人类的第一堆火：偷来的、捎来的，还是自己钻出来的？
-    status: drafted
-    source: demand:神话比较
-    created: 2026-12-21
-    note: "与已发布的火神分工一集只共享题材不共享问题——那集讲火神的差事，这集讲火的来历与代价，偷、捎、钻三种答案结构清楚且各有名场面；本领域微信播放/天\
-      34.5远超频道中位2.5。 —
-      解释三种神话给出的火的来历——普罗米修斯从神那里偷、玛塔利湿万替人从天上捎、燧人氏自己钻木造出来——以及每种来历背后人与神谁欠谁。 — ⚠
-      possible overlap: 战败的神去哪儿了-蚩尤-弗栗多与堤丰的下场 (解释、三种、神话); 镜听-蒲松龄 (自己、出来、解释)
-      [按需采集·神话比较；锚点待核实] 微信视频号 播放/天 34.5（频道中位 2.5）；YouTube 播放/天 0.6（频道中位 0.3）"
-    anchors:
-      - 普罗米修斯盗火（赫西俄德《神谱》）
-      - 玛塔利湿万 Mātariśvan（《梨俱吠陀》）
-      - 燧人氏钻木取火（《韩非子·五蠹》）
-    judge:
-      score: 98
-      rank: 3
-      eligible: true
-      judged_at: 2026-12-22T20:53:39.600Z
-    drafting_at: 2026-12-23T23:12:07.792Z
-    project: 人类的第一堆火-偷来的-捎来的-还是自己钻出来的
-    drafted_at: 2026-12-23T23:15:48.347Z
-    progress:
-      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-23T23:26:38.295Z"}'
-      make-zh: 2026-12-23T23:31:01.105Z
-      publish-bili-zh: 2026-12-23T23:38:38.507Z
-      publish-zh: 2026-12-23T23:38:38.507Z
-      publish-yt-zh: 2026-12-23T23:40:09.860Z
-      publish-wechat-zh: 2026-12-23T23:40:23.726Z
-    quality:
-      sfx: real
-      voice: single
-      at: 2026-12-23T23:31:01.142Z
-    links:
-      bili-zh: https://www.bilibili.com/video/BV1RASWzwE5B
-      yt-zh: https://youtu.be/xklqn0Zdjwg
-      wechat-zh: https://weixin.qq.com/sph/AE0bGcGSr
-    publish:
-      wechat-zh:
-        title: 人类的第一堆火偷来的捎来的还是自
-        source: 人类的第一堆火-偷来的-捎来的-还是自己钻出来的
-        description: 你家灶里烧的火，要是从天上偷来的，你欠谁一份人情？要是当初有人替你把火捎下来，那笔账又该怎么算？
-        topics: []
-        width: 1920
-        height: 1080
-        durationSec: 240.866667
-        visible: 1
-        publishedAt: 2026-12-23T23:40:17Z
-        videoId: export/UzFfBgAAxOGJYAlcAnLMkszT4DCah3fOpukfinEpI0OJC6v-dw
   - id: 2026-12-22-不拿武器的军官-谁守住军队的命脉
     topic: 不拿武器的军官：谁守住军队的命脉？
     status: drafted

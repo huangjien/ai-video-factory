@@ -1,173 +1,467 @@
 {
-  "version": 1,
   "skills": {
     "after-effects": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/after-effects/SKILL.md",
-      "computedHash": "9db077d9664f5c45157c53b754d3c72bb346999a260c63d3d4892745a3eefd02"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
     },
     "animation-principles": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/animation-principles/SKILL.md",
-      "computedHash": "140b00a44e08aa7649fb1cce1c48670ff2e76f3889fbac0b5311cc5bb818d7b7"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "architect": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "54a9011efab913c311ebc54b1ba8f8832c0c36fe4d3d8cd17cf4876ffe7c9b63",
+      "skillPath": "skills/architect/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "arena": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "4c7741116d3cdba8ccc382034743351d2ac98ee28fc7bae54493f704fabedf72",
+      "skillPath": "skills/arena/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "beat-sync-editing": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/beat-sync-editing/SKILL.md",
-      "computedHash": "4089a0b65782c529ebd4fe9a576588fb51cf716573b4d683b0494e6554e61e03"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "benchmark-checklist": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "d4d0364d8919c3b6e6375c0d16e0a7d1dbeb1ef5a00ea828b21b7072180d4a98",
+      "skillPath": "skills/benchmark-checklist/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "bro": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "21e4c97e1caa40e0893625fb330715fd8e50b2983bbda4705e06fed6d111a8ef",
+      "skillPath": "skills/bro/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "color-motion": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/color-motion/SKILL.md",
-      "computedHash": "7c05f7d35427d5fbe2fd1b5b6c0622252314a049797085fce085085cbf4c3e6e"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
     },
     "diagram-animation": {
-      "source": "iart-ai/explainer-video-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/diagram-animation/SKILL.md",
-      "computedHash": "875808a72e79967c35c1743af1f98d9904d83b5f278e13f248b65d63b7baff2a"
+      "source": "iart-ai/explainer-video-skills",
+      "sourceType": "github"
     },
     "explainer-video": {
-      "source": "iart-ai/explainer-video-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/explainer-video/SKILL.md",
-      "computedHash": "ab433063cdff431ee5d10d6ce8b4d2e1cb4b608fa6637c7d05d08580d1b1b08a"
+      "source": "iart-ai/explainer-video-skills",
+      "sourceType": "github"
+    },
+    "figure-it-out": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "378e18e2fe2a9f8e119a807a3fd532a9d14b8c1670111486282ec7a92dbefb01",
+      "skillPath": "skills/figure-it-out/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "how": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "0ac9c6e5c4a04211256cb30dfda2a1ef2516a01c617d026a6ec397ce3a32206b",
+      "skillPath": "skills/how/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "in-your-own-words": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "017efd169f3531506fe94b9d867ebfe7ffbca3674f1e380cb45e09155064b7da",
+      "skillPath": "skills/in-your-own-words/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "interrogate": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "c8542aad6072ba52ddbdec80ce7d5cf343c159a85e2a9cbad98180e0ec09463a",
+      "skillPath": "skills/interrogate/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "isometric-animation": {
-      "source": "iart-ai/explainer-video-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/isometric-animation/SKILL.md",
-      "computedHash": "3b7b114f3292526edb8f3da0436e2c722715e3cdc421d329c231fc8afe6f4dc5"
+      "source": "iart-ai/explainer-video-skills",
+      "sourceType": "github"
     },
     "javascript-animation": {
-      "source": "iart-ai/javascript-animation-skills",
-      "sourceType": "github",
+      "computedHash": "8cf58410b8ebc1434f20b775472f6f785ff24e03153f63ff1d4271005ca8f2ac",
       "skillPath": "skills/javascript-animation/SKILL.md",
-      "computedHash": "37ca00250a295b54d5bdfcb972dfc697cf5d64e4b217a3a1c59e2c961453b715"
+      "source": "iart-ai/javascript-animation-skills",
+      "sourceType": "github"
+    },
+    "ketchup": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "1571f974193a6651751dfa5314dedd63166f7d2a1097acf91d5c3f3fb6f80f8a",
+      "skillPath": "skills/ketchup/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "logo-animation": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/logo-animation/SKILL.md",
-      "computedHash": "3bba34771ff84fa7e68dc8026e195aab411a82b01091c9427fc8f3c8e48e7d99"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
     },
     "motion-art-direction": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/motion-art-direction/SKILL.md",
-      "computedHash": "bcba09b729fd3d99b3b1a388c3aaac655a3771b26dc3e8d077a110dfdd9e1631"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
     },
     "motion-background": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/motion-background/SKILL.md",
-      "computedHash": "99a576ac6549791b410abbc48a18074fed9e7925cf3ee5392108c59ad9e25fa4"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "no-comments": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "db76bb1fb48014940b1f21d042077e85e0b317427e8184306b224414bd258c98",
+      "skillPath": "skills/no-comments/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "poteto-mode": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "9dc8a5285d047763efd8edcb78a552b663a9fdf5ecb4dcf75548496430f5d5af",
+      "skillPath": "skills/poteto-mode/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-attack-the-premise": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "8247607eddf184e93da04d666131c069ab64ae58c5b439d66533d2e0cd23b716",
+      "skillPath": "skills/principle-attack-the-premise/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-boundary-discipline": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "883ae4cd417f71a921fad3c97d43ee300c8fdc21e7b2ac93fca5d6ebf8dd88cb",
+      "skillPath": "skills/principle-boundary-discipline/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-build-the-lever": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "99da553452c76126b2041e4cce3c2210a3c913d44303dbfc23a4debaf9450dab",
+      "skillPath": "skills/principle-build-the-lever/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-encode-lessons-in-structure": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "1f4ea0f830c5730c0516017dafdebe76d3f8dcff5534d3c80ee3bf9dbf7b73e6",
+      "skillPath": "skills/principle-encode-lessons-in-structure/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-exhaust-the-design-space": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "e9d7f5020b9ef9325f52b866d8d944741732ffe9c08f5b606ea6d0ad9e256755",
+      "skillPath": "skills/principle-exhaust-the-design-space/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-experience-first": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "977d921716ca2e556386e6bfc3da284588ba9f294578b931a51c1eb932e49b6e",
+      "skillPath": "skills/principle-experience-first/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-explain-the-number": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "2dbbf3295e8882b8f52c33a762dd595e12839f63e95bf2135ba54c33de7d0626",
+      "skillPath": "skills/principle-explain-the-number/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-fix-root-causes": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "b73f073ddf94b8a98da7dd968f9b5125511da1df989d83a8a4c8d1df5de4c7c8",
+      "skillPath": "skills/principle-fix-root-causes/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-foundational-thinking": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "2e616d5629d78c5d2b6bcd1a34f0ce0db889f412bd8dc60fe169624e4c857d0f",
+      "skillPath": "skills/principle-foundational-thinking/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-guard-the-context-window": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "cdbffed62d6e1d53104873fca051b27239baa9b03dbc5334cc3e72ea83760f83",
+      "skillPath": "skills/principle-guard-the-context-window/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-laziness-protocol": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "6decee2b4379c11a39642b0217ebbb530b991cac0dddadf64bdb6d6f0d0aeb1e",
+      "skillPath": "skills/principle-laziness-protocol/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-make-operations-idempotent": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "7fc3f1a379e45bb75cbc39c3a7376c79b01623ab66c5cddfc69dc3aa0f0b9449",
+      "skillPath": "skills/principle-make-operations-idempotent/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-migrate-callers-then-delete-legacy-apis": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "426dc3bd9aa16f230435917c9c18f2f807f42690eb399ddbc8fcdac379d94e46",
+      "skillPath": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-minimize-reader-load": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "3ce5f30b3fd0f468f3942a8ddd4adfa5a95a966fd3f00947cc88a0ffb514b905",
+      "skillPath": "skills/principle-minimize-reader-load/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-model-the-domain": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "da6249b9bbeeab1cd3121a3e9da93afad78df31f19c0269e937b7a1df09eda06",
+      "skillPath": "skills/principle-model-the-domain/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-never-block-on-the-human": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "cd7629eb704fa2498cf0571e58d00a74539bfe823a438995e06d67ff05ef497c",
+      "skillPath": "skills/principle-never-block-on-the-human/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-outcome-oriented-execution": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "60f6d1a8cd883552300e0a09082b0994384f20cbcc8c9fbf2ccbc0b778e244ea",
+      "skillPath": "skills/principle-outcome-oriented-execution/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-prove-it-works": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "6b8cb78358692d4a89ed278de466e590fb22511c4df1fb4b88b1c59a3d3be54f",
+      "skillPath": "skills/principle-prove-it-works/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-redesign-from-first-principles": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "3f6927dca31ead47a61063ad096d984095db9501b97c86aa5d0c84dff0cc6ed4",
+      "skillPath": "skills/principle-redesign-from-first-principles/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-separate-before-serializing-shared-state": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "d21d58ca23ca837ef94f93c6d0d7d6647495c680afad0fc05a03d950b1845885",
+      "skillPath": "skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-sequence-verifiable-units": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "a45fa592a4871e33c097be8c062ce1e895ea4905b9ed889e7d3717e970a497b2",
+      "skillPath": "skills/principle-sequence-verifiable-units/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-subtract-before-you-add": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "a8a3552d69233ac81f89d6e23a5d41fc8e5aaf9f9340fd97f18cb62536b4725c",
+      "skillPath": "skills/principle-subtract-before-you-add/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-test-behavior-not-implementation": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "0b436fc397a24b127e26f9db296517f1fd5c2d4ee110dcead633b52f78ef2254",
+      "skillPath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "principle-type-system-discipline": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "5fb7002fbacc549dfca0e7bc86f37d09dd6976f79ac2999b69fdb06f7fdcb9d4",
+      "skillPath": "skills/principle-type-system-discipline/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "remotion-best-practices": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-best-practices/SKILL.md",
-      "computedHash": "dab29adc9dd3af4ba8a1a09bb7a7193b1ca2b52b2515cd9248ea0a7e52bef8f5"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-captions": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-captions/SKILL.md",
-      "computedHash": "eac06c5f256f9d32341d25191230ec4f714a6869eca54fdd7aa504ebd45f90fa"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-create": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-create/SKILL.md",
-      "computedHash": "295cb10322ee8ae669a8625b50c0e05685676ff046f911567bfad1b9eaee4ac7"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-docs": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-docs/SKILL.md",
-      "computedHash": "346253baaf311844c6f7e094e6606b8f2f8797925df86dd8297696aa80c60148"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-interactivity": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-interactivity/SKILL.md",
-      "computedHash": "8f7134f02378764a598e2cf6a304684e8eb95442df52af27f53165729f561b87"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-maps": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-maps/SKILL.md",
-      "computedHash": "3847d28df58d3fd43847c6e43173926f3d5b1064200bf0a0bdb9665f69e4464c"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-markup": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-markup/SKILL.md",
-      "computedHash": "2d00f07264fc5c8c234a33a16a219431ddc07848c29fd9e5dc64bbc945abf9ff"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-multimedia": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-multimedia/SKILL.md",
-      "computedHash": "19c94752611accd94ed33dbfec4de2778d06fc9adacfe26f3f5a270a137dee7f"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-render": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-render/SKILL.md",
-      "computedHash": "dcf5436ff130e6fe6481fc600f04572dd1bfbff98f141c59cd7cea526b89fe98"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-saas": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-saas/SKILL.md",
-      "computedHash": "3887d66436871fad1025eb0284f274f787d37a1c49ceba6e19c14c84dfbde1ab"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-studio": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-studio/SKILL.md",
-      "computedHash": "4d954fac992e79f12dc5f647df07df66fba5113579c3e1db9c682a6841b4bedf"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-upgrade": {
-      "source": "remotion-dev/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-upgrade/SKILL.md",
-      "computedHash": "9fcacc6e88ae1878fb5de65c8e8fe35195920e189a7f640ac28172256a981b73"
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
     },
     "remotion-video": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/remotion-video/SKILL.md",
-      "computedHash": "940885087443f4aa5d3baf6edb4ed25edafea2435b52922e120200b4c1af99ba"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "setup-pstack": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "baf9d7047e72867fa213afcb9673da1e2518c540cccea4f46b3038b1fe15ce36",
+      "skillPath": "skills/setup-pstack/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "shot-composition": {
-      "source": "iart-ai/motion-design-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/shot-composition/SKILL.md",
-      "computedHash": "9ff4551d175f951fb443a0680020871eb93c5ae07a0f36a2008ca98e5d0fa324"
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "show-me-your-work": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "f0d5b81697da7dd65c5ba90a1c4cbfce8f0549f052b7350ec57e39f5e7e680f9",
+      "skillPath": "skills/show-me-your-work/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "soundtrack": {
-      "source": "iart-ai/javascript-animation-skills",
-      "sourceType": "github",
+      "computedHash": "e4e45a3dbd48f597ae348dbc5b1c21029d75dd9f0bf684055adb29a340717bb8",
       "skillPath": "skills/soundtrack/SKILL.md",
-      "computedHash": "f61f31dba833b00dac585801b12ed0deb6623b6c1d3aa5dbb924db5f58528261"
+      "source": "iart-ai/javascript-animation-skills",
+      "sourceType": "github"
+    },
+    "swarm": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "048d35b41053860ba73ad6e28349c3d4ed488d118f1e2f5c42d5795b98e09dc5",
+      "skillPath": "skills/swarm/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "83c8ff243380c44fc9556548553a4d87ab49af28e5eb1463a7c0d5aec24f3d04",
+      "skillPath": "skills/tdd/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "technical-writing": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "ebeec7ee6cb38d76fa458ebbb22920e8e1119b163432370bf7c7cd74006c5495",
+      "skillPath": "skills/technical-writing/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "16b4c6af803d25028b40af775bc42a1c9ce85c741c7d117054c781f8e40d6f47",
+      "skillPath": "skills/unslop/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "whiteboard-animation": {
-      "source": "iart-ai/explainer-video-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/whiteboard-animation/SKILL.md",
-      "computedHash": "156ea47bbc08e224e42b9e7ea6a35db1a7e08f36294b862eedded3cee8f84d0c"
+      "source": "iart-ai/explainer-video-skills",
+      "sourceType": "github"
+    },
+    "why": {
+      "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
+      "computedHash": "74808a284f2e6116721fb43aeb99ab61179291c517f07fb3282107c5be0591c5",
+      "skillPath": "skills/why/SKILL.md",
+      "source": "huangjien/poteto-skills",
+      "sourceType": "github"
     },
     "wrapped-video": {
-      "source": "iart-ai/explainer-video-skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/wrapped-video/SKILL.md",
-      "computedHash": "8d658c92da44ea452f2b26318ad9f4f24bbda3462719e011edcbbc8f4a4b5641"
+      "source": "iart-ai/explainer-video-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

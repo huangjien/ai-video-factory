@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: dh_xinfu
+name: 王氏（新娘）
+identity:
+  era_region: Tang China, Xiangzhou
+  role: seventeen-year-old bride
+anchors:
+  face:
+    value: Radiant Tang beauty of 17, oval face, calm downcast eyes, high chignon
+      with gold pins
+    basis: sourced
+    source: 《太平广记》卷159「可年十六七，容色华丽」
+    note: 容色华丽出自原文，其余为美术推断。
+  costume:
+    value: Red wedding robe with gold embroidery; gold flower decal glued on the
+      forehead between the eyebrows, never removed
+    basis: sourced
+    source: 《太平广记》卷159「眉间常贴一花钿，虽沐浴闲处，未尝暂去」
+    note: 花子逐镜必贴；刀痕只在揭花子的镜头可见。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-27T05:41:05.477Z

@@ -1,0 +1,45 @@
+schema: character-profile/1
+id: qiuliyu_chenqi
+name: 陈绮（字绿琴）
+identity:
+  era_region: 清代·淮南禹迹山 → 粤西 → 淮南
+  role: 淮南书生，万里寻舅沦落行乞，入赘险被过毒，后中举成进士、官至两广总督
+anchors:
+  face_shape:
+    value: 二十岁上下青年书生，面容清秀文气，眉眼端正，肤色白净
+    basis: sourced
+    source: 原文「子何貌之文」「腹有詩書」「清才雅範」「公子真可人也」
+  silhouette:
+    value: 偏瘦挺直，书生仪态，落魄时衣衫尘泥仍不佝偻
+    basis: inferred
+    note: 「引吭唱蓮花落」而「貌之文」——乞讨时气质仍文弱端正，是本片的反差点。
+  hair:
+    value: 乌发束顶，布带系髻，鬓角整齐；成婚一场着簇新冠带
+    basis: sourced
+    source: 原文「更簇新冠帶」；束发为书生通行制式（设定）
+  costume:
+    value: 洗旧浅青交领长衫，素白中衣领口，青布腰带；落魄期同一身衣衫沾泥——全片一身衣，靠新旧脏净区分阶段
+    basis: inferred
+    note: 全片 15→21 岁跨度不换装，以衣衫状态区分；浅青与丽玉正红成全片主色对。
+  props:
+    value: 柳条编织的圆提梁书箱（箱身见柳条编织纹理，是旧式筐箱，绝非木质手提箱）；舅之灵柩/短碑（scene_3、8）
+    basis: sourced
+    source: 原文「墓樹短碑」「啟舅櫬，載之南下」；书箱为书生行路设定
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T11:50:08.357Z
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:13:25.781Z

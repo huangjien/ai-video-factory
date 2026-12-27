@@ -5,6 +5,7 @@ import { writeQaArtifacts } from "@video/qa";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
 import { loadOrCompileStoryboard } from "@video/video-renderer";
 import { MARK_FAIL, MARK_OK, brandBannerLine, channelHeader } from "./ui.js";
+import { forecastLine } from "./completion-forecast-line.js";
 
 export interface QaOptions {
   project?: string | undefined;
@@ -72,6 +73,13 @@ export async function runQa(opts: QaOptions): Promise<number> {
   );
   console.log("");
   console.log(`Preview: ${path.basename(video)}`);
+  const fps = renderPlan?.project?.fps;
+  const forecast = forecastLine(
+    typeof fps === "number" && fps > 0 && typeof renderPlan.totalFrames === "number"
+      ? renderPlan.totalFrames / fps
+      : null,
+  );
+  if (forecast !== null) console.log(`  ${forecast}`);
   console.log("");
   if (report.findings.length === 0) {
     console.log(`  ${MARK_OK} no findings`);

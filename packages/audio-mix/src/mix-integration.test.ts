@@ -1,17 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { dbToLinear, mixTracks, mixTracksWithSpec } from "./mix.js";
-
-/**
- * Real-ffmpeg integration for the spec-driven mix and the MixOptions
- * extras. Unlike mix-units.test.ts (mocked ffmpeg, graph-shape contract),
- * these generate actual sine media, run ffmpeg for real, and probe the
- * outputs — the filter graph must produce valid audio, not just look
- * right.
- */
 
 let dir: string;
 
@@ -23,11 +15,9 @@ afterAll(() => {
   try {
     rmSync(dir, { recursive: true, force: true });
   } catch {
-    // ignore
   }
 });
 
-/** Generate a real sine wav (or a silent testsrc video when `video`). */
 function media(
   name: string,
   opts: {
@@ -118,6 +108,47 @@ function probe(outPath: string): {
   };
 }
 
+/** Integrated loudness (LUFS) of a rendered file, measured by ffmpeg. */
+function measureLufs(file: string): number {
+  const result = spawnSync(
+    "ffmpeg",
+    [
+      "-hide_banner",
+      "-nostats",
+      "-i",
+      file,
+      "-af",
+      "loudnorm=I=-14:TP=-1:print_format=json",
+      "-f",
+      "null",
+      "-",
+    ],
+    { encoding: "utf8" },
+  );
+  const match = /"input_i"\s*:\s*"([^"]+)"/.exec(result.stderr ?? "");
+  return match ? Number(match[1]) : Number.NaN;
+}
+
+/** A silent WAV — loudnorm measures -inf on it. */
+function silence(name: string, seconds: number): string {
+  const file = path.join(dir, name);
+  execFileSync(
+    "ffmpeg",
+    [
+      "-y",
+      "-f",
+      "lavfi",
+      "-i",
+      "anullsrc=r=44100:cl=mono",
+      "-t",
+      String(seconds),
+      file,
+    ],
+    { stdio: "ignore" },
+  );
+  return file;
+}
+
 describe("dbToLinear", () => {
   it("converts decibels to the linear amplitude ffmpeg expects", () => {
     expect(Number(dbToLinear(-20))).toBeCloseTo(0.1, 5);
@@ -158,7 +189,6 @@ describe("mixTracksWithSpec — real ffmpeg", () => {
       outPath,
     });
     const p = probe(outPath);
-    // Narration held to 3s; the 2s bgm is padded up to it.
     expect(p.duration).toBeGreaterThanOrEqual(2.9);
     expect(p.duration).toBeLessThanOrEqual(3.5);
   }, 30_000);
@@ -174,7 +204,6 @@ describe("mixTracksWithSpec — real ffmpeg", () => {
       sfxCues: [{ atSec: 1.5, path: sfx }],
       outPath,
     });
-    // Cue ends at 2.0s — equal to the narration, so nothing extends far.
     const p = probe(outPath);
     expect(p.duration).toBeGreaterThanOrEqual(1.9);
     expect(p.duration).toBeLessThanOrEqual(2.5);
@@ -268,6 +297,34 @@ describe("mixTracksWithSpec — real ffmpeg", () => {
     expect(p.duration).toBeLessThanOrEqual(2.5);
   }, 30_000);
 
+  it("normalizes the master to the requested loudness target", async () => {
+    const narration = media("nar-loud.wav", { seconds: 2, freq: 440 });
+    const bgm = media("bgm-loud.wav", { seconds: 2, freq: 220 });
+    const outPath = path.join(dir, "spec-loud.m4a");
+    await mixTracksWithSpec({
+      narrationPaths: [narration],
+      bgmPath: bgm,
+      loudnessTargetLufs: -16,
+      outPath,
+    });
+    const lufs = measureLufs(outPath);
+    expect(Math.abs(lufs - -16)).toBeLessThan(1.5);
+  }, 30_000);
+
+  it("keeps a silent programme encodable by skipping loudnorm on -inf", async () => {
+    const narration = silence("nar-silent.wav", 2);
+    const bgm = silence("bgm-silent.wav", 2);
+    const outPath = path.join(dir, "spec-silent.m4a");
+    await mixTracksWithSpec({
+      narrationPaths: [narration],
+      bgmPath: bgm,
+      outPath,
+    });
+    const p = probe(outPath);
+    expect(p.codec).toBe("aac");
+    expect(p.duration).toBeGreaterThanOrEqual(1.8);
+  }, 30_000);
+
   it("mixes a video file through with -c:v copy (video + mixed audio)", async () => {
     const narration = media("nar-video.wav", { seconds: 1.5, freq: 440 });
     const bgm = media("bgm-video.wav", { seconds: 2, freq: 220 });
@@ -297,7 +354,6 @@ describe("mixTracks — real ffmpeg options", () => {
       bgmPath: bgm,
       outPath,
     });
-    // 2.5s held + 2s second narration, concatenated.
     const p = probe(outPath);
     expect(p.duration).toBeGreaterThanOrEqual(4.4);
     expect(p.duration).toBeLessThanOrEqual(5.2);

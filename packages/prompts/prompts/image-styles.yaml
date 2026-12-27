@@ -192,6 +192,17 @@ sketch:
     - The paper stays monochrome apart from the one accent. No smooth airbrush gradients, no photorealism, no 3D render, no heavy texture overlays.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
   promptSuffix: graphite pencil sketch on textured paper, loose confident contour lines, parallel and cross hatching for shadow, visible paper tooth and eraser highlights, locked palette of graphite black silver gray and warm paper with a single muted indigo accent, strong darks mid tones and large untouched paper areas, visible construction strokes, readable subject with clear silhouette, quiet lower third, no text, no letters, no labels, no signature, no color fills
+sketch-dark:
+  systemBlock: |-
+    Style: DARK GRAPHITE SKETCH (obsessive palimpsest mode).
+    - The frame reads as graphite and charcoal on cold gray paper: agitated re-drawn contours, dense hatching, and restless correction marks the artist could not stop making.
+    - Locked palette: graphite black #232323, ash gray #8A8A86, cold paper #E4E2DC, and one steel-indigo accent #35506D. Reuse these colors in every scene; steel indigo marks only the one element that matters.
+    - Oppressive value structure: heavy darks crowd the frame edges and press inward toward the subject; large mid-gray tone fields; pale paper survives only as a few hard-edged gaps. Overcast, shadowless light from one stated direction.
+    - The madness lives in the line, never in the layout: contours re-stroked two or three times out of register, hatching that speeds up and tightens, eraser ghosts of earlier attempts left visible. People may be slightly elongated or weary-distorted but stay readable, with a clear silhouette and a legible face.
+    - One postmodern layer per frame: a torn paper edge, a photocopied fragment of the same subject pasted slightly askew, or one small motif repeated in a mechanical grid. Choose one, keep it subordinate — the focal subject still reads at a glance. The collage carries no writing.
+    - Keep the construction visible: searching gesture lines, smudges and over-worked patches are authentic drawing, not defects. No smooth airbrush gradients, no photorealism, no 3D render.
+    - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
+  promptSuffix: dark graphite sketch on cold gray paper, obsessive over-drawn contours and agitated hatching with eraser ghosts, oppressive dark edges pressing inward, torn paper collage fragments or one mechanically repeated small motif, locked palette of graphite black ash gray cold paper with a single steel indigo accent, readable weary subject with clear silhouette, quiet lower third, no text, no letters, no labels, no signature, no color fills
 terminal:
   systemBlock: |-
     Style: TERMINAL CONSOLE ILLUSTRATION (code-environment mode).

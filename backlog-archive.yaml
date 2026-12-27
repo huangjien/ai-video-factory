@@ -6949,6 +6949,54 @@ ideas:
         visible: 1
         publishedAt: 2026-12-23T19:48:56Z
         videoId: export/UzFfBgAAxO-JFG1fXVTMkszT4DCa2J-rkaRZmQ-3FDg2rLfATg
+  - id: 2026-12-16-卖胡粉女子-幽明录-南朝宋
+    topic: 《卖胡粉女子》｜《幽明录》·南朝宋
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 富家子天天来买香粉却从不用，只为见卖粉姑娘一面，殉情后复活的深情故事。底本为鲁迅《古小说钩沉》辑佚本，制作前核对原文。
+    anchors:
+      - 卖胡粉女子
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 21
+      rank: 20
+      eligible: true
+      judged_at: 2026-12-17T17:24:49.068Z
+    project: 卖胡粉女子
+    drafted_at: 2026-12-24T23:57:34.780Z
+    progress:
+      script-review: 2026-12-24T23:57:34.782Z
+      characters: 2026-12-24T23:57:34.782Z
+      storyboard-frames: 2026-12-25T00:33:29.551Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-25T00:33:33.175Z"}'
+      make-zh: 2026-12-25T00:39:27.574Z
+      publish-bili-zh: 2026-12-25T00:55:45.949Z
+      publish-zh: 2026-12-25T00:55:45.949Z
+      publish-yt-zh: 2026-12-25T00:56:37.576Z
+      publish-wechat-zh: 2026-12-25T00:57:21.947Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-25T00:39:27.614Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1pEShzNESC
+      yt-zh: https://youtu.be/mUxNK5EMdG4
+      wechat-zh: https://weixin.qq.com/sph/AXNRY6es7
+    publish:
+      wechat-zh:
+        title: 卖胡粉女子 微信视频号
+        source: 卖胡粉女子
+        description: 那位公子又来买胡粉了。一天买一包，买了便走。卖粉的姑娘终于忍不住要问：公子买这么多粉，究竟拿去做什么？
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 382.1
+        visible: 1
+        publishedAt: 2026-12-25T00:57:15Z
+        videoId: export/UzFfBgAAxPSJGA51VwzPkszT4DCaV78TjqKYKVSR19BFdbqM1w
   - id: 2026-12-16-山市-蒲松龄
     topic: 《山市》｜蒲松龄
     status: drafted
@@ -7144,6 +7192,312 @@ ideas:
       shorts-zh: https://youtu.be/1WUUNOrQ1gw
       wechat-zh: https://weixin.qq.com/sph/AqxTtGVHc
       bili-zh: https://www.bilibili.com/video/BV1yCUtz4E5o
+  - id: 2026-12-16-绿衣人传-剪灯新话-瞿佑-明代
+    topic: 《绿衣人传》｜《剪灯新话》瞿佑·明代
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 旧宅黄昏，绿衣女子准时出现在墙头——两世人鬼恋与权相迫害。底本 https://zh.wikisource.org/wiki/剪燈新話。
+    anchors:
+      - 绿衣人传
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 42
+      rank: 15
+      eligible: true
+      judged_at: 2026-12-17T17:24:49.068Z
+    content: |
+      **12格核心连环画分镜脚本**。脚本沿用原著「现实（元延祐·人鬼重逢）vs 回忆（南宋·半闲堂与断桥）」的双时空交错结构，旁白全部为原创白话文（底本为文言原典，无译本版权问题）。揭晓顺序严格照原著：先「来历不明的黄昏来客」，再「非今世人」，再「棋童侍女与煎茶苍头的前世」，再「谗害赐死」，最后才给「三年之期」与「空棺」。
+
+      ### 视觉基调建议
+
+      * **整体画风**：南宋院体水墨淡彩（青灰、月白、黛黑为底），题材需要时可比预设后定稿；全片唯一的饱和色是**石绿**——只许出现在绿衣人身上，她走到哪里，颜色就跟到哪里。
+      * **色彩隐喻**：现实线（延祐年间）用青灰水墨加一点暮色暖黄；南宋回忆线（半闲堂）用暖金、烛红、藻绘华彩，权相越华贵越恐怖；断桥之夜切纯黑白冷月；结尾空棺一格色彩褪尽，只留素白。
+
+      ---
+
+      ### 第一幕：黄昏来客（第1-3格）
+
+      * **第1格：旧宅黄昏**
+      * **景别**：大远景（固定机位，暮色）
+      * **画面描述**：元延祐年间，杭州西湖葛岭。黄土坡上一带旧宅院墙，墙外石板路通向湖岸。一个绿衣女子从画面东侧走来，衣角一点石绿，是整幅画唯一的颜色。墙内是宋贾似道（贾秋壑）故宅，匾额剥落。
+      * **原创旁白**：“元延祐年间，书生赵源游学到了钱塘，借住在西湖葛岭上。他的邻居，是南宋权相贾似道的旧宅。每天黄昏，都有个绿衣姑娘准时从墙外走过——一来，就是一个多月。”
+
+      * **第2格：不问来历**
+      * **景别**：中近景（门内视角）
+      * **画面描述**：赵源倚在门外，绿衣女子近前，盈盈下拜，双鬟垂肩，约十五六岁，不施浓妆而姿色过人。夜色里两人隔灯相坐；次日清晨，女子独自从巷口离开，晨雾吞掉她的背影。
+      * **原创旁白**：“问她家住哪里，她只笑：'就与你是邻居，你自己不认得罢了。'再追问，她答：'儿常衣绿，叫我绿衣人就好。'夜来晨去，一个多月，情爱日深。赵源猜想她是哪家私逃的姬妾，也就不再多问。”
+
+      * **第3格：一句戏言**
+      * **景别**：近景（烛下对坐）
+      * **画面描述**：烛光摇动。微醺的赵源笑着指向她的绿衣，说那是《诗经》里「绿兮衣兮，绿衣黄裳」。女子的笑意一寸寸冷下去，烛火映着她垂下的眼。此后数夜，门前空无一人。
+      * **原创旁白**：“一天夜里，赵源多喝了几杯，指着她的衣裳打趣，念了句《诗经》里的悼亡旧句。姑娘的脸色变了。一连几夜，门前再没有那个准时的身影。”
+
+      ---
+
+      ### 第二幕：断桥旧盟（第4-7格）
+
+      * **第4格：非今世人**
+      * **景别**：中景（对坐，烛焰拉长）
+      * **画面描述**：女子终于再来。烛焰在她说话时无声拉长。她端坐，先谢罪，再抬眼——这一格她的坐姿与之前完全一样，只有窗纸外的月色冷了一层。画框边缘浮起极淡的雾。
+      * **原创旁白**：“再见面，她说：'本想与你白头，你却拿我当婢妾打趣，我羞得不敢再来。'顿了顿，她说出那句话——'儿实非今世人。'不是来害你的，只是前世缘分未了，冥数里注定有这一段。”
+
+      * **第5格：棋童入侍（回忆·南宋）**
+      * **景别**：全景（回忆线开场，暖金色调）
+      * **画面描述**：色彩骤然转暖。南宋临安，贾似道的半闲堂：藻绘梁栋、湖石、侍立的姬妾。十五岁的棋童跪坐在棋枰一侧，落子从容；权相贾似道锦袍玉带，捻子而笑。画面角落题「秋壑朝回，必召侍弈」。
+      * **原创旁白**：“她本是临安良家的女儿，小小年纪棋艺出众，十五岁上，被选进贾似道府里做棋童。权相每次退朝回府，坐在半闲堂上，总要召她陪弈，一时宠爱非常。”
+
+      * **第6格：绣罗钱篚（回忆·南宋）**
+      * **景别**：手部特写 → 过肩中景
+      * **画面描述**：后堂廊下，煎茶的年轻苍头托盘而过，眉目清朗。暗处，一只少女的手把绣罗钱篚塞进他袖中；特写：玳瑁脂盒与绣罗钱篚并置灯下。两人的目光在廊柱间交错，谁都没有说话。
+      * **原创旁白**：“府里有个负责煎茶的仆人，年少清秀，送茶常到后堂。她见了心上，趁夜把绣罗钱篚塞给他；他回赠了一枚玳瑁脂盒。两样小东西，隔着高墙深院，交换了两颗心。”
+
+      * **第7格：谗于秋壑（回忆·南宋）**
+      * **景别**：斜构图全景（断桥夜，黑白冷月）
+      * **画面描述**：色彩褪成黑白。府中婢仆窃语的剪影。西湖断桥之下，夜水无声。两只并排的影子落进水里，一圈涟漪散开，水面只剩月色。桥上灯笼的暖光一点一点熄灭。
+      * **原创旁白**：“私情到底被人察觉，有人进谗。权相一句话，两人同被赐死，就在西湖断桥之下。她说到这里，声音低下去：'你已经转世为人，我还在鬼箓上挂着。这不是命吗？'”
+
+      ---
+
+      ### 第三幕：权相之影（第8-10格）
+
+      * **第8格：再世因缘**
+      * **景别**：中景（棋枰两侧）
+      * **画面描述**：回到现实线，青灰色调。棋枰移入赵源家中，绿衣人执黑，赵源执白。她抬手落子，袖口一点石绿。窗外晨光微亮，她已不在，棋盘上留着一局残谱。
+      * **原创旁白**：“赵源听罢动容：'若真是这样，你我就是再世姻缘，更该好好相待，偿了前生的愿。'从此她长住不再离去，把一身棋艺尽数传他。赵源从此棋艺大进，寻常国手都对付不了他。”
+
+      * **第9格：盒中纳聘（插叙·南宋）**
+      * **景别**：特写（食盒）→ 仰视全景
+      * **画面描述**：回忆插叙。半闲堂楼上，贾似道凭栏闲望，诸姬环侍。楼下湖上，两个乌巾素服的少年登岸。一名姬妾失口赞了句「美哉少年」。逾时，贾似道命人捧出食盒：「这是刚替她纳的聘礼。」盒盖掀开——盒中是那名姬妾的头。诸姬战栗后退，烛影乱晃。
+      * **原创旁白**：“她讲的多是贾府旧事。有一回，贾似道在楼上望见两个过路的少年，一名姬妾夸了句'真俊'。他说：'你愿意跟他们？我替你纳聘。'过些日子，捧出一只盒子，说聘礼到了。掀开——是那姬妾的头。满堂姬妾，吓得不敢出声。太学生写诗骂他贩盐误国，他寻人下狱；公田法害苦了浙西，题诗的人被抓去流放。”
+
+      * **第10格：漳州谶语**
+      * **景别**：中景 → 特写（覆钵）→ 大远景（湖面小人）
+      * **画面描述**：三连画。① 千人斋会上，褴褛道士的钵倒扣在案，贾似道亲手去举，举之不动，钵下压着两句诗。② 苏堤夏夜，船夫卧看：三个不足一尺的小人聚在沙际，相对而哭，哭罢跳入水中。③ 现实线：棋枰旁，赵源握住绿衣人的手发问，她垂目，衣上的石绿淡了一分。
+      * **原创旁白**：“斋会上来了个褴褛道士，走时把钵倒扣在案上，谁也举不动。贾似道亲自去举，钵下压着两句诗：'得好休时便好休，收花结子在漳州。'他当时不懂——后来死在漳州木绵庵，才知道是仙人留的谶。她还讲过苏堤夜里的三个小人，哭着说：'贾平章不是仁者，绝不会饶人；不出三年，你们会亲眼见他败亡。'赵源问她：'你的精气，能在世上留多久？'她说：'劫数一到就散了。'问是几时，答：'三年。'”
+
+      ---
+
+      ### 尾声：空棺（第11-12格）
+
+      * **第11格：面壁而卧**
+      * **景别**：中景（床帐内，逆光）
+      * **画面描述**：三年期满，绿衣人卧病不起。赵源要请医，她摆手止住。她握住他的手臂说诀别的话，一字一句，说完转身面壁而卧。烛焰熄灭前的最后一格：帐内只剩她安静的背影，石绿衣色在黑暗里最后亮了一次。
+      * **原创旁白**：“三年后，她病倒了，不肯用药。她握住他的手臂：'我以幽阴之质，得以侍奉君子。当年一念之私，两人同陷大祸。可是海枯石烂，此恨难消；地老天荒，此情不泯。如今前生的约践完了，三年心愿已足，就此别过，不必再惦念。'说完，面壁而卧，再唤，已经不应了。”
+
+      * **第12格：衣衾钗珥**
+      * **景别**：特写（启棺）→ 大远景（北山·寺门）
+      * **画面描述**：色彩褪尽，素白世界。棺木开启，柩中没有人——只有衣衾钗珥，叠得整整齐齐。画面切北山山麓，一座空坟立在草间；再切灵隐寺山门，一个僧人的背影走进去，雪落在袈裟上。
+      * **原创旁白**：“赵源悲恸欲绝，为她备棺安葬。下葬前觉得棺轻得反常，打开看——里面没有人，只有衣衾钗珥。他把这些葬在北山脚下。此后终身未娶，投灵隐寺出了家。断桥下的旧约，他用一辈子守完了。”
+    drafting_at: 2026-12-25T00:50:17.498Z
+    project: 绿衣人传-剪灯新话-瞿佑-明代
+    drafted_at: 2026-12-25T02:20:10.911Z
+    progress:
+      script-review: 2026-12-25T07:17:36.816Z
+      characters: 2026-12-25T07:29:48.562Z
+      storyboard-frames: 2026-12-25T08:07:06.798Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-25T08:17:32.540Z"}'
+      make-zh: 2026-12-25T08:20:21.207Z
+      publish-bili-zh: 2026-12-25T09:48:02.539Z
+      publish-zh: 2026-12-25T09:48:02.539Z
+      publish-yt-zh: 2026-12-25T09:49:27.208Z
+      publish-wechat-zh: 2026-12-25T10:01:13.273Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-25T08:20:21.240Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1s8STzzECN
+      yt-zh: https://youtu.be/SDkvMNmGsFM
+      wechat-zh: https://weixin.qq.com/sph/AlUdybJVx
+    publish:
+      wechat-zh:
+        title: 绿衣人传每天黄昏她准时出现
+        source: 绿衣人传-剪灯新话-瞿佑-明代
+        description: 元延祐年间，杭州葛岭的旧宅墙外，每天黄昏都有一位绿衣姑娘准时走过，一来就是一个多月。没人说得清她的来历，只有借住在此的书生赵源，见过她夜来晨去的样子。
+        topics:
+          - 剪灯新话
+          - 绿衣人传
+          - 瞿佑
+          - 志怪小说
+          - 鬼故事
+        width: 1920
+        height: 1080
+        durationSec: 219.833333
+        visible: 1
+        publishedAt: 2026-12-25T10:01:07Z
+        videoId: export/UzFfBgAAxPeJEB1UNk7OkszT4DCaKVvli_SNqABqxfOjmlCHKQ
+  - id: 2026-12-16-麻风女邱丽玉-夜雨秋灯录-宣鼎-清代
+    topic: 《麻风女邱丽玉》｜《夜雨秋灯录》宣鼎·清代
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 洞房过毒的风俗与不忍害人的新娘——道德两难的爱情悲剧。底本 https://zh.wikisource.org/wiki/夜雨秋燈錄。
+    anchors:
+      - 邱丽玉
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 4
+      rank: 24
+      eligible: true
+      judged_at: 2026-12-17T17:24:49.068Z
+    content: |-
+      底本原文：宣鼎《夜雨秋灯录》卷三〈痲瘋女邱麗玉〉（清代）。出处：维基文库 https://zh.wikisource.org/wiki/夜雨秋燈錄/全文 （繁体转录，照录）。改编时按原文的叙述视角、对白与揭晓顺序，标题不剧透，揭晓前不得暗示结局。
+
+      痲瘋女邱麗玉
+
+      [
+
+      ]
+
+      淮南禹跡山，林壑深幽，神龍窟宅也。至明季，始有居人，漸成聚落。陳生名綺，字綠琴，亦卜居山麓。父，母黃氏，耕種習賈，能小康。生年十五，善讀。母僅有弱弟，名海客，游粵之某郡，貨殖得資，遂落籍。至是母病革，私執綺腕，泣曰：「為母死後，汝父必繼娶。廬花衣今古如一轍；汝窮促，可遁粵，尋依舅氏。」並私以所蓄數十金，與作旅費，生泣受。母歿，父繼弦烏氏，果悍惡如母言，朝夕不能容，遂詣母墓痛哭，留書父枕側而去。
+
+      跋涉幾半載，至則資耗而舅杳，遍詢闤闠無其人。煢煢走村郭，漸以乞食度命，深悔孟浪，時思遄回。
+
+      一日至郭之東，有檳榔樹覆柴門，方引吭唱蓮花落，內有短髯赤面一頒白叟出，睨生詫曰：「小乞兒，子何貌之文，而音之悲也？」生曰：「腹有詩書，焉得不文；落魄窮途，焉得不悲？」曰：「何得至此？」生遂自陳鄉貫，述尋舅狀。叟默視生曰：「子舅其黃姓海客，面白多麻者耳？」曰：「然。」曰：「客死於此久矣。渠生為某巨室司會計，善營運，娶青樓女。病歿，女竊資隨僕遁。老夫與渠有杯酒之交，代市具，葬東郭尼庵側大柳樹下，墓樹短碑者是也。」陳伏謝，逕至所指處，果得舅墓。問庵尼，亦如叟言。遂呼舅哀哭，祝曰：「舅若有靈，佑甥生還，當負舅骨返祖域。」尼憐之，餐以豆粥，語云：「子所遇叟，姓司空，名渾，與汝舅有素，第往祈援手，切勿道方外饒舌。」
+
+      明日，生見叟遽呼司空伯，驚訝曰：「小子何得知吾姓？」曰：「且知我伯名。」即詭云：「夜宿墓下，夢舅氏詳告，且諭乞援。」叟愕然曰：「僕與渠，原無車笠盟，不過曾覿面。雖然，當為子徐圖，盡寸心。」三日後，以綈袍一襲贈生，慨然有德色，且說生云：「僕清貧，無豐贈子，諒可原。幸鄰郡某山中，有富室邱丈，本僕之葭莩也。老夫婦生有嬌女，名元媚，字麗玉，年與子等，貌則鮮麗，擇婿眼高，雀屏無選。子雖貧，而清才雅範，此間無與比儔。僕作函代子執柯，往就甥館，邱丈必有厚貺，尚不足運舅柩返珂鄉歟？」陳生聞之，請思其次。問何故，曰「姪家山野，荊布藿藜，恐富室千金，未能習慣。矧彰彰入贅，能任坦腹人乘龍自便者乎？」叟撫掌，曰：「迂哉，書癡也！是不過攫伊財耳。茫茫天壤，渠於何處逋逃亡婿？」生計窘，姑受函往。
+
+      至則渠第峨峨，春深獸鎖，司閽人見其落拓，叱遠立。及函入，兩少年出，揖客云：「奉嚴命，恭迓玉趾。」知為翁子，隨入。見棟宇庭院，俱類世家。一偉丈夫，修髯過腹，立階上，生趨與展謁。坐間詢司空氏起居。旋白夫人來，兩婢扶一四十餘美人出，翁曰：「此山荊也。公子既司空世好，與寒門誼即通家，敢以妻子相見。」生又展拜。婦凝睇笑謂翁曰：「司空妹倩眼力不差，公子真可人也。」倏具筵宴，勸爵甚殷。席間略詢鄉貫，即語生云：「舍親與郎君言否？僕小女麗玉，素所鍾愛，不欲嫁遠方。然覓婿欲得如仙鄉人物裙屐翩翩者，杳不可得。今得紅絲牽引，文星惠臨，是真石證三生，願即日奉為箕帚。」生離席唯唯肅謝，婉陳曰：「自慚樗櫟，仰托蔦蘿，良所深願。然小生實為尋舅至此，婚後三四日，即擬暫返蓬門，事蕆再回瀛第，是不得不預陳長者。」婦微笑曰：「公子何匆促若此耶？」翁急止之，曰：「公子孝心，何可過拂，容即代籌朱提五百金，作為旅費。」生心喜，敬諾。
+
+      旋即笙管嘔啞，燈火匝地，幹僕引生之曲室，更簇新冠帶，出就氍毹；雛姬三四，引一二八好女子，珠翠綺羅，盈盈自內出，與生交拜，送之洞房。卻扇視女，則荷露桃霞，無比豔冶。生心意飛馳，反恨頃言新婚暫別，未免孟浪，容有意遷延，圖靜好耳。
+
+      酒闌燈，聽蓮漏三催，婢妾亡去。生正隱几棖觸，而女亦時牽繡窺良人，粉黛間隱有慘悴色。生不知就裡，趨近軟語，代為卸妝，女則拒以纖腕，再近則潛然流珠淚，徐起彈燭，視近闥無一人，始閉門小語曰：「郎亦知死期將近乎？」曰：「不知。」曰：「郎從何處來，何處去，曷明告妾也？」生具告之，女唏噓，欲言又止。生知有變，伏地乞憐。女曰：「妾觀郎君風采，意良不忍，故以機密告。妾麻瘋女也。此間居粵西邊境，代產美娃，悉根奇疾，女子年十五，富家即以千金誘遠方人來，過毒盡，始與人家論婚，覓真配。若過期不御，則疾根頓發，膚燥髮卷，永無問鼎者。遠方人若貪資誤接，三四日即頃有紅斑，七八日即遍體騷癢，年餘拘攣拳曲，雖和緩，亦不能生。」生聞之，始恍然悟，泣曰：「小生萬里孤身，擔荷甚重，乞娘子垂憐，容我潛逃可乎？」曰：「休矣，此間覓男子甚難，郎入門時，外間已環伏壯漢，持刀杖防逸。」生泣曰：「身死不足惜，所悲者，家有老親耳。」曰：「妾雖女子，頗知名節，常恨是邦以地限，無貞婦，願死不願生。郎且與妾和衣眠三日，得資即返。妾病發，亦不久人世，乞歸署木主，曰：『結髮元配邱氏麗玉之位。』則瞑目泉台下矣！」言已，抱持隱泣，生憤然悲曰：「噫！婚則仆死，否則卿死，曷飲鴆同死，結來生緣乎？」曰：「不可，請書居址門巷，與妾紉衣縫中。俾他日柔魂，度關山，省舅姑，受郎君一盂麥飯耳！」生雖書與之，而涕不可仰。入衾共枕，生屢屢不能自持，女悉勸慰禁止。對食不餐，幾與石女天閹，同一恨事。
+
+      翌日，翁媼果頓同陌路。是夕，女以香舌吮生頸，作胭脂色者三四處，曰：「可矣。」私贈黃金白玉纏臂各二。生訂後約，女悲曰：「恐君再來，妾墓門之木拱矣！」明日，翁媼果踐言，即揮手令去。重到尼庵，尼見項上痕，閉門不納。急以資賃巨舫，啟舅櫬，載之南下。夜在舟中泣，舟子疑渭陽情重，奇之，敬禮益恭。
+
+      抵家見父，則繼母已歿，納婢為小星。見子甚慰，見腰纏，疑妻弟所遺，不深詰。葬旅櫬，買山田。陳翁善釀，遂種秫開酒肆，得利甚豐。生乃下帷讀，入膠庠。
+
+      邱翁見生去，謂其女毒盡無疑，正說媒妁覓東牀，女忽疾發，視之，麻瘋也。翁窮追，惟含涕；媼捫之，仍是處子，交詈曰：「淫婢太不長進，寧定不欲生耶？」月餘益憊，遂遣之麻瘋局。是局，乃長官好善者所設也。因是病，向能傳染，家有一，則全家皆病，雖掌上珠，亦恩斷義絕，無復顧情。
+
+      女入局，數雉經，輒見一麻面叟，口操南音者來救止。既而思遁，叟慨然願導引，曰：「老夫黃姓，淮南人，娘子得勿欲尋陳生綠琴耶？渠與僕似曾相識，可同行，僕亦欲東耳。」女自恃惡疾，又以叟邁，欣然隨之。叟到處，重門自辟。至郊外，叟以唾塗女蓮鉤，口喃喃若符咒，即邁步如健兒。感翁德，事之如父，旋拔銀腕釧，易資為旅費。甫至楚，資已耗盡，遂行乞，叟吹洞簫，女口編《女貞木曲》，歌唱沿門，歌曰：女貞木，枝蒼蒼，前世不修為女娘，更生古粵之遐荒。生為麻瘋種，長即麻瘋瘡，銜冤有精衛，補恨無媧皇。畫燭盈盈照合巹，儂自掩淚窺陳郎。翩翩陳郎好容止，彈燭窺儂心自喜。妾是麻瘋娘，郎豈麻瘋子。妾雖麻瘋得郎生，郎轉麻瘋為妾死。郎為妾死郎不知，洞房繡閣銜金卮。孔雀亦莫舞，杜鵑亦莫啼，鸚鵡無言願飛去，郎墜網羅妾心悲。郎不見，駿馬不跨雙鞍子，烈女願為一姓死。郎行依舊貌如仙，妾命可憐薄如紙。膚為燥，肌為皺。雲鬢卷曲黃且髡。掩面走入麻瘋局，不欲傳染傷所親。昔作掌上珍，今作俎上肉；昔居綺羅叢，今入郎當屋。月落空梁懸素羅，一縷香魂斷復續。妾雖生，妾不願，守故居；妾既生，妾自當，尋我夫。可憐雖生亦猶死，不死不生終何如？女貞木，枝扶疏，上宿飛鳥，下蔭游魚。鳥比翼者鶼鶼，魚比目者鰈鰈。生同衾，死同穴，衾穴即不同，妾心若明月。月照桃花紅欲然，李代桃僵被蟲齧。女貞木，紅枝葉，悉是麻瘋之女眼中血！女歌韻心酸，叟簫聲淒咽，聞者流涕，爭進以食，不敢呼蹴與。半年，抵淮南，將近山村，見老屋萬椽，青簾出樹杪。叟遙指曰：「向南黃石堆門者是也。子當自往，僕從此逝矣。唯祈寄語綠琴父子，云海客奉謝。」言已，即杳。
+
+      女驚定，詣肆門，見一老翁坐爐側，面目似綠琴，疑為翁。歌前曲，翁擲一錢與之，再歌又擲一錢，女泣曰：「賢郎陳綺，粵西欠奴債不還，迢迢責負逋，豈一文錢所能償耶？」驚詢，具告之，翁曰：「陳綺耶？豚子也。汝所言，難遽信。渠秋試金陵，不日歸山莊，面當知真贗。」女聞之，即叩以見翁禮，翁送入尼庵中，遣村婦伺應，婦皆唾卻走，幸老尼憐憫，得無苦。
+
+      月餘，生歸，翁以女詢，生驚惶不知所云。翁曰：「是不可負也。吾家不少閒粥飯，雖易枕席，當豢之，終其身。」生伏謝，急趨訪女，遽牽生衣啼曰：「妾遠來，不敢望伉儷，唯冀以骸骨葬君家祖域耳！」生且泣且慰，問何能自來，以黃叟面目顛末告。生驚曰：「是吾舅也，其地仙耶！」攜女之家，謀酒庫隙地，臥叢甕中，諸婢咸遠立，不敢近，唯一雛婢，名甘蕉者，獨代撒溲便瑣事；至飲食藥餌，皆生手調。久更鋪被挈甘蕉，臥女側，亦均無恙。
+
+      榜發，生鄉捷，里人爭與論婚，生力卻，父稍稍勸，生泣曰：「兒年甫二十有一，麻瘋女量不久生人世，曷姑待其斃再婚，亦未為晚也！」又恐己去，女無人照看，遂告病，罷南宮試。女以頭觸甕，悲曰：「為妾故，使郎遲嗣續，阻上進。妾死後何以見祖宗於地下？誠不如死。」言已又觸，賴甘蕉救止始已。
+
+      一日，生赴戚家飲，遇雨不歸。甘蕉又因病內臥，女聽雨剪燈，搔爬不已。忽聞梁際颼聲，一大黑蛇，粗如兒臂，長幾七八尺，從空颯至。女始頗懼，繼思得果蛇腹，勝於自戕，聽之。蛇身盤屋樑，垂首下欣酒甕木蓋，墜地如擲，吸甕中酒呷飲，頃刻滿腹，欲上縮則木強如枯藤，倏忽墜甕中，攪擾翻騰，力盡，聲頓寂。女燃燈強起視之，斃矣。心憶蛇毒或可代鴆，掬飲升許，心頓清醒，怯煩襟，膚轉奇癢，又掬以洗滌，癢頓止。明日，又潛飲而潛洗之，疾若失，膚之燥者，轉瑩如玉，髮之卷者，轉垂若雲，面目手足之皴者，轉如花如月，如嫩筍芽矣。甘蕉驚喜告生，詢之，以蛇酒告，趨視，則遍體黑章成雲篆，頂有獨角，色殷然。蓋此山蛇王，名烏風者也。
+
+      具錦囊綺裙，花鈿珠玉，妝女出見翁與諸宛若，莫不驚為天人。翁曰：「吾幼聞蛇王居此山千年矣，番僧求得片鱗，為人醫癬疥，不可得。孰知天專留此，為吾療賢婦疾耶？」即日備禮為合巹。珠履滿堂，吹鼓筵宴，百里外男婦咸奔至，一覘女之顏色，歸以為榮。
+
+      再三年，女生寧馨兒，感甘蕉德，收為室。生卻之，不可。是年春，生試禮闈，入木天，出為太守，專恤流亡與貧病無告者，人人稱眾母。升兩粵制軍，遣材官，招邱翁至，索麗玉甚急，翁假泣曰：「小女命薄，殞謝久矣，明公尚欲尋故劍耶？」生又索骸骨歸葬，翁懼，獻千金為太翁壽，不許。旋訪司空，云：「驚逸墜絕澗死。」生笑曰：「渠真以小人目我矣！」旋命婢扶夫人出，則衣一品命婦服，容光煥發。翁幾驚伏，視之，即己女麗玉也，灑淚問父母安否？翁咋舌，愧欲死。女亦時歸寧，出蛇酒製藥設局，濟粵之患麻瘋者，活無算。年四十餘，太翁猶清健，疏乞終養。歸修舅墓與尼庵，建邱夫人碑，紀事之崖略。至今此山藥酒，尚馳名云。
+    drafting_at: 2026-12-25T10:40:31.503Z
+    project: 麻风女邱丽玉-夜雨秋灯录-宣鼎-清代
+    drafted_at: 2026-12-25T10:59:50.913Z
+    progress:
+      script-review: 2026-12-25T11:35:38.229Z
+      characters: 2026-12-25T11:50:06.653Z
+      storyboard-frames: 2026-12-25T12:32:52.799Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-25T12:45:32.570Z"}'
+      make-zh: 2026-12-25T12:48:29.365Z
+      translate-en: 2026-12-25T13:03:10.960Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-25T13:11:25.338Z"}'
+      make-en: 2026-12-25T13:14:12.063Z
+      vertical-zh: 2026-12-25T13:25:18.204Z
+      vertical-en: 2026-12-25T13:42:00.590Z
+      shorts-zh: 2026-12-25T13:45:22.231Z
+      shorts-en: 2026-12-25T13:45:37.388Z
+      publish-yt-zh: 2026-12-25T13:54:51.304Z
+      publish-yt-en: 2026-12-25T14:04:32.335Z
+      publish-zh: 2026-12-25T14:36:04.445Z
+      publish-en: 2026-12-25T14:36:04.445Z
+      zhihu-manual-kit: 2026-12-25T19:42:06.074Z
+      publish-wechat-zh: 2026-12-25T19:43:25.905Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-25T13:14:12.101Z
+    links:
+      yt-zh: https://youtu.be/r8W75N6TQ9Y
+      yt-en: https://youtu.be/GKdUht1Ykw0
+      shorts-zh: https://youtu.be/vruhJ1egQPQ
+      shorts-en: https://youtu.be/KXvHAOUDLdk
+      bili-zh: https://www.bilibili.com/video/BV1zTSuzAEH8
+      wechat-zh: https://weixin.qq.com/sph/AjtzlMX1N
+    publish:
+      wechat-zh:
+        title: 麻风女邱丽玉宣鼎夜雨秋灯录
+        source: 麻风女邱丽玉-夜雨秋灯录-宣鼎-清代
+        description: 洞房花烛夜，新娘吹灭烛火，含泪闭门，问新郎的第一句话却是：你可知道，你的死期将近了？
+        topics:
+          - 志怪小说
+          - 夜雨秋灯录
+          - 宣鼎
+          - 麻风女
+          - 民间故事
+        width: 1920
+        height: 1080
+        durationSec: 257.033333
+        visible: 1
+        publishedAt: 2026-12-25T19:43:20Z
+        videoId: export/UzFfBgAAxMGJNAwYRw3OkszT4DCaoqi_xAaEy1qvvX1_41oLLg
+  - id: 2026-12-16-太原意娘-夷坚志-洪迈-南宋
+    topic: 《太原意娘》｜《夷坚志》洪迈·南宋
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 乱军掳走后的绝笔信越看越不对——忠魂悬疑。夷坚志为辑补本，核对量大。底本 https://zh.wikisource.org/wiki/夷堅志。
+    anchors:
+      - 太原意娘
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 66
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-25T15:36:30.009Z
+    drafting_at: 2026-12-25T17:28:52.430Z
+    project: 太原意娘-夷坚志-洪迈-南宋
+    drafted_at: 2026-12-25T18:01:44.246Z
+    progress:
+      script-review: 2026-12-25T18:09:07.348Z
+      characters: 2026-12-25T18:14:03.598Z
+      storyboard-frames: 2026-12-25T18:47:15.536Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-25T18:47:20.308Z"}'
+      make-zh: 2026-12-25T18:50:06.061Z
+      translate-en: 2026-12-25T19:06:10.499Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-25T19:08:26.476Z"}'
+      make-en: 2026-12-25T19:14:43.824Z
+      vertical-zh: 2026-12-25T19:15:20.714Z
+      shorts-zh: 2026-12-25T19:16:17.558Z
+      publish-bili-zh: 2026-12-25T19:17:26.407Z
+      publish-zh: 2026-12-25T19:17:26.407Z
+      publish-yt-zh: 2026-12-25T19:18:08.044Z
+      publish-wechat-zh: 2026-12-25T19:18:22.192Z
+      vertical-en: 2026-12-25T19:23:57.435Z
+      shorts-en: 2026-12-25T19:24:06.794Z
+      publish-yt-en: 2026-12-25T19:25:34.095Z
+      zhihu-manual-kit: 2026-12-25T19:37:54.880Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-25T19:14:43.878Z
+    links:
+      shorts-zh: https://youtu.be/8lh8i3v5CdA
+      bili-zh: https://www.bilibili.com/video/BV1epSVzBEZc
+      yt-zh: https://youtu.be/0g_8SBKNXvw
+      wechat-zh: https://weixin.qq.com/sph/AK96dAezR
+      shorts-en: https://youtu.be/PhbExYV87RY
+      yt-en: https://youtu.be/e9fB3pxKIgA
+    publish:
+      wechat-zh:
+        title: 太原意娘一封绝笔信的破绽
+        source: 太原意娘-夷坚志-洪迈-南宋
+        description: 一封从北方捎回的绝笔信：妻子被乱军掳走，决意一死。几年后，丈夫却在燕山的集市上，看见她活着站在人群里。信和人，总有一个在说谎。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 217.7
+        visible: 1
+        publishedAt: 2026-12-25T19:18:16Z
+        videoId: export/UzFfBgAAxPOJKCVoVw7OkszT4DCa1cBXdbohQUQLPg_l-9G_xg
   - id: 2026-12-16-庞阿-幽明录-南朝宋
     topic: 《庞阿》｜《幽明录》·南朝宋
     status: drafted
@@ -9375,6 +9729,67 @@ ideas:
         visible: 1
         publishedAt: 2026-12-24T21:30:47Z
         videoId: export/UzFfBgAAxPaJDCo_B2TPkszT4DCa5M7zQF-g08GVPe0uXwOVjg
+  - id: 2026-12-21-棋鬼-蒲松龄
+    topic: 《棋鬼》｜蒲松龄
+    status: drafted
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 240
+    anchors:
+      - 棋鬼
+    note: 重阳山上对弈，一个衣衫破旧的读书人站在旁边看得入迷。拍他从推辞到连败的神色变化，让落子声带动节奏。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第04卷#棋鬼
+    judge:
+      score: 41
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-21T11:00:04.131Z
+    progress:
+      script-review: 2026-12-24T20:13:16.399Z
+      characters: 2026-12-24T20:17:58.811Z
+      storyboard-frames: 2026-12-24T20:47:32.454Z
+    project: 棋鬼-蒲松龄
+    links:
+      bili: BV1wcSaziEuL
+      yt-zh: Hy09fcZddi8
+      yt-en: x-3pxURQPao
+      short-zh: 2mOSUeiyZBg
+      short-en: qfOO60nCXOc
+      wechat-zh: https://weixin.qq.com/sph/AGLgBFWvq
+    publish:
+      bilibili-zh:
+        bvid: BV1wcSaziEuL
+        public: true
+        publishedAt: 2026-12-24
+        title: 《棋鬼》｜蒲松龄·聊斋志异
+      yt-zh:
+        videoId: Hy09fcZddi8
+        privacy: private
+        publishedAt: 2026-12-24
+        title: 《棋鬼》｜蒲松龄｜聊斋志异短篇小说·水墨有声连环画
+      yt-en:
+        videoId: x-3pxURQPao
+        privacy: private
+        publishedAt: 2026-12-24
+        title: The Chess Ghost | Pu Songling | Strange Tales from a Chinese Studio
+      short-zh:
+        videoId: 2mOSUeiyZBg
+        privacy: private
+        publishedAt: 2026-12-24
+        title: 《棋鬼》竖屏版
+      short-en:
+        videoId: qfOO60nCXOc
+        privacy: private
+        publishedAt: 2026-12-24
+        title: The Chess Ghost · vertical short
+      wechat-zh:
+        shortUrl: https://weixin.qq.com/sph/AGLgBFWvq
+        objectId: export/UzFfBgAAxOWSOAQFQxvPkszT4DCaUeOrT0TlrRo4QNyDuu0k1A
+        visibleType: 1
+        publishedAt: 2026-12-24
+        title: 《棋鬼》｜蒲松龄·聊斋志异
   - id: 2026-12-24-王安石变法能当小说模板吗
     topic: 王安石变法能当小说模板吗？
     status: drafted
@@ -9385,6 +9800,37 @@ ideas:
     drafted_at: 2026-12-24T16:28:14.413Z
     progress:
       closed: 2026-12-24T16:36:07.956Z
+  - id: 2026-12-25-月老红线的原典-为什么是一桩未遂杀婴
+    topic: 月老红线的原典，为什么是一桩未遂杀婴？
+    status: drafted
+    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
+    created: 2026-12-25
+    note: 红线姻缘人人会用、原典开头却是一场未遂杀婴，这个反差就是现成的开场钩子；典故溯源正落在频道的神话比较赛道，该赛道在微信均播283，是全频道最高的平均播放。
+      — 重述唐代《续玄怪录·定婚店》全文：韦固刺杀襁褓中的命定未婚妻，十四年后娶进门的正是她，而这正是月老红线典故的出处。 (from
+      learnings/harvest/2026-12-25-story-harvest-candidates.md)
+    anchors:
+      - 韦固
+      - 李复言
+      - 《续玄怪录》
+      - 月下老人
+    kind: novel
+    progress:
+      script-review: 2026-12-26T10:48:26.093Z
+      characters: 2026-12-27T05:41:06.194Z
+    duration: 200
+    judge:
+      score: 93
+      absolute: 93
+      absolute_by:
+        minimax: 95
+        glm: 90
+      absolute_spread: 5
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-25T17:49:14.684Z
+    drafting_at: 2026-12-26T01:00:04.639Z
+    project: 月老红线的原典-为什么是一桩未遂杀婴
+    drafted_at: 2026-12-26T01:25:55.050Z
   - id: 2026-12-21-酒虫-蒲松龄
     topic: 《酒虫》｜蒲松龄
     status: drafted
@@ -9435,6 +9881,57 @@ ideas:
         visible: 1
         publishedAt: 2026-12-24T10:47:05Z
         videoId: export/UzFfBgAAxPaJYAQbei_MkszT4DCa1yZjanM-tQbHN95GwI_EGA
+  - id: 2026-12-25-县吏魂化鲤鱼-他为什么眼睁睁看着同僚要吃掉自己
+    topic: 县吏魂化鲤鱼：他为什么眼睁睁看着同僚要吃掉自己？
+    status: drafted
+    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
+    created: 2026-12-25
+    note: 「看别人吃自己」的意象在短视频市场几乎绝迹，全片可以跟着鲤鱼被钓起、被端上宴席的顺序把恐惧一层层推到顶点，悬念实体极强。 —
+      重述唐代《续玄怪录·薛伟》：县吏薛伟高烧二十日，魂化鲤鱼，被渔人钓起后端上自己病榻旁的宴席，眼看同僚即将动筷。 (from
+      learnings/harvest/2026-12-25-story-harvest-candidates.md)
+    anchors:
+      - 薛伟
+      - 李复言
+      - 《续玄怪录》
+    kind: novel
+    progress:
+      script-review: 2026-12-25T20:25:25.810Z
+      characters: 2026-12-25T20:42:41.268Z
+      storyboard-frames: 2026-12-27T01:02:36.774Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-27T05:07:41.893Z"}'
+      make-zh: 2026-12-27T05:10:31.683Z
+      translate-en: 2026-12-27T08:32:14.822Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"stopped":"voice-cast-dub","at":"2026-12-27T10:21:36.811Z"}'
+      make-en: 2026-12-27T10:28:39.384Z
+    duration: 190
+    judge:
+      score: 100
+      absolute: 95
+      absolute_by:
+        minimax: 97
+        glm: 92
+      absolute_spread: 5
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-25T17:49:14.684Z
+    content: |-
+      底本原文：唐·李复言《续玄怪录·薛伟》（《太平广记》卷第四百七十一引；维基文库转录本 https://zh.wikisource.org/wiki/太平廣記/卷第471 ，繁体照录，校勘小注与页面杂项已略）。改编时按原文的叙述视角、对白与揭晓顺序：薛伟病中魂化鲤鱼——被渔人赵乾钓起、被张弼提携、被王士良按颈斩杀——逐段递进是悬念骨架；「鱼被端上自己榻旁宴席、眼看同僚即将下箸」是原文最高潮，位于结尾，不得提前泄底；标题不剧透。
+
+      薛偉者，唐乾元元年，任蜀州青城縣主簿，與丞鄒滂、尉雷濟、裴寮同時。其秋，偉病七日，忽奄然若往者，連呼不應，而心頭微暖。家人不忍即斂，環而伺之。經二十日，忽長吁起坐，謂家
+      人曰：「吾不知人間幾日矣！」曰：「二十日矣。」曰：「即
+      與我覷群官，方食膾否。言吾已蘇矣，甚有奇事，請諸公罷箸來聽也。」僕人走視群官，實欲食膾，遂以告，皆停餐而來。偉曰：「諸公敕司戶僕張弼求魚乎？」曰：「然。」又問弼曰：「魚人趙乾藏巨鯉，以小者應命，汝於葦間得藏者，攜之而來。方入縣也，司戶吏坐門東，糾曹吏坐門西，方弈棋。入
+      及階，鄒雷方博，裴啕挑實。弼言乾之藏巨魚也，裴五令鞭之。既付食工王士良者，喜而殺乎？」遞相問，誠然。眾曰：「子何以知之？」曰：「向殺之鯉，我也。」眾駭曰：「願聞其說。」曰：「吾初疾困，為熱所逼，殆不可堪。忽悶忘其疾，惡熱求涼，策杖而去，不知其夢也。既出郭，其心欣欣然，若籠禽監獸之得逸。莫我知
+      也。漸入山，山行益悶，遂下游於江畔。見江潭深淨，秋色可愛；輕漣不動，鏡涵遠虛。忽有思浴意，遂脫衣於岸，跳身便入。自幼狎水，成人以來，絕不復戲，遇此縱適，實契宿心。且曰：『人浮不如魚快也，安得攝魚而健游乎？』旁有一魚曰：『顧足下不願耳。』正授亦易，何況求攝？當為足下圖之。決然而去。未頃，有魚頭人長數尺，騎鯢來導，從數十魚，宣河伯詔曰：『城居水游，浮沉異道，苟非其好，則昧通波。薛主簿意尚浮深，跡思閒曠，樂浩汗之域，放懷清江；厭巚崿之情，投簪幻世。暫從鱗化，非遽成身。可權充東潭赤鯉。嗚呼！恃長波而傾舟，得罪於晦；昧纖鉤而貪餌，見傷於明。無或失身，以羞其黨，爾其勉之。』聽而自顧，即已魚服矣。於是放身而游，意往斯到；波上潭底，莫不從容；三江五湖，騰躍將遍。然配留東潭，每暮必復。俄而饑甚，求食不得，循舟而行，忽見趙乾垂鉤，其餌芳香，心亦知戒，不覺近口。曰：『我，人也，暫時為魚，不能求食，乃吞其鉤乎。』舍之而去。有頃，饑益甚，思曰：『我是官人，戲而魚服。縱吞其鉤，趙乾豈殺我？固當送我歸縣耳。』遂吞之。趙乾收綸以出。乾手之將及也，偉連呼之，乾不聽，而以繩貫我腮，乃係於葦間。既而張弼來曰：『裴少府買魚，須大者。」乾曰：「未得大魚，有小者十餘斤。』弼曰：『奉命取大魚，安用小者？』乃自於葦間尋得偉而提之。又謂弼曰：『我是汝縣主簿，化形為魚游江，何得不拜我？』弼不聽，提之而行，罵亦不已，弼
+      終不顧。入縣門，見縣吏坐者弈棋，皆大聲呼之，略無應者，唯笑曰：『可畏
+      魚，直三四斤餘。』既而入階，鄒雷方博，裴啕桃實，皆喜魚大。促命付廚。弼言乾之藏巨魚，以小者應命。裴怒，鞭之。我叫諸公曰：『我是公
+      同官，而今見殺，竟不相舍，促殺之，仁乎哉？』大叫而泣，三君不顧，而付膾手，王士良者，方礪刃，喜而投我於幾上。我又叫曰：「王士良，汝是我之常使膾手也，因何殺我？何不執我白於官人？』士良若不聞者，按吾頸於砧上而斬之。彼頭適落，此亦醒悟，遂奉召爾。」諸公莫不大驚，心生愛忍。然趙乾之獲，張弼之提，縣司之弈吏，三君之臨階，王士良之將殺，皆見其口動，實無聞焉。於是三君並投膾，終身不食。偉自此平愈，後累遷華陽丞，乃卒。
+    drafting_at: 2026-12-25T18:43:03.749Z
+    project: 县吏魂化鲤鱼-他为什么眼睁睁看着同僚要吃掉自己
+    drafted_at: 2026-12-25T20:20:04.239Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-27T10:28:39.422Z
   - id: 2026-12-21-拆楼人-蒲松龄
     topic: 《拆楼人》｜蒲松龄
     status: drafted
@@ -9485,6 +9982,136 @@ ideas:
         visible: 1
         publishedAt: 2026-12-24T07:51:43Z
         videoId: export/UzFfBgAAxJWJKBQ5YTvMkszT4DCaWAeKI4_hlwEFR9ZU2dHezg
+  - id: 2026-12-27-ai-时代的意义感
+    topic: ai-时代的意义感
+    status: drafted
+    source: manual
+    created: 2026-12-27
+    note: AI 把活儿干完了，人为什么反而空了？ — AI 把活儿干完，抽走的是托着意义的旧脚手架；人心的秤称的是「相信它花了多少」。去旋律化拟音 +
+      静默断崖。 ｜ 发布：B 站 BV1P62VzjEYs、YouTube zh/en（私有）。视频号：按规则不发（AI 题材，2026-12-27
+      用户确认）。Shorts：用户决定本片不出。
+    lang: zh-CN
+    duration: 352
+    project: ai-时代的意义感
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1P62VzjEYs
+      yt-zh: https://youtu.be/ahEjwqOsqA4
+      yt-en: https://youtu.be/aSt9xnlOJeA
+    publish:
+      bili-zh:
+        title: AI把活儿干完了，人为什么反而空了？
+        description: AI把活儿干完的那一刻，很多人心里咯噔一下：不是松了口气，是空。这一集说清两件事：AI从你身上拿走的到底是什么，剩下的够不够用。结论先给：被抽走的不是意义，而是托着意义的一副旧脚手架——我会做一件难事，所以我值钱。AI把「难」变成了「不难」，螺栓一颗颗松开，人剩下的不是轻松，是失重。2012年《消费者心理学杂志》的折纸实验：自己动手折纸鹤的人，再难看也肯出旁人四倍多的钱；可还没动手的人，九成宁愿多花钱买现成的。2023年哥伦比亚大学团队在《科学报告》上的估价实验：同一幅画，标签写「人画的」平均近150美元，换成「AI画的」只剩110出头，七成多的人自认光看画分不出来源。东西没变，只换了标签，价钱就差四分之一——人心里这杆秤，称的不是东西，是人相信它花了多少。但秤没有变：诺兰拍《奥本海默》的核爆不用特效，在片场点真火；1839年摄影术抢走袖珍肖像画师的饭碗，五十年后却有了《星月夜》。剩下有分量的三样：要什么、做本身、为谁。饭碗是另一道题——李世石2019年退役时说，就算成了第一，也还有一个无法战胜的存在。我的答案很小：包了一整天饺子。素材来自《消费者心理学杂志》Norton等2012年论文、《科学报告》Horton等2023年论文、NPR对诺兰的采访与韩联社报道。
+        topics:
+          - AI
+          - 人工智能
+          - AIGC
+          - AI绘画
+          - 意义感
+          - AI焦虑
+          - 程序员
+          - 心理学
+          - 诺兰
+          - 李世石
+        durationSec: 368.3
+        width: 1920
+        height: 1080
+        publishedAt: 2026-12-27T00:37:38Z
+      yt-zh:
+        title: AI 把活儿干完了，人为什么反而空了？｜人工智能时代的意义感危机
+        description: >
+          AI 把活儿干完的那一刻，很多人心里咯噔一下：不是松了口气，是空。
+
+
+          在屏幕前干了半辈子的人，最熟悉这种空。这一集说清两件事：AI 从你身上拿走的到底是什么；剩下的，够不够用。
+
+
+          被抽走的不是意义，是托着意义的一副旧脚手架：「我会做一件难事，所以我值钱」。AI
+          把「难」变成「不难」，人剩下的不是轻松，是失重。但那杆秤并没有变——诺兰拍《奥本海默》在片场点真火；1839
+          年摄影术公布之后，绘画没有死；一张手写的贺卡，依然能压在抽屉底十年。
+
+
+          片中实验与出处：
+
+          - 诺顿（Michael I. Norton）等，《The IKEA Effect: When Labor Leads to
+          Love》，《消费者心理学杂志》（Journal of Consumer Psychology），2012
+            https://doi.org/10.1016/j.jcps.2012.01.001
+          - 霍顿等，AI 与人类绘画估价实验，《科学报告》（Scientific Reports），2023
+
+          - 诺兰 2023 年接受美国国家公共电台（NPR）采访，谈《奥本海默》实拍核爆
+
+          - 李世石 2019 年宣布退役时接受韩联社采访
+
+          - 梵高《星月夜》，1889 年，纽约现代艺术博物馆（MoMA）
+            https://www.moma.org/collection/works/79802
+
+          #AI #人工智能 #意义感 #AI时代 #心理学
+        durationSec: 368.3
+        width: 1920
+        height: 1080
+        publishedAt: 2026-12-27T00:44:58Z
+      yt-en:
+        title: AI Finished the Work — So Why Do We Feel Empty? | The Psychology of
+          Effort
+        description: >
+          The work is done — and instead of relief, there's a hollow feeling
+          inside. If you've spent half your life in front of a screen, you know
+          it best: AI finishes in fifteen seconds what used to take all night,
+          and somehow the pride didn't come along.
+
+
+          This episode clears up two things: what exactly AI is taking from you,
+          and whether what's left is enough. The answer isn't what you'd expect.
+          What gets pulled away isn't meaning — it's the old scaffold meaning
+          was resting on: "I can do a hard thing, so I'm worth something."
+
+
+          We put three things on the same scale:
+
+          • The work in your hands — and the 2012 experiments where people paid
+          more than four times as much for origami cranes they folded
+          themselves, no matter how ugly
+
+          • The skill that puts food on the table — ten years of practice versus
+          dozens of images in minutes
+
+          • How people value what they see — the 2023 experiment where the same
+          painting lost a quarter of its value the moment the label said "AI"
+
+
+          Then the good news: the scale hasn't changed. From Christopher Nolan
+          lighting real gasoline fire on the Oppenheimer set instead of trusting
+          CGI, to what painting did after the camera arrived, weight still
+          exists — and knowing where it lives changes what you choose to make.
+
+
+          Sources:
+
+          • Norton, Mochon & Ariely (2012), "The IKEA Effect: When Labor Leads
+          to Love," Journal of Consumer Psychology —
+          https://doi.org/10.1016/j.jcps.2012.01.001
+
+          • Horton et al. (2023), painting-valuation experiment, Scientific
+          Reports (Columbia University)
+
+          • Christopher Nolan's 2023 NPR interview on recreating the Trinity
+          test with practical effects
+
+
+          #AI #Psychology #IKEAEffect #FutureOfWork #Meaning
+        durationSec: 404.4
+        width: 1920
+        height: 1080
+        publishedAt: 2026-12-27T00:47:07Z
+    progress:
+      publish-yt-zh: 2026-12-27T00:44:50.027Z
+      publish-yt-en: 2026-12-27T00:46:59.569Z
+      make-zh: 2026-12-27 00:09:00Z
+      translate-en: 2026-12-26 22:53:00Z
+      make-en: 2026-12-27 00:26:00Z
+      publish-zh: 2026-12-27 00:37:38Z
+      publish-en: 2026-12-27 01:06:00Z
+      closed: 2026-12-27 01:20:00Z
+    drafted_at: 2026-12-26 12:39:35Z
   - id: 2026-12-21-太阳太烫了怎么办-后羿射日-宙斯劈车-毗首羯磨削日
     topic: 太阳太烫了怎么办：后羿射日、宙斯劈车、毗首羯磨削日
     status: drafted

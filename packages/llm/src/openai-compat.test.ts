@@ -10,19 +10,12 @@ import {
   OpenAICompatProvider,
   type OpenAICompatSpec,
 } from "./openai-compat.js";
-import { GENERATOR_POOL, CHAT_PROVIDERS, declaredCompat } from "./config.js";
+import { GENERATOR_POOL, BUILTIN_CHAT_PROVIDERS, declaredCompat } from "./config.js";
 
-// The headers-timeout fallback is gated by the shared undici Agent, whose
-// ceiling is read from LLM_HTTP_TIMEOUT_MS on first fetch (http.ts — the
-// agent is created lazily, so this must be set before the first request).
-// 1 s keeps the stall test quick; every other request in this file hits
-// a local mock that answers immediately, well inside that ceiling.
 process.env["LLM_HTTP_TIMEOUT_MS"] = "1000";
 
 const baseReq = { messages: [{ role: "user" as const, content: "hi" }] };
 
-/** SSE payload for the streamed re-request: one content frame, a usage
- *  frame, then [DONE]. */
 function sseBody(opts: {
   content: string;
   usage?: { prompt_tokens: number; completion_tokens: number };
@@ -39,9 +32,6 @@ function sseBody(opts: {
   return frames.join("");
 }
 
-/** Server for the headers-timeout fallback: the first (non-stream)
- *  request never gets headers — the client gives up at the 1 s ceiling —
- *  and the streamed re-request gets SSE frames back. */
 async function stallThenSse(): Promise<{
   url: string;
   bodies: string[];
@@ -54,7 +44,6 @@ async function stallThenSse(): Promise<{
     req.on("end", () => {
       const body = Buffer.concat(chunks).toString("utf8");
       bodies.push(body);
-      // The only field this test needs from the body it sent itself.
       const parsed = JSON.parse(body) as { stream?: boolean };
       if (parsed.stream === true) {
         res.statusCode = 200;
@@ -124,7 +113,6 @@ describe("OpenAICompatProvider — the zero-code provider path", () => {
       const chunks: Buffer[] = [];
       req.on("data", (c) => chunks.push(c));
       req.on("end", () => {
-        // Whole request body, for the parameter-mapping assertions below.
         const parsed = JSON.parse(
           Buffer.concat(chunks).toString("utf8"),
         ) as Record<string, unknown>;
@@ -205,8 +193,6 @@ describe("OpenAICompatProvider — the zero-code provider path", () => {
       response_format: { type: "json_object" },
       max_tokens: 512,
     });
-    // ChatRequest.thinking is a GLM-specific switch; the generic
-    // OpenAI-compatible body must not carry it.
     expect(lastBody).not.toHaveProperty("thinking");
 
     await spec().chat({ ...baseReq });
@@ -328,7 +314,7 @@ describe("OpenAICompatProvider — the zero-code provider path", () => {
     const { isChatProvider, isPaidProvider } = await import("./config.js");
     expect(isChatProvider("deepseek")).toBe(true);
     expect(isPaidProvider("deepseek")).toBe(true);
-    expect(CHAT_PROVIDERS).not.toContain("deepseek"); // builtin-only now
+    expect(BUILTIN_CHAT_PROVIDERS).not.toContain("deepseek");
     expect(GENERATOR_POOL).not.toContain("deepseek");
   });
 });
@@ -344,9 +330,6 @@ describe("OpenAICompatProvider — headers-timeout stream fallback", () => {
         keyEnv: "DEEPSEEK_API_KEY",
         model: "deepseek-flash",
       });
-      // No explicit timeoutMs: the fallback must work on the defaults —
-      // the pool's 1 s header ceiling (set at the top of this file)
-      // fires long before the 40 min request-level signal.
       const r = await p.chat({ ...baseReq });
       expect(r.content).toBe("streamed");
       expect(r.usage).toEqual({ input: 7, output: 3 });
@@ -355,9 +338,7 @@ describe("OpenAICompatProvider — headers-timeout stream fallback", () => {
         streams: 1,
         headersTimeoutRetries: 1,
       });
-      // The re-issued request is a stream carrying the original body.
       expect(stall.bodies).toHaveLength(2);
-      // Shape the provider re-issues (requestBody + stream flag).
       const reissued = JSON.parse(stall.bodies[1] ?? "{}") as {
         stream?: boolean;
         model?: string;

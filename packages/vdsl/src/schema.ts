@@ -594,6 +594,17 @@ export const brandSchema = z
       })
       .strict()
       .optional(),
+    /** Brand signature — the opening/closing motion used only on the
+     *  film's head and tail (never between scenes). Omitted keeps the
+     *  plain black edge fade. */
+    signature: z.enum(["ink-seal", "page-fold", "cinnabar-sweep"]).optional(),
+    /** What the cinnabar seal carries: `icon` stamps the brand icon's alpha
+     *  silhouette as a 白文印; `glyph` (default) stamps `signature_glyph`,
+     *  falling back to the first CJK character of `name`. */
+    signature_seal: z.enum(["icon", "glyph"]).optional(),
+    /** One or two characters for the cinnabar seal (ignored when
+     *  `signature_seal` is `icon`). */
+    signature_glyph: z.string().trim().min(1).max(2).optional(),
     /** Thumbnail branding (scripts/thumbnail-brand.py, 2026-11-19) — the
      *  朱红 canvas border + circular mascot badge composited onto every
      *  generated thumbnail. Consumed by the python pass, declared here so

@@ -755,7 +755,7 @@ export function registerDb(program: Command): void {
       "--cwd <dir>",
       "repo root (default: walk up to pnpm-workspace.yaml)",
     )
-    .action(async (opts: { cwd?: string }, file: string) => {
+    .action(async (file: string, opts: { cwd?: string }) => {
       process.exitCode = await runDbRestore({ cwd: opts.cwd, file });
     });
 }

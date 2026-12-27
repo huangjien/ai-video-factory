@@ -71,19 +71,24 @@ export const MAX_CAPTION_LINES = 2;
  *  Latin chars. */
 export const CAPTION_LINE_UNITS = 24;
 
-/** How many lines ONE scene's caption block may wrap to (§62.4:
- *  "字幕位于安全区域，且不溢出画面"). The renderer draws a single timed
- *  cue at a time (at most MAX_CAPTION_LINES rows), but the safe-area
- *  rule is stated per scene: the narration of a scene has to fit four
- *  lines. Chinese narration fits it by construction — English needs
- *  ~1.6× the characters for the same content, so a translated scene
- *  must be tightened or the render is rejected. */
+/** How many lines ONE scene's whole narration wraps to at the caption
+ *  line width.
+ *
+ *  NOT a render constraint. The renderer shows ONE timed cue at a
+ *  time (buildCaptionCues: at most MAX_CAPTION_LINES rows a cue; a long
+ *  narration is split at sentence and token boundaries, never clipped),
+ *  so a scene's total narration has no safe-area bound. §62.4 states
+ *  the safe-area rule per scene, and this constant was once read as
+ *  "a scene's narration must fit four lines" — a reading the renderer
+ *  never applied (8 of 14 scenes in ai-时代的意义感, 2026-12-26, exceed
+ *  it and render fine) and that the article translator DID apply,
+ *  cutting that film's English edition to ~30 words a scene. Nothing
+ *  may delete content against this number; it is kept only as a
+ *  measurement of how far a scene runs past one screen of captions. */
 export const CAPTION_BLOCK_MAX_LINES = 4;
 
 /** How many lines `text` wraps to inside the scene caption block.
- *  Shared by the VDSL validator and the article translator so both
- *  measure the SAME thing — a translator that cannot see the limit
- *  cannot respect it. */
+ *  A measurement, not a limit — see CAPTION_BLOCK_MAX_LINES. */
 export function captionBlockLineCount(text: string): number {
   return wrapText(text, CAPTION_LINE_UNITS).length;
 }

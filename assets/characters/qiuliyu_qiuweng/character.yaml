@@ -1,0 +1,41 @@
+schema: character-profile/1
+id: qiuliyu_qiuweng
+name: 邱翁
+identity:
+  era_region: 清代·粤西边地富室
+  role: 丽玉之父，富室主人；以「过毒」俗谋女婿资财；后愧悔
+anchors:
+  face_shape:
+    value: 五十岁上下伟丈夫，长髯过腹，神情由矜持豪爽到愧悔萎缩
+    basis: sourced
+    source: 原文「一偉丈夫，修髯過腹」「翁幾驚伏」「愧欲死」
+  silhouette:
+    value: 高大威严，立阶上的主人家仪态；结尾惊伏叩拜的反差
+    basis: sourced
+    source: 原文「立階上」「灑淚問父母安否？翁咋舌」
+  hair:
+    value: 黑白相间长发束顶，长髯过腹（识别特征，必须画出）
+    basis: sourced
+    source: 原文「修髯過腹」
+  costume:
+    value: 青绿团花宽袖长袍（暗团纹，朱红袖口），皂靴——富室主人体面（定妆设定，以 v1 实拍为准）
+    basis: inferred
+    note: 粤西富室装束为设定；绛红与丽玉嫁衣同系但暗一档。
+  props:
+    value: 朱提五百金（婚约聘资，scene_5 提及）；锦囊绮裙花钿（scene_16 为女妆出）
+    basis: sourced
+    source: 原文「容即代籌朱提五百金」「具錦囊綺裙，花鈿珠玉」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T11:50:09.174Z
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:13:26.610Z

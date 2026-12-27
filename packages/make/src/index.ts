@@ -45,7 +45,6 @@ import {
   providerChain,
   stripReasoning,
   type Provider,
-  withRetry,
 } from "@video/llm";
 import {
   joinSpeech,
@@ -83,6 +82,8 @@ import { planBgmWindows, renderBgmTimeline } from "@video/audio-mix";
 import {
   CloudflareElevenLabsSfxProvider,
   curatedBgmDirectory,
+  EarshotSfxProvider,
+  earshotBinary,
   FileBasedAudioAssetProvider,
   listMoods,
   loadLocalBgmLibrary,
@@ -2474,6 +2475,10 @@ export interface AudioConfigShape {
    *  narration at that level and land the master below -23 LUFS.
    *  Optional — omit to use the mixer default. */
   bgm_attenuation_db?: number;
+  /** Master loudness target in integrated LUFS (two-pass linear loudnorm).
+   *  Optional — omit for the mixer default (-14); null disables
+   *  normalization. */
+  loudness_target_lufs?: number | null;
   pause_between_sentences_sec?: number;
   /** MiniMax pronunciation hints, each `"字词 -> pinyin5"`. Threaded into
    *  every TTS request; the TTS cache key moves only for scenes whose
@@ -2483,9 +2488,14 @@ export interface AudioConfigShape {
   tts_text_substitutions?: string[];
   sfx?: Record<string, string>;
   /** Free-text generation prompts keyed by SFX tag — passed to generation
-   *  providers (cloudflare-elevenlabs) verbatim; lookup providers ignore
-   *  it. Without a prompt the tag itself is templated into the request. */
+   *  providers (earshot, cloudflare-elevenlabs) verbatim; lookup providers
+   *  ignore it. Without a prompt the tag itself is templated into the
+   *  request. */
   sfx_prompts?: Record<string, string>;
+  /** Seconds every SFX cue starts before its scene's narration (0 = at
+   *  narration start). Lets a transition sound land on the cut instead of
+   *  under the first word. Optional — omit for 0. */
+  sfx_lead_sec?: number;
 }
 
 /**
@@ -2566,12 +2576,18 @@ export async function mixOptionsFromAudioConfig(
   if (typeof config.bgm_fade_out_sec === "number") {
     mixOpts.bgmFadeOutSec = config.bgm_fade_out_sec;
   }
+  if (config.loudness_target_lufs !== undefined) {
+    mixOpts.loudnessTargetLufs = config.loudness_target_lufs;
+  }
   // CS-15: the SFX cues live in audio-config.yaml — one of the two
   // human-edit files — but the mix engine only ever read mix.yaml, so
   // every cue declared here was silently dropped: the .wav files were
   // materialised and then never played. Pass them through explicitly.
   if (config.sfx !== undefined) {
     mixOpts.sfx = config.sfx;
+  }
+  if (typeof config.sfx_lead_sec === "number") {
+    mixOpts.sfxLeadSec = config.sfx_lead_sec;
   }
   return mixOpts;
 }
@@ -2582,7 +2598,7 @@ export async function mixOptionsFromAudioConfig(
  * `video preview`, which must sync before validating audio-vs-scene).
  */
 export { syncSceneDurations as syncStoryboardDurations } from "@video/media";
-import { sha256Hex } from "@video/shared";
+import { retry, sha256Hex } from "@video/shared";
 
 /** SRT from the duration-synced storyboard: cue boundaries accumulate the
  * MEASURED scene durations, so captions stay aligned when TTS runs longer
@@ -2846,7 +2862,7 @@ export async function synthesizeSceneAudio(
     let result;
     try {
       const speak = (text: string, voice: string) =>
-        withRetry(
+        retry(
           () =>
             heartbeat(
               itemLabel,
@@ -3122,21 +3138,22 @@ function formatSrtTime(sec: number): string {
 export interface AudioAssetDirs {
   bgmDir?: string;
   sfxDir?: string;
-  /** SFX resolution: auto (default — Cloudflare ElevenLabs when the
-   *  Cloudflare credentials are set, else mock) | cloudflare-elevenlabs |
+  /** SFX resolution: auto (default — local earshot when its CLI is
+   *  installed, else Cloudflare ElevenLabs when the Cloudflare
+   *  credentials are set, else mock) | earshot | cloudflare-elevenlabs |
    *  mock. A set sfxDir always wins — the user's own library outranks
-   *  paid generation. */
-  sfxProvider?: "auto" | "cloudflare-elevenlabs" | "mock";
+   *  generation. */
+  sfxProvider?: "auto" | "earshot" | "cloudflare-elevenlabs" | "mock";
 }
 
 /** Materialize the BGM/SFX tags declared in audio-config.yaml into
  *  assets/audio-assets/{bgm,sfx}/{tag}.wav. SFX resolution order per
- *  tag: sfxDir library (file-based lookup) → Cloudflare ElevenLabs
- *  generation (`elevenlabs/eleven-text-to-sound-v3` via Workers AI —
- *  chosen by --sfx-provider cloudflare-elevenlabs, or auto when the
- *  Cloudflare credentials are in the environment) → mock silent
- *  placeholder so downstream mixing has valid audio. Exported for direct
- *  testing. */
+ *  tag: sfxDir library (file-based lookup) → local earshot rendering
+ *  (chosen by --sfx-provider earshot, or auto when the earshot CLI is
+ *  installed) → Cloudflare ElevenLabs generation
+ *  (`elevenlabs/eleven-text-to-sound-v3` via Workers AI, chosen by
+ *  --sfx-provider cloudflare-elevenlabs or auto with Cloudflare
+ *  credentials) → mock silent placeholder. Exported for direct testing. */
 export async function runAudioAssets(
   projectRoot: string,
   config: AudioConfigShape,
@@ -3195,25 +3212,41 @@ export async function runAudioAssets(
   const sfxProvider = dirs.sfxProvider ?? "auto";
   const cfSfxReady =
     !!process.env.CLOUDFLARE_ACCOUNT_ID && !!process.env.CLOUDFLARE_API_TOKEN;
+  const earshotBin = sfxProvider === "mock" ? null : earshotBinary();
   const modelId = defaultModel("sfx", "cloudflare-elevenlabs");
   for (const [sceneId, tag] of Object.entries(sfx)) {
     const out = path.join(assetsDir, "sfx", `${tag}.wav`);
     if (!existsSync(out)) {
-      const generate =
-        dirs.sfxDir === undefined &&
-        sfxProvider !== "mock" &&
-        (sfxProvider === "cloudflare-elevenlabs" || cfSfxReady);
-      const provider: AudioAssetProvider = generate
-        ? new CloudflareElevenLabsSfxProvider({
-            modelId,
-            ...(sfxPrompts[tag] !== undefined
-              ? { prompt: sfxPrompts[tag] }
-              : {}),
-          })
-        : dirs.sfxDir
-          ? fileBased()
-          : mock();
-      const r = await provider.pickSoundEffect({ tag });
+      let provider: AudioAssetProvider;
+      if (dirs.sfxDir !== undefined) {
+        provider = fileBased();
+      } else if (
+        sfxProvider === "earshot" ||
+        (sfxProvider === "auto" && earshotBin !== null)
+      ) {
+        if (earshotBin === null) {
+          throw new Error(
+            "sfx_provider earshot needs the earshot CLI — install it (uv pip install \"earshot @ git+https://github.com/Leonxlnx/earshot\") or set EARSHOT_BIN",
+          );
+        }
+        provider = new EarshotSfxProvider({ binary: earshotBin });
+      } else if (
+        sfxProvider === "cloudflare-elevenlabs" ||
+        (sfxProvider === "auto" && cfSfxReady)
+      ) {
+        provider = new CloudflareElevenLabsSfxProvider({
+          modelId,
+          ...(sfxPrompts[tag] !== undefined
+            ? { prompt: sfxPrompts[tag] }
+            : {}),
+        });
+      } else {
+        provider = mock();
+      }
+      const r = await provider.pickSoundEffect({
+        tag,
+        ...(sfxPrompts[tag] !== undefined ? { prompt: sfxPrompts[tag] } : {}),
+      });
       const bytes = r.source.startsWith("cloudflare-elevenlabs:")
         ? await mp3BytesToWav(r.bytes)
         : r.bytes;

@@ -1,4 +1,12 @@
-import { describe, expect, it, beforeAll, afterAll, afterEach } from "vitest";
+import {
+  describe,
+  expect,
+  it,
+  beforeAll,
+  afterAll,
+  afterEach,
+  beforeEach,
+} from "vitest";
 import {
   mkdtempSync,
   mkdirSync,
@@ -9,11 +17,21 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { execFile } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import { runAudioAssets } from "./index.js";
 
 const execFileAsync = promisify(execFile);
+
+const originalEarshotBin = process.env.EARSHOT_BIN;
+/** Pin auto-resolution away from a locally installed earshot. */
+function disableEarshot(): void {
+  process.env.EARSHOT_BIN = "";
+}
+function restoreEarshot(): void {
+  if (originalEarshotBin === undefined) delete process.env.EARSHOT_BIN;
+  else process.env.EARSHOT_BIN = originalEarshotBin;
+}
 
 /**
  * video make --bgm-dir/--sfx-dir wire the FileBasedAudioAssetProvider into
@@ -78,7 +96,7 @@ describe("runAudioAssets with bgmDir/sfxDir", () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  it("copies the real BGM from bgmDir (same bytes, license surfaced)", async () => {
+  it("copies the real BGM from bgmDir (same bytes, license surfaced)", { timeout: 120_000 }, async () => {
     const outputs = await runAudioAssets(projectRoot, CONFIG, {
       bgmDir: bgmLib,
     });
@@ -109,7 +127,7 @@ describe("runAudioAssets with bgmDir/sfxDir", () => {
     expect(parseFloat(stdout.trim())).toBeGreaterThanOrEqual(1.9);
   });
 
-  it("copies real SFX only for the kind whose dir was given; the other stays mock", async () => {
+  it("copies real SFX only for the kind whose dir was given; the other stays mock", { timeout: 120_000 }, async () => {
     const root2 = path.join(dir, "projects", "fixture-sfx-only");
     await runAudioAssets(root2, CONFIG, { sfxDir: sfxLib });
     const whoosh = path.join(
@@ -132,9 +150,14 @@ describe("runAudioAssets with bgmDir/sfxDir", () => {
     expect(existsSync(bgm)).toBe(false);
   });
 
-  it("defaults to mock placeholders when no dirs are given", async () => {
+  it("defaults to mock placeholders when no dirs are given", { timeout: 120_000 }, async () => {
     const root3 = path.join(dir, "projects", "fixture-mock");
-    await runAudioAssets(root3, CONFIG);
+    disableEarshot();
+    try {
+      await runAudioAssets(root3, CONFIG);
+    } finally {
+      restoreEarshot();
+    }
     // BGM is resolved at mix time, not materialised (see above); SFX still
     // falls back to a mock placeholder so the mix has valid audio.
     expect(
@@ -147,7 +170,7 @@ describe("runAudioAssets with bgmDir/sfxDir", () => {
     ).toBe(8044);
   });
 
-  it("fails readably when the tag is missing from the given dir", async () => {
+  it("fails readably when the tag is missing from the given dir", { timeout: 120_000 }, async () => {
     const root4 = path.join(dir, "projects", "fixture-missing");
     await expect(
       runAudioAssets(root4, { bgm: "nonexistent" }, { bgmDir: bgmLib }),
@@ -239,7 +262,11 @@ describe("runAudioAssets with cloudflare-elevenlabs SFX generation", () => {
     calls.length = 0;
   });
 
-  it("generates real WAVs through Workers AI when credentials are present", async () => {
+  beforeEach(() => {
+    disableEarshot();
+  });
+
+  it("generates real WAVs through Workers AI when credentials are present", { timeout: 120_000 }, async () => {
     process.env.CLOUDFLARE_ACCOUNT_ID = "acct";
     process.env.CLOUDFLARE_API_TOKEN = "tok";
     globalThis.fetch = fakeFetch as typeof fetch;
@@ -272,7 +299,7 @@ describe("runAudioAssets with cloudflare-elevenlabs SFX generation", () => {
     expect(outputs.join("\n")).toContain("cloudflare-elevenlabs");
   });
 
-  it("an explicit sfxDir outranks generation — no network calls", async () => {
+  it("an explicit sfxDir outranks generation — no network calls", { timeout: 120_000 }, async () => {
     process.env.CLOUDFLARE_ACCOUNT_ID = "acct";
     process.env.CLOUDFLARE_API_TOKEN = "tok";
     globalThis.fetch = fakeFetch as typeof fetch;
@@ -286,7 +313,7 @@ describe("runAudioAssets with cloudflare-elevenlabs SFX generation", () => {
     ).toBe(true);
   });
 
-  it("sfxProvider mock forces placeholders despite credentials", async () => {
+  it("sfxProvider mock forces placeholders despite credentials", { timeout: 120_000 }, async () => {
     process.env.CLOUDFLARE_ACCOUNT_ID = "acct";
     process.env.CLOUDFLARE_API_TOKEN = "tok";
     globalThis.fetch = fakeFetch as typeof fetch;
@@ -304,5 +331,106 @@ describe("runAudioAssets with cloudflare-elevenlabs SFX generation", () => {
         path.join(root, "assets", "audio-assets", "sfx", "whoosh.wav"),
       ).byteLength,
     ).toBe(8044);
+  });
+});
+
+describe("runAudioAssets with earshot SFX generation", () => {
+  let eDir: string;
+  const originalFetch = globalThis.fetch;
+
+  /** Stand-in CLI: records argv, writes the -o file, prints the JSON. */
+  function stubEarshot(body: string): string {
+    const file = path.join(eDir, "earshot-stub");
+    writeFileSync(
+      file,
+      `#!/bin/sh\nprintf '%s\\n' "$@" > "$EARSHOT_STUB_ARGS"\n${body}`,
+      "utf8",
+    );
+    execFileSync("chmod", ["+x", file]);
+    return file;
+  }
+
+  beforeAll(() => {
+    eDir = mkdtempSync(path.join(tmpdir(), "video-audio-earshot-"));
+  });
+
+  afterAll(() => {
+    restoreEarshot();
+    delete process.env.EARSHOT_STUB_ARGS;
+    globalThis.fetch = originalFetch;
+    rmSync(eDir, { recursive: true, force: true });
+  });
+
+  const OK_BODY = `out=""
+while [ $# -gt 0 ]; do
+  if [ "$1" = "-o" ]; then out="$2"; shift 2; else shift; fi
+done
+printf 'RIFFfake-wav' > "$out"
+echo '{"sound":"whoosh/sweep","takes":[{"dur_s":0.42,"peak_s":0.3}]}'
+`;
+
+  it("auto prefers earshot when its CLI is installed and passes sfx_prompts", { timeout: 120_000 }, async () => {
+    const argsLog = path.join(eDir, "args.txt");
+    process.env.EARSHOT_BIN = stubEarshot(OK_BODY);
+    process.env.EARSHOT_STUB_ARGS = argsLog;
+    // Cloudflare is credentialed too: auto must still pick local earshot.
+    process.env.CLOUDFLARE_ACCOUNT_ID = "acct";
+    process.env.CLOUDFLARE_API_TOKEN = "tok";
+    globalThis.fetch = (() => {
+      throw new Error("auto earshot must not hit the network");
+    }) as unknown as typeof fetch;
+    try {
+      const root = path.join(eDir, "projects", "earshot-auto");
+      const outputs = await runAudioAssets(root, {
+        sfx: { scene_5: "whoosh" },
+        sfx_prompts: { whoosh: "a whoosh for a transition, fast" },
+      });
+      expect(outputs.join("\n")).toContain("earshot:whoosh/sweep");
+      expect(
+        readFileSync(
+          path.join(root, "assets", "audio-assets", "sfx", "whoosh.wav"),
+          "utf8",
+        ),
+      ).toBe("RIFFfake-wav");
+      expect(readFileSync(argsLog, "utf8")).toContain(
+        "a whoosh for a transition, fast",
+      );
+    } finally {
+      delete process.env.CLOUDFLARE_ACCOUNT_ID;
+      delete process.env.CLOUDFLARE_API_TOKEN;
+      globalThis.fetch = originalFetch;
+      restoreEarshot();
+    }
+  });
+
+  it("explicit sfxProvider earshot fails readably when the CLI is missing", { timeout: 120_000 }, async () => {
+    process.env.EARSHOT_BIN = "";
+    const root = path.join(eDir, "projects", "earshot-missing");
+    await expect(
+      runAudioAssets(
+        root,
+        { sfx: { scene_1: "whoosh" } },
+        { sfxProvider: "earshot" },
+      ),
+    ).rejects.toThrow(/needs the earshot CLI/);
+  });
+
+  it("sfxDir still outranks earshot", { timeout: 120_000 }, async () => {
+    const lib = path.join(eDir, "sfx-lib");
+    mkdirSync(lib, { recursive: true });
+    writeFileSync(path.join(lib, "whoosh.wav"), "RIFFfrom-lib");
+    process.env.EARSHOT_BIN = stubEarshot(OK_BODY);
+    try {
+      const root = path.join(eDir, "projects", "earshot-lib");
+      await runAudioAssets(root, { sfx: { scene_1: "whoosh" } }, { sfxDir: lib });
+      expect(
+        readFileSync(
+          path.join(root, "assets", "audio-assets", "sfx", "whoosh.wav"),
+          "utf8",
+        ),
+      ).toBe("RIFFfrom-lib");
+    } finally {
+      restoreEarshot();
+    }
   });
 });

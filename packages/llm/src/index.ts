@@ -1,5 +1,5 @@
 export {
-  CHAT_PROVIDERS,
+  BUILTIN_CHAT_PROVIDERS,
   MODEL_KINDS,
   declaredCompat,
   defaultModel,

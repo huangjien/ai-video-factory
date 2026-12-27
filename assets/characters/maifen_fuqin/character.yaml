@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: maifen_fuqin
+name: 公子之父
+identity:
+  era_region: 南朝宋·江南富户宅院与集市（《幽明录·买粉儿》）
+  role: 富户家主，公子之父
+anchors:
+  face_shape:
+    value: 五十岁上下的中年男子，方圆脸，眉目稳重，唇上留短须，神情慈爱而忧伤
+    basis: inferred
+    note: 原文只以「父母」称之，面相为定妆设定。
+  silhouette:
+    value: 身量中等，肩宽，站坐都很端正
+    basis: inferred
+    note: 富户家主的姿态设定。
+  hair:
+    value: 黑发夹杂灰白，束发戴一顶素色巾帽
+    basis: inferred
+    note: 南朝中年士庶男子的素巾设定，无官帽。
+  costume:
+    value: 深褐色交领宽袖长袍，内露米白中衣领，腰束深色布带，脚穿黑布履
+    basis: sourced
+    source: 改编稿 scene_2「衣着考究的中年夫妇」、scene_24「公子的父亲」；颜色与形制为定妆设定。
+  props:
+    value: 一只从木箱中取出的微旧白色胡粉纸包
+    basis: sourced
+    source: 改编稿 scene_24「拿着从木箱中取出的粉包」、scene_25「把微微发旧的纸包放在粉铺柜台上」。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T23:57:28.643Z

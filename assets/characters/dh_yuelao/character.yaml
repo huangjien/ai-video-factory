@@ -1,0 +1,33 @@
+schema: character-profile/1
+id: dh_yuelao
+name: 月下老人
+identity:
+  era_region: Tang literary tale
+  role: moonlight ledger reader
+anchors:
+  face:
+    value: About 70, white hair, full white beard, kind weathered face, gazing
+      forward, slightly stooped
+    basis: inferred
+    note: 原文仅「老人倚布囊」；白发白须参照后世月老定型，属美术回溯。
+  costume:
+    value: Faded moon-white wide-sleeved robe; large grey cloth sack he leans on;
+      empty hands holding nothing
+    basis: inferred
+    note: 布囊与婚牍是核心道具，逐镜一致；拄杖是后世月老形象，本片不锁。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: approved
+    file: refs/gongbi/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-27T05:41:05.251Z

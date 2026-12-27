@@ -72,6 +72,26 @@ directories, the output directory, and the workflow state file.
 The project starts in the `DRAFT` state. Workflow state lives in
 `state.yaml`; every tool call leaves a record under `runs/`.
 
+`state.yaml` is also the **single consolidated progress + time file**. The
+CLI updates its `progress:` block after every invocation (and `video status`
+refreshes it before printing), joining what used to be spread across
+`state.yaml`, `checkpoints/*.yaml`, `runs/*.yaml` and `backlog*.yaml`:
+
+- `stages` — fine-grained state machine (`scaffold`, `draft`,
+  `script-review`, `characters`, `storyboard-frames`, `approve-*`, `audio`,
+  `make-zh`, `review`, `final`, `translate-en`, `vertical`, `shorts`,
+  `publish-*`, …), each with `status` (`pending|in_progress|done|failed`),
+  `runs`, `duration_sec`, timestamps, and `substeps` (the `make-*` journal
+  steps such as `tts`, `generate-visuals`, `render-preview`, `mix`).
+- `active_sec` / `by_stage` — measured machine work time (sum of top-level
+  command/run durations; sub-steps are breakdown only, never double counted).
+  `span_sec` is first-evidence → last-evidence and includes human idle time.
+  Historical runs are backfilled once; later commands append to `invocations`.
+- `approvals` (human gates), `links` (publish URLs from the backlog),
+  `current` (last work command) and `invocations` (the time ledger).
+
+`video status` prints `Time: <active> active · span <span> · current <stage>`.
+
 ### 2.2 Draft
 
 `video draft <topic>` is the single LLM call. It writes:
@@ -144,6 +164,14 @@ these keys in `article.md` change what the render produces:
 
 Read `article.md` — it is mirrored into `storyboard.yaml`, so what you
 approve is what renders. Then `video approve storyboard --cwd <project>`.
+
+**Completion-rate forecast.** Every quality gate (`video draft`'s article judge
+per attempt, `video review`, `video qa`) and the final outputs (`video make`,
+`video final`) print one shared line:
+`forecast: 完播预估 ≈ X% (带宽 X±3pp) · 均看 ≈ Ns · 视频号·文学横屏基线 27−秒/20`.
+The curve is the 2026-12-24 five-point fit from `docs/analytics/2026-12-24-report.md`:
+completion% ≈ 27 − durationSec/20, ±3pp reading band, ≥20% target ⇒ ≤130 s budget.
+Duration-driven only — it does not score topic or hook quality.
 
 ### 2.4 Make
 
@@ -526,6 +554,25 @@ BGM has no provider service. Tags resolve against the curated library in
 dynamic range, and scenario notes. A project-local `assets/audio-assets/bgm/`
 shadows the workspace library.
 
+**SFX source and timing.** With no `--sfx-dir`, an SFX tag is rendered
+locally by [earshot](https://github.com/Leonxlnx/earshot) when its CLI is
+installed (`$EARSHOT_BIN`, `~/.venvs/earshot/bin/earshot`, or `earshot` on
+PATH; set `EARSHOT_BIN=""` to disable it), else generated through Cloudflare
+ElevenLabs when Cloudflare credentials are set, else a silent mock
+placeholder. `sfx_prompts` feeds the tag's request words verbatim
+(`sfx_prompts: { whoosh: "a whoosh for a transition, fast, wide" }`).
+`sfx_lead_sec` starts every cue that many seconds before its scene's narration
+so a transition lands on the cut instead of under the first word
+(`null`/omitted = 0). `--bgm-dir`/`--sfx-dir` still wins over generation.
+
+**Master loudness.** The mixed programme is normalized to -14 LUFS integrated
+(true peak -1 dBTP) by default — YouTube's reference level, shared by Bilibili
+and WeChat. Normalization is two-pass linear: the mixer measures the mixed
+WAV with ffmpeg's `loudnorm`, then applies one gain for the whole programme so
+the dynamics stay as mixed. A silent mix measures -inf and skips normalization.
+Override the target in `audio-config.yaml` with `loudness_target_lufs: -16`
+(or `null` to disable; the `video mix` output line prints the level applied).
+
 > **Legacy: `audio-assets/mix.yaml`.** In v0.3.5 the mix was configured by
 > `audio-assets/mix.yaml` (`bgm:`, `sfx:`, `bgm_fade_in_sec:`,
 > `bgm_fade_out_sec:`). The pipeline has never written that file since
@@ -656,6 +703,23 @@ removed; if you replace it, run `python3 scripts/make-brand-icon-transparent.py`
 to cut the background out again (it fits the gradient, then un-mixes the
 edge pixels so no fringe survives). `packages/video-renderer/src/brand-icon-alpha.test.ts`
 fails the build if the icon loses its alpha channel.
+
+**Brand signature.** `style.brand.signature` (or the workspace `brand.yaml`)
+picks the film's opening/closing motion — used ONLY on the head and tail
+frames, never between scenes, and replacing the plain black edge fade:
+
+| value | opening | closing |
+| --- | --- | --- |
+| `ink-seal` | ink drop blooms the first frame out of ink black | cinnabar seal stamps, then paper absorbs the picture edge-inward |
+| `page-fold` | book leaf (with seal) swings open on the left spine | the leaf swings shut over the last frame |
+| `cinnabar-sweep` | ragged dry-brush cinnabar stroke wipes the paper away left→right | the stroke wipes back and closes four cinnabar corner brackets |
+
+Each act runs 1.4 s at any fps (`SIGNATURE_DURATION_SEC`). The cinnabar seal
+carries either the brand icon's alpha silhouette (`signature_seal: icon` —
+a 白文印, matching the corner watermark) or a glyph (`signature_seal: glyph`,
+`signature_glyph: "志"`, defaulting to the first CJK character of
+`brand.name`). Omitted `signature` = the old black edge fade. Rendering is
+deterministic SVG/CSS — no new assets.
 
 Named BGM tracks come from the curated library in `assets/bgm/`, which
 `music.json` indexes with measured duration, loudness, dynamic range, and
@@ -810,7 +874,7 @@ projects/<slug>/
 ├── audio-config.yaml                ⭐ human edits: voice / bgm / sfx / fades
 ├── storyboard/storyboard.yaml       derived from article.md; per-scene duration re-measured after TTS
 ├── vdsl/vdsl.yaml                   normalized compiled VDSL (deterministic)
-├── state.yaml                       workflow state machine (10 states)
+├── state.yaml                       workflow state machine + consolidated progress/time ledger
 ├── checkpoints/<stage>.yaml         human-gate audit trail
 ├── checkpoints/visuals.yaml         approved image set, when the v0.8 gate is armed
 ├── runs/<run-id>.yaml               per-LLM and per-tool run records

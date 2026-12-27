@@ -83,6 +83,11 @@ const MAX_FILE_CHARS = 12000;
 const MAX_TOPICS_PER_DOC = 10;
 /** The demand pass asks for a few topics per lane, not a reading list. */
 const DEMAND_TOPICS_PER_LANE = 3;
+/** Bound each chat call — same convention as backlog-judge-panel's
+ *  CALL_TIMEOUT_MS. Without it a stalled connection idles on the
+ *  provider's 40-minute default per call (2026-12-27: a GLM hang
+ *  burned a whole harvest run on one dead socket). */
+const CALL_TIMEOUT_MS = 240_000;
 /** Lanes per run. Two is what the wait allows (measured 2026-11-25: a
  *  reasoning model needs minutes per lane), and a weekly run fills the
  *  backlog a lane at a time. */
@@ -444,11 +449,23 @@ export async function runBacklogHarvest(
     allPrompts.push(messages[1]?.content ?? "");
     let reply: string | undefined;
     try {
-      reply = (await provider.chat({ messages, temperature: 0.4 })).content;
+      reply = (
+        await provider.chat({
+          messages,
+          temperature: 0.4,
+          timeoutMs: CALL_TIMEOUT_MS,
+        })
+      ).content;
     } catch (err) {
       if (fallback !== undefined) {
         try {
-          reply = (await fallback.chat({ messages, temperature: 0.4 })).content;
+          reply = (
+            await fallback.chat({
+              messages,
+              temperature: 0.4,
+              timeoutMs: CALL_TIMEOUT_MS,
+            })
+          ).content;
           servedName = fallbackName ?? chosenName;
         } catch {
           console.error(`${MARK_FAIL} ${doc.rel}: both providers failed`);
@@ -574,11 +591,19 @@ export async function runBacklogHarvest(
       ];
       allPrompts.push(messages[1]?.content ?? "");
       try {
-        const out = await demandProvider.chat({ messages, temperature: 0.6 });
+        const out = await demandProvider.chat({
+          messages,
+          temperature: 0.6,
+          timeoutMs: CALL_TIMEOUT_MS,
+        });
         return { target, reply: out.content as string | undefined };
       } catch (err) {
         try {
-          const out = await demandFallback.chat({ messages, temperature: 0.6 });
+          const out = await demandFallback.chat({
+            messages,
+            temperature: 0.6,
+            timeoutMs: CALL_TIMEOUT_MS,
+          });
           servedName = demandCfg.fallback ?? demandCfg.primary;
           return { target, reply: out.content as string | undefined };
         } catch {

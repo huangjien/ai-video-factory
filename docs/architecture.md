@@ -10,9 +10,9 @@ the v0.1 codebase mapping lives in `docs/architecture-v01-map.md`.
 1. **Scene is the minimal editable unit** — scenes render to their own MP4
    cache (`scenes/`, `scenes-draft/`), keyed by fragment content hash;
    editing scene-007 re-renders only scene-007.
-2. **Third-party skills never reach the core data model** — `@video/motion`'s
-   `IartSkillAdapter` is the only reader of `.agents/skills/`; skill
-   formats never leak into VDSL.
+2. **Third-party skills never reach the core data model** — skill content
+   reaches agents as prompt context only; no package reads
+   `.agents/skills/`, and skill formats never leak into VDSL.
 3. **Remotion is the renderer, not the planner** — agents produce
    structured specs; Remotion rasterizes.
 4. **Human approval is workflow state** — `checkpoints/<stage>.yaml` with
@@ -47,8 +47,7 @@ flowchart TD
     wf["@video/workflow — 10-state machine<br/>checkpoints · scene versions · run records"]
 
     subgraph decideG["1 · decide — LLM agents write structured specs"]
-        agentPkgs["@video/agent-storyboard · research · script ·<br/>review · youtube (per-role provider routing)"]
-        motionPkg["@video/motion — motion heuristics · planSceneMotion"]
+        agentPkgs["@video/agent-storyboard · research ·<br/>review · youtube (per-role provider routing)"]
     end
 
     vdsl["@video/vdsl — zod validation + deterministic compiler<br/>→ vdsl.yaml + RenderPlan"]
@@ -70,7 +69,6 @@ flowchart TD
     cli --> wf
     wf --> agentPkgs
     agentPkgs --> vdsl
-    motionPkg --> vdsl
     vdsl --> renderG
     themePkg --> componentsPkg
     assetsG --> renderG

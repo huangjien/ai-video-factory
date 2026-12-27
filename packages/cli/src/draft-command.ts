@@ -1,4 +1,8 @@
 import type { Command } from "commander";
+import {
+  articleMarkdownDurationSec,
+  forecastLine,
+} from "./completion-forecast-line.js";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
@@ -1069,6 +1073,12 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
               console.log(
                 `  review ${a.attempt}/${total}${mode}: overall=${s.computed.overall_score} grade=${s.computed.grade} coverage=${s.computed.coverage}% → ${s.total}/100${blockerNote}  ${verdict}`,
               );
+              const attemptForecast = forecastLine(
+                articleMarkdownDurationSec(a.markdown) ?? duration,
+              );
+              if (attemptForecast !== null) {
+                console.log(`    ${attemptForecast}`);
+              }
             } else {
               console.error(
                 `  ! article judge failed (attempt ${a.attempt}): ${(a.scoreError ?? "").slice(0, 140)}`,
@@ -1329,6 +1339,19 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
       );
       audioPlanHint = `edit article.md and set audio options in audio-config.yaml`;
     }
+  }
+  const finalDuration =
+    (parsedArticle !== null
+      ? parsedArticle.scenes.reduce(
+          (sum, scene) => sum + (scene.duration ?? 0),
+          0,
+        )
+      : 0) || duration;
+  const finalForecast = forecastLine(
+    Number.isFinite(finalDuration) && finalDuration > 0 ? finalDuration : null,
+  );
+  if (finalForecast !== null) {
+    console.log(`  ${finalForecast}`);
   }
   console.log(`  next: ${audioPlanHint}`);
   return 0;

@@ -148,13 +148,21 @@ export interface BacklogEntry {
   /** The panel judge's verdict, stamped by `video backlog judge`. An
    *  entry with a score is never re-judged — the panel only ranks the
    *  unjudged ones (`video backlog judge --refresh` clears the scores
-   *  first). Score 1–100, higher is better (mean panel place inverted);
-   *  `rank` is the place in that judge run's own ordering. */
+   *  first). Score 1-100, higher is better (mean panel place inverted);
+   *  `rank` is the place in that judge run's own ordering.
+   *  `absolute` is the objective production-value score — the mean of
+   *  the answering editors' anchored 0-100 rubric (five dimensions ×
+   *  20), comparable across runs, unlike `score` which is a within-run
+   *  rank. `absolute_by` keeps each editor's own score and
+   *  `absolute_spread` their max-min disagreement for auditing. */
   judge?: {
     score: number;
     rank: number;
     eligible: boolean;
     judged_at: string;
+    absolute?: number;
+    absolute_by?: Record<string, number>;
+    absolute_spread?: number;
   };
 }
 

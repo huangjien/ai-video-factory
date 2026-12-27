@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: xuewei_chili
+name: 东潭赤鲤（薛伟鱼形）
+identity:
+  era_region: 唐·乾元元年·青城江东潭
+  role: 东潭赤鲤——薛伟的鳞化之身，被钓被提被斩的主角之鱼
+anchors:
+  body_shape:
+    value: 长身侧扁鲤鱼，通身橙红如朱，鳞缘金边，尾鳍透亮
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 「東潭赤鯉」为底本明文；体量取门吏笑言「三四斤餘」一路（明抄本「好大」）
+  face:
+    value: 眼大而圆，眼中有人的惊惶哀求；口部开合明显
+    basis: inferred
+    note: 底本「皆見其口動，實無聞焉」为机制明文；眼含人情为设定
+  marks:
+    value: 腮边一道麻绳勒痕（scene_12 起）
+    basis: inferred
+    note: 「以繩貫腮」为底本明文；勒痕为延续识别的设定
+  costume:
+    value: 无（鱼形）
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: —
+  props:
+    value: 无
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: —
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T20:42:49.441Z

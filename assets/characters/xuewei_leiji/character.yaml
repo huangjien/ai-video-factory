@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: xuewei_leiji
+name: 雷济
+identity:
+  era_region: 唐·乾元元年·蜀州青城县
+  role: 县尉，三君之一，结尾投箸终身不食
+anchors:
+  face_shape:
+    value: 四十上下精瘦马脸，高颧骨，薄唇短须
+    basis: inferred
+    note: 底本无容貌描写，为设定；精瘦高颧用于区分
+  silhouette:
+    value: 高瘦肩窄，坐时前倾
+    basis: inferred
+    note: 设定
+  hair:
+    value: 皂色幞头，发际线高
+    basis: inferred
+    note: 唐制为设定
+  costume:
+    value: 蓝青圆领窄袖袍，皂革带，乌皮靴；识别色＝蓝青
+    basis: inferred
+    note: 唐制青袍系为设定；「尉」为底本明文
+  props:
+    value: 赌具（scene_15）、筷子（scene_3/19/20）
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 方博为底本明文
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T20:42:50.023Z

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAT_PROVIDERS, declaredCompat } from "./config.js";
+import { BUILTIN_CHAT_PROVIDERS, declaredCompat } from "./config.js";
 import { CHAT_REGISTRY, chatKeyEnv, chatProviderFor } from "./registry.js";
 import { GLMProvider } from "./glm.js";
 import { OpenAICompatProvider } from "./openai-compat.js";
@@ -7,12 +7,12 @@ import { OpenAICompatProvider } from "./openai-compat.js";
 describe("CHAT_REGISTRY — builtins + llm.yaml openai_compat dispatch", () => {
   it("the builtin registry covers the builtin union exactly", () => {
     expect(Object.keys(CHAT_REGISTRY).sort()).toEqual(
-      [...CHAT_PROVIDERS].sort(),
+      [...BUILTIN_CHAT_PROVIDERS].sort(),
     );
   });
 
   it("every builtin resolves a key env from the registry", () => {
-    for (const name of CHAT_PROVIDERS) {
+    for (const name of BUILTIN_CHAT_PROVIDERS) {
       expect(chatKeyEnv(name)).toMatch(/_API_KEY$/);
     }
   });
@@ -42,7 +42,7 @@ describe("CHAT_REGISTRY — builtins + llm.yaml openai_compat dispatch", () => {
   });
 
   it("every builtin registry entry's key env is a non-empty string", () => {
-    for (const name of CHAT_PROVIDERS) {
+    for (const name of BUILTIN_CHAT_PROVIDERS) {
       expect(CHAT_REGISTRY[name].keyEnv.length).toBeGreaterThan(0);
     }
   });

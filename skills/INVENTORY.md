@@ -48,6 +48,16 @@ skills that meet generated stills (`explainer-video`,
 `motion-background`, `shot-composition`, `color-motion`,
 `motion-art-direction`).
 
+## Standalone writing skill (2026-12-27)
+
+`humanizer-zh` (`ai-zixun/humanizer-zh`, MIT, 1 skill) — interactive Chinese
+de-AI-flavor editing (「去 AI 味」), for hand-polishing articles and platform
+metadata. NOT wired into the pipeline: the pipeline's no-machine-prose rules
+live in `packages/prompts/prompts/draft-article.md` §1a and
+`translate-style-zh.md`, which carry the punctuation/terminology subset
+adapted from this skill. Do not apply it to narration drafts wholesale —
+it does not know the 220–240 chars/min pacing target.
+
 ## House rules (from the installer + plan §29)
 
 1. Skills run with full agent permissions — review any skill's scripts before invoking them (installer's own warning).

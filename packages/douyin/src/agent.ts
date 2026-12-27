@@ -21,11 +21,6 @@ export class DouyinError extends Error {
   }
 }
 
-/** Pull the YAML body out of a fenced block, or accept a bare document. */
-export function extractYaml(content: string): string {
-  return extractFencedYaml(content);
-}
-
 export interface CallDouyinResult {
   douyin: DouyinPackage;
   /** Which path produced the package. `fallback` is a degraded but valid

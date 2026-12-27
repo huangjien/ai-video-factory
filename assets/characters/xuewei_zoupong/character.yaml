@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: xuewei_zoupong
+name: 邹滂
+identity:
+  era_region: 唐·乾元元年·蜀州青城县
+  role: 县丞，三君之一，结尾投箸终身不食
+anchors:
+  face_shape:
+    value: 五十上下圆脸微胖，络腮短须，眼细有神
+    basis: inferred
+    note: 底本无容貌描写，为设定；年长微胖用于与雷济、裴寮区分
+  silhouette:
+    value: 微胖宽肩，坐姿松散倚坐
+    basis: inferred
+    note: 设定
+  hair:
+    value: 皂色软脚幞头，鬓角花白
+    basis: inferred
+    note: 唐制为设定
+  costume:
+    value: 深青圆领窄袖袍，皂革带，乌皮靴；识别色＝深青
+    basis: inferred
+    note: 唐低品官青袍为设定；「丞」为底本明文
+  props:
+    value: 赌具（樗蒲/骰盅，scene_15）、筷子（scene_3/19/20）
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 方博为底本明文，赌具形制为设定
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T20:42:49.731Z

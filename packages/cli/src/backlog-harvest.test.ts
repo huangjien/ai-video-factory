@@ -544,6 +544,26 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
     ]);
   });
 
+  it("bounds every chat call with the 4-minute ceiling", async () => {
+    // 2026-12-27: an unbounded call idled 40+ minutes on one stalled GLM
+    // socket and burned a whole harvest run. Both passes must pass
+    // timeoutMs — the provider default is LLM_TIMEOUT_MS (40 min).
+    const root = mkFixture();
+    writeSnapshot(root);
+    chatMock.mockResolvedValue({
+      content: reply([
+        { topic: "为什么停火线能冻结几十年", why: "机制反直觉" },
+      ]),
+    });
+    captureConsole();
+    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    // Both passes fired: document extraction and the demand lane.
+    expect(chatMock.mock.calls.length).toBeGreaterThanOrEqual(2);
+    for (const call of chatMock.mock.calls) {
+      expect(call[0]).toMatchObject({ timeoutMs: 240_000 });
+    }
+  });
+
   it("asks for at most three topics per lane", async () => {
     const root = mkFixture();
     writeSnapshot(root);

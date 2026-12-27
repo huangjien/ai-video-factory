@@ -1,4 +1,5 @@
-import { defaultModel, withRetry } from "@video/llm";
+import { defaultModel } from "@video/llm";
+import { retry } from "@video/shared";
 import {
   ImageGenerationError,
   type ImageProvider,
@@ -185,7 +186,7 @@ export class OpenAIImageProvider implements ImageProvider {
         this.name,
       );
     }
-    const data = await withRetry(
+    const data = await retry(
       async () => {
         const payload = {
           model: this.defaultModel,
@@ -262,7 +263,7 @@ export class OpenAIImageProvider implements ImageProvider {
       },
       {
         isRetriable: (err) => !/OpenAI image API 4\d\d/.test(String(err)),
-        sleeps: this.retrySleeps,
+        delaysMs: this.retrySleeps,
       },
     );
     if (data.error) {

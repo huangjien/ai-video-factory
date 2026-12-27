@@ -3,7 +3,8 @@ import { stringify } from "yaml";
 import { describe, expect, it } from "vitest";
 import type { ChatRequest, ChatResponse, Provider } from "@video/llm";
 
-import { callBilibili, extractYaml } from "./agent.js";
+import { extractFencedYaml } from "@video/llm";
+import { callBilibili } from "./agent.js";
 import { buildBilibiliMessages } from "./prompt.js";
 
 function fakeProvider(respond: () => string): Provider {
@@ -74,9 +75,9 @@ describe("buildBilibiliMessages", () => {
   });
 });
 
-describe("extractYaml", () => {
+describe("extractFencedYaml", () => {
   it("reads the fenced block the model answered with", () => {
-    expect(extractYaml(goodYaml)).toContain("title:");
+    expect(extractFencedYaml(goodYaml)).toContain("title:");
   });
 });
 

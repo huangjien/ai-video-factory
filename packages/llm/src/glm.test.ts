@@ -19,9 +19,6 @@ function listen(server: Server): Promise<{ url: string; port: number }> {
     });
   });
 }
-// The headers-timeout fallback is gated by the shared undici Agent, whose
-// ceiling is read from LLM_HTTP_TIMEOUT_MS on first fetch (http.ts — the
-// agent is created lazily, so this must be set before the first request).
 // 1 s keeps the stall test quick; every other request in this file hits
 // a local mock that answers immediately, well inside that ceiling.
 process.env["LLM_HTTP_TIMEOUT_MS"] = "1000";

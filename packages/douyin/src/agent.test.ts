@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { ChatRequest, ChatResponse, Provider } from "@video/llm";
 
-import { callDouyin, extractYaml } from "./agent.js";
+import { extractFencedYaml } from "@video/llm";
+import { callDouyin } from "./agent.js";
 import { buildDouyinMessages } from "./prompt.js";
 
 function fakeProvider(respond: () => string): Provider {
@@ -72,9 +73,9 @@ describe("buildDouyinMessages", () => {
   });
 });
 
-describe("extractYaml", () => {
+describe("extractFencedYaml", () => {
   it("reads the fenced block the model answered with", () => {
-    expect(extractYaml(goodYaml)).toContain("title:");
+    expect(extractFencedYaml(goodYaml)).toContain("title:");
   });
 });
 

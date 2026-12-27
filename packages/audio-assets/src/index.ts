@@ -10,6 +10,11 @@ export {
 } from "./schemas.js";
 export { CloudflareElevenLabsSfxProvider } from "./cloudflare-elevenlabs.js";
 export {
+  EarshotSfxProvider,
+  earshotBinary,
+  parseEarshotResult,
+} from "./earshot.js";
+export {
   FileBasedAudioAssetProvider,
   MockAudioAssetProvider,
   SUPPORTED_AUDIO_EXTENSIONS,

@@ -301,7 +301,12 @@ describe("synthesizeSceneAudio — the scene pool", () => {
       text(2),
       new TTSError("MiniMax T2A error 1004: auth", "minimax-tts", 1004),
     );
-    await new Promise<void>((resolve) => setImmediate(resolve));
+    // Give the rejection chain room to propagate before asserting the
+    // pool has NOT settled: one setImmediate tick is racy under parallel
+    // workers, so drain ten macrotask turns of margin.
+    for (let i = 0; i < 10; i += 1) {
+      await new Promise<void>((resolve) => setImmediate(resolve));
+    }
     const settledEarly = settled.mock.calls.length;
     provider.finish(text(1));
     await failure;

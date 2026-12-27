@@ -1,0 +1,25 @@
+schema: character-profile/1
+id: dh_weigu
+name: 韦固
+identity:
+  era_region: Tang China, 807 CE, Songzhou
+  role: young scholar protagonist
+anchors:
+  face:
+    value: About 22, clean-shaven, narrow eager face, dark eyes, black topknot,
+      black futou cap, lean build
+    basis: inferred
+    note: 原文仅称「杜陵韦固，少孤」；年龄、面容为美术推断。无须以与月下老人区分。
+  costume:
+    value: Green-blue round-collar robe, dark sash, black boots, cloth travel bag on
+      back
+    basis: inferred
+    note: 全片统一青袍，不换装；十四年跨度由旁白交代，不做老年变体（成片只演青年段）。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-27T05:41:05.036Z

@@ -10,9 +10,9 @@ import {
   clampChars,
   deriveCategory,
   deriveTags,
-  extractYaml,
   renderChecklist,
 } from "./index.js";
+import { extractFencedYaml } from "@video/llm";
 import type { Provider } from "@video/llm";
 import { callBilibili } from "./index.js";
 
@@ -129,13 +129,13 @@ describe("buildFallbackPackage", () => {
   });
 });
 
-describe("extractYaml", () => {
+describe("extractFencedYaml", () => {
   it("unwraps a fenced block", () => {
-    expect(extractYaml("blah\n```yaml\ntitle: x\n```")).toBe("title: x");
+    expect(extractFencedYaml("blah\n```yaml\ntitle: x\n```")).toBe("title: x");
   });
 
   it("accepts a bare document", () => {
-    expect(extractYaml("title: x")).toBe("title: x");
+    expect(extractFencedYaml("title: x")).toBe("title: x");
   });
 });
 

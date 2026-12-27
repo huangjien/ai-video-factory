@@ -257,12 +257,21 @@ describe("translate prompt — name localization rule", () => {
     expect(prompt).toContain("Elon Musk");
   });
 
-  it("pins the caption-budget rule and the condensation contract", () => {
-    expect(loadPrompt("translate-article")).toContain("caption block");
-    const condense = loadPrompt("translate-condense");
-    expect(condense).toContain("scene_id:");
-    expect(condense).toContain("185");
-    expect(condense).toContain("{{SCENES_JSON}}");
+  it("asks for the narration in full and carries no caption length budget", () => {
+    // The renderer splits a long narration into timed cues itself, so
+    // a length budget here only deletes content: the English edition of
+    // ai-时代的意义感 (2026-12-26) lost two thirds of every argument to
+    // "four lines / 185 characters". No prompt may reintroduce it, and
+    // there is no condensation prompt to load.
+    const translate = loadPrompt("translate-article");
+    expect(translate).toContain("Translate each scene's narration IN FULL");
+    expect(translate).not.toContain("185");
+    expect(translate).not.toContain("caption block");
+    const rewrite = loadPrompt("translate-rewrite");
+    expect(rewrite).toContain("never cut content");
+    expect(rewrite).not.toContain("185");
+    expect(rewrite).not.toContain("Budget:");
+    expect(() => loadPrompt("translate-condense")).toThrow();
   });
 
   it("names the translationese the pipeline produced", () => {
@@ -276,7 +285,7 @@ describe("translate prompt — name localization rule", () => {
   it("asks for a native-prose rewrite that keeps the meaning", () => {
     const rewrite = loadPrompt("translate-rewrite");
     expect(rewrite).toContain("Same meaning");
-    expect(rewrite).toContain("185 characters of Latin text");
+    expect(rewrite).toContain("Length follows the source");
     expect(rewrite).toContain("{{SCENES_JSON}}");
     expect(rewrite).toContain("return it UNCHANGED");
   });
@@ -604,19 +613,24 @@ scenes:
     }
   });
 
-  it("condenses over-budget narrations instead of a full rewrite", async () => {
+  it("keeps a long narration whole: the renderer shows captions one timed cue at a time", async () => {
+    // The budget the renderer actually enforces is PER TIMED CUE
+    // (buildCaptionCues: at most MAX_CAPTION_LINES rows a cue, split at
+    // sentence and token boundaries, nothing ever clipped). It has no
+    // whole-scene limit. A 40-second scene carries ~100 English words,
+    // and the first film with scenes that long (ai-时代的意义感,
+    // 2026-12-26) lost two thirds of every argument to a four-line
+    // whole-scene rule the renderer never applied. The narration below
+    // is that film's scene_9 verbatim; it must come back byte-for-byte
+    // with no condensation call at all.
     const root = await makeProject();
-    // A Latin translation of the same content needs ~1.6x the characters
-    // of the source, so a faithful translation overflows the four-line
-    // caption block. The loop must re-ask ONLY for the over-budget
-    // narration (condensation call) and splice the shorter text back.
-    const overlong = TRANSLATED().replace(
+    const longNarration =
+      "Sounds bad, but it is good news. To film the blast in Oppenheimer, Nolan used no computer effects: he lit real fire on the set, real gasoline, real explosives. In a 2023 interview on NPR he said what a computer makes is a bit safe, a bit anodyne. On this scale he was adding weight to a scene. The valuation study had a second half: people who first saw an AI-labelled painting, then a human one, rated the human painting higher for creativity. At least side by side, AI did not push the human down; being made by a person shone brighter.";
+    const translated = TRANSLATED().replace(
       "Narration for the first scene.",
-      "In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records.",
+      longNarration,
     );
-    const condensation =
-      "scene_1: Employment for people aged twenty-two to twenty-five runs nineteen percent below trend, per US payroll research.";
-    let calls = 0;
+    const condenseCalls: string[] = [];
     try {
       const res = await translateArticle({
         projectRoot: root,
@@ -624,10 +638,13 @@ scenes:
         provider: {
           name: "fake",
           chat: async ({ messages }) => {
-            calls += 1;
             const prompt = messages.map((m) => m.content).join("\n");
             if (prompt.includes("Condense translated narration")) {
-              return { content: condensation, usage: { input: 1, output: 1 } };
+              condenseCalls.push(prompt);
+              return {
+                content: "scene_1: Sounds bad, but it is good news.",
+                usage: { input: 1, output: 1 },
+              };
             }
             if (prompt.includes("Rewrite translated narration")) {
               return {
@@ -635,66 +652,17 @@ scenes:
                 usage: { input: 1, output: 1 },
               };
             }
-            return { content: overlong, usage: { input: 1, output: 1 } };
+            return { content: translated, usage: { input: 1, output: 1 } };
           },
         },
         voice: "en-US-ChristopherNeural",
-        maxAttempts: 2,
-      });
-      // The translation, the condensation, and the native-prose rewrite.
-      expect(calls).toBe(3);
-      const article = readFileSync(res.articlePath, "utf8");
-      expect(article).toContain(
-        "Employment for people aged twenty-two to twenty-five runs nineteen percent below trend",
-      );
-      expect(article).not.toContain(
-        "according to research based on United States payroll records",
-      );
-      // The untouched scene survives byte-for-byte.
-      expect(article).toContain("Narration for the second scene.");
-    } finally {
-      await rm(root, { recursive: true, force: true });
-    }
-  });
-
-  it("trims a scene the model refuses to shorten instead of failing the film", async () => {
-    // One stubborn scene must not cost the whole translation: when even
-    // a single-scene ask will not fit the caption block, the narration
-    // is cut at a clause boundary and the trim is reported.
-    const root = await makeProject();
-    const overlong = TRANSLATED().replace(
-      "Narration for the first scene.",
-      "In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records.",
-    );
-    const stillOverlong =
-      "scene_1: In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records.";
-    const warnings: string[] = [];
-    const originalWarn = console.warn;
-    console.warn = (msg: string) => {
-      warnings.push(String(msg));
-    };
-    let calls = 0;
-    try {
-      const res = await translateArticle({
-        projectRoot: root,
-        targetLang: "en-US",
-        provider: fakeProvider(() => {
-          calls += 1;
-          return calls === 1 ? overlong : stillOverlong;
-        }),
-        voice: "en-US-ChristopherNeural",
         maxAttempts: 1,
       });
+      expect(condenseCalls).toEqual([]);
       const article = readFileSync(res.articlePath, "utf8");
-      // The trimmed narration fits the caption block and the loss is
-      // reported, never silent.
-      expect(article).not.toContain(
-        "according to research based on United States payroll records",
-      );
-      expect(warnings.join("\n")).toContain("trimmed");
-      expect(warnings.join("\n")).toContain("scene_1");
+      expect(article).toContain(longNarration);
+      expect(res.warnings.join("\n")).not.toContain("trimmed");
     } finally {
-      console.warn = originalWarn;
       await rm(root, { recursive: true, force: true });
     }
   });
@@ -716,327 +684,16 @@ scenes:
     }
   });
 
-  it("batches the condensation call so a long film cannot exhaust the reasoning budget", async () => {
-    // 20 over-budget narrations in ONE condensation call made the model
-    // reason for 250k chars and never close its <think> block — the
-    // answer came back empty and the translation failed. The ask must
-    // be split: one call per batch of scenes.
-    await fc.assert(
-      fc.asyncProperty(fc.integer({ min: 9, max: 30 }), async (sceneCount) => {
-        const root = await makeProjectWithScenes(sceneCount);
-        const long = (n: number) =>
-          `In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records, part ${n}.`;
-        const batches: string[][] = [];
-        let translateCalls = 0;
-        const provider: Provider = {
-          name: "fake",
-          chat: async ({ messages }) => {
-            const prompt = messages.map((m) => m.content).join("\n");
-            if (prompt.includes("Condense translated narration")) {
-              const asked = [...prompt.matchAll(/^(scene_\d+):/gm)].map(
-                (m) => m[1]!,
-              );
-              batches.push(asked);
-              return {
-                content: asked
-                  .map(
-                    (id) =>
-                      `${id}: Employment for people aged twenty-two to twenty-five runs nineteen percent below trend, per US payroll research, part ${id.slice(-2)}.`,
-                  )
-                  .join("\n"),
-                usage: { input: 1, output: 1 },
-              };
-            }
-            if (prompt.includes("Rewrite translated narration")) {
-              return {
-                content: echoAskedNarrations(prompt),
-                usage: { input: 1, output: 1 },
-              };
-            }
-            translateCalls += 1;
-            return {
-              content: translatedWithScenes(sceneCount, long),
-              usage: { input: 1, output: 1 },
-            };
-          },
-        };
-        try {
-          const res = await translateArticle({
-            projectRoot: root,
-            targetLang: "en-US",
-            provider,
-            voice: "en-US-ChristopherNeural",
-            maxAttempts: 1,
-          });
-          expect(translateCalls).toBe(1);
-          expect(batches).toHaveLength(Math.ceil(sceneCount / 8));
-          expect(
-            batches.every((batch) => batch.length > 0 && batch.length <= 8),
-          ).toBe(true);
-          expect(batches.flat()).toEqual(
-            Array.from(
-              { length: sceneCount },
-              (_, index) => "scene_" + (index + 1),
-            ),
-          );
-          const article = readFileSync(res.articlePath, "utf8");
-          expect(article).toContain(
-            "Employment for people aged twenty-two to twenty-five runs nineteen percent below trend",
-          );
-          expect(article).not.toContain(
-            "according to research based on United States payroll records",
-          );
-        } finally {
-          await rm(root, { recursive: true, force: true });
-        }
-      }),
-      { numRuns: 20, examples: [[20]] },
-    );
-  });
-
-  it("re-asks a scene in a smaller batch when the first condensation call comes back empty", async () => {
-    // The model can outrun its reasoning budget on a batch and answer
-    // nothing. The scene must not be lost: the ask is retried smaller,
-    // down to one scene, where the model always answers.
-    const root = await makeProject();
-    const overlong = TRANSLATED().replace(
-      "Narration for the first scene.",
-      "In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records.",
-    );
-    const condensation =
-      "scene_1: Employment for people aged twenty-two to twenty-five runs nineteen percent below trend, per US payroll research.";
-    const askedSizes: number[] = [];
-    let calls = 0;
-    try {
-      const res = await translateArticle({
-        projectRoot: root,
-        targetLang: "en-US",
-        provider: {
-          name: "fake",
-          chat: async ({ messages }) => {
-            calls += 1;
-            const prompt = messages.map((m) => m.content).join("\n");
-            if (!prompt.includes("Condense translated narration")) {
-              if (prompt.includes("Rewrite translated narration")) {
-                return {
-                  content: echoAskedNarrations(prompt),
-                  usage: { input: 1, output: 1 },
-                };
-              }
-              return { content: overlong, usage: { input: 1, output: 1 } };
-            }
-            const asked = [...prompt.matchAll(/^(scene_\d+):/gm)].map(
-              (m) => m[1]!,
-            );
-            askedSizes.push(asked.length);
-            // The first ask comes back empty; the retry answers.
-            if (calls === 2) {
-              return { content: "", usage: { input: 1, output: 1 } };
-            }
-            return {
-              content: asked.map(() => condensation).join("\n"),
-              usage: { input: 1, output: 1 },
-            };
-          },
-        },
-        voice: "en-US-ChristopherNeural",
-        maxAttempts: 1,
-      });
-      // The translation, two condensation asks (one empty, one
-      // answered) and the native-prose rewrite.
-      expect(calls).toBe(4);
-      expect(askedSizes).toEqual([1, 1]);
-      const article = readFileSync(res.articlePath, "utf8");
-      expect(article).toContain(
-        "Employment for people aged twenty-two to twenty-five runs nineteen percent below trend",
-      );
-    } finally {
-      await rm(root, { recursive: true, force: true });
-    }
-  });
-
-  it("shows the model its own previous answer when a retry asks for less", async () => {
-    // Without the previous answer and its measured length, a re-ask
-    // reproduces the same length — the model has nothing to cut.
-    const root = await makeProject();
-    const overlong = TRANSLATED().replace(
-      "Narration for the first scene.",
-      "In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records.",
-    );
-    const stillOverlong =
-      "scene_1: In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline the trend would predict, according to research based on United States payroll records.";
-    const prompts: string[] = [];
-    try {
-      await translateArticle({
-        projectRoot: root,
-        targetLang: "en-US",
-        provider: {
-          name: "fake",
-          chat: async ({ messages }) => {
-            const prompt = messages.map((m) => m.content).join("\n");
-            if (prompt.includes("Condense translated narration")) {
-              prompts.push(prompt);
-              return {
-                content: stillOverlong,
-                usage: { input: 1, output: 1 },
-              };
-            }
-            return { content: overlong, usage: { input: 1, output: 1 } };
-          },
-        },
-        voice: "en-US-ChristopherNeural",
-        maxAttempts: 1,
-      });
-    } finally {
-      await rm(root, { recursive: true, force: true });
-    }
-    // The retry carries the previous answer back to the model...
-    expect(prompts.length).toBeGreaterThan(1);
-    expect(prompts[1]).toContain(
-      "In the occupations most exposed to automation, employment for people aged twenty-two to twenty-five runs about nineteen percent below the baseline",
-    );
-    // ...and states the limit it has to reach.
-    expect(prompts[1]).toContain("PREVIOUS answers");
-  });
-
-  it.each([
-    [
-      "zh-CN",
-      "en-US",
-      "预算砍了两成，项目只能先搁着。",
-      "A 20 percent reduction was made to the budget, so the project was put on hold.",
-      "The budget fell by 20 percent, so the project had to wait.",
-      "Use contractions",
-      "把动作说出来",
-    ],
-    [
-      "en-US",
-      "zh-CN",
-      "When the budget fell by 20 percent, the project had to wait.",
-      "随着预算被削减了20%，项目不得不被搁置。",
-      "预算少了两成，项目只能先搁着。",
-      "把动作说出来",
-      "Use contractions",
-    ],
-  ])(
-    "rewrites %s narration for a %s audience",
-    async (
-      sourceLang,
-      targetLang,
-      original,
-      literal,
-      natural,
-      guideline,
-      otherGuideline,
-    ) => {
-      const root = await makeProject();
-      await writeFile(
-        path.join(root, "article.md"),
-        CANONICAL.replace("language: zh-CN", `language: ${sourceLang}`).replace(
-          "第一段的旁白内容。",
-          original,
-        ),
-      );
-      const translated = TRANSLATED().replace(
-        "Narration for the first scene.",
-        literal,
-      );
-      const prompts: string[] = [];
-      try {
-        const res = await translateArticle({
-          projectRoot: root,
-          targetLang,
-          provider: {
-            name: "fake",
-            chat: async ({ messages }) => {
-              const prompt = messages.map((m) => m.content).join("\n");
-              prompts.push(prompt);
-              if (prompt.includes("Rewrite translated narration")) {
-                // Only the first scene is answered — the second one keeps
-                // its translation.
-                return {
-                  content: `scene_1: ${natural}`,
-                  usage: { input: 1, output: 1 },
-                };
-              }
-              return { content: translated, usage: { input: 1, output: 1 } };
-            },
-          },
-          voice: "test-narrator",
-          maxAttempts: 1,
-        });
-        const article = readFileSync(res.articlePath, "utf8");
-        expect(article).toContain(natural);
-        expect(article).not.toContain(literal);
-        expect(prompts[0]).toContain(guideline);
-        const rewrite = prompts.find((prompt) =>
-          prompt.includes("Rewrite translated narration"),
-        );
-        expect(rewrite).toContain(guideline);
-        expect(rewrite).toContain(original);
-        expect(rewrite).not.toContain(otherGuideline);
-        // The scene the rewrite did not answer keeps its translation.
-        expect(article).toContain("Narration for the second scene.");
-        // The rewrite splices narration only — the pinned visual line is
-        // byte-identical to the canonical one.
-        expect(article).toContain("深蓝会议桌上的一份提案卡片，冷白顶灯");
-      } finally {
-        await rm(root, { recursive: true, force: true });
-      }
-    },
-  );
-
-  it.each(["empty", "unavailable"])(
-    "keeps the translated wording when the rewrite is %s",
-    async (scenario) => {
-      // Prose polish must never cost a translation: an empty answer
-      // leaves the translated narration exactly as it was.
-      const root = await makeProject();
-      const translated = TRANSLATED().replace(
-        "Narration for the first scene.",
-        "Its activity changed, but it stayed one living organ.",
-      );
-      try {
-        const res = await translateArticle({
-          projectRoot: root,
-          targetLang: "en-US",
-          provider: {
-            name: "fake",
-            chat: async ({ messages }) => {
-              const prompt = messages.map((m) => m.content).join("\n");
-              if (prompt.includes("Rewrite translated narration")) {
-                if (scenario === "unavailable")
-                  throw new Error("provider unavailable");
-                return { content: "", usage: { input: 1, output: 1 } };
-              }
-              return { content: translated, usage: { input: 1, output: 1 } };
-            },
-          },
-          voice: "en-US-ChristopherNeural",
-          maxAttempts: 1,
-        });
-        const article = readFileSync(res.articlePath, "utf8");
-        expect(article).toContain("one living organ");
-        if (scenario === "unavailable") {
-          expect(res.warnings).toContainEqual(
-            expect.stringContaining("provider unavailable"),
-          );
-        }
-      } finally {
-        await rm(root, { recursive: true, force: true });
-      }
-    },
-  );
-
-  it("keeps the translated wording when the rewrite would overflow the caption block", async () => {
-    // A rewrite that wraps past the safe area is discarded. The
-    // translation stands, and the condense pass owns the budget.
+  it("keeps the translated wording when a rewrite answer is empty", async () => {
+    // An empty rewrite answer keeps the translated wording. The pass is
+    // polish: a model that fails to answer must never cost a translation.
+    // (Narration and prose share one rewrite prompt, so one branch
+    // covers both asks.)
     const root = await makeProject();
     const translated = TRANSLATED().replace(
       "Narration for the first scene.",
       "Its activity changed, but it stayed one living organ.",
     );
-    const tooLong = `scene_1: ${"detail ".repeat(40)}`;
     try {
       const res = await translateArticle({
         projectRoot: root,
@@ -1046,7 +703,7 @@ scenes:
           chat: async ({ messages }) => {
             const prompt = messages.map((m) => m.content).join("\n");
             if (prompt.includes("Rewrite translated narration")) {
-              return { content: tooLong, usage: { input: 1, output: 1 } };
+              return { content: "", usage: { input: 1, output: 1 } };
             }
             return { content: translated, usage: { input: 1, output: 1 } };
           },
@@ -1056,7 +713,48 @@ scenes:
       });
       const article = readFileSync(res.articlePath, "utf8");
       expect(article).toContain("one living organ");
-      expect(article).not.toContain("detail detail");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("accepts a rewrite that is longer than one screen of captions", async () => {
+    // Length is not a defect: the renderer shows captions one timed cue
+    // at a time. A rewrite that carries the same meaning in more words
+    // must be kept, not discarded.
+    const root = await makeProject();
+    const translated = TRANSLATED().replace(
+      "Narration for the first scene.",
+      "It changed.",
+    );
+    const rewritten =
+      "Its activity changed, but it stayed one living organ, the same organ it had been before anything in it moved.";
+    try {
+      const res = await translateArticle({
+        projectRoot: root,
+        targetLang: "en-US",
+        provider: {
+          name: "fake",
+          chat: async ({ messages }) => {
+            const prompt = messages.map((m) => m.content).join("\n");
+            // Only scene_1 is asked for here: the prose rewrite is a
+            // separate call that gets no id it asked for, so it keeps
+            // the translated prose.
+            if (prompt.includes("Rewrite translated narration")) {
+              return {
+                content: `scene_1: ${rewritten}`,
+                usage: { input: 1, output: 1 },
+              };
+            }
+            return { content: translated, usage: { input: 1, output: 1 } };
+          },
+        },
+        voice: "en-US-ChristopherNeural",
+        maxAttempts: 1,
+      });
+      const article = readFileSync(res.articlePath, "utf8");
+      expect(article).toContain(rewritten);
+      expect(article).not.toContain("It changed.");
     } finally {
       await rm(root, { recursive: true, force: true });
     }

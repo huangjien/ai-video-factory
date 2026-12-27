@@ -17,7 +17,7 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { withRetry } from "@video/llm";
+import { retry } from "@video/shared";
 import type { Chapter } from "./schemas.js";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -226,7 +226,7 @@ export async function uploadVideo(opts: {
   const doFetch = opts.fetchImpl ?? fetch;
   const accessToken = await refreshAccessToken(opts.creds, doFetch);
 
-  const init = await withRetry(
+  const init = await retry(
     async () => {
       const res = await doFetch(UPLOAD_URL, {
         method: "POST",
@@ -257,14 +257,14 @@ export async function uploadVideo(opts: {
       return location;
     },
     {
-      sleeps: opts.retrySleeps,
+      delaysMs: opts.retrySleeps,
       isRetriable: (err) =>
         err instanceof YouTubeUploadError &&
         (err.reason === "network" || (err.status ?? 0) >= 500),
     },
   );
 
-  const upload = await withRetry(
+  const upload = await retry(
     async () => {
       const res = await doFetch(init, {
         method: "PUT",
@@ -277,7 +277,7 @@ export async function uploadVideo(opts: {
       return (JSON.parse(await res.text()) as { id?: string }).id;
     },
     {
-      sleeps: opts.retrySleeps,
+      delaysMs: opts.retrySleeps,
       isRetriable: (err) =>
         err instanceof YouTubeUploadError &&
         (err.reason === "network" || (err.status ?? 0) >= 500),

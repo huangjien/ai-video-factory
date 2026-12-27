@@ -1,0 +1,40 @@
+schema: character-profile/1
+id: yiniang_hanshihou
+name: 韩师厚
+identity:
+  era_region: 北宋末·京师 → 南渡江南 → 金占燕山
+  role: 意娘之夫，杨从善的表兄；亲见妻子殉节，数年后在燕山重逢「活着的她」
+anchors:
+  face_shape:
+    value: 三十上下士人，长脸修目，短须，眉宇沉郁；丧妻后形容清减，全片同一张脸
+    basis: inferred
+    note: 底本无容貌描写，为设定
+  silhouette:
+    value: 士人风仪，行止端整；读信、街头痛认、荒宅踰垣时的执念体态
+    basis: inferred
+    note: 出自底本行事（把手悲喜、踰垣入、竊發冢），无容貌依据
+  hair:
+    value: 皂色幞头束发，宋制士人常服头
+    basis: inferred
+    note: 宋制为设定
+  costume:
+    value: 青灰交领右衽襕衫（领缘上绕至右腋下，绝不可画成圆领、盘扣或立领），素白中衣领口外翻，布质深色腰带打结垂穗（不用金属扣饰革带），乌皮靴；scene_5
+      燕山夜市外罩深褐厚袍（北地寒夜）。青灰是识别色，全片一身衣，以新旧脏净区分阶段
+    basis: inferred
+    note: 宋士人常服为设定；底本无服饰描写
+  props:
+    value: 绝笔信笺（全片核心道具，scene_1/3/4/6/16——改编新增；底本对应物是酒楼壁间留题）
+    basis: inferred
+    note: article.md 改编新增道具，非底本
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T18:14:05.764Z

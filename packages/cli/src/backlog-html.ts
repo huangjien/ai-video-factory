@@ -113,11 +113,41 @@ function readPanelCard(raw: unknown): PanelCard | undefined {
         ];
       })
     : undefined;
+  const absolute = readAbsolute(row["absolute"]);
   return {
     panel: panel as Record<string, number>,
     stable: row["stable"],
     status,
     ...(retells !== undefined && retells.length > 0 ? { retells } : {}),
+    ...(absolute !== undefined ? { absolute } : {}),
+  };
+}
+
+/** Read the objective-score block an editor stamped next to the places.
+ *  A partial block loses the breakdown, same rule as the card itself. */
+function readAbsolute(
+  raw: unknown,
+): { mean: number; by: Record<string, number>; spread: number } | undefined {
+  if (typeof raw !== "object" || raw === null) return undefined;
+  const row = raw as Record<string, unknown>;
+  const mean = row["mean"];
+  const spread = row["spread"];
+  const by = row["by"];
+  if (
+    typeof mean !== "number" ||
+    !Number.isFinite(mean) ||
+    typeof spread !== "number" ||
+    !Number.isFinite(spread) ||
+    typeof by !== "object" ||
+    by === null ||
+    Object.values(by).some((v) => typeof v !== "number")
+  ) {
+    return undefined;
+  }
+  return {
+    mean,
+    spread,
+    by: by as Record<string, number>,
   };
 }
 
@@ -226,6 +256,19 @@ function sortRows(rows: HtmlRow[]): HtmlRow[] {
   });
 }
 
+/** The objective-score cell: the mean, and a loud marker when the two
+ *  editors disagreed by more than 20 — that idea's number is soft. */
+function absoluteCell(card: PanelCard | undefined): string {
+  const absolute = card?.absolute;
+  if (absolute === undefined) return '<td class="muted">—</td>';
+  const score = Math.round(absolute.mean);
+  const warn =
+    absolute.spread > 20
+      ? `<span class="muted small" title="两评委分差 ${absolute.spread}">⚠</span>`
+      : "";
+  return `<td class="num">${score}${warn}</td>`;
+}
+
 function placeCell(place: number | undefined): string {
   return place === undefined
     ? '<td class="muted">—</td>'
@@ -300,6 +343,7 @@ export function renderBacklogHtml(
 <th scope="row">${row.judge !== undefined ? row.judge.rank : '<span class="muted">—</span>'}</th>
 <td>${detail}${reason}</td>
 ${mean === "" ? '<td class="muted">—</td>' : `<td class="num">${mean}</td>`}
+${absoluteCell(card)}
 ${placeCell(card?.panel.gemini)}
 ${placeCell(card?.panel.openai)}
 ${judgeCell(row)}
@@ -374,7 +418,7 @@ ${notices}
 <label>搜索 <input id="q" type="search" placeholder="标题关键词"></label>
 </div>
 <div class="scroll"><table><thead><tr>
-<th scope="col">名次</th><th scope="col">选题</th><th scope="col">平均名次</th>
+<th scope="col">名次</th><th scope="col">选题</th><th scope="col">平均名次</th><th scope="col">客观分</th>
 <th scope="col">Gemini</th><th scope="col">OpenAI</th>
 <th scope="col">判定</th><th scope="col">池状态</th>
 <th scope="col">来源</th><th scope="col">日期</th>

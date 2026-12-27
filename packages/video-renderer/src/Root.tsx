@@ -4,10 +4,13 @@ import {
   REGISTRY,
   Background,
   BrandIntro,
+  BrandSignature,
   BrandWatermark,
   CaptionsOverlay,
   SceneBackground,
+  SIGNATURE_DURATION_SEC,
   TextOverlay,
+  defaultSealGlyph,
   resolveTheme,
 } from "@video/video-components";
 
@@ -199,6 +202,38 @@ export function edgeFadeOpacity(
 /** How long the film's edge fade runs, in seconds. */
 export const EDGE_FADE_SEC = 0.8;
 
+/**
+ * Which signature act (if any) the ABSOLUTE film frame shows. Head frames
+ * run over the first SIGNATURE_DURATION_SEC (progress 0→1, full cover →
+ * clear); tail frames over the last SIGNATURE_DURATION_SEC (progress 0→1,
+ * clear → full cover). Pure so the schedule is testable without rendering.
+ */
+export function signatureAtFrame(
+  absoluteFrame: number,
+  filmTotalFrames: number,
+  fps: number,
+): { phase: "head" | "tail"; progress: number } | null {
+  const frames = Math.max(1, Math.round(SIGNATURE_DURATION_SEC * fps));
+  const denominator = Math.max(1, frames - 1);
+  if (absoluteFrame < frames) {
+    return {
+      phase: "head",
+      progress: Math.max(0, Math.min(1, absoluteFrame / denominator)),
+    };
+  }
+  const tailStart = filmTotalFrames - frames;
+  if (absoluteFrame >= tailStart) {
+    return {
+      phase: "tail",
+      progress: Math.max(
+        0,
+        Math.min(1, (absoluteFrame - tailStart) / denominator),
+      ),
+    };
+  }
+  return null;
+}
+
 export const Root = ({ renderPlan }: RootProps) => {
   const frame = useCurrentFrame();
   // The storyboard's style.theme picks the palette (plan §25/v0.2 themes);
@@ -255,14 +290,27 @@ export const Root = ({ renderPlan }: RootProps) => {
   // rebased to frame 0, so `frameOffsetFrames` carries where the scene
   // really sits in the film.
   const absoluteStartFrame = renderPlan.frameOffsetFrames ?? scene.startFrame;
-  const edgeFade = edgeFadeOpacity(
-    absoluteStartFrame,
-    absoluteStartFrame + drawEnd + tailOfScene,
-    frame - scene.startFrame,
-    drawEnd + tailOfScene,
-    filmTotalFrames,
-    Math.round(EDGE_FADE_SEC * renderPlan.project.fps),
-  );
+  const brand = renderPlan.style.brand;
+  const signatureKind = brand?.signature;
+  // A brand signature replaces the plain black edge fade: it runs the
+  // film's head and tail itself (and is the only place it ever draws).
+  const edgeFade = signatureKind
+    ? 0
+    : edgeFadeOpacity(
+        absoluteStartFrame,
+        absoluteStartFrame + drawEnd + tailOfScene,
+        frame - scene.startFrame,
+        drawEnd + tailOfScene,
+        filmTotalFrames,
+        Math.round(EDGE_FADE_SEC * renderPlan.project.fps),
+      );
+  const signature = signatureKind
+    ? signatureAtFrame(
+        frame + (renderPlan.frameOffsetFrames ?? 0),
+        filmTotalFrames,
+        renderPlan.project.fps,
+      )
+    : null;
 
   // Which layer draws this scene's caption — exactly one of them does, and
   // both halves of that decision come from one call.
@@ -360,6 +408,24 @@ export const Root = ({ renderPlan }: RootProps) => {
           brand={renderPlan.style.brand}
           width={renderPlan.project.width}
           height={renderPlan.project.height}
+        />
+      ) : null}
+      {/* Brand signature: topmost layer, covers picture, captions and
+          chrome alike. Draws only in the head/tail windows. */}
+      {signatureKind && signature ? (
+        <BrandSignature
+          kind={signatureKind}
+          phase={signature.phase}
+          progress={signature.progress}
+          width={renderPlan.project.width}
+          height={renderPlan.project.height}
+          theme={theme}
+          sealGlyph={
+            brand?.signature_glyph ?? defaultSealGlyph(brand?.name)
+          }
+          sealIconSrc={
+            brand?.signature_seal === "icon" ? brand.icon : undefined
+          }
         />
       ) : null}
       {/* The film's head/tail fade through black — the topmost layer, so

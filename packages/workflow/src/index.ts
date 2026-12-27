@@ -17,6 +17,19 @@ export {
   type ProjectState,
 } from "./project.js";
 export {
+  FINE_STAGE_ORDER,
+  fineStageForRunStage,
+  formatActiveDuration,
+  refreshProjectProgress,
+  type FineStage,
+  type FineStatus,
+  type FineSubstep,
+  type ProgressApproval,
+  type ProgressInvocation,
+  type ProgressInvocationInput,
+  type ProjectProgress,
+} from "./progress.js";
+export {
   formatRunId,
   lastSuccessfulStage,
   listRuns,

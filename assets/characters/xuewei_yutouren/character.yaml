@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: xuewei_yutouren
+name: 鱼头人（河伯使者）
+identity:
+  era_region: 唐·乾元元年·江潭水下
+  role: 河伯使者，骑鲵率鱼群宣诏
+anchors:
+  body_shape:
+    value: 身长数尺鲤鱼头人身，肩下披鳞甲纹
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 「魚頭人長數尺，騎鯢來導，從數十魚」为底本明文；人身为设定补全
+  face:
+    value: 鲤口开合如诵诏，鱼眼威严不眨
+    basis: inferred
+    note: 设定；宣诏为底本明文行为
+  hair:
+    value: 无（鱼头）
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: —
+  costume:
+    value: 水色宽袖长袍衣纹如波，腰束玉带
+    basis: inferred
+    note: 使者礼服设定
+  props:
+    value: 黄绢诏书，骑青黑大鲵
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 「宣河伯詔」「騎鯢」为底本明文；黄绢形制为设定
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T20:42:51.494Z

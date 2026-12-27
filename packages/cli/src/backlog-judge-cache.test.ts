@@ -170,12 +170,9 @@ describe("judgeFingerprint", () => {
     const withTruncatedNote = store([
       entry({ note: "x".repeat(200) + "B".repeat(100) }),
     ]);
-    // Different beyond the 200-char cut → the judge never saw the
-    // difference, so the fingerprint may not change either.
     expect(judgeFingerprint(repoRoot, withLongNote, ROUTE)).toBe(
       judgeFingerprint(repoRoot, withTruncatedNote, ROUTE),
     );
-    // A drafted entry with no project differs from one with a project.
     const noProject = store([entry({ id: "a", status: "drafted" })]);
     expect(judgeFingerprint(repoRoot, drafted, ROUTE)).not.toBe(
       judgeFingerprint(repoRoot, noProject, ROUTE),
@@ -215,8 +212,6 @@ describe("validCachedRanking", () => {
   });
 
   it("rejects a missing provider or an unparseable created stamp", () => {
-    // The cache file is external input: the record may legitimately come
-    // back with a required field absent or holding garbage.
     const noProvider: Partial<JudgeCacheRecord> = {
       ...validRecord(FINGERPRINT, IDS),
     };
@@ -277,7 +272,6 @@ describe("validCachedRanking", () => {
   });
 
   it("rejects rows with malformed fields", () => {
-    // Row missing its reason field.
     const noReason = validRecord(FINGERPRINT, IDS);
     noReason.ranking = [
       { id: "a", rank: 1, reason: "" },
@@ -296,7 +290,6 @@ describe("validCachedRanking", () => {
       ),
     ).toBeNull();
 
-    // Ranking not an array at all.
     const notArray = JSON.parse(
       JSON.stringify(validRecord(FINGERPRINT, IDS)),
     ) as { ranking: unknown };
@@ -347,7 +340,6 @@ describe("readJudgeCache / writeJudgeCache", () => {
     expect(
       readdirSync(runsDir).filter((name) => name.endsWith(".tmp")),
     ).toEqual([]);
-    // And a second write replaces the first in place.
     const updated = validRecord(sha256Hex("new-run"), ["z"]);
     writeJudgeCache(repoRoot, updated);
     expect(readJudgeCache(repoRoot)).toEqual(updated);

@@ -168,10 +168,9 @@ export function buildSheetPrompt(
     `Setting: ${profile.identity.era_region}${profile.identity.role ? `, ${profile.identity.role}` : ""}.`,
     "Reproduce these identity anchors exactly:",
     ...anchors.map((a) => `- ${a}`),
-    "The SAME person drawn three times in one row — identical face, identical hair, identical robe, identical height, identical stance in all three, so the three figures read as one person seen from three sides.",
-    "All three standing upright, full body from head to feet, arms at the sides, evenly spaced, the same size as each other.",
-    "Left figure faces the viewer (front view). Middle figure is a strict side profile facing left. Right figure faces away from the viewer (back view).",
-    "Plain empty background — no landscape, no mountains, no trees, no room, no furniture, no table, no bench, no vessels, no bottles, no cups, no objects anywhere in the picture. Flat even light, no cast shadow. Nothing in the picture except the three figures themselves and the clothing and props already on the figure's body.",
+    "The SAME person drawn three times in one row — identical face, hair, robe, height and stance in all three, the same size as each other.",
+    "All three standing upright, full body from head to feet, arms at the sides, evenly spaced. Left figure faces the viewer (front view). Middle figure is a strict side profile facing left. Right figure faces away from the viewer (back view).",
+    "Plain empty background, flat even light, no cast shadow — no landscape, no room, no furniture, no objects anywhere except the clothing and props worn or carried by the figures.",
     "A plain illustration, not a framed artwork: no calligraphy, no inscription, no seal, no red stamp, no signature, no artist mark, no date, no border, no characters of any language, no view labels, no panel dividers.",
     stylePromptSuffix(style),
   ].join("\n");
@@ -199,6 +198,7 @@ export function writeCandidateReference(
   version: string,
   bytes: Uint8Array,
   contentType: "image/jpeg" | "image/png" = "image/jpeg",
+  variant?: string | undefined,
 ): CandidateWrite {
   const file = characterFilePath(root, id);
   const profile = loadCharacterProfile(file);
@@ -214,6 +214,7 @@ export function writeCandidateReference(
     version,
     status: "candidate" as const,
     file: path.posix.join("refs", style, `${version}.${extension}`),
+    ...(variant !== undefined ? { variant } : {}),
   });
   const updated = CharacterProfileSchema.parse({ ...profile, references });
   writeFileSync(file, yamlStringify(updated), "utf8");

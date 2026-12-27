@@ -1,5 +1,16 @@
 import { createHash } from "node:crypto";
 
+export {
+  COMPLETION_CURVE_BAND_PP,
+  COMPLETION_CURVE_INTERCEPT_PCT,
+  COMPLETION_CURVE_SLOPE_PCT_PER_SEC,
+  COMPLETION_TARGET_PCT,
+  COMPLETION_TARGET_BUDGET_SEC,
+  forecastCompletion,
+  formatCompletionForecast,
+  type CompletionForecast,
+} from "./completion-forecast.js";
+
 /**
  * Hex SHA-256 of a string or buffer, optionally with a prefix.
  *
@@ -32,3 +43,4 @@ export function chunk<T>(items: readonly T[], size: number): T[][] {
   }
   return out;
 }
+export { retry, sleep, type RetryOptions } from "./retry.js";

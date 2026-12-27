@@ -31,12 +31,6 @@ export class AgentError extends Error {
   }
 }
 
-/** Strip ```yaml fences via the shared extractor in @video/llm (reasoning
- *  stripping included — a thinking model's sketch is never the answer). */
-export function extractYaml(content: string): string {
-  return extractFencedYaml(content);
-}
-
 /** How many repair passes to attempt after a validation failure. One is
  *  deliberate: the failure is almost always one invented key or one unknown
  *  enum value, and the validator names exactly which - a second blind attempt
@@ -115,7 +109,7 @@ export async function callAgent(
         : {}),
     },
     parse: (content) => {
-      const yamlText = extractYaml(content);
+      const yamlText = extractFencedYaml(content);
       if (!yamlText) throw new Error("no YAML in response");
       const result = validateStoryboard(yamlText, "storyboard.yaml");
       if (!result.ok) throw new StoryboardValidationError(result.errors);

@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: maifen_gongzi
+name: 公子
+identity:
+  era_region: 南朝宋·江南集市与富户宅院（《幽明录·买粉儿》）
+  role: 富户人家的独子，天天到集市买胡粉
+anchors:
+  face_shape:
+    value: 二十岁上下的年轻男子，面容清秀，肤色白皙，眉眼温和，双颊容易泛红
+    basis: inferred
+    note: 原文只称「有人家甚富，止有一男」，面相为定妆设定；「微红的面颊」取自改编稿 scene_5、scene_11。
+  silhouette:
+    value: 身量中等偏瘦，肩背挺直，站姿略显拘谨，双手常拢在袖中或攥着铜钱
+    basis: inferred
+    note: 改编稿 scene_5「从袖中取出几枚铜钱」、scene_11「手里还握着几枚铜钱」。
+  hair:
+    value: 乌黑头发全部束起，头顶挽小髻，以一根素色布带系住，鬓角整齐
+    basis: inferred
+    note: 改编稿 scene_2「束发的年轻公子」；发带为定妆设定。
+  costume:
+    value: 浅青色交领宽袖长衫，内露素白中衣领口，腰系同色布带，下穿深青色长裤，脚穿布履
+    basis: sourced
+    source: 改编稿 scene_1、scene_2、scene_5、scene_11「浅青交领长衫」「浅青衣公子」；内衬与鞋履为设定。
+  props:
+    value:
+      - 一包折好的白色胡粉纸包
+      - 几枚磨得发亮的铜钱
+    basis: sourced
+    source: 改编稿 scene_5「铜钱」，scene_6、scene_12「白色粉包」。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T23:57:28.208Z

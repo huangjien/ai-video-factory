@@ -35,9 +35,6 @@ const {
   mixProjectMock: vi.fn(),
 }));
 
-// The renderer and QA are the seams: ffmpeg/Chrome/network stay out of
-// the test; workflow (state.yaml, runs, transitions) runs REAL against a
-// temp project so the command's orchestration is exercised end to end.
 vi.mock("@video/video-renderer", () => ({
   renderPreviewProject: renderPreviewProjectMock,
   loadOrCompileStoryboard: loadOrCompileStoryboardMock,
@@ -62,7 +59,6 @@ import {
 
 let workspace: string;
 let spied: ReturnType<typeof vi.spyOn>[];
-/** Everything the command printed to a given console stream this test. */
 function printed(stream: 0 | 1 | 2): string {
   return (spied[stream]!.mock.calls as unknown[][])
     .map((call) => call.map(String).join(" "))
@@ -247,8 +243,6 @@ describe("runFinal — preconditions", () => {
   });
 
   it("fails and explains when the project has no state.yaml", async () => {
-    // A storyboard alone makes it a project, but without state.yaml the
-    // state machine knows nothing about it.
     const root = path.join(workspace, "projects", "my-film");
     mkdirSync(path.join(root, "storyboard"), { recursive: true });
     writeFileSync(
@@ -311,8 +305,6 @@ describe("runFinal — QA gate", () => {
     expect(code).toBe(0);
     expect(printed(2)).toMatch(/\[FORCE\] rendering final despite 1 QA error/);
     expect(renderPlanToVideoMock).toHaveBeenCalledTimes(1);
-    // The failed gate is still in the run history (the blocking path
-    // never wrote one, so only the success run exists here).
     const runs = readdirSync(path.join(root, "runs"));
     expect(runs).toHaveLength(1);
   });
@@ -347,7 +339,6 @@ describe("runFinal — success path", () => {
       path.join(root, "output", "final.mp4"),
       path.join(root, "output", "final-faststart.mp4"),
     );
-    // Pre-render gate + post-render refresh: both against writeQaArtifacts.
     expect(writeQaArtifactsMock).toHaveBeenCalledTimes(2);
     expect(closeSharedBrowserMock).toHaveBeenCalled();
 
@@ -373,8 +364,6 @@ describe("runFinal — success path", () => {
   it("closes the shared browser even when the render throws", async () => {
     approvedProject("my-film");
     renderPlanToVideoMock.mockRejectedValue(new Error("chrome died"));
-    // The render error propagates to the caller — but the browser is
-    // closed on the way out either way.
     await expect(runFinal({ cwd: workspace })).rejects.toThrow("chrome died");
     expect(closeSharedBrowserMock).toHaveBeenCalledTimes(1);
   });
@@ -424,7 +413,6 @@ describe("runFinal — mix step", () => {
     expect(code).toBe(1);
     expect(printed(0)).toMatch(/✗ no bgm file/);
     expect(printed(0)).toMatch(/still at output\/final-faststart\.mp4/);
-    // The render itself still happened and the state moved.
     expect(renderPlanToVideoMock).toHaveBeenCalledTimes(1);
   });
 

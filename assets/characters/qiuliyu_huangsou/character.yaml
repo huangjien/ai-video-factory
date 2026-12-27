@@ -1,0 +1,45 @@
+schema: character-profile/1
+id: qiuliyu_huangsou
+name: 黄叟（麻面老翁）
+identity:
+  era_region: 清代·粤西麻风局 → 淮南途中
+  role: 救丽玉于麻风局、吹箫引路东行的麻面叟；实为陈绮舅黄海客（地仙）
+anchors:
+  face_shape:
+    value: 麻面老叟——面部布满凹陷的麻点瘢痕（麻面是识别特征，必须清晰画出，正面视角尤须可见），颧骨清癯，目光平和慈悲不狰狞
+    basis: sourced
+    source: 原文「忽見一麻面叟，口操南音者來救止」；慈悲感出自救死与引路的行止（inferred）
+  silhouette:
+    value: 清瘦高个，健步如飞（唾涂符咒后），行路时吹箫
+    basis: sourced
+    source: 原文「即邁步如健兒」「叟吹洞簫，女口編《女貞木曲》，歌唱沿門」
+  hair:
+    value: 灰白发髻，须发疏乱
+    basis: inferred
+    note: 麻风局老丐装束设定。
+  costume:
+    value: 灰褐补丁旧袍，草绳腰带，草鞋
+    basis: inferred
+    note: 行丐装束为设定；灰褐与丽玉病发造型区分靠补丁与男式剪裁。
+  props:
+    value: 洞箫（识别道具，必画）
+    basis: sourced
+    source: 原文「叟吹洞簫」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T11:50:08.971Z
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:13:26.403Z

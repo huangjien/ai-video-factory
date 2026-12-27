@@ -1,0 +1,40 @@
+schema: character-profile/1
+id: xuewei_peiliao
+name: 裴寮
+identity:
+  era_region: 唐·乾元元年·蜀州青城县
+  role: 县尉（裴少府），买鱼东家，怒鞭赵乾，结尾投箸
+anchors:
+  face_shape:
+    value: 三十五岁白净方脸，八字须，眉浓易怒容
+    basis: inferred
+    note: 底本无容貌描写，为设定；「裴怒鞭之」的易怒相为剧情需要
+  silhouette:
+    value: 中等身量厚背，倚柱闲散
+    basis: inferred
+    note: 「裴啕挑實（桃實）」为底本明文（吃果子）
+  hair:
+    value: 皂色幞头
+    basis: inferred
+    note: 唐制为设定
+  costume:
+    value: 青绿圆领窄袖袍，皂革带，乌皮靴；识别色＝青绿
+    basis: inferred
+    note: 唐制青袍系为设定；三君以深青/蓝青/青绿区分
+  props:
+    value: 一条卷起的短皮鞭（不是叉，不是农具）
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 桃实、裴五令鞭之为底本明文；鞭子形制为设定
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T20:42:50.316Z

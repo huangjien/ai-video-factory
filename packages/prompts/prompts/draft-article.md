@@ -76,6 +76,20 @@ Endings:
 - Close on the last concrete thing, not on a summary of the journey. No 「这就是……的意义」, no "the future is…", no call to action.
 - The last line must be one the writer could have written, not one the format asked for.
 
+Punctuation and terms (zh-CN output only):
+
+- Quotes: 「」 throughout, 『』 for nesting. Never mix 「」 with "". One
+  style for the whole output, captions included.
+- No long dash 「——」. Rewrite with a comma, a period, or a split sentence.
+- Colons introduce a definition or a list. Do not unfold several sentences
+  in a row through colons.
+- Multi-word English terms keep half-width spaces between words:
+  "AI Design Agent". Brand casing is official: YouTube, OpenAI, GitHub,
+  iPhone.
+- Dates read like speech: 2026 年 2 月 26 日, not 2026-02-26.
+
+<!-- Punctuation/terminology rules adapted from humanizer-zh (MIT): github.com/ai-zixun/humanizer-zh -->
+
 2. CONTENT QUALITY
 
 The article must feel like a professionally produced video essay, explainer, documentary segment, or educational YouTube video — NOT a generic AI-generated article.

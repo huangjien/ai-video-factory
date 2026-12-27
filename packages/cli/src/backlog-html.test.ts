@@ -73,7 +73,17 @@ describe("backlog html", () => {
         rows: new Map([
           [
             "later",
-            { rank: 2, reason: "second reason", panel: card("open", 7, 2) },
+            {
+              rank: 2,
+              reason: "second reason",
+              panel: card("open", 7, 2, {
+                absolute: {
+                  mean: 61.4,
+                  by: { gemini: 72, openai: 51 },
+                  spread: 21,
+                },
+              }),
+            },
           ],
           ["top", { rank: 1, reason: "top reason", panel: card("open", 1, 2) }],
           [
@@ -131,14 +141,17 @@ describe("backlog html", () => {
     const top = rowOf(html, "Top idea");
     expect(top).toContain('data-flag="open" data-stable="yes"');
     expect(top).toContain("稳定前五");
-    // Mean place, then each editor's.
+    // Mean place, then the objective score, then each editor's. The
+    // objective cell warns when the editors disagreed by more than 20.
     expect(top).toMatch(
-      /<td class="num">1\.5<\/td>\s*<td class="num">1<\/td>\s*<td class="num">2<\/td>/,
+      /<td class="num">1\.5<\/td>\s*<td class="muted">—<\/td>\s*<td class="num">1<\/td>\s*<td class="num">2<\/td>/,
+    );
+    expect(rowOf(html, "Later idea")).toContain(
+      '<td class="num">61<span class="muted small" title="两评委分差 21">⚠</span></td>',
     );
     expect(top).toContain("top reason");
     expect(top).toContain("Gemini · 第 1 名");
     expect(rowOf(html, "Later idea")).toContain('data-stable="no"');
-    expect(rowOf(html, "Later idea")).toContain('<td class="num">4.5</td>');
     const verify = rowOf(html, "Verify idea");
     expect(verify).toContain('data-flag="verify"');
     expect(verify).toContain("核对重复 → 《An old film》");

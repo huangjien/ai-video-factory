@@ -1,0 +1,33 @@
+schema: character-profile/1
+id: dh_puren
+name: 仆人（袖刀行凶者）
+identity:
+  era_region: Tang China, Songzhou
+  role: hired servant assassin, stabs and flees
+anchors:
+  face:
+    value: About 35, clean-shaven, rough broad face, heavy jaw, dull empty stare,
+      knotted hair wrap
+    basis: inferred
+    note: 原文无名；面容为美术推断。
+  costume:
+    value: Grey-brown short jacket with wide sleeve cuffs, dark waist sash, empty
+      hands, leggings
+    basis: inferred
+    note: 宽袖是「袖中藏刀」的功能性识别；刀由场景给，不入锚点。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: approved
+    file: refs/gongbi/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-27T05:41:05.931Z

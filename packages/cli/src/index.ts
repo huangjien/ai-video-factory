@@ -8,7 +8,11 @@ installStreamGuard();
 
 import { Command } from "commander";
 import { buildBanner } from "./minimal-api.js";
+import { recordCliProgress } from "./progress-hook.js";
 import { VERSION } from "./version.js";
+
+const invocationStartedAt = Date.now();
+const invocationArgv = process.argv.slice(2);
 
 export { VERSION };
 const program = new Command();
@@ -173,9 +177,11 @@ if (process.argv.length <= 2) {
   program.help({ error: false });
 }
 
+let commandFailed = false;
 try {
   await program.parseAsync(process.argv);
 } catch (err) {
+  commandFailed = true;
   // 2026-12-19 (credits design §3 #4): a quota/balance refusal gets the
   // failing provider's remaining balance appended to the error, once per
   // run. Dynamic import so a plain `video --help` pays nothing for it.
@@ -192,4 +198,19 @@ try {
   // delay the exit by a second or two.
   const { closeLlmHttp } = await import("@video/llm");
   await closeLlmHttp();
+  // Consolidated progress + time ledger in projects/<slug>/state.yaml.
+  const exitCode =
+    commandFailed
+      ? 1
+      : typeof process.exitCode === "number"
+        ? process.exitCode
+        : process.exitCode !== undefined
+          ? 1
+          : 0;
+  await recordCliProgress(
+    invocationArgv,
+    process.cwd(),
+    invocationStartedAt,
+    exitCode,
+  );
 }

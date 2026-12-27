@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import { newCheckpoint, type CheckpointRecord } from "./invalidation.js";
+import type { ProjectProgress } from "./progress.js";
 import type { Stage, WorkflowStatus } from "./states.js";
 
 export interface ProjectState {
@@ -9,6 +10,9 @@ export interface ProjectState {
   current_stage: Stage;
   checkpoint: { id: string; status: WorkflowStatus };
   history_tail: string[];
+  updated_at?: string | undefined;
+  /** Consolidated fine-grained progress + time accounting (see progress.ts). */
+  progress?: ProjectProgress | undefined;
 }
 
 const STATE_FILENAME = "state.yaml";

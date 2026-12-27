@@ -29,11 +29,16 @@ export type ProviderConfig = Record<Role, ProviderRef>;
 export const GENERATOR_POOL = ["openai", "gemini", "glm"] as const;
 export type GeneratorName = (typeof GENERATOR_POOL)[number];
 
-/** Every chat provider the pipeline can call. The draft generator pool
- *  stays a subset of this — MiniMax is the judge, not a pool member —
- *  but the cost-ordered chains name either. */
-export const CHAT_PROVIDERS = ["openai", "gemini", "glm", "minimax"] as const;
-export type ChatProvider = (typeof CHAT_PROVIDERS)[number];
+/** The chat providers with a dedicated class in this package. NOT the
+ *  full set `isChatProvider` accepts: an `openai_compat` entry in
+ *  llm.yaml (e.g. deepseek) extends the callable set without code. */
+export const BUILTIN_CHAT_PROVIDERS = [
+  "openai",
+  "gemini",
+  "glm",
+  "minimax",
+] as const;
+export type ChatProvider = (typeof BUILTIN_CHAT_PROVIDERS)[number];
 
 /** Providers with no subscription: pay-as-you-go or credit-based. Every
  *  other provider is covered by a plan (MiniMax's Token Plan, GLM's
@@ -68,7 +73,7 @@ export function declaredCompat(name: string): CompatSpec | undefined {
  *  provider or an openai_compat entry. */
 export function isChatProvider(name: string): boolean {
   return (
-    (CHAT_PROVIDERS as readonly string[]).includes(name) ||
+    (BUILTIN_CHAT_PROVIDERS as readonly string[]).includes(name) ||
     declaredCompat(name) !== undefined
   );
 }
@@ -296,7 +301,7 @@ const configFileSchema = z
      *  resolve to a builtin chat provider or an openai_compat entry.
      *  A typo is a config-load failure, not a runtime surprise. */
     const known = new Set<string>([
-      ...CHAT_PROVIDERS,
+      ...BUILTIN_CHAT_PROVIDERS,
       ...Object.keys(cfg.openai_compat ?? {}),
     ]);
     const where: [string, string][] = [

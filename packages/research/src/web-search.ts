@@ -1,4 +1,4 @@
-import { withRetry } from "@video/llm";
+import { retry } from "@video/shared";
 import type { WebSearchResult } from "./schemas.js";
 
 export interface MiniMaxWebSearchOptions {
@@ -43,7 +43,7 @@ export class MiniMaxWebSearch {
       err.provider = this.name;
       throw err;
     }
-    const data = await withRetry(
+    const data = await retry(
       async () => {
         const res = await fetch(`${this.apiHost}/v1/coding_plan/search`, {
           method: "POST",
@@ -70,7 +70,7 @@ export class MiniMaxWebSearch {
       },
       {
         isRetriable: (err) => !/40[1-9]/.test(String(err)),
-        sleeps: this.retrySleeps,
+        delaysMs: this.retrySleeps,
       },
     );
     return (data.organic ?? []).slice(0, this.defaultLimit).map((r) => ({

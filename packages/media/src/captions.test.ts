@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildCaptionCues,
+  CAPTION_BLOCK_MAX_LINES,
   captionBlockLineCount,
   MAX_CAPTION_LINES,
   wrapText,
@@ -190,5 +191,32 @@ describe("captionBlockLineCount (scene caption safe area)", () => {
     expect(captionBlockLineCount("字".repeat(97))).toBe(5);
     expect(captionBlockLineCount("a".repeat(192))).toBe(4);
     expect(captionBlockLineCount("a".repeat(193))).toBe(5);
+  });
+});
+
+describe("a long narration is a caption matter, not a length limit", () => {
+  // The film whose English edition lost two thirds of its narration to
+  // the whole-scene block rule (2026-12-26): ~100 English words, or 188
+  // Chinese characters, for a 42-second scene. Both run past
+  // CAPTION_BLOCK_MAX_LINES, and both render: the renderer shows one
+  // timed cue at a time and splits instead of clipping.
+  const longEn =
+    "Sounds bad, but it is good news. To film the blast in Oppenheimer, Nolan used no computer effects: he lit real fire on the set, real gasoline, real explosives. In a 2023 interview on NPR he said what a computer makes is a bit safe, a bit anodyne. On this scale he was adding weight to a scene. The valuation study had a second half: people who first saw an AI-labelled painting, then a human one, rated the human painting higher for creativity. At least side by side, AI did not push the human down; being made by a person shone brighter.";
+  const longZh =
+    "听起来是坏消息，其实是好消息。诺兰拍《奥本海默》里的核爆，不用电脑特效，在片场点真火：真汽油，真炸药。他 2023 年接受美国国家公共电台采访时说，电脑做出来的东西「有点安全，有点温吞」。按这杆秤看，他是在给一场戏加码。刚才那项估价实验还有后半段：先看一幅「AI 画的」，再看一幅「人画的」，人们会给后者打出更高的创造力分。至少并排比较的时候，AI 没有压低人：「是人做的」反而更亮。";
+
+  it.each([
+    ["English", longEn],
+    ["Chinese", longZh],
+  ])("%s past the block rule still builds bounded, lossless cues", (_lang, text) => {
+    expect(captionBlockLineCount(text)).toBeGreaterThan(CAPTION_BLOCK_MAX_LINES);
+    const cues = buildCaptionCues(text, 42);
+    expect(cues.length).toBeGreaterThan(1);
+    for (const cue of cues) {
+      expect(cue.lines.length).toBeLessThanOrEqual(MAX_CAPTION_LINES);
+    }
+    expect(cues.flatMap((c) => c.lines).join("").replace(/\s/gu, "")).toBe(
+      text.replace(/\s/gu, ""),
+    );
   });
 });

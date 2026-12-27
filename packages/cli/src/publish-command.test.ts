@@ -18,9 +18,6 @@ import { runShorts } from "./shorts-command.js";
 import { publishWechat } from "./wechat-command.js";
 import { runBilibili } from "./bilibili-command.js";
 
-// The default lane runners shell out to the platform commands. Mock the
-// four entry points (plus the python uploader they exec) so the runner
-// wiring — arg shapes, error paths, exit codes — is testable offline.
 const bili = vi.hoisted(() => {
   const state: { error: (Error & { code?: number | string }) | null } = {
     error: null,
@@ -85,8 +82,6 @@ afterEach(() => {
   bili.state.error = null;
 });
 
-/** Lay out a master project (plus optional edition/vertical targets) in
- *  the temp repo — exactly the shape the lane existence checks probe. */
 function makeProject(
   parts: { en?: boolean; vertical?: boolean; enVertical?: boolean } = {},
 ): string {
@@ -126,9 +121,6 @@ function seedEntry(extra: Record<string, unknown> = {}): void {
   );
 }
 
-/** A runner record for every lane: notes the lane id, waits, returns the
- *  given code (constant or per-lane map). Lanes are keyed so the pool's
- *  injection is one object. */
 function mockRunners(code: number | Partial<Record<PublishLaneId, number>>) {
   const calls: PublishLaneId[] = [];
   const runners = {} as Record<PublishLaneId, LaneRunner>;
@@ -452,8 +444,6 @@ describe("default lane runners — platform paths", () => {
       thumbnailProvider: "minimax",
       model: publishModel(),
     });
-    // No receipt on disk → the lane still counts as ok, with the plain
-    // "published" detail and no backlog write.
     expect(logs()).toContain("✓ publish-yt-zh — published");
   });
 
@@ -575,7 +565,6 @@ describe("default lane runners — platform paths", () => {
       expect.objectContaining({ cwd: repoRoot }),
       expect.any(Function),
     );
-    // The lane succeeded and stamped its progress stages.
     const entry = loadBacklogStore(repoRoot).ideas[0]!;
     expect(entry.progress?.["publish-bili-zh"]).toBeDefined();
     expect(entry.progress?.["publish-zh"]).toBeDefined();
@@ -978,8 +967,6 @@ describe("runPublishLanes — resolution and receipt failures", () => {
       cwd: repoRoot,
       runners,
       only: ["publish-yt-zh"],
-      // The on-disk receipt would skip the lane; force runs it so the
-      // broken store is actually hit while stamping.
       force: true,
     });
 

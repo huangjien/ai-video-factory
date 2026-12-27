@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: maifen_guanyuan
+name: 县令
+identity:
+  era_region: 南朝宋·县衙官署（《幽明录·买粉儿》）
+  role: 审理买粉儿一案的县令
+anchors:
+  face_shape:
+    value: 四十多岁的男子，清瘦长脸，眉宇沉稳，神情严肃
+    basis: inferred
+    note: 原文作「县令许焉」，面相为定妆设定。
+  silhouette:
+    value: 身量中等，端坐时脊背笔直，双肩平阔
+    basis: inferred
+    note: 改编稿 scene_26「端坐在低案之后」。
+  hair:
+    value: 黑发束起，头戴黑色进贤冠
+    basis: inferred
+    note: 南朝文官常冠设定。
+  costume:
+    value: 深藏青色宽袖官服长袍，领口镶浅色缘边，腰束革带，脚穿黑履
+    basis: sourced
+    source: 改编稿 scene_26「穿深色宽袖官服的官员」；藏青颜色与进贤冠为定妆设定。
+  props:
+    value:
+      - 案上的白色胡粉纸包
+      - 案头的毛笔与砚台
+    basis: sourced
+    source: 改编稿 scene_26「案上单独放着一只白色粉包」「黑漆案面映出毛笔细长的影子」、scene_27「砚台」。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T23:57:29.070Z

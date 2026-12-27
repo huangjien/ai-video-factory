@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yiniang_yiniang
+name: 意娘
+identity:
+  era_region: 北宋末·太原 → 金占燕山
+  role: 韩师厚妻（王氏）；乱军掳掠中引刀自刭殉节，魂留北地求改葬的忠魂
+anchors:
+  face_shape:
+    value: 二十岁上下少妇，端秀鹅蛋脸，杏眼，眉目沉静含忧，唇色淡；同脸贯穿市集、魂现各镜
+    basis: inferred
+    note: 底本无容貌描写，仅有衣着与行止；容貌为设定，全片保持同一张脸
+  silhouette:
+    value: 身量纤长，行止克制隐忍：人前敛容、见亲人不敢公唤、只举目相引；刚烈处见「义不受辱」的决绝
+    basis: sourced
+    source: 底本「不敢公招喚，時時舉目使相從」「義不受辱，引刀自剄」
+  hair:
+    value: 宋式乌发高髻，素银或木饰，无华冠；魂现造型同髻
+    basis: inferred
+    note: 宋制常髻为设定；底本无发饰描写
+  costume:
+    value: 主造型（scene_2、5）：暗紫色素缎褙子——暗紫是不可更换的识别色（底本「衣紫」），颈间缠一圈素帛（底本「以帛擁項」，遮掩自刭伤痕，识别特征必画），素白中衣，青绢腰带。幽灵造型（scene_8）：暗色粗麻衣，轮廓泛青白微光，同脸同髻——粗麻与紫衣的反差是「生人／亡魂」的视觉开关
+    basis: sourced
+    source: 底本「衣紫佩金馬盂，以帛擁項」；幽灵粗麻出自 article.md scene_8 visual（改编设定）
+  props:
+    value: 壁间题字的笔（scene_1 信笺意象）；佩饰金马盂（底本「佩金馬盂」，嚴校疑「盂」字有误，取佩饰义，可虚化为金色腰佩）
+    basis: sourced
+    source: 底本「見壁間留題」「佩金馬盂(嚴校：盂字疑誤)」
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T18:14:05.473Z

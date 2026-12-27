@@ -68,7 +68,44 @@ describe("llmFetch", () => {
       expect(Date.now() - started).toBeLessThan(1_400);
     } finally {
       delete process.env["LLM_HTTP_TIMEOUT_MS"];
+      // The package's TS lib is ES2022: no Promise.withResolvers.
       await new Promise<void>((r) => server.close(() => r()));
     }
   });
+
+  it("re-reads LLM_HTTP_TIMEOUT_MS per call — a later env change takes effect", async () => {
+    // Regression: the shared Agent used to freeze the env on its first
+    // construction, so setting the variable after any earlier fetch was
+    // silently ignored. Now the pool is rebuilt when the timeouts change.
+    // Real wall clock is the point: undici's headersTimeout is a native
+    // parser timer fake timers cannot drive (same as the test above).
+    // (The absolute cut-over point is undici-internal — under ~1 s the
+    // pool's keepAliveTimeout arms first — so the server stalls at 1.5 s,
+    // inside the raised ceiling and far outside the low one.)
+    const server = createServer((_req, res) => {
+      setTimeout(() => {
+        res.statusCode = 200;
+        res.end("late");
+      }, 1_500);
+    });
+    const url = await listen(server);
+    try {
+      process.env["LLM_HTTP_TIMEOUT_MS"] = "300";
+      await expect(
+        llmFetch(`${url}/first`, { method: "GET" } as never),
+      ).rejects.toMatchObject({ cause: { code: "UND_ERR_HEADERS_TIMEOUT" } });
+
+      // The SAME slow server answers once the ceiling is raised — proof
+      // the env is re-read instead of cached on the first call.
+      process.env["LLM_HTTP_TIMEOUT_MS"] = "2000";
+      const response = await llmFetch(`${url}/second`, {
+        method: "GET",
+      } as never);
+      expect(response.status).toBe(200);
+    } finally {
+      delete process.env["LLM_HTTP_TIMEOUT_MS"];
+      // The package's TS lib is ES2022: no Promise.withResolvers.
+      await new Promise<void>((r) => server.close(() => r()));
+    }
+  }, 15_000);
 });

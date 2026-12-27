@@ -13,5 +13,21 @@
   原文明确说停了，才写「雨停了」。
 - “The project was put on hold after the budget fell by 20 percent.”
   →「预算少了两成，项目只能先搁着。」
-- “We need to take a closer look at what went wrong.”
+- "We need to take a closer look at what went wrong."
   →「我们得仔细看看，问题到底出在哪儿。」
+
+### 翻译腔连接词
+
+「对于……来说」「基于此」「围绕……展开」「从某种意义上说」「在这一背景下」
+「使得……得以……」这类连接，能删就删，能换成更短的中文连接就换，
+能直接调整句序就不要硬加。
+
+### 中文标点与写法
+
+- 冒号只用来引出定义或列举，不连着几句都用冒号展开。不用长破折号「——」，
+  改成逗号、句号或拆句。
+- 引号全篇统一用「」，嵌套用『』，不要和""混用。
+- 专有名词、品牌名保持官方写法：YouTube、OpenAI、iPhone。日期按口语写
+  「2026 年 2 月 26 日」，不写「2026-02-26」。
+
+<!-- 连接词与标点规则改编自 humanizer-zh（MIT）：github.com/ai-zixun/humanizer-zh -->

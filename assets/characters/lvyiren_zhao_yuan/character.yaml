@@ -1,0 +1,64 @@
+schema: character-profile/1
+id: lvyiren_zhao_yuan
+name: 赵源
+identity:
+  era_region: 元延祐钱塘；前世为南宋贾府苍头
+  role: 游学书生；前世即被赐死的煎茶苍头
+anchors:
+  face_shape:
+    value: 清瘦长脸，眉目温和，二十上下书生相
+    basis: inferred
+    note: 原文仅言前世「年少，美姿容」，本片定妆取清瘦温润。
+  silhouette:
+    value: 高瘦，肩背微含，独居书生的安静姿态
+    basis: inferred
+    note: 「獨居無聊」的孤清落在体态。
+  hair:
+    value: 束发网巾，无冠
+    basis: inferred
+    note: 布衣书生装束，不戴功名帽。
+  costume:
+    value: 上衣下裤的短褐短打——及胯的灰褐窄袖短衫，束腰带，下为灯笼裤束口，系深褐围裙；绝不是及踝长袍、不是直裰、不是道袍
+    basis: inferred
+    note: 造型分两套：现实线书生直裰；scene_5-7 前世线苍头短褐。脸与身量两套完全一致。
+  props:
+    value: 玳瑁脂盒（前世信物）；棋枰白子（现实线）
+    basis: sourced
+    source: 「君亦以玳瑁脂盒為贈」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentle_Youth
+    provider: minimax
+    note: 温和青年男声；酒后戏言一场略快，诀别前放慢。
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    note: 年轻温和男声；英语试音待剪辑确认。
+variants:
+  - id: cangtou
+    label: 前世苍头（灰褐短打上衣+裤、围裙、托煎茶盘；仅 scene_5-7 前世线；面部、发型、身量与 base 完全同一人）
+    anchors: {}
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: user
+    reviewedAt: 2026-12-25 07:29:50.136000+00:00
+  - style: ink-wash
+    version: v2
+    variant: cangtou
+    status: superseded
+    file: refs/ink-wash/v2.jpg
+  - style: ink-wash
+    version: v3
+    variant: cangtou
+    status: superseded
+    file: refs/ink-wash/v3.jpg
+  - style: ink-wash
+    version: v4
+    variant: cangtou
+    status: approved
+    file: refs/ink-wash/v4.jpg
+    reviewedBy: user
+    reviewedAt: 2026-12-25T07:32:21.149Z

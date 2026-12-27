@@ -8,6 +8,7 @@ import { parse as parseYaml } from "yaml";
 import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
 import { loadStoryboardOverrides, readSceneTimings } from "@video/media";
 import {
+  DEFAULT_LOUDNESS_TARGET_LUFS,
   mixTracks,
   mixTracksWithSpec,
   parseMixYaml,
@@ -61,6 +62,11 @@ export interface MixProjectOptions {
   /** SFX cues as scene_N → tag (validated against the mix.yaml cue-key
    *  schema — a mis-keyed cue fails loudly instead of being dropped). */
   sfx?: Record<string, string>;
+  /** Seconds every SFX cue starts before its scene's narration (0 = at
+   *  narration start). */
+  sfxLeadSec?: number | undefined;
+  /** Master loudness target (integrated LUFS); default -14, null disables. */
+  loudnessTargetLufs?: number | null | undefined;
 }
 
 /** Walk up from the project root to find the repo root (the directory
@@ -228,11 +234,12 @@ function validateSfxMap(sfx: Record<string, string>): void {
 
 /** Parse a spec's SFX cues into engine cues by translating scene_N tags into
  * absolute seconds based on the accumulated narration duration. */
-function resolveSfxCues(
+export function resolveSfxCues(
   specSfx: Record<string, string> | undefined,
   sfxDir: string,
   narrationPaths: string[],
   narrationDurationsSec: number[],
+  leadSec = 0,
 ): { atSec: number; path: string }[] {
   if (!specSfx) return [];
   // Both cue sources (mix.yaml and pre-parsed maps) are validated against
@@ -250,7 +257,7 @@ function resolveSfxCues(
           `SFX cue "${tag}" for ${sceneKey} not found at ${tagFile} — supply the WAV or run \`video make <project>\` first`,
         );
       }
-      cues.push({ atSec: cumulative, path: tagFile });
+      cues.push({ atSec: Math.max(0, cumulative - leadSec), path: tagFile });
     }
     cumulative += narrationDurationsSec[i] ?? 0;
   }
@@ -353,6 +360,14 @@ export async function mixProject(
 
   const fadeIn = opts.bgmFadeInSec ?? legacy?.bgm_fade_in_sec ?? 0;
   const fadeOut = opts.bgmFadeOutSec ?? legacy?.bgm_fade_out_sec ?? 0;
+  const loudnessTarget =
+    opts.loudnessTargetLufs === undefined
+      ? DEFAULT_LOUDNESS_TARGET_LUFS
+      : opts.loudnessTargetLufs;
+  const sfxLeadSec = opts.sfxLeadSec ?? 0;
+  if (!Number.isFinite(sfxLeadSec) || sfxLeadSec < 0) {
+    return fail(`sfx_lead_sec must be a non-negative number (got ${sfxLeadSec})`);
+  }
   const sfxDir = path.join(projectRoot, "assets/audio-assets/sfx");
   // Cues from a pre-parsed map (audio-config.yaml, or --sfx flags via
   // the CLI) and from the legacy mix.yaml are merged; the map wins on
@@ -402,6 +417,7 @@ export async function mixProject(
       sfxDir,
       narrationPaths,
       narrationDurationsSec,
+      sfxLeadSec,
     );
   } catch (err) {
     return fail((err as Error).message, [`✗ ${(err as Error).message}`]);
@@ -430,6 +446,9 @@ export async function mixProject(
         ...(opts.bgmAttenuationDb !== undefined
           ? { bgmAttenuationDb: opts.bgmAttenuationDb }
           : {}),
+        ...(opts.loudnessTargetLufs !== undefined
+          ? { loudnessTargetLufs: opts.loudnessTargetLufs }
+          : {}),
       });
     } else {
       await mixTracks({
@@ -442,6 +461,9 @@ export async function mixProject(
         ...(videoPath !== undefined ? { videoPath } : {}),
         ...(opts.bgmAttenuationDb !== undefined
           ? { bgmAttenuationDb: opts.bgmAttenuationDb }
+          : {}),
+        ...(opts.loudnessTargetLufs !== undefined
+          ? { loudnessTargetLufs: opts.loudnessTargetLufs }
           : {}),
       });
     }
@@ -460,7 +482,7 @@ export async function mixProject(
   // Run record
   const runId = formatRunId("audio-mix");
   const promptHash = sha256Hex(
-    `bgm=${bgmPath}|narr=${narrationPaths.join(",")}|spec=${legacy ? "yes" : "no"}|sfx=${sfxCues.length}|fade=${fadeIn},${fadeOut}`,
+    `bgm=${bgmPath}|narr=${narrationPaths.join(",")}|spec=${legacy ? "yes" : "no"}|sfx=${sfxCues.length}|sfxLead=${sfxLeadSec}|fade=${fadeIn},${fadeOut}|loud=${loudnessTarget ?? "off"}`,
     "sha256:",
   );
   await writeRun(projectRoot, {
@@ -489,7 +511,7 @@ export async function mixProject(
     ok: true,
     lines: [
       `\u2713 mixed ${path.basename(projectRoot)}/output/final-mixed.mp4`,
-      `  narration=${narrationPaths.length} files  bgm=${path.basename(bgmPath)}  sfx=${sfxCues.length} cues  fade=${fadeIn}s/${fadeOut}s`,
+      `  narration=${narrationPaths.length} files  bgm=${path.basename(bgmPath)}  sfx=${sfxCues.length} cues (lead ${sfxLeadSec}s)  fade=${fadeIn}s/${fadeOut}s  loudness=${loudnessTarget === null ? "off" : `${loudnessTarget} LUFS`}`,
       `  next: this is the audio you ship`,
     ],
     warnings,

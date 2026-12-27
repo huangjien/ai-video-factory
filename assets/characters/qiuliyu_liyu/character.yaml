@@ -1,0 +1,133 @@
+schema: character-profile/1
+id: qiuliyu_liyu
+name: 邱丽玉
+identity:
+  era_region: 清代·粤西边地 → 淮南山村
+  role: 邱家独女，麻风女；宁死不害人的新娘，后为陈绮元配、一品夫人
+anchors:
+  face_shape:
+    value: 十六岁少女，鹅蛋脸，眉目浓艳鲜丽（明艳动人，非素淡），唇色红润；病发期转苍白干枯，愈后容光焕发如花如月
+    basis: sourced
+    source: 原文「一二八好女子」「貌則鮮麗」「荷露桃霞，無比豔冶」；病「膚燥髮卷」；愈後「如花如月」
+  silhouette:
+    value: 纤细身量，行止端庄守礼，病中佝偻搔爬，愈后挺直
+    basis: inferred
+    note: 「垂淚吐實」「抱持隱泣」的克制感落在静态体态；病态动作出自 scene_13「搔爬不已」。
+  hair:
+    value: 新婚头戴金色凤冠（凤鸟形金冠、垂珠流苏），乌发全挽入冠——凤冠必画；病发期无冠、发丝卷曲枯黄散乱；愈后长发垂顺如云
+    basis: sourced
+    source: 原文「珠翠綺羅」「髮之卷者，轉垂若雲」
+  costume:
+    value: 主造型（新婚）：大正红色大袖嫁衣（衣面大红，金银线绣缠枝花；大红是不可更换的识别色，不可改为青绿），头戴金色凤冠垂珠——A 造型用于
+      scene_1-8；病发造型：灰褐粗布旧衣、无饰无冠——B 造型用于 scene_9-15；痊愈造型：锦裳或一品命妇服色——C 造型用于
+      scene_15-18
+    basis: sourced
+    source: 原文「具錦囊綺裙，花鈿珠玉，妝女出見」及「衣一品命婦服」；三段造型对应病发与痊愈的原文节点
+  props:
+    value: 剪烛用的锡烛台（scene_1）；缝入门巷地址的随身衣缝（scene_7）
+    basis: sourced
+    source: 原文「徐起彈燭」「書居址門巷，與妾紉衣縫中」
+variants:
+  - id: qiuliyu_liyu__bingfa
+    label: 病发（麻风局至蛇酒之前）
+    period: 清代·粤西麻风局 → 淮南酒库
+    anchors:
+      face_shape:
+        value: 与主造型同一张中国脸——鹅蛋脸、杏眼、樱桃口、黑发，五官与已批定妆完全一致；只是面色苍白干枯、颊陷唇淡、带病容
+        basis: sourced
+        source: 原文「疾發」「膚燥髮卷」「月餘益憊」
+      silhouette:
+        value: 佝偻迟缓，袖内搔爬，行止无力
+        basis: sourced
+        source: 原文「數雉經」「搔爬不已」
+      hair:
+        value: 无冠；黑发为底、发丝稀疏枯槁打绺、发梢微现枯黄——是枯槁稀疏，绝不是金色蓬卷，绝不可画成西式金发
+        basis: sourced
+        source: 原文「膚燥髮卷」
+      costume:
+        value: 灰褐粗布旧衣、无饰无冠，衣面见补丁——与主造型的正红嫁衣反差是剧情节点；两手空空，身上不挂任何器物
+        basis: sourced
+        source: 原文「遂遣之麻瘋局」；丐装为设定
+  - id: qiuliyu_liyu__yu
+    label: 痊愈与一品命妇
+    period: 清代·淮南 → 两广总督府
+    anchors:
+      face_shape:
+        value: 同一人（鹅蛋脸、五官不变），肤色莹润如玉，容光焕发如花如月
+        basis: sourced
+        source: 原文「膚之燥者，轉瑩如玉」「如花如月」「容光煥發」
+      hair:
+        value: 长发垂顺如云；scene_16 盛妆花钿，scene_17 起珠冠一品命妇制
+        basis: sourced
+        source: 原文「髮之卷者，轉垂若雲」「花鈿珠玉」「衣一品命婦服」
+      costume:
+        value: 大正红色锦裳或一品命妇朝服（衣面大红，与主造型正红同系，绝不可画成青绿湖绿），金线绣纹、珠翠满头
+        basis: sourced
+        source: 原文「具錦囊綺裙」「衣一品命婦服」
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T11:50:08.153Z
+  - style: gongbi
+    version: v3
+    variant: qiuliyu_liyu__bingfa
+    status: superseded
+    file: refs/gongbi/v3.jpg
+  - style: gongbi
+    version: v4
+    variant: qiuliyu_liyu__yu
+    status: superseded
+    file: refs/gongbi/v4.jpg
+  - style: gongbi
+    version: v5
+    variant: qiuliyu_liyu__bingfa
+    status: approved
+    file: refs/gongbi/v5.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T11:53:42.475Z
+  - style: gongbi
+    version: v6
+    variant: qiuliyu_liyu__yu
+    status: approved
+    file: refs/gongbi/v6.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T11:53:42.677Z
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:13:25.167Z
+  - style: ink-wash
+    version: v2
+    variant: qiuliyu_liyu__bingfa
+    status: superseded
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:13:25.372Z
+  - style: ink-wash
+    version: v3
+    variant: qiuliyu_liyu__yu
+    status: approved
+    file: refs/ink-wash/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:13:25.577Z
+  - style: ink-wash
+    version: v4
+    variant: qiuliyu_liyu__bingfa
+    status: superseded
+    file: refs/ink-wash/v4.jpg
+  - style: ink-wash
+    version: v5
+    variant: qiuliyu_liyu__bingfa
+    status: approved
+    file: refs/ink-wash/v5.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:17:45.398Z

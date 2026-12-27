@@ -47,7 +47,6 @@ function providerInstance(name: string): Provider {
 /** What each model call was for, in the operator's words. */
 const STAGE_LABEL: Record<TranslateProgress["stage"], string> = {
   translate: "translate article",
-  condense: "shorten over-budget narration",
   "rewrite-narration": "rewrite narration",
   "rewrite-prose": "rewrite prose",
 };

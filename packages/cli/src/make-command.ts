@@ -9,6 +9,8 @@ import {
 } from "@video/make";
 import { resolveProjectDir } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
+import { loadOrCompileStoryboard } from "@video/video-renderer";
+import { forecastLine, projectDurationSec } from "./completion-forecast-line.js";
 import { reportQuotaHint } from "./credits-display.js";
 import {
   recordMakePartial,
@@ -210,6 +212,27 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     }
   }
   console.log(`\n${command}: done`);
+  let totalDurationSec: number | null = null;
+  if (opts.dryRun !== true) {
+    try {
+      const { renderPlan } = await loadOrCompileStoryboard(projectRoot);
+      const fps = renderPlan?.project?.fps;
+      if (
+        typeof fps === "number" &&
+        fps > 0 &&
+        typeof renderPlan.totalFrames === "number"
+      ) {
+        totalDurationSec = renderPlan.totalFrames / fps;
+      }
+    } catch {
+      /* fall back to the storyboard/article duration */
+    }
+  }
+  if (totalDurationSec === null) {
+    totalDurationSec = projectDurationSec(projectRoot);
+  }
+  const forecast = forecastLine(totalDurationSec);
+  if (forecast !== null) console.log(`  ${forecast}`);
   // The store is the source of truth for `backlog status`: a successful
   // make is recorded immediately and pushed to Cloudflare, so a deleted
   // projects/ dir cannot un-know a finished film. Recording is best-effort

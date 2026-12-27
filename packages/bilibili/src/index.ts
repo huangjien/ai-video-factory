@@ -16,7 +16,6 @@ export {
 export {
   BilibiliError,
   callBilibili,
-  extractYaml,
   type CallBilibiliResult,
 } from "./agent.js";
 export {

@@ -39,6 +39,7 @@ export const IMAGE_STYLES = [
   "ghibli",
   "woodcut",
   "sketch",
+  "sketch-dark",
   "bauhaus",
   "de-stijl",
   "swiss-style",

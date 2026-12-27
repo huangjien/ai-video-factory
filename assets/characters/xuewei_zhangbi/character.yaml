@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: xuewei_zhangbi
+name: 张弼
+identity:
+  era_region: 唐·乾元元年·蜀州青城县
+  role: 司户仆；奉命取大鱼，苇间提起薛伟终不顾
+anchors:
+  face_shape:
+    value: 二十五岁瘦长脸无须，神色淡漠不耐
+    basis: inferred
+    note: 底本无容貌描写；「弼不聽…終不顧」的漠然为明文神情
+  silhouette:
+    value: 精瘦敏捷，单手提物大步走
+    basis: inferred
+    note: 「自於葦間尋得偉而提之…提之而行」为底本明文
+  hair:
+    value: 皂布幞头裹得潦草
+    basis: inferred
+    note: 唐制为设定
+  costume:
+    value: 本色麻布短衣束腰扎袖，麻鞋绑腿
+    basis: inferred
+    note: 「司戶僕」为底本明文；服装为设定
+  props:
+    value: 麻绳
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 「以繩貫腮」「提之」为底本明文
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T20:42:50.907Z

@@ -1,0 +1,41 @@
+schema: character-profile/1
+id: qiuliyu_chenfu
+name: 陈父
+identity:
+  era_region: 清代·淮南山村酒肆
+  role: 陈绮之父，善酿，开酒肆；收留病中丽玉
+anchors:
+  face_shape:
+    value: 六旬上下面目，五官与陈绮同型而苍老（面貌似绿琴），蓄短须
+    basis: sourced
+    source: 原文「見一老翁坐爐側，面目似綠琴」
+  silhouette:
+    value: 微驼，常坐酒炉侧，动作缓慢持重
+    basis: sourced
+    source: 原文「坐爐側」；「陳翁善釀，遂種秫開酒肆」
+  hair:
+    value: 花白发髻束顶，包深色头巾
+    basis: inferred
+    note: 清代乡间老者头巾为设定；花白呼应「颁白」年岁。
+  costume:
+    value: 赭褐色粗布短襦，深色围裙，布鞋——酒肆劳作装束
+    basis: inferred
+    note: 酒肆掌柜劳作装为设定；赭褐与儿子浅青区隔。
+  props:
+    value: 酒提与陶酒瓮（scene_12、13 瓮间）；铜钱（scene_12 掷钱旧曲的呼应取消后仍可入画）
+    basis: sourced
+    source: 原文「謀酒庫隙地，臥叢甕中」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T11:50:08.562Z
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:13:25.993Z

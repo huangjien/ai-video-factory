@@ -21,7 +21,7 @@ describe("mixOptionsFromAudioConfig", () => {
     // write — so the command played a DIFFERENT track with no cues.
     const dir = tempProject({
       "audio-config.yaml":
-        'bgm: "light-gravity"\nbgm_fade_in_sec: 2\nbgm_fade_out_sec: 2.5\nsfx:\n  scene_1: whoosh\n  scene_10: ding\n',
+        'bgm: "light-gravity"\nbgm_fade_in_sec: 2\nbgm_fade_out_sec: 2.5\nloudness_target_lufs: -16\nsfx_lead_sec: 0.4\nsfx:\n  scene_1: whoosh\n  scene_10: ding\n',
       "assets/audio-assets/bgm/light-gravity.wav": "not really audio",
     });
     try {
@@ -32,6 +32,8 @@ describe("mixOptionsFromAudioConfig", () => {
       expect(opts.bgmPath).toContain("light-gravity");
       expect(opts.bgmFadeInSec).toBe(2);
       expect(opts.bgmFadeOutSec).toBe(2.5);
+      expect(opts.loudnessTargetLufs).toBe(-16);
+      expect(opts.sfxLeadSec).toBe(0.4);
       expect(opts.sfx).toEqual({ scene_1: "whoosh", scene_10: "ding" });
     } finally {
       rmSync(dir, { recursive: true, force: true });

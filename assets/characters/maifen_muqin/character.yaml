@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: maifen_muqin
+name: 公子之母
+identity:
+  era_region: 南朝宋·江南富户宅院与官署（《幽明录·买粉儿》）
+  role: 富户主母，公子之母
+anchors:
+  face_shape:
+    value: 四十五六岁的中年妇人，面容端庄温和，眼角有细纹，双眉常含忧色
+    basis: inferred
+    note: 原文只以「父母」称之，面相为定妆设定。
+  silhouette:
+    value: 身量适中，体态端庄，坐时脊背挺直
+    basis: inferred
+    note: 改编稿 scene_2「衣着考究的中年夫妇」、scene_21「中年母亲跪坐在低榻边」。
+  hair:
+    value: 黑发夹灰，向后挽成妇人发髻，插一支素银簪
+    basis: inferred
+    note: 南朝中年妇人的素发髻设定。
+  costume:
+    value: 灰蓝色交领宽袖长衫，腰束深色布带，下穿赭色长裙，脚穿素面绣履
+    basis: sourced
+    source: 改编稿 scene_2「衣着考究的中年夫妇」；颜色与形制为定妆设定。
+  props:
+    value: 无
+    basis: inferred
+    note: 原文与改编稿未记母亲持有器物。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T23:57:28.855Z

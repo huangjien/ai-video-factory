@@ -2,6 +2,7 @@ import type { Command } from "commander";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
+import { forecastLine } from "./completion-forecast-line.js";
 import {
   safeGitHead,
   formatRunId,
@@ -232,6 +233,13 @@ export async function runFinal(
   state.checkpoint = { id: runId, status: finalStatus };
   await writeProjectState(root, state);
   console.log(`✓ final rendered: ${faststartOut}`);
+  const fps = renderPlan?.project?.fps;
+  const forecast = forecastLine(
+    typeof fps === "number" && fps > 0 && typeof renderPlan.totalFrames === "number"
+      ? renderPlan.totalFrames / fps
+      : null,
+  );
+  if (forecast !== null) console.log(`  ${forecast}`);
   if (resolved.mix) {
     try {
       const { loadAudioConfig, mixOptionsFromAudioConfig, mixProject } =

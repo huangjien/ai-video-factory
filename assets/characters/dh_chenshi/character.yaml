@@ -1,0 +1,46 @@
+schema: character-profile/1
+id: dh_chenshi
+name: 陈氏（眇妪・乳母）
+identity:
+  era_region: Tang China, Songzhou market
+  role: one-eyed old vegetable vendor, wet-nurse
+anchors:
+  face:
+    value: About 60, deep wrinkles, dark headwrap, right eyelid fused shut (blind),
+      left eye wide open, facing viewer, stooped
+    basis: inferred
+    note: 原文仅称「眇妪」，未指明哪只眼；锁定右眼盲以保证逐镜一致。
+  costume:
+    value: Coarse patched brown clothes, straw belt, basket, worn shoes
+    basis: inferred
+    note: 襁褓幼女由场景给，不入锚点。
+variants:
+  - id: dh_chenshi__fourteen_years_earlier
+    label: 早年（十四年前）
+    period: market stabbing era
+    anchors:
+      face:
+        value: Same person about 45, fewer wrinkles, dark hair, same blind right eye
+        basis: inferred
+      costume:
+        value: Same coarse patched clothes, less worn
+        basis: inferred
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: approved
+    file: refs/gongbi/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-27T05:41:05.711Z
+  - style: gongbi
+    version: v4
+    status: candidate
+    file: refs/gongbi/v4.jpg

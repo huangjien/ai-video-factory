@@ -528,6 +528,9 @@ importers:
       '@video/llm':
         specifier: workspace:*
         version: link:../llm
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -558,6 +561,9 @@ importers:
       '@video/prompts':
         specifier: workspace:*
         version: link:../prompts
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -703,6 +709,9 @@ importers:
       '@video/prompts':
         specifier: workspace:*
         version: link:../prompts
+      '@video/shared':
+        specifier: workspace:*
+        version: link:../shared
       yaml:
         specifier: ^2.9.1
         version: 2.9.1

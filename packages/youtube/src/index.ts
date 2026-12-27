@@ -9,7 +9,6 @@ export {
 export {
   callYouTube,
   chaptersToVtt,
-  extractYaml,
   hasTextOverlay,
   YouTubeError,
   type CallYouTubeResult,

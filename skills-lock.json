@@ -78,6 +78,13 @@
       "source": "huangjien/poteto-skills",
       "sourceType": "github"
     },
+    "humanizer-zh": {
+      "commit": "f75f1ac9735c4f10da1bba0148e0ea7228c5c3b3",
+      "computedHash": "34b990204410103365509cc8836a197eaa56cb1b3fba8aea90115168f91c0c63",
+      "skillPath": "SKILL.md",
+      "source": "ai-zixun/humanizer-zh",
+      "sourceType": "github"
+    },
     "in-your-own-words": {
       "commit": "0882ffc739fd2c37dbda895f99fd8499f26684b2",
       "computedHash": "017efd169f3531506fe94b9d867ebfe7ffbca3674f1e380cb45e09155064b7da",

@@ -73,29 +73,43 @@ const ideas: Idea[] = [
 ];
 
 /** One editor's checked answer: its order, the ideas it matched to the
- *  first film, and the reasons it gave. */
+ *  first film, the reasons it gave, and its absolute 0-100 scores
+ *  (default: every idea at 50 — the tests that care pass their own). */
 function reply(
   place: number[],
   retells: number[] = [],
   why: Record<number, string> = {},
+  scores: Record<number, number> = {},
 ): PanelReply {
+  const filled =
+    Object.keys(scores).length > 0
+      ? scores
+      : Object.fromEntries(place.map((_, i) => [i + 1, 50]));
   return {
     place,
     retells: new Map(
       retells.map((n) => [n, { film: films[0]!, why: "the same question" }]),
     ),
     why: new Map(Object.entries(why).map(([n, reason]) => [Number(n), reason])),
+    scores: new Map(
+      Object.entries(filled).map(([n, s]) => [Number(n), s]),
+    ),
   };
 }
 
 describe("panel reply", () => {
-  it("reads a fenced reply into places, re-tells and reasons", () => {
+  it("reads a fenced reply into places, re-tells, reasons and scores", () => {
     const answer = parsePanelReply(
       "```json\n" +
         JSON.stringify({
           retells: [{ n: 3, produced: "P1", why: "the same question" }],
           top: [{ n: 2, why: " a clear hook " }],
           ranking: [2, 1, 3],
+          scores: [
+            { n: 1, s: 72 },
+            { n: 2, s: 88 },
+            { n: 3, s: 21 },
+          ],
         }) +
         "\n```",
       3,
@@ -107,6 +121,11 @@ describe("panel reply", () => {
       why: "the same question",
     });
     expect(answer.why.get(2)).toBe("a clear hook");
+    expect([...answer.scores.entries()]).toEqual([
+      [1, 72],
+      [2, 88],
+      [3, 21],
+    ]);
   });
 
   it("rejects an order that is not a permutation, and says why", () => {
@@ -130,6 +149,41 @@ describe("panel reply", () => {
       /not one JSON object/,
     );
   });
+
+  it("rejects absolute scores that are missing, out of range or duplicated", () => {
+    expect(() =>
+      parsePanelReply(JSON.stringify({ ranking: [1, 2, 3] }), 3, films),
+    ).toThrow(/"scores" is missing ideas 1, 2, 3/);
+    expect(() =>
+      parsePanelReply(
+        JSON.stringify({
+          ranking: [1, 2, 3],
+          scores: [
+            { n: 1, s: 50 },
+            { n: 2, s: 101 },
+            { n: 3, s: 50 },
+          ],
+        }),
+        3,
+        films,
+      ),
+    ).toThrow(/"scores" for idea 2 is not a 0-100 number/);
+    expect(() =>
+      parsePanelReply(
+        JSON.stringify({
+          ranking: [1, 2, 3],
+          scores: [
+            { n: 1, s: 50 },
+            { n: 1, s: 60 },
+            { n: 2, s: 50 },
+            { n: 3, s: 50 },
+          ],
+        }),
+        3,
+        films,
+      ),
+    ).toThrow(/"scores" lists idea 1 twice/);
+  });
 });
 
 describe("rank panel", () => {
@@ -152,6 +206,12 @@ describe("rank panel", () => {
     // In one editor's top five but not the other's.
     expect(ranking[1]?.panel).toMatchObject({ stable: false, status: "open" });
     expect(ranking[1]?.reason).toBe("");
+    // Absolute rubric scores: mean, each editor's own, and their spread.
+    expect(ranking[0]?.panel?.absolute).toEqual({
+      mean: 50,
+      by: { gemini: 50, openai: 50 },
+      spread: 0,
+    });
     expect(ranking[2]?.panel).toMatchObject({
       stable: false,
       status: "duplicate",
@@ -164,6 +224,21 @@ describe("rank panel", () => {
         },
       ],
     });
+  });
+
+  it("records the absolute-score spread when the editors disagree", () => {
+    // place[7,1,80]: idea b is ranked first by gemini; its scores are
+    // 40/45 — a 5-point spread. Idea c scores 10/30 — 20 points apart.
+    const ranking = rankPanel(ideas, {
+      gemini: reply([7, 1, 80], [], {}, { 1: 88, 2: 40, 3: 10 }),
+      openai: reply([2, 3, 81], [], {}, { 1: 60, 2: 45, 3: 30 }),
+    });
+    expect(ranking[0]?.panel?.absolute).toEqual({
+      mean: 42.5,
+      by: { gemini: 40, openai: 45 },
+      spread: 5,
+    });
+    expect(ranking[2]?.panel?.absolute?.spread).toBe(20);
   });
 
   it("sends an idea one editor matched to a finished film to review", () => {
@@ -359,11 +434,13 @@ describe("panel inputs", () => {
 
 type Seat = "gemini" | "openai";
 
-/** A seat that answers ranks the one open idea first, with a reason. */
+/** A seat that answers ranks the one open idea first, with a reason, and
+ *  scores it 82 on the absolute rubric. */
 const answered = JSON.stringify({
   retells: [],
   top: [{ n: 1, why: "a clear hook" }],
   ranking: [1],
+  scores: [{ n: 1, s: 82 }],
 });
 
 interface Outcome {
@@ -482,6 +559,9 @@ it.each(outcomes)(
             rank: number;
             eligible: boolean;
             judged_at: string;
+            absolute?: number;
+            absolute_by?: Record<string, number>;
+            absolute_spread?: number;
           };
         }[];
       };
@@ -508,7 +588,16 @@ it.each(outcomes)(
         id: "a",
         topic: "<Example>",
         status: "idea",
-        judge: { score: 100, rank: 1, eligible: true },
+        judge: {
+          score: 100,
+          rank: 1,
+          eligible: true,
+          absolute: 82,
+          absolute_by: Object.fromEntries(
+            serving.map((judge) => [judge, 82]),
+          ),
+          absolute_spread: 0,
+        },
       });
       const result = JSON.parse(String(output.mock.calls[0]?.[0])) as {
         page: string;
@@ -522,6 +611,11 @@ it.each(outcomes)(
             status: string;
             stable: boolean;
             panel: Record<string, number>;
+            absolute: {
+              mean: number;
+              by: Record<string, number>;
+              spread: number;
+            };
           };
         }[];
         editors: Record<Seat, { status: string; reason?: string }>;
@@ -537,6 +631,11 @@ it.each(outcomes)(
             status: "open",
             stable: true,
             panel: Object.fromEntries(serving.map((judge) => [judge, 1])),
+            absolute: {
+              mean: 82,
+              by: Object.fromEntries(serving.map((judge) => [judge, 82])),
+              spread: 0,
+            },
           },
         },
       ]);
@@ -599,7 +698,11 @@ it("asks a seat once more when its reply is unusable, telling it what was wrong"
         const repairing = req.messages.length > 2;
         if (repairing) repairs.push(String(req.messages.at(-1)?.content));
         return {
-          content: JSON.stringify({ ranking: repairing ? [1] : [] }),
+          content: JSON.stringify(
+            repairing
+              ? { ranking: [1], scores: [{ n: 1, s: 82 }] }
+              : { ranking: [] },
+          ),
           usage: { input: 0, output: 0 },
         };
       },

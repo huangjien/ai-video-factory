@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: xuewei_zhaoqian
+name: 赵乾
+identity:
+  era_region: 唐·乾元元年·青城江
+  role: 鱼人渔夫；垂钓收线拉起薛伟，贯腮系苇间
+anchors:
+  face_shape:
+    value: 三十岁黝黑方脸，风霜纹深，短髭
+    basis: inferred
+    note: 底本无容貌描写，为设定
+  silhouette:
+    value: 精悍，蹲踞船头收线
+    basis: inferred
+    note: 「趙乾收綸以出」为底本明文
+  hair:
+    value: 斗笠下盘布巾
+    basis: inferred
+    note: 渔人设定
+  costume:
+    value: 棕褐草编蓑衣，深灰短衣，赤脚
+    basis: inferred
+    note: 「魚人趙乾」为底本明文；渔装为设定
+  props:
+    value: 钓竿香饵钓钩、麻绳
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 「垂鉤，其餌芳香」「以繩貫腮」为底本明文
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T20:42:51.201Z

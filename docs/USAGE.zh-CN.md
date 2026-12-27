@@ -69,6 +69,24 @@ flowchart TD
 项目初始状态是 `DRAFT`。工作流状态存在 `state.yaml` 里；每次工具调用都会在
 `runs/` 下留一条记录。
 
+`state.yaml` 同时是**唯一的进度与耗时汇总文件**。CLI 每次执行后都会更新它的
+`progress:` 块（`video status` 打印前也会先刷新），把原先分散在 `state.yaml`、
+`checkpoints/*.yaml`、`runs/*.yaml`、`backlog*.yaml` 的信息合并到一处：
+
+- `stages`：细粒度状态机（`scaffold`、`draft`、`script-review`、`characters`、
+  `storyboard-frames`、`approve-*`、`audio`、`make-zh`、`review`、`final`、
+  `translate-en`、`vertical`、`shorts`、`publish-*` 等），每项含 `status`
+  （`pending|in_progress|done|failed`）、`runs`、`duration_sec`、起止时间，
+  以及 `substeps`（`make-*` 日志步骤：`tts`、`generate-visuals`、
+  `render-preview`、`mix` 等）。
+- `active_sec` / `by_stage`：实测机器耗时（顶层命令/运行耗时之和；子步骤只做
+  分解，不重复计时）。`span_sec` 是首条证据到末条证据的跨度，含人工等待。
+  历史 run 会一次性回填，之后新执行的命令追加到 `invocations`。
+- `approvals`（人工闸门）、`links`（backlog 里的发布链接）、`current`（最后一次
+  工作命令）与 `invocations`（耗时流水）。
+
+`video status` 会打印 `Time: <active> active · span <span> · current <stage>`。
+
 ### 2.2 起草
 
 `video draft <topic>` 是唯一那次 LLM 调用。它写出：
@@ -118,6 +136,13 @@ flowchart TD
 
 读 `article.md`——它已经镜像进 `storyboard.yaml`，所以你批准的就是会渲染的
 东西。然后 `video approve storyboard --cwd <项目>`。
+
+**完播率预估。** 每次质量门（`video draft` 的文章质量门逐轮、`video review`、
+`video qa`）和成片输出（`video make`、`video final`）都会打印一行共享预估：
+`forecast: 完播预估 ≈ X% (带宽 X±3pp) · 均看 ≈ Ns · 视频号·文学横屏基线 27−秒/20`。
+模型来自 2026-12-24 频道报告的五点拟合（`docs/analytics/2026-12-24-report.md`）：
+完播% ≈ 27 − 时长秒/20；带宽 ±3pp 外才算内容信号；目标 ≥20% 对应时长预算 ≤130s。
+纯时长驱动，不预测题材/钩子质量。
 
 ### 2.4 渲染
 
@@ -377,6 +402,22 @@ BGM 没有 provider 服务。标签解析到 `assets/bgm/` 里的精选库，`mu
 它记录实测时长、响度、动态范围和场景备注。项目本地的
 `assets/audio-assets/bgm/` 会遮蔽工作区库。
 
+**SFX 来源与时机。** 未传 `--sfx-dir` 时，SFX 标签优先由本机
+[earshot](https://github.com/Leonxlnx/earshot) 渲染（已安装 CLI：`$EARSHOT_BIN`、
+`~/.venvs/earshot/bin/earshot` 或 PATH 上的 `earshot`；设 `EARSHOT_BIN=""` 可禁用），
+否则在配置了 Cloudflare 凭据时走 Cloudflare ElevenLabs 生成，再否则写静音 mock
+占位。`sfx_prompts` 把每个标签的提示词原样交给生成器
+（`sfx_prompts: { whoosh: "a whoosh for a transition, fast, wide" }`）。
+`sfx_lead_sec` 让所有 cue 提前该秒数起播（相对所属场景旁白起点），使转场音效落在
+切镜处而不是压在第一个字上（缺省/`null` 为 0）。`--bgm-dir`/`--sfx-dir` 仍优先于生成。
+
+**主输出响度。** 混好的节目默认归一化到 -14 LUFS 积分响度（真峰值 -1 dBTP）——
+YouTube 的参考电平，B 站与视频号同区间。归一化采用两遍线性法：混音器先用
+ffmpeg 的 `loudnorm` 测量混好的 WAV，再对整段只施加一个增益，保留混音时的
+动态；静音节目测得 -inf 时跳过归一化。可在 `audio-config.yaml` 用
+`loudness_target_lufs: -16` 改目标（`null` 关闭；`video mix` 的输出行会打印
+实际电平）。
+
 > **遗留格式：`audio-assets/mix.yaml`。** v0.3.5 时代混音由
 > `audio-assets/mix.yaml` 配置（`bgm:`、`sfx:`、`bgm_fade_in_sec:`、
 > `bgm_fade_out_sec:`）。自从 `audio-config.yaml` 成为人工编辑文件，流水线
@@ -475,6 +516,21 @@ article 的旁白改了、而按 id 同步的分镜文本还是旧的。
 先拟合背景渐变，再对边缘像素做去色，不会留下色边）。
 `packages/video-renderer/src/brand-icon-alpha.test.ts` 会在图标丢掉 alpha
 通道时让构建失败。
+
+**品牌签名动效。** `style.brand.signature`（或工作区 `brand.yaml`）指定影片的
+开场/收尾动效——只用于片头与片尾，从不用于镜间，并取代默认的黑场淡入淡出：
+
+| 取值 | 开场 | 收尾 |
+| --- | --- | --- |
+| `ink-seal` | 墨滴从墨黑中晕开第一镜 | 朱红印章钤下，宣纸由外向内吸走画面 |
+| `page-fold` | 带印章的书页沿左书脊翻开 | 书页合回，盖住最后一眼 |
+| `cinnabar-sweep` | 干笔朱砂横扫，从左到右揭去纸面 | 反向扫回，四角朱红角标闭合 |
+
+三段动效在任意帧率下都是 1.4 秒（`SIGNATURE_DURATION_SEC`）。朱红印章可以盖
+品牌图标的透明轮廓（`signature_seal: icon`，白文印，与角落水印同源），也可以
+刻字（`signature_seal: glyph` + `signature_glyph: "志"`，默认取 `brand.name`
+首个汉字）。不写 `signature` 则维持原黑场淡入淡出。渲染为确定性 SVG/CSS，
+不依赖新素材。
 
 具名 BGM 曲目来自 `assets/bgm/` 里的精选库，`music.json` 为它记录实测时长、
 响度、动态范围和场景备注。
@@ -622,7 +678,7 @@ projects/<slug>/
 ├── audio-config.yaml                ⭐ 人工编辑：音色 / bgm / sfx / fades
 ├── storyboard/storyboard.yaml       由 article.md 推导；逐场时长在 TTS 后重测
 ├── vdsl/vdsl.yaml                   归一化编译后的 VDSL（确定性）
-├── state.yaml                       工作流状态机（10 个状态）
+├── state.yaml                       工作流状态机 + 进度与耗时汇总
 ├── checkpoints/<stage>.yaml         人工门的审计轨迹
 ├── checkpoints/visuals.yaml         v0.8 开关打开时冻结的图片集合
 ├── runs/<run-id>.yaml               每次 LLM 与工具调用的运行记录

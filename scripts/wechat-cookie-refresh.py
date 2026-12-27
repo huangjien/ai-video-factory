@@ -12,10 +12,12 @@ scripts/wechat-upload.py consumes.
 Usage: ~/.venvs/zhihu/bin/python scripts/wechat-cookie-refresh.py [--timeout 300]
 """
 import argparse
+import json
 import os
 import pathlib
 import sys
 import time
+import urllib.request
 
 from playwright.sync_api import sync_playwright
 
@@ -24,29 +26,70 @@ COOKIE_FILE = pathlib.Path.home() / ".config" / "secrets" / "wechat-cookie.txt"
 PROFILE_DIR = pathlib.Path.home() / ".config" / "ai-video-factory" / "wechat" / "browser-profile"
 
 
-def logged_in(page) -> bool:
-    # The login flow renders at the same /platform URL, so the URL alone says
-    # nothing — 2026-12-15: a URL-only "logged" check wrote an anonymous
-    # cookie, and a later scan-success check passed in the transitional
-    # 扫描成功 panel (scan done, 允许 not yet tapped in the WeChat app).
-    # Logged in = BOTH the login prompt and the QR/scan panel are gone.
-    #
-    # 2026-12-18: the console renders inside a SHADOW ROOT, so
-    # inner_text("body") reads EMPTY on a live session — a screenshot
-    # showed the whole dashboard (account, 昨日数据) while the body text
-    # was "" — and the old body check therefore called a working session
-    # "not logged in" and reloaded the page for seven minutes. Playwright's
-    # TEXT engine pierces open shadow roots, so the check below is the
-    # reliable one; the URL only rules out the login page.
+def cookie_header(context) -> str:
+    cookies = context.cookies([
+        "https://channels.weixin.qq.com",
+        "https://qq.com",
+    ])
+    return "; ".join(f"{c['name']}={c['value']}" for c in cookies)
+
+
+def auth_ok(header: str) -> bool:
+    """A live session answers /auth/auth_data with errCode 0.
+
+    The console's DOM is useless for detection: on /platform/post/create
+    the body reads empty (closed shadow roots, content in an iframe), so
+    the old text check ("发表动态", "视频管理") never matched a working
+    session and the refresh script timed out while the profile was
+    already logged in. URL alone is not proof either — the login flow
+    shares the /platform path and an anonymous cookie still gets a
+    sessionid from the page. Asking the same endpoint wechat-upload.py
+    needs is the only check that matches what publishing requires.
+    """
+    if "sessionid=" not in header:
+        return False
+    body = json.dumps({
+        "timestamp": int(time.time() * 1000),
+        "_log_finder_uin": "",
+        "_log_finder_id": "",
+        "rawKeyBuff": "",
+        "pluginSessionId": None,
+        "scene": 7,
+        "reqScene": 7,
+    }).encode()
+    request = urllib.request.Request(
+        "https://channels.weixin.qq.com/cgi-bin/mmfinderassistant-bin/auth/auth_data"
+        "?_aid=x&_rid=y&_pageUrl=https://channels.weixin.qq.com/platform/post/create",
+        data=body,
+        headers={
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Origin": "https://channels.weixin.qq.com",
+            "Referer": "https://channels.weixin.qq.com/platform/post/create",
+            "User-Agent": "Mozilla/5.0",
+            "X-WECHAT-UIN": "0000000000",
+            "Cookie": header,
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read())
+    except Exception:
+        return False
+    return payload.get("errCode") == 0 and bool(
+        (payload.get("data") or {}).get("finderUser")
+        or (payload.get("data") or {}).get("userAttr")
+    )
+
+
+def logged_in(page, context) -> bool:
     try:
         if "/login.html" in page.url or "/platform" not in page.url:
             return False
-        for needle in ("发表动态", "视频管理"):
-            if page.get_by_text(needle, exact=False).count() > 0:
-                return True
-        return False
     except Exception:
         return False
+    return auth_ok(cookie_header(context))
 
 
 def main() -> int:
@@ -68,7 +111,7 @@ def main() -> int:
         page.goto(TARGET, wait_until="domcontentloaded")
 
         deadline = time.time() + args.timeout
-        ok = logged_in(page)
+        ok = logged_in(page, context)
         while not ok and time.time() < deadline:
             time.sleep(3)
             try:
@@ -76,7 +119,7 @@ def main() -> int:
             except Exception:
                 pages = context.pages
                 page = pages[-1] if pages else page
-            ok = logged_in(page)
+            ok = logged_in(page, context)
 
         if not ok:
             shot = pathlib.Path("/tmp/wechat-login-timeout.png")
@@ -87,12 +130,8 @@ def main() -> int:
             print(f"✗ {args.timeout}s 内未检测到登录（扫码未完成？）— 截图 {shot}", file=sys.stderr)
             return 1
 
-        # Give the SPA a moment to settle extra auth cookies, then walk the
-        # SPA onto the post-create page: 2026-12-17 — capturing right after
-        # login yielded only 2 cookies and every upload failed with
-        # errCode 300333 (auth_data incomplete). Navigating to the create
-        # page makes the finder-auth cookies settle before capture.
-        page.goto(TARGET.rstrip("/") + "/platform/post/create", wait_until="domcontentloaded")
+        # The page visited above IS the post-create page (TARGET), where
+        # the SPA settles its auth cookies; give it a moment, then capture.
         time.sleep(8)
         cookies = context.cookies([
             "https://channels.weixin.qq.com",

@@ -2,7 +2,13 @@ import type { Command } from "commander";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { loadCheckpoint, readProjectState, V01_STAGES } from "@video/workflow";
+import {
+  formatActiveDuration,
+  loadCheckpoint,
+  readProjectState,
+  refreshProjectProgress,
+  V01_STAGES,
+} from "@video/workflow";
 import { resolveProjectDir, resolveProjectRoot } from "./project-path.js";
 import { findRepoRoot } from "./repo-root.js";
 import {
@@ -52,6 +58,7 @@ export async function runStatus(
     root = resolved.root;
   }
   const repoRoot = findRepoRoot(root);
+  await refreshProjectProgress(root).catch(() => null);
   const state = await readProjectState(root);
   if (!state) {
     // A project the state machine never saw — an agent-drafted film, a
@@ -86,6 +93,20 @@ export async function runStatus(
   }
   console.log("");
   console.log(`Status: ${state.status}`);
+  if (state.progress !== undefined) {
+    const p = state.progress;
+    const span =
+      p.span_sec !== undefined
+        ? ` · span ${formatActiveDuration(p.span_sec)}`
+        : "";
+    const current =
+      p.current !== undefined
+        ? ` · current ${p.current.stage} (${p.current.status})`
+        : "";
+    console.log(
+      `Time: ${formatActiveDuration(p.active_sec)} active${span}${current}`,
+    );
+  }
 
   // v0.4 (T7): surface the latest QA finding count so users see what's
   // blocking `video final` without manually running `video qa`. We read

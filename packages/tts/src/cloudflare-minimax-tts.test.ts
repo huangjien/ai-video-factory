@@ -5,10 +5,6 @@ import { TTSError, type TTSRequest } from "./provider.js";
 import { parseTtsChoice } from "./voicebox.js";
 import { probeAudioDuration } from "./audio-duration.js";
 
-// probeAudioDuration shells out to ffprobe on a temp file — mock it so the
-// provider test stays hermetic and only the HTTP contract is under test
-// (same pattern as cloudflare-speech.test.ts; the real ffprobe round-trip
-// is covered in audio-duration.test.ts).
 vi.mock("./audio-duration.js", () => ({
   probeAudioDuration: vi.fn(),
 }));
@@ -35,7 +31,6 @@ function baseReq(overrides: Partial<TTSRequest> = {}): TTSRequest {
   };
 }
 
-/** Stubs the two-leg flow: gateway POST → audio download. */
 function stubFetch(body: unknown, audio = new Uint8Array([1, 2, 3])) {
   return vi
     .fn<typeof fetch>()
@@ -107,7 +102,7 @@ describe("CloudflareMinimaxTTSProvider", () => {
     expect(JSON.parse(String(init?.body))).toEqual({
       model: defaultModel("tts", "cloudflare-minimax"),
       input: {
-        text: "你好。", // no pauseBetweenSentencesSec → no <#x#> markers
+        text: "你好。",
         voice_id: "Chinese (Mandarin)_Male_Announcer",
         speed: 1,
         volume: 1,
@@ -116,7 +111,6 @@ describe("CloudflareMinimaxTTSProvider", () => {
         sample_rate: 44100,
       },
     });
-    // Second leg downloads the audio from the returned URL.
     expect(request.mock.calls[1]?.[0]).toBe(url);
     expect(result.audio).toEqual(audio);
     expect(result.durationMs).toBe(1500);
@@ -214,7 +208,6 @@ describe("CloudflareMinimaxTTSProvider", () => {
     expect(ttsError.status).toBe(429);
     expect(ttsError.message).toContain("HTTP 429");
     expect(ttsError.message).toContain("quota exceeded");
-    // Body is truncated to 300 chars — the tail beyond that is dropped.
     expect(ttsError.message).not.toContain("BEYOND-300-CHARS");
     expect(request).toHaveBeenCalledTimes(1);
   });

@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yiniang_hongmai
+name: 洪迈
+identity:
+  era_region: 南宋·临安书房
+  role: 《夷坚志》编纂者；本篇作者，亦曾使金被拘
+anchors:
+  face_shape:
+    value: 中年文官，清癯长脸，短须，目光专注沉静；与洪皓同型而年轻一代
+    basis: inferred
+    note: 据史传形象设定；底本无描写
+  silhouette:
+    value: 伏案写小楷，案头与满地字纸堆积如雪，笔悬将落
+    basis: sourced
+    source: article.md scene_12 visual（改编场景设定）
+  hair:
+    value: 纱帽或裹巾，中年士人发式
+    basis: inferred
+    note: 设定
+  costume:
+    value: 皂缘交领士袍、深色头巾，书房常服
+    basis: inferred
+    note: 设定
+  props:
+    value: 散落如雪的字纸条、小楷笔（scene_12，《夷坚志》编纂意象）
+    basis: sourced
+    source: article.md scene_12 visual
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T18:14:06.342Z

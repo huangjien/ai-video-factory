@@ -1,4 +1,5 @@
-import { defaultModel, sleep, withRetry } from "@video/llm";
+import { defaultModel } from "@video/llm";
+import { retry, sleep } from "@video/shared";
 import {
   ImageGenerationError,
   type ImageProvider,
@@ -274,13 +275,13 @@ export class MiniMaxH3ImageProvider implements ImageProvider {
       return parsed;
     };
 
-    let data = await withRetry(callWithRateLimit, {
+    let data = await retry(callWithRateLimit, {
       // Retry transient/network failures; never a 4xx (the client's own
       // bad request will not improve) and never a client-side timeout
       // (each attempt re-spends; a hung connection is reported instead).
       isRetriable: (err) =>
         !/MiniMax H3 image API (?:4\d\d|request timed out)/.test(String(err)),
-      sleeps: this.retrySleeps,
+      delaysMs: this.retrySleeps,
     });
 
     // The constraint guard: enhancement rewrites the prompt, and the
@@ -310,12 +311,12 @@ export class MiniMaxH3ImageProvider implements ImageProvider {
         } else {
           body["disable_prompt_enhanced"] = true;
         }
-        data = await withRetry(callWithRateLimit, {
+        data = await retry(callWithRateLimit, {
           isRetriable: (err) =>
             !/MiniMax H3 image API (?:4\d\d|request timed out)/.test(
               String(err),
             ),
-          sleeps: this.retrySleeps,
+          delaysMs: this.retrySleeps,
         });
       }
     }

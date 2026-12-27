@@ -116,6 +116,10 @@ exports[`emitQuestionsDoc > emits the full video-ask/1 envelope (snapshot) 1`] =
           "value": "sketch",
         },
         {
+          "note": "sketch-dark",
+          "value": "sketch-dark",
+        },
+        {
           "note": "modular arrangements and mechanical subjects",
           "value": "bauhaus",
         },

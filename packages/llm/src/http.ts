@@ -42,6 +42,7 @@ import { LLM_TIMEOUT_MS } from "./timeout.js";
  * the request is re-issued as a stream, whose headers arrive at once.
  */
 let sharedAgent: Agent | null = null;
+let sharedAgentTimeouts = "";
 
 /** The ceiling on the header wait and the body read.
  *
@@ -59,17 +60,27 @@ export function llmHttpTimeouts(): {
   return { headersTimeout: ms, bodyTimeout: ms };
 }
 
-/** One connection pool for every provider call. `keepAliveTimeout` is
- *  kept short so the CLI can exit promptly — an idle pooled socket
- *  otherwise holds the event loop open. */
+/** One connection pool for every provider call, rebuilt whenever the
+ *  configured timeouts change — `LLM_HTTP_TIMEOUT_MS` is re-read per
+ *  call, so setting it at any point before a fetch takes effect (no
+ *  first-call ordering trap). `keepAliveTimeout` is kept short so the
+ *  CLI can exit promptly — an idle pooled socket otherwise holds the
+ *  event loop open. */
 function agent(): Agent {
-  if (sharedAgent === null) {
-    const { headersTimeout, bodyTimeout } = llmHttpTimeouts();
+  const { headersTimeout, bodyTimeout } = llmHttpTimeouts();
+  const key = `${headersTimeout}/${bodyTimeout}`;
+  if (sharedAgent === null || sharedAgentTimeouts !== key) {
+    if (sharedAgent !== null) {
+      // close() lets in-flight requests finish, then drops the idle
+      // sockets; the replacement agent serves the next call.
+      void sharedAgent.close().catch(() => undefined);
+    }
     sharedAgent = new Agent({
       headersTimeout,
       bodyTimeout,
       keepAliveTimeout: 1_000,
     });
+    sharedAgentTimeouts = key;
   }
   return sharedAgent;
 }
@@ -90,5 +101,6 @@ export async function closeLlmHttp(): Promise<void> {
   if (sharedAgent === null) return;
   const closing = sharedAgent;
   sharedAgent = null;
+  sharedAgentTimeouts = "";
   await closing.close();
 }

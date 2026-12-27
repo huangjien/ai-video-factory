@@ -92,7 +92,7 @@ export interface SceneCacheMeta {
 // read the film remainder as every sliced scene's tail — drawEnd went
 // ~-8200, scenes drew at opacity 0, and the 克什米尔 film rendered as
 // blank theme fill. Every scene's mp4 changes.
-export const RENDERER_REVISION = "22";
+export const RENDERER_REVISION = "23";
 // 2: caption type + halo + no-plate overlay
 // 3: the title card preserves inter-word spaces — each glyph is its own flex
 // item, so a bare space collapsed to zero width and headlines rendered run-on.

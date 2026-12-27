@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yiniang_honghao
+name: 洪皓
+identity:
+  era_region: 南宋·金国（建炎三年出使，被扣十五年）
+  role: 洪迈之父；使金被留的节臣，《夷坚志》作者对北方之知的家学来源
+anchors:
+  face_shape:
+    value: 六旬文官，须发花白，颧骨清峻，面容坚忍疲惫
+    basis: inferred
+    note: 据史传形象与「被扣十五年」的处境设定；底本无描写
+  silhouette:
+    value: 披裘独坐北地驿馆小窗内，脊背挺直而气象萧索；墙上刻痕记年
+    basis: sourced
+    source: article.md scene_11 visual（改编场景设定）＋史实建炎三年–绍兴十三年使金被留
+  hair:
+    value: 花白发髻束网巾
+    basis: inferred
+    note: 设定
+  costume:
+    value: 深褐裘袍、玄色风帽，窗内油灯暖光下的旧官服气
+    basis: inferred
+    note: 设定
+  props:
+    value: 墙上十五道炭条刻痕（scene_11）
+    basis: sourced
+    source: article.md scene_11 visual
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T18:14:06.052Z

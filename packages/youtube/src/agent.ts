@@ -37,15 +37,6 @@ export interface CallYouTubeResult {
   messages: ChatMessage[];
 }
 
-export function extractYaml(content: string): string {
-  // A reasoning-enabled model emits its thinking BEFORE the answer, and
-  // that thinking often contains a YAML *sketch* with `...` placeholders.
-  // Taking the first fence therefore grabbed the sketch, not the answer —
-  // and the sketch does not parse into the package schema. The reasoning
-  // strip now lives in the shared extractor (@video/llm).
-  return extractFencedYaml(content);
-}
-
 /** Convert a chapters array to WebVTT format for upload. Each chapter's
  * end-time is the next chapter's start — or the FILM's end when
  * `totalDurationSec` is given, so the last chapter covers the tail

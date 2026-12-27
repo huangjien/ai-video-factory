@@ -15,12 +15,6 @@ import {
   runStoryboardMigrate,
 } from "./storyboard-command.js";
 
-/**
- * PR 08 (production acceptance): the plan asks for an explicit
- * migration preview and apply — the CLI had neither. The preview must
- * not write a byte; the apply must keep the old document as a backup.
- */
-
 const dirs: string[] = [];
 
 afterEach(() => {
@@ -95,8 +89,6 @@ describe("video storyboard-migrate", () => {
       path.join(project, "storyboard", "overrides.yaml"),
       "utf8",
     );
-    // Keyed by the article's scene id — the id that travels with the
-    // scene's content.
     expect(migrated).toContain("scene_1");
     expect(migrated).toContain("13.28");
     expect(
@@ -118,11 +110,6 @@ describe("video storyboard-migrate", () => {
   });
 });
 
-/**
- * Guard branches: an unresolvable project, a project without an
- * article, a project without overrides, and the commander wiring
- * (`--cwd`, `--apply`, exit code).
- */
 describe("video storyboard-migrate — guard branches", () => {
   let logs: string[];
   let errors: string[];
@@ -145,7 +132,6 @@ describe("video storyboard-migrate — guard branches", () => {
     vi.restoreAllMocks();
   });
 
-  /** A project root with `storyboard.yaml` but (by default) no article. */
   function seedProject({
     article,
     overrides,

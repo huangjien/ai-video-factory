@@ -22,6 +22,7 @@ import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import type { Provider } from "@video/llm";
 import { safeGitHead, formatRunId } from "@video/workflow";
 import { MARK_FAIL, MARK_OK, brandBannerLine, channelHeader } from "./ui.js";
+import { forecastLine, projectDurationSec } from "./completion-forecast-line.js";
 
 export interface ReviewOptions {
   project: string;
@@ -369,6 +370,8 @@ export async function runReview(opts: ReviewOptions): Promise<number> {
   console.log(
     `  content=${overall[0]}  visual=${overall[1]}  technical=${overall[2]}`,
   );
+  const forecast = forecastLine(projectDurationSec(projectRoot));
+  if (forecast !== null) console.log(`  ${forecast}`);
   if (overall.some((v) => v !== "pass")) {
     console.log(
       `  note: one or more sections are warn/fail — review the YAML files before publishing`,

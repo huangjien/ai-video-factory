@@ -6,13 +6,6 @@ import { parseArticle } from "@video/draft";
 import { planStory, type SceneImageRoute } from "@video/make";
 import { storyHtml } from "./story-review.js";
 
-/**
- * The review sheet is the operator's only look at the film before the
- * spend: it must escape everything the plan can inject, say whether it
- * shows a proposal or the disk state, name the drawing model per shot,
- * and resolve the project's BGM (or say plainly that it did not).
- */
-
 const dirs: string[] = [];
 
 afterEach(() => {
@@ -72,7 +65,6 @@ describe("storyHtml", () => {
     expect(html).toContain("&lt;script&gt;");
     expect(html).toContain("雪窗 &amp; &quot;灯&quot;");
     expect(html).toContain("候选方案 · 未写入稿件");
-    // proposal=true never references disk images
     expect(html).not.toContain("<img");
   });
 
@@ -97,7 +89,6 @@ describe("storyHtml", () => {
     expect(html).toContain(
       '<img loading="lazy" src="../assets/images/scene_1.jpg"',
     );
-    // scene 2 has no frame on disk — no second <img>
     expect(html).not.toContain("scene_2.jpg");
     expect(html).toContain("当前稿件 · 图片为磁盘现有版本");
   });
@@ -110,7 +101,6 @@ describe("storyHtml", () => {
     ];
     const html = storyHtml(root, article, shots, true, routes);
     expect(html).toContain("minimax · 多人同框");
-    // a reason with no Chinese label is shown verbatim — never dropped
     expect(html).toContain("openai · style-lock");
     expect(html).toContain('class="model"');
   });

@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: maifen_nvzi
+name: 卖胡粉女子
+identity:
+  era_region: 南朝宋·江南集市粉铺（《幽明录·买粉儿》）
+  role: 集市上卖胡粉的年轻女子
+anchors:
+  face_shape:
+    value: 十八九岁的年轻女子，容貌美丽，鹅蛋脸，眉眼清秀，眼神温和而机敏
+    basis: sourced
+    source: 原文「游市，见一女子美丽，卖胡粉」；五官细节为定妆设定。
+  silhouette:
+    value: 身量纤细，站姿端正，常隔柜而立，抬手递粉时动作轻稳
+    basis: inferred
+    note: 改编稿 scene_8、scene_10 柜台前的站姿与递粉动作。
+  hair:
+    value: 乌黑长发挽成南朝女子发髻，插一支素色木簪，鬓边垂下几缕碎发
+    basis: inferred
+    note: 改编稿 scene_4「挽着乌黑发髻」、scene_27「鬓边碎发」；木簪为定妆设定。
+  costume:
+    value: 藕色交领短襦，素白袖口，腰系浅色布带，下穿素色长裙，脚穿布履
+    basis: sourced
+    source: 改编稿 scene_1、scene_4、scene_9、scene_18、scene_32「藕色衣袖」「藕色交领短襦」「素白袖口」；下裙与鞋履为设定。
+  props:
+    value:
+      - 折好的白色小纸包（胡粉）
+      - 舀粉的小竹匙
+      - 敞口青瓷粉罐
+    basis: sourced
+    source: 改编稿 scene_4「小竹匙」「敞口青瓷粉罐」，scene_9、scene_10「粉包」。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-24T23:57:28.424Z

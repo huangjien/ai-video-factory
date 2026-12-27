@@ -44,6 +44,12 @@ export interface PanelCard {
    *  the editors that named it and their one-line reasons. Absent when
    *  the idea is open. */
   retells?: { slug: string; title: string; by: string[]; why: string }[];
+  /** The objective production-value score: the mean of every answering
+   *  editor's anchored 0-100 rubric (five dimensions × 20), each
+   *  editor's own score, and the max-min spread. Unlike the place-derived
+   *  rank this is comparable across runs. Absent when no editor scored
+   *  it (a pre-v3 reply). */
+  absolute?: { mean: number; by: Record<string, number>; spread: number };
 }
 
 export interface JudgeRank {

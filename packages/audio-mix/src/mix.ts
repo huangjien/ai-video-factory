@@ -45,6 +45,145 @@ export interface MixOptions {
    * (0.05 is a sane *linear* value). Default -26 dB ≡ linear 0.05.
    */
   duckerThresholdDb?: number;
+  /** Master loudness target (integrated LUFS) applied to the output mix.
+   *  Default `DEFAULT_LOUDNESS_TARGET_LUFS` (-14). `null` disables
+   *  normalization. */
+  loudnessTargetLufs?: number | null | undefined;
+}
+
+/** Default master loudness target (integrated LUFS) — YouTube's
+ *  normalization reference; Bilibili and WeChat sit in the same range. */
+export const DEFAULT_LOUDNESS_TARGET_LUFS = -14;
+/** True-peak ceiling the loudnorm filter holds the master under. */
+export const DEFAULT_TRUE_PEAK_DBTP = -1;
+const LOUDNORM_LRA = 11;
+
+export interface LoudnormMeasurement {
+  input_i: string;
+  input_tp: string;
+  input_lra: string;
+  input_thresh: string;
+  target_offset: string;
+}
+
+/** Parse the JSON block ffmpeg's loudnorm filter writes to stderr in its
+ *  measurement pass. Returns null when no block is present. */
+export function parseLoudnormMeasurement(
+  stderr: string,
+): LoudnormMeasurement | null {
+  const start = stderr.lastIndexOf("{");
+  const end = stderr.lastIndexOf("}");
+  if (start < 0 || end <= start) return null;
+  try {
+    const raw = JSON.parse(stderr.slice(start, end + 1)) as Record<
+      string,
+      unknown
+    >;
+    const pick = (key: string): string | null =>
+      typeof raw[key] === "string" ? (raw[key] as string) : null;
+    const input_i = pick("input_i");
+    const input_tp = pick("input_tp");
+    const input_lra = pick("input_lra");
+    const input_thresh = pick("input_thresh");
+    const target_offset = pick("target_offset");
+    if (
+      input_i === null ||
+      input_tp === null ||
+      input_lra === null ||
+      input_thresh === null ||
+      target_offset === null
+    )
+      return null;
+    return { input_i, input_tp, input_lra, input_thresh, target_offset };
+  } catch {
+    return null;
+  }
+}
+
+/** Linear loudnorm filter built from a measurement: one gain for the whole
+ *  programme, so the mix keeps its dynamics instead of loudnorm pumping
+ *  them in its dynamic mode. Returns null when the measurement is not
+ *  finite (a silent mix reads -inf, which the AAC encoder rejects as NaN)
+ *  — callers skip normalization in that case. */
+export function buildLoudnormFilter(
+  targetLufs: number,
+  measured: LoudnormMeasurement,
+): string | null {
+  const values = [
+    measured.input_i,
+    measured.input_tp,
+    measured.input_lra,
+    measured.input_thresh,
+    measured.target_offset,
+  ].map(Number);
+  if (!values.every(Number.isFinite)) return null;
+  return (
+    `loudnorm=I=${targetLufs}:TP=${DEFAULT_TRUE_PEAK_DBTP}:LRA=${LOUDNORM_LRA}` +
+    `:measured_I=${measured.input_i}:measured_TP=${measured.input_tp}` +
+    `:measured_LRA=${measured.input_lra}:measured_thresh=${measured.input_thresh}` +
+    `:offset=${measured.target_offset}:linear=true`
+  );
+}
+
+async function measureLoudness(
+  file: string,
+  targetLufs: number,
+): Promise<LoudnormMeasurement | null> {
+  try {
+    const { stderr } = await execFileAsync(
+      "ffmpeg",
+      [
+        "-hide_banner",
+        "-nostats",
+        "-i",
+        file,
+        "-af",
+        `loudnorm=I=${targetLufs}:TP=${DEFAULT_TRUE_PEAK_DBTP}:LRA=${LOUDNORM_LRA}:print_format=json`,
+        "-f",
+        "null",
+        "-",
+      ],
+      { timeout: FFMPEG_TIMEOUT_MS },
+    );
+    return parseLoudnormMeasurement(stderr);
+  } catch {
+    return null;
+  }
+}
+
+/** Encode the mixed WAV into the final container, normalized to the
+ *  loudness target when one is set. */
+async function finalizeMix(opts: {
+  mixedAudioPath: string;
+  outPath: string;
+  videoPath?: string | undefined;
+  stereo?: boolean | undefined;
+  loudnessTargetLufs?: number | null | undefined;
+}): Promise<void> {
+  const target =
+    opts.loudnessTargetLufs === undefined
+      ? DEFAULT_LOUDNESS_TARGET_LUFS
+      : opts.loudnessTargetLufs;
+  let loudnorm: string | null = null;
+  if (target !== null) {
+    const measured = await measureLoudness(opts.mixedAudioPath, target);
+    loudnorm =
+      measured === null ? null : buildLoudnormFilter(target, measured);
+  }
+  const videoPath =
+    opts.videoPath && existsSync(opts.videoPath) ? opts.videoPath : undefined;
+  const args: string[] = ["-y", "-i", opts.mixedAudioPath];
+  if (videoPath !== undefined) args.push("-i", videoPath);
+  args.push("-map", "0:a");
+  if (videoPath !== undefined) args.push("-map", "1:v", "-c:v", "copy");
+  if (loudnorm !== null) args.push("-af", loudnorm);
+  args.push("-ar", "44100", "-c:a", "aac", "-b:a", "192k");
+  if (opts.stereo) args.push("-ac", "2");
+  // Per-output options MUST precede the output file — ffmpeg silently
+  // drops trailing options ("Trailing option(s) found … may be ignored"),
+  // which is how -b:a 192k went missing for the entire life of this code.
+  args.push("-movflags", "+faststart", opts.outPath);
+  await execFileAsync("ffmpeg", args, { timeout: FFMPEG_TIMEOUT_MS });
 }
 
 export interface SfxCue {
@@ -148,41 +287,45 @@ export async function mixTracks(opts: MixOptions): Promise<MixResult> {
   const duckerThresholdLinear = dbToLinear(duckerThresholdDb);
 
   const tmpDir = await mkdtemp(path.join(path.dirname(opts.outPath), ".mix-"));
-  const tmpNarration = await concatNarration(opts, tmpDir);
+  try {
+    const tmpNarration = await concatNarration(opts, tmpDir);
+    const tmpMixed = path.join(tmpDir, "mixed.wav");
 
-  const filter = buildMixFilterGraph({
-    bgmLinear,
-    duckerThreshold: duckerThresholdLinear,
-  });
-  const inputArgs: string[] = ["-i", tmpNarration, "-i", opts.bgmPath];
-  let videoIndex: number | null = null;
-  if (opts.videoPath && existsSync(opts.videoPath)) {
-    videoIndex = 2; // narration=0, bgm=1, video=2
-    inputArgs.push("-i", opts.videoPath);
+    const filter = buildMixFilterGraph({
+      bgmLinear,
+      duckerThreshold: duckerThresholdLinear,
+    });
+    await execFileAsync(
+      "ffmpeg",
+      [
+        "-y",
+        "-i",
+        tmpNarration,
+        "-i",
+        opts.bgmPath,
+        "-filter_complex",
+        filter,
+        "-map",
+        "[out]",
+        "-c:a",
+        "pcm_s16le",
+        "-ar",
+        "44100",
+        tmpMixed,
+      ],
+      { timeout: FFMPEG_TIMEOUT_MS },
+    );
+    await finalizeMix({
+      mixedAudioPath: tmpMixed,
+      outPath: opts.outPath,
+      ...(opts.videoPath !== undefined ? { videoPath: opts.videoPath } : {}),
+      ...(opts.loudnessTargetLufs !== undefined
+        ? { loudnessTargetLufs: opts.loudnessTargetLufs }
+        : {}),
+    });
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true }).catch(() => undefined);
   }
-  const mapArgs: string[] = ["-map", "[out]"];
-  const codecArgs: string[] = ["-c:a", "aac", "-b:a", "192k"];
-  if (videoIndex !== null) {
-    mapArgs.push("-map", `${videoIndex}:v`, "-c:v", "copy");
-  }
-  // Per-output options MUST precede the output file — ffmpeg silently
-  // drops trailing options ("Trailing option(s) found … may be ignored"),
-  // which is how -b:a 192k went missing for the entire life of this code.
-  mapArgs.push("-movflags", "+faststart");
-  await execFileAsync(
-    "ffmpeg",
-    [
-      "-y",
-      ...inputArgs,
-      "-filter_complex",
-      filter,
-      ...mapArgs,
-      ...codecArgs,
-      opts.outPath,
-    ],
-    { timeout: FFMPEG_TIMEOUT_MS },
-  );
-  await rm(tmpDir, { recursive: true, force: true }).catch(() => undefined);
   return { outPath: opts.outPath };
 }
 
@@ -288,7 +431,9 @@ export function buildBgmFadeChain(opts: {
  *   2. lay SFX cues on top of the narration timeline (amix with delays)
  *   3. lay BGM under both with sidechain compression (BGM ducks under
  *      narration) and optional afade envelope
- *   4. amix the three layers into one output
+ *   4. amix the three layers into one output WAV
+ *   5. two-pass loudness normalization (linear loudnorm) and encode — the
+ *      video stream, when given, is copied through untouched
  */
 export async function mixTracksWithSpec(
   opts: MixWithSpecOptions,
@@ -315,90 +460,96 @@ export async function mixTracksWithSpec(
 
   // Step 1: concatenate narrations.
   const tmpDir = await mkdtemp(path.join(path.dirname(opts.outPath), ".mix-"));
-  const tmpNarration = await concatNarration(opts, tmpDir);
-  // Probe concatenated narration duration so we can place the fade-out
-  // at a concrete timestamp (afade=out:st=N requires an absolute second,
-  // not the symbolic "END-N"). Shared probe throws on NaN — a NaN here
-  // would poison apad=whole_dur and every fade timestamp silently.
-  const narrationDuration = await probeAudioDuration(tmpNarration);
+  try {
+    const tmpNarration = await concatNarration(opts, tmpDir);
+    // Probe concatenated narration duration so we can place the fade-out
+    // at a concrete timestamp (afade=out:st=N requires an absolute second,
+    // not the symbolic "END-N"). Shared probe throws on NaN — a NaN here
+    // would poison apad=whole_dur and every fade timestamp silently.
+    const narrationDuration = await probeAudioDuration(tmpNarration);
 
-  // Step 2: build the combined filter graph.
-  //   [0:a]aresample=44100[nar]
-  //   [1:a]aresample=44100,volume=<bgm>,apad=whole_dur=<narration>[bgm_pre]
-  //   [bgm_pre][nar]sidechaincompress=...[bgm]               ; duck under narration
-  //   [bgm]afade=...[bgm_faded]                              ; optional fade envelope
-  //   <each SFX input>[sfx_n]                                 ; one filter per cue
-  //   [sfx_0][sfx_1]...[nar][bgm_faded][sfx_merged]amix=...[out]
-  //
-  // Label `nar` instead of `n` (cosmetic; not a workaround for any ffmpeg
-  // build bug — the parser accepts both). Kept multi-char for readability.
-  const bgmFade = buildBgmFadeChain({
-    narrationDurationSec: narrationDuration,
-    fadeInSec: fadeIn,
-    fadeOutSec: fadeOut,
-  });
-  const filterParts: string[] = [
-    "[0:a]aresample=44100[nar]",
-    ...buildBgmSegments({
-      bgmLinear,
-      duckerThreshold: duckerThresholdLinear,
+    // Step 2: build the combined filter graph.
+    //   [0:a]aresample=44100[nar]
+    //   [1:a]aresample=44100,volume=<bgm>,apad=whole_dur=<narration>[bgm_pre]
+    //   [bgm_pre][nar]sidechaincompress=...[bgm]               ; duck under narration
+    //   [bgm]afade=...[bgm_faded]                              ; optional fade envelope
+    //   <each SFX input>[sfx_n]                                 ; one filter per cue
+    //   [sfx_0][sfx_1]...[nar][bgm_faded][sfx_merged]amix=...[out]
+    //
+    // Label `nar` instead of `n` (cosmetic; not a workaround for any ffmpeg
+    // build bug — the parser accepts both). Kept multi-char for readability.
+    const bgmFade = buildBgmFadeChain({
       narrationDurationSec: narrationDuration,
-    }),
-    ...bgmFade.segments,
-  ];
-  const bgmLabel = bgmFade.outputLabel;
-  const inputs: string[] = [tmpNarration, opts.bgmPath];
-  const sfxMergeLabels: string[] = [];
-  for (let i = 0; i < (opts.sfxCues ?? []).length; i++) {
-    const cue = (opts.sfxCues ?? [])[i]!;
-    inputs.push(cue.path);
-    const idx = inputs.length - 1;
-    const label = `sfx_${i}`;
-    filterParts.push(
-      `[${idx}:a]aresample=44100,adelay=${Math.round(cue.atSec * 1000)}|${Math.round(cue.atSec * 1000)}[${label}]`,
-    );
-    sfxMergeLabels.push(`[${label}]`);
-  }
-  let videoIndex: number | null = null;
-  if (opts.videoPath && existsSync(opts.videoPath)) {
-    videoIndex = inputs.length;
-    inputs.push(opts.videoPath);
-  }
-  // Use [0:a] (original narration) for the final amix, not [nar]
-  // (the resampled narration). ffmpeg 6.x has a parser bug that rejects
-  // reusing the same label as BOTH a sidechain input AND an amix input
-  // in the same graph; using [0:a] sidesteps it. See
-  // buildMixFilterGraph() for the full explanation.
-  if (opts.stereo) filterParts.push("[0:a]aformat=channel_layouts=stereo[dry]");
-  const mixInputs = [
-    opts.stereo ? "[dry]" : "[0:a]",
-    `[${bgmLabel}]`,
-    ...sfxMergeLabels,
-  ].join("");
-  const mixFilter = `${mixInputs}amix=inputs=${2 + sfxMergeLabels.length}:duration=longest:dropout_transition=0:normalize=0[out]`;
-  filterParts.push(mixFilter);
+      fadeInSec: fadeIn,
+      fadeOutSec: fadeOut,
+    });
+    const filterParts: string[] = [
+      "[0:a]aresample=44100[nar]",
+      ...buildBgmSegments({
+        bgmLinear,
+        duckerThreshold: duckerThresholdLinear,
+        narrationDurationSec: narrationDuration,
+      }),
+      ...bgmFade.segments,
+    ];
+    const bgmLabel = bgmFade.outputLabel;
+    const inputs: string[] = [tmpNarration, opts.bgmPath];
+    const sfxMergeLabels: string[] = [];
+    for (let i = 0; i < (opts.sfxCues ?? []).length; i++) {
+      const cue = (opts.sfxCues ?? [])[i]!;
+      inputs.push(cue.path);
+      const idx = inputs.length - 1;
+      const label = `sfx_${i}`;
+      filterParts.push(
+        `[${idx}:a]aresample=44100,adelay=${Math.round(cue.atSec * 1000)}|${Math.round(cue.atSec * 1000)}[${label}]`,
+      );
+      sfxMergeLabels.push(`[${label}]`);
+    }
+    // Use [0:a] (original narration) for the final amix, not [nar]
+    // (the resampled narration). ffmpeg 6.x has a parser bug that rejects
+    // reusing the same label as BOTH a sidechain input AND an amix input
+    // in the same graph; using [0:a] sidesteps it. See
+    // buildMixFilterGraph() for the full explanation.
+    if (opts.stereo)
+      filterParts.push("[0:a]aformat=channel_layouts=stereo[dry]");
+    const mixInputs = [
+      opts.stereo ? "[dry]" : "[0:a]",
+      `[${bgmLabel}]`,
+      ...sfxMergeLabels,
+    ].join("");
+    const mixFilter = `${mixInputs}amix=inputs=${2 + sfxMergeLabels.length}:duration=longest:dropout_transition=0:normalize=0[out]`;
+    filterParts.push(mixFilter);
 
-  const mapArgs: string[] = ["-map", "[out]"];
-  const codecArgs: string[] = ["-c:a", "aac", "-b:a", "192k"];
-  if (opts.stereo) codecArgs.push("-ac", "2");
-  if (videoIndex !== null) {
-    mapArgs.push("-map", `${videoIndex}:v`, "-c:v", "copy");
+    // Step 3: write the mixed WAV, then normalize and encode.
+    const tmpMixed = path.join(tmpDir, "mixed.wav");
+    await execFileAsync(
+      "ffmpeg",
+      [
+        "-y",
+        ...inputs.flatMap((p) => ["-i", p]),
+        "-filter_complex",
+        filterParts.join(";"),
+        "-map",
+        "[out]",
+        "-c:a",
+        "pcm_s16le",
+        "-ar",
+        "44100",
+        tmpMixed,
+      ],
+      { timeout: FFMPEG_TIMEOUT_MS },
+    );
+    await finalizeMix({
+      mixedAudioPath: tmpMixed,
+      outPath: opts.outPath,
+      ...(opts.videoPath !== undefined ? { videoPath: opts.videoPath } : {}),
+      ...(opts.stereo !== undefined ? { stereo: opts.stereo } : {}),
+      ...(opts.loudnessTargetLufs !== undefined
+        ? { loudnessTargetLufs: opts.loudnessTargetLufs }
+        : {}),
+    });
+  } finally {
+    await rm(tmpDir, { recursive: true, force: true }).catch(() => undefined);
   }
-  // Same ordering contract as mixTracks: output options before the file.
-  mapArgs.push("-movflags", "+faststart");
-  await execFileAsync(
-    "ffmpeg",
-    [
-      "-y",
-      ...inputs.flatMap((p) => ["-i", p]),
-      "-filter_complex",
-      filterParts.join(";"),
-      ...mapArgs,
-      ...codecArgs,
-      opts.outPath,
-    ],
-    { timeout: FFMPEG_TIMEOUT_MS },
-  );
-  await rm(tmpDir, { recursive: true, force: true }).catch(() => undefined);
   return { outPath: opts.outPath };
 }

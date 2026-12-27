@@ -31,15 +31,19 @@ contracts, not prose.
 7. Frontmatter: set `language: {{TARGET_LANG}}`. Keep every other
    frontmatter key except the fields in rule 2 (the caller fixes `voice:`
    and `captions_source:` itself).
-8. Keep each scene's narration short enough for the caption block: four
-   lines of 24 units, at most 185 characters of Latin text. Keep every
-   fact — drop filler words, never drop meaning.
+8. Translate each scene's narration IN FULL. Every fact, number, name,
+   attribution and hedge in the source appears in the translation; drop
+   filler words, never meaning. Do not shorten a narration to a length
+   the source does not have: captions are shown one timed cue at a
+   time and split by the renderer, so a long narration is not a problem
+   to solve here. A 40-second scene that carries 180 Chinese characters
+   carries about 100 English words, not 30.
 9. Natural spoken register for {{TARGET_LANG}}: narration is
    text-to-speech input. No markdown or extra quotation marks wrapping the
    whole narration. Retain quotation marks for source dialogue. No spoken
    role-ID prefixes or parenthetical stage directions. Preserve natural
    speaker attributions and each character's register, especially at handoffs;
-   do not remove identity cues to fit the caption budget. Preserve the purpose
+   never drop an identity cue. Preserve the purpose
    of a pause in natural target-language phrasing, without adding pause tags
    or changing the locked timing fields in rule 5.
 10. Localize PLACEHOLDER PERSONAL NAMES to common {{TARGET_LANG}}

@@ -66,6 +66,25 @@ export {
   isLightInk,
 } from "./captionStyle.js";
 export {
+  BrandSignature,
+  SIGNATURE_KINDS,
+  SIGNATURE_DURATION_SEC,
+  SIGNATURE_INK,
+  SIGNATURE_CINNABAR,
+  SIGNATURE_SEAL_GLYPH,
+  defaultSealGlyph,
+  easeSignature,
+  inkAbsorbHoleRadius,
+  inkRevealRadius,
+  pageFoldAngle,
+  shadeHex,
+  sweepBandPath,
+  sweepEdgeX,
+  sweepHolePath,
+  type BrandSignatureProps,
+  type SignatureKind,
+} from "./components/BrandSignature.js";
+export {
   BrandWatermark,
   BrandIntro,
   INTRO_GRADIENTS,

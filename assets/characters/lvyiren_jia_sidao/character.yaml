@@ -1,0 +1,44 @@
+schema: character-profile/1
+id: lvyiren_jia_sidao
+name: 贾似道（贾秋壑）
+identity:
+  era_region: 南宋临安，半闲堂
+  role: 权相；两世悲剧的施害者
+anchors:
+  face_shape:
+    value: 丰颐方脸，三角眼微垂，蓄短须，五十上下
+    basis: inferred
+    note: 史载贾似道少年落魄、中年秉政；定妆取养尊处优的沉胖威仪。
+  silhouette:
+    value: 宽肩厚背，行止迟缓，坐姿后仰，手常捻棋子
+    basis: inferred
+    note: 「宴坐半閒堂」的慵与杀人不眨眼的静。
+  hair:
+    value: 黑色幞头（宋制软翅简化的家居民幞头），鬓边花白
+    basis: inferred
+    note: 权贵家居装束，不着朝服；定妆图 v1 即此帽。
+  costume:
+    value: 绛红/暗金锦袍，玉带，袖口宽大绣云纹
+    basis: inferred
+    note: 回忆线暖金色调里的权力质感；与绿衣人的石绿形成全片色彩对峙。
+  props:
+    value: 棋子（捻子而笑）；朱漆食盒（纳聘人头）；覆钵（scene_10）
+    basis: sourced
+    source: 「宴坐半閒堂，必召兒侍弈」「令人捧一盒……啟視之，則姬之首也」「覆其缽於案」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Reliable_Executive
+    provider: minimax
+    note: 低稳沉缓的成年男声，语速慢半拍、不带起伏——平静本身就是威胁。
+  en-US:
+    voice_id: en-US-GuyNeural
+    provider: edge
+    note: 低沉稳重男声；英语试音待剪辑确认。
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: user
+    reviewedAt: 2026-12-25T07:29:50.544Z

@@ -1,6 +1,11 @@
 export {
+  buildLoudnormFilter,
+  DEFAULT_LOUDNESS_TARGET_LUFS,
+  DEFAULT_TRUE_PEAK_DBTP,
   mixTracks,
   mixTracksWithSpec,
+  parseLoudnormMeasurement,
+  type LoudnormMeasurement,
   type MixOptions,
   type MixResult,
   type MixWithSpecOptions,

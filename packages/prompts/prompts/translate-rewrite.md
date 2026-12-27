@@ -16,9 +16,9 @@ terms from the draft unless they contradict the source.
    preserve the purpose of a pause without copying source-language timings.
 2. Read each line aloud. Remove source-language syntax, stock transitions
    and unnecessary words. Do not add a hedge, a reaction, or a summary.
-3. Budget: narration must fit four lines of 24 display units (a rough
-   ceiling is 90 Chinese characters or 185 characters of Latin text).
-   Compress wording. Section paragraphs and the hook have no caption limit.
+3. Length follows the source. Tighten wording, never cut content: the
+   renderer shows captions one timed cue at a time and splits a long
+   narration itself, so narration has no caption length limit.
 4. If an item already sounds natural and matches the source, return it UNCHANGED.
 5. Return wording taken from the original or a published translation
    UNCHANGED. Keep literary names, period diction, and the speaker's
@@ -31,7 +31,7 @@ terms from the draft unless they contradict the source.
 One item per line, as `id: text`:
 
 - `scene_N` — the spoken narration of a scene. It is burned into the
-  frame as captions, so it must stay inside the budget above.
+  frame as timed captions, a cue at a time.
 - `section_N` — one prose paragraph of the article. The reader sees it.
 - `hook` — the opening line of the article.
 

@@ -1,4 +1,5 @@
-import { defaultModel, sleep, withRetry } from "@video/llm";
+import { defaultModel } from "@video/llm";
+import { retry, sleep } from "@video/shared";
 import {
   ImageGenerationError,
   type ImageProvider,
@@ -212,7 +213,7 @@ export class MiniMaxImageProvider implements ImageProvider {
       }
       return JSON.parse(text) as MiniMaxImageResponse;
     };
-    const data = await withRetry(
+    const data = await retry(
       async () => {
         let parsed = await callApi();
         // Envelope 1002 (rate limit / RPM) rides inside an HTTP 200, so
@@ -235,7 +236,7 @@ export class MiniMaxImageProvider implements ImageProvider {
         // resolve on a second attempt), only 4xx is not.
         isRetriable: (err) =>
           !/MiniMax image API (?:4\d\d|request timed out)/.test(String(err)),
-        sleeps: this.retrySleeps,
+        delaysMs: this.retrySleeps,
       },
     );
     // MiniMax reports quota/auth failures inside a 200 via base_resp

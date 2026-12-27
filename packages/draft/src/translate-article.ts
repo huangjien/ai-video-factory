@@ -31,11 +31,6 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { loadPrompt, fillPrompt } from "@video/prompts";
 import {
-  CAPTION_BLOCK_MAX_LINES,
-  CAPTION_LINE_UNITS,
-  captionBlockLineCount,
-} from "@video/media";
-import {
   stripReasoning,
   isQuotaError,
   type ChatRequest,
@@ -53,7 +48,6 @@ import {
 // Loaded at import time — the prompt-registry coverage test asserts every
 // .md on disk is in the loader cache after imports (orphan guard).
 const TRANSLATE_ARTICLE_PROMPT = loadPrompt("translate-article");
-const CONDENSE_NARRATION_PROMPT = loadPrompt("translate-condense");
 const REWRITE_NARRATION_PROMPT = loadPrompt("translate-rewrite");
 const ENGLISH_SPEECH_STYLE = loadPrompt("translate-style-en");
 const CHINESE_SPEECH_STYLE = loadPrompt("translate-style-zh");
@@ -136,7 +130,7 @@ export interface TranslateProgress {
   /** 1-based index of this call within the translation. */
   call: number;
   /** What the call was for. */
-  stage: "translate" | "condense" | "rewrite-narration" | "rewrite-prose";
+  stage: "translate" | "rewrite-narration" | "rewrite-prose";
   phase: "start" | "done";
   /** Wall-clock milliseconds, on the "done" phase only. */
   elapsedMs?: number | undefined;
@@ -392,83 +386,6 @@ function escapeRegExpReplacement(s: string): string {
   return s.replace(/\$/g, "$$$$");
 }
 
-/** Does every violation ask for a shorter narration (caption safe
- *  area)? Those are the only ones a targeted condensation can fix —
- *  anything structural (id drift, a dropped scene) needs a full
- *  rewrite. */
-function overflowOnly(violations: string[]): boolean {
-  return (
-    violations.length > 0 &&
-    violations.every((v) =>
-      /^scene \S+: narration wraps to \d+ caption lines/.test(v),
-    )
-  );
-}
-
-/** Last-resort trim for a narration the model refuses to shorten.
- *  Cuts at a sentence, then a clause, then a word boundary so the
- *  result still reads as English and fits the caption block. The
- *  caller reports every trimmed scene — a content loss that is never
- *  silent. */
-function trimToCaptionBudget(text: string): string {
-  const fits = (s: string) =>
-    captionBlockLineCount(s) <= CAPTION_BLOCK_MAX_LINES;
-  const sentences = text.match(/[^.!?]*[.!?]+/g) ?? [text];
-  for (let i = sentences.length - 1; i > 0; i--) {
-    const candidate = sentences.slice(0, i).join("").trim();
-    if (candidate.length > 0 && fits(candidate)) return candidate;
-  }
-  const clauses = text.split(/(?<=[,;:])\s+/);
-  for (let i = clauses.length - 1; i > 0; i--) {
-    const candidate = clauses
-      .slice(0, i)
-      .join(" ")
-      .trim()
-      .replace(/[,;:]$/, "");
-    if (candidate.length > 0 && fits(candidate)) return candidate;
-  }
-  const words = text.split(/\s+/);
-  for (let i = words.length - 1; i > 0; i--) {
-    const candidate = words
-      .slice(0, i)
-      .join(" ")
-      .trim()
-      .replace(/[,;:]$/, "");
-    if (candidate.length > 0 && fits(candidate)) return candidate;
-  }
-  return text;
-}
-
-interface OverflowScene {
-  id: string;
-  narration: string;
-}
-
-/** Split the over-budget scenes into fixed-size batches. One model call
- *  per batch: the condensation ask is small enough that the model
- *  answers it instead of reasoning until the response is truncated. */ function buildCondenseMessages(
-  over: OverflowScene[],
-  lang: string,
-  note?: string,
-) {
-  const payload = over.map((o) => `${o.id}: ${o.narration}`).join("\n");
-  const system = (CONDENSE_NARRATION_PROMPT.split("## Input")[0] ?? "")
-    .replaceAll("{{TARGET_LANG}}", lang)
-    .replaceAll("{{TARGET_STYLE}}", targetSpeechStyle(lang));
-  const user = fillPrompt(CONDENSE_NARRATION_PROMPT, {
-    TARGET_LANG: lang,
-    TARGET_STYLE: targetSpeechStyle(lang),
-    SCENES_JSON: payload,
-  });
-  return [
-    {
-      role: "system" as const,
-      content: note ? `${system}\n\n${note}` : system,
-    },
-    { role: "user" as const, content: user },
-  ];
-}
-
 /** Re-emit one narration as a YAML block literal with the article's
  *  6-space indent, as one line. The cue builder re-wraps for display,
  *  so the article never needs pretty wrapping — a single line keeps
@@ -524,176 +441,6 @@ function parseIdEdits(
   return null;
 }
 
-/** Targeted condensation: re-ask ONLY for the narrations that overflow
- *  the caption safe area and splice them back by YAML source range —
- *  the same range mechanism that pins visual lines.
- *
- *  Why not another full-article rewrite: a Latin script faithfully
- *  translated runs ~1.6× the source characters, so the model cannot
- *  fit the budget by translating well — measured 2026-11-15, both
- *  full attempts came back 5-7 lines on 15 of 22 scenes. Narrowing
- *  the ask to "shorten these specific narrations" is a task the
- *  model can actually satisfy.
- *
- *  Why batches: one call asking for all 49 shortened narrations made
- *  the model reason for 250k chars without ever closing its <think>
- *  block — `stripReasoning` then returns "" and the answer reads as
- *  empty. The reasoning budget has to be spent per batch, not per
- *  film. And even an 8-scene ask can outrun the budget on a long
- *  film, so a batch that comes back empty (or still over budget) is
- *  re-asked in a SMALLER batch — down to one scene, where the ask is
- *  small enough that the model always answers. */
-const CONDENSE_BATCH_SIZES = [8, 4, 1];
-async function condenseOverflowNarrations(
-  translatedMd: string,
-  canonical: ParsedArticle,
-  lang: string,
-  chat: TranslateChat,
-): Promise<{ text: string; violations: string[]; trimmed: string[] }> {
-  const block = findScenesYamlBlock(translatedMd);
-  if (!block) {
-    return {
-      text: translatedMd,
-      violations: ["translated article has no scenes YAML block"],
-      trimmed: [],
-    };
-  }
-  const parsed = parseArticleLenient(translatedMd);
-  const over: OverflowScene[] = parsed.scenes
-    .filter((s) => captionBlockLineCount(s.narration) > CAPTION_BLOCK_MAX_LINES)
-    .map((s) => ({ id: s.id, narration: s.narration }));
-  if (over.length === 0)
-    return { text: translatedMd, violations: [], trimmed: [] };
-
-  const condensations: Record<string, string> = {};
-  /** Scenes the model refused to shorten and the trimmer cut instead —
-   *  reported to the caller so a silent content loss is never silent. */
-  const trimmedScenes: string[] = [];
-  /** What the last answer for a scene looked like — a scene that never
-   *  reached the budget must say WHY: the model never answered, or it
-   *  answered with a narration that still wraps too far. The text is
-   *  kept so a retry can show the model its own previous answer. */
-  const attempts = new Map<
-    string,
-    { lines: number; unparsable: boolean; raw: string; text: string }
-  >();
-  let pending = over;
-  for (const [round, size] of CONDENSE_BATCH_SIZES.entries()) {
-    if (pending.length === 0) break;
-    const stillPending: OverflowScene[] = [];
-    // A retry shows the model what it answered last time and how long
-    // it was — without that, a re-ask reproduces the same length.
-    const retryNote =
-      round === 0
-        ? undefined
-        : `The narrations below are your PREVIOUS answers. Each one is still too long for the caption block: cut every one down to at most ${CAPTION_BLOCK_MAX_LINES * CAPTION_LINE_UNITS * 2} characters (aim for ${Math.floor(CAPTION_BLOCK_MAX_LINES * CAPTION_LINE_UNITS * 2 * 0.85)}). Count the characters of your new answer before you send it. The length limit WINS: if a narration cannot fit without keeping every detail, drop the least load-bearing detail — a restated example, a repeated attribution, a minor qualifier — rather than stay over the limit.`;
-    for (const batch of chunk(pending, size)) {
-      const ask = batch.map((o) => {
-        const attempt = attempts.get(o.id);
-        return attempt && attempt.text ? { ...o, narration: attempt.text } : o;
-      });
-      const res = await chat("condense", {
-        messages: buildCondenseMessages(ask, lang, retryNote),
-        temperature: 0.3,
-        ...TRANSLATE_CALL,
-      });
-      const raw = stripFence(stripReasoning(res.content).trim());
-      const parsed = parseIdEdits(raw, SCENE_ID_PATTERN);
-      if (!parsed) {
-        for (const o of batch) {
-          attempts.set(o.id, { lines: 0, unparsable: true, raw, text: "" });
-          stillPending.push(o);
-        }
-        continue;
-      }
-      for (const o of batch) {
-        const key = sceneKey(o.id);
-        const next = typeof parsed[key] === "string" ? parsed[key]!.trim() : "";
-        if (!next) {
-          stillPending.push(o);
-          continue;
-        }
-        const lines = captionBlockLineCount(next);
-        attempts.set(o.id, { lines, unparsable: false, raw, text: next });
-        if (lines > CAPTION_BLOCK_MAX_LINES) {
-          // Still over budget → re-ask in a smaller batch. If it is the
-          // last batch size and the model still will not cut, trim it
-          // here: one stubborn scene must not fail the whole film.
-          if (size === CONDENSE_BATCH_SIZES[CONDENSE_BATCH_SIZES.length - 1]) {
-            const trimmed = trimToCaptionBudget(next);
-            if (captionBlockLineCount(trimmed) <= CAPTION_BLOCK_MAX_LINES) {
-              condensations[key] = trimmed;
-              trimmedScenes.push(o.id);
-              continue;
-            }
-          }
-          stillPending.push(o);
-          continue;
-        }
-        condensations[key] = next;
-      }
-    }
-    pending = stillPending;
-  }
-
-  const doc = parseDocument(block.yaml);
-  const scenes = doc.get("scenes");
-  const items = isSeq(scenes) ? scenes.items : [];
-  const canonicalById = new Map(canonical.scenes.map((s) => [s.id, s]));
-  const edits: NarrationEdit[] = [];
-  const violations: string[] = [];
-  for (const o of over) {
-    const idx = parsed.scenes.findIndex((s) => s.id === o.id);
-    const item = items[idx];
-    const node =
-      item && isMap(item)
-        ? (item.get("narration", true) as
-            { range?: [number, number, number] } | undefined)
-        : undefined;
-    const nextRaw = condensations[sceneKey(o.id)];
-    const next = typeof nextRaw === "string" ? nextRaw.trim() : "";
-    if (!node?.range) {
-      violations.push(`scene ${o.id}: no narration line found in translation`);
-      continue;
-    }
-    if (!next) {
-      // Say why it is missing: the model never answered, or it
-      // answered with a narration that still wraps past the safe area.
-      const attempt = attempts.get(o.id);
-      if (attempt?.unparsable) {
-        violations.push(
-          `scene ${o.id}: condensation response was not parsable (expected \`scene_id: shortened narration\` lines; got: ${attempt.raw.slice(0, 200).replace(/\s+/g, " ")})`,
-        );
-      } else if (attempt) {
-        violations.push(
-          `scene ${o.id}: condensed narration still wraps to ${attempt.lines} caption lines — the safe area holds ${CAPTION_BLOCK_MAX_LINES} lines of ${CAPTION_LINE_UNITS} units (about ${CAPTION_BLOCK_MAX_LINES * CAPTION_LINE_UNITS * 2} Latin characters)`,
-        );
-      } else {
-        violations.push(`scene ${o.id}: condensed narration missing`);
-      }
-      continue;
-    }
-    if (canonicalById.get(o.id)?.narration.trim() === next) {
-      violations.push(
-        `scene ${o.id}: condensed narration equals the source text`,
-      );
-      continue;
-    }
-    const [start, valueEnd] = node.range;
-    edits.push({ start, end: valueEnd, text: yamlNarrationScalar(next) });
-  }
-  let yamlOut = block.yaml;
-  for (const edit of [...edits].sort((a, b) => b.start - a.start)) {
-    yamlOut =
-      yamlOut.slice(0, edit.start) + edit.text + yamlOut.slice(edit.end);
-  }
-  const text =
-    translatedMd.slice(0, block.start) +
-    yamlOut +
-    translatedMd.slice(block.start + block.yaml.length);
-  return { text, violations, trimmed: trimmedScenes };
-}
-
 /** The batch sizes for the rewrite pass. Smaller than the condense
  *  batches: this ask carries the whole narration, not a request to
  *  cut it, so the model's reasoning budget goes further per call. */
@@ -732,7 +479,7 @@ function buildRewriteMessages(
  *  carries the source's syntax or an idiom came through literally.
  *
  *  Best effort by design. A rewrite that comes back empty, unparsable
- *  or past the caption budget is DISCARDED and the translation
+ *  or breaks the article's structure is DISCARDED and the translation
  *  stands: losing prose polish must never cost a translation. The
  *  pass reports no violation — it is polish, not an invariant. */
 async function rewriteTranslatedNarrations(
@@ -757,7 +504,7 @@ async function rewriteTranslatedNarrations(
   let pending = scenes;
   for (const size of REWRITE_BATCH_SIZES) {
     if (pending.length === 0) break;
-    const stillPending: OverflowScene[] = [];
+    const stillPending: typeof scenes = [];
     for (const batch of chunk(pending, size)) {
       const res = await chat("rewrite-narration", {
         messages: buildRewriteMessages(
@@ -776,12 +523,10 @@ async function rewriteTranslatedNarrations(
       for (const scene of batch) {
         const answer = edits?.[sceneKey(scene.id)];
         const next = typeof answer === "string" ? answer.trim() : "";
-        // An empty answer, or one past the caption budget, keeps the
-        // translated wording — the next round asks again, smaller.
-        if (
-          next === "" ||
-          captionBlockLineCount(next) > CAPTION_BLOCK_MAX_LINES
-        ) {
+        // An empty answer keeps the translated wording — the next round
+        // asks again, smaller. Length is not a reason to reject: the
+        // renderer splits a long narration into timed cues itself.
+        if (next === "") {
           stillPending.push(scene);
           continue;
         }
@@ -979,20 +724,17 @@ function validateStructure(
     if (scene.caption.trim().length === 0) {
       violations.push(`scene ${scene.id}: caption is empty`);
     }
-    // The caption safe area (§62.4) caps one scene's caption block at
-    // four 24-unit lines. Chinese narration fits it by construction;
-    // a Latin script needs ~1.6x the characters for the same content,
-    // so a faithful translation overflows and the render is REJECTED
-    // downstream ("Captions wrap to N lines"). Reported as a violation
-    // so the retry loop hands the model the exact scene and budget
-    // instead of the make step failing after a paid translation.
-    const lineCount = captionBlockLineCount(scene.narration);
-    if (lineCount > CAPTION_BLOCK_MAX_LINES) {
-      violations.push(
-        `scene ${scene.id}: narration wraps to ${lineCount} caption lines — the safe area holds ${CAPTION_BLOCK_MAX_LINES} lines of ${CAPTION_LINE_UNITS} units (about ${CAPTION_BLOCK_MAX_LINES * CAPTION_LINE_UNITS * 2} Latin characters). Shorten the narration to fit, keeping every fact.`,
-      );
-    }
   });
+  // Narration LENGTH is deliberately not a violation. The renderer shows
+  // captions one timed cue at a time (@video/media buildCaptionCues:
+  // at most MAX_CAPTION_LINES rows a cue, split at sentence and token
+  // boundaries, nothing clipped), so a scene's total narration has no
+  // safe-area bound. The whole-scene "four lines" rule that used to
+  // live here was never a render constraint — 8 of 14 Chinese scenes
+  // in ai-时代的意义感 exceeded it and rendered fine — while the
+  // condensation it triggered cut the English edition of that film to
+  // ~30 words a scene (scene_9 to 17 of ~100). See
+  // packages/media/src/captions.ts, captionBlockLineCount.
   return violations;
 }
 
@@ -1133,35 +875,12 @@ export async function translateArticle(
       ...validateStructure(translatedMd, canonical, targetLang),
     ];
     if (violations.length === 0) break;
-    // When overflows are the ONLY problem, another full-article retry
-    // cannot help — the model faithfully translates at ~1.6× the source
-    // length and lands over budget again. Re-ask for just those
-    // narrations instead, and splice the shorter ones back by range.
-    if (overflowOnly(violations)) {
-      const condensed = await condenseOverflowNarrations(
-        translatedMd,
-        canonical,
-        targetLang,
-        chat,
-      );
-      translatedMd = condensed.text;
-      if (condensed.trimmed.length > 0) {
-        // A trimmed scene lost its tail: the model would not shorten it.
-        // Say so — a content loss that is never silent.
-        console.warn(
-          `  ! ${condensed.trimmed.length} narration(s) trimmed to fit the caption block: ${condensed.trimmed.join(", ")}`,
-        );
-      }
-      violations =
-        condensed.violations.length > 0
-          ? condensed.violations
-          : validateStructure(translatedMd, canonical, targetLang);
-      if (violations.length === 0) break;
-    }
+    // Only structural faults reach here (a changed visual line, an id
+    // that drifted, an empty narration); a full retry can fix those.
   }
   const warnings: string[] = [];
   // Polish only a validated translation. Keep it if polishing is unavailable
-  // or the edits would break the article's structure or caption budget.
+  // or the edits would break the article's structure.
   if (violations.length === 0) {
     try {
       const narration = await rewriteTranslatedNarrations(

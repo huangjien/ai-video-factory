@@ -48,12 +48,28 @@ describe("mixOptionsFromAudioConfig", () => {
         bgm_fade_in_sec: 2,
         bgm_fade_out_sec: 2.5,
         bgm_attenuation_db: -21,
+        loudness_target_lufs: -16,
+        sfx_lead_sec: 0.5,
         sfx: { scene_1: "whoosh", scene_10: "ding" },
       });
       expect(opts.bgmFadeInSec).toBe(2);
       expect(opts.bgmFadeOutSec).toBe(2.5);
       expect(opts.bgmAttenuationDb).toBe(-21);
+      expect(opts.loudnessTargetLufs).toBe(-16);
+      expect(opts.sfxLeadSec).toBe(0.5);
       expect(opts.sfx).toEqual({ scene_1: "whoosh", scene_10: "ding" });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("passes a null loudness target through as an explicit opt-out", async () => {
+    const dir = tempProject({});
+    try {
+      const opts = await mixOptionsFromAudioConfig(dir, {
+        loudness_target_lufs: null,
+      });
+      expect(opts.loudnessTargetLufs).toBeNull();
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

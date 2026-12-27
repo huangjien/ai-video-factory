@@ -1,0 +1,40 @@
+schema: character-profile/1
+id: xuewei_wangshiliang
+name: 王士良
+identity:
+  era_region: 唐·乾元元年·蜀州青城县
+  role: 食工脍手；磨刀按颈斩鲤的执行者，浑然不觉
+anchors:
+  face_shape:
+    value: 四十岁敦实圆脸浓眉，神情专注微微含笑；正常人体比例，绝不卡通化
+    basis: inferred
+    note: 底本「喜而殺乎」「喜而投我於幾上」的欢喜是明文神情；容貌为设定
+  silhouette:
+    value: 成年壮实男子体格，宽背，小臂有力，站姿沉稳
+    basis: inferred
+    note: 脍手职业设定；v1 三头身卡通化已弃
+  hair:
+    value: 粗布帻巾裹头
+    basis: inferred
+    note: 唐制庶人帻巾为设定
+  costume:
+    value: 灰褐短褐，深色布围裙，前襟灰色水渍（是水渍不是血）
+    basis: inferred
+    note: 「食工」为底本明文；服装为设定
+  props:
+    value: 宽刃菜刀、磨刀石
+    basis: sourced
+    source: 太平广记·薛伟篇
+    note: 「方礪刃」「按吾頸於砧上而斬之」为底本明文；刀砧形制为设定
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T20:42:50.610Z

@@ -46,11 +46,6 @@ export class BilibiliError extends Error {
   }
 }
 
-/** Pull the YAML body out of a fenced block, or accept a bare document. */
-export function extractYaml(content: string): string {
-  return extractFencedYaml(content);
-}
-
 export interface CallBilibiliResult {
   bilibili: BilibiliPackage;
   /** Which path produced the package. `fallback` is a degraded but valid

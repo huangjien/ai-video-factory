@@ -56,6 +56,29 @@ describe("brandSchema", () => {
     expect(brandSchema.safeParse({ size_px: 9999 }).success).toBe(false);
     expect(brandSchema.safeParse({ opacity: 0 }).success).toBe(false);
   });
+
+  it("accepts the three brand signatures and rejects others", () => {
+    for (const signature of ["ink-seal", "page-fold", "cinnabar-sweep"]) {
+      expect(brandSchema.parse({ signature }).signature).toBe(signature);
+    }
+    expect(brandSchema.safeParse({ signature: "fade" }).success).toBe(false);
+  });
+
+  it("accepts seal options and caps the seal glyph at two characters", () => {
+    const b = brandSchema.parse({
+      signature: "ink-seal",
+      signature_seal: "glyph",
+      signature_glyph: " 志怪 ",
+    });
+    expect(b.signature_seal).toBe("glyph");
+    expect(b.signature_glyph).toBe("志怪");
+    expect(
+      brandSchema.safeParse({ signature_glyph: "三个字" }).success,
+    ).toBe(false);
+    expect(brandSchema.safeParse({ signature_seal: "mascot" }).success).toBe(
+      false,
+    );
+  });
 });
 
 describe("storyboard style.brand passthrough", () => {

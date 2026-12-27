@@ -64,6 +64,12 @@ const ReferenceSchema = z
     style: z.string().min(1),
     /** Monotonic per style — v1, v2, … Never reused, never overwritten. */
     version: z.string().min(1),
+    /** Appearance variant this sheet depicts (profile.variants[].id).
+     *  undefined = the base identity. Approving a sheet only supersedes
+     *  candidates of the SAME variant — a base approval must never
+     *  un-approve a variant slot waiting for review (2026-12-25
+     *  lvyiren_zhao_yuan: approving base v1 superseded cangtou v4). */
+    variant: z.string().min(1).optional(),
     status: z.enum(REFERENCE_STATUS),
     /** Path relative to the character's directory. */
     file: z.string().min(1),
@@ -187,20 +193,24 @@ export const CharacterProfileSchema = z
   })
   .strict()
   .superRefine((v, ctx) => {
-    // At most one official reference per art style: two "approved" sheets
-    // for one style means nothing downstream can say which one is canonical.
-    const approvedByStyle = new Map<string, string>();
+    // At most one official reference per art style per variant (undefined
+    // variant = the base identity): two "approved" sheets for one slot
+    // means nothing downstream can say which one is canonical. Different
+    // variants of the same style coexist — base and cangtou are both
+    // official sheets of one character (2026-12-25 lvyiren_zhao_yuan).
+    const approvedBySlot = new Map<string, string>();
     for (const ref of v.references) {
       if (ref.status !== "approved") continue;
-      const existing = approvedByStyle.get(ref.style);
+      const slot = `${ref.style}::${ref.variant ?? "base"}`;
+      const existing = approvedBySlot.get(slot);
       if (existing !== undefined) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["references"],
-          message: `style "${ref.style}" already has approved ${existing}; mark the older one superseded`,
+          message: `style "${ref.style}" (${ref.variant ?? "base"}) already has approved ${existing}; mark the older one superseded`,
         });
       } else {
-        approvedByStyle.set(ref.style, ref.version);
+        approvedBySlot.set(slot, ref.version);
       }
     }
     const variantIds = new Set<string>();
@@ -322,10 +332,12 @@ export function approveReference(
   }
   const references = profile.references.map((r) => {
     if (r.style !== style) return r;
-    // Everything else for this style is now superseded — the newly
-    // approved sheet replaces it. The drawings stay on disk and in the
-    // list, so the history is traceable; but leaving them as "candidate"
-    // would falsely suggest they are still awaiting review.
+    if ((r.variant ?? undefined) !== (target.variant ?? undefined)) return r;
+    // Everything else for this style and variant is now superseded — the
+    // newly approved sheet replaces it. Other variants keep their own
+    // review state. The drawings stay on disk and in the list, so the
+    // history is traceable; but leaving them as "candidate" would falsely
+    // suggest they are still awaiting review.
     if (r.version === version) {
       return {
         ...r,

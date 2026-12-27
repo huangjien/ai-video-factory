@@ -9,7 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mixProject, pickNarrations } from "./mix.js";
+import { mixProject, pickNarrations, resolveSfxCues } from "./mix.js";
 
 /** A real audio tone — the mixer hands these to ffmpeg. */
 function tone(file: string, seconds: number, freq: number): void {
@@ -176,6 +176,24 @@ describe("make/mix — mixProject", () => {
     expect(Number(probe.streams[0].duration)).toBeCloseTo(4, 1);
   }, 30000);
 
+  it("places a scene cue lead seconds before its narration and clamps at zero", () => {
+    const narr = [
+      path.join(root, "n1.wav"),
+      path.join(root, "n2.wav"),
+      path.join(root, "n3.wav"),
+    ];
+    const sfxDir = path.join(root, "sfx");
+    mkdirSync(sfxDir, { recursive: true });
+    writeFileSync(path.join(sfxDir, "whoosh.wav"), "x");
+    const spec = { scene_2: "whoosh", scene_3: "whoosh" };
+    const cues = resolveSfxCues(spec, sfxDir, narr, [2, 3, 2], 0.5);
+    expect(cues.map((c) => c.atSec)).toEqual([1.5, 4.5]);
+    const clamped = resolveSfxCues(spec, sfxDir, narr, [2, 3, 2], 5);
+    expect(clamped.map((c) => c.atSec)).toEqual([0, 0]);
+    const none = resolveSfxCues(spec, sfxDir, narr, [2, 3, 2]);
+    expect(none.map((c) => c.atSec)).toEqual([2, 5]);
+  });
+
   it("mixes the narration with the curated BGM and writes the run record", async () => {
     tone(path.join(project, "assets", "audio", "scene_01.wav"), 2, 440);
     tone(path.join(root, "assets", "bgm", "calm.mp3"), 4, 220);
@@ -185,6 +203,7 @@ describe("make/mix — mixProject", () => {
       true,
     );
     expect(outcome.lines.join("\n")).toContain("narration=1 files");
+    expect(outcome.lines.join("\n")).toContain("loudness=-14 LUFS");
     // The run record lands next to the project.
     expect(existsSync(path.join(project, "runs"))).toBe(true);
   }, 60_000);

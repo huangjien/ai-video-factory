@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ChatRequest, ChatResponse, Provider } from "@video/llm";
-import { callYouTube, extractYaml } from "./agent.js";
+import { extractFencedYaml } from "@video/llm";
+import { callYouTube } from "./agent.js";
 
 const GOOD_YAML = [
   "```yaml",
@@ -84,7 +85,7 @@ describe("callYouTube — a content failure falls through to the fallback provid
   });
 });
 
-describe("extractYaml — a reasoning model's sketch is not the answer", () => {
+describe("extractFencedYaml — a reasoning model's sketch is not the answer", () => {
   it("skips a YAML sketch inside <think> and takes the real answer", () => {
     // minimax reasons out loud, and its thinking contains a YAML sketch
     // with `...` placeholders. Taking the first fence parsed the sketch,
@@ -107,11 +108,11 @@ describe("extractYaml — a reasoning model's sketch is not the answer", () => {
       'shorts_hook: "s"',
       "```",
     ].join("\n");
-    expect(extractYaml(raw)).toContain("the real answer");
-    expect(extractYaml(raw)).not.toContain("a sketch");
+    expect(extractFencedYaml(raw)).toContain("the real answer");
+    expect(extractFencedYaml(raw)).not.toContain("a sketch");
   });
 
   it("still handles a plain fenced answer", () => {
-    expect(extractYaml('```yaml\ntitle: "x"\n```')).toContain('title: "x"');
+    expect(extractFencedYaml('```yaml\ntitle: "x"\n```')).toContain('title: "x"');
   });
 });

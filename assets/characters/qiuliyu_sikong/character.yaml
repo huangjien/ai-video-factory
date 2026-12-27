@@ -1,0 +1,45 @@
+schema: character-profile/1
+id: qiuliyu_sikong
+name: 司空浑
+identity:
+  era_region: 清代·粤西郭东
+  role: 与黄海客有杯酒之交的邻翁；说媒实为邱家「过毒」引线
+anchors:
+  face_shape:
+    value: 颁白老叟（头发花白），面色赤红明显（常年饮酒的酱赤色），唇上与颏下只有极短髭须（胡须短而不逾一寸，绝非长须垂胸），眼神精明外露
+    basis: sourced
+    source: 原文「短髯赤面一頒白叟」「睨生詫曰」
+  silhouette:
+    value: 矮壮，出手阔绰有德色，市井气息
+    basis: sourced
+    source: 原文「慨然有德色」「撫掌」
+  hair:
+    value: 颁白（花白）短发挽髻；短髭短髯——胡须极短，绝不下垂
+    basis: sourced
+    source: 原文「短髯」「頒白」
+  costume:
+    value: 赭红布袍（面色赤红同系），深色腰带，布鞋
+    basis: inferred
+    note: 袍色与赤面同系成识别色；市井常服为设定。
+  props:
+    value: 绨袍一袭（赠陈绮，scene_4）；荐书函（scene_4）
+    basis: sourced
+    source: 原文「以綈袍一襲贈生」「僕作函代子執柯」
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T11:50:08.767Z
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-25T12:13:26.197Z

@@ -27,7 +27,6 @@ export {
 export {
   callDouyin,
   DouyinError,
-  extractYaml,
   type CallDouyinResult,
 } from "./agent.js";
 

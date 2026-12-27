@@ -5,10 +5,6 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { probeAudioDuration } from "./audio-duration.js";
 
-// Real-container fixtures, generated with ffmpeg — the same strategy as
-// packages/media/src/probe-video.test.ts and the audio-mix tests.
-// probeAudioDuration accepts anything ffprobe reads, so wav, mp3 and mp4
-// (a video container carrying the audio track) all belong under test.
 const dirs: string[] = [];
 
 function makeFile(name: string, args: string[]): string {

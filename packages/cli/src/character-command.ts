@@ -283,6 +283,7 @@ export async function runCharacter(
       version,
       bytes,
       contentType,
+      opts.variant,
     );
     console.log(`✓ ${id}: ${style}/${version} candidate written to ${out}`);
     console.log(

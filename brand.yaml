@@ -11,6 +11,16 @@ brand:
   corner: bottom-right # top-left | top-right | bottom-left | bottom-right
   size_px: 72
   opacity: 0.85
+  # Brand signature — the opening/closing motion used ONLY on the film's
+  # head and tail (never between scenes): ink drop blooms the first frame
+  # out of ink black, and a cinnabar seal stamps the ending before paper
+  # absorbs the picture. `icon` stamps the brand icon's alpha silhouette
+  # as a 白文印 (consistent with the corner watermark and thumbnail badge);
+  # `glyph` + `signature_glyph: 视` (default: first CJK char of `name`) is
+  # the typographic alternative. Override per project in
+  # projects/<id>/brand.yaml.
+  signature: ink-seal
+  signature_seal: icon
   # Thumbnail branding (scripts/thumbnail-brand.py; applied automatically
   # by `video thumbnail` and `video youtube --upload`): canvas EXPANDS by
   # border_width so no pixels are lost, plus a top-left circular mascot

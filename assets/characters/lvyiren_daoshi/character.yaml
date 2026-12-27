@@ -1,0 +1,44 @@
+schema: character-profile/1
+id: lvyiren_daoshi
+name: 褴褛道士
+identity:
+  era_region: 南宋临安，千人斋会（scene_10 插叙）
+  role: 留谶的仙人化身
+anchors:
+  face_shape:
+    value: 消瘦风霜脸，长眉，目色平静
+    basis: inferred
+    note: 「衣裾襤褸」的行者相；原作未写面貌，取仙风清瘦。
+  silhouette:
+    value: 高瘦清癯，脊背挺直，立于门侧不趋不避
+    basis: sourced
+    source: 「末有一道士，衣裾襤褸，至門求齋……堅求不去」
+  hair:
+    value: 道髻松挽，红棕木簪横贯
+    basis: inferred
+    note: 褴褛但不散乱——是真仙不是乞丐；定妆图 v1 即此簪。
+  costume:
+    value: 洗白灰褐道袍，补丁叠补丁，草鞋
+    basis: sourced
+    source: 「衣裾襤褸」
+  props:
+    value: 粗陶钵（斋罢覆钵于案，压两句诗）
+    basis: sourced
+    source: 「齋罷，覆其缽於案而去，眾悉力舉之，不動」
+voice:
+  zh-CN:
+    voice_id: none
+    provider: minimax
+    note: 无台词；钵下诗句由旁白读出。
+  en-US:
+    voice_id: none
+    provider: edge
+    note: 无台词。
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: user
+    reviewedAt: 2026-12-25T07:29:50.752Z

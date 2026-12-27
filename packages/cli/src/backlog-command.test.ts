@@ -2,8 +2,6 @@ import { initBacklogStore } from "./backlog-store.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Command } from "commander";
 
-// The html subcommand opens the rendered page via the OS opener on
-// darwin; mock exec so no browser actually launches from a test.
 const openMock = vi.hoisted(() =>
   vi.fn(
     (
@@ -74,7 +72,7 @@ function addArticle(project: string, body: string): void {
 }
 
 function seedEntry(partial: Partial<BacklogEntry>): BacklogEntry {
-  const store = initStore();
+  const store = loadBacklogStore(repoRoot);
   const entry: BacklogEntry = {
     id: partial.id ?? "2026-01-01-seeded",
     topic: partial.topic ?? "播种的点子",
@@ -86,15 +84,6 @@ function seedEntry(partial: Partial<BacklogEntry>): BacklogEntry {
   store.ideas.push(entry);
   saveBacklogStore(repoRoot, store);
   return entry;
-}
-
-function initStore(): BacklogStore {
-  try {
-    return loadBacklogStore(repoRoot);
-  } catch {
-    // unreachable for a fresh fixture — loadBacklogStore never throws on missing
-    return { schema: "backlog/1", ideas: [] };
-  }
 }
 
 describe("runBacklogAdd", () => {
@@ -143,7 +132,6 @@ describe("runBacklogAdd", () => {
     expect(
       await runBacklogAdd({ topic: "t", contentFile: empty, cwd: repoRoot }),
     ).toBe(1);
-    // Nothing was added: the store still holds no entries.
     expect(loadBacklogStore(repoRoot).ideas).toEqual([]);
   });
 
@@ -217,7 +205,6 @@ describe("the backlog page follows the pool (2026-12-08)", () => {
     await runBacklogAdd({ topic: "新点子", cwd: repoRoot });
     await runBacklogDrop({ id: "2026-01-01-x", cwd: repoRoot });
     const page = readFileSync(path.join(repoRoot, "backlog.html"), "utf8");
-    // The dropped idea leaves the open pool; the page must not keep it.
     expect(page).not.toContain("会掉色的点子");
     expect(page).toContain("新点子");
   });

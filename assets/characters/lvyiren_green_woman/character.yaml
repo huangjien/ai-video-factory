@@ -1,0 +1,48 @@
+schema: character-profile/1
+id: lvyiren_green_woman
+name: 绿衣人
+identity:
+  era_region: 南宋临安 → 元延祐钱塘（鬼）
+  role: 贾似道府中棋童侍女转鬼，赵源的再世姻缘
+anchors:
+  face_shape:
+    value: 鹅蛋脸，眉目清婉，眼尾微垂，约十五六岁
+    basis: sourced
+    source: 《剪灯新话·绿衣人传》「年可十五六，虽不盛妆浓饰，而姿色过人」
+  silhouette:
+    value: 纤瘦挺直，步态安静准时，行止有旧家的规矩
+    basis: inferred
+    note: 「日晚辄来」的准时感落在走姿上，不落在台词。
+  hair:
+    value: 双鬟——左右耳侧各垂一个圆发髻，乌发无饰，无后脑单髻
+    basis: sourced
+    source: 《剪灯新话·绿衣人传》「綠衣雙鬟」；双髻是原文身份标记，必须画出
+  costume:
+    value: 石绿短襦长衣，鹅黄下裙（绿衣黄裳），不施浓妆；无红色腰带或红色系带——全片唯一的饱和色是石绿
+    basis: sourced
+    source: 「兒常衣綠」+《诗经·绿衣》「绿兮衣兮，绿衣黄裳」；饱和色规则出自本片色彩设计
+  props:
+    value: 黑白棋子（前世侍弈）；袖中绣罗钱篚（定情）
+    basis: sourced
+    source: 「以棋童入侍，必召兒侍弈」「繡羅錢篚，乘暗投君」
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Crisp_Girl
+    provider: minimax
+    note: 少女清音，平稳偏慢；揭晓身世时压低放慢，不换音色。
+  en-US:
+    voice_id: en-US-JennyNeural
+    provider: edge
+    note: 少女感清晰偏柔；英语试音待剪辑确认。
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: user
+    reviewedAt: 2026-12-25T07:29:49.932Z

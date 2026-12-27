@@ -1,13 +1,14 @@
 case: feedback-revision-addresses-web-context
 agent: draft
-prompt_hash: sha256:57444a7b5566e7d9848f8e35f91990ebe8e5bdf4856306f1192e13fc53292ef5
+prompt_hash: sha256:2ceab55fdef6c8a2346ae159dedec28b74f590ccb7b53747320417d18058b198
 messages:
   - role: system
-    bytes: 32684
-    content_sha256: sha256:8a1dcf1b46b3be6079dd84fc0ce2c0430e21a59b5eb904a4480cb55291b1797a
+    bytes: 33359
+    content_sha256: sha256:586ff326cd0d00639cb2a17032790703fa59bba1e9e97d7794c830dcf379238e
     blocks:
       - § 1a. HUMAN VOICE (no machine prose)
       - "Endings:"
+      - "Punctuation and terms (zh-CN output only):"
       - "Prioritize:"
       - "Avoid:"
       - "Normally use this progression:"

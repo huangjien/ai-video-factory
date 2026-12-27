@@ -1,13 +1,14 @@
 case: history-topic-opens-with-tension
 agent: draft
-prompt_hash: sha256:8ad42790745069a743e82f76cbc7cb4558f32ffa73ae415e03353dd7debe0e83
+prompt_hash: sha256:5844938296d3f2362900fb8cf356237cbab6f57ed9ecbeb630548a888c4b783f
 messages:
   - role: system
-    bytes: 32684
-    content_sha256: sha256:8a1dcf1b46b3be6079dd84fc0ce2c0430e21a59b5eb904a4480cb55291b1797a
+    bytes: 33359
+    content_sha256: sha256:586ff326cd0d00639cb2a17032790703fa59bba1e9e97d7794c830dcf379238e
     blocks:
       - § 1a. HUMAN VOICE (no machine prose)
       - "Endings:"
+      - "Punctuation and terms (zh-CN output only):"
       - "Prioritize:"
       - "Avoid:"
       - "Normally use this progression:"

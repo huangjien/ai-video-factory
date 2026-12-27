@@ -1,13 +1,14 @@
 case: user-idea-seed-preserved
 agent: draft
-prompt_hash: sha256:35eee1daeff935659487635fd8c5ff4a2539340530be1af7c5fba5392ff404ba
+prompt_hash: sha256:7915daf3ddf8d8f4822d82ba2c68232eb3122555dfc27d7bbb6f4a863451f537
 messages:
   - role: system
-    bytes: 32684
-    content_sha256: sha256:8a1dcf1b46b3be6079dd84fc0ce2c0430e21a59b5eb904a4480cb55291b1797a
+    bytes: 33359
+    content_sha256: sha256:586ff326cd0d00639cb2a17032790703fa59bba1e9e97d7794c830dcf379238e
     blocks:
       - § 1a. HUMAN VOICE (no machine prose)
       - "Endings:"
+      - "Punctuation and terms (zh-CN output only):"
       - "Prioritize:"
       - "Avoid:"
       - "Normally use this progression:"

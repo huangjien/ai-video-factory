@@ -708,11 +708,11 @@ fails the build if the icon loses its alpha channel.
 picks the film's opening/closing motion — used ONLY on the head and tail
 frames, never between scenes, and replacing the plain black edge fade:
 
-| value | opening | closing |
-| --- | --- | --- |
-| `ink-seal` | ink drop blooms the first frame out of ink black | cinnabar seal stamps, then paper absorbs the picture edge-inward |
-| `page-fold` | book leaf (with seal) swings open on the left spine | the leaf swings shut over the last frame |
-| `cinnabar-sweep` | ragged dry-brush cinnabar stroke wipes the paper away left→right | the stroke wipes back and closes four cinnabar corner brackets |
+| value            | opening                                                          | closing                                                          |
+| ---------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `ink-seal`       | ink drop blooms the first frame out of ink black                 | cinnabar seal stamps, then paper absorbs the picture edge-inward |
+| `page-fold`      | book leaf (with seal) swings open on the left spine              | the leaf swings shut over the last frame                         |
+| `cinnabar-sweep` | ragged dry-brush cinnabar stroke wipes the paper away left→right | the stroke wipes back and closes four cinnabar corner brackets   |
 
 Each act runs 1.4 s at any fps (`SIGNATURE_DURATION_SEC`). The cinnabar seal
 carries either the brand icon's alpha silhouette (`signature_seal: icon` —

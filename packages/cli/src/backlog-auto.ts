@@ -42,6 +42,7 @@ import {
   isStaleDrafting,
   loadBacklogForJudging,
   loadBacklogStore,
+  novelGatesPending,
   recordLinks,
   recordProgress,
   recordPublish,
@@ -336,15 +337,23 @@ function pickScored(
   return null;
 }
 
+/** What a pick round concludes: the chosen idea (`id` absent = refused)
+ *  and the human-readable why; `unranked` marks the no-judge-answered
+ *  fallback, which skips the staleness re-check (there is no ranking to
+ *  go stale). */
+export interface TopPick {
+  id?: string;
+  message: string;
+  unranked?: boolean;
+}
+
 /** Reuse a complete panel ranking only while its inputs match. Since the
  *  2026-12-06 records-first mandate, an idea the judge already scored is
  *  never re-computed: the pick is the highest stored score among open
  *  entries, and the panel only runs when unjudged ideas remain (it ranks
  *  those, stamps their scores into the store, and the same top-score
  *  read then covers the whole backlog). */
-export async function pickTopOpenId(
-  repoRoot: string,
-): Promise<{ id?: string; message: string; unranked?: boolean }> {
+export async function pickTopOpenId(repoRoot: string): Promise<TopPick> {
   removeLegacyJudgeCaches(repoRoot);
   let store = loadBacklogForJudging(repoRoot);
   if (expectedJudgeIds(store).length === 0) {
@@ -722,6 +731,70 @@ export function stageTook(ms: number): string {
 }
 
 /** Exit-code runner for `video backlog auto`. */
+/** An en edition owed its render: translate landed, make-en never did —
+ *  the 2026-12-26 quota death left exactly this state. The project dir
+ *  must still exist; a retired project is an unfulfillable debt. Novels
+ *  with pending human gates wait for those first. Oldest debt first. */
+export function findEnDebt(
+  store: BacklogStore,
+  repoRoot: string,
+  conditions: string[],
+): BacklogEntry | undefined {
+  const owed = store.ideas
+    .filter(
+      (e) =>
+        e.progress?.["translate-en"] !== undefined &&
+        e.progress?.["make-en"] === undefined,
+    )
+    .filter((e) => novelGatesPending(e).length === 0)
+    .sort((a, b) =>
+      String(a.progress?.["translate-en"]).localeCompare(
+        String(b.progress?.["translate-en"]),
+      ),
+    );
+  for (const entry of owed) {
+    const enRoot = path.join(
+      repoRoot,
+      "projects",
+      slugifyProjectName(entry.topic),
+      "l10n",
+      "en-US",
+    );
+    if (existsSync(enRoot)) return entry;
+  }
+  if (owed.length > 0)
+    conditions.push(
+      "en debt found but every edition dir is gone (project retired) — skipped",
+    );
+  return undefined;
+}
+
+/** A zh film drafted but never made: draft stamped drafting→drafted, the
+ *  project dir holds the storyboard, and a quota defer (or a past crash)
+ *  stopped before make. Oldest first. */
+export function findZhResume(
+  store: BacklogStore,
+  repoRoot: string,
+): BacklogEntry | undefined {
+  return store.ideas
+    .filter(
+      (e) => e.status === "drafted" && e.progress?.["make-zh"] === undefined,
+    )
+    .filter((e) => novelGatesPending(e).length === 0)
+    .filter((e) =>
+      existsSync(
+        path.join(
+          repoRoot,
+          "projects",
+          slugifyProjectName(e.topic),
+          "storyboard",
+          "storyboard.yaml",
+        ),
+      ),
+    )
+    .sort((a, b) => a.id.localeCompare(b.id))[0];
+}
+
 export async function runBacklogAuto(
   opts: BacklogAutoOptions,
 ): Promise<number> {
@@ -803,37 +876,56 @@ export async function runBacklogAuto(
     );
   }
 
-  const pick = await pickTopOpenId(repoRoot);
-  if (pick.id === undefined) {
-    return refuse(pick.message);
+  // Phase selection — one language-render per Token-Plan window. The
+  // zh+en double production drained the 5h bucket to 0% mid make-en
+  // (2026-12-24/26/28 all died there), and a dead en edition re-draws
+  // every frame on retry. So: finish an owed en edition first, then an
+  // un-made zh film, then a fresh pick; a fresh film's en tail runs only
+  // while the quota still holds the bar.
+  const debt = findEnDebt(store, repoRoot, conditions);
+  const resume = debt === undefined ? findZhResume(store, repoRoot) : undefined;
+  const phase: "en" | "zh-resume" | "zh" =
+    debt !== undefined ? "en" : resume !== undefined ? "zh-resume" : "zh";
+  let entry: BacklogEntry | undefined = debt ?? resume;
+  if (debt !== undefined) {
+    conditions.push(`phase: en — ${debt.id} owes make-en (translate done)`);
+  } else if (resume !== undefined) {
+    conditions.push(`phase: zh-resume — ${resume.id} is drafted but unmade`);
   }
-  /** The pick must be what the CURRENT backlog still yields: a judged
-   *  pick from a matching ranking, an unranked one from the store itself.
-   *  Ranked picks check the store's top judge score when the run stamped
-   *  one, and the ranking's top row otherwise. */
-  const pickStillCurrent = (): boolean => {
-    if (pick.unranked === true) return oldestOpenId(store) === pick.id;
-    const top = topEligibleScored(store);
-    if (top !== undefined && top.judge !== undefined) {
-      return top.id === pick.id;
+  let pick: TopPick | undefined;
+  if (phase === "zh") {
+    pick = await pickTopOpenId(repoRoot);
+    if (pick.id === undefined) {
+      return refuse(pick.message);
     }
-    return topEligible(readPanelRanking(repoRoot, store))?.id === pick.id;
-  };
-  try {
-    store = loadBacklogForJudging(repoRoot);
-  } catch (err) {
-    return refuse(
-      `backlog changed after ranking: ${(err as Error).message}`,
-      1,
-    );
+    /** The pick must be what the CURRENT backlog still yields: a judged
+     *  pick from a matching ranking, an unranked one from the store
+     *  itself. Ranked picks check the store's top judge score when the
+     *  run stamped one, and the ranking's top row otherwise. */
+    const pickStillCurrent = (): boolean => {
+      if (pick?.unranked === true) return oldestOpenId(store) === pick.id;
+      const top = topEligibleScored(store);
+      if (top !== undefined && top.judge !== undefined) {
+        return top.id === pick?.id;
+      }
+      return topEligible(readPanelRanking(repoRoot, store))?.id === pick?.id;
+    };
+    try {
+      store = loadBacklogForJudging(repoRoot);
+    } catch (err) {
+      return refuse(
+        `backlog changed after ranking: ${(err as Error).message}`,
+        1,
+      );
+    }
+    if (!pickStillCurrent()) {
+      return refuse(
+        "backlog or judge inputs changed after ranking — refusing stale pick",
+      );
+    }
+    conditions.push(`pick: ${pick.id} (${pick.message})`);
+    console.log(`✓ conditions met — top idea: ${pick.id}`);
   }
-  if (!pickStillCurrent()) {
-    return refuse(
-      "backlog or judge inputs changed after ranking — refusing stale pick",
-    );
-  }
-  conditions.push(`pick: ${pick.id} (${pick.message})`);
-  console.log(`✓ conditions met — top idea: ${pick.id}`);
 
   if (opts.dryRun === true) {
     console.log("! dry run — nothing executed, nothing written");
@@ -845,41 +937,43 @@ export async function runBacklogAuto(
   if (!lock.acquired) {
     return refuse(lock.reason);
   }
-  try {
-    store = loadBacklogForJudging(repoRoot);
-  } catch (err) {
-    releaseAutoLock(repoRoot);
-    return refuse(
-      `backlog changed before drafting: ${(err as Error).message}`,
-      1,
-    );
+  if (phase === "zh" && pick !== undefined) {
+    try {
+      store = loadBacklogForJudging(repoRoot);
+    } catch (err) {
+      releaseAutoLock(repoRoot);
+      return refuse(
+        `backlog changed before drafting: ${(err as Error).message}`,
+        1,
+      );
+    }
+    const found = store.ideas.find((e) => e.id === pick.id);
+    if (
+      found === undefined ||
+      (found.status !== "idea" && found.status !== "proposed")
+    ) {
+      releaseAutoLock(repoRoot);
+      return refuse(`selected idea ${pick.id} is no longer open`);
+    }
+    entry = found;
+    // Auto-approve is THIS verb's decision, not the draft's: the pick
+    // flow stamps drafting→drafted, but proposed→idea happens here so a
+    // mocked or short-circuited draft still leaves an approved idea
+    // behind.
+    if (entry.status === "proposed") {
+      const approved = loadBacklogStore(repoRoot);
+      const approvedId = entry.id;
+      const target = approved.ideas.find((e) => e.id === approvedId)!;
+      assertTransition(target, "idea");
+      target.status = "idea";
+      saveBacklogStore(repoRoot, approved);
+      regenerateBacklogPage(repoRoot);
+      conditions.push("auto-approved the proposed entry");
+    }
   }
-  if (!pickStillCurrent()) {
+  if (entry === undefined) {
     releaseAutoLock(repoRoot);
-    return refuse(
-      "backlog or judge inputs changed before drafting — refusing stale pick",
-    );
-  }
-
-  const entry = store.ideas.find((e) => e.id === pick.id);
-  if (
-    entry === undefined ||
-    (entry.status !== "idea" && entry.status !== "proposed")
-  ) {
-    releaseAutoLock(repoRoot);
-    return refuse(`selected idea ${pick.id} is no longer open`);
-  }
-  // Auto-approve is THIS verb's decision, not the draft's: the pick flow
-  // stamps drafting→drafted, but proposed→idea happens here so a mocked
-  // or short-circuited draft still leaves an approved idea behind.
-  if (entry.status === "proposed") {
-    const approved = loadBacklogStore(repoRoot);
-    const target = approved.ideas.find((e) => e.id === entry.id)!;
-    assertTransition(target, "idea");
-    target.status = "idea";
-    saveBacklogStore(repoRoot, approved);
-    regenerateBacklogPage(repoRoot);
-    conditions.push("auto-approved the proposed entry");
+    return refuse("phase selected without an entry");
   }
   const slug = slugifyProjectName(entry.topic);
   const stages: StageResult[] = [];
@@ -915,57 +1009,49 @@ export async function runBacklogAuto(
     return code;
   };
 
-  console.log(`▷ auto-producing ${entry.id} (project: ${slug}) zh + en-US`);
-
-  const draftCode = await runDraftFromBacklog({
-    id: entry.id,
-    draft: { cwd: repoRoot, noAsk: true },
-  });
-  if (draftCode !== 0) return fail("draft-zh", draftCode);
-  record("draft-zh", 0);
-
-  // Novel gates (2026-12-07 operator mandate): a fiction adaptation
-  // stops here. The beat-by-beat original-text comparison and the
-  // character designs need a human; the paid stages (character refs,
-  // keyframes, footage, TTS, render) must not start before both are
-  // approved. The session that gets each approval stamps the receipt
-  // (`video backlog record <slug> script-review|characters`); `backlog
-  // status` then names the remaining gate and the continue command.
-  if (entry.kind === "novel") {
+  /** Re-check both Token-Plan windows before an expensive stage. The
+   *  entry gate ran at T0; a draft can burn most of a window before make
+   *  starts (measured 2026-12-26: draft-zh 25m drained the bucket).
+   *  Fail-closed: an unavailable quota read defers too. */
+  const quotaGate = async (stage: string): Promise<boolean> => {
+    let q: MiniMaxQuota;
+    try {
+      q = await fetchMiniMaxQuota(opts.fetchImpl);
+    } catch (err) {
+      conditions.push(
+        `quota at ${stage}: unavailable — ${(err as Error).message}`,
+      );
+      return false;
+    }
     conditions.push(
-      "novel: stopped after draft — script-review + characters need human approval",
+      `quota at ${stage}: 5h ${q.intervalRemaining}%, week ${q.weeklyRemaining}% (bar ${minRemaining}%)`,
     );
-    console.log("⏸ 小说改编 — 起草完成，停在两道人工审批门前：");
-    console.log(
-      `  1. 原文对照（逐节拍对照表交用户裁决）→ video backlog record ${slug} script-review`,
+    return (
+      q.intervalRemaining >= minRemaining && q.weeklyRemaining >= minRemaining
     );
-    console.log(
-      `  2. 人物定妆（HTML 交用户裁决）→ video backlog record ${slug} characters`,
-    );
+  };
+
+  /** A defer is a clean stop, not a failure: the work done so far is on
+   *  disk, the store stamps say what is missing, and the next window's
+   *  phase selection picks the debt up. */
+  const deferRun = async (why: string): Promise<number> => {
+    conditions.push(`deferred — ${why}; the next window picks it up`);
+    console.log(`⏸ deferred — ${why}`);
     await recordRun(
       repoRoot,
-      "awaiting-approval",
+      "skipped",
       [...conditions, ...stageTrace()],
       startedAt,
       slug,
     );
     releaseAutoLock(repoRoot);
     return 0;
-  }
+  };
 
-  // make's render step gates on an approved storyboard (measured
-  // 2026-11-19: render-preview refused without it). The gate exists so a
-  // human reads the storyboard — the auto run reads it by construction:
-  // the article was just judged ≥90 by the cross-model review loop.
   const zhRoot = path.join(repoRoot, "projects", slug);
-  const approveZh = await approveCheckpoint(zhRoot, { stage: "storyboard" });
-  if (!approveZh.ok) return fail("approve-storyboard-zh", 1);
-  record("approve-storyboard-zh", 0);
+  const anchors = entry.anchors ?? [];
+  let enRan = false;
 
-  // make-footage is operator-only (2026-12-11 cost mandate): the auto
-  // lane renders from the scene stills and never spends on footage. A
-  // clip sitting on disk is left alone — only an operator decides to
-  // pay for footage, with `video make-footage`.
   const reportRender = async (root: string, lang: string): Promise<void> => {
     let note: string;
     try {
@@ -989,15 +1075,6 @@ export async function runBacklogAuto(
     console.log(`▷ ${decision}`);
   };
 
-  await reportRender(zhRoot, "zh");
-  const makeZhCode = await runMakeCli({
-    project: slug,
-    cwd: repoRoot,
-  });
-  if (makeZhCode !== 0) return fail("make-zh", makeZhCode);
-  record("make-zh", 0);
-
-  const anchors = entry.anchors ?? [];
   const publishOne = async (kind: PublishStepKind): Promise<void> => {
     const started = Date.now();
     const code = await (opts.runPublish ?? defaultPublish)({
@@ -1036,6 +1113,152 @@ export async function runBacklogAuto(
       }
     }
   };
+
+  // The en-debt phase: finish a translated-but-unmade edition. Its zh
+  // lanes were published by the run that made the zh film; only the en
+  // render and the en lanes are owed. The en make adopts the base
+  // edition's frames — a debt retry must not re-draw them.
+  if (phase === "en") {
+    const enRoot = l10nRootOrThrow(zhRoot, "en-US");
+    const approveEn = await approveCheckpoint(enRoot, { stage: "storyboard" });
+    if (!approveEn.ok) return fail("approve-storyboard-en", 1);
+    record("approve-storyboard-en", 0);
+    await reportRender(enRoot, "en-US");
+    if (!(await quotaGate("make-en"))) {
+      return deferRun("quota below the bar at make-en");
+    }
+    const makeEnCode = await runMakeCli({
+      project: slug,
+      lang: "en-US",
+      cwd: repoRoot,
+      reuseImages: true,
+    });
+    if (makeEnCode !== 0) return fail("make-en", makeEnCode);
+    record("make-en", 0);
+    for (const kind of ["yt-en", "douyin-en"] as const) {
+      await publishOne(kind);
+    }
+    if (!opts.noShorts) {
+      const verticalRoot = path.join(enRoot, "vertical");
+      const master = path.join(verticalRoot, "output", "final-mixed.mp4");
+      const shortsPath = path.join(verticalRoot, "youtube", "shorts.mp4");
+      const edition = path.relative(path.join(repoRoot, "projects"), enRoot);
+      try {
+        const verticalCode = await runVertical({
+          project: enRoot,
+          cwd: repoRoot,
+        });
+        record("vertical-en", verticalCode);
+        if (verticalCode !== 0) throw new Error("vertical render failed");
+        const shortsCode = await runShorts({
+          project: verticalRoot,
+          cwd: repoRoot,
+        });
+        record("shorts-en", shortsCode);
+        if (shortsCode !== 0 || !existsSync(shortsPath))
+          throw new Error("Shorts export missing");
+        const upCode = await (opts.uploadShorts ?? uploadShortsToYouTube)({
+          repoRoot,
+          slug: edition,
+          topic: entry.topic,
+          shortsPath,
+          verticalMaster: master,
+          ...(entry.anchors !== undefined ? { anchors: entry.anchors } : {}),
+          ...(opts.shortsCredentials !== undefined
+            ? { creds: opts.shortsCredentials }
+            : {}),
+        });
+        record("shorts-upload-en", upCode);
+        if (upCode !== 0) publishFailures.push("shorts-upload-en");
+        conditions.push(`Shorts en: ${path.relative(repoRoot, shortsPath)}`);
+      } catch (error) {
+        console.error(
+          `✗ ${edition}: ${error} — retry video vertical "${enRoot}" and video shorts "${verticalRoot}"`,
+        );
+      }
+    }
+    await recordRun(
+      repoRoot,
+      "succeeded",
+      [
+        ...conditions,
+        ...stageTrace(),
+        ...publishFailures.map((f) => `publish failed (non-fatal): ${f}`),
+      ],
+      startedAt,
+      slug,
+    );
+    releaseAutoLock(repoRoot);
+    console.log(`✓ auto complete (en debt) — ${slug}`);
+    console.log(`  en: projects/${slug}/l10n/en-US/output/final-mixed.mp4`);
+    return 0;
+  }
+
+  console.log(
+    `▷ auto-producing ${entry.id} (project: ${slug}) zh${
+      phase === "zh-resume" ? " (resume)" : " + en-US"
+    }`,
+  );
+  if (phase === "zh") {
+    const draftCode = await runDraftFromBacklog({
+      id: entry.id,
+      draft: { cwd: repoRoot, noAsk: true },
+    });
+    if (draftCode !== 0) return fail("draft-zh", draftCode);
+    record("draft-zh", 0);
+
+    // Novel gates (2026-12-07 operator mandate): a fiction adaptation
+    // stops here. The beat-by-beat original-text comparison and the
+    // character designs need a human; the paid stages (character refs,
+    // keyframes, footage, TTS, render) must not start before both are
+    // approved. The session that gets each approval stamps the receipt
+    // (`video backlog record <slug> script-review|characters`); `backlog
+    // status` then names the remaining gate and the continue command.
+    if (entry.kind === "novel") {
+      conditions.push(
+        "novel: stopped after draft — script-review + characters need human approval",
+      );
+      console.log("⏸ 小说改编 — 起草完成，停在两道人工审批门前：");
+      console.log(
+        `  1. 原文对照（逐节拍对照表交用户裁决）→ video backlog record ${slug} script-review`,
+      );
+      console.log(
+        `  2. 人物定妆（HTML 交用户裁决）→ video backlog record ${slug} characters`,
+      );
+      await recordRun(
+        repoRoot,
+        "awaiting-approval",
+        [...conditions, ...stageTrace()],
+        startedAt,
+        slug,
+      );
+      releaseAutoLock(repoRoot);
+      return 0;
+    }
+  }
+
+  // make's render step gates on an approved storyboard (measured
+  // 2026-11-19: render-preview refused without it). The gate exists so a
+  // human reads the storyboard — the auto run reads it by construction:
+  // the article was just judged ≥90 by the cross-model review loop.
+  const approveZh = await approveCheckpoint(zhRoot, { stage: "storyboard" });
+  if (!approveZh.ok) return fail("approve-storyboard-zh", 1);
+  record("approve-storyboard-zh", 0);
+
+  // make-footage is operator-only (2026-12-11 cost mandate): the auto
+  // lane renders from the scene stills and never spends on footage. A
+  // clip sitting on disk is left alone — only an operator decides to
+  // pay for footage, with `video make-footage`.
+  await reportRender(zhRoot, "zh");
+  if (!(await quotaGate("make-zh"))) {
+    return deferRun("quota below the bar at make-zh");
+  }
+  const makeZhCode = await runMakeCli({
+    project: slug,
+    cwd: repoRoot,
+  });
+  if (makeZhCode !== 0) return fail("make-zh", makeZhCode);
+  record("make-zh", 0);
   // These steps read the same finished Chinese project and write to
   // separate directories. Join both before moving to the English render.
   const [wechat, translation] = await Promise.allSettled([
@@ -1057,6 +1280,13 @@ export async function runBacklogAuto(
     return fail("translate-en", translateCode, translateMs);
   record("translate-en", 0, translateMs);
 
+  // One language-render per window: the gate decides whether this run
+  // continues into make-en or hands the edition to the next run's en
+  // phase (the store stamps say what is missing).
+  if (!(await quotaGate("make-en"))) {
+    return deferRun("quota below the bar at make-en");
+  }
+
   const enRoot = l10nRootOrThrow(zhRoot, "en-US");
   const approveEn = await approveCheckpoint(enRoot, { stage: "storyboard" });
   if (!approveEn.ok) return fail("approve-storyboard-en", 1);
@@ -1067,19 +1297,21 @@ export async function runBacklogAuto(
     project: slug,
     lang: "en-US",
     cwd: repoRoot,
+    reuseImages: true,
   });
   if (makeEnCode !== 0) return fail("make-en", makeEnCode);
   record("make-en", 0);
+  enRan = true;
 
   // Bilibili auto-publishes the Chinese edition. The English edition
-  // remains available for manual submission. Upload failures are non-fatal.
-  for (const kind of [
-    "bili-zh",
-    "yt-zh",
-    "yt-en",
-    "douyin-zh",
-    "douyin-en",
-  ] as const) {
+  // rides its own lanes once its render is in. Upload failures are
+  // non-fatal. Lane order matches the operator's checklist: zh lanes
+  // first, en lanes right after their language's render.
+  const lanes: PublishStepKind[] = ["bili-zh", "yt-zh"];
+  if (enRan) lanes.push("yt-en");
+  lanes.push("douyin-zh");
+  if (enRan) lanes.push("douyin-en");
+  for (const kind of lanes) {
     await publishOne(kind);
   }
   if (publishFailures.length === 0) {
@@ -1093,10 +1325,13 @@ export async function runBacklogAuto(
 
   const missingShorts: string[] = [];
   if (!opts.noShorts) {
-    for (const [language, root] of [
-      ["zh", zhRoot],
-      ["en", enRoot],
-    ] as const) {
+    const verticalTargets: readonly (readonly ["zh" | "en", string])[] = enRan
+      ? [
+          ["zh", zhRoot],
+          ["en", enRoot],
+        ]
+      : [["zh", zhRoot]];
+    for (const [language, root] of verticalTargets) {
       const edition = path.relative(path.join(repoRoot, "projects"), root);
       const verticalRoot = path.join(root, "vertical");
       const master = path.join(verticalRoot, "output", "final-mixed.mp4");
@@ -1208,7 +1443,8 @@ export async function runBacklogAuto(
   releaseAutoLock(repoRoot);
   console.log(`✓ auto complete — ${slug}`);
   console.log(`  zh: projects/${slug}/output/final-mixed.mp4`);
-  console.log(`  en: projects/${slug}/l10n/en-US/output/final-mixed.mp4`);
+  if (enRan)
+    console.log(`  en: projects/${slug}/l10n/en-US/output/final-mixed.mp4`);
   console.log(`  manual uploads: Bilibili en (optional), Zhihu`);
   return 0;
 }

@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { Buffer } from "node:buffer";
 import {
+  copyFile,
   mkdtemp,
   mkdir,
   writeFile,
@@ -93,6 +94,7 @@ import {
 } from "@video/audio-assets";
 import {
   CloudflareMinimaxH3ImageProvider,
+  CloudflareMuseImageProvider,
   hasCloudflareImageCredentials,
   MiniMaxH3ImageProvider,
   MiniMaxImageProvider,
@@ -109,6 +111,7 @@ import {
   clearSceneSource,
   downloadCandidate,
   readAllSceneSources,
+  sceneSourcePath,
   sha256Text,
   sourceLogLine,
   writeAttributionFile,
@@ -486,6 +489,13 @@ export interface MakeOptions {
    * "none" (skip image generation; scenes without cached images use the
    * theme background). */
   imageProvider?: ImageProviderName;
+  /** Adopt the base edition's scene images (projects/<id>/assets/images)
+   *  for a l10n variant instead of re-drawing them. Scene stills are
+   *  language-free — text overlays render per edition — so a translated
+   *  make was paying a second full image pass for the same frames. The
+   *  copy is keyed with THIS edition's inputs, so later makes of the
+   *  edition read cached. */
+  reuseImages?: boolean;
   /** Historical-picture retrieval for the scene images: "on" (default —
    *  look for a freely-licensed historical picture for the scenes that
    *  show one) or "off". */
@@ -836,6 +846,9 @@ export async function runMake(
           ),
           onEvent: emit,
           ...(opts.sources !== undefined ? { sources: opts.sources } : {}),
+          ...(opts.reuseImages === true
+            ? { reuseImagesFrom: baseImagesDirOf(opts.projectRoot) }
+            : {}),
         }),
       );
     }
@@ -1411,6 +1424,13 @@ export function createImageChain(
         if (!hasCloudflareImageCredentials()) return [];
         return [{ name, provider: new CloudflareMinimaxH3ImageProvider() }];
       }
+      // Muse Image 2 on Cloudflare — flat $0.01/image, 1–10 references.
+      // The chains' LAST entry: the MiniMax family spends first, muse
+      // only absorbs what the quota could not (2026-12-28 rule).
+      if (name === "cloudflare-muse") {
+        if (!hasCloudflareImageCredentials()) return [];
+        return [{ name, provider: new CloudflareMuseImageProvider() }];
+      }
       throw new Error(`Disabled image provider: ${name}.`);
     },
   );
@@ -1477,6 +1497,21 @@ function hybridFamilies(
       families.add(name.replace(/^cloudflare-/, ""));
     }
   }
+  return [...families];
+}
+
+/** The model families this run's built chains may serve: every provider
+ *  the chains name, gateway prefixes stripped. The uniform-serving gate
+ *  allows exactly these — a quota fallthrough to a chain-declared
+ *  fallback (cloudflare-muse) is a declared mix, anything undeclared
+ *  still trips. */
+export function declaredImageFamilies(
+  chains: readonly (readonly { name: string }[])[],
+): string[] {
+  const families = new Set<string>();
+  for (const chain of chains)
+    for (const { name } of chain)
+      families.add(name.replace(/^cloudflare-/, ""));
   return [...families];
 }
 
@@ -1670,6 +1705,18 @@ function visualChatProvider(name: string): Provider {
   return chatProviderFor(name);
 }
 
+/** The base edition's image dir for a l10n variant root
+ *  (`…/l10n/<lang>/`), or undefined when the root is not a language
+ *  variant. This is where `--reuse-images` copies scene frames from. */
+export function baseImagesDirOf(projectRoot: string): string | undefined {
+  const parts = projectRoot.split(path.sep);
+  const l10n = parts.lastIndexOf("l10n");
+  if (l10n <= 0 || parts[l10n + 1] === undefined) return undefined;
+  // join(sep) keeps the leading empty part, so "/repo/…" stays absolute.
+  const base = parts.slice(0, l10n).join(path.sep);
+  return path.join(base, "assets", "images");
+}
+
 export async function generateSceneVisuals(
   projectRoot: string,
   article: ParsedArticle,
@@ -1692,6 +1739,9 @@ export async function generateSceneVisuals(
     /** The picture sources to search. Defaults to the standard set
      *  (Commons, Wikipedia, the museums, the project's own pictures). */
     pictureSources?: PictureSource[] | undefined;
+    /** Adopt this directory's scene_N.jpg frames for scenes this edition
+     *  has not drawn yet (the base edition of a l10n variant). */
+    reuseImagesFrom?: string | undefined;
   },
 ): Promise<string[]> {
   if (opts.provider === "none") {
@@ -1963,6 +2013,35 @@ export async function generateSceneVisuals(
       // current key, keep the image.
       writeImageCacheSidecar(judgment.jpgPath, judgment.cacheKey);
       return { lines, generated: judgment.jpgPath };
+    }
+    if (opts.reuseImagesFrom !== undefined && !story) {
+      const baseImage = path.join(opts.reuseImagesFrom, `scene_${i + 1}.jpg`);
+      if (existsSync(baseImage)) {
+        // The stills carry no language — text overlays render per
+        // edition — so the translated edition adopts the base frame
+        // instead of paying a second full image pass. Keyed with THIS
+        // edition's inputs: a later make of this edition reads cached,
+        // and the reuse itself never re-spends either. The serving
+        // model carries over so the one-model gate stays truthful, and
+        // a borrowed-archive attribution travels with the pixels.
+        await copyFile(baseImage, judgment.jpgPath);
+        const baseServedBy = readImageCacheSidecar(baseImage)?.servedBy;
+        writeImageCacheSidecar(judgment.jpgPath, cacheKey, baseServedBy);
+        if (baseServedBy !== undefined)
+          servedByScene.push({ scene: i + 1, servedBy: baseServedBy });
+        const baseSource = sceneSourcePath(opts.reuseImagesFrom, i + 1);
+        if (existsSync(baseSource)) {
+          await copyFile(
+            baseSource,
+            path.join(imageDir, path.basename(baseSource)),
+          );
+          lines.push(
+            `scene_${i + 1}: attribution carried over from the base edition`,
+          );
+        }
+        lines.push(`scene_${i + 1}: reused base-edition image (no re-draw)`);
+        return { lines, generated: judgment.jpgPath };
+      }
     }
     if (existsSync(judgment.jpgPath)) {
       if (!story && cast === null) await rm(judgment.jpgPath, { force: true });
@@ -2355,10 +2434,15 @@ export async function generateSceneVisuals(
   // from the right model stay cached).
   //
   // The hybrid route (2026-12-20) is the declared exception: its two
-  // models are the policy's own base and key, so the gate accepts that
-  // pair and still catches any THIRD model sneaking in.
+  // models are the policy's own base and key. The declared chain
+  // families are the equivalent for plain routes — a quota fallthrough
+  // to the chain's own tail (cloudflare-muse, 2026-12-28) is declared,
+  // any THIRD model sneaking in still trips the gate.
   assertUniformImageServing(servedByScene, {
-    ...(hybrid ? { allowed: hybridFamilies(policy, route) } : {}),
+    allowed:
+      hybrid === true
+        ? hybridFamilies(policy, route)
+        : declaredImageFamilies([...chains.values()]),
   });
 
   if (bakeManifest) {
@@ -3226,7 +3310,7 @@ export async function runAudioAssets(
       ) {
         if (earshotBin === null) {
           throw new Error(
-            "sfx_provider earshot needs the earshot CLI — install it (uv pip install \"earshot @ git+https://github.com/Leonxlnx/earshot\") or set EARSHOT_BIN",
+            'sfx_provider earshot needs the earshot CLI — install it (uv pip install "earshot @ git+https://github.com/Leonxlnx/earshot") or set EARSHOT_BIN',
           );
         }
         provider = new EarshotSfxProvider({ binary: earshotBin });
@@ -3236,9 +3320,7 @@ export async function runAudioAssets(
       ) {
         provider = new CloudflareElevenLabsSfxProvider({
           modelId,
-          ...(sfxPrompts[tag] !== undefined
-            ? { prompt: sfxPrompts[tag] }
-            : {}),
+          ...(sfxPrompts[tag] !== undefined ? { prompt: sfxPrompts[tag] } : {}),
         });
       } else {
         provider = mock();

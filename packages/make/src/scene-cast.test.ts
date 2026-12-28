@@ -138,20 +138,22 @@ it("falls back to the same model on Cloudflare when the primary quota fails", as
   vi.stubGlobal("fetch", fetchMock);
   try {
     const chain = createImageChain(providerChain(mediaRouting("scene_image")));
-    // Both providers fail on the stubbed 429; the aggregate error names each.
+    // All THREE chain entries fail on the stubbed 429 (image-01, the
+    // Cloudflare twin, then the 2026-12-28 muse tail); the aggregate
+    // error names each.
     await expect(
       generateWithChain(chain, {
         prompt: "Park in May",
         width: 1920,
         height: 1080,
       }),
-    ).rejects.toThrow(/minimax.*cloudflare-minimax-h3/s);
-    // The fallback is the SAME model on Cloudflare (no house-style drift):
-    // exactly one image-01 call, then one h3-image call.
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    ).rejects.toThrow(/minimax.*cloudflare-minimax-h3.*cloudflare-muse/s);
+    // Exactly one call per chain entry: image-01, h3-image, muse.
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     const urls = fetchMock.mock.calls.map(([url]) => String(url));
     expect(urls[0]).toContain("api.minimax.io");
     expect(urls[1]).toContain("cloudflare.com");
+    expect(urls[2]).toContain("cloudflare.com");
     for (const name of ["gemini"]) {
       expect(() => createImageChain([name as never])).toThrow(
         /Disabled image provider/,

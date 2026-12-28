@@ -157,6 +157,7 @@ const imageProvider = z.enum([
   "minimax",
   "minimax-h3",
   "cloudflare-minimax-h3",
+  "cloudflare-muse",
   "mock",
   "none",
 ]);

@@ -80,26 +80,30 @@ describe("config/llm.yaml — the single source of model ids", () => {
     ] as const) {
       // Plain scenes: image-01 first, Cloudflare H3-Image on failure
       // (the fallback must stay reference-capable — never a
-      // reference-blind model).
+      // reference-blind model), then the 2026-12-28 muse quota tail
+      // (10 references, CF-metered $0.01/image).
       expect(providerChain(mediaRouting(role), undefined, false)).toEqual([
         "minimax",
         "cloudflare-minimax-h3",
+        "cloudflare-muse",
       ]);
     }
     // 2026-12-12 rule: a scene with more than one cast reference needs a
     // multi-reference model — image-01 caps at a single subject reference,
     // H3-Image's edit endpoint takes 1–16.
     expect(providerChain(mediaRouting("scene_image"), undefined, true)).toEqual(
-      ["minimax", "minimax-h3", "cloudflare-minimax-h3"],
+      ["minimax", "minimax-h3", "cloudflare-minimax-h3", "cloudflare-muse"],
     );
-    // Thumbnail and character sheets keep their pre-existing chains.
+    // Thumbnail and character sheets follow the same 2026-12-28 rule:
+    // their pre-existing chains, then the muse quota tail.
     expect(providerChain(mediaRouting("thumbnail"), undefined, true)).toEqual([
       "minimax",
       "cloudflare-minimax-h3",
+      "cloudflare-muse",
     ]);
     expect(
       providerChain(mediaRouting("character_sheet"), undefined, true),
-    ).toEqual(["minimax", "cloudflare-minimax-h3"]);
+    ).toEqual(["minimax", "cloudflare-minimax-h3", "cloudflare-muse"]);
   });
 
   it.each(["openai", "gemini"])(

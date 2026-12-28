@@ -66,18 +66,22 @@ judge_panel:
 routing:
   scene_image:
     default: minimax
+    # 2026-12-28 规则：cloudflare-muse 永远排在链尾——MiniMax 计划内的
+    # 额度先用完（配额错误是 transient，自动落到下一个），muse 只吸收
+    # 配额装不下的部分（$0.01/张，CF 计费）。风格漂移门按「链里声明过
+    # 的家族」放行，muse 混入是声明的，第三方模型混入仍然报错。
     fallback:
-      minimax: [cloudflare-minimax-h3]
-      minimax-h3: [cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax-h3]
+      minimax: [cloudflare-minimax-h3, cloudflare-muse]
+      minimax-h3: [cloudflare-minimax-h3, cloudflare-muse]
+      cloudflare-minimax-h3: [minimax-h3, cloudflare-muse]
     # 2026-12-12 规则：场景角色多于 1 个时用 H3-Image。image-01 只收 1 张
     # subject reference；多角色场景需要每人都挂上定妆图，而 H3-Image 的
     # edit 端点接受 1–16 张 reference。generateWithChain 按张数过滤：
     # 1 张时 image-01 自己就够，>1 张时落到这条链。
     reference_fallback:
-      minimax: [minimax-h3, cloudflare-minimax-h3]
-      minimax-h3: [cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax-h3]
+      minimax: [minimax-h3, cloudflare-minimax-h3, cloudflare-muse]
+      minimax-h3: [cloudflare-minimax-h3, cloudflare-muse]
+      cloudflare-minimax-h3: [minimax-h3, cloudflare-muse]
     # 2026-12-20 混合方案（article.md 里 image_provider: hybrid 启用）：
     # base 画常规镜头（风景、特写、单人），key 画复杂镜头（同框多角色、
     # 作者标记的关键镜头、审核时被否决需要重画的镜头）。规则在
@@ -85,21 +89,23 @@ routing:
     hybrid:
       base: minimax
       key: openai
+  # thumbnail / character_sheet 与 scene_image 同一条 2026-12-28 规则:
+  # muse 在链尾兜配额(缩略图、定妆图同样烧 image-01 额度)。
   thumbnail:
     default: minimax
     fallback:
-      minimax: [cloudflare-minimax-h3]
-      minimax-h3: [cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax-h3]
+      minimax: [cloudflare-minimax-h3, cloudflare-muse]
+      minimax-h3: [cloudflare-minimax-h3, cloudflare-muse]
+      cloudflare-minimax-h3: [minimax-h3, cloudflare-muse]
     reference_fallback:
-      minimax-h3: [cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax-h3]
+      minimax-h3: [cloudflare-minimax-h3, cloudflare-muse]
+      cloudflare-minimax-h3: [minimax-h3, cloudflare-muse]
   character_sheet:
     default: minimax
     fallback:
-      minimax: [cloudflare-minimax-h3]
-      minimax-h3: [cloudflare-minimax-h3]
-      cloudflare-minimax-h3: [minimax-h3]
+      minimax: [cloudflare-minimax-h3, cloudflare-muse]
+      minimax-h3: [cloudflare-minimax-h3, cloudflare-muse]
+      cloudflare-minimax-h3: [minimax-h3, cloudflare-muse]
   clips:
     default: minimax-h3
     fallback: {}
@@ -151,6 +157,9 @@ models:
     # Cloudflare 托管的 H3-Image——同一个模型，走 CLOUDFLARE_ACCOUNT_ID /
     # CLOUDFLARE_API_TOKEN 计费，支持 reference（1–16 张）。
     cloudflare-minimax-h3: minimax/h3-image
+    # Cloudflare 托管的 Meta Muse Image 2——$0.01/张一口价，reference
+    # 1–10 张；只作 scene_image 链尾的配额兜底（2026-12-28）。
+    cloudflare-muse: meta/muse-image-2.0
   video:
     # H3-Lite is the only model the account balance may pay for — its
     # provider reads MINIMAX_VIDEO_API_KEY, not MINIMAX_API_KEY.

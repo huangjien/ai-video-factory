@@ -292,6 +292,10 @@ const ENV_KEYS = [
   "YOUTUBE_CLIENT_SECRET_FILE",
   "GEMINI_API_BASE_URL",
   "LL_CONFIG",
+  // The 2026-12-28 muse quota tail draws through Cloudflare /ai/run —
+  // without these the auto lane silently drops the fallback chain entry.
+  "CLOUDFLARE_ACCOUNT_ID",
+  "CLOUDFLARE_API_TOKEN",
 ] as const;
 
 /** The secrets store this repo already documents (`~/.zshrc` sources

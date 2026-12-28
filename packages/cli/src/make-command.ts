@@ -10,7 +10,10 @@ import {
 import { resolveProjectDir } from "./project-path.js";
 import { l10nRootOrThrow } from "./translate-command.js";
 import { loadOrCompileStoryboard } from "@video/video-renderer";
-import { forecastLine, projectDurationSec } from "./completion-forecast-line.js";
+import {
+  forecastLine,
+  projectDurationSec,
+} from "./completion-forecast-line.js";
 import { reportQuotaHint } from "./credits-display.js";
 import {
   recordMakePartial,
@@ -42,6 +45,11 @@ export interface MakeOptions {
   /** Image provider for scene visuals: minimax (image-01),
    *  mock, or none. */
   imageProvider?: ImageProviderName;
+  /** Adopt the base edition's scene images for a l10n variant — the
+   *  stills are language-free, so the translated make skips the whole
+   *  image pass instead of re-drawing every frame (a second full spend
+   *  on the same picture). */
+  reuseImages?: boolean;
   /** Historical-picture retrieval: on (default) | off. */
   sources?: ImageSourcesMode;
   /** Public-domain footage for scene backgrounds: off (default) | on. */
@@ -87,9 +95,12 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     return 1;
   }
   // Multi-language (2026-10-26): `--lang en-US` runs make against the
-  // language workdir l10n/<lang>/ (created by `video translate`), which is
-  // itself a full project root sharing the canonical image set — so image
-  // caches hit and only TTS/render re-spend per language.
+  // language workdir l10n/<lang>/ (created by `video translate`), itself
+  // a full project root with its own image set. The briefs differ per
+  // language, so the cache keys differ: without --reuse-images every
+  // scene re-draws (a second full image pass on the same picture). With
+  // it the base edition's frames are adopted under this edition's keys
+  // and only TTS/render re-spend per language.
   let projectRoot = resolvedProject.root;
   if (opts.lang !== undefined) {
     try {
@@ -134,6 +145,9 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
     ...(opts.dryRun !== undefined ? { dryRun: opts.dryRun } : {}),
     ...(opts.imageProvider !== undefined
       ? { imageProvider: opts.imageProvider }
+      : {}),
+    ...(opts.reuseImages !== undefined
+      ? { reuseImages: opts.reuseImages }
       : {}),
     ...(opts.sources !== undefined ? { sources: opts.sources } : {}),
     ...(opts.voiceCast !== undefined ? { voiceCast: opts.voiceCast } : {}),
@@ -291,6 +305,10 @@ export function registerMake(program: Command): void {
     .option(
       "--image-sources <mode>",
       "historical-picture retrieval for scene images: on (default — look for a freely-licensed historical picture for the scenes that show one) | off",
+    )
+    .option(
+      "--reuse-images",
+      "with --lang: adopt the base edition's scene images instead of re-drawing every frame (the stills are language-free; overlays render per edition)",
     )
     .option(
       "--voice-cast <mode>",

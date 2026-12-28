@@ -54,6 +54,7 @@ describe("thumbnail style reference (2026-12-07)", () => {
     expect(createImageChain.mock.calls[0]![0]).toEqual([
       "minimax",
       "cloudflare-minimax-h3",
+      "cloudflare-muse",
     ]);
     const req = generateWithChain.mock.calls[0]![1] as {
       prompt: string;

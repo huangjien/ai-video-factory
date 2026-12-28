@@ -9825,6 +9825,9 @@ ideas:
       make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"stopped":"voice-cast-dub","at":"2026-12-28T10:38:15.518Z"}'
       make-en: 2026-12-28T10:43:13.553Z
       publish-yt-en: 2026-12-28T10:45:51.246Z
+      publish-wechat: 2026-12-28T12:28:24.044Z
+      vertical-zh: 2026-12-28T14:53:19.022Z
+      vertical-en: 2026-12-28T15:07:14.206Z
     duration: 200
     judge:
       score: 93

@@ -11,6 +11,7 @@ export const IMAGE_PROVIDER_VALUES = [
   "minimax",
   "minimax-h3",
   "cloudflare-minimax-h3",
+  "cloudflare-muse",
   "openai",
   "hybrid",
   "mock",
@@ -100,7 +101,7 @@ export function resolveImageProvider(
   if (explicit !== undefined) {
     if (!isKnownImageProvider(explicit))
       throw new Error(
-        `Disabled image provider: ${explicit}. Use minimax, minimax-h3, cloudflare-minimax-h3, mock or none.`,
+        `Disabled image provider: ${explicit}. Use minimax, minimax-h3, cloudflare-minimax-h3, cloudflare-muse, mock or none.`,
       );
     return explicit;
   }

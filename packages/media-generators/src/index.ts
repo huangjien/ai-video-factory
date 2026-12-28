@@ -62,3 +62,7 @@ export {
   CloudflareMinimaxH3ImageProvider,
   hasCloudflareImageCredentials,
 } from "./cloudflare-minimax-h3-image.js";
+export {
+  CloudflareMuseImageProvider,
+  clampMuseSize,
+} from "./cloudflare-muse-image.js";

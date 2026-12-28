@@ -16,7 +16,9 @@ import {
   type ImageProvider,
 } from "@video/media-generators";
 import {
+  assertUniformImageServing,
   createImageChain,
+  declaredImageFamilies,
   generateSceneVisuals,
   generateWithChain,
   isTransientImageProviderError,
@@ -219,10 +221,13 @@ describe("image chain quota failover — 2026-12-16 偷桃", () => {
       return cdnJpeg();
     });
     const chain = createImageChain(providerChain(route, "minimax", true));
+    // The 2026-12-28 muse tail rides at the end of every chain; the
+    // h3-family-first rule is untouched.
     expect(chain.map((c) => c.name)).toEqual([
       "minimax",
       "minimax-h3",
       "cloudflare-minimax-h3",
+      "cloudflare-muse",
     ]);
 
     const references = [1, 2, 3].map((n) => ({
@@ -294,5 +299,132 @@ describe("isTransientImageProviderError", () => {
       ),
     ).toBe(false);
     expect(isTransientImageProviderError(null)).toBe(false);
+  });
+});
+
+describe("image chain quota failover — the muse tail (2026-12-28)", () => {
+  const route = mediaRouting("scene_image");
+
+  beforeEach(() => {
+    clearAllCooldowns();
+    vi.stubEnv(
+      "LLM_COOLDOWN_FILE",
+      path.join(
+        mkdtempSync(path.join(tmpdir(), "image-chain-muse-")),
+        "cooldowns.json",
+      ),
+    );
+    vi.stubEnv("MINIMAX_API_KEY", "test-key");
+    vi.stubEnv("CLOUDFLARE_ACCOUNT_ID", "acct");
+    vi.stubEnv("CLOUDFLARE_API_TOKEN", "tok");
+  });
+
+  afterEach(() => {
+    clearAllCooldowns();
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  /** The chain for a pinned minimax-h3 film now ends with muse; the two
+   *  Cloudflare providers share /ai/run, so the mock reads the model id
+   *  from the request body. */
+  function stubRun(respond: (model: string) => Response): {
+    calls: { url: string; model?: string }[];
+  } {
+    const calls: { url: string; model?: string }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes("/ai/run")) {
+          const body = JSON.parse(String(init?.body)) as { model: string };
+          calls.push({ url, model: body.model });
+          return respond(body.model);
+        }
+        calls.push({ url });
+        // The direct MiniMax API (/v1/images/…) answers quota refusals
+        // here; only CDN image downloads return bytes.
+        if (url.includes("/v1/images/")) return h3Quota();
+        return cdnJpeg();
+      }),
+    );
+    return { calls };
+  }
+
+  it("both MiniMax-family entries quota out → muse serves, loudly logged", async () => {
+    const { calls } = stubRun((model) =>
+      model === "meta/muse-image-2.0"
+        ? Response.json({
+            result: { image: "https://cdn.meta.ai/img/x.jpg" },
+          })
+        : h3Quota(),
+    );
+    const chain = createImageChain(providerChain(route, "minimax-h3"));
+    expect(chain.map(({ name }) => name)).toEqual([
+      "minimax-h3",
+      "cloudflare-minimax-h3",
+      "cloudflare-muse",
+    ]);
+
+    const result = await generateWithChain(chain, REQ, { pinned: true });
+
+    expect(result.servedBy).toBe("cloudflare-muse");
+    expect(result.fallthroughs.map(({ line }) => line)).toEqual([
+      "provider minimax-h3 rate-limited/quota — falling back to cloudflare-minimax-h3",
+      "provider cloudflare-minimax-h3 rate-limited/quota — falling back to cloudflare-muse",
+    ]);
+    expect(calls.filter((c) => c.model === "meta/muse-image-2.0").length).toBe(
+      1,
+    );
+    // Both drained entries opened cooldowns — the NEXT scene skips them
+    // and goes straight to muse (the per-run circuit).
+    expect(cooldownRemainingMs("minimax-h3")).toBeGreaterThan(0);
+    expect(cooldownRemainingMs("cloudflare-minimax-h3")).toBeGreaterThan(0);
+    expect(cooldownRemainingMs("cloudflare-muse")).toBe(0);
+  });
+
+  it("the muse tail stays untouched while the Cloudflare twin still serves", async () => {
+    const { calls } = stubRun((model) =>
+      model === "meta/muse-image-2.0"
+        ? Response.json({ result: {} })
+        : cfRunOk(),
+    );
+    const chain = createImageChain(providerChain(route, "minimax-h3"));
+
+    const result = await generateWithChain(chain, REQ, { pinned: true });
+
+    expect(result.servedBy).toBe("cloudflare-minimax-h3");
+    expect(calls.filter((c) => c.model === "meta/muse-image-2.0").length).toBe(
+      0,
+    );
+  });
+
+  it("declaredImageFamilies — muse混入按声明放行，第三方模型仍然 trips", () => {
+    // The chain actually built for a pinned minimax-h3 film (muse creds
+    // present) declares three families; a minimax+muse mix passes.
+    const chain = createImageChain(providerChain(route, "minimax-h3"));
+    const allowed = declaredImageFamilies([chain]);
+    // cloudflare-minimax-h3 strips to the same family as minimax-h3,
+    // so the declared set has two entries, not three.
+    expect(allowed).toEqual(["minimax-h3", "muse"]);
+    expect(() =>
+      assertUniformImageServing(
+        [
+          { scene: 1, servedBy: "minimax-h3" },
+          { scene: 2, servedBy: "cloudflare-muse" },
+        ],
+        { allowed },
+      ),
+    ).not.toThrow();
+    // Undeclared third model still fails the film.
+    expect(() =>
+      assertUniformImageServing(
+        [
+          { scene: 1, servedBy: "minimax-h3" },
+          { scene: 2, servedBy: "openai" },
+        ],
+        { allowed },
+      ),
+    ).toThrow(/style drift/);
   });
 });

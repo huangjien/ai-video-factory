@@ -1,5 +1,5 @@
 import * as fc from "fast-check";
-import { initBacklogStore } from "./backlog-store.js";
+import { initBacklogStore, recordProgress } from "./backlog-store.js";
 import { execFileSync } from "node:child_process";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -1289,4 +1289,198 @@ describe("pickTopOpenId — the judge just scored the last unjudged ideas", () =
     expect(pick.id).toBe("2026-12-02-b");
     expect(pick.message).toContain("judge score 95/100");
   });
+});
+
+describe("runBacklogAuto — phases (2026-12-28: one language-render per window)", () => {
+  /** The storyboard the reportRender footage check reads. */
+  function seedProject(slug: string, opts: { en?: boolean } = {}): void {
+    const root = path.join(repoRoot, "projects", slug);
+    const targets =
+      opts.en === true
+        ? [path.join(root, "l10n", "en-US")]
+        : [root, path.join(root, "l10n", "en-US")];
+    for (const dir of targets) {
+      mkdirSync(path.join(dir, "storyboard"), { recursive: true });
+      writeFileSync(
+        path.join(dir, "storyboard", "storyboard.yaml"),
+        "scenes: []\n",
+        "utf8",
+      );
+    }
+  }
+
+  it("an en edition owed its render runs the en-debt phase — no draft, reuse images, en lanes only", async () => {
+    const entry = seed({
+      id: "2026-12-25-owed",
+      topic: "欠账的英文版",
+      status: "drafted",
+      progress: {
+        "make-zh": "2026-12-25T00:00:00Z",
+        "translate-en": "2026-12-25T00:01:00Z",
+        "make-en.partial": '{"done":[],"at":"2026-12-25T00:02:00Z"}',
+      },
+    });
+    seedProject("欠账的英文版", { en: true });
+
+    const published: string[] = [];
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async ({ kind }: { kind: string }) => {
+        published.push(kind);
+        return 0;
+      },
+      uploadShorts: async () => 0,
+    });
+
+    expect(code).toBe(0);
+    expect(draftMock).not.toHaveBeenCalled();
+    expect(makeMock).toHaveBeenCalledTimes(1);
+    expect(makeMock.mock.calls[0]?.[0]).toMatchObject({
+      project: "欠账的英文版",
+      lang: "en-US",
+      reuseImages: true,
+    });
+    expect(published).toEqual(["yt-en", "douyin-en"]);
+    expect(publishFailuresOf()).toEqual([]);
+    const written = vi.mocked(writeRun).mock.calls.at(-1)?.[1] as {
+      error?: string;
+    };
+    expect(written?.error).toContain(`phase: en — ${entry.id}`);
+    expect(existsSync(path.join(repoRoot, "runs", "backlog-auto.lock"))).toBe(
+      false,
+    );
+  });
+
+  it("a fresh film defers make-en when the quota gate dips below the bar mid-run", async () => {
+    seed({ status: "idea", project: "为什么停火线能冻结几十年" });
+    seedJudgeCache("2026-11-19-top-idea");
+    seedProject("为什么停火线能冻结几十年");
+    let quotaCall = 0;
+    const draining = (async () => {
+      quotaCall += 1;
+      const remaining = quotaCall <= 2 ? 90 : 5;
+      return new Response(
+        JSON.stringify({
+          model_remains: [
+            {
+              model_name: "general",
+              current_interval_remaining_percent: remaining,
+              current_weekly_remaining_percent: remaining,
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+    }) as unknown as typeof fetch;
+
+    // The real translate command stamps the store (the debt marker the
+    // next window's en phase reads); the mock mirrors that contract.
+    translateMock.mockImplementationOnce(async () => {
+      recordProgress(repoRoot, "为什么停火线能冻结几十年", ["translate-en"]);
+      return 0;
+    });
+    const published: string[] = [];
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: draining,
+      runPublish: async ({ kind }: { kind: string }) => {
+        published.push(kind);
+        return 0;
+      },
+      uploadShorts: async () => 0,
+    });
+
+    expect(code).toBe(0);
+    expect(draftMock).toHaveBeenCalledTimes(1);
+    // The zh render ran; the en render did not start.
+    expect(makeMock).toHaveBeenCalledTimes(1);
+    expect(makeMock.mock.calls[0]?.[0]).toMatchObject({
+      project: "为什么停火线能冻结几十年",
+    });
+    expect(makeMock.mock.calls[0]?.[0]).not.toHaveProperty("lang");
+    expect(published).not.toContain("yt-en");
+    const written = vi.mocked(writeRun).mock.calls.at(-1)?.[1] as {
+      error?: string;
+    };
+    expect(written?.error).toContain(
+      "deferred — quota below the bar at make-en",
+    );
+    // The debt is now visible to the next window's phase selection.
+    const store = loadBacklogStore(repoRoot);
+    const owed = store.ideas.find((e) => e.id === "2026-11-19-top-idea");
+    expect(owed?.progress?.["translate-en"]).toBeDefined();
+    expect(owed?.progress?.["make-en"]).toBeUndefined();
+
+    // The next window's phase selection sees the debt and finishes the
+    // edition — draft stays untouched, the en make adopts the base
+    // frames, and only the en lanes publish.
+    const secondPublished: string[] = [];
+    const second = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async ({ kind }: { kind: string }) => {
+        secondPublished.push(kind);
+        return 0;
+      },
+      uploadShorts: async () => 0,
+    });
+    expect(second).toBe(0);
+    expect(draftMock).toHaveBeenCalledTimes(1);
+    expect(makeMock).toHaveBeenCalledTimes(2);
+    expect(makeMock.mock.calls[1]?.[0]).toMatchObject({
+      lang: "en-US",
+      reuseImages: true,
+    });
+    expect(secondPublished).toEqual(["yt-en", "douyin-en"]);
+  });
+
+  it("a drafted-but-unmade film resumes in the zh phase without re-drafting", async () => {
+    seed({
+      id: "2026-11-19-resume",
+      topic: "停在半路的中文片",
+      status: "drafted",
+    });
+    seedProject("停在半路的中文片");
+
+    const published: string[] = [];
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async ({ kind }: { kind: string }) => {
+        published.push(kind);
+        return 0;
+      },
+      uploadShorts: async () => 0,
+    });
+
+    expect(code).toBe(0);
+    expect(draftMock).not.toHaveBeenCalled();
+    // zh render resumed; the en tail ran too — quotaOk holds every gate,
+    // and one window carrying zh + en when it can is the adaptive case.
+    expect(makeMock).toHaveBeenCalledTimes(2);
+    expect(makeMock.mock.calls[0]?.[0]).toMatchObject({
+      project: "停在半路的中文片",
+    });
+    expect(makeMock.mock.calls[0]?.[0]).not.toHaveProperty("lang");
+    expect(makeMock.mock.calls[1]?.[0]).toMatchObject({
+      lang: "en-US",
+      reuseImages: true,
+    });
+    const written = vi.mocked(writeRun).mock.calls.at(-1)?.[1] as {
+      error?: string;
+    };
+    expect(written?.error).toContain("phase: zh-resume — 2026-11-19-resume");
+    // The fresh-pick machinery never ran: no judge cache was seeded and
+    // none was needed.
+  });
+
+  function publishFailuresOf(): string[] {
+    const written = vi.mocked(writeRun).mock.calls.at(-1)?.[1] as {
+      error?: string;
+    };
+    return (written?.error ?? "").includes("publish failed (non-fatal)")
+      ? ["x"]
+      : [];
+  }
 });

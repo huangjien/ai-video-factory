@@ -17,7 +17,6 @@ import { MARK_OK, brandBannerLine } from "./ui.js";
 import { reportQuotaHint } from "./credits-display.js";
 import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
-import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { safeGitHead, formatRunId, writeRun } from "@video/workflow";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -167,13 +166,9 @@ export async function runTranslate(opts: TranslateOptions): Promise<number> {
     // translation and push it to Cloudflare (best-effort: an entry made
     // outside the backlog has nothing to stamp).
     const repoRoot = findRepoRoot(opts.cwd ?? process.cwd());
-    if (
-      recordProgress(repoRoot, path.basename(projectRoot), [
-        `translate-${opts.lang === "zh-CN" ? "zh" : "en"}`,
-      ])
-    ) {
-      syncStoreToCloudflareQuietly(repoRoot);
-    }
+    recordProgress(repoRoot, path.basename(projectRoot), [
+      `translate-${opts.lang === "zh-CN" ? "zh" : "en"}`,
+    ]);
     return 0;
   } catch (err) {
     await reportQuotaHint(err);

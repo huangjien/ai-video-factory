@@ -55,9 +55,12 @@ import { ANALYTICS_DIR, latestSnapshot } from "./channel-analytics.js";
  *
  * Two passes, in this order:
  *
- *  1. THE DOCUMENT PASS — one call per candidate doc. The document decides
- *     what is possible; the channel's own numbers (when a report exists)
- *     decide the ORDER and the `why`.
+ *  1. THE DOCUMENT PASS — opt-in via `--paths` (default: none). One call
+ *     per candidate doc. The document decides what is possible; the
+ *     channel's own numbers (when a report exists) decide the ORDER and
+ *     the `why`. Off by default since 2026-12-27: sweeping docs/plans +
+ *     learnings re-mined the project's own engineering docs every run and
+ *     dumped ~150 internal topics into the open queue.
  *  2. THE DEMAND PASS — one call per lane the audience demonstrably
  *     rewards AND the backlog cannot feed. Here the numbers decide the
  *     subject, because there is no document to follow. Its proposals are
@@ -68,7 +71,9 @@ import { ANALYTICS_DIR, latestSnapshot } from "./channel-analytics.js";
 
 export interface BacklogHarvestOptions {
   dryRun?: boolean;
-  /** Comma-separated repo-relative dirs to scan. */
+  /** Comma-separated repo-relative dirs to scan. Undefined (the default)
+   *  skips the document pass entirely — harvesting the repo's own docs
+   *  is opt-in. */
   paths?: string;
   model?: "minimax" | "glm";
   cwd?: string;
@@ -304,7 +309,7 @@ export async function runBacklogHarvest(
 
   // Candidate docs: all scanned dirs merged, sorted, capped — determinism
   // matters because the cap decides WHICH docs get the LLM budget.
-  const dirs = (opts.paths ?? "docs/plans,learnings")
+  const dirs = (opts.paths ?? "")
     .split(",")
     .map((d) => d.trim())
     .filter((d) => d !== "");
@@ -323,9 +328,13 @@ export async function runBacklogHarvest(
       text: d.text.slice(0, MAX_FILE_CHARS),
     }));
   if (docs.length === 0) {
-    console.log(
-      `${MARK_WARN} no candidate docs (min ${MIN_FILE_CHARS} chars) under: ${dirs.join(", ")}`,
-    );
+    // No --paths is the intended default (document pass off), not a
+    // misconfiguration — stay quiet and let the demand pass run.
+    if (opts.paths !== undefined) {
+      console.log(
+        `${MARK_WARN} no candidate docs (min ${MIN_FILE_CHARS} chars) under: ${dirs.join(", ")}`,
+      );
+    }
     // The demand pass has no document to scan, so it can still run.
     if (opts.demand === false) return 0;
   }
@@ -753,7 +762,7 @@ export function addHarvestCommand(backlog: Command): void {
   backlog
     .command("harvest")
     .description(
-      "LLM-extract video topic candidates from docs into the backlog (status: proposed)",
+      "LLM-extract video topic candidates into the backlog (status: proposed) — from the channel's demand data by default, from docs via --paths",
     )
     .option("--dry-run", "print would-be additions; write nothing")
     .option(
@@ -762,8 +771,7 @@ export function addHarvestCommand(backlog: Command): void {
     )
     .option(
       "--paths <paths>",
-      "comma-separated repo-relative dirs to scan",
-      "docs/plans,learnings",
+      "comma-separated repo-relative dirs to scan (default: none — the document pass is opt-in)",
     )
     .option("--model <model>", "force a provider: minimax | glm")
     .option(

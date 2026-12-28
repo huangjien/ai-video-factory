@@ -52,7 +52,6 @@ import {
   type BacklogStore,
   type PublishReceipt,
 } from "./backlog-store.js";
-import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { runDraftFromBacklog } from "./backlog-draft.js";
 import { runMakeCli } from "./make-command.js";
 import { runTranslate } from "./translate-command.js";
@@ -1015,8 +1014,9 @@ export async function runBacklogAuto(
       );
     }
     if (code === 0 || kind === "wechat-zh") {
-      // Record the outcome in the store (then push to Cloudflare) so a
-      // deleted projects/ dir cannot un-know it: the public lane is what
+      // Record the outcome in the store — the save itself pushes to
+      // Cloudflare — so a deleted projects/ dir cannot un-know it: the
+      // public lane is what
       // `backlog status` counts as published, and every lane's link is
       // kept on the entry.
       const stages: string[] = [];
@@ -1026,19 +1026,14 @@ export async function runBacklogAuto(
       } else if (kind === "wechat-zh" && code === 0 && link !== null) {
         stages.push("publish-wechat-zh");
       }
-      let changed = stages.length > 0 && recordProgress(repoRoot, slug, stages);
-      if (link !== null && recordLinks(repoRoot, slug, { [kind]: link })) {
-        changed = true;
-      }
+      if (stages.length > 0) recordProgress(repoRoot, slug, stages);
+      if (link !== null) recordLinks(repoRoot, slug, { [kind]: link });
       if (kind === "wechat-zh" && code === 0) {
         // The receipt carries what the post said; the backlog keeps it
         // next to the link, so the idea knows what went out.
         const receipt = wechatReceipt(repoRoot, slug);
-        if (receipt !== null && recordPublish(repoRoot, slug, kind, receipt)) {
-          changed = true;
-        }
+        if (receipt !== null) recordPublish(repoRoot, slug, kind, receipt);
       }
-      if (changed) syncStoreToCloudflareQuietly(repoRoot);
     }
   };
   // These steps read the same finished Chinese project and write to

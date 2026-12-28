@@ -7,7 +7,7 @@
 - 存储：仓库根 `backlog.yaml`，唯一人工可编辑源；分数与统计均为派生，不落盘。
 - CLI：`video backlog` 子命令族，逻辑全部放 `packages/cli/src/backlog-*.ts`（对齐 `draft-command.ts` 模式，不建新包）。
 - 取材：`video draft --from-backlog <id>` 全链路集成——草稿成功后回写 `drafted` + 项目 id。
-- 来源：手动 `add` + `harvest` 子命令（LLM 抽取 `docs/plans/`、`learnings/` 候选选题，默认 `proposed` 状态待人批准）。
+- 来源：手动 `add` + `harvest` 子命令（默认只跑 demand pass，按频道数据补题；`--paths <dirs>` 显式指定文档目录才做 LLM 抽取——2026-12-27 起不再默认扫 `docs/plans/`、`learnings/`，那次全量扫描把 ~150 条工程复盘选题灌进了活跃队列。候选一律 `proposed` 状态待人批准）。
 - 深度：全功能——确定性优先级打分 + 可选 LLM 评审排序、launchd 周度自动 harvest、成片命中率统计。
 - `content` 可选长字段（YAML block scalar，不限长）：既作人工参考，也随 `--from-backlog` 作为补充上下文进入 drafter prompt。
 
@@ -38,7 +38,7 @@ ideas:
 | `video backlog add "<topic>" [--note --anchor --content-file --lang]` | 生成 id，状态 `idea`；**重叠预检**：关键词（topic+note+anchors+content）扫描 `projects/*/article.md`，命中则警告并列出项目，`--force` 覆盖 |
 | `video backlog list [--status] [--json]` | 按分数排序；默认隐藏 `dropped` |
 | `video backlog approve <id>` / `drop <id> [--reason]` / `reset <id>` | proposed→idea / →dropped / 卡死 `drafting` 的人工逃生口 |
-| `video backlog harvest [--dry-run] [--paths docs/plans,learnings]` | 每个候选文档一次 LLM 抽取调用 → 追加 `proposed` 条目（按 id/topic 去重） |
+| `video backlog harvest [--dry-run] [--no-demand] [--paths <dirs>]` | 默认 demand pass：对供给最紧的赛道每 lane 一次调用 → 追加 `proposed` 条目；`--paths` 给出文档目录时另做文档抽取（每文档一次调用，按 id/topic 去重） |
 | `video backlog score [--judge]` | 重算排序（默认确定性分量；`--judge` 一次批量 LLM 排名，滚动快照缓存于 `runs/backlog-judge.yaml`） |
 | `video backlog stats [--json]` | 派生 join：idea.project → `projects/<id>/`（article 存在 / final-mixed.mp4 / BV id / youtube），按 source 出命中率 |
 | `video backlog schedule --install\|--remove\|--status` | 写/卸 `~/Library/LaunchAgents/com.aivideofactory.backlog-harvest.plist`：周度 headless harvest（`VIDEO_ASK=off`），日志进 `runs/` |

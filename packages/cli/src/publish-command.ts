@@ -16,7 +16,6 @@ import {
 } from "./backlog-store.js";
 import { findRepoRoot } from "./repo-root.js";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
-import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { MARK_FAIL, MARK_OK, MARK_RUN, MARK_SKIP } from "./ui.js";
 
 /** The release lanes `video publish` fans out, in the order they run.
@@ -417,7 +416,6 @@ export async function runPublishLanes(
     if (outcome.target === undefined) console.log(outcomeLine(outcome));
   }
 
-  let storeTouched = false;
   let nextIndex = 0;
   const worker = async (): Promise<void> => {
     for (;;) {
@@ -430,8 +428,7 @@ export async function runPublishLanes(
         const code = await runners[lane](ctx);
         const elapsedSec = (Date.now() - t0) / 1000;
         if (code === 0) {
-          const { link, touched } = recordLaneReceipts(lane, ctx);
-          storeTouched = touched || storeTouched;
+          const { link } = recordLaneReceipts(lane, ctx);
           outcome.status = "ok";
           outcome.detail = link ?? "published";
         } else {
@@ -453,8 +450,6 @@ export async function runPublishLanes(
       worker(),
     ),
   );
-  if (storeTouched) syncStoreToCloudflareQuietly(repoRoot);
-
   const failed = planned.filter((outcome) => outcome.status === "failed");
   const ok = planned.filter((outcome) => outcome.status === "ok");
   const skipped = planned.filter(

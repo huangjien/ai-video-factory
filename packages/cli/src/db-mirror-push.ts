@@ -252,7 +252,10 @@ export async function pushMirror(opts: {
   }
 }
 
-/** Fire-and-forget sync for pipeline call sites: the open YAML, the
+/** Fire-and-forget remote sync after a store write: saveBacklogStore —
+ *  the one write exit, so CLI verbs, harvest, drafts and store-API
+ *  scripts all land here — calls it, and `video db import` calls it
+ *  too because it writes the database directly. The open YAML, the
  *  archive YAML and the D1 mirror ride the same hook, in that order, and
  *  a failed push is one error line, never a failed operation — the
  *  record is already local. Under vitest the pushes are skipped

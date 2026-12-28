@@ -7,7 +7,6 @@ import path from "node:path";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
 import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
-import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { isHeadless } from "./headless.js";
 import { existsSync, readFileSync } from "node:fs";
 import { chatProviderFor, loadProviderConfig, modelLabel } from "@video/llm";
@@ -662,7 +661,6 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
     recordProgress(findRepoRoot(cwd), slugForProjectRoot(projectRoot), [
       projectRoot.includes("l10n") ? "publish-yt-en" : "publish-yt-zh",
     ]);
-    syncStoreToCloudflareQuietly(findRepoRoot(cwd));
     if (privacy === "private") {
       console.log(
         "  note: uploaded PRIVATE — testing-mode OAuth apps lock uploads private;",

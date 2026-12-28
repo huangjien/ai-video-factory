@@ -31,7 +31,6 @@ import {
   productionProjectContext,
 } from "./production-gates.js";
 import { recordProgress } from "./backlog-store.js";
-import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { providerInstance } from "./draft-command.js";
 import { loadProviderConfig } from "@video/llm";
 import { parseImageSourcesMode, readVisualsCheckpoint } from "@video/make";
@@ -555,7 +554,6 @@ export async function runVertical(opts: VerticalOptions): Promise<number> {
   recordProgress(repoRoot, projectSlug, [
     editionPath[0] === "l10n" ? "vertical-en" : "vertical-zh",
   ]);
-  syncStoreToCloudflareQuietly(repoRoot);
   return 0;
 }
 

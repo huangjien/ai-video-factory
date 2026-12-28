@@ -25,7 +25,6 @@ import { regenerateBacklogPage, writeBacklogHtml } from "./backlog-html.js";
 import { addAutoCommand } from "./backlog-auto.js";
 import { addStatusCommand } from "./backlog-status.js";
 import { registerBacklogSync } from "./backlog-cloud.js";
-import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 
 /**
  * `video backlog` — the idea store (design:
@@ -451,7 +450,6 @@ export async function runBacklogRecord(
       console.log(`  ${stage}: ${entry.progress[stage]}`);
     }
   }
-  syncStoreToCloudflareQuietly(repoRoot);
   return 0;
 }
 

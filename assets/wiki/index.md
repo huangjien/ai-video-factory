@@ -161,7 +161,7 @@
 | [characters/cx_shrimp/refs/gongbi/v3.jpg](../characters/cx_shrimp/refs/gongbi/v3.jpg) | `b5695b196c6ca94209248c07fe5a4bb6ec39a60f7aa3549576c00ecf573aec16` |
 | [characters/dashu_giantrat/character.yaml](../characters/dashu_giantrat/character.yaml) | `b3ed121c7fe2c21bbaca8af618d8a7a57f522f2cf84735037d6095ef2489d741` |
 | [characters/dashu_giantrat/refs/ink-wash/v1.jpg](../characters/dashu_giantrat/refs/ink-wash/v1.jpg) | `595b4bec4ee4993acab72d5d6e24ff6f05e663cc77c91b2a5151b7a34c822939` |
-| [characters/dh_chenshi/character.yaml](../characters/dh_chenshi/character.yaml) | `76f7922ac00d940a18cd8ba6279a5ea53e36b6b6eecd50c64efbcd06498adc96` |
+| [characters/dh_chenshi/character.yaml](../characters/dh_chenshi/character.yaml) | `0691b91512a4df5bb8266db93c510e6f16c95de793ae05447be58492b1721d47` |
 | [characters/dh_chenshi/refs/gongbi/v1.jpg](../characters/dh_chenshi/refs/gongbi/v1.jpg) | `414659e5759971bf64584c68b10f082d8615ffe6ca87acfb206d9e84eb9ee865` |
 | [characters/dh_chenshi/refs/gongbi/v2.jpg](../characters/dh_chenshi/refs/gongbi/v2.jpg) | `8b17d34f15735a5ac5234255c8ed3f4f656e233ec692027cf10cb54a5c045c9c` |
 | [characters/dh_chenshi/refs/gongbi/v3.jpg](../characters/dh_chenshi/refs/gongbi/v3.jpg) | `82d2345c920917b3333286f78f90c0d2ad8ef4a51fb4ead59be022d3098a851b` |

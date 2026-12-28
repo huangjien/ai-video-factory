@@ -6,7 +6,6 @@ import path from "node:path";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
 import { findRepoRoot } from "./repo-root.js";
 import { recordProgress } from "./backlog-store.js";
-import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { safeGitHead, formatRunId } from "@video/workflow";
 import { probeVideoMetaOrNull, readSceneTimings } from "@video/media";
@@ -118,7 +117,6 @@ async function uploadShortsToYouTube(
     recordProgress(findRepoRoot(process.cwd()), slugForProjectRoot(filmRoot), [
       filmRoot.includes("l10n") ? "shorts-en" : "shorts-zh",
     ]);
-    syncStoreToCloudflareQuietly(findRepoRoot(process.cwd()));
     return 0;
   } catch (err) {
     console.error(`  ! shorts upload failed: ${(err as Error).message}`);

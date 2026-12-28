@@ -68,6 +68,16 @@ Both pushes are best-effort: never throw into the caller's command, one
 failed push is visible on the website tab as an old `imported_at` — staleness
 is displayed, never hidden (website doc's freshness rule).
 
+**2026-12-28 追记——挂点下沉到唯一写入口。** 上表靠各命令自觉调用，后来新增的
+路径（harvest、draft）和直连 store API 的脚本漏接：2026-12-27 一次全量 harvest
+把 152 条写进了本地数据库，远端毫无动静。现在 `saveBacklogStore`——所有变更的
+唯一出口（含 recordLinks / recordPublish / recordQuality）——保存成功后自己经
+动态 import 触发 `syncStoreToCloudflareQuietly`（动态导入：db-mirror-push →
+backlog-cloud → backlog-store 是环，写路径不能静态引）。上表所列的命令级调用
+已退役；`video db import` 保留显式同步（它绕过 store 写入器直接写库），
+`video backlog sync` 保留为手动治愈口。「每次 store 变更 ⇒ 远端跟随」从约定
+变成了构造保证。
+
 ## 4. Skipping no-op pushes (local hash, no protocol change)
 
 The import is write-amplifying (delete + reinsert per table) while most

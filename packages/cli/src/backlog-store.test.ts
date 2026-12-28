@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { seedBacklogFromYaml } from "./test-backlog-seed.js";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   existsSync,
   mkdirSync,
@@ -544,6 +544,50 @@ describe("topEligibleScored / hasScoredEntries", () => {
   });
 });
 
+describe.skipIf(!sqliteAvailable())(
+  "saveBacklogStore — the remote follows every write",
+  () => {
+    it("fires the cloudflare sync chain after a save", async () => {
+      const calls: string[] = [];
+      const fetchMock = vi.fn(async (input: string | URL | Request) => {
+        calls.push(String(input));
+        return new Response("{}", {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      });
+      // The quiet sync skips under vitest; a fake token + a refused
+      // port keep the chain off the real data API even if a call
+      // slips past the mock.
+      vi.stubEnv("VITEST", "");
+      vi.stubEnv("DATA_API_TOKEN", "test-token");
+      vi.stubEnv("DATA_API_URL", "http://127.0.0.1:9/");
+      vi.stubGlobal("fetch", fetchMock);
+      try {
+        const store = initBacklogStore(repoRoot);
+        store.ideas.push(
+          entry({
+            id: "2026-12-28-sync-probe",
+            status: "proposed",
+            source: "manual",
+            created: "2026-12-28",
+          }),
+        );
+        saveBacklogStore(repoRoot, store);
+        await vi.waitFor(() => {
+          expect(calls.some((u) => u.includes("backlog"))).toBe(true);
+          expect(calls.some((u) => u.includes("assets/backlog-archive"))).toBe(
+            true,
+          );
+          expect(calls.some((u) => u.includes("factory/schema"))).toBe(true);
+        });
+      } finally {
+        vi.unstubAllEnvs();
+        vi.unstubAllGlobals();
+      }
+    });
+  },
+);
 describe.skipIf(!sqliteAvailable())("the database mirror (phase 1b)", () => {
   /** A database next to the store, so the mirror is in play. */
   function mirror(): void {

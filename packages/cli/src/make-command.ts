@@ -22,7 +22,6 @@ import {
   productionProjectContext,
 } from "./production-gates.js";
 import { makeProgress } from "@video/make";
-import { syncStoreToCloudflareQuietly } from "./db-mirror-push.js";
 import {
   MARK_FAIL,
   MARK_OK,
@@ -172,15 +171,7 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
   // the case that needs to be remembered. The coarse whole-make
   // receipt below still only lands on success.
   if (writeMakeReceipt) {
-    const partialStamped = await stampPartialMake(
-      repoRoot,
-      projectSlug,
-      lane,
-      projectRoot,
-    );
-    if (partialStamped) {
-      syncStoreToCloudflareQuietly(repoRoot);
-    }
+    await stampPartialMake(repoRoot, projectSlug, lane, projectRoot);
   }
   if (failed.length > 0) {
     // 2026-12-19 (credits design §3 #4): a quota/balance refusal in a
@@ -257,9 +248,8 @@ export async function runMakeCli(opts: MakeOptions): Promise<number> {
       voiceText.includes("multi") || voiceText.includes("bible cast")
         ? "split"
         : "single";
-    const stamped = recordProgress(repoRoot, projectSlug, [`make-${lane}`]);
-    const qualityStamped = recordQuality(repoRoot, projectSlug, { sfx, voice });
-    if (stamped || qualityStamped) syncStoreToCloudflareQuietly(repoRoot);
+    recordProgress(repoRoot, projectSlug, [`make-${lane}`]);
+    recordQuality(repoRoot, projectSlug, { sfx, voice });
   }
   return 0;
 }

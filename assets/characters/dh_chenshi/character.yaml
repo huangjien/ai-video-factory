@@ -6,8 +6,8 @@ identity:
   role: one-eyed old vegetable vendor, wet-nurse
 anchors:
   face:
-    value: About 60, deep wrinkles, dark headwrap, right eyelid fused shut (blind),
-      left eye wide open, facing viewer, stooped
+    value: About 60, deep wrinkles, dark headwrap, right eye CLOSED (blind), left
+      eye open, front figure faces viewer, stooped
     basis: inferred
     note: 原文仅称「眇妪」，未指明哪只眼；锁定右眼盲以保证逐镜一致。
   costume:
@@ -36,11 +36,13 @@ references:
     file: refs/gongbi/v2.jpg
   - style: gongbi
     version: v3
-    status: approved
+    status: superseded
     file: refs/gongbi/v3.jpg
     reviewedBy: huangjien
     reviewedAt: 2026-12-27T05:41:05.711Z
   - style: gongbi
     version: v4
-    status: candidate
+    status: approved
     file: refs/gongbi/v4.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-27T20:14:48.736Z

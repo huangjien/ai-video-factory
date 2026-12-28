@@ -425,7 +425,9 @@ export function loadBacklogForJudging(repoRoot: string): BacklogStore {
  *  The file is still the source in this phase; the database mirror is
  *  written beside it. A mirror failure is reported, never swallowed and
  *  never allowed to break the write path — the file is what the commands
- *  read, and `video db verify` shows the drift. */
+ *  read, and `video db verify` shows the drift. A successful save also
+ *  fires the remote sync (both YAML exports + the D1 mirror), quiet and
+ *  best-effort — see syncStoreToCloudflareQuietly. */
 export function saveBacklogStore(repoRoot: string, store: BacklogStore): void {
   const db = openStore(repoRoot);
   try {
@@ -448,6 +450,15 @@ export function saveBacklogStore(repoRoot: string, store: BacklogStore): void {
     db.close();
   }
   remember(store);
+  // The remote copies follow every write — the open + archive YAML and
+  // the D1 mirror ride one fire-and-forget hook, digest-checked and
+  // quiet: a failed push is one stderr line, never a failed write (the
+  // record is already local; the next write retries). Dynamic import
+  // because db-mirror-push → backlog-cloud → this file is a cycle the
+  // write path must not evaluate statically.
+  void import("./db-mirror-push.js")
+    .then((m) => m.syncStoreToCloudflareQuietly(repoRoot))
+    .catch(() => {});
 }
 
 /** Put this writer's changes into the database — field by field, so a

@@ -120,6 +120,19 @@ function loadStore(root: string): BacklogStore {
   return parseYaml(readFileSync(path.join(root, "backlog.yaml"), "utf8"));
 }
 
+/** Doc-pass tests opt in explicitly: harvesting the repo's own docs is
+ *  no longer the default (2026-12-27: a full sweep dumped ~150 engineering
+ *  topics into the open queue). The default run is demand-only. */
+const runHarvest = (opts: {
+  cwd: string;
+  dryRun?: boolean;
+  demand?: boolean;
+}) =>
+  runBacklogHarvest({
+    paths: "docs/plans,learnings",
+    ...opts,
+  });
+
 describe("runBacklogHarvest — happy path", () => {
   it("appends proposed entries from a fixture doc and records one run", async () => {
     const root = mkFixture();
@@ -135,7 +148,7 @@ describe("runBacklogHarvest — happy path", () => {
       ]),
     });
     captureConsole();
-    const code = await runBacklogHarvest({ cwd: root });
+    const code = await runHarvest({ cwd: root });
     expect(code).toBe(0);
     const store = loadStore(root);
     expect(store.ideas).toHaveLength(2);
@@ -184,7 +197,7 @@ describe("runBacklogHarvest — happy path", () => {
             });
             const page = path.join(root, "backlog.html");
             expect(existsSync(page)).toBe(false);
-            expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+            expect(await runHarvest({ cwd: root })).toBe(0);
             const html = readFileSync(page, "utf8");
             for (const topic of topics) expect(html).toContain(topic);
             expect(loadStore(root).ideas.map(({ topic }) => topic)).toEqual(
@@ -210,7 +223,7 @@ describe("runBacklogHarvest — happy path", () => {
       ]),
     });
     captureConsole();
-    const code = await runBacklogHarvest({ cwd: root });
+    const code = await runHarvest({ cwd: root });
     expect(code).toBe(0);
     const store = loadStore(root);
     expect(store.ideas).toHaveLength(1);
@@ -230,7 +243,7 @@ describe("runBacklogHarvest — happy path", () => {
       ]),
     });
     captureConsole();
-    const code = await runBacklogHarvest({ cwd: root });
+    const code = await runHarvest({ cwd: root });
     expect(code).toBe(0);
     const store = loadStore(root);
     expect(store.ideas.map((e) => e.topic)).toEqual([
@@ -260,7 +273,7 @@ describe("runBacklogHarvest — happy path", () => {
       ]),
     });
     captureConsole();
-    const code = await runBacklogHarvest({ cwd: root });
+    const code = await runHarvest({ cwd: root });
     expect(code).toBe(0);
     // The overlap candidate is PROPOSED with a warning, not discarded —
     // the human approve step owns that call.
@@ -285,7 +298,7 @@ describe("runBacklogHarvest — happy path", () => {
       content: reply([{ topic: "为什么地图会撒谎", why: "fresh" }]),
     });
     captureConsole();
-    const code = await runBacklogHarvest({ cwd: root });
+    const code = await runHarvest({ cwd: root });
     expect(code).toBe(0);
     // Only the fixture doc got an LLM call — index.md never scanned.
     expect(chatMock).toHaveBeenCalledTimes(1);
@@ -299,7 +312,7 @@ describe("runBacklogHarvest — dry run", () => {
       content: reply([{ topic: "为什么地图会撒谎", why: "fresh" }]),
     });
     captureConsole();
-    const code = await runBacklogHarvest({ cwd: root, dryRun: true });
+    const code = await runHarvest({ cwd: root, dryRun: true });
     expect(code).toBe(0);
     expect(loadStore(root).ideas).toEqual([]);
     expect(existsSync(path.join(root, "runs"))).toBe(false);
@@ -319,7 +332,7 @@ describe("runBacklogHarvest — failure handling", () => {
         content: reply([{ topic: "为什么地图会撒谎", why: "fresh" }]),
       });
     captureConsole();
-    const code = await runBacklogHarvest({ cwd: root });
+    const code = await runHarvest({ cwd: root });
     expect(code).toBe(0);
     const runsDir = path.join(root, "runs");
     const dumps = readdirSync(runsDir).filter((f) =>
@@ -339,7 +352,7 @@ describe("runBacklogHarvest — failure handling", () => {
     const root = mkFixture();
     chatMock.mockResolvedValue({ content: "no yaml here at all" });
     captureConsole();
-    const code = await runBacklogHarvest({ cwd: root });
+    const code = await runHarvest({ cwd: root });
     expect(code).toBe(1);
     expect(loadStore(root).ideas).toEqual([]);
     expect(consoleErrors.join("\n")).toMatch(/every doc failed/);
@@ -360,7 +373,7 @@ describe("runBacklogHarvest — failure handling", () => {
 });
 
 describe("addHarvestCommand", () => {
-  it("registers the harvest subcommand with the default paths", () => {
+  it("registers the harvest subcommand; harvesting docs is opt-in", () => {
     const backlog = new Command("backlog");
     addHarvestCommand(backlog);
     const harvest = backlog.commands.find((c) => c.name() === "harvest");
@@ -370,7 +383,7 @@ describe("addHarvestCommand", () => {
     expect(opts).toContain("--paths");
     expect(opts).toContain("--model");
     const defaults = harvest?.opts() as { paths?: string } | undefined;
-    expect(defaults?.paths).toBe("docs/plans,learnings");
+    expect(defaults?.paths).toBeUndefined();
   });
 });
 
@@ -447,7 +460,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
     seedChannelRecord(root, { lane: "军制与战争史", observedAt: "2026-11-25" });
     chatMock.mockResolvedValue(docReply);
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    expect(await runHarvest({ cwd: root })).toBe(0);
     // A report is not a snapshot: the demand pass has nothing to go on.
     expect(chatMock).toHaveBeenCalledTimes(1);
     expect(consoleOutput.join("\n")).toContain(
@@ -470,7 +483,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
     const root = mkFixture();
     chatMock.mockResolvedValue(docReply);
     captureConsole();
-    await runBacklogHarvest({ cwd: root });
+    await runHarvest({ cwd: root });
     expect(promptOf(0)).not.toContain("channel's own evidence");
   });
 
@@ -503,7 +516,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
       ]),
     });
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    expect(await runHarvest({ cwd: root })).toBe(0);
     // One call for the document, one for the lane.
     expect(chatMock).toHaveBeenCalledTimes(2);
     const prompt = promptOf(1);
@@ -556,7 +569,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
       ]),
     });
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    expect(await runHarvest({ cwd: root })).toBe(0);
     // Both passes fired: document extraction and the demand lane.
     expect(chatMock.mock.calls.length).toBeGreaterThanOrEqual(2);
     for (const call of chatMock.mock.calls) {
@@ -579,7 +592,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
       content: reply(topics.map((topic) => ({ topic, why: "w" }))),
     });
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    expect(await runHarvest({ cwd: root })).toBe(0);
     expect(demandIdeas(root).map((e) => e.topic)).toEqual(topics.slice(0, 3));
   });
 
@@ -599,7 +612,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
       ]),
     });
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    expect(await runHarvest({ cwd: root })).toBe(0);
     expect(demandIdeas(root).map((e) => e.topic)).toEqual([
       "神话里的死者之路：三条冥界为何都有一条河",
     ]);
@@ -620,7 +633,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
     }
     chatMock.mockResolvedValue(docReply);
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    expect(await runHarvest({ cwd: root })).toBe(0);
     expect(chatMock).toHaveBeenCalledTimes(1);
     expect(consoleOutput.join("\n")).toContain(
       "no lane is both in demand and under-supplied — nothing to propose",
@@ -632,7 +645,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
     writeSnapshot(root);
     chatMock.mockResolvedValue(docReply);
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root, demand: false })).toBe(0);
+    expect(await runHarvest({ cwd: root, demand: false })).toBe(0);
     expect(chatMock).toHaveBeenCalledTimes(1);
     expect(consoleOutput.join("\n")).not.toMatch(/demand 神话比较/);
   });
@@ -646,7 +659,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
       ]),
     });
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root, dryRun: true })).toBe(0);
+    expect(await runHarvest({ cwd: root, dryRun: true })).toBe(0);
     expect(loadStore(root).ideas).toEqual([]);
     expect(existsSync(path.join(root, "runs"))).toBe(false);
     expect(consoleOutput.join("\n")).toMatch(
@@ -661,7 +674,7 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
       .mockResolvedValueOnce(docReply)
       .mockResolvedValueOnce({ content: "no yaml for this lane" });
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    expect(await runHarvest({ cwd: root })).toBe(0);
     const runsDir = path.join(root, "runs");
     const dumps = readdirSync(runsDir).filter((f) =>
       f.startsWith("backlog-harvest-failed-"),
@@ -677,12 +690,29 @@ describe("runBacklogHarvest — the channel's evidence, and the demand pass", ()
     );
   });
 
+  it("without --paths the document pass stays off — demand only", async () => {
+    // 2026-12-27: a default sweep re-mined docs/plans into the open
+    // queue. Harvesting documents is now opt-in via --paths.
+    const root = mkFixture();
+    writeSnapshot(root);
+    chatMock.mockResolvedValue({
+      content: reply([
+        { topic: "大洪水神话：为什么三个文明都讲同一场灾难", why: "w" },
+      ]),
+    });
+    captureConsole();
+    expect(await runBacklogHarvest({ cwd: root })).toBe(0);
+    expect(chatMock).toHaveBeenCalledTimes(1);
+    expect(
+      loadStore(root).ideas.every((e) => e.source.startsWith("demand:")),
+    ).toBe(true);
+  });
   it("exits 1 only when the document AND every demand lane failed", async () => {
     const root = mkFixture();
     writeSnapshot(root);
     chatMock.mockResolvedValue({ content: "no yaml at all" });
     captureConsole();
-    expect(await runBacklogHarvest({ cwd: root })).toBe(1);
+    expect(await runHarvest({ cwd: root })).toBe(1);
     expect(consoleErrors.join("\n")).toMatch(/every source failed extraction/);
   });
 });

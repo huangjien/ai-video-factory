@@ -1,0 +1,14 @@
+{
+  "id": "sh_scholar",
+  "name": "学者（The Learned Man）",
+  "role": "北方来的年轻学者，影子出走后被反客为主，结局被处死",
+  "era_region": "1840s Europe, northern scholar adrift in a warm southern town",
+  "anchors": {
+    "build_face": "gaunt hollow cheeks, grey-streaked sideburns, tired gentle deep-set eyes",
+    "wardrobe": "worn dark grey frock coat, crumpled white shirt, no cravat, scuffed boots",
+    "signature": "casts no shadow at all, clean bare ground beneath his feet",
+    "demeanor": "honest, bookish, fading vitality",
+    "no_text": "none anywhere"
+  },
+  "note": "原文无发型/镜片描述；面容取瘦削+鬓角灰白（正文他自己'越来越瘦'）。无影子是他唯一超自然特征，定妆图脚边地面必须干净无影。"
+}

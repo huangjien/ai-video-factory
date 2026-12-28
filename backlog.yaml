@@ -377,31 +377,6 @@ ideas:
       rank: 6
       eligible: true
       judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-25-安徒生最黑暗的一篇-影子为什么能处死自己的主人
-    topic: 安徒生最黑暗的一篇：影子为什么能处死自己的主人？
-    status: idea
-    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
-    created: 2026-12-25
-    note: 「最暖的童话作家写了最暗的一篇」这种作者反差自带话题，影子从依附者一路爬到权贵再反杀主人的权力反转，可以撑起一条步步升级的叙事线。 —
-      重述安徒生1847年的《影子》：学者的影子脱离主人，反客为主步步高升，最终下令处死主人。 (from
-      learnings/harvest/2026-12-25-story-harvest-candidates.md)
-    anchors:
-      - 安徒生
-      - 《影子》
-      - "1847"
-    kind: novel
-    progress: {}
-    duration: 240
-    judge:
-      score: 89
-      absolute: 91
-      absolute_by:
-        minimax: 93
-        glm: 89
-      absolute_spread: 4
-      rank: 4
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
   - id: 2026-12-25-只求把芋粥喝到够的武士-为什么愿望成真反成噩梦
     topic: 只求把芋粥喝到够的武士，为什么愿望成真反成噩梦？
     status: idea

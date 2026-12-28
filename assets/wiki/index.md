@@ -429,6 +429,9 @@
 | [characters/roads_peabody/refs/flat-vector/v2.png](../characters/roads_peabody/refs/flat-vector/v2.png) | `1afc423eeedc3fd644a4948f307b6ce82e3f93b0e7a144b73a705e70cbd1a998` |
 | [characters/roads_tidball/character.yaml](../characters/roads_tidball/character.yaml) | `c32890e31224398a70e90407de196762c4066ae7dd57ab5c9d244c8c729b6bf9` |
 | [characters/roads_tidball/refs/flat-vector/v1.jpg](../characters/roads_tidball/refs/flat-vector/v1.jpg) | `47563108ae4f44cd8266b938d44b8365910c4a260a0243f5a8c7e022eb576baf` |
+| [characters/sh_princess/character.json](../characters/sh_princess/character.json) | `e2222a9ae4107940ac8eca8425f0f0132b44d8690a2fb05e9bb04f5e093bcb13` |
+| [characters/sh_scholar/character.json](../characters/sh_scholar/character.json) | `fb3e47593419492635c589b0c83f6b19dcd99bb19b3f9723605df37f02970d42` |
+| [characters/sh_shadow/character.json](../characters/sh_shadow/character.json) | `ee7490f1f001022748c95442059a915589b29d92aae8370873f0833bd58c2c17` |
 | [characters/shanshi_companion/character.yaml](../characters/shanshi_companion/character.yaml) | `7381006529969b23cddb218ea27a84d45883885eef856cfd7aa8d510002c877b` |
 | [characters/shanshi_companion/refs/ink-wash/v1.jpg](../characters/shanshi_companion/refs/ink-wash/v1.jpg) | `cff10c66722064263a8f18e914bbef3afdec98b6fc29b2d7982a60bdcc038670` |
 | [characters/shanshi_companion/refs/ink-wash/v2.jpg](../characters/shanshi_companion/refs/ink-wash/v2.jpg) | `7e433b994b1369a9132866ec8354b67f647ad3d289eaa35ddec8b168a01caa16` |

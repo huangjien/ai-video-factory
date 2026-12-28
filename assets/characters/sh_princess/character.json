@@ -1,0 +1,14 @@
+{
+  "id": "sh_princess",
+  "name": "公主（The Princess）",
+  "role": "温泉城公主，怪病是看得太清楚；把智慧记在影子账上，下令悄悄处死学者",
+  "era_region": "1840s European spa-town royalty",
+  "anchors": {
+    "build_face": "composed piercing gaze, dark hair in a courtly updo, faint cold smile",
+    "wardrobe": "deep-coloured satin evening gown, folded fan in hand",
+    "signature": "seeing-too-clearly sharpness in the eyes",
+    "demeanor": "regal, perceptive, uncommitted",
+    "no_text": "none anywhere"
+  },
+  "note": "原文无发色/瞳色；深色发髻为一致性设定。执扇来自已批 scene_10 visual（舞会执扇发问）。风格 surrealism：梦境并置但材质可信。"
+}

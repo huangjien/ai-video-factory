@@ -37,6 +37,11 @@ export {
   type MiniMaxH3LiteVideoProviderOptions,
 } from "./minimax-h3-lite-video.js";
 export { CloudflareH3LiteVideoProvider } from "./cloudflare-h3-lite-video.js";
+export {
+  MetaMuseVideoProvider,
+  type MetaMuseVideoProviderOptions,
+} from "./meta-muse-video.js";
+export { CloudflareMuseVideoProvider } from "./cloudflare-muse-video.js";
 export { MiniMaxH3VideoProvider } from "./minimax-h3-video.js";
 export {
   buildContactSheet,

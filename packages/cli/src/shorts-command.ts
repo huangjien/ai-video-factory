@@ -16,6 +16,8 @@ import { resolveYouTubeCredentials } from "./youtube-command.js";
 import { shortsDescription } from "./shorts-description.js";
 import {
   CloudflareH3LiteVideoProvider,
+  CloudflareMuseVideoProvider,
+  MetaMuseVideoProvider,
   MiniMaxH3LiteVideoProvider,
   MiniMaxH3VideoProvider,
   MiniMaxVideoProvider,
@@ -37,6 +39,8 @@ export interface ShortsOptions {
     | "minimax"
     | "minimax-h3"
     | "minimax-h3-lite"
+    | "meta-muse"
+    | "cloudflare-muse-video"
     | "cloudflare-h3-lite"
     | undefined;
   /** Upload the extracted clip to YouTube as a Short (private). */
@@ -282,9 +286,13 @@ export async function runShorts(opts: ShortsOptions): Promise<number> {
         ? new MiniMaxH3VideoProvider()
         : providerName === "minimax-h3-lite"
           ? new MiniMaxH3LiteVideoProvider()
-          : providerName === "cloudflare-h3-lite"
-            ? new CloudflareH3LiteVideoProvider()
-            : new MockVideoProvider();
+        : providerName === "meta-muse"
+          ? new MetaMuseVideoProvider()
+          : providerName === "cloudflare-muse-video"
+            ? new CloudflareMuseVideoProvider()
+            : providerName === "cloudflare-h3-lite"
+              ? new CloudflareH3LiteVideoProvider()
+              : new MockVideoProvider();
 
   let result: VideoResult;
   let runRecord: {
@@ -477,6 +485,8 @@ export function registerShorts(program: Command): void {
         "minimax",
         "minimax-h3",
         "minimax-h3-lite",
+        "meta-muse",
+        "cloudflare-muse-video",
         "cloudflare-h3-lite",
       ]),
     )

@@ -1,0 +1,40 @@
+schema: character-profile/1
+id: sh_shadow
+name: 影子 The Shadow
+identity:
+  era_region: 1840s Europe, parvenu wealth
+  role: the detached shadow made flesh; rises on secrets, marries the princess,
+    orders the scholar's execution
+anchors:
+  face:
+    value: Extremely thin, sharp elegant features, sleek dark hair, confident cold
+      smile
+    basis: sourced
+    source: Hersholt 1949, "The Shadow", andersen.sdu.dk
+    note: 原文「so extremely thin that it gave him a strange feeling」「faultlessly
+      dressed」。
+  costume:
+    value: Black finest-cloth tailcoat, patent-leather shoes, flat opera hat held
+      under one arm
+    basis: sourced
+    source: Hersholt 1949, "The Shadow", andersen.sdu.dk
+    note: 原文canon「dressed all in black, finest cloth, patent-leather shoes, opera
+      hat pressed flat」。
+  jewelry:
+    value: Massive gold watch chain across waistcoat, diamond rings on fingers
+    basis: sourced
+    source: Hersholt 1949, "The Shadow", andersen.sdu.dk
+    note: 原文「gold chain」「fingers flashed with diamond rings - and all this jewelry
+      was real」。
+  signature:
+    value: Casts one dense black shadow far darker and sharper than a normal shadow
+    basis: inferred
+    note: 与学者的「无影」构成全片对位签名。
+variants: []
+references:
+  - style: surrealism
+    version: v1
+    status: approved
+    file: refs/surrealism/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-28T20:05:19.393Z

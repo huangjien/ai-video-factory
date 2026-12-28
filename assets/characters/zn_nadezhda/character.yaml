@@ -1,0 +1,27 @@
+schema: character-profile/1
+id: zn_nadezhda
+name: 娜坚卡 Nadenka
+identity:
+  era_region: 1886 Russian estate winter
+  role: the girl who is terrified of the steep ice slope yet rides it all winter
+    to hear a whisper she can never verify
+anchors:
+  face:
+    value: Front view facing the viewer in the first pose, young girl about sixteen,
+      rosy wind-bitten cheeks, bright laughing eyes that carry fear at the same
+      time, light brown hair tucked under her cap
+    basis: sourced
+    source: 原文「笑盈盈的眼睛里也含着恐惧」；发色为一致性设定（原文无）。
+  costume:
+    value: Identical pale-blue wool coat with fur trim at collar and cuffs in every
+      view, deep-red knitted cap and long red scarf in every view, wool mittens
+    basis: inferred
+    note: 红帽红围巾沿用已过稿 scene_4 visual（围巾尾端向后飞起是全片签名动作）； 毛皮滚边大衣取自冬季庄园常规衣著，原文未细写服装。
+variants: []
+references:
+  - style: impressionism
+    version: v1
+    status: approved
+    file: refs/impressionism/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-28T21:50:00.681Z

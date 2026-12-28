@@ -173,12 +173,23 @@ const hybridImageProvider = z.enum([
   "cloudflare-minimax-h3",
   "openai",
 ]);
-const clipProvider = z.enum(["minimax-h3", "cloudflare-h3-lite"]);
+// meta-muse: Muse Video 2 — direct Meta Model API (MODEL_API_KEY, $0.08/s)
+// and the SAME model through Cloudflare's unified /ai/run
+// (cloudflare-muse-video, billed with the CF credentials; route probed
+// 2026-12-28). Both sit ahead of cloudflare-h3-lite per the operator.
+const clipProvider = z.enum([
+  "minimax-h3",
+  "meta-muse",
+  "cloudflare-muse-video",
+  "cloudflare-h3-lite",
+]);
 const shortsProvider = z.enum([
   "mock",
   "minimax",
   "minimax-h3",
   "minimax-h3-lite",
+  "meta-muse",
+  "cloudflare-muse-video",
   "cloudflare-h3-lite",
 ]);
 const ttsProvider = z.enum([

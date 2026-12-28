@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: sh_scholar
+name: 学者 The Learned Man
+identity:
+  era_region: 1840s Europe, northern scholar adrift in a warm southern town
+  role: protagonist whose shadow abandons him and outgrows him; executed at the end
+anchors:
+  face:
+    value: Around 40, clean-shaven with light grey stubble, no full beard, gaunt
+      hollow cheeks, short grey-streaked hair, tired gentle deep-set eyes, lean
+      build
+    basis: inferred
+    note: 正文要点「他越来越瘦、越来越病」；原文无发色，鬓角灰白为一致性设定。
+  costume:
+    value: Worn dark grey frock coat, crumpled white shirt, no cravat, scuffed boots
+    basis: inferred
+    note: 全片不换装；年代跨度由旁白交代。
+  signature:
+    value: Casts no shadow at all; clean bare ground beneath his feet and a plain
+      empty studio floor in every view
+    basis: sourced
+    source: Hersholt 1949, "The Shadow", andersen.sdu.dk
+    note: 原文核心超自然特征（「他没有影子了」），任何画面脚边必须无影。
+variants: []
+references:
+  - style: surrealism
+    version: v1
+    status: superseded
+    file: refs/surrealism/v1.jpg
+  - style: surrealism
+    version: v2
+    status: approved
+    file: refs/surrealism/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-28T20:05:19.692Z

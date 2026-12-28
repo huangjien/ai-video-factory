@@ -1,0 +1,30 @@
+schema: character-profile/1
+id: sh_princess
+name: 公主 The Princess
+identity:
+  era_region: 1840s European spa-town royalty
+  role: princess whose illness is seeing too clearly; credits the shadow with the
+    scholar's wisdom and orders a quiet execution
+anchors:
+  face:
+    value: Front view facing the viewer in the first pose, composed piercing gaze,
+      dark hair in a courtly updo, faint cold smile
+    basis: inferred
+    note: 病是「看得太清楚」（原文）；发色原文无，深色发髻为一致性设定。
+  costume:
+    value: Identical deep-teal satin evening gown in every view, holding the same
+      folded fan in the right hand in every view
+    basis: inferred
+    note: 执扇沿用已批 scene_10 visual（舞会执扇发问）；全片晚装不换。
+variants: []
+references:
+  - style: surrealism
+    version: v1
+    status: superseded
+    file: refs/surrealism/v1.jpg
+  - style: surrealism
+    version: v2
+    status: approved
+    file: refs/surrealism/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-28T20:05:20.002Z

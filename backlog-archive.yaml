@@ -9921,6 +9921,12 @@ ideas:
     kind: novel
     progress:
       script-review: 2026-12-28T17:57:56.466Z
+      characters: 2026-12-28T20:05:20.370Z
+      storyboard-frames: 2026-12-28T20:26:34.638Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-28T20:26:36.265Z"}'
+      make-zh: 2026-12-28T20:30:01.277Z
+      publish-yt-zh: 2026-12-28T20:39:54.537Z
+      publish-zh: 2026-12-28T20:41:46.665Z
     duration: 240
     judge:
       score: 89
@@ -9935,6 +9941,14 @@ ideas:
     drafting_at: 2026-12-28T17:24:16.784Z
     project: 安徒生最黑暗的一篇-影子为什么能处死自己的主人
     drafted_at: 2026-12-28T17:29:29.787Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-28T20:30:01.315Z
+    links:
+      yt-zh: https://youtu.be/RiY5Hgqs4mg
+      bili-zh: https://www.bilibili.com/video/BV1VW2PzKEFV
+      wechat-zh: https://weixin.qq.com/sph/AQ3z6Kxdb
   - id: 2026-12-25-县吏魂化鲤鱼-他为什么眼睁睁看着同僚要吃掉自己
     topic: 县吏魂化鲤鱼：他为什么眼睁睁看着同僚要吃掉自己？
     status: drafted
@@ -10050,6 +10064,50 @@ ideas:
         visible: 1
         publishedAt: 2026-12-24T07:51:43Z
         videoId: export/UzFfBgAAxJWJKBQ5YTvMkszT4DCaWAeKI4_hlwEFR9ZU2dHezg
+  - id: 2026-12-25-一句耳语让少女一次次敢跳悬崖-少年到底说了什么
+    topic: 一句耳语让少女一次次敢跳悬崖——少年到底说了什么？
+    status: drafted
+    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
+    created: 2026-12-25
+    note: 「耳语内容在变」这一揭晓会把她每一次跳崖改写成另一层含义，两分钟的体量正好做出一个值得回看第二遍的翻转，而契诃夫早期短篇在国内视频市场几乎无人做。
+      — 改编契诃夫1886年的《捉弄》：少年每在崖边对少女耳语「我爱你」，她为这句耳语一次次敢跳下悬崖，而耳语的内容其实在换。 (from
+      learnings/harvest/2026-12-25-story-harvest-candidates.md)
+    anchors:
+      - 契诃夫
+      - 《捉弄》（Шуточка）
+      - "1886"
+    kind: novel
+    progress:
+      script-review: 2026-12-28T21:46:59.907Z
+      characters: 2026-12-28T21:50:01.144Z
+      storyboard-frames: 2026-12-28T22:05:13.652Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-28T22:07:58.382Z"}'
+      make-zh: 2026-12-28T22:10:48.011Z
+      publish-yt-zh: 2026-12-28T22:20:36.831Z
+      publish-zh: 2026-12-28T22:22:02.293Z
+    duration: 200
+    judge:
+      score: 78
+      absolute: 87
+      absolute_by:
+        minimax: 92
+        glm: 82
+      absolute_spread: 10
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-25T17:49:14.684Z
+    drafting_at: 2026-12-28T20:58:55.973Z
+    project: 一句耳语让少女一次次敢跳悬崖-少年到底说了什么
+    drafted_at: 2026-12-28T21:04:09.795Z
+    defects:
+      - Q3 栅栏场景（向春风乞讨那句话）仍缺，过稿决定不补
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-28T22:10:48.049Z
+    links:
+      yt-zh: https://youtu.be/RmbrOqTvM-c
+      bili-zh: https://www.bilibili.com/video/BV1CH2AzmEfQ
   - id: 2026-12-27-ai-时代的意义感
     topic: ai-时代的意义感
     status: drafted

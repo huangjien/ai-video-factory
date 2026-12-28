@@ -1,0 +1,27 @@
+schema: character-profile/1
+id: zn_boy
+name: 少年 The Young Man
+identity:
+  era_region: 1886 Russian estate winter
+  role: the narrator's neighbour who sleds with Nadenka and whispers four words in
+    the wind, then never confirms what he said
+anchors:
+  face:
+    value: Front view facing the viewer in the first pose, young man about twenty,
+      dark slightly unruly hair under a fur cap, quick teasing smile that never
+      quite becomes an answer
+    basis: sourced
+    source: 原文「我这位邻居」年轻男性、爱开玩笑、从不正面回答；发色为一致性设定。
+  costume:
+    value: Identical dark-brown sheepskin coat with high collar in every view, grey
+      fur cap in every view, leather gloves he can look at instead of answering
+    basis: sourced
+    source: 原文坡底「他细看自己的手套」——手套是回避的道具，进定妆。
+variants: []
+references:
+  - style: impressionism
+    version: v1
+    status: approved
+    file: refs/impressionism/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-28T21:50:00.900Z

@@ -402,31 +402,6 @@ ideas:
       rank: 8
       eligible: true
       judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-25-一句耳语让少女一次次敢跳悬崖-少年到底说了什么
-    topic: 一句耳语让少女一次次敢跳悬崖——少年到底说了什么？
-    status: idea
-    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
-    created: 2026-12-25
-    note: 「耳语内容在变」这一揭晓会把她每一次跳崖改写成另一层含义，两分钟的体量正好做出一个值得回看第二遍的翻转，而契诃夫早期短篇在国内视频市场几乎无人做。
-      — 改编契诃夫1886年的《捉弄》：少年每在崖边对少女耳语「我爱你」，她为这句耳语一次次敢跳下悬崖，而耳语的内容其实在换。 (from
-      learnings/harvest/2026-12-25-story-harvest-candidates.md)
-    anchors:
-      - 契诃夫
-      - 《捉弄》（Шуточка）
-      - "1886"
-    kind: novel
-    progress: {}
-    duration: 200
-    judge:
-      score: 78
-      absolute: 87
-      absolute_by:
-        minimax: 92
-        glm: 82
-      absolute_spread: 10
-      rank: 5
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
   - id: 2026-12-25-义虎记-虞初新志-王猷定-清代
     topic: 《义虎记》｜《虞初新志》王猷定·清代
     status: idea

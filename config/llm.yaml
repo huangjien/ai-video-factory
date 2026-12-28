@@ -106,12 +106,20 @@ routing:
       minimax: [cloudflare-minimax-h3, cloudflare-muse]
       minimax-h3: [cloudflare-minimax-h3, cloudflare-muse]
       cloudflare-minimax-h3: [minimax-h3, cloudflare-muse]
+  # 2026-12-28：Muse Video 2（meta-muse 直连 / cloudflare-muse-video 走
+  # /ai/run）排在 cf-h3-lite 之前——操作者指定；CF 路由实探可用。
   clips:
     default: minimax-h3
-    fallback: {}
+    fallback:
+      minimax-h3: [cloudflare-muse-video, meta-muse, cloudflare-h3-lite]
+      meta-muse: [cloudflare-muse-video, cloudflare-h3-lite]
+      cloudflare-muse-video: [cloudflare-h3-lite]
   clip_beats:
     default: minimax-h3
-    fallback: {}
+    fallback:
+      minimax-h3: [cloudflare-muse-video, meta-muse, cloudflare-h3-lite]
+      meta-muse: [cloudflare-muse-video, cloudflare-h3-lite]
+      cloudflare-muse-video: [cloudflare-h3-lite]
   shorts:
     default: mock
     fallback: {}
@@ -170,6 +178,13 @@ models:
     # balance-only key rule as H3-Lite.
     minimax-h3: MiniMax-H3
     minimax: MiniMax-Hailuo-2.3
+    # Muse Video 2 两条路：Meta Model API 直连（$0.08/秒，4–30s 整秒自选，
+    # 720p 单档，自带音轨；需 MODEL_API_KEY，暂无人持有）；以及同一模型走
+    # Cloudflare unified /ai/run（2026-12-28 实探路由存在，CF 凭据计费，
+    # 参考图为字符串数组、无 previous_video）。6s 试镜 39.5s 返回，
+    # 1280x720/24fps/H.264+AAC 实证。
+    meta-muse: muse-video-2.0
+    cloudflare-muse-video: meta/muse-video-2.0
   tts:
     minimax: speech-2.8-hd
     gemini: gemini-3.8-flash-tts

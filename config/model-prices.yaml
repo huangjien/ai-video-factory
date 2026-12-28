@@ -359,7 +359,7 @@ prices:
     source: official
     source_url: "https://dev.meta.ai/docs/pricing-rate-limits"
     verified: "2026-12-28"
-    note: "Meta Model API 独占（不在 Cloudflare 目录）：$0.08/秒（文生视频 6s ≈ $0.48），带参考图/视频/音频生成，输出自带音轨；异步 job API（create→poll）。排序在 cf-h3-lite 之前（2026-12-28 操作者指定）；管线尚无 meta 视频 provider，接入待排"
+    note: "Meta Model API 直连价：$0.08/秒，时长 4–30s 整秒自选（默认 10s），720p 单档（16:9=1280x720），24fps H.264+AAC 自带音轨；异步 job API（2026-12-28 文档核实）。同模型亦经 Cloudflare unified /ai/run 提供（2026-12-28 实探：路由存在、6s 试镜 39.5s 返回、1280x720 H.264+AAC；CF 价待账单实测）——provider meta-muse（直连）与 cloudflare-muse-video（CF）均已接入 media-generators。排序在 cf-h3-lite 之前（2026-12-28 操作者指定）"
 
 budget:
   monthly_usd: 60

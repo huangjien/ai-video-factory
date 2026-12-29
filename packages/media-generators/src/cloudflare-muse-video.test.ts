@@ -39,7 +39,7 @@ describe("CloudflareMuseVideoProvider", () => {
     const provider = new CloudflareMuseVideoProvider();
     const result = await provider.generate({
       ...REQUEST,
-      referenceImageUrl: "data:image/jpeg;base64,QUJD",
+      referenceImageUrl: "https://example.com/still.jpg",
     });
 
     const [endpoint, init] = request.mock.calls[0]!;
@@ -56,7 +56,7 @@ describe("CloudflareMuseVideoProvider", () => {
     expect(body.model).toBe("meta/muse-video-2.0");
     expect(body.input.prompt).toContain("@Image1");
     expect(body.input.reference_images).toEqual([
-      "data:image/jpeg;base64,QUJD",
+      "https://example.com/still.jpg",
     ]);
     expect(body.input.duration).toBe(6);
     expect(body.input.ratio).toBe("16:9");
@@ -65,17 +65,49 @@ describe("CloudflareMuseVideoProvider", () => {
     expect(result).toEqual({ bytes, contentType: "video/mp4" });
   });
 
-  it("rejects an incomplete task with the CF error detail", async () => {
+  it("drops a data: URI reference — the CF route only fetches https", async () => {
     stubCredentials();
+    const bytes = new Uint8Array([1, 0, 1, 0]);
     const request = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(
         Response.json({
-          success: false,
-          errors: [{ message: "withheld by the safety check" }],
-          result: { state: "Failed" },
+          result: { state: "Completed", result: { video: VIDEO_URL } },
+          success: true,
         }),
-      );
+      )
+      .mockResolvedValueOnce(new Response(bytes, { status: 200 }));
+    vi.stubGlobal("fetch", request);
+
+    const provider = new CloudflareMuseVideoProvider();
+    await provider.generate({
+      ...REQUEST,
+      referenceImageUrl: "data:image/jpeg;base64,QUJD",
+    });
+
+    const [endpoint, init] = request.mock.calls[0]!;
+    expect(endpoint).toBe(
+      "https://api.cloudflare.com/client/v4/accounts/test-account/ai/run",
+    );
+    const body = JSON.parse(init?.body as string) as {
+      model: string;
+      input: { prompt: string; reference_images?: string[] };
+    };
+    expect(body.model).toBe("meta/muse-video-2.0");
+    expect(body.input.reference_images).toBeUndefined();
+    expect(body.input.prompt).not.toContain("@Image");
+    expect(body.input.prompt).toContain(REQUEST.prompt);
+  });
+
+  it("rejects an incomplete task with the CF error detail", async () => {
+    stubCredentials();
+    const request = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      Response.json({
+        success: false,
+        errors: [{ message: "withheld by the safety check" }],
+        result: { state: "Failed" },
+      }),
+    );
     vi.stubGlobal("fetch", request);
 
     const provider = new CloudflareMuseVideoProvider();

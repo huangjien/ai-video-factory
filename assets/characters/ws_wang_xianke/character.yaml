@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: ws_wang_xianke
+name: 王仙客
+identity:
+  era_region: 唐德宗建中年间·长安（《无双传》，薛调）
+  role: 朝臣刘震之外甥，幼年失父寄居舅家；为娶无双倾家求聘，乱后寻访十年
+anchors:
+  face_shape:
+    value: 二十二三岁青年，眉目恳挚偏瘦，眼下的执拗多于英气，久寻后添风霜
+    basis: inferred
+    note: 原文无面相记载；「發狂」「死而不奪」的痴与韧由剧情推断
+  silhouette:
+    value: 清瘦挺直，常年奔波后的微驼肩，站姿前倾，像总在等人
+    basis: inferred
+    note: 十年寻访的剧情体态推断
+  hair:
+    value: 唐式幞头束发，皂色罗幞，鬓角整齐
+    basis: inferred
+    note: 唐代士子常制
+  costume:
+    value: 青白圆领袍，乌皮靴，腰银带；落魄讨饭期同袍改为褴褛麻衣
+    basis: inferred
+    note: 建中年间士子常服；雪夜讨饭一段的褴褛为剧情需要
+  props:
+    value: 无双的手书（「常見敕使說，富平縣古押衙」一句认路）；马
+    basis: sourced
+    source: 《无双傳》「其書後雲：常見敕使說，富平縣古押衙」「仙客奔馬去」
+variants:
+  - id: beggar
+    label: 雪夜讨饭（褴褛麻衣、发结冰碴）
+    anchors: {}
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-29T19:30:00.147Z

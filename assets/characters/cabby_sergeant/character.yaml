@@ -8,8 +8,7 @@ anchors:
   face_shape:
     value: 只留灰白八字胡，下巴与两颊剃净、不留络腮胡；眼神锐利，见过世面的倦意
     basis: sourced
-    source:
-      原文 "A gray-moustached sergeant looked keenly across the desk"；改编稿 s36
+    source: 原文 "A gray-moustached sergeant looked keenly across the desk"；改编稿 s36
       visual「灰胡子巡佐锐利地望过来」
   hair:
     value: 灰白短发（推断：原文只写胡子，按同龄警员形象补全）
@@ -36,7 +35,15 @@ voice:
     voice_id: none
     provider: edge
     note: 无台词，不配音
-variants: []
+variants:
+  - id: cabby_sergeant__patrol
+    label: 街头巡逻勤务（公园晨巡）
+    anchors:
+      props:
+        value:
+          - 手提的深色木质警棍（巡警随身，握在手里）
+        basis: inferred
+        source: 推断自 1906 年纽约巡警装备；改编稿 scene_18（公园巡逻的背影巡警，不带桌凳）
 references:
   - style: art-nouveau
     version: v1
@@ -52,3 +59,14 @@ references:
     file: refs/art-nouveau/v3.jpg
     reviewedBy: omp
     reviewedAt: 2026-12-15T18:40:58.238Z
+  - style: film-noir
+    version: v1
+    status: candidate
+    file: refs/film-noir/v1.jpg
+  - style: film-noir
+    version: v2
+    variant: cabby_sergeant__patrol
+    status: approved
+    file: refs/film-noir/v2.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-29T20:05:02.196Z

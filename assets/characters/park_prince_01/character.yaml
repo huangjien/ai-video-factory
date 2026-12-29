@@ -1,0 +1,59 @@
+schema: character-profile/1
+id: park_prince_01
+name: 公园里的「王子」（褴褛流浪汉）
+identity:
+  era_region: 1906 年纽约，麦迪逊广场公园一带的九月夜（欧·亨利《哈里发、爱神和时钟》原著年代）
+  role: 自称瓦莱卢纳选帝侯国迈克尔王子的公园流浪汉；自述隐姓埋名、专为值得的人行善
+anchors:
+  face_shape:
+    value: 中年（四十至五十），下巴与两颊布满两周未刮的短胡茬——2–3
+      毫米短茬，灰、棕、红、黄绿四色混杂，像歌舞剧合唱队凑出来的；明确不是络腮胡、不是长须、不是白胡子；眼角带笑，眼神温和有教养，与褴褛外表反差
+    basis: sourced
+    source: 原文 "The two weeks' stubble on his face was grey and brown and red and
+      greenish yellow—as if it had been made up from individual contributions
+      from the chorus of a musical comedy"；年龄为推断（"Park bum for twenty
+      years"）；改编稿 scene_1–2 visual
+  hair:
+    value: 灰白夹杂的乱发，压在一顶破旧礼帽下，帽檐脱线
+    basis: inferred
+    source: 推断自原文破帽描写；改编稿 scene_7 visual「帽檐脱线处翘起一缕线头」
+  silhouette:
+    value: 中年清瘦身形，坐卧皆有与乞丐身份不符的挺拔与庄重；报出名号时欠身、手按胸口
+    basis: sourced
+    source: 原文 "His courteous manner and words forbade that"、报家门段落；改编稿 scene_5
+      visual「微微欠身，一只手按在胸口」
+  costume:
+    value: 层层叠叠打补丁的旧破衣，磨穿起毛、肘部与领口磨得发亮的粗呢旧外套，破领口敞开；整体是收破烂的都拒收的褴褛，不是一件体面完好的大衣
+    basis: sourced
+    source: 原文 "The ragman would have declined any negotiations concerning his
+      clothes"；改编稿 scene_1 visual「磨破起毛的粗呢外套」
+  props:
+    value:
+      - 一顶破得「世上无人有钱戴」的旧礼帽
+      - 一双烂到再高明的修鞋匠也无能为力的鞋：鞋面开裂、鞋头磨穿露出草屑，明确不是完好油亮的皮鞋
+      - 清晨长椅上手里攥着的一张皱巴巴五十美元钞票（尾声标记）
+    basis: sourced
+    source: 原文 "No man existed who had money enough to wear so bad a hat as
+      his"、"wrecked far beyond the skill of the carefullest cobbler"、尾声
+      "crumpled and crisp in the hand of the sleeper"；改编稿 scene_1/18 visual
+voice:
+  zh-CN:
+    voice_id: none
+    provider: minimax
+    note: 本片台词全部由旁白转述（单旁白结构），不单独配音
+  en-US:
+    voice_id: none
+    provider: edge
+    note: 同上，不单独配音
+variants: []
+references:
+  - style: film-noir
+    version: v1
+    status: superseded
+    file: refs/film-noir/v1.jpg
+  - style: film-noir
+    version: v2
+    status: approved
+    file: refs/film-noir/v2.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-29T20:05:01.724Z

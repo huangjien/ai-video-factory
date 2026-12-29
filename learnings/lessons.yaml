@@ -174,3 +174,14 @@ lessons:
     firstSeenAt: "2026-12-21 20:49:00+00:00"
     lastSeenAt: "2026-12-21 20:49:00+00:00"
     highConfidence: true
+  - id:
+      'motion:《无双传》scene_9 运尸车按整场时长生成动镜 21s——21s×单价只为一个运动意象，且 prompt-only t2v 被
+      QA 拒 palette drift 一次。运动承载意义只需要一个镜头（运尸车驶出宫门约 6s），其余 15s 用静帧+push 分镜补足。
+      scene_12 自刎同理（16s→6s）。SKILL.md「动镜纪律」已固化该规则'
+    lesson: 动镜按镜头生成不按场景时长生成——一场最多一个 4–7s 动镜镜头，剩余时长在文章层拆成静帧+push 的相邻分镜（scene_9a/9b 模式）；默认不做整场动镜
+    seenCount: 1
+    projects:
+      - 太液池边的隐语把宫女藏进了哪里-古押衙又付出了什么代价
+    firstSeenAt: "2026-12-29 20:30:00+00:00"
+    lastSeenAt: "2026-12-29 20:30:00+00:00"
+    highConfidence: true

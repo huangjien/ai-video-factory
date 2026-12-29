@@ -10,7 +10,7 @@ import path from "node:path";
 import type { VideoProvider } from "@video/media-generators";
 import type { planMotion } from "./motion-plan.js";
 
-function ff(...args: string[]) {
+export function ff(...args: string[]) {
   return execFileSync(
     "ffmpeg",
     ["-v", "error", "-xerror", "-nostdin", "-y", ...args],
@@ -91,6 +91,7 @@ export async function animate(
         plan.durationSec,
         width,
         height,
+        { checkPalette: provider.acceptsInlineReferences !== false },
       );
       const issues = metrics.issues;
       if (!issues.length && settings.reviewer)

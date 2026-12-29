@@ -97,6 +97,9 @@ import {
   CloudflareMuseImageProvider,
   hasCloudflareImageCredentials,
   MiniMaxH3ImageProvider,
+  CloudflareMuseVideoProvider,
+  MetaMuseVideoProvider,
+  MiniMaxH3VideoProvider,
   MiniMaxImageProvider,
   MockImageProvider,
   OpenAIImageProvider,
@@ -916,10 +919,28 @@ export async function runMake(
     if (
       !opts.fake &&
       !opts.requireFootage &&
-      process.env.VIDEO_MOTION === "auto"
+      (process.env.VIDEO_MOTION === "auto" ||
+        process.env.VIDEO_MOTION_PROVIDER !== undefined)
     ) {
+      // Provider: minimax-h3 (default, plan-keyed), meta-muse (Meta Model
+      // API direct, $0.08/s on MODEL_API_KEY) or cloudflare-muse-video
+      // (same model through the Cloudflare /ai/run route, billed on the
+      // CLOUDFLARE_* keys — the route this account can actually bill).
+      const provider =
+        process.env.VIDEO_MOTION_PROVIDER === "meta-muse"
+          ? new MetaMuseVideoProvider()
+          : process.env.VIDEO_MOTION_PROVIDER === "cloudflare-muse-video"
+            ? new CloudflareMuseVideoProvider()
+            : new MiniMaxH3VideoProvider();
+      const rawBudget = process.env.MOTION_BUDGET_SEC;
+      const budgetSec =
+        rawBudget !== undefined && rawBudget !== ""
+          ? Number(rawBudget)
+          : undefined;
       await step("generate-motion", () =>
-        generateMotion(opts.projectRoot, article),
+        generateMotion(opts.projectRoot, article, provider, {
+          budgetSec: Number.isFinite(budgetSec) ? budgetSec : undefined,
+        }),
       );
     }
 
@@ -2136,6 +2157,9 @@ export async function generateSceneVisuals(
             ...(scene.characters !== undefined
               ? { characters: scene.characters }
               : {}),
+            // Motion opt-in (CS: 动镜): the animators read it off the
+            // storyboard the same way they read durations.
+            ...(scene.motion !== undefined ? { motion: scene.motion } : {}),
           },
           imagePromptProvider,
           projectRoot,

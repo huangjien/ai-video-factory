@@ -34,10 +34,34 @@ import type { VideoRequest, VideoResult } from "./video.js";
 export class CloudflareMuseVideoProvider extends MetaMuseVideoProvider {
   override readonly name = "cloudflare-muse-video";
 
+  /** The route drops inline data: references (see buildPromptAndRefs) —
+   *  prompt-only clips must not be palette-judged against the still. */
+  override readonly acceptsInlineReferences = false;
+
   constructor(
-    private readonly gatewayModel = defaultModel("video", "cloudflare-muse-video"),
+    private readonly gatewayModel = defaultModel(
+      "video",
+      "cloudflare-muse-video",
+    ),
   ) {
     super();
+  }
+
+  /** The CF route only fetches https reference URLs — an inline data:
+   *  URI fails with "could not be persisted" (2026-12-28 probe), and no
+   *  public host for local stills exists yet. So until one does, any
+   *  data: URI reference drops the clip to prompt-only generation: the
+   *  prompt carries the visual, the style block and the motion beats,
+   *  the likeness anchor waits for a host. */
+  protected override buildPromptAndRefs(req: VideoRequest): {
+    prompt: string;
+    refs: string[];
+  } {
+    const { prompt, refs } = super.buildPromptAndRefs(req);
+    if (refs.every((r) => r.startsWith("https://"))) {
+      return { prompt, refs };
+    }
+    return { prompt: req.prompt, refs: [] };
   }
 
   override async generate(req: VideoRequest): Promise<VideoResult> {

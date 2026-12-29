@@ -53,6 +53,13 @@ export interface VideoResult {
 export interface VideoProvider {
   readonly name: string;
   generate(req: VideoRequest): Promise<VideoResult>;
+
+  /** Whether this provider honors inline `data:` reference images. The
+   *  Cloudflare muse route only fetches https URLs (a data: URI fails
+   *  with "could not be persisted"), so a motion clip generated there is
+   *  prompt-only — the QA palette comparison against the scene still has
+   *  no premise and is skipped for such providers. Default: honored. */
+  readonly acceptsInlineReferences?: boolean;
 }
 
 /**

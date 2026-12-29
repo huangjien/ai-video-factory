@@ -21,7 +21,21 @@ anchors:
       - 一根乌木手杖
       - 塞在内袋的旧怀表
     basis: inferred
-variants: []
+variants:
+  - id: young_man_01__evening
+    label: 黑色晚礼服（1906 年纽约之夜）
+    anchors:
+      costume:
+        value: 黑色羊毛晚礼服三件套（外套、马甲、同色长裤）、白硬领、深色丝质领结，熨帖发亮
+        basis: sourced
+        source: 改编稿 scene_4 visual「黑色羊毛晚礼服」「熨帖发亮」；原著 "a young man in evening clothes"
+      props:
+        value:
+          - 贴身银怀表（本片他反复对时的就是它）
+          - 指间的雪茄
+        basis: sourced
+        source: 原文 "smoked cigars with nervous haste"、"I carry a watch"；改编稿 scene_4/16
+          visual
 references:
   - style: manga
     version: v1
@@ -33,3 +47,14 @@ references:
     version: v1
     status: candidate
     file: refs/watercolor/v1.jpg
+  - style: film-noir
+    version: v1
+    status: candidate
+    file: refs/film-noir/v1.jpg
+  - style: film-noir
+    version: v2
+    variant: young_man_01__evening
+    status: approved
+    file: refs/film-noir/v2.jpg
+    reviewedBy: omp
+    reviewedAt: 2026-12-29T20:05:01.959Z

@@ -14612,6 +14612,117 @@ ideas:
       eligible: false
       judged_at: 2026-12-29T14:21:05.496Z
     drop_reason: 已完成制作（用户确认 2026-12-29），面板重复标记一致，勿重复选题
+  - id: 2026-12-29-太液池边的隐语把宫女藏进了哪里-古押衙又付出了什么代价
+    topic: 太液池边的隐语把宫女藏进了哪里，古押衙又付出了什么代价？
+    status: drafted
+    source: manual
+    created: 2026-12-29
+    note: 《无双传》：隐语寻人+侠客奇计救无双，结尾灭口震撼收束
+    anchors:
+      - 无双传,薛调,古押衙,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 90
+      absolute: 88
+      absolute_by:
+        minimax: 94
+        glm: 82
+      absolute_spread: 12
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    project: 太液池边的隐语把宫女藏进了哪里-古押衙又付出了什么代价
+    progress:
+      script-review: 2026-12-29T19:35:42.478Z
+      characters: 2026-12-29T19:35:42.478Z
+      storyboard-frames: 2026-12-29T19:52:54.236Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","generate-motion","captions","audio-assets","render-preview","mix"],"at":"2026-12-29T20:09:58.627Z"}'
+      make-zh: 2026-12-29T20:09:50.548Z
+      publish-bili-zh: 2026-12-29T20:30:54.805Z
+      publish-zh: 2026-12-29T20:30:54.805Z
+      publish-wechat-zh: 2026-12-29T20:31:43.969Z
+      publish-yt-zh: 2026-12-29T20:32:29.695Z
+      closed: 2026-12-29T20:34:11.922Z
+      note: 发布+回执+动镜试点完成
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-29T20:11:54.331Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1UJ2zzREw8
+      wechat-zh: https://weixin.qq.com/sph/ABDf0nfCk
+      yt-zh: https://youtu.be/fyD0DbvOfHc
+    publish:
+      wechat-zh:
+        title: 无双传太液池边的隐语与古押衙的代
+        source: 太液池边的隐语把宫女藏进了哪里-古押衙又付出了什么代价
+        description: 唐德宗建中四年，泾原兵在长安城里反了。火光之中，朝臣刘震拉住外甥王仙客，把拖了多年的话一次说尽：从今天起，你就是我的女婿。可这门亲事要兑现，得先等一场大祸，再等一位老人，去走一条谁也不敢走的路。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 199.1
+        visible: 1
+        publishedAt: 2026-12-29T20:31:37Z
+        videoId: export/UzFfBgAAxOKJODcjaSrVkszT4DCaZDEEWIkWAfo60Ryg3WENJQ
+      bili-zh:
+        url: https://www.bilibili.com/video/BV1UJ2zzREw8
+        title: 太液池边的隐语把宫女藏进了哪里，古押衙又付出了什么代价
+        publishedAt: 2026-12-29T20:33:35.531Z
+      yt-zh:
+        url: https://youtu.be/fyD0DbvOfHc
+        title: 太液池边的隐语把宫女藏进了哪里，古押衙又付出了什么代价
+        publishedAt: 2026-12-29T20:33:35.636Z
+  - id: 2026-12-29-荥阳公子从沦落雪夜到金榜题名-李娃在他生命里换了几次角色
+    topic: 荥阳公子从沦落雪夜到金榜题名，李娃在他生命里换了几次角色？
+    status: drafted
+    source: manual
+    created: 2026-12-29
+    note: 《李娃传》：倡女救溺，唐传奇四大言情里弧最完整的一部
+    anchors:
+      - 李娃传,白行简,荥阳公子,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 70
+      absolute: 85
+      absolute_by:
+        minimax: 89
+        glm: 81
+      absolute_spread: 8
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    project: 荥阳公子从沦落雪夜到金榜题名-李娃在他生命里换了几次角色
+    drafted_at: 2026-12-29T18:59:41.709Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1zv2zzyEaK
+      wechat-zh: https://weixin.qq.com/sph/ACYrxOW53
+      yt-zh: https://youtu.be/HtKfYdpSfzc
+    publish:
+      bili-zh:
+        title: 荥阳公子从沦落雪夜到金榜题名，李娃在他生命里换了几次角色？
+        source: 荥阳公子从沦落雪夜到金榜题名-李娃在他生命里换了几次角色
+        videoId: BV1zv2zzyEaK
+        url: https://www.bilibili.com/video/BV1zv2zzyEaK
+        publishedAt: 2026-12-29T18:59:41.709Z
+      wechat-zh:
+        title: 荥阳公子从沦落雪夜到金榜题名，李娃在他生命里换了几次角色？
+        source: 荥阳公子从沦落雪夜到金榜题名-李娃在他生命里换了几次角色
+        videoId: ACYrxOW53
+        url: https://weixin.qq.com/sph/ACYrxOW53
+        publishedAt: 2026-12-29T18:59:41.709Z
+      yt-zh:
+        title: 荥阳公子从沦落雪夜到金榜题名，李娃在他生命里换了几次角色？
+        source: 荥阳公子从沦落雪夜到金榜题名-李娃在他生命里换了几次角色
+        videoId: HtKfYdpSfzc
+        url: https://youtu.be/HtKfYdpSfzc
+        visible: private
+        publishedAt: 2026-12-29T18:59:41.709Z
+    progress:
+      closed: 2026-12-29T18:59:43.902Z
   - id: 2026-12-29-被鞭打至死也不改口的武家爱妾-一句诗如何成了她的墓志铭
     topic: 被鞭打至死也不改口的武家爱妾，一句诗如何成了她的墓志铭？
     status: dropped

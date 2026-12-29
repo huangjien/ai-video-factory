@@ -206,6 +206,11 @@ export const SceneBlockSchema = z
                   .passthrough(),
               )
               .optional(),
+            /** Motion opt-in: force this scene through the AI-video
+             *  animators (VIDEO_MOTION) even when its visual lacks motion
+             *  verbs — the climax scenes a film wants moving. The motion
+             *  seconds still count against MOTION_BUDGET_SEC. */
+            motion: z.boolean().optional(),
             /** CS-03: seconds of silence held AFTER this scene's narration.
              *  The channel's 留白 — the still frame keeps breathing after the
              *  voice stops, which is what brings the spoken share down to

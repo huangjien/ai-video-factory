@@ -60,6 +60,8 @@ metadata:
 - 手工发布后 lane 回执要自己入账（2026-12-27）：`video youtube --upload` 只打阶段进度点（`publish-yt-<lang>`），`scripts/bilibili-upload.py` 什么都不写；两者的链接和回执都只有 `backlog auto` 会调 `recordLinks` / `recordPublish`（`packages/cli/src/backlog-store.ts`）写进 `links` / `publish`。`video backlog record` 只收小说闸门，不收 lane。手工发布完按 lane 调这两个函数入账（按 `entry.project` 匹配，`backlog add` 不写 `project` 字段，要先补上），再把 `status` 改 `drafted`、`progress.closed` 打上，否则 `backlog auto` 会把已发布的片子当开放选题。lane 名沿用库里的：`bili-zh`、`yt-zh`、`yt-en`、`shorts-zh`、`shorts-en`。AI/软件工程题材按规则不发视频号。
 - 发布完成即收尾清理（2026-12-13 用户明确要求，已加入发布流程）：全部渠道上传完、backlog 回执与链接齐备并 sync 到 Cloudflare 后，删除 `projects/<id>/` 本地目录，不保留 master。步骤与老项目补记录规则见[发布收尾](workflows/project-lifecycle.md#发布收尾回执入账--清理项目目录2026-12-13)。
 
+- 动镜纪律：一场最多一个动镜镜头，4–7s，剩余时长用静帧+push 的相邻分镜补足（2026-12-29 用户确认，《无双传》实测：整场动镜 21s 花 21s× 单价只为一个运动意象）。实现=在文章层把动镜拍拆成独立短场景（scene_9a 动镜 6s + scene_9b 静帧 14s），不做整场动镜；生成前先问「这段运动是否承载叙事意义」，默认答案是否——兵变烛光、卷轴假死这类静物场永远静帧+push。
+
 ## Render and QA verification prompt
 
 > 先用一句话复述交付目标。用同一个样片验证改动。性能改动在相同渲染设置和缓存条件下对比前后耗时。画面改动附上受影响时间点的关键帧，字幕或音频改动检查对应片段。交付时列出运行的检查、结果和仍待验证的项目。

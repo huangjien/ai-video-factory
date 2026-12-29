@@ -154,27 +154,6 @@ ideas:
       rank: 8
       eligible: true
       judged_at: 2026-12-29T14:13:22.043Z
-  - id: 2026-12-29-太液池边的隐语把宫女藏进了哪里-古押衙又付出了什么代价
-    topic: 太液池边的隐语把宫女藏进了哪里，古押衙又付出了什么代价？
-    status: idea
-    source: manual
-    created: 2026-12-29
-    note: 《无双传》：隐语寻人+侠客奇计救无双，结尾灭口震撼收束
-    anchors:
-      - 无双传,薛调,古押衙,唐传奇
-    lang: zh-CN
-    duration: 180
-    kind: novel
-    judge:
-      score: 90
-      absolute: 88
-      absolute_by:
-        minimax: 94
-        glm: 82
-      absolute_spread: 12
-      rank: 2
-      eligible: true
-      judged_at: 2026-12-29T14:21:05.496Z
   - id: 2026-12-29-妻子被白猿掳走半年-将军搜山时找到了什么
     topic: 妻子被白猿掳走半年，将军搜山时找到了什么？
     status: idea
@@ -194,27 +173,6 @@ ideas:
         glm: 84
       absolute_spread: 6
       rank: 3
-      eligible: true
-      judged_at: 2026-12-29T14:21:05.496Z
-  - id: 2026-12-29-荥阳公子从沦落雪夜到金榜题名-李娃在他生命里换了几次角色
-    topic: 荥阳公子从沦落雪夜到金榜题名，李娃在他生命里换了几次角色？
-    status: idea
-    source: manual
-    created: 2026-12-29
-    note: 《李娃传》：倡女救溺，唐传奇四大言情里弧最完整的一部
-    anchors:
-      - 李娃传,白行简,荥阳公子,唐传奇
-    lang: zh-CN
-    duration: 180
-    kind: novel
-    judge:
-      score: 70
-      absolute: 85
-      absolute_by:
-        minimax: 89
-        glm: 81
-      absolute_spread: 8
-      rank: 4
       eligible: true
       judged_at: 2026-12-29T14:21:05.496Z
   - id: 2026-12-29-父亲冤死官府不管-她为什么选择去做戏子

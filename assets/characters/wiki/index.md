@@ -85,9 +85,12 @@
 - 中年壮实，端坐木桌后，抬眼压得住场面
 - 1906 年纽约警服：双排扣深色外套、铜警徽、制帽；画面不出现任何文字、字母或标题排版
 - 深色木桌、登记簿
+- 外观变体 `cabby_sergeant__patrol` · 街头巡逻勤务（公园晨巡）
 - [art-nouveau/v1](../cabby_sergeant/refs/art-nouveau/v1.jpg) · superseded
 - [art-nouveau/v2](../cabby_sergeant/refs/art-nouveau/v2.jpg) · superseded
 - [art-nouveau/v3](../cabby_sergeant/refs/art-nouveau/v3.jpg) · approved
+- [film-noir/v1](../cabby_sergeant/refs/film-noir/v1.jpg) · candidate
+- [film-noir/v2](../cabby_sergeant/refs/film-noir/v2.jpg) · candidate
 
 ## 嫦娥
 
@@ -195,6 +198,55 @@
 - 无随身道具
 - [ink-wash/v1](../dashu_giantrat/refs/ink-wash/v1.jpg) · approved
 
+## 陈氏（眇妪・乳母）
+
+`dh_chenshi` · Tang China, Songzhou market · [角色档案](../dh_chenshi/character.yaml)
+
+- About 60, deep wrinkles, dark headwrap, right eye CLOSED (blind), left eye open, front figure faces viewer, stooped
+- Coarse patched brown clothes, straw belt, basket, worn shoes
+- 外观变体 `dh_chenshi__fourteen_years_earlier` · 早年（十四年前）
+- [gongbi/v1](../dh_chenshi/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../dh_chenshi/refs/gongbi/v2.jpg) · superseded
+- [gongbi/v3](../dh_chenshi/refs/gongbi/v3.jpg) · superseded
+- [gongbi/v4](../dh_chenshi/refs/gongbi/v4.jpg) · approved
+
+## 仆人（袖刀行凶者）
+
+`dh_puren` · Tang China, Songzhou · [角色档案](../dh_puren/character.yaml)
+
+- About 35, clean-shaven, rough broad face, heavy jaw, dull empty stare, knotted hair wrap
+- Grey-brown short jacket with wide sleeve cuffs, dark waist sash, empty hands, leggings
+- [gongbi/v1](../dh_puren/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../dh_puren/refs/gongbi/v2.jpg) · superseded
+- [gongbi/v3](../dh_puren/refs/gongbi/v3.jpg) · approved
+
+## 韦固
+
+`dh_weigu` · Tang China, 807 CE, Songzhou · [角色档案](../dh_weigu/character.yaml)
+
+- About 22, clean-shaven, narrow eager face, dark eyes, black topknot, black futou cap, lean build
+- Green-blue round-collar robe, dark sash, black boots, cloth travel bag on back
+- [gongbi/v1](../dh_weigu/refs/gongbi/v1.jpg) · approved
+
+## 王氏（新娘）
+
+`dh_xinfu` · Tang China, Xiangzhou · [角色档案](../dh_xinfu/character.yaml)
+
+- Radiant Tang beauty of 17, oval face, calm downcast eyes, high chignon with gold pins
+- Red wedding robe with gold embroidery; gold flower decal glued on the forehead between the eyebrows, never removed
+- [gongbi/v1](../dh_xinfu/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../dh_xinfu/refs/gongbi/v2.jpg) · approved
+
+## 月下老人
+
+`dh_yuelao` · Tang literary tale · [角色档案](../dh_yuelao/character.yaml)
+
+- About 70, white hair, full white beard, kind weathered face, gazing forward, slightly stooped
+- Faded moon-white wide-sleeved robe; large grey cloth sack he leans on; empty hands holding nothing
+- [gongbi/v1](../dh_yuelao/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../dh_yuelao/refs/gongbi/v2.jpg) · superseded
+- [gongbi/v3](../dh_yuelao/refs/gongbi/v3.jpg) · approved
+
 ## 塔沃斯·钱德勒（Towers Chandler）
 
 `dress_parade_chandler` · 1900 年代初的纽约（The Four Million 时代） · [角色档案](../dress_parade_chandler/character.yaml)
@@ -260,6 +312,17 @@
 - 暗赭色粗麻短褂，炭黑束脚裤，细麻绳腰带，黑色薄底布鞋
 - 双手自然垂下，空手，无饰物
 - [photoreal/v1](../erzhong_ren/refs/photoreal/v1.jpg) · approved
+
+## 番僧
+
+`fan_seng` · 清初·蒲松龄《聊斋志异·酒虫》所写山东长山 · [角色档案](../fan_seng/character.yaml)
+
+- 西域/藏地番僧相貌，高鼻深目、眉骨突出、颧骨略高，肤色微黧，颔下留短须，神情沉静而带几分莫测
+- 清瘦挺拔，站姿静定
+- 光头，无冠无帽
+- 赭红色（赤褐）粗麻旧僧衣，藏地番僧式斜披，宽袖，腰束布带，足穿旧布鞋
+- [ink-wash/v1](../fan_seng/refs/ink-wash/v1.jpg) · superseded
+- [ink-wash/v2](../fan_seng/refs/ink-wash/v2.jpg) · approved
 
 ## 包阎罗
 
@@ -505,6 +568,36 @@
 - 掌心里的旧领扣
 - [sketch/v1](../hubby_husband/refs/sketch/v1.png) · approved
 
+## 五位（《芋粥》）
+
+`imo_gonin` · Heian Japan, 9th century, regent Fujiwara no Mototsune's household, Kyoto · [角色档案](../imo_gonin/character.yaml)
+
+- About 42, noticeably short with a hunched back; reddened nose, drooping down-turned eyes, sparse thin mustache, hollow cheeks making the chin look abnormally narrow; mild, timid, apologetic expression
+- Faded blue-grey suikan jacket and matching sashinuki hakama both gone whitish with age, shoulders drooping, frayed hems; crumpled wrinkled eboshi cap; straw sandals worn through; shabby black-sheathed tachi with chipped fittings
+- [gongbi/v1](../imo_gonin/refs/gongbi/v1.jpg) · approved
+
+## 阪本野狐（《芋粥》）
+
+`imo_kitsune` · 平安朝日本（9世纪），东山道旷野至越前敦贺 · [角色档案](../imo_kitsune/character.yaml)
+
+- 真正的野狐头部——尖吻细长、琥珀色窄眼、耳小而立，颜面全是狐兽结构：无眉、无唇红、无人脸五官；神态机警狡黠
+- 金红褐色野狐毛皮，尾粗蓬松、尾尖色浅；腹侧米白
+- 一只天然的狐狸，体形结构同真兽：肩低臀圆、身长腿细、四肢皆为兽爪，绝无人手人足；三视图如动物图鉴：正面、侧面、背面，可为定妆姿势后腿略撑地，但脊背保持野兽水平线条，绝不直立成人形、绝不穿衣服
+- 绝不穿任何衣服——无和服、无腰带、无袖、无鞋袜、无挂饰，全身只有天然毛皮；画面中不得出现任何文字、落款、印章
+- 无随身道具
+- [gongbi/v1](../imo_kitsune/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../imo_kitsune/refs/gongbi/v2.jpg) · superseded
+- [gongbi/v3](../imo_kitsune/refs/gongbi/v3.jpg) · approved
+
+## 藤原利仁（《芋粥》）
+
+`imo_rihito` · Heian Japan, 9th century, regent Fujiwara no Mototsune's household; son of Minbu-kyō Tokinaga, son-in-law of Fujiwara no Arihito of Tsuruga · [角色档案](../imo_rihito/character.yaml)
+
+- Mid-30s, very tall and broad-shouldered with a powerful build that towers over everyone; full black beard, clear black sideburns, bold confident eyes that crinkle with broad laughter
+- Luxurious deep hanada-blue silk kariginu hunting robe with matching sashinuki hakama — richly woven satin sheen, wide sleeves with subtle gold-thread pattern trim at collar and cuffs, worn open-chested for riding; ornate tachi with gold fittings and tasseled hilt slung at the waist; glossy black eboshi; black riding boots
+- [gongbi/v1](../imo_rihito/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../imo_rihito/refs/gongbi/v2.jpg) · approved
+
 ## 蒋济
 
 `jjwe_jiang` · 三国曹魏，洛阳，汉魏服饰 · [角色档案](../jjwe_jiang/character.yaml)
@@ -610,6 +703,126 @@
 - [gongbi/v2](../li_shimin/refs/gongbi/v2.jpg) · superseded
 - [gongbi/v3](../li_shimin/refs/gongbi/v3.jpg) · superseded
 - [gongbi/v4](../li_shimin/refs/gongbi/v4.jpg) · approved
+
+## 刘某
+
+`liu_mou` · 清初·蒲松龄《聊斋志异·酒虫》所写山东长山富户 · [角色档案](../liu_mou/character.yaml)
+
+- 圆脸丰颊，又白又胖，眉目温和，带着嗜酒的懒散富态
+- 体形肥胖，腹部隆起，动作迟缓
+- 清初山东男子发式，前额剃发、脑后垂辫，常戴一顶深褐布帽
+- 靛青棉布长衫，宽大松软，靛青布裤，黑布鞋
+- 褐釉大酒瓮、粗瓷酒碗（独饮场景）
+- 外观变体 `liu_mou__gaunt` · 取虫后（消瘦）
+- [ink-wash/v1](../liu_mou/refs/ink-wash/v1.jpg) · approved
+
+## 褴褛道士
+
+`lvyiren_daoshi` · 南宋临安，千人斋会（scene_10 插叙） · [角色档案](../lvyiren_daoshi/character.yaml)
+
+- 消瘦风霜脸，长眉，目色平静
+- 高瘦清癯，脊背挺直，立于门侧不趋不避
+- 道髻松挽，红棕木簪横贯
+- 洗白灰褐道袍，补丁叠补丁，草鞋
+- 粗陶钵（斋罢覆钵于案，压两句诗）
+- [ink-wash/v1](../lvyiren_daoshi/refs/ink-wash/v1.jpg) · approved
+
+## 绿衣人
+
+`lvyiren_green_woman` · 南宋临安 → 元延祐钱塘（鬼） · [角色档案](../lvyiren_green_woman/character.yaml)
+
+- 鹅蛋脸，眉目清婉，眼尾微垂，约十五六岁
+- 纤瘦挺直，步态安静准时，行止有旧家的规矩
+- 双鬟——左右耳侧各垂一个圆发髻，乌发无饰，无后脑单髻
+- 石绿短襦长衣，鹅黄下裙（绿衣黄裳），不施浓妆；无红色腰带或红色系带——全片唯一的饱和色是石绿
+- 黑白棋子（前世侍弈）；袖中绣罗钱篚（定情）
+- [ink-wash/v1](../lvyiren_green_woman/refs/ink-wash/v1.jpg) · superseded
+- [ink-wash/v2](../lvyiren_green_woman/refs/ink-wash/v2.jpg) · approved
+
+## 贾似道（贾秋壑）
+
+`lvyiren_jia_sidao` · 南宋临安，半闲堂 · [角色档案](../lvyiren_jia_sidao/character.yaml)
+
+- 丰颐方脸，三角眼微垂，蓄短须，五十上下
+- 宽肩厚背，行止迟缓，坐姿后仰，手常捻棋子
+- 黑色幞头（宋制软翅简化的家居民幞头），鬓边花白
+- 绛红/暗金锦袍，玉带，袖口宽大绣云纹
+- 棋子（捻子而笑）；朱漆食盒（纳聘人头）；覆钵（scene_10）
+- [ink-wash/v1](../lvyiren_jia_sidao/refs/ink-wash/v1.jpg) · approved
+
+## 赵源
+
+`lvyiren_zhao_yuan` · 元延祐钱塘；前世为南宋贾府苍头 · [角色档案](../lvyiren_zhao_yuan/character.yaml)
+
+- 清瘦长脸，眉目温和，二十上下书生相
+- 高瘦，肩背微含，独居书生的安静姿态
+- 束发网巾，无冠
+- 上衣下裤的短褐短打——及胯的灰褐窄袖短衫，束腰带，下为灯笼裤束口，系深褐围裙；绝不是及踝长袍、不是直裰、不是道袍
+- 玳瑁脂盒（前世信物）；棋枰白子（现实线）
+- 外观变体 `cangtou` · 前世苍头（灰褐短打上衣+裤、围裙、托煎茶盘；仅 scene_5-7 前世线；面部、发型、身量与 base 完全同一人）
+- [ink-wash/v1](../lvyiren_zhao_yuan/refs/ink-wash/v1.jpg) · approved
+- [ink-wash/v2](../lvyiren_zhao_yuan/refs/ink-wash/v2.jpg) · superseded
+- [ink-wash/v3](../lvyiren_zhao_yuan/refs/ink-wash/v3.jpg) · superseded
+- [ink-wash/v4](../lvyiren_zhao_yuan/refs/ink-wash/v4.jpg) · approved
+
+## 公子之父
+
+`maifen_fuqin` · 南朝宋·江南富户宅院与集市（《幽明录·买粉儿》） · [角色档案](../maifen_fuqin/character.yaml)
+
+- 五十岁上下的中年男子，方圆脸，眉目稳重，唇上留短须，神情慈爱而忧伤
+- 身量中等，肩宽，站坐都很端正
+- 黑发夹杂灰白，束发戴一顶素色巾帽
+- 深褐色交领宽袖长袍，内露米白中衣领，腰束深色布带，脚穿黑布履
+- 一只从木箱中取出的微旧白色胡粉纸包
+- [gongbi/v1](../maifen_fuqin/refs/gongbi/v1.png) · approved
+
+## 公子
+
+`maifen_gongzi` · 南朝宋·江南集市与富户宅院（《幽明录·买粉儿》） · [角色档案](../maifen_gongzi/character.yaml)
+
+- 二十岁上下的年轻男子，面容清秀，肤色白皙，眉眼温和，双颊容易泛红
+- 身量中等偏瘦，肩背挺直，站姿略显拘谨，双手常拢在袖中或攥着铜钱
+- 乌黑头发全部束起，头顶挽小髻，以一根素色布带系住，鬓角整齐
+- 浅青色交领宽袖长衫，内露素白中衣领口，腰系同色布带，下穿深青色长裤，脚穿布履
+- 一包折好的白色胡粉纸包
+- 几枚磨得发亮的铜钱
+- [gongbi/v1](../maifen_gongzi/refs/gongbi/v1.png) · approved
+
+## 县令
+
+`maifen_guanyuan` · 南朝宋·县衙官署（《幽明录·买粉儿》） · [角色档案](../maifen_guanyuan/character.yaml)
+
+- 四十多岁的男子，清瘦长脸，眉宇沉稳，神情严肃
+- 身量中等，端坐时脊背笔直，双肩平阔
+- 黑发束起，头戴黑色进贤冠
+- 深藏青色宽袖官服长袍，领口镶浅色缘边，腰束革带，脚穿黑履
+- 案上的白色胡粉纸包
+- 案头的毛笔与砚台
+- [gongbi/v1](../maifen_guanyuan/refs/gongbi/v1.png) · approved
+
+## 公子之母
+
+`maifen_muqin` · 南朝宋·江南富户宅院与官署（《幽明录·买粉儿》） · [角色档案](../maifen_muqin/character.yaml)
+
+- 四十五六岁的中年妇人，面容端庄温和，眼角有细纹，双眉常含忧色
+- 身量适中，体态端庄，坐时脊背挺直
+- 黑发夹灰，向后挽成妇人发髻，插一支素银簪
+- 灰蓝色交领宽袖长衫，腰束深色布带，下穿赭色长裙，脚穿素面绣履
+- 无
+- [gongbi/v1](../maifen_muqin/refs/gongbi/v1.png) · approved
+
+## 卖胡粉女子
+
+`maifen_nvzi` · 南朝宋·江南集市粉铺（《幽明录·买粉儿》） · [角色档案](../maifen_nvzi/character.yaml)
+
+- 十八九岁的年轻女子，容貌美丽，鹅蛋脸，眉眼清秀，眼神温和而机敏
+- 身量纤细，站姿端正，常隔柜而立，抬手递粉时动作轻稳
+- 乌黑长发挽成南朝女子发髻，插一支素色木簪，鬓边垂下几缕碎发
+- 藕色交领短襦，素白袖口，腰系浅色布带，下穿素色长裙，脚穿布履
+- 折好的白色小纸包（胡粉）
+- 舀粉的小竹匙
+- 敞口青瓷粉罐
+- [gongbi/v1](../maifen_nvzi/refs/gongbi/v1.png) · approved
 
 ## 卖油人
 
@@ -794,6 +1007,20 @@
 - [manga/v1](../older_woman_01/refs/manga/v1.jpg) · approved
 - [watercolor/v1](../older_woman_01/refs/watercolor/v1.jpg) · candidate
 
+## 公园里的「王子」（褴褛流浪汉）
+
+`park_prince_01` · 1906 年纽约，麦迪逊广场公园一带的九月夜（欧·亨利《哈里发、爱神和时钟》原著年代） · [角色档案](../park_prince_01/character.yaml)
+
+- 中年（四十至五十），下巴与两颊布满两周未刮的短胡茬——2–3 毫米短茬，灰、棕、红、黄绿四色混杂，像歌舞剧合唱队凑出来的；明确不是络腮胡、不是长须、不是白胡子；眼角带笑，眼神温和有教养，与褴褛外表反差
+- 灰白夹杂的乱发，压在一顶破旧礼帽下，帽檐脱线
+- 中年清瘦身形，坐卧皆有与乞丐身份不符的挺拔与庄重；报出名号时欠身、手按胸口
+- 层层叠叠打补丁的旧破衣，磨穿起毛、肘部与领口磨得发亮的粗呢旧外套，破领口敞开；整体是收破烂的都拒收的褴褛，不是一件体面完好的大衣
+- 一顶破得「世上无人有钱戴」的旧礼帽
+- 一双烂到再高明的修鞋匠也无能为力的鞋：鞋面开裂、鞋头磨穿露出草屑，明确不是完好油亮的皮鞋
+- 清晨长椅上手里攥着的一张皱巴巴五十美元钞票（尾声标记）
+- [film-noir/v1](../park_prince_01/refs/film-noir/v1.jpg) · candidate
+- [film-noir/v2](../park_prince_01/refs/film-noir/v2.jpg) · candidate
+
 ## 里普利·吉文斯
 
 `puma_givens` · 1900 年代前后的德克萨斯南部努埃塞斯河草原（欧·亨利原著年代） · [角色档案](../puma_givens/character.yaml)
@@ -851,6 +1078,126 @@
 - 素色棉布长裙、米色棉袖，家常装束；只容一枚小银耳环
 - 手里编到一半的灯心草席；廊上后来多出的软垫椅与客厅圆桌
 - [woodcut/v1](../puma_queen/refs/woodcut/v1.jpg) · approved
+
+## 梁公
+
+`qigui_lianggong` · 清初·扬州（《聊斋志异·棋鬼》改编） · [角色档案](../qigui_lianggong/character.yaml)
+
+- 五十上下男子，方面阔额，眉目温和有威，蓄修剪整齐的短须，眼神沉稳
+- 身量中等偏壮，站姿挺拔，常俯身观棋或欠身让座，动作从容
+- 灰黑掺半的头发绾髻，居家不冠，鬓角见霜
+- 褐色直裰长袍，素色绦带束腰，袖口宽博，足蹬皂靴；无补丁、料子挺括，是全片衣着最齐整的人
+- 山顶石桌上的棋笥与酒壶（多镜）；厅堂木椅与合盖木棋罐（scene_22/26）
+- [ink-wash/v1](../qigui_lianggong/refs/ink-wash/v1.jpg) · approved
+
+## 马成
+
+`qigui_macheng` · 清初·梁府马夫兼冥间勾役（《聊斋志异·棋鬼》改编） · [角色档案](../qigui_macheng/character.yaml)
+
+- 四十上下男子，肤色深，面庞敦实，浓眉，下颌宽厚，少言，答话时垂目
+- 肩宽背厚，手大指粗，站姿笔直，双手常垂在身侧或贴腿
+- 黑发绾髻罩青布巾，巾角向后
+- 青灰粗布短衣，扎袖口，腰束布带，下身缚裤绑腿，足蹬麻鞋；衣料粗硬带磨损，无补丁
+- 阳间：马缰、料桶；阴间当差：搭肩麻绳（勾魂索）与盖朱印的公文卷（scene_14/24）
+- [ink-wash/v1](../qigui_macheng/refs/ink-wash/v1.jpg) · approved
+
+## 棋鬼书生
+
+`qigui_shusheng` · 清初·湖襄书生（《聊斋志异·棋鬼》改编） · [角色档案](../qigui_shusheng/character.yaml)
+
+- 三十上下男子，清瘦苍白，颧骨微凸，眉目温和娟秀，神情易从谦抑翻成炽热；面上无须，下颌光洁，全片任何镜头都不得给书生画胡须
+- 身形单薄颀长，肩窄背微弓，立于局侧时前倾俯身，久站不动
+- 稀疏乱发束一小髻，以褪色布带缠束，鬓发干枯
+- 灰白旧布长衫，补丁摞补丁（肩、肘、膝最密），补丁一律用同色系旧布（灰、赭、墨），针脚粗线可见，绝不用红色或其他鲜艳颜色；衣色磨得发白但干净无污；磨穿的布鞋露出脚趾侧
+- 无。全场唯一一无所有的人；棋子只在别人递给他时才在手中（scene_5 拈子）
+- [ink-wash/v1](../qigui_shusheng/refs/ink-wash/v1.jpg) · superseded
+- [ink-wash/v2](../qigui_shusheng/refs/ink-wash/v2.jpg) · approved
+
+## 陈父
+
+`qiuliyu_chenfu` · 清代·淮南山村酒肆 · [角色档案](../qiuliyu_chenfu/character.yaml)
+
+- 六旬上下面目，五官与陈绮同型而苍老（面貌似绿琴），蓄短须
+- 微驼，常坐酒炉侧，动作缓慢持重
+- 花白发髻束顶，包深色头巾
+- 赭褐色粗布短襦，深色围裙，布鞋——酒肆劳作装束
+- 酒提与陶酒瓮（scene_12、13 瓮间）；铜钱（scene_12 掷钱旧曲的呼应取消后仍可入画）
+- [gongbi/v1](../qiuliyu_chenfu/refs/gongbi/v1.jpg) · approved
+- [ink-wash/v1](../qiuliyu_chenfu/refs/ink-wash/v1.jpg) · approved
+
+## 陈绮（字绿琴）
+
+`qiuliyu_chenqi` · 清代·淮南禹迹山 → 粤西 → 淮南 · [角色档案](../qiuliyu_chenqi/character.yaml)
+
+- 二十岁上下青年书生，面容清秀文气，眉眼端正，肤色白净
+- 偏瘦挺直，书生仪态，落魄时衣衫尘泥仍不佝偻
+- 乌发束顶，布带系髻，鬓角整齐；成婚一场着簇新冠带
+- 洗旧浅青交领长衫，素白中衣领口，青布腰带；落魄期同一身衣衫沾泥——全片一身衣，靠新旧脏净区分阶段
+- 柳条编织的圆提梁书箱（箱身见柳条编织纹理，是旧式筐箱，绝非木质手提箱）；舅之灵柩/短碑（scene_3、8）
+- [gongbi/v1](../qiuliyu_chenqi/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../qiuliyu_chenqi/refs/gongbi/v2.jpg) · approved
+- [ink-wash/v1](../qiuliyu_chenqi/refs/ink-wash/v1.jpg) · approved
+
+## 黄叟（麻面老翁）
+
+`qiuliyu_huangsou` · 清代·粤西麻风局 → 淮南途中 · [角色档案](../qiuliyu_huangsou/character.yaml)
+
+- 麻面老叟——面部布满凹陷的麻点瘢痕（麻面是识别特征，必须清晰画出，正面视角尤须可见），颧骨清癯，目光平和慈悲不狰狞
+- 清瘦高个，健步如飞（唾涂符咒后），行路时吹箫
+- 灰白发髻，须发疏乱
+- 灰褐补丁旧袍，草绳腰带，草鞋
+- 洞箫（识别道具，必画）
+- [gongbi/v1](../qiuliyu_huangsou/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../qiuliyu_huangsou/refs/gongbi/v2.jpg) · approved
+- [ink-wash/v1](../qiuliyu_huangsou/refs/ink-wash/v1.jpg) · approved
+
+## 邱丽玉
+
+`qiuliyu_liyu` · 清代·粤西边地 → 淮南山村 · [角色档案](../qiuliyu_liyu/character.yaml)
+
+- 十六岁少女，鹅蛋脸，眉目浓艳鲜丽（明艳动人，非素淡），唇色红润；病发期转苍白干枯，愈后容光焕发如花如月
+- 纤细身量，行止端庄守礼，病中佝偻搔爬，愈后挺直
+- 新婚头戴金色凤冠（凤鸟形金冠、垂珠流苏），乌发全挽入冠——凤冠必画；病发期无冠、发丝卷曲枯黄散乱；愈后长发垂顺如云
+- 主造型（新婚）：大正红色大袖嫁衣（衣面大红，金银线绣缠枝花；大红是不可更换的识别色，不可改为青绿），头戴金色凤冠垂珠——A 造型用于 scene_1-8；病发造型：灰褐粗布旧衣、无饰无冠——B 造型用于 scene_9-15；痊愈造型：锦裳或一品命妇服色——C 造型用于 scene_15-18
+- 剪烛用的锡烛台（scene_1）；缝入门巷地址的随身衣缝（scene_7）
+- 外观变体 `qiuliyu_liyu__bingfa` · 病发（麻风局至蛇酒之前）
+- 外观变体 `qiuliyu_liyu__yu` · 痊愈与一品命妇
+- [gongbi/v1](../qiuliyu_liyu/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../qiuliyu_liyu/refs/gongbi/v2.jpg) · approved
+- [gongbi/v3](../qiuliyu_liyu/refs/gongbi/v3.jpg) · superseded
+- [gongbi/v4](../qiuliyu_liyu/refs/gongbi/v4.jpg) · superseded
+- [gongbi/v5](../qiuliyu_liyu/refs/gongbi/v5.jpg) · approved
+- [gongbi/v6](../qiuliyu_liyu/refs/gongbi/v6.jpg) · approved
+- [ink-wash/v1](../qiuliyu_liyu/refs/ink-wash/v1.jpg) · approved
+- [ink-wash/v2](../qiuliyu_liyu/refs/ink-wash/v2.jpg) · superseded
+- [ink-wash/v3](../qiuliyu_liyu/refs/ink-wash/v3.jpg) · approved
+- [ink-wash/v4](../qiuliyu_liyu/refs/ink-wash/v4.jpg) · superseded
+- [ink-wash/v5](../qiuliyu_liyu/refs/ink-wash/v5.jpg) · approved
+
+## 邱翁
+
+`qiuliyu_qiuweng` · 清代·粤西边地富室 · [角色档案](../qiuliyu_qiuweng/character.yaml)
+
+- 五十岁上下伟丈夫，长髯过腹，神情由矜持豪爽到愧悔萎缩
+- 高大威严，立阶上的主人家仪态；结尾惊伏叩拜的反差
+- 黑白相间长发束顶，长髯过腹（识别特征，必须画出）
+- 青绿团花宽袖长袍（暗团纹，朱红袖口），皂靴——富室主人体面（定妆设定，以 v1 实拍为准）
+- 朱提五百金（婚约聘资，scene_5 提及）；锦囊绮裙花钿（scene_16 为女妆出）
+- [gongbi/v1](../qiuliyu_qiuweng/refs/gongbi/v1.jpg) · approved
+- [ink-wash/v1](../qiuliyu_qiuweng/refs/ink-wash/v1.jpg) · approved
+
+## 司空浑
+
+`qiuliyu_sikong` · 清代·粤西郭东 · [角色档案](../qiuliyu_sikong/character.yaml)
+
+- 颁白老叟（头发花白），面色赤红明显（常年饮酒的酱赤色），唇上与颏下只有极短髭须（胡须短而不逾一寸，绝非长须垂胸），眼神精明外露
+- 矮壮，出手阔绰有德色，市井气息
+- 颁白（花白）短发挽髻；短髭短髯——胡须极短，绝不下垂
+- 赭红布袍（面色赤红同系），深色腰带，布鞋
+- 绨袍一袭（赠陈绮，scene_4）；荐书函（scene_4）
+- [gongbi/v1](../qiuliyu_sikong/refs/gongbi/v1.jpg) · superseded
+- [gongbi/v2](../qiuliyu_sikong/refs/gongbi/v2.jpg) · approved
+- [ink-wash/v1](../qiuliyu_sikong/refs/ink-wash/v1.jpg) · approved
 
 ## 罗睺
 
@@ -962,6 +1309,35 @@
 - 褪色的浅色旧毡帽（浅帽，帽檐软塌）、卷起袖口的粗布衬衫、浅褐马甲、洗得发白的牛仔裤
 - 肩上的帆布钱袋，袋口用麻绳扎紧
 - [flat-vector/v1](../roads_tidball/refs/flat-vector/v1.jpg) · approved
+
+## 公主 The Princess
+
+`sh_princess` · 1840s European spa-town royalty · [角色档案](../sh_princess/character.yaml)
+
+- Front view facing the viewer in the first pose, composed piercing gaze, dark hair in a courtly updo, faint cold smile
+- Identical deep-teal satin evening gown in every view, holding the same folded fan in the right hand in every view
+- [surrealism/v1](../sh_princess/refs/surrealism/v1.jpg) · superseded
+- [surrealism/v2](../sh_princess/refs/surrealism/v2.jpg) · approved
+
+## 学者 The Learned Man
+
+`sh_scholar` · 1840s Europe, northern scholar adrift in a warm southern town · [角色档案](../sh_scholar/character.yaml)
+
+- Around 40, clean-shaven with light grey stubble, no full beard, gaunt hollow cheeks, short grey-streaked hair, tired gentle deep-set eyes, lean build
+- Worn dark grey frock coat, crumpled white shirt, no cravat, scuffed boots
+- Casts no shadow at all; clean bare ground beneath his feet and a plain empty studio floor in every view
+- [surrealism/v1](../sh_scholar/refs/surrealism/v1.jpg) · superseded
+- [surrealism/v2](../sh_scholar/refs/surrealism/v2.jpg) · approved
+
+## 影子 The Shadow
+
+`sh_shadow` · 1840s Europe, parvenu wealth · [角色档案](../sh_shadow/character.yaml)
+
+- Extremely thin, sharp elegant features, sleek dark hair, confident cold smile
+- Black finest-cloth tailcoat, patent-leather shoes, flat opera hat held under one arm
+- Massive gold watch chain across waistcoat, diamond rings on fingers
+- Casts one dense black shadow far darker and sharper than a normal shadow
+- [surrealism/v1](../sh_shadow/refs/surrealism/v1.jpg) · approved
 
 ## 同人（友人）
 
@@ -1122,6 +1498,212 @@
 - [gongbi/v1](../wolf_02/refs/gongbi/v1.jpg) · superseded
 - [gongbi/v2](../wolf_02/refs/gongbi/v2.jpg) · approved
 
+## 古押衙
+
+`ws_gu_yaya` · 唐德宗建中年间·富平县村墅（《无双传》，薛调） · [角色档案](../ws_gu_yaya/character.yaml)
+
+- 六旬上下老人，面瘦颧高，眼小而亮，视线落在人脸上的时间比礼数长一拍
+- 精瘦干枯，坐如钉，起身无声，像一柄收在鞘里的旧刀
+- 灰白散发半束，无冠无幞，几缕垂在颊侧
+- 皂褐色宽袖旧袍，腰束麻带，袖口磨损；周身无一件饰物
+- 茶（口头禅「且吃茶」）、剑（灭口十余人）、茅山使者的书信
+- [ink-wash/v1](../ws_gu_yaya/refs/ink-wash/v1.jpg) · approved
+
+## 刘无双
+
+`ws_liu_wushuang` · 唐德宗建中年间·长安（《无双传》，薛调） · [角色档案](../ws_liu_wushuang/character.yaml)
+
+- 二十岁上下少女，姿质明艳，眉目端丽如神仙中人，神情聪慧中带一点骄矜
+- 身量纤长，行动利落，宫中岁月后举止收敛，立姿静而 neck 直
+- 未婚时唐式双环垂髻插小银梳；入宫后改高髻，素净无华饰
+- 未婚时齐胸红黄间色襦裙披帛；入宫后宫女制式窄袖襦裙，色退为青灰
+- 幼时与仙客戏弄的玩具不存在；入宫后唯一信物是假死药与运出宫的箱笼
+- 外观变体 `palace` · 入宫为宫女——同一张脸，青灰窄袖襦裙、裙色青灰无黄、素净高髻插一枚木簪、无银饰无钗、神情收敛低眉
+- [ink-wash/v1](../ws_liu_wushuang/refs/ink-wash/v1.jpg) · approved
+- [ink-wash/v2](../ws_liu_wushuang/refs/ink-wash/v2.jpg) · superseded
+- [ink-wash/v3](../ws_liu_wushuang/refs/ink-wash/v3.jpg) · approved
+
+## 王仙客
+
+`ws_wang_xianke` · 唐德宗建中年间·长安（《无双传》，薛调） · [角色档案](../ws_wang_xianke/character.yaml)
+
+- 二十二三岁青年，眉目恳挚偏瘦，眼下的执拗多于英气，久寻后添风霜
+- 清瘦挺直，常年奔波后的微驼肩，站姿前倾，像总在等人
+- 唐式幞头束发，皂色罗幞，鬓角整齐
+- 青白圆领袍，乌皮靴，腰银带；落魄讨饭期同袍改为褴褛麻衣
+- 无双的手书（「常見敕使說，富平縣古押衙」一句认路）；马
+- 外观变体 `beggar` · 雪夜讨饭（褴褛麻衣、发结冰碴）
+- [ink-wash/v1](../ws_wang_xianke/refs/ink-wash/v1.jpg) · approved
+
+## B博士
+
+`xiangqi_b_doctor` · 一九三〇年代末的奥地利（维也纳）与开往南美的邮轮 · [角色档案](../xiangqi_b_doctor/character.yaml)
+
+- 欧洲白人男性，奥地利人；白皙偏蜡黄的肤色，深眼窝，灰蓝色眼睛，高而直的鼻梁
+- 五十岁上下，面容清瘦憔悴
+- 瘦长脸，颧骨突出，双颊凹陷，下巴略尖，嘴角下垂，眼神警觉而疲惫
+- 深棕色短发向后梳理，两鬓与额角已灰白，发际线略高
+- 身形瘦削，肩背微驼，站姿拘谨，坐着时习惯双手交叠或按住膝盖
+- 剪裁朴素的浅灰色旧西装，白衬衫，深色领带
+- 右手手背上一道陈旧浅白色伤疤
+- 外观变体 `xiangqi_b_doctor__cell` · 囚室（皱白衬衫）
+- 外观变体 `xiangqi_b_doctor__hospital` · 医院（病号服）
+- [sketch/v1](../xiangqi_b_doctor/refs/sketch/v1.png) · approved
+
+## 麦康纳
+
+`xiangqi_mcconnor` · 一九三〇年代末的邮轮（从纽约开往布宜诺斯艾利斯） · [角色档案](../xiangqi_mcconnor/character.yaml)
+
+- 欧洲裔白人男性，红润的脸，蓝灰色眼睛，宽鼻
+- 五十岁上下
+- 圆脸，双下巴，浓密的棕色八字胡，脸颊微红
+- 花白短发，头顶略稀
+- 身材魁梧，肩膀宽厚，动作夸张
+- 深褐色粗呢西装，格纹马甲，浅色衬衫，暗金表链
+- 一只棕色皮夹和一条皱巴巴的白手帕
+- [sketch/v1](../xiangqi_mcconnor/refs/sketch/v1.png) · approved
+
+## 叙述者
+
+`xiangqi_narrator` · 一九三〇年代末的邮轮（从纽约开往布宜诺斯艾利斯） · [角色档案](../xiangqi_narrator/character.yaml)
+
+- 欧洲白人男性，浅色皮肤，棕色眼睛，直鼻梁
+- 四十岁上下
+- 略长的椭圆脸，面容温和，额前几缕碎发，唇上刮净
+- 棕色短发梳向一侧，鬓角整齐
+- 中等身形，肩略宽，举止沉稳，听人说话时爱微微前倾
+- 深蓝色呢料西装外套，浅灰色马甲，白衬衫，暗红色领带
+- 细金属边圆框眼镜，镜片泛浅光
+- [sketch/v1](../xiangqi_narrator/refs/sketch/v1.png) · approved
+
+## 军官
+
+`xiangqi_officer` · 一九三〇年代末的中欧 · [角色档案](../xiangqi_officer/character.yaml)
+
+- 欧洲白人男性，中欧人；苍白肤色，灰蓝色眼睛，高颧骨，薄嘴唇
+- 五十岁上下
+- 瘦长而冷硬的脸，短下巴，剃得很干净但透着青茬，表情克制
+- 深棕色短发，梳得贴头，鬓角修整
+- 中等偏瘦身形，站姿笔挺，动作僵硬
+- 深灰色粗呢西装大衣，白衬衫，深色领带
+- 夹在腋下的黑皮公文包
+- [sketch/v1](../xiangqi_officer/refs/sketch/v1.png) · approved
+
+## 米尔科·森托维奇
+
+`xiangqi_sentovic` · 一九三〇年代末的欧洲与开往南美的邮轮 · [角色档案](../xiangqi_sentovic/character.yaml)
+
+- 欧洲白人男性，南斯拉夫人；苍白肤色，深陷的黑褐色眼睛，宽鼻，方下巴
+- 三十出头
+- 方脸，额头宽，眉骨低平，眼神空洞而冷，嘴唇厚而紧抿，脸上没有表情
+- 黑色短卷发，向后梳得整齐油亮，鬓角修短
+- 身材高大结实，肩宽背直，坐姿板正，下巴微抬
+- 挺括的深灰三件套西装，白衬衫，深色领带，银质袖扣
+- 手边常放一卷折起的报纸
+- [sketch/v1](../xiangqi_sentovic/refs/sketch/v1.png) · approved
+
+## 东潭赤鲤（薛伟鱼形）
+
+`xuewei_chili` · 唐·乾元元年·青城江东潭 · [角色档案](../xuewei_chili/character.yaml)
+
+- 长身侧扁鲤鱼，通身橙红如朱，鳞缘金边，尾鳍透亮
+- 眼大而圆，眼中有人的惊惶哀求；口部开合明显
+- 腮边一道麻绳勒痕（scene_12 起）
+- 无（鱼形）
+- 无
+- [ink-wash/v1](../xuewei_chili/refs/ink-wash/v1.jpg) · approved
+
+## 雷济
+
+`xuewei_leiji` · 唐·乾元元年·蜀州青城县 · [角色档案](../xuewei_leiji/character.yaml)
+
+- 四十上下精瘦马脸，高颧骨，薄唇短须
+- 高瘦肩窄，坐时前倾
+- 皂色幞头，发际线高
+- 蓝青圆领窄袖袍，皂革带，乌皮靴；识别色＝蓝青
+- 赌具（scene_15）、筷子（scene_3/19/20）
+- [ink-wash/v1](../xuewei_leiji/refs/ink-wash/v1.jpg) · approved
+
+## 裴寮
+
+`xuewei_peiliao` · 唐·乾元元年·蜀州青城县 · [角色档案](../xuewei_peiliao/character.yaml)
+
+- 三十五岁白净方脸，八字须，眉浓易怒容
+- 中等身量厚背，倚柱闲散
+- 皂色幞头
+- 青绿圆领窄袖袍，皂革带，乌皮靴；识别色＝青绿
+- 一条卷起的短皮鞭（不是叉，不是农具）
+- [ink-wash/v1](../xuewei_peiliao/refs/ink-wash/v1.jpg) · superseded
+- [ink-wash/v2](../xuewei_peiliao/refs/ink-wash/v2.jpg) · approved
+
+## 王士良
+
+`xuewei_wangshiliang` · 唐·乾元元年·蜀州青城县 · [角色档案](../xuewei_wangshiliang/character.yaml)
+
+- 四十岁敦实圆脸浓眉，神情专注微微含笑；正常人体比例，绝不卡通化
+- 成年壮实男子体格，宽背，小臂有力，站姿沉稳
+- 粗布帻巾裹头
+- 灰褐短褐，深色布围裙，前襟灰色水渍（是水渍不是血）
+- 宽刃菜刀、磨刀石
+- [ink-wash/v1](../xuewei_wangshiliang/refs/ink-wash/v1.jpg) · superseded
+- [ink-wash/v2](../xuewei_wangshiliang/refs/ink-wash/v2.jpg) · approved
+
+## 薛伟
+
+`xuewei_xuewei` · 唐·乾元元年·蜀州青城县 · [角色档案](../xuewei_xuewei/character.yaml)
+
+- 四十五岁清瘦长脸，下颏短须贴皮不垂（绝不可画长须），眼窝深陷，面色灰白；全片同一张脸
+- 文吏身形，病中拄杖，步态虚浮
+- 浅褐布巾束发（病中家居装，不着官服）
+- 白色圆领中衣，灰褐布裤，布履；识别色＝白中衣
+- 藜杖
+- [ink-wash/v1](../xuewei_xuewei/refs/ink-wash/v1.jpg) · superseded
+- [ink-wash/v2](../xuewei_xuewei/refs/ink-wash/v2.jpg) · approved
+
+## 鱼头人（河伯使者）
+
+`xuewei_yutouren` · 唐·乾元元年·江潭水下 · [角色档案](../xuewei_yutouren/character.yaml)
+
+- 身长数尺鲤鱼头人身，肩下披鳞甲纹
+- 鲤口开合如诵诏，鱼眼威严不眨
+- 无（鱼头）
+- 水色宽袖长袍衣纹如波，腰束玉带
+- 黄绢诏书，骑青黑大鲵
+- [ink-wash/v1](../xuewei_yutouren/refs/ink-wash/v1.jpg) · approved
+
+## 张弼
+
+`xuewei_zhangbi` · 唐·乾元元年·蜀州青城县 · [角色档案](../xuewei_zhangbi/character.yaml)
+
+- 二十五岁瘦长脸无须，神色淡漠不耐
+- 精瘦敏捷，单手提物大步走
+- 皂布幞头裹得潦草
+- 本色麻布短衣束腰扎袖，麻鞋绑腿
+- 麻绳
+- [ink-wash/v1](../xuewei_zhangbi/refs/ink-wash/v1.jpg) · approved
+
+## 赵乾
+
+`xuewei_zhaoqian` · 唐·乾元元年·青城江 · [角色档案](../xuewei_zhaoqian/character.yaml)
+
+- 三十岁黝黑方脸，风霜纹深，短髭
+- 精悍，蹲踞船头收线
+- 斗笠下盘布巾
+- 棕褐草编蓑衣，深灰短衣，赤脚
+- 钓竿香饵钓钩、麻绳
+- [ink-wash/v1](../xuewei_zhaoqian/refs/ink-wash/v1.jpg) · approved
+
+## 邹滂
+
+`xuewei_zoupong` · 唐·乾元元年·蜀州青城县 · [角色档案](../xuewei_zoupong/character.yaml)
+
+- 五十上下圆脸微胖，络腮短须，眼细有神
+- 微胖宽肩，坐姿松散倚坐
+- 皂色软脚幞头，鬓角花白
+- 深青圆领窄袖袍，皂革带，乌皮靴；识别色＝深青
+- 赌具（樗蒲/骰盅，scene_15）、筷子（scene_3/19/20）
+- [ink-wash/v1](../xuewei_zoupong/refs/ink-wash/v1.jpg) · approved
+
 ## 黄狗（叙述者「我」）
 
 `yellow_dog` · 1906 年纽约，廉价公寓三层（欧·亨利原著年代） · [角色档案](../yellow_dog/character.yaml)
@@ -1135,6 +1717,51 @@
 - 尾巴尖折了两英寸（躲弹簧门留下的）
 - [sketch/v1](../yellow_dog/refs/sketch/v1.png) · approved
 
+## 韩师厚
+
+`yiniang_hanshihou` · 北宋末·京师 → 南渡江南 → 金占燕山 · [角色档案](../yiniang_hanshihou/character.yaml)
+
+- 三十上下士人，长脸修目，短须，眉宇沉郁；丧妻后形容清减，全片同一张脸
+- 士人风仪，行止端整；读信、街头痛认、荒宅踰垣时的执念体态
+- 皂色幞头束发，宋制士人常服头
+- 青灰交领右衽襕衫（领缘上绕至右腋下，绝不可画成圆领、盘扣或立领），素白中衣领口外翻，布质深色腰带打结垂穗（不用金属扣饰革带），乌皮靴；scene_5 燕山夜市外罩深褐厚袍（北地寒夜）。青灰是识别色，全片一身衣，以新旧脏净区分阶段
+- 绝笔信笺（全片核心道具，scene_1/3/4/6/16——改编新增；底本对应物是酒楼壁间留题）
+- [ink-wash/v1](../yiniang_hanshihou/refs/ink-wash/v1.jpg) · superseded
+- [ink-wash/v2](../yiniang_hanshihou/refs/ink-wash/v2.jpg) · approved
+
+## 洪皓
+
+`yiniang_honghao` · 南宋·金国（建炎三年出使，被扣十五年） · [角色档案](../yiniang_honghao/character.yaml)
+
+- 六旬文官，须发花白，颧骨清峻，面容坚忍疲惫
+- 披裘独坐北地驿馆小窗内，脊背挺直而气象萧索；墙上刻痕记年
+- 花白发髻束网巾
+- 深褐裘袍、玄色风帽，窗内油灯暖光下的旧官服气
+- 墙上十五道炭条刻痕（scene_11）
+- [ink-wash/v1](../yiniang_honghao/refs/ink-wash/v1.jpg) · approved
+
+## 洪迈
+
+`yiniang_hongmai` · 南宋·临安书房 · [角色档案](../yiniang_hongmai/character.yaml)
+
+- 中年文官，清癯长脸，短须，目光专注沉静；与洪皓同型而年轻一代
+- 伏案写小楷，案头与满地字纸堆积如雪，笔悬将落
+- 纱帽或裹巾，中年士人发式
+- 皂缘交领士袍、深色头巾，书房常服
+- 散落如雪的字纸条、小楷笔（scene_12，《夷坚志》编纂意象）
+- [ink-wash/v1](../yiniang_hongmai/refs/ink-wash/v1.jpg) · approved
+
+## 意娘
+
+`yiniang_yiniang` · 北宋末·太原 → 金占燕山 · [角色档案](../yiniang_yiniang/character.yaml)
+
+- 二十岁上下少妇，端秀鹅蛋脸，杏眼，眉目沉静含忧，唇色淡；同脸贯穿市集、魂现各镜
+- 身量纤长，行止克制隐忍：人前敛容、见亲人不敢公唤、只举目相引；刚烈处见「义不受辱」的决绝
+- 宋式乌发高髻，素银或木饰，无华冠；魂现造型同髻
+- 主造型（scene_2、5）：暗紫色素缎褙子——暗紫是不可更换的识别色（底本「衣紫」），颈间缠一圈素帛（底本「以帛擁項」，遮掩自刭伤痕，识别特征必画），素白中衣，青绢腰带。幽灵造型（scene_8）：暗色粗麻衣，轮廓泛青白微光，同脸同髻——粗麻与紫衣的反差是「生人／亡魂」的视觉开关
+- 壁间题字的笔（scene_1 信笺意象）；佩饰金马盂（底本「佩金馬盂」，嚴校疑「盂」字有误，取佩饰义，可虚化为金色腰佩）
+- [ink-wash/v1](../yiniang_yiniang/refs/ink-wash/v1.jpg) · approved
+
 ## 青年男性 01（细高个）
 
 `young_man_01` · 20 世纪初的纽约格林威治村 · [角色档案](../young_man_01/character.yaml)
@@ -1145,8 +1772,11 @@
 - 浅灰三件套西装、同色马甲、浆硬白衬衫领、深色领带
 - 一根乌木手杖
 - 塞在内袋的旧怀表
+- 外观变体 `young_man_01__evening` · 黑色晚礼服（1906 年纽约之夜）
 - [manga/v1](../young_man_01/refs/manga/v1.jpg) · approved
 - [watercolor/v1](../young_man_01/refs/watercolor/v1.jpg) · candidate
+- [film-noir/v1](../young_man_01/refs/film-noir/v1.jpg) · candidate
+- [film-noir/v2](../young_man_01/refs/film-noir/v2.jpg) · candidate
 
 ## 青年男性 02（高瘦侧分）
 
@@ -1228,3 +1858,19 @@
 - 褐色圆领缺胯袍，腰束革带挂小囊，下身缚裤绑腿，足蹬麻鞋；外罩灰布披风
 - 褡裢；一个多月后再宿时行囊里多出依样刻的木人木牛和一包自烙烧饼（换饼局的钥匙）
 - [gongbi/v1](../zhao_jihe/refs/gongbi/v1.jpg) · approved
+
+## 少年 The Young Man
+
+`zn_boy` · 1886 Russian estate winter · [角色档案](../zn_boy/character.yaml)
+
+- Front view facing the viewer in the first pose, young man about twenty, dark slightly unruly hair under a fur cap, quick teasing smile that never quite becomes an answer
+- Identical dark-brown sheepskin coat with high collar in every view, grey fur cap in every view, leather gloves he can look at instead of answering
+- [impressionism/v1](../zn_boy/refs/impressionism/v1.jpg) · approved
+
+## 娜坚卡 Nadenka
+
+`zn_nadezhda` · 1886 Russian estate winter · [角色档案](../zn_nadezhda/character.yaml)
+
+- Front view facing the viewer in the first pose, young girl about sixteen, rosy wind-bitten cheeks, bright laughing eyes that carry fear at the same time, light brown hair tucked under her cap
+- Identical pale-blue wool coat with fur trim at collar and cuffs in every view, deep-red knitted cap and long red scarf in every view, wool mittens
+- [impressionism/v1](../zn_nadezhda/refs/impressionism/v1.jpg) · approved

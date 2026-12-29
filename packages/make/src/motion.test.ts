@@ -1,6 +1,7 @@
 import { inspectClip } from "./motion-qa.js";
 import { it, expect, vi } from "vitest";
 import {
+  existsSync,
   mkdtempSync,
   mkdirSync,
   writeFileSync,
@@ -21,6 +22,90 @@ it("keeps diagrams static and locks portrait motion", () => {
   expect(plan.camera.lens).toBe("50mm");
   expect(plan.prompts[0]).toMatch(/0-2s.*2-4s.*4-6s/);
   expect(plan.negative).toHaveLength(5);
+});
+
+it("motion:true forces a static-verb scene and the budget skips the rest", async () => {
+  const root = mkdtempSync(path.join(tmpdir(), "motion-budget-"));
+  try {
+    for (const dir of ["storyboard", "assets/images"])
+      mkdirSync(path.join(root, dir), { recursive: true });
+    writeFileSync(
+      path.join(root, "storyboard/storyboard.yaml"),
+      JSON.stringify({
+        project: { width: 640, height: 360 },
+        scenes: [
+          {
+            id: "scene-01",
+            duration: 10,
+            motion: true,
+            visual: { component: "ImageBackground" },
+          },
+          {
+            id: "scene-02",
+            duration: 10,
+            motion: true,
+            visual: { component: "ImageBackground" },
+          },
+        ],
+      }),
+    );
+    const frame = (n: number) =>
+      path.join(root, `assets/images/scene_${n}.jpg`);
+    const create = (input: string, target: string, frames: number) =>
+      execFileSync("ffmpeg", [
+        "-v",
+        "error",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        input + ":s=640x360:r=5",
+        "-frames:v",
+        String(frames),
+        target,
+      ]);
+    create("testsrc2=d=5", frame(1), 1);
+    create("testsrc2=d=5", frame(2), 1);
+    const clip = path.join(root, "sample.mp4");
+    create("testsrc2=d=5", clip, 25);
+    // Both visuals lack motion verbs — only `motion: true` puts them in.
+    const article = {
+      frontmatter: {},
+      scenes: [
+        { visual: "宅门前的石狮", motion: true },
+        { visual: "庭院深锁", motion: true },
+      ],
+    } as unknown as ParsedArticle;
+    const generate = vi.fn(async () => ({
+      bytes: readFileSync(clip),
+      contentType: "video/mp4" as const,
+    }));
+    // 10 s per scene (two 5 s clips); the cap admits the first only.
+    const logs = await generateMotion(
+      root,
+      article,
+      { name: "test", generate },
+      { budgetSec: 10 },
+    );
+    expect(logs).toContain("scene_2 skipped: motion budget 10/10s (needs 10s)");
+    expect(logs).toContain("motion budget: 10/10s");
+    expect(existsSync(path.join(root, "assets/ai-video/scene_1.mp4"))).toBe(
+      true,
+    );
+    expect(existsSync(path.join(root, "assets/ai-video/scene_2.mp4"))).toBe(
+      false,
+    );
+    expect(generate).toHaveBeenCalledTimes(
+      JSON.parse(
+        readFileSync(
+          path.join(root, "assets/ai-video/scene_1.mp4.motion.json"),
+          "utf8",
+        ),
+      ).plan.prompts.length,
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 it("checks frames before spending, chains clips, caches and preserves external files", async () => {
   const root = mkdtempSync(path.join(tmpdir(), "motion-"));

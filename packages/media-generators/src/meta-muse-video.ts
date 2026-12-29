@@ -77,6 +77,7 @@ interface MuseJob {
  */
 export class MetaMuseVideoProvider implements VideoProvider {
   readonly name: string = "meta-muse-video";
+  readonly acceptsInlineReferences: boolean = true;
 
   constructor(private readonly options: MetaMuseVideoProviderOptions = {}) {}
 
@@ -152,10 +153,13 @@ export class MetaMuseVideoProvider implements VideoProvider {
         );
       }
       await sleep(pollIntervalMs);
-      const poll = await fetch(`${API_BASE}/videos/${encodeURIComponent(jobId)}`, {
-        headers,
-        signal: AbortSignal.timeout(remainingMs(deadline)),
-      });
+      const poll = await fetch(
+        `${API_BASE}/videos/${encodeURIComponent(jobId)}`,
+        {
+          headers,
+          signal: AbortSignal.timeout(remainingMs(deadline)),
+        },
+      );
       if (!poll.ok) {
         throw new Error(
           `Meta Muse poll ${poll.status}: ${(await poll.text()).slice(0, 300)}`,

@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: ws_gu_yaya
+name: 古押衙
+identity:
+  era_region: 唐德宗建中年间·富平县村墅（《无双传》，薛调）
+  role: 富平县押衙，退居村墅的奇人；人人间有心人，茅山异术的委托人
+anchors:
+  face_shape:
+    value: 六旬上下老人，面瘦颧高，眼小而亮，视线落在人脸上的时间比礼数长一拍
+    basis: inferred
+    note: 原文无面相记载；「人間有心人」「殺卻也，且吃茶」的静与狠由台词推断
+  silhouette:
+    value: 精瘦干枯，坐如钉，起身无声，像一柄收在鞘里的旧刀
+    basis: inferred
+    note: 押衙武职出身+村墅隐居的体格推断
+  hair:
+    value: 灰白散发半束，无冠无幞，几缕垂在颊侧
+    basis: inferred
+    note: 退居村墅、不拘礼数的身份推断
+  costume:
+    value: 皂褐色宽袖旧袍，腰束麻带，袖口磨损；周身无一件饰物
+    basis: inferred
+    note: 村墅隐者的俭素定妆
+  props:
+    value: 茶（口头禅「且吃茶」）、剑（灭口十余人）、茅山使者的书信
+    basis: sourced
+    source: 《无双传》「且吃茶」「殺卻也」「冤死者十餘人」
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-29T19:30:00.372Z

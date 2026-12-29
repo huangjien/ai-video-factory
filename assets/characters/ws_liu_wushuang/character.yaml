@@ -1,0 +1,50 @@
+schema: character-profile/1
+id: ws_liu_wushuang
+name: 刘无双
+identity:
+  era_region: 唐德宗建中年间·长安（《无双传》，薛调）
+  role: 大臣刘震独女，后籍没入宫为宫女；与表兄王仙客青梅竹马
+anchors:
+  face_shape:
+    value: 二十岁上下少女，姿质明艳，眉目端丽如神仙中人，神情聪慧中带一点骄矜
+    basis: sourced
+    source: 《无双传》「姿質明艷，若神仙中人」「無雙端麗聰慧」
+  silhouette:
+    value: 身量纤长，行动利落，宫中岁月后举止收敛，立姿静而 neck 直
+    basis: inferred
+    note: 原文无身形记载；由大家闺秀到宫女收敛之态的剧情推断
+  hair:
+    value: 未婚时唐式双环垂髻插小银梳；入宫后改高髻，素净无华饰
+    basis: inferred
+    note: 唐代贵族少女常制；入宫籍没后饰物从俭为定妆设定
+  costume:
+    value: 未婚时齐胸红黄间色襦裙披帛；入宫后宫女制式窄袖襦裙，色退为青灰
+    basis: inferred
+    note: 建中年间贵族女服常制；籍没入宫的衣色降等由剧情推断
+  props:
+    value: 幼时与仙客戏弄的玩具不存在；入宫后唯一信物是假死药与运出宫的箱笼
+    basis: sourced
+    source: 《无双传》「茅山使者回」「令罐子盛无双，以苇席瘞之」情节道具
+variants:
+  - id: palace
+    label: 入宫为宫女——同一张脸，青灰窄袖襦裙、裙色青灰无黄、素净高髻插一枚木簪、无银饰无钗、神情收敛低眉
+    anchors: {}
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-29T19:29:59.927Z
+  - style: ink-wash
+    version: v2
+    variant: palace
+    status: superseded
+    file: refs/ink-wash/v2.jpg
+  - style: ink-wash
+    version: v3
+    variant: palace
+    status: approved
+    file: refs/ink-wash/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-29T19:31:09.750Z

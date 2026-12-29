@@ -49,6 +49,7 @@ export function inspectClip(
   seconds: number,
   width: number,
   height: number,
+  options: { checkPalette?: boolean } = {},
 ) {
   const issues = new Set<string>();
   let data: Buffer, meta;
@@ -142,7 +143,7 @@ export function inspectClip(
   }
   if (longest >= 10) issues.add("frozen motion");
   if (flashes >= 2) issues.add("brightness flicker");
-  if (drift > (data.length / 3072) * 0.5)
+  if (options.checkPalette !== false && drift > (data.length / 3072) * 0.5)
     issues.add("palette drift from keyframe");
   return {
     issues: [...issues],

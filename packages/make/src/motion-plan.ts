@@ -5,7 +5,20 @@ const avoid = {
   buildings: "warped architecture, melting walls, shifting perspective",
   ink: "photorealism, changing brushwork, palette drift",
 };
-export function planMotion(visual: string, style: string, seconds: number) {
+export interface MotionPlan {
+  dynamic: boolean;
+  camera: { shot: string; lens: string; movement: string };
+  negative: string[];
+  /** Seconds per generated clip — the clips stitch back to the scene. */
+  durationSec: number;
+  prompts: string[];
+}
+
+export function planMotion(
+  visual: string,
+  style: string,
+  seconds: number,
+): MotionPlan {
   if (!Number.isFinite(seconds) || seconds <= 0)
     throw Error("Invalid scene duration");
   const people =

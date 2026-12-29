@@ -55,6 +55,9 @@ const AGENT_ENV_KEYS = [
   "CLAUDECODE",
   "VIDEO_ASK_ENV",
   "VIDEO_ASK",
+  // The judge's quota probe reads the Token Plan only when this key is
+  // set — keep it out of tests so the probe never touches the network.
+  "MINIMAX_API_KEY",
 ] as const;
 
 beforeAll(async () => {

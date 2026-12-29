@@ -42,6 +42,9 @@ vi.mock("@video/llm", async (importOriginal) => {
     ...actual,
     GeminiProvider: makeFake("gemini"),
     OpenAIProvider: makeFake("openai"),
+    // The seats-override test seats glm; no other case does, and a real
+    // GLMProvider would leave the test for the network.
+    GLMProvider: makeFake("glm"),
   };
 });
 
@@ -91,9 +94,7 @@ function reply(
       retells.map((n) => [n, { film: films[0]!, why: "the same question" }]),
     ),
     why: new Map(Object.entries(why).map(([n, reason]) => [Number(n), reason])),
-    scores: new Map(
-      Object.entries(filled).map(([n, s]) => [Number(n), s]),
-    ),
+    scores: new Map(Object.entries(filled).map(([n, s]) => [Number(n), s])),
   };
 }
 
@@ -593,9 +594,7 @@ it.each(outcomes)(
           rank: 1,
           eligible: true,
           absolute: 82,
-          absolute_by: Object.fromEntries(
-            serving.map((judge) => [judge, 82]),
-          ),
+          absolute_by: Object.fromEntries(serving.map((judge) => [judge, 82])),
           absolute_spread: 0,
         },
       });
@@ -682,6 +681,33 @@ it("does not call a seat that has no key, and still ranks", async () => {
       editors: Record<Seat, { reason?: string }>;
     };
     expect(result.editors.openai.reason).toBe("OPENAI_API_KEY not set");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+it("a seats override asks exactly those seats for one run", async () => {
+  const root = repo();
+  try {
+    vi.stubEnv("GEMINI_API_KEY", "");
+    vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("MINIMAX_API_KEY", "");
+    vi.stubEnv("GLM_API_KEY", "test");
+    const asked: string[] = [];
+    chatMock.mockImplementation(async (name: string) => {
+      asked.push(name);
+      return { content: answered, usage: { input: 0, output: 0 } };
+    });
+    expect(
+      await runBacklogJudgePanel({ cwd: root, json: true, seats: ["glm"] }),
+    ).toBe(0);
+    expect(asked).toEqual(["glm"]);
+    const result = JSON.parse(String(output.mock.calls[0]?.[0])) as {
+      editors: Record<string, { status: string }>;
+    };
+    // The override bounds the record too: no seat outside it is even
+    // reported missing.
+    expect(Object.keys(result.editors)).toEqual(["glm"]);
+    expect(result.editors.glm?.status).toBe("served");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

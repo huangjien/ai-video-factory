@@ -47,6 +47,58 @@ describe("resolveGeneratorName — which provider writes the article", () => {
   });
 });
 
+describe("resolveJudgePick — minimax drained seats glm (2026-12-28)", () => {
+  // The production review role: glm judges, minimax backs it up.
+  const glmReview: ProviderConfig = {
+    research: { primary: "minimax", fallback: "glm" },
+    review: { primary: "glm", fallback: "minimax" },
+  } as unknown as ProviderConfig;
+
+  it("generator deepseek + drained → glm judges, minimax dropped from the fallback", () => {
+    const pick = resolveJudgePick({
+      generator: "deepseek",
+      cfg: glmReview,
+      minimaxCanJudge: true,
+      minimaxDrained: true,
+    });
+    expect(pick.name).toBe("glm");
+    expect(pick.fallback).toBeUndefined();
+  });
+
+  it("generator glm + drained → glm stays (self-judge warning fires loudly), never minimax", () => {
+    const pick = resolveJudgePick({
+      generator: "glm",
+      cfg: glmReview,
+      minimaxCanJudge: true,
+      minimaxDrained: true,
+    });
+    expect(pick.name).toBe("glm");
+    expect(pick.fallback).toBeUndefined();
+  });
+
+  it("quota holding → minimax judges as before", () => {
+    const pick = resolveJudgePick({
+      generator: "deepseek",
+      cfg: glmReview,
+      minimaxCanJudge: true,
+      minimaxDrained: false,
+    });
+    expect(pick.name).toBe("minimax");
+    expect(pick.fallback).toBeUndefined();
+  });
+
+  it("an explicit --judge-model wins even when drained", () => {
+    const pick = resolveJudgePick({
+      judgeModel: "minimax",
+      generator: "deepseek",
+      cfg: glmReview,
+      minimaxCanJudge: true,
+      minimaxDrained: true,
+    });
+    expect(pick.name).toBe("minimax");
+  });
+});
+
 describe("resolveJudgePick — MiniMax judges, generators rotate", () => {
   it("judges with minimax when its key is set", () => {
     const pick = resolveJudgePick({

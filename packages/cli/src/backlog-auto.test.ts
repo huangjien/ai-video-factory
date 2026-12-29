@@ -212,14 +212,18 @@ function writeJudgeFailure(
 
 /** The quota fetch is the network seam: default = healthy (both windows 90%). */
 function quotaOk(): typeof fetch {
+  return quotaFetch(90, 90);
+}
+
+function quotaFetch(interval: number, weekly: number): typeof fetch {
   return (async () =>
     new Response(
       JSON.stringify({
         model_remains: [
           {
             model_name: "general",
-            current_interval_remaining_percent: 90,
-            current_weekly_remaining_percent: 90,
+            current_interval_remaining_percent: interval,
+            current_weekly_remaining_percent: weekly,
           },
         ],
       }),
@@ -235,6 +239,17 @@ function readyToFire(): Record<string, unknown> {
     fetchImpl: quotaOk(),
     runPublish: async () => 0,
   };
+}
+
+/** A storyboard whose scenes carry durations — what
+ *  `projectDurationSec` and the zh-resume ordering read. */
+function seedStoryboard(slug: string, durations: number[]): void {
+  const root = path.join(repoRoot, "projects", slug);
+  mkdirSync(path.join(root, "storyboard"), { recursive: true });
+  writeFileSync(
+    path.join(root, "storyboard", "storyboard.yaml"),
+    `scenes:\n${durations.map((d) => `  - duration: ${d}`).join("\n")}\n`,
+  );
 }
 
 describe("fetchMiniMaxQuota", () => {
@@ -326,26 +341,79 @@ describe("acquireAutoLock", () => {
 });
 
 describe("runBacklogAuto — trigger gates", () => {
-  it("refuses when either quota window is below the bar", async () => {
+  it("drafts only when a quota window is below the bar — no make runs", async () => {
     seedJudgeCache("2026-11-19-top-idea");
     seed({});
-    const lowWeekly = (async () =>
-      new Response(
-        JSON.stringify({
-          model_remains: [
-            {
-              model_name: "general",
-              current_interval_remaining_percent: 90,
-              current_weekly_remaining_percent: 40,
-            },
-          ],
-        }),
-        { status: 200 },
-      )) as unknown as typeof fetch;
-    const code = await runBacklogAuto({ cwd: repoRoot, fetchImpl: lowWeekly });
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaFetch(90, 40),
+    });
+    expect(code).toBe(0);
+    expect(draftMock).toHaveBeenCalledTimes(1);
+    expect(draftMock.mock.calls[0]?.[0]).toMatchObject({
+      id: "2026-11-19-top-idea",
+      draft: { model: "glm", judgeModel: "glm", noAsk: true },
+    });
+    expect(makeMock).not.toHaveBeenCalled();
+    const text = consoleOutput.join("\n");
+    expect(text).toMatch(/quota below the bar/);
+    expect(text).toMatch(/draft-only complete/);
+    expect(text).toMatch(/make deferred/);
+    expect(existsSync(path.join(repoRoot, "runs", "backlog-auto.lock"))).toBe(
+      false,
+    );
+  });
+
+  it("the draft-only lane refuses at the drafting cap", async () => {
+    seedJudgeCache("2026-11-19-top-idea");
+    seed({});
+    for (const suffix of ["b1", "b2", "b3"]) {
+      seed({
+        id: `2026-11-19-${suffix}`,
+        topic: `忙碌${suffix}`,
+        status: "drafting",
+        drafting_at: new Date().toISOString(),
+      });
+    }
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaFetch(90, 40),
+    });
     expect(code).toBe(0);
     expect(draftMock).not.toHaveBeenCalled();
-    expect(consoleOutput.join("\n")).toMatch(/quota below 80%/);
+    expect(consoleOutput.join("\n")).toMatch(/already drafting \(cap 3\)/);
+  });
+
+  it("a below-bar dry run names the would-pick and writes nothing", async () => {
+    seedJudgeCache("2026-11-19-top-idea");
+    seed({});
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaFetch(90, 40),
+      dryRun: true,
+    });
+    expect(code).toBe(0);
+    expect(draftMock).not.toHaveBeenCalled();
+    expect(loadBacklogStore(repoRoot).ideas[0]?.status).toBe("proposed");
+    expect(existsSync(path.join(repoRoot, "runs", "backlog-auto.lock"))).toBe(
+      false,
+    );
+    expect(consoleOutput.join("\n")).toMatch(
+      /dry run — would draft-only 2026-11-19-top-idea, make deferred/,
+    );
+  });
+
+  it("the draft-only lane seats the panel with glm alone", async () => {
+    seed({ status: "idea" });
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaFetch(90, 40),
+    });
+    expect(code).toBe(0);
+    expect(judgeMock).toHaveBeenCalledWith(
+      expect.objectContaining({ seats: ["glm"] }),
+    );
+    expect(draftMock).toHaveBeenCalledTimes(1);
   });
 
   it("records the reset time next to each quota window when the reply has one", async () => {
@@ -388,7 +456,7 @@ describe("runBacklogAuto — trigger gates", () => {
     void f;
   });
 
-  it("refuses while an idea is stuck mid-pipeline", async () => {
+  it("a mid-pipeline drafting entry no longer blocks the run", async () => {
     seed({
       id: "2026-11-19-stuck",
       topic: "卡住的点子",
@@ -397,8 +465,82 @@ describe("runBacklogAuto — trigger gates", () => {
     });
     const code = await runBacklogAuto(readyToFire());
     expect(code).toBe(0);
-    expect(draftMock).not.toHaveBeenCalled();
-    expect(consoleOutput.join("\n")).toMatch(/mid-pipeline.*2026-11-19-stuck/);
+    expect(draftMock).toHaveBeenCalled();
+    expect(consoleOutput.join("\n")).not.toMatch(/mid-pipeline/);
+  });
+});
+
+describe("runBacklogAuto — the subscription-provider mandate", () => {
+  it("re-seats the panel and pins draft+translate to minimax/glm", async () => {
+    seed({ status: "idea" });
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async () => 0,
+    });
+    expect(code).toBe(0);
+    expect(judgeMock).toHaveBeenCalledWith(
+      expect.objectContaining({ seats: ["minimax", "glm"] }),
+    );
+    expect(draftMock.mock.calls[0]?.[0]).toMatchObject({
+      draft: { model: "glm", judgeModel: "minimax" },
+    });
+    expect(translateMock.mock.calls[0]?.[0]).toMatchObject({ model: "glm" });
+  });
+
+  it("zh-resume picks by completion target, judge score, then scene count", async () => {
+    const stamp = (score: number) => ({
+      score,
+      rank: 1,
+      eligible: true,
+      judged_at: "2026-11-19T00:00:00Z",
+    });
+    // 400s planned — target missed, so the 95-point judge score cannot
+    // buy the first slot.
+    seed({
+      id: "2026-11-19-long-judged",
+      topic: "长片甲",
+      status: "drafted",
+      judge: stamp(95),
+    });
+    seedStoryboard("长片甲", [200, 200]);
+    // Target met, best score, fewest scenes — the winner.
+    seed({
+      id: "2026-11-19-short-b",
+      topic: "短片乙",
+      status: "drafted",
+      judge: stamp(70),
+    });
+    seedStoryboard("短片乙", [100]);
+    // Same target and score as 乙 but 5 scenes — the cost proxy ranks it
+    // behind.
+    seed({
+      id: "2026-11-19-short-c",
+      topic: "短片丙",
+      status: "drafted",
+      judge: stamp(70),
+    });
+    seedStoryboard("短片丙", [20, 20, 20, 20, 20]);
+    // Target met but unscored — sorts behind every scored entry.
+    seed({ id: "2026-11-19-short-d", topic: "短片丁", status: "drafted" });
+    seedStoryboard("短片丁", [100]);
+
+    const code = await runBacklogAuto({
+      cwd: repoRoot,
+      fetchImpl: quotaOk(),
+      runPublish: async () => 0,
+      noShorts: true,
+    });
+    expect(code).toBe(0);
+    expect(makeMock.mock.calls[0]?.[0]).toMatchObject({ project: "短片乙" });
+    // The ordering reason lives in the run record's conditions, next to
+    // the en-debt phase note — not on the console.
+    const written = vi.mocked(writeRun).mock.calls.at(-1)?.[1] as {
+      error?: string;
+    };
+    expect(written?.error).toMatch(
+      /zh-resume pick: 2026-11-19-short-b \(completion target met, judge 70\/100, scenes 1\)/,
+    );
   });
 });
 

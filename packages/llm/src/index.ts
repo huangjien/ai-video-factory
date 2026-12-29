@@ -9,6 +9,7 @@ export {
   loadDraftAllowPaid,
   loadDraftAuthorChain,
   loadDraftJudgeChain,
+  loadDraftJudgeDrainedModel,
   loadJudgePanelSeats,
   loadModelConfig,
   loadProviderConfig,

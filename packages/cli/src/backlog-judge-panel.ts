@@ -114,7 +114,8 @@ const SEAT_BY_NAME: Record<string, Seat> = {
 /** The seats this run asks. A configured name without a seat entry is a
  *  config bug — fail loudly instead of shipping undefined into the panel. */
 function seats(): readonly Seat[] {
-  return loadJudgePanelSeats().map((name) => {
+  const names = seatOverride ?? loadJudgePanelSeats();
+  return names.map((name) => {
     const seat = SEAT_BY_NAME[name];
     if (seat === undefined) {
       throw new Error(`unknown judge panel seat: ${name}`);
@@ -566,11 +567,22 @@ export interface BacklogPanelOptions {
    *  the panel sees the whole backlog again (default: an entry with a
    *  score is never re-judged). */
   refresh?: boolean;
+  /** Seat names for THIS run only (2026-12-28 owner mandate: an
+   *  auto-started panel spends only the subscription providers). Absent
+   *  = `judge_panel.seats` from config. Unknown names throw like config
+   *  typos do. */
+  seats?: readonly string[];
 }
+
+/** One-run seat override, set by runBacklogJudgePanel and cleared after.
+ *  The CLI is single-threaded and the auto lane is single-flight (the
+ *  lock), so the module variable cannot straddle two panels. */
+let seatOverride: readonly string[] | undefined;
 
 export async function runBacklogJudgePanel(
   opts: BacklogPanelOptions = {},
 ): Promise<number> {
+  seatOverride = opts.seats;
   try {
     return await judge(opts);
   } catch (error) {
@@ -602,6 +614,8 @@ export async function runBacklogJudgePanel(
       /* the exit code is the truth; the cache is a courtesy */
     }
     return 1;
+  } finally {
+    seatOverride = undefined;
   }
 }
 

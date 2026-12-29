@@ -21,6 +21,7 @@ import {
 } from "@video/workflow";
 import type { Storyboard } from "@video/vdsl";
 import { inspectFootage } from "@video/video-renderer";
+import { forecastCompletion } from "@video/shared";
 import { findRepoRoot } from "./repo-root.js";
 import { regenerateBacklogPage } from "./backlog-html.js";
 import { slugifyProjectName } from "./project-path.js";
@@ -39,7 +40,6 @@ import {
 } from "@video/youtube";
 import {
   assertTransition,
-  isStaleDrafting,
   loadBacklogForJudging,
   loadBacklogStore,
   novelGatesPending,
@@ -56,6 +56,10 @@ import {
 import { runDraftFromBacklog } from "./backlog-draft.js";
 import { runMakeCli } from "./make-command.js";
 import { runTranslate } from "./translate-command.js";
+import {
+  forecastLine,
+  projectDurationSec,
+} from "./completion-forecast-line.js";
 import {
   noJudgeAnswered,
   panelInputs,
@@ -86,6 +90,15 @@ import {
 export const AUTO_LABEL = "com.aivideofactory.backlog-auto";
 const IDLE_THRESHOLD_MIN = 60;
 const LOCK_STALE_MS = 3 * 60 * 60 * 1000;
+
+/** Owner cap on concurrently drafting entries (2026-12-28): drafts are
+ *  quota-free and may accumulate, but not without bound. */
+const MAX_DRAFTING = 3;
+
+/** Owner mandate (2026-12-28): an auto-started panel spends only the
+ *  subscription providers — the config default seats (gemini+openai)
+ *  are pay-per-use and never run from the auto lane. */
+const AUTO_PANEL_SEATS = ["minimax", "glm"] as const;
 
 /** `, reset 1.0h` — the credit's reset time when the Token Plan reply
  *  carried one (the 5h window's end_time / the weekly end). */
@@ -353,7 +366,10 @@ export interface TopPick {
  *  entries, and the panel only runs when unjudged ideas remain (it ranks
  *  those, stamps their scores into the store, and the same top-score
  *  read then covers the whole backlog). */
-export async function pickTopOpenId(repoRoot: string): Promise<TopPick> {
+export async function pickTopOpenId(
+  repoRoot: string,
+  opts?: { seats?: readonly string[] },
+): Promise<TopPick> {
   removeLegacyJudgeCaches(repoRoot);
   let store = loadBacklogForJudging(repoRoot);
   if (expectedJudgeIds(store).length === 0) {
@@ -374,6 +390,7 @@ export async function pickTopOpenId(repoRoot: string): Promise<TopPick> {
     const code = await runBacklogJudgePanel({
       cwd: repoRoot,
       background: true,
+      ...(opts?.seats !== undefined ? { seats: [...opts.seats] } : {}),
     });
     if (code !== 0) {
       // An OUTAGE — not one judge answered (2026-11-28: OpenAI's credits
@@ -769,14 +786,49 @@ export function findEnDebt(
   return undefined;
 }
 
+/** The storyboard's scene count — the paid-image cost proxy until the
+ *  footage 判定器 lands: one scene ≈ one generated frame. */
+function storyboardSceneCount(root: string): number | undefined {
+  try {
+    const storyboard = parseYaml(
+      readFileSync(path.join(root, "storyboard", "storyboard.yaml"), "utf8"),
+    ) as Storyboard;
+    return storyboard.scenes.length;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Ordering key of the 2026-12-28 recovery lexicography: completion
+ *  target met first, then the stored judge score (higher first, absent
+ *  last), then the scene count as the paid-image cost proxy (fewer
+ *  first, unreadable last). */
+function zhResumeKey(
+  root: string,
+  entry: BacklogEntry,
+): { targetMet: boolean; judge: number; scenes: number } {
+  const duration = projectDurationSec(root);
+  const forecast = duration === null ? null : forecastCompletion(duration);
+  return {
+    targetMet:
+      forecast !== null &&
+      duration !== null &&
+      duration <= forecast.targetBudgetSec,
+    judge: entry.judge?.score ?? -1,
+    scenes: storyboardSceneCount(root) ?? Number.POSITIVE_INFINITY,
+  };
+}
+
 /** A zh film drafted but never made: draft stamped drafting→drafted, the
  *  project dir holds the storyboard, and a quota defer (or a past crash)
- *  stopped before make. Oldest first. */
+ *  stopped before make. Ordered by the recovery lexicography — when the
+ *  quota returns, the most valuable affordable film goes first. */
 export function findZhResume(
   store: BacklogStore,
   repoRoot: string,
+  conditions?: string[],
 ): BacklogEntry | undefined {
-  return store.ideas
+  const ranked = store.ideas
     .filter(
       (e) => e.status === "drafted" && e.progress?.["make-zh"] === undefined,
     )
@@ -792,7 +844,28 @@ export function findZhResume(
         ),
       ),
     )
-    .sort((a, b) => a.id.localeCompare(b.id))[0];
+    .map((entry) => ({
+      entry,
+      key: zhResumeKey(
+        path.join(repoRoot, "projects", slugifyProjectName(entry.topic)),
+        entry,
+      ),
+    }))
+    .sort(
+      (a, b) =>
+        Number(b.key.targetMet) - Number(a.key.targetMet) ||
+        b.key.judge - a.key.judge ||
+        a.key.scenes - b.key.scenes ||
+        a.entry.id.localeCompare(b.entry.id),
+    );
+  const best = ranked[0];
+  if (best !== undefined && conditions !== undefined) {
+    const { targetMet, judge, scenes } = best.key;
+    conditions.push(
+      `zh-resume pick: ${best.entry.id} (completion target ${targetMet ? "met" : "missed"}, judge ${judge < 0 ? "unscored" : `${judge}/100`}, scenes ${Number.isFinite(scenes) ? scenes : "?"})`,
+    );
+  }
+  return best?.entry;
 }
 
 export async function runBacklogAuto(
@@ -846,11 +919,107 @@ export async function runBacklogAuto(
   conditions.push(
     `quota: 5h ${quota.intervalRemaining}%${resetNote(quota.intervalResetHours)}, week ${quota.weeklyRemaining}%${resetNote(quota.weeklyResetHours)} (bar ${minRemaining}%)`,
   );
+
+  /** Quota-dead hours still produce. The quota-free half of the pipeline
+   *  runs on GLM — draft the judge's top idea, stamp it drafted-unmade,
+   *  forecast its completion — and the next healthy window's zh-resume
+   *  phase renders it. Owner mandate (2026-12-28): an auto-started run
+   *  spends only the subscription providers, and MiniMax is drained, so
+   *  generator AND judge seat are glm here; no openai/gemini
+   *  pay-per-use provider runs. */
+  const runDraftOnlyPhase = async (q: MiniMaxQuota): Promise<number> => {
+    conditions.push(
+      `phase: draft-only — quota below the bar (5h ${q.intervalRemaining}%, week ${q.weeklyRemaining}%), drafting on GLM instead`,
+    );
+    const drafting = store.ideas.filter((e) => e.status === "drafting");
+    if (drafting.length >= MAX_DRAFTING) {
+      const names = drafting.map((e) => e.id).join(", ");
+      return refuse(
+        `${drafting.length} ideas already drafting (cap ${MAX_DRAFTING}): ${names} — resume or reset them first`,
+      );
+    }
+    const pick = await pickTopOpenId(repoRoot, { seats: ["glm"] });
+    if (pick.id === undefined) {
+      return refuse(`no pick for the draft-only phase: ${pick.message}`);
+    }
+    conditions.push(`pick: ${pick.id} (${pick.message})`);
+    if (opts.dryRun === true) {
+      console.log(`! dry run — would draft-only ${pick.id}, make deferred`);
+      await recordRun(repoRoot, "dry-run", conditions, startedAt);
+      return 0;
+    }
+    console.log(`✓ draft-only conditions met — top idea: ${pick.id}`);
+    const lock = acquireAutoLock(repoRoot);
+    if (!lock.acquired) {
+      return refuse(lock.reason);
+    }
+    const current = loadBacklogStore(repoRoot).ideas.find(
+      (e) => e.id === pick.id,
+    );
+    if (current === undefined) {
+      releaseAutoLock(repoRoot);
+      return refuse(`selected idea ${pick.id} vanished from the store`);
+    }
+    // Same auto-approve the make path does: the pick flow stamps
+    // drafting→drafted, proposed→idea happens here so a failed draft
+    // still leaves an approved idea behind.
+    if (current.status === "proposed") {
+      const approved = loadBacklogStore(repoRoot);
+      const target = approved.ideas.find((e) => e.id === pick.id)!;
+      assertTransition(target, "idea");
+      target.status = "idea";
+      saveBacklogStore(repoRoot, approved);
+      regenerateBacklogPage(repoRoot);
+      conditions.push("auto-approved the proposed entry");
+    }
+    const draftCode = await runDraftFromBacklog({
+      id: pick.id,
+      draft: { cwd: repoRoot, noAsk: true, model: "glm", judgeModel: "glm" },
+    });
+    if (draftCode !== 0) {
+      console.error(
+        `✗ stage draft-zh failed (exit ${draftCode}) — entry left in drafting; resume or \`video backlog reset ${pick.id}\``,
+      );
+      await recordRun(
+        repoRoot,
+        "failed",
+        [...conditions, `failed at draft-zh (exit ${draftCode})`],
+        startedAt,
+      );
+      releaseAutoLock(repoRoot);
+      return draftCode;
+    }
+    const slug = slugifyProjectName(current.topic);
+    const forecast = forecastLine(
+      projectDurationSec(path.join(repoRoot, "projects", slug)),
+    );
+    if (forecast !== null) {
+      conditions.push(forecast);
+      console.log(`  ${forecast}`);
+    }
+    conditions.push(
+      `make deferred (5h ${q.intervalRemaining}%${resetNote(q.intervalResetHours)}, week ${q.weeklyRemaining}%${resetNote(q.weeklyResetHours)}) — the next healthy window's zh-resume phase picks ${pick.id} up`,
+    );
+    console.log(`✓ draft-only complete — ${pick.id} (projects/${slug})`);
+    console.log(
+      "⏸ make deferred — quota below the bar; zh-resume picks it up next window",
+    );
+    await recordRun(
+      repoRoot,
+      "succeeded",
+      [...conditions, "stages: draft-zh"],
+      startedAt,
+      slug,
+      [],
+    );
+    releaseAutoLock(repoRoot);
+    return 0;
+  };
   if (
     quota.intervalRemaining < minRemaining ||
     quota.weeklyRemaining < minRemaining
   ) {
-    return refuse(`MiniMax quota below ${minRemaining}%`);
+    return runDraftOnlyPhase(quota);
   }
 
   // Idle: no minimax provider record, TTS audio or scene image in the window.
@@ -865,16 +1034,10 @@ export async function runBacklogAuto(
     );
   }
 
-  // One idea at a time: a stuck drafting entry is a resume, not a new pick.
-  const stuck = store.ideas.filter((e) => e.status === "drafting");
-  if (stuck.length > 0) {
-    const names = stuck
-      .map((e) => `${e.id}${isStaleDrafting(e) ? " (stale)" : ""}`)
-      .join(", ");
-    return refuse(
-      `idea(s) mid-pipeline: ${names} — resume manually or \`video backlog reset <id>\``,
-    );
-  }
+  // Drafting entries no longer block the run (2026-12-28): drafts are
+  // quota-free and may sit in flight; only the make phases are
+  // single-flight, and the lock owns that. `backlog status` keeps the
+  // stale-drafting warning.
 
   // Phase selection — one language-render per Token-Plan window. The
   // zh+en double production drained the 5h bucket to 0% mid make-en
@@ -883,7 +1046,8 @@ export async function runBacklogAuto(
   // un-made zh film, then a fresh pick; a fresh film's en tail runs only
   // while the quota still holds the bar.
   const debt = findEnDebt(store, repoRoot, conditions);
-  const resume = debt === undefined ? findZhResume(store, repoRoot) : undefined;
+  const resume =
+    debt === undefined ? findZhResume(store, repoRoot, conditions) : undefined;
   const phase: "en" | "zh-resume" | "zh" =
     debt !== undefined ? "en" : resume !== undefined ? "zh-resume" : "zh";
   let entry: BacklogEntry | undefined = debt ?? resume;
@@ -894,7 +1058,7 @@ export async function runBacklogAuto(
   }
   let pick: TopPick | undefined;
   if (phase === "zh") {
-    pick = await pickTopOpenId(repoRoot);
+    pick = await pickTopOpenId(repoRoot, { seats: [...AUTO_PANEL_SEATS] });
     if (pick.id === undefined) {
       return refuse(pick.message);
     }
@@ -1200,9 +1364,18 @@ export async function runBacklogAuto(
     }`,
   );
   if (phase === "zh") {
+    // Owner mandate (2026-12-28): auto spends only the subscription
+    // providers. GLM writes (keeps the Token Plan for images/TTS);
+    // MiniMax judges — the cross-model review loop keeps its second
+    // model, and both are plan-backed.
     const draftCode = await runDraftFromBacklog({
       id: entry.id,
-      draft: { cwd: repoRoot, noAsk: true },
+      draft: {
+        cwd: repoRoot,
+        noAsk: true,
+        model: "glm",
+        judgeModel: "minimax",
+      },
     });
     if (draftCode !== 0) return fail("draft-zh", draftCode);
     record("draft-zh", 0);
@@ -1269,6 +1442,7 @@ export async function runBacklogAuto(
         project: slug,
         lang: "en-US",
         cwd: repoRoot,
+        model: "glm", // owner mandate: auto spends only minimax+glm
       });
       return { code, elapsedMs: Date.now() - started };
     })(),
@@ -1459,6 +1633,9 @@ async function recordRun(
   conditions: string[],
   startedAt: number,
   slug?: string,
+  /** Explicit artifacts — the draft-only pass has no MP4s yet, so it
+   *  passes [] instead of the make-run defaults. */
+  outputFiles?: string[],
 ): Promise<void> {
   try {
     await writeRun(repoRoot, {
@@ -1471,12 +1648,13 @@ async function recordRun(
       input_commit: safeGitHead(repoRoot),
       input_files: ["backlog.yaml", "backlog-archive.yaml"],
       output_files:
-        slug !== undefined && status === "succeeded"
+        outputFiles ??
+        (slug !== undefined && status === "succeeded"
           ? [
               `projects/${slug}/output/final-mixed.mp4`,
               `projects/${slug}/l10n/en-US/output/final-mixed.mp4`,
             ]
-          : [],
+          : []),
       created_at: new Date().toISOString(),
       duration_ms: Date.now() - startedAt,
       provider: "minimax+glm",

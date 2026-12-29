@@ -12,10 +12,13 @@ import {
   chatProviderFor,
   chatProviderHasKey,
   isPaidProvider,
+  fetchMiniMaxQuota,
+  GLMProvider,
   judgePickForName,
   loadDraftAllowPaid,
   loadDraftAuthorChain,
   loadDraftJudgeChain,
+  loadDraftJudgeDrainedModel,
   loadProviderConfig,
   mediaRouting,
   modelLabel,
@@ -87,9 +90,12 @@ export interface DraftOptions {
    *  2026-11-21). */
   model?: "auto" | "minimax" | "glm" | "openai" | "gemini";
   /** Judge provider for the article review loop (2026-10-26 cross-model
-   *  design). Default: minimax when its key is set, else the review
-   *  role, flipped off the generator when they collide — see
-   *  `pickJudgeProvider`. */
+   *  design). Default: minimax when its key is set AND the Token Plan
+   *  holds quota, else the review role (glm), flipped off the generator
+   *  when they collide — see `resolveJudgePick`. 2026-12-28 owner rule:
+   *  a drained Token Plan (either window at 0%) seats glm on the
+   *  `draft.judge_drained_model` id instead of 429-ing the run
+   *  unreviewed. An explicit value always wins. */
   judgeModel?: "minimax" | "glm";
   lang?: "zh-CN" | "en-US";
   duration?: number;
@@ -546,22 +552,50 @@ export function resolveGeneratorName(
 }
 
 /** The judge. An explicit --judge-model wins; otherwise MiniMax when it
- *  holds a key (owner call 2026-11-21: the grader stays fixed while the
- *  generators rotate); otherwise the review role, flipped off the
- *  generator when they collide. */
+ *  holds a key AND the Token Plan holds quota (owner call 2026-11-21:
+ *  the grader stays fixed while the generators rotate; 2026-12-28 owner
+ *  rule: a drained plan — either window at 0% — never judges); otherwise
+ *  the review role, flipped off the generator when they collide. */
 export function resolveJudgePick(opts: {
   judgeModel?: string | undefined;
   generator: string;
   cfg: ProviderConfig;
   minimaxCanJudge: boolean;
+  /** Measured at run start — see `fetchMiniMaxQuota`. An unreadable
+   *  probe is NOT drainage: minimax stays and a real 429 fails loudly
+   *  per attempt. */
+  minimaxDrained?: boolean;
 }): JudgePick {
   if (opts.judgeModel !== undefined) {
     return judgePickForName(opts.judgeModel, opts.cfg);
   }
-  if (opts.minimaxCanJudge && opts.generator !== "minimax") {
+  if (
+    opts.minimaxCanJudge &&
+    opts.minimaxDrained !== true &&
+    opts.generator !== "minimax"
+  ) {
     return { name: "minimax", fallback: undefined, flipped: false };
   }
-  return pickJudgeProvider(opts.cfg, opts.generator);
+  const pick = pickJudgeProvider(opts.cfg, opts.generator);
+  if (opts.minimaxDrained !== true) return pick;
+  // Drained: minimax never judges and never serves as the judge's
+  // fallback — a fallback into a drained plan just 429s the retry.
+  // When the flip landed on minimax anyway (the generator sat in GLM's
+  // seat), the review role's non-minimax slot takes it and the run
+  // continues under the loud self-judge warning rather than 429-ing
+  // unseen.
+  const judge =
+    pick.name === "minimax" && opts.cfg["review"].primary !== "minimax"
+      ? opts.cfg["review"].primary
+      : pick.name;
+  return {
+    name: judge,
+    fallback:
+      pick.fallback === "minimax" || pick.fallback === judge
+        ? undefined
+        : pick.fallback,
+    flipped: pick.flipped,
+  };
 }
 
 /** 2026-12-18 (Plan A+B): who writes the draft, who judges it, and what
@@ -831,11 +865,26 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
   // and never flips.
   const judgeName = selection.judge as string;
   const minimaxCanJudge = (process.env["MINIMAX_API_KEY"] ?? "").trim() !== "";
+  // 2026-12-28 owner rule: judge on quota, not on hope. A drained Token
+  // Plan 429s the judge mid-run and ships the draft unreviewed (measured
+  // 2026-12-28: exactly that on a 0% 5h window). An unreadable probe is
+  // not drainage — minimax stays, the attempt reports 429s itself.
+  let minimaxDrained = false;
+  if (minimaxCanJudge) {
+    try {
+      const quota = await fetchMiniMaxQuota();
+      minimaxDrained =
+        quota.intervalRemaining <= 0 || quota.weeklyRemaining <= 0;
+    } catch {
+      /* unreadable ≠ drained */
+    }
+  }
   const judgePick = resolveJudgePick({
     ...(opts.judgeModel !== undefined ? { judgeModel: opts.judgeModel } : {}),
     generator: chosenName,
     cfg,
     minimaxCanJudge,
+    minimaxDrained,
   });
   if (judgePick.flipped) {
     console.error(
@@ -847,7 +896,23 @@ export async function runDraft(opts: DraftOptions): Promise<number> {
       `  ! WARNING: judge = generator = ${chosenName} — self-judged scores (fix review: in llm config or pass --judge-model)`,
     );
   }
-  const judgeProvider = providerInstance(judgePick.name);
+  let judgeProvider = providerInstance(judgePick.name);
+  const drainedJudgeModel = loadDraftJudgeDrainedModel();
+  if (
+    minimaxDrained &&
+    judgePick.name === "glm" &&
+    drainedJudgeModel !== undefined
+  ) {
+    judgeProvider = new GLMProvider({ defaultModel: drainedJudgeModel });
+  }
+  if (minimaxDrained) {
+    console.log(
+      `  ! minimax Token Plan drained — judge: ${judgePick.name}` +
+        (judgePick.name === "glm" && drainedJudgeModel !== undefined
+          ? ` (${drainedJudgeModel})`
+          : ""),
+    );
+  }
   // 2026-12-18 (Plan B): the judge's fallback must NOT be the author.
   // The review role's fallback is MiniMax, and MiniMax is often the
   // author — a judge that falls back to the author grades its own

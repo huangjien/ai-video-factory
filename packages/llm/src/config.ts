@@ -136,6 +136,10 @@ export interface LlmConfig {
          *  cannot get a free tier stops with a message instead of
          *  spending. */
         allow_paid?: boolean | undefined;
+        /** 2026-12-28 owner rule: the model id the JUDGE serves when
+         *  MiniMax's Token Plan is drained and the seat moves to GLM.
+         *  A model id, not a provider name. */
+        judge_drained_model?: string | undefined;
       }
     | undefined;
   /** The seats of the backlog ranking panel. */
@@ -296,6 +300,9 @@ const configFileSchema = z
         /** Pay-as-you-go is opt-in: with this off a run that cannot get a
          *  free tier stops with a message instead of spending. */
         allow_paid: z.boolean().optional(),
+        /** A model id (e.g. glm-5.3-flash), never a provider name — no
+         *  provider-resolution check below applies to it. */
+        judge_drained_model: z.string().trim().min(1).optional(),
       })
       .optional(),
     /** 2026-12-18 (Plan A): the seats of the backlog ranking panel. The
@@ -524,6 +531,13 @@ export function loadDraftJudgeChain(): readonly string[] {
  *  that cannot get a free tier stops with a message instead of spending. */
 export function loadDraftAllowPaid(): boolean {
   return mergedConfig(undefined).draft?.allow_paid ?? false;
+}
+
+/** 2026-12-28 owner rule: the model id the article judge serves when
+ *  MiniMax's Token Plan is drained and the seat moves to GLM.
+ *  Undefined = the provider default (models.chat.glm). */
+export function loadDraftJudgeDrainedModel(): string | undefined {
+  return mergedConfig(undefined).draft?.judge_drained_model;
 }
 
 /** The seats of the backlog ranking panel. */

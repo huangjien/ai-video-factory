@@ -6671,6 +6671,28 @@ ideas:
         visible: 1
         publishedAt: 2026-12-20T10:26:16Z
         videoId: export/UzFfBgAAxPiJJA4xIgXBkszT4DCa7P8G0xXSiOwtNObbLmwyyA
+  - id: 2026-12-16-欧-亨利-玛吉初赴舞会-the-coming-out-of-maggie
+    topic: 欧·亨利《玛吉初赴舞会》The Coming-Out of Maggie
+    status: dropped
+    source: manual
+    created: 2026-12-16
+    note: 玛吉这回带了舞伴。用舞池里一道道转过来的目光，拍出熟人圈里的身份压力。 英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - The Coming-Out of Maggie
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 21
+      absolute: 74
+      absolute_by:
+        glm: 64
+        minimax: 83
+      absolute_spread: 19
+      rank: 17
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
   - id: 2026-12-16-欧-亨利-带天窗的房间-the-skylight-room
     topic: 欧·亨利《带天窗的房间》The Skylight Room
     status: drafted
@@ -6902,6 +6924,29 @@ ideas:
         visible: 1
         publishedAt: 2026-12-20T01:18:54Z
         videoId: export/UzFfBgAAxMGJFAQTEHrBkszT4DCaRjGG4RWWF9aRwVVOcFeiTw
+  - id: 2026-12-16-小猎犬-蒲松龄
+    topic: 《小猎犬》｜蒲松龄
+    status: dropped
+    source: manual
+    created: 2026-12-16
+    note: 借住寺院的书生被蚊蚤扰得睡不成觉。从床沿切到砖缝，以虫子和砖纹作比例尺，拍一场微缩奇遇。 按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第04卷#小獵犬
+    anchors:
+      - 小猎犬
+    lang: zh-CN
+    duration: 150
+    kind: novel
+    judge:
+      score: 47
+      absolute: 81
+      absolute_by:
+        glm: 77
+        minimax: 85
+      absolute_spread: 8
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
   - id: 2026-12-16-骂鸭-蒲松龄
     topic: 《骂鸭》｜蒲松龄
     status: drafted
@@ -9790,6 +9835,29 @@ ideas:
         visibleType: 1
         publishedAt: 2026-12-24
         title: 《棋鬼》｜蒲松龄·聊斋志异
+  - id: 2026-12-21-义鼠-蒲松龄
+    topic: 《义鼠》｜蒲松龄
+    status: dropped
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 75
+    anchors:
+      - 义鼠
+    note: 一条蛇吞了两只老鼠中的一只。固定洞口机位，拍另一只老鼠每次等到蛇身进去一半才冲上去的时机。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第02卷#義鼠
+    judge:
+      score: 45
+      absolute: 78
+      absolute_by:
+        glm: 66
+        minimax: 89
+      absolute_spread: 23
+      rank: 12
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
   - id: 2026-12-24-王安石变法能当小说模板吗
     topic: 王安石变法能当小说模板吗？
     status: drafted
@@ -9800,6 +9868,167 @@ ideas:
     drafted_at: 2026-12-24T16:28:14.413Z
     progress:
       closed: 2026-12-24T16:36:07.956Z
+  - id: 2026-12-21-蛰龙-蒲松龄
+    topic: 《蛰龙》｜蒲松龄
+    status: dropped
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 90
+    anchors:
+      - 蛰龙
+    note: 阴雨天，书页上爬过一粒萤火似的亮点，纸却焦了。用同一个门框拍两次送客，突出书生第二次的郑重。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第03卷#蟄龍
+    judge:
+      score: 24
+      absolute: 75
+      absolute_by:
+        glm: 71
+        minimax: 78
+      absolute_spread: 7
+      rank: 16
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
+  - id: 2026-12-21-鼠戏-蒲松龄
+    topic: 《鼠戏》｜蒲松龄
+    status: dropped
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 60
+    anchors:
+      - 鼠戏
+    note: 长安街头，艺人把一座小戏楼架在肩上。鼓板响起才转向背囊，按唱词节拍安排台上动作。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第04卷#鼠戲
+    judge:
+      score: 29
+      absolute: 76
+      absolute_by:
+        glm: 70
+        minimax: 81
+      absolute_spread: 11
+      rank: 15
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
+  - id: 2026-12-21-木雕美人-蒲松龄
+    topic: 《木雕美人》｜蒲松龄
+    status: dropped
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 80
+    anchors:
+      - 木雕美人
+    note: 泺口河边，一个人背着竹箱，牵着两条大狗。先拍开箱和上鞍，再从观众视角看木偶表演。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第05卷#木雕美人
+    judge:
+      score: 37
+      absolute: 77
+      absolute_by:
+        glm: 72
+        minimax: 82
+      absolute_spread: 10
+      rank: 13
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
+  - id: 2026-12-21-钱流-蒲松龄
+    topic: 《钱流》｜蒲松龄
+    status: dropped
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 45
+    anchors:
+      - 钱流
+    note: 杜和在园里看见铜钱像水一样流过。俯拍从两手捧到整个人扑下去，结尾再切回手心。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第05卷#錢流
+    judge:
+      score: 16
+      absolute: 73
+      absolute_by:
+        glm: 66
+        minimax: 79
+      absolute_spread: 13
+      rank: 19
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
+  - id: 2026-12-21-鸿-蒲松龄
+    topic: 《鸿》｜蒲松龄
+    status: dropped
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 75
+    anchors:
+      - 鸿
+    note: 猎人捕到一只雁，另一只一路跟到了他家。先用空中的叫声交代距离，第二天让镜头慢慢降到猎人脚边。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第08卷#鴻
+    judge:
+      score: 16
+      absolute: 72
+      absolute_by:
+        glm: 67
+        minimax: 77
+      absolute_spread: 10
+      rank: 18
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
+  - id: 2026-12-21-疲龙-蒲松龄
+    topic: 《疲龙》｜蒲松龄
+    status: dropped
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 150
+    anchors:
+      - 疲龙
+    note: 出使琉球的海船上方，一条巨龙从云里跌下来，把下巴搁在船上。用船沿和龙眼同框拍出疲惫，保留船夫撒米一段。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第10卷#疲龍
+    judge:
+      score: 47
+      absolute: 81
+      absolute_by:
+        glm: 82
+        minimax: 80
+      absolute_spread: 2
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
+  - id: 2026-12-21-古瓶-蒲松龄
+    topic: 《古瓶》｜蒲松龄
+    status: dropped
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 155
+    anchors:
+      - 古瓶
+    note: 村里一口井干了，两个人下井清淤。镜头贴着井底，按挖掘顺序逐件呈现物件，出井后再换叙述视角。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第12卷#古瓶
+    judge:
+      score: 32
+      absolute: 76
+      absolute_by:
+        glm: 65
+        minimax: 86
+      absolute_spread: 21
+      rank: 14
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
   - id: 2026-12-25-月老红线的原典-为什么是一桩未遂杀婴
     topic: 月老红线的原典，为什么是一桩未遂杀婴？
     status: drafted
@@ -9933,6 +10162,34 @@ ideas:
       judged_at: 2026-12-25T17:49:14.684Z
     project: 一名婢女一夜往返七百里-如何让一场藩镇兵祸消失
     drafted_at: 2026-12-29T01:23:17.297Z
+  - id: 2026-12-25-日本名篇-山月记-的原型-为什么是一篇无人讲的唐传奇
+    topic: 日本名篇《山月记》的原型，为什么是一篇无人讲的唐传奇？
+    status: drafted
+    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
+    created: 2026-12-25
+    note: 用观众熟悉的日本名篇做前后对照——原来《山月记》是这篇唐传奇的改写——这层揭示自带钩子，而中文市场几乎无人讲过原典。 —
+      重述唐传奇《人虎传》：才子李徵失意化虎，在岭下遇见旧友，托付家小、口诵旧文，以人语虎形完成一场自我审判。 (from
+      learnings/harvest/2026-12-25-story-harvest-candidates.md)
+    anchors:
+      - 李徵
+      - 《人虎传》
+      - 中岛敦
+      - 《山月记》
+    kind: novel
+    progress: {}
+    duration: 210
+    judge:
+      score: 89
+      absolute: 91
+      absolute_by:
+        glm: 90
+        minimax: 92
+      absolute_spread: 2
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    project: 日本名篇-山月记-的原型-为什么是一篇无人讲的唐传奇
+    drafted_at: 2026-12-29T13:59:43.574Z
   - id: 2026-12-25-安徒生最黑暗的一篇-影子为什么能处死自己的主人
     topic: 安徒生最黑暗的一篇：影子为什么能处死自己的主人？
     status: drafted
@@ -13982,6 +14239,496 @@ ideas:
       yt-en: https://youtu.be/_U30lEAOn_s
       bili-zh: https://www.bilibili.com/video/BV1842wzxE4Y
       wechat-zh: https://weixin.qq.com/sph/AfuvoQxPo
+  - id: 2026-12-27-天和地是谁分开的-罪行-功勋-还是一道政令
+    topic: 天和地是谁分开的：罪行、功勋，还是一道政令？
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-27
+    note: 三个开天时刻人人听过却从没被放在一起，同一场分家在三个文明里分别是罪、功与行政命令，反差本身就是戏剧；已发布的人神边界两期讲的是谁跨界，这期讲的是那道墙是谁砌的、为什么砌，且该主题区播放/天
+      0.7 远超频道中位 0.3。 —
+      同一件事——天和地被彻底分开——在三个传统里被记成完全不同的故事：希腊记成一桩弑亲血案，印度记成因陀罗的头号功勋，中国则记成颛顼命重、黎执行的一道命令，这期解释差异从哪里来。
+      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.7（频道中位 0.3）
+    anchors:
+      - 《尚书·吕刑》与《国语·楚语下》：颛顼命重、黎绝地天通
+      - 《梨俱吠陀》：分开天地的因陀罗
+      - 赫西俄德《神谱》：克洛诺斯阉割乌拉诺斯
+    judge:
+      score: 92
+      absolute: 90
+      absolute_by:
+        glm: 86
+        minimax: 94
+      absolute_spread: 8
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drafting_at: 2026-12-29T13:33:48.381Z
+    project: 天和地是谁分开的-罪行-功勋-还是一道政令
+    drafted_at: 2026-12-29T13:36:26.945Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-29T13:36:53.930Z"}'
+      make-zh: 2026-12-29T13:41:07.547Z
+      publish-yt-zh: 2026-12-29T13:56:38.665Z
+      closed: 2026-12-29T17:45:44.468Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-29T13:41:07.587Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV12K2MzPEpz
+      yt-zh: https://youtu.be/NDPE0Kjy_5s
+    publish:
+      bili-zh:
+        title: 天和地是谁分开的：罪行、功勋，还是一道政令？
+        source: 天和地是谁分开的-罪行-功勋-还是一道政令
+        url: https://www.bilibili.com/video/BV12K2MzPEpz
+        videoId: BV12K2MzPEpz
+        publishedAt: 2026-12-29T17:45:39.854Z
+      yt-zh:
+        title: 天和地是谁分开的：罪行、功勋，还是一道政令？
+        source: 天和地是谁分开的-罪行-功勋-还是一道政令
+        url: https://youtu.be/NDPE0Kjy_5s
+        videoId: youtu.be/NDPE0Kjy_5s
+        publishedAt: 2026-12-29T17:45:39.854Z
+  - id: 2026-12-27-文字诞生那夜-天为什么下粟米-鬼为什么哭
+    topic: 文字诞生那夜，天为什么下粟米、鬼为什么哭？
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-27
+    note: "开场即悬念（鬼为什么哭），三段故事各自连着看得见的实物——甲骨文、写经传统与希腊字母铭文——与现有片库零重叠，而该主题区播放/天 0.7
+      高于频道中位 0.3 一倍以上。 —
+      《淮南子》说仓颉造字那天，天上掉粟米、鬼在夜里哭，这期把它和象头神折断象牙当笔抄写《摩诃婆罗多》、卡德摩斯把腓尼基字母带进希腊并排看，解释为什么三\
+      种文明都把文字的诞生记成又神圣又危险的一刻。 — ⚠ possible overlap: 月老红线的原典-为什么是一桩未遂杀婴 (文字、诞生)
+      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.7（频道中位 0.3）"
+    anchors:
+      - 《淮南子·本经训》：仓颉作书，天雨粟，鬼夜哭
+      - 象头神迦尼萨折牙为笔抄写《摩诃婆罗多》
+      - 希罗多德《历史》：卡德摩斯与腓尼基字母传入希腊
+    judge:
+      score: 100
+      absolute: 95
+      absolute_by:
+        glm: 93
+        minimax: 96
+      absolute_spread: 3
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drafting_at: 2026-12-29T12:46:35.211Z
+    project: 文字诞生那夜-天为什么下粟米-鬼为什么哭
+    drafted_at: 2026-12-29T12:49:16.906Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-29T13:01:01.004Z"}'
+      make-zh: 2026-12-29T13:04:59.460Z
+      closed: 2026-12-29T17:46:07.968Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-29T13:04:59.500Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1v12TzmEQW
+      wechat-zh: https://weixin.qq.com/sph/Aez4bgFI6
+      yt-zh: https://youtu.be/dGw4AFqIQwY
+    publish:
+      bili-zh:
+        title: 仓颉造字那夜，鬼为什么哭？从象头神折牙到希腊诅咒铅片
+        source: 文字诞生那夜-天为什么下粟米-鬼为什么哭
+        url: https://www.bilibili.com/video/BV1v12TzmEQW
+        videoId: BV1v12TzmEQW
+        publishedAt: 2026-12-29T17:45:39.854Z
+      wechat-zh:
+        title: 仓颉造字那夜，鬼为什么哭？从象头神折牙到希腊诅咒铅片
+        source: 文字诞生那夜-天为什么下粟米-鬼为什么哭
+        url: https://weixin.qq.com/sph/Aez4bgFI6
+        videoId: sph/Aez4bgFI6
+        publishedAt: 2026-12-29T17:45:39.854Z
+      yt-zh:
+        title: 仓颉造字那夜，鬼为什么哭？从象头神折牙到希腊诅咒铅片
+        source: 文字诞生那夜-天为什么下粟米-鬼为什么哭
+        url: https://youtu.be/dGw4AFqIQwY
+        videoId: youtu.be/dGw4AFqIQwY
+        publishedAt: 2026-12-29T17:45:39.854Z
+  - id: 2026-12-29-父亲和丈夫死前留下十四字隐语-她如何用两年解谜复仇
+    topic: 父亲和丈夫死前留下十四字隐语，她如何用两年解谜复仇？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《谢小娥传》：托梦隐语→女扮男装→手刃仇人的公案复仇弧
+    anchors:
+      - 谢小娥,李公佐,唐传奇公案
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 63
+      absolute: 88
+      absolute_by:
+        minimax: 96
+        glm: 80
+      absolute_spread: 16
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-落第书生替龙女送一封信-为什么换来一段仙缘
+    topic: 落第书生替龙女送一封信，为什么换来一段仙缘？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 唐传奇《柳毅传》：传书→报恩→仙缘的完整叙事弧，龙宫奇观
+    anchors:
+      - 柳毅,洞庭龙女,泾川龙,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 58
+      absolute: 87
+      absolute_by:
+        minimax: 89
+        glm: 84
+      absolute_spread: 5
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-吕翁的瓷枕为什么能让卢生在片刻间过完一生
+    topic: 吕翁的瓷枕为什么能让卢生在片刻间过完一生？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《枕中记》黄粱一梦母题源头：荣辱一生，炊黍未熟
+    anchors:
+      - 卢生,吕翁,邯郸,黄粱梦
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 54
+      absolute: 87
+      absolute_by:
+        minimax: 91
+        glm: 82
+      absolute_spread: 9
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-狐女明知必死-为什么仍不肯离开负她的城市
+    topic: 狐女明知必死，为什么仍不肯离开负她的城市？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《任氏传》：唐传奇狐妖言情巅峰，深情与宿命的完整弧
+    anchors:
+      - 任氏,郑六,沈既济,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 33
+      absolute: 84
+      absolute_by:
+        minimax: 87
+        glm: 81
+      absolute_spread: 6
+      rank: 10
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
+  - id: 2026-12-29-书生遇到的绝色美人-为什么画皮之下是恶鬼
+    topic: 书生遇到的绝色美人，为什么画皮之下是恶鬼？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《画皮》：人皮意象源头，恐怖志怪完整弧
+    anchors:
+      - 画皮,王生,太原,聊斋志异
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 88
+      absolute: 92
+      absolute_by:
+        minimax: 93
+        glm: 90
+      absolute_spread: 3
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-虬髯客本想争天下-为什么见李世民一眼就退出
+    topic: 虬髯客本想争天下，为什么见李世民一眼就退出？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《虬髯客传》风尘三侠：识真主而让天下，历史传奇
+    anchors:
+      - 虬髯客,李靖,红拂女,李世民
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 29
+      absolute: 83
+      absolute_by:
+        minimax: 88
+        glm: 77
+      absolute_spread: 11
+      rank: 11
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-一只蟋蟀怎么就能压垮一户人家
+    topic: 一只蟋蟀怎么就能压垮一户人家？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《促织》：儿子魂化促织救父，社会批判叙事，卡夫卡《变形记》的东方先声
+    anchors:
+      - 促织,成名,宣德,聊斋志异
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 88
+      absolute: 91
+      absolute_by:
+        minimax: 94
+        glm: 88
+      absolute_spread: 6
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-日本中学课本里的-杜子春-原型为什么是一篇唐朝小说
+    topic: 日本中学课本里的《杜子春》，原型为什么是一篇唐朝小说？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 芥川龙之介翻案唐传奇《杜子春传》：跨文化闭环，与《山月记》同构
+    anchors:
+      - 杜子春,芥川龙之介,跨文化,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 38
+      absolute: 84
+      absolute_by:
+        minimax: 84
+        glm: 83
+      absolute_spread: 1
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
+  - id: 2026-12-29-兰若寺的女鬼奉命害人-为什么反而救了书生
+    topic: 兰若寺的女鬼奉命害人，为什么反而救了书生？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《聂小倩》：人鬼情未了母题源头，燕赤霞侠义弧
+    anchors:
+      - 聂小倩,宁采臣,燕赤霞,兰若寺
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 71
+      absolute: 89
+      absolute_by:
+        minimax: 92
+        glm: 85
+      absolute_spread: 7
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-学会穿墙术的道士-为什么一伸手就碰了满头包
+    topic: 学会穿墙术的道士，为什么一伸手就碰了满头包？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《崂山道士》：碰壁母题源头，讽刺喜剧弧
+    anchors:
+      - 崂山,王七,穿墙,聊斋志异
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 25
+      absolute: 82
+      absolute_by:
+        minimax: 83
+        glm: 81
+      absolute_spread: 2
+      rank: 12
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-还了十年债才知道项链是假的-玛蒂尔德到底可怜在哪
+    topic: 还了十年债才知道项链是假的：玛蒂尔德到底可怜在哪？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 莫泊桑《项链》：反转叙事弧教科书，十年一生
+    anchors:
+      - 莫泊桑,项链,玛蒂尔德,反转叙事
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 54
+      absolute: 86
+      absolute_by:
+        minimax: 86
+        glm: 86
+      absolute_spread: 0
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    drop_reason: 常见篇目红海题材，与频道差异化策略冲突（2026-12-29 池主决策）
+  - id: 2026-12-29-驴店老板娘的烧饼为什么能把客人变成驴
+    topic: 驴店老板娘的烧饼为什么能把客人变成驴？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《板桥三娘子》：变驴奇观+以饼还驴的循环复仇，唐代志怪冷门奇品
+    anchors:
+      - 板桥三娘子,河东记,变驴,唐代志怪
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 10
+      absolute: 68
+      absolute_by:
+        minimax: 68
+        glm: 67
+      absolute_spread: 1
+      rank: 10
+      eligible: false
+      judged_at: 2026-12-29T14:21:05.496Z
+    drop_reason: 已完成制作（用户确认 2026-12-29），面板重复标记一致，勿重复选题
+  - id: 2026-12-29-被鞭打至死也不改口的武家爱妾-一句诗如何成了她的墓志铭
+    topic: 被鞭打至死也不改口的武家爱妾，一句诗如何成了她的墓志铭？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《步飞烟》：冷门悲剧，「生得相亲，死亦何恨」
+    anchors:
+      - 步飞烟,皇甫枚,三水小牍,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 25
+      absolute: 74
+      absolute_by:
+        minimax: 74
+        glm: 74
+      absolute_spread: 0
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
+  - id: 2026-12-29-朋友被困异国十年-他为什么倾家荡产也要把人赎回来
+    topic: 朋友被困异国十年，他为什么倾家荡产也要把人赎回来？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《吴保安》：倾家十年赎友的义举叙事，唐代边地背景
+    anchors:
+      - 吴保安,郭仲翔,纪闻,牛肃
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 40
+      absolute: 79
+      absolute_by:
+        minimax: 87
+        glm: 70
+      absolute_spread: 17
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
+  - id: 2026-12-29-丈夫被杀她忍辱从贼-洞房夜她如何完成复仇
+    topic: 丈夫被杀她忍辱从贼，洞房夜她如何完成复仇？
+    status: drafted
+    source: manual
+    created: 2026-12-29
+    note: 《庚娘》：忍辱负重类复仇叙事，金陵水难背景
+    anchors:
+      - 庚娘,蒲松龄,聊斋志异,金陵
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 95
+      absolute: 89
+      absolute_by:
+        minimax: 92
+        glm: 85
+      absolute_spread: 7
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    project: 丈夫被杀她忍辱从贼-洞房夜她如何完成复仇
+    drafted_at: 2026-12-29T17:38:50.653Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV18w2gzyEkD
+      wechat-zh: https://weixin.qq.com/sph/AaJxXmNEW
+      yt-zh: https://youtu.be/wWTyQ8nimiw
+    publish:
+      bili-zh:
+        title: 丈夫被杀她忍辱从贼，洞房夜她如何完成复仇
+        source: 丈夫被杀她忍辱从贼-洞房夜她如何完成复仇
+        videoId: BV18w2gzyEkD
+        url: https://www.bilibili.com/video/BV18w2gzyEkD
+        publishedAt: 2026-12-29T17:39:00.101Z
+      wechat-zh:
+        title: 她嫁给杀夫仇人洞房夜帐后收网
+        source: 丈夫被杀她忍辱从贼-洞房夜她如何完成复仇
+        description: 杀夫仇人逼她改嫁，她笑着应了，只求等到月底。婚宴那天，帐幔里藏着两个人。这不是网文杜撰，是《三国志》注里记下的真事。
+        topics: []
+        durationSec: 183.466667
+        videoId: export/UzFfBgAAxPeJAHBcHgHVkszT4DCaIZGbwln8Xsh34BL3_JPcDw
+        publishedAt: 2026-12-29T17:35:34Z
+      yt-zh:
+        title: 丈夫被杀她忍辱从贼，洞房夜她如何完成复仇
+        source: 丈夫被杀她忍辱从贼-洞房夜她如何完成复仇
+        videoId: wWTyQ8nimiw
+        url: https://youtu.be/wWTyQ8nimiw
+        visible: private
+        publishedAt: 2026-12-29T17:39:00.103Z
+    progress:
+      closed: 2026-12-29T17:44:13.985Z
+  - id: 2026-12-29-猎户明知赴死-为什么还替恩人出手
+    topic: 猎户明知赴死，为什么还替恩人出手？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《田七郎》：士为知己者死的猎户义士叙事
+    anchors:
+      - 田七郎,蒲松龄,聊斋志异,义士
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 35
+      absolute: 77
+      absolute_by:
+        minimax: 79
+        glm: 75
+      absolute_spread: 4
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
   - id: 2026-12-22-不拿武器的军官-谁守住军队的命脉
     topic: 不拿武器的军官：谁守住军队的命脉？
     status: drafted

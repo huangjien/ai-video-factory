@@ -141,6 +141,24 @@ Normally use this progression:
 
 Do not force all seven stages when the topic does not require them, but the finished article must have a clear beginning, development, and conclusion.
 
+For STORY articles (narrative adaptations — legends, tales, fiction), the
+resolution is the ending. Measured on the channel (2026-12-29): two films
+ran 24% of narration as post-resolution analysis (复盘 + 出处 + 寓言) and
+their completion landed 11-12pp BELOW the duration prediction. Rules:
+
+- The story's climax and its immediate aftermath are the last scenes.
+  At most ONE short analysis scene after the resolution, ≤40 Chinese
+  characters. Sources, bibliographic citations, and "this story is from
+  …" context go into the caption line or a source card — NEVER into
+  spoken narration.
+- Never speak citations in narration: no book title + juan number, no
+  publication facts, no "据《X》卷《Y》传" constructions. Spoken words
+  tell the story; written overlays carry the scholarship.
+- Escalate through the middle: the premise should grow more absurd,
+  dangerous, or costly as it develops (progressive escalation), not
+  land one twist and coast. A single twist releases all tension at
+  once; after it, viewers leave.
+
 4. ARTICLE LENGTH
 
 Produce a sufficiently detailed article for the requested video duration.
@@ -162,11 +180,13 @@ narration does — the durations you declare are a plan, not a floor.
 Write narration whose SPEECH TIME equals duration_target_sec: at the
 rate above that is 220-300 characters per minute times the duration in
 minutes (1,760-2,400 Chinese characters for a 480-second film, 660-900
-for 180 seconds). Aim for the MIDDLE of that range, not the top: the
-measured reading rate varies with the text (250-282 Chinese characters
-per minute on real drafts), and the film's length IS that speech. Aiming
-high overshoots the target — a 360-second target drafted at the top of
-the range came out 454 seconds long.
+for 180 seconds). Aim for the LOWER THIRD of that range, not the middle
+or the top: the measured reading rate varies with the text — 250-282
+Chinese characters per minute on early drafts, but as low as 232 on a
+2026-12-29 draft, and the film's length IS that speech. Aiming high
+overshoots the target — a 360-second target drafted at the top of the
+range came out 454 seconds long; a 180-second target drafted at the
+middle (796 characters) measured 206 seconds at 232 chars/min.
 
 Each scene's declared duration should match the length of its own
 narration, so the plan and the speech agree.

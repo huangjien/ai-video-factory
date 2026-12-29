@@ -1,26 +1,5 @@
 schema: backlog/1
 ideas:
-  - id: 2026-12-16-欧-亨利-玛吉初赴舞会-the-coming-out-of-maggie
-    topic: 欧·亨利《玛吉初赴舞会》The Coming-Out of Maggie
-    status: idea
-    source: manual
-    created: 2026-12-16
-    note: 玛吉这回带了舞伴。用舞池里一道道转过来的目光，拍出熟人圈里的身份压力。 英文底本见 The Four
-      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
-    anchors:
-      - The Coming-Out of Maggie
-    lang: zh-CN
-    kind: novel
-    judge:
-      score: 13
-      absolute: 69
-      absolute_by:
-        minimax: 73
-        glm: 64
-      absolute_spread: 9
-      rank: 23
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
   - id: 2026-12-16-欧-亨利-哈里发-爱神和时钟-the-caliph-cupid-and-the
     topic: 欧·亨利《哈里发、爱神和时钟》The Caliph, Cupid and the Clock
     status: idea
@@ -33,37 +12,15 @@ ideas:
     lang: zh-CN
     kind: novel
     judge:
-      score: 33
-      absolute: 75
+      score: 50
+      absolute: 81
       absolute_by:
-        minimax: 78
-        glm: 71
-      absolute_spread: 7
-      rank: 17
+        glm: 78
+        minimax: 84
+      absolute_spread: 6
+      rank: 9
       eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-16-小猎犬-蒲松龄
-    topic: 《小猎犬》｜蒲松龄
-    status: idea
-    source: manual
-    created: 2026-12-16
-    note: 借住寺院的书生被蚊蚤扰得睡不成觉。从床沿切到砖缝，以虫子和砖纹作比例尺，拍一场微缩奇遇。 按原文顺序揭晓。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第04卷#小獵犬
-    anchors:
-      - 小猎犬
-    lang: zh-CN
-    duration: 150
-    kind: novel
-    judge:
-      score: 39
-      absolute: 76
-      absolute_by:
-        minimax: 83
-        glm: 68
-      absolute_spread: 15
-      rank: 15
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
+      judged_at: 2026-12-29T11:51:56.289Z
   - id: 2026-12-16-夜星子-夜谭随录-和邦额-清代
     topic: 《夜星子》｜《夜谭随录》和邦额·清代
     status: idea
@@ -76,15 +33,15 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 43
-      absolute: 78
+      score: 61
+      absolute: 84
       absolute_by:
-        minimax: 80
-        glm: 75
-      absolute_spread: 5
-      rank: 14
+        glm: 80
+        minimax: 87
+      absolute_spread: 7
+      rank: 7
       eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
+      judged_at: 2026-12-29T11:51:56.289Z
   - id: 2026-12-16-芙蓉屏记-剪灯余话-李昌祺-明代
     topic: 《芙蓉屏记》｜《剪灯余话》李昌祺·明代
     status: idea
@@ -97,15 +54,15 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 74
-      absolute: 86
+      score: 79
+      absolute: 88
       absolute_by:
-        minimax: 89
-        glm: 82
-      absolute_spread: 7
-      rank: 7
+        glm: 85
+        minimax: 90
+      absolute_spread: 5
+      rank: 5
       eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
+      judged_at: 2026-12-29T11:51:56.289Z
   - id: 2026-12-21-山魈-蒲松龄
     topic: 《山魈》｜蒲松龄
     status: proposed
@@ -119,37 +76,15 @@ ideas:
     note: 书生回到久无人住的寺院书房，亲手闩上门。让山门声、房门声和靴声由远及近，镜头留在床边。 按原文顺序揭晓，采用现代白话。底本
       https://zh.wikisource.org/wiki/聊齋志異/第01卷#山魈
     judge:
-      score: 50
-      absolute: 80
+      score: 74
+      absolute: 86
       absolute_by:
-        minimax: 82
-        glm: 77
-      absolute_spread: 5
-      rank: 10
+        glm: 81
+        minimax: 91
+      absolute_spread: 10
+      rank: 6
       eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-21-义鼠-蒲松龄
-    topic: 《义鼠》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 75
-    anchors:
-      - 义鼠
-    note: 一条蛇吞了两只老鼠中的一只。固定洞口机位，拍另一只老鼠每次等到蛇身进去一半才冲上去的时机。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第02卷#義鼠
-    judge:
-      score: 46
-      absolute: 77
-      absolute_by:
-        minimax: 87
-        glm: 66
-      absolute_spread: 21
-      rank: 13
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
+      judged_at: 2026-12-29T11:51:56.289Z
   - id: 2026-12-21-造畜-蒲松龄
     topic: 《造畜》｜蒲松龄
     status: proposed
@@ -163,195 +98,15 @@ ideas:
     note: 扬州客店来了五头驴，客人临走特意叮嘱别给吃喝。保留开篇对骗术的交代，随后跟着店主从日头下走到水槽边。 按原文顺序揭晓，采用现代白话。底本
       https://zh.wikisource.org/wiki/聊齋志異/第02卷#造畜
     judge:
-      score: 50
-      absolute: 79
+      score: 58
+      absolute: 83
       absolute_by:
-        minimax: 85
-        glm: 72
-      absolute_spread: 13
-      rank: 12
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-21-蛰龙-蒲松龄
-    topic: 《蛰龙》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 90
-    anchors:
-      - 蛰龙
-    note: 阴雨天，书页上爬过一粒萤火似的亮点，纸却焦了。用同一个门框拍两次送客，突出书生第二次的郑重。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第03卷#蟄龍
-    judge:
-      score: 22
-      absolute: 72
-      absolute_by:
-        minimax: 79
-        glm: 64
-      absolute_spread: 15
-      rank: 19
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-21-鼠戏-蒲松龄
-    topic: 《鼠戏》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 60
-    anchors:
-      - 鼠戏
-    note: 长安街头，艺人把一座小戏楼架在肩上。鼓板响起才转向背囊，按唱词节拍安排台上动作。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第04卷#鼠戲
-    judge:
-      score: 33
-      absolute: 74
-      absolute_by:
-        minimax: 86
-        glm: 62
-      absolute_spread: 24
-      rank: 16
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-21-木雕美人-蒲松龄
-    topic: 《木雕美人》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 80
-    anchors:
-      - 木雕美人
-    note: 泺口河边，一个人背着竹箱，牵着两条大狗。先拍开箱和上鞍，再从观众视角看木偶表演。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第05卷#木雕美人
-    judge:
-      score: 15
-      absolute: 70
-      absolute_by:
-        minimax: 77
-        glm: 63
-      absolute_spread: 14
-      rank: 22
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-21-钱流-蒲松龄
-    topic: 《钱流》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 45
-    anchors:
-      - 钱流
-    note: 杜和在园里看见铜钱像水一样流过。俯拍从两手捧到整个人扑下去，结尾再切回手心。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第05卷#錢流
-    judge:
-      score: 20
-      absolute: 70
-      absolute_by:
-        minimax: 81
-        glm: 59
-      absolute_spread: 22
-      rank: 20
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-21-鸿-蒲松龄
-    topic: 《鸿》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 75
-    anchors:
-      - 鸿
-    note: 猎人捕到一只雁，另一只一路跟到了他家。先用空中的叫声交代距离，第二天让镜头慢慢降到猎人脚边。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第08卷#鴻
-    judge:
-      score: 24
-      absolute: 72
-      absolute_by:
-        minimax: 75
-        glm: 68
-      absolute_spread: 7
-      rank: 18
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-21-疲龙-蒲松龄
-    topic: 《疲龙》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 150
-    anchors:
-      - 疲龙
-    note: 出使琉球的海船上方，一条巨龙从云里跌下来，把下巴搁在船上。用船沿和龙眼同框拍出疲惫，保留船夫撒米一段。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第10卷#疲龍
-    judge:
-      score: 50
-      absolute: 79
-      absolute_by:
-        minimax: 84
-        glm: 74
+        glm: 78
+        minimax: 88
       absolute_spread: 10
-      rank: 11
+      rank: 8
       eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-21-古瓶-蒲松龄
-    topic: 《古瓶》｜蒲松龄
-    status: proposed
-    source: harvest:聊斋志异/维基文库
-    created: 2026-12-21
-    lang: zh-CN
-    kind: novel
-    duration: 155
-    anchors:
-      - 古瓶
-    note: 村里一口井干了，两个人下井清淤。镜头贴着井底，按挖掘顺序逐件呈现物件，出井后再换叙述视角。 按原文顺序揭晓，采用现代白话。底本
-      https://zh.wikisource.org/wiki/聊齋志異/第12卷#古瓶
-    judge:
-      score: 20
-      absolute: 71
-      absolute_by:
-        minimax: 76
-        glm: 65
-      absolute_spread: 11
-      rank: 21
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-25-日本名篇-山月记-的原型-为什么是一篇无人讲的唐传奇
-    topic: 日本名篇《山月记》的原型，为什么是一篇无人讲的唐传奇？
-    status: idea
-    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
-    created: 2026-12-25
-    note: 用观众熟悉的日本名篇做前后对照——原来《山月记》是这篇唐传奇的改写——这层揭示自带钩子，而中文市场几乎无人讲过原典。 —
-      重述唐传奇《人虎传》：才子李徵失意化虎，在岭下遇见旧友，托付家小、口诵旧文，以人语虎形完成一场自我审判。 (from
-      learnings/harvest/2026-12-25-story-harvest-candidates.md)
-    anchors:
-      - 李徵
-      - 《人虎传》
-      - 中岛敦
-      - 《山月记》
-    kind: novel
-    progress: {}
-    duration: 210
-    judge:
-      score: 78
-      absolute: 87
-      absolute_by:
-        minimax: 90
-        glm: 84
-      absolute_spread: 6
-      rank: 6
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
+      judged_at: 2026-12-29T11:51:56.289Z
   - id: 2026-12-25-义虎记-虞初新志-王猷定-清代
     topic: 《义虎记》｜《虞初新志》王猷定·清代
     status: idea
@@ -369,60 +124,139 @@ ideas:
     duration: 200
     kind: novel
     judge:
-      score: 65
-      absolute: 84
+      score: 84
+      absolute: 88
       absolute_by:
-        minimax: 88
-        glm: 80
-      absolute_spread: 8
-      rank: 9
+        glm: 83
+        minimax: 93
+      absolute_spread: 10
+      rank: 4
       eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-27-天和地是谁分开的-罪行-功勋-还是一道政令
-    topic: 天和地是谁分开的：罪行、功勋，还是一道政令？
-    status: proposed
-    source: demand:神话比较
-    created: 2026-12-27
-    note: 三个开天时刻人人听过却从没被放在一起，同一场分家在三个文明里分别是罪、功与行政命令，反差本身就是戏剧；已发布的人神边界两期讲的是谁跨界，这期讲的是那道墙是谁砌的、为什么砌，且该主题区播放/天
-      0.7 远超频道中位 0.3。 —
-      同一件事——天和地被彻底分开——在三个传统里被记成完全不同的故事：希腊记成一桩弑亲血案，印度记成因陀罗的头号功勋，中国则记成颛顼命重、黎执行的一道命令，这期解释差异从哪里来。
-      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.7（频道中位 0.3）
+      judged_at: 2026-12-29T11:51:56.289Z
+  - id: 2026-12-29-少女的身体留在家中-魂魄随情郎远走五年-回来时如何合一
+    topic: 少女的身体留在家中，魂魄随情郎远走五年，回来时如何合一？
+    status: idea
+    source: manual
+    created: 2026-12-29
+    note: 《离魂记》：形神分离奇观，倩女离魂母题源头
     anchors:
-      - 《尚书·吕刑》与《国语·楚语下》：颛顼命重、黎绝地天通
-      - 《梨俱吠陀》：分开天地的因陀罗
-      - 赫西俄德《神谱》：克洛诺斯阉割乌拉诺斯
+      - 王宙,张倩娘,陈玄祐,倩女离魂
+    lang: zh-CN
+    duration: 180
+    kind: novel
     judge:
-      score: 33
-      absolute: 79
+      score: 50
+      absolute: 82
       absolute_by:
-        glm: 71
-        minimax: 87
-      absolute_spread: 16
-      rank: 3
+        minimax: 95
+        glm: 69
+      absolute_spread: 26
+      rank: 8
       eligible: true
-      judged_at: 2026-12-28T01:00:02.938Z
-  - id: 2026-12-27-文字诞生那夜-天为什么下粟米-鬼为什么哭
-    topic: 文字诞生那夜，天为什么下粟米、鬼为什么哭？
-    status: proposed
-    source: demand:神话比较
-    created: 2026-12-27
-    note: "开场即悬念（鬼为什么哭），三段故事各自连着看得见的实物——甲骨文、写经传统与希腊字母铭文——与现有片库零重叠，而该主题区播放/天 0.7
-      高于频道中位 0.3 一倍以上。 —
-      《淮南子》说仓颉造字那天，天上掉粟米、鬼在夜里哭，这期把它和象头神折断象牙当笔抄写《摩诃婆罗多》、卡德摩斯把腓尼基字母带进希腊并排看，解释为什么三\
-      种文明都把文字的诞生记成又神圣又危险的一刻。 — ⚠ possible overlap: 月老红线的原典-为什么是一桩未遂杀婴 (文字、诞生)
-      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.7（频道中位 0.3）"
+      judged_at: 2026-12-29T14:13:22.043Z
+  - id: 2026-12-29-太液池边的隐语把宫女藏进了哪里-古押衙又付出了什么代价
+    topic: 太液池边的隐语把宫女藏进了哪里，古押衙又付出了什么代价？
+    status: idea
+    source: manual
+    created: 2026-12-29
+    note: 《无双传》：隐语寻人+侠客奇计救无双，结尾灭口震撼收束
     anchors:
-      - 《淮南子·本经训》：仓颉作书，天雨粟，鬼夜哭
-      - 象头神迦尼萨折牙为笔抄写《摩诃婆罗多》
-      - 希罗多德《历史》：卡德摩斯与腓尼基字母传入希腊
+      - 无双传,薛调,古押衙,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
     judge:
-      score: 67
-      absolute: 85
+      score: 90
+      absolute: 88
       absolute_by:
+        minimax: 94
         glm: 82
-        minimax: 88
-      absolute_spread: 6
+      absolute_spread: 12
       rank: 2
       eligible: true
-      judged_at: 2026-12-28T01:00:02.938Z
+      judged_at: 2026-12-29T14:21:05.496Z
+  - id: 2026-12-29-妻子被白猿掳走半年-将军搜山时找到了什么
+    topic: 妻子被白猿掳走半年，将军搜山时找到了什么？
+    status: idea
+    source: manual
+    created: 2026-12-29
+    note: 《补江总白猿传》：白猿盗妇母题源头，搜山刀战奇观
+    anchors:
+      - 白猿传,欧阳询,补江总,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 85
+      absolute: 87
+      absolute_by:
+        minimax: 90
+        glm: 84
+      absolute_spread: 6
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+  - id: 2026-12-29-荥阳公子从沦落雪夜到金榜题名-李娃在他生命里换了几次角色
+    topic: 荥阳公子从沦落雪夜到金榜题名，李娃在他生命里换了几次角色？
+    status: idea
+    source: manual
+    created: 2026-12-29
+    note: 《李娃传》：倡女救溺，唐传奇四大言情里弧最完整的一部
+    anchors:
+      - 李娃传,白行简,荥阳公子,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 70
+      absolute: 85
+      absolute_by:
+        minimax: 89
+        glm: 81
+      absolute_spread: 8
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+  - id: 2026-12-29-父亲冤死官府不管-她为什么选择去做戏子
+    topic: 父亲冤死官府不管，她为什么选择去做戏子？
+    status: idea
+    source: manual
+    created: 2026-12-29
+    note: 《商三官》：女扮优伶近仇人身侧的复仇叙事
+    anchors:
+      - 商三官,蒲松龄,聊斋志异,复仇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 50
+      absolute: 82
+      absolute_by:
+        minimax: 84
+        glm: 79
+      absolute_spread: 5
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+  - id: 2026-12-29-逃婚的秀秀为什么在夫妻重逢时露出真身
+    topic: 逃婚的秀秀为什么在夫妻重逢时露出真身？
+    status: idea
+    source: manual
+    created: 2026-12-29
+    note: 《碾玉观音》：话本人鬼恋叙事，宋民间文学冷门名篇
+    anchors:
+      - 碾玉观音,璩秀秀,崔宁,京华话本
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 50
+      absolute: 82
+      absolute_by:
+        minimax: 86
+        glm: 78
+      absolute_spread: 8
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
 

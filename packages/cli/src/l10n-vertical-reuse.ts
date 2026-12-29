@@ -1,5 +1,25 @@
-import { copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  renameSync,
+  rmSync,
+} from "node:fs";
 import path from "node:path";
+/** Copy `from` → `to` through a `.tmp` sibling: a mid-copy failure can
+ *  only leave the inert `.tmp` name behind, never a partial file at
+ *  `to` that the next run's existsSync check would treat as a real
+ *  asset. */
+function copyAtomic(from: string, to: string): void {
+  const tmp = `${to}.tmp`;
+  try {
+    copyFileSync(from, tmp);
+    renameSync(tmp, to);
+  } catch (error) {
+    rmSync(tmp, { force: true });
+    throw error;
+  }
+}
 
 /** `<p>/l10n/<lang>/vertical` → the sibling base `<p>/vertical`. Null for
  *  anything else — a plain project, the base vertical itself, deeper
@@ -84,26 +104,30 @@ export function reuseBaseVerticalFrames(
   if (existsSync(baseBake) && !existsSync(targetBake)) {
     try {
       mkdirSync(imageDir, { recursive: true });
-      copyFileSync(baseBake, targetBake);
+      copyAtomic(baseBake, targetBake);
       lines.push("assets/images/bake.json (reused from base vertical)");
-    } catch {}
+    } catch (error) {
+      console.warn(
+        `l10n-vertical-reuse: ${baseBake} copy failed (${error instanceof Error ? error.message : String(error)}); make will regenerate bake.json`,
+      );
+    }
   }
 
   for (const n of copyable) {
     const targetJpg = path.join(imageDir, `scene_${n}.jpg`);
     try {
       mkdirSync(imageDir, { recursive: true });
-      copyFileSync(path.join(baseImages, `scene_${n}.jpg`), targetJpg);
+      copyAtomic(path.join(baseImages, `scene_${n}.jpg`), targetJpg);
       for (const suffix of [".cache.json", ".source.json"]) {
         const sidecar = path.join(baseImages, `scene_${n}${suffix}`);
         if (existsSync(sidecar)) {
-          copyFileSync(sidecar, path.join(imageDir, `scene_${n}${suffix}`));
+          copyAtomic(sidecar, path.join(imageDir, `scene_${n}${suffix}`));
         }
       }
-    } catch {
-      try {
-        rmSync(targetJpg, { force: true });
-      } catch {}
+    } catch (error) {
+      console.warn(
+        `l10n-vertical-reuse: scene_${n}.jpg reuse failed (${error instanceof Error ? error.message : String(error)}); make will generate it`,
+      );
       continue;
     }
     reusedScenes.push(n);

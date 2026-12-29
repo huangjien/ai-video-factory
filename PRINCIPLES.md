@@ -8,9 +8,9 @@ description: 项目设计原则与工程权衡过滤器。当面临多种实现�
 
 ## P1 — 简单与可读性优先，拒绝过度抽象
 
-- **Rule:** 局部直观的代码优先于为"未来可能复用"引入的抽象层；相同逻辑在 3 个以上真实场景稳定出现时，才抽公共模块。
+- **Rule:** 局部直观的代码优先于为"未来可能复用"引入的抽象层；相同逻辑在 3 个以上真实场景稳定出现时，才抽公共模块；已有 `@video/*` 公共包能完成的事，不在私有实现里重写。
 - **Because:** 多层抽象、工厂模式或元编程让一次性修复在包间漂移，读代码与改代码的成本高于省下的重复。
-- **Example:** LLM 结构化调用只走 `@video/llm` 一份共享 agent loop（README Stack 注明理由：reasoning-strip 修复不能在 agent 间漂移），禁止各包另起一套。
+- **Example:** LLM 结构化调用只走 `@video/llm` 一份共享 agent loop（README Stack 注明理由：reasoning-strip 修复不能在 agent 间漂移），禁止各包另起一套；`@video/cli` 只做命令编排（依赖全部能力包、无人依赖它），provider 调用统一走 `media-generators`/`tts`，零私有副本。
 
 ## P2 — 依赖克制
 
@@ -43,7 +43,7 @@ description: 项目设计原则与工程权衡过滤器。当面临多种实现�
   - 全仓 ESM（`"type": "module"`）+ NodeNext 解析，Node ≥ 22；新包继承 base 配置，不另立 compilerOptions。
 - **结构与配置**：
   - 进入流水线的结构化数据（storyboard、audio-config、VDSL）在边界处过 zod 校验；schema 变更须同步 docs/schema.md。
-  - 主题与调色板只来自 `@video/theme` 的 9 套 `style.theme`；消费者不得自带第三份色值。
+  - 影片调色板只来自 `@video/theme` 的 9 套 `style.theme`，经 theme prop 流入渲染组件（theme 包自述只管词汇与解析规则，不定义像素）；组件局部的非调色板色值（品牌签名常量 `SIGNATURE_INK`/`SIGNATURE_CINNABAR`、代码语法主题 `darkTechTheme`、特效色）不属影片调色板，允许与消费者同处，但不得用作影片调色板色。
 - **Remotion / 渲染**：
   - 组合必须确定性：同一输入渲染出同一输出；时长、帧率等数值在 schema 或主题配置中定义，不在组件里隐式计算。
 - **LLM 与付费 provider 调用**：

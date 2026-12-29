@@ -150,6 +150,31 @@ describe("reuseBaseVerticalFrames", () => {
     }
   });
 
+  it("leaves no partial target file when a base frame copy fails", async () => {
+    const root = await mkdtemp(path.join(tmpdir(), "l10n-reuse-unit-"));
+    try {
+      const baseImages = path.join(root, "vertical", "assets", "images");
+      await mkdir(baseImages, { recursive: true });
+      // A directory where the source jpg should be — copyFileSync fails
+      // mid-"copy" (EISDIR) after creating the tmp destination, which is
+      // exactly the partial-file window copyAtomic exists to close.
+      await mkdir(path.join(baseImages, "scene_1.jpg"), { recursive: true });
+      await writeFile(path.join(baseImages, "scene_2.jpg"), Buffer.from("F2"));
+      const l10nRoot = path.join(root, "l10n", "en-US", "vertical");
+      const images = path.join(l10nRoot, "assets", "images");
+
+      const result = reuseBaseVerticalFrames(l10nRoot, { sceneCount: 2 });
+
+      expect(result.reusedScenes).toEqual([2]);
+      // Neither the final name (the next run's existsSync guard would
+      // treat it as a real frame) nor the .tmp sibling may survive.
+      expect(existsSync(path.join(images, "scene_1.jpg"))).toBe(false);
+      expect(existsSync(path.join(images, "scene_1.jpg.tmp"))).toBe(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("never clobbers a target frame already on disk", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "l10n-reuse-unit-"));
     try {

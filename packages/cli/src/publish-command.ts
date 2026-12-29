@@ -112,14 +112,20 @@ function shortsReceiptLink(filmRoot: string): string | null {
     path.join("youtube", "short", "upload.json"),
     path.join("vertical", "youtube", "short", "upload.json"),
   ]) {
+    const receiptPath = path.join(filmRoot, rel);
+    if (!existsSync(receiptPath)) continue;
     try {
-      const receipt = JSON.parse(
-        readFileSync(path.join(filmRoot, rel), "utf8"),
-      ) as { watchUrl?: string };
+      const receipt = JSON.parse(readFileSync(receiptPath, "utf8")) as {
+        watchUrl?: string;
+      };
       if (receipt.watchUrl !== undefined && receipt.watchUrl !== "") {
         return receipt.watchUrl;
       }
-    } catch {}
+    } catch (error) {
+      console.warn(
+        `publish: malformed receipt ${receiptPath} (${error instanceof Error ? error.message : String(error)}); treating lane as unpublished`,
+      );
+    }
   }
   return null;
 }

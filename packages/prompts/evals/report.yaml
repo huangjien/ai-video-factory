@@ -18,17 +18,17 @@ cases:
   - case: feedback-revision-addresses-web-context
     agent: draft
     prompt_hash: sha256:570537b1944f831f1bc6797624754a4bfa1f1b11948814fb29019769ada7e358
-    structural: prompt-drift
+    structural: pass
     judged: skipped
   - case: history-topic-opens-with-tension
     agent: draft
     prompt_hash: sha256:b6ad1e99d84172516b982cc086d8f5a8f29f7acda4d106c86fd0e736288eb847
-    structural: prompt-drift
+    structural: pass
     judged: skipped
   - case: user-idea-seed-preserved
     agent: draft
     prompt_hash: sha256:caa676599c61089121cb59d6c5363d3238a0954afbe8f854512682c36a943c4d
-    structural: prompt-drift
+    structural: pass
     judged: skipped
   - case: era-poor-scene-stays-in-tang
     agent: image-prompt

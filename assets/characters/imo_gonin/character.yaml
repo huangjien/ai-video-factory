@@ -1,0 +1,30 @@
+schema: character-profile/1
+id: imo_gonin
+name: 五位（《芋粥》）
+identity:
+  era_region: Heian Japan, 9th century, regent Fujiwara no Mototsune's household, Kyoto
+  role: downtrodden low-ranking samurai protagonist
+anchors:
+  face:
+    value: About 42, noticeably short with a hunched back; reddened nose, drooping
+      down-turned eyes, sparse thin mustache, hollow cheeks making the chin look
+      abnormally narrow; mild, timid, apologetic expression
+    basis: sourced
+    source: 《芋粥》「背が低い。赤鼻で、眼尻が下つてゐる。口髭は勿論薄い。頬が、こけてゐるから、頤が、人並はづれて、細く見える」「五位は四十を越してゐた」
+    note: 猫背も原文通り。
+  costume:
+    value: Faded blue-grey suikan jacket and matching sashinuki hakama both gone
+      whitish with age, shoulders drooping, frayed hems; crumpled wrinkled
+      eboshi cap; straw sandals worn through; shabby black-sheathed tachi with
+      chipped fittings
+    basis: sourced
+    source: 《芋粥》「青鈍の水干と、同じ色の指貫…今では上白んで」「萎々した烏帽子」「切れかかつた藁草履」「黒鞘の塗も剥げかかつた」太刀
+    note: 全片不换装。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-29T09:10:23.581Z

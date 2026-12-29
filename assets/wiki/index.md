@@ -260,6 +260,15 @@
 | [characters/huashan_old_man/refs/gongbi/v2.jpg](../characters/huashan_old_man/refs/gongbi/v2.jpg) | `17b133eb77a353e842bb79fc2102dbb55a32da66d7799ce2f16dc8485908ab37` |
 | [characters/hubby_husband/character.yaml](../characters/hubby_husband/character.yaml) | `077831d622aec831cf0378ee08c5835b84684c46acd4875a70772aba57545fd0` |
 | [characters/hubby_husband/refs/sketch/v1.png](../characters/hubby_husband/refs/sketch/v1.png) | `c98e25a5f82acb17b5aab01e77e696bffd928141ac90bf0fe6e0e4aec0d31296` |
+| [characters/imo_gonin/character.yaml](../characters/imo_gonin/character.yaml) | `1e2a5d41039cfd0e9b45957b3072afee887c21c573def8c0d235ea8e25ea95c6` |
+| [characters/imo_gonin/refs/gongbi/v1.jpg](../characters/imo_gonin/refs/gongbi/v1.jpg) | `62631c9287d6622fed8dedbdb815a46306bc6f59520017a5739e81f4ed6054d6` |
+| [characters/imo_kitsune/character.yaml](../characters/imo_kitsune/character.yaml) | `485a86741b073f54903c6d3817bde28475194115b3c7207aeb649aa79513f824` |
+| [characters/imo_kitsune/refs/gongbi/v1.jpg](../characters/imo_kitsune/refs/gongbi/v1.jpg) | `82337d5bc28225d8909245fe415098703c45638e1ed169a8d6837f7eb365be80` |
+| [characters/imo_kitsune/refs/gongbi/v2.jpg](../characters/imo_kitsune/refs/gongbi/v2.jpg) | `5a89f8bc430b8cb5412d4a7d731416bf7c40261322bedc125a581eb76096ef2f` |
+| [characters/imo_kitsune/refs/gongbi/v3.jpg](../characters/imo_kitsune/refs/gongbi/v3.jpg) | `a0641b52394855ad9adbfd5df44be709e1ee6504ceb885d22b1c4cd7aee5c62a` |
+| [characters/imo_rihito/character.yaml](../characters/imo_rihito/character.yaml) | `6bab713cfae2afd78229461a5f8fa2c973be6cc3baee4642dd71bb6d9da223ae` |
+| [characters/imo_rihito/refs/gongbi/v1.jpg](../characters/imo_rihito/refs/gongbi/v1.jpg) | `515710e6092d35c6f948cdecf27c15dedf7bef0b11fdc646944e3304fbbdd850` |
+| [characters/imo_rihito/refs/gongbi/v2.jpg](../characters/imo_rihito/refs/gongbi/v2.jpg) | `845ee7fcaa68a92de5714add5ed8cac06c19f37787cf7a0d6da03c3070f9aab7` |
 | [characters/jjwe_jiang/character.yaml](../characters/jjwe_jiang/character.yaml) | `4b1ff46693573e4e6128bd957c3488106b3a26341f76ca9043c04a84f3fd8c37` |
 | [characters/jjwe_jiang/refs/gongbi/v1.jpg](../characters/jjwe_jiang/refs/gongbi/v1.jpg) | `eb69b4cfdf352f09de121986243903ba0dfe8c24992e9ea80fafc0c9f482f09e` |
 | [characters/jjwe_jiang/refs/ink-wash/v1.jpg](../characters/jjwe_jiang/refs/ink-wash/v1.jpg) | `9d0c53358da00f49d11d6ac0923044c28485bfb216dbff5a82d7ed6bff2fa175` |

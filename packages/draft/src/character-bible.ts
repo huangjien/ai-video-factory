@@ -140,6 +140,7 @@ export function buildSheetPrompt(
   variantId?: string,
 ): string {
   const anchors = anchorPromptLines(profile, variantId);
+  const animal = profile.identity.form === "animal";
   const variantLabel =
     variantId === undefined
       ? "base identity"
@@ -168,8 +169,12 @@ export function buildSheetPrompt(
     `Setting: ${profile.identity.era_region}${profile.identity.role ? `, ${profile.identity.role}` : ""}.`,
     "Reproduce these identity anchors exactly:",
     ...anchors.map((a) => `- ${a}`),
-    "The SAME person drawn three times in one row — identical face, hair, robe, height and stance in all three, the same size as each other.",
-    "All three standing upright, full body from head to feet, arms at the sides, evenly spaced. Left figure faces the viewer (front view). Middle figure is a strict side profile facing left. Right figure faces away from the viewer (back view).",
+    animal
+      ? "The SAME animal drawn three times in one row — identical fur, markings, proportions, size and stance in all three, the same size as each other."
+      : "The SAME person drawn three times in one row — identical face, hair, robe, height and stance in all three, the same size as each other.",
+    animal
+      ? "All three views show the natural four-legged beast, full body from nose to tail-tip, standing on all four paws — never upright, never clothed, no accessories, no human posture, no human hands. Left figure faces the viewer (front view). Middle figure is a strict side profile facing left. Right figure faces away from the viewer (back view)."
+      : "All three standing upright, full body from head to feet, arms at the sides, evenly spaced. Left figure faces the viewer (front view). Middle figure is a strict side profile facing left. Right figure faces away from the viewer (back view).",
     "Plain empty background, flat even light, no cast shadow — no landscape, no room, no furniture, no objects anywhere except the clothing and props worn or carried by the figures.",
     "A plain illustration, not a framed artwork: no calligraphy, no inscription, no seal, no red stamp, no signature, no artist mark, no date, no border, no characters of any language, no view labels, no panel dividers.",
     stylePromptSuffix(style),

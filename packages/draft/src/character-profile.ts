@@ -169,6 +169,14 @@ export const CharacterProfileSchema = z
       .object({
         era_region: z.string().min(1),
         role: z.string().min(1).optional(),
+        /**
+         * Body plan the sheet layout should assume. "humanoid" (default
+         * when absent) draws the classic standing three-view turnaround;
+         * "animal" draws a natural four-legged beast — no clothing, no
+         * upright posture, no human hands (2026-12-29 芋粥 imo_kitsune:
+         * three humanoid-template rolls dressed the fox in a kimono).
+         */
+        form: z.enum(["humanoid", "animal"]).optional(),
       })
       .strict(),
     /**

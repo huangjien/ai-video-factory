@@ -1,0 +1,44 @@
+schema: character-profile/1
+id: imo_kitsune
+name: 阪本野狐（《芋粥》）
+identity:
+  era_region: 平安朝日本（9世纪），东山道旷野至越前敦贺
+  role: 利仁的信使；野性四足狐狸，通人性而不拟人；全片无台词
+  form: animal
+anchors:
+  face_shape:
+    value: 真正的野狐头部——尖吻细长、琥珀色窄眼、耳小而立，颜面全是狐兽结构：无眉、无唇红、无人脸五官；神态机警狡黠
+    basis: sourced
+    source: 《芋粥》「一疋の狐が、暖かな毛の色を、傾きかけた日に曝しながら、のそりのそり歩いて行く」
+  hair:
+    value: 金红褐色野狐毛皮，尾粗蓬松、尾尖色浅；腹侧米白
+    basis: sourced
+    source: 《芋粥》「暖かな毛の色を、傾きかけた日に曝しながら」「落葉のやうな色をしたその獣の背は、夕日の中を、まつしぐらに」
+  silhouette:
+    value: 一只天然的狐狸，体形结构同真兽：肩低臀圆、身长腿细、四肢皆为兽爪，绝无人手人足；三视图如动物图鉴：正面、侧面、背面，可为定妆姿势后腿略撑地，但脊背保持野兽水平线条，绝不直立成人形、绝不穿衣服
+    basis: inferred
+    note: 原文为野性四足狐；定妆版式的「直立」要求对本角色不适用，以四足兽姿为准。
+  costume:
+    value: 绝不穿任何衣服——无和服、无腰带、无袖、无鞋袜、无挂饰，全身只有天然毛皮；画面中不得出现任何文字、落款、印章
+    basis: inferred
+    note: 原文口传军令无信物；成片 scene_9 颈间系一枚小木牌为视觉记号，定妆稿不画木牌。
+  props:
+    value: 无随身道具
+    basis: inferred
+    note: 空身赶路。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: approved
+    file: refs/gongbi/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-29T09:10:24.082Z

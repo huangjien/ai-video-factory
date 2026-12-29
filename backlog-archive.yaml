@@ -9906,6 +9906,33 @@ ideas:
         visible: 1
         publishedAt: 2026-12-24T10:47:05Z
         videoId: export/UzFfBgAAxPaJYAQbei_MkszT4DCa1yZjanM-tQbHN95GwI_EGA
+  - id: 2026-12-25-一名婢女一夜往返七百里-如何让一场藩镇兵祸消失
+    topic: 一名婢女一夜往返七百里，如何让一场藩镇兵祸消失？
+    status: drafted
+    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
+    created: 2026-12-25
+    note: 全片可以做成一场一夜行动的悬念戏，落点是一场从未发生的战争；这类战争消弭题材正对上频道的军制与战争史赛道，该赛道在YouTube均播39、微信均播92.7、B站均播50.1，观众稳定观看。
+      — 重述唐代《甘泽谣·红线》：女婢红线夜盗藩镇枕边金盒，一夜往返七百里，兵祸消于无形，事了功成后散发改装而去。 (from
+      learnings/harvest/2026-12-25-story-harvest-candidates.md)
+    anchors:
+      - 红线
+      - 袁郊
+      - 《甘泽谣》
+    kind: novel
+    progress: {}
+    duration: 210
+    judge:
+      score: 91
+      absolute: 92
+      absolute_by:
+        minimax: 96
+        glm: 87
+      absolute_spread: 9
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-25T17:49:14.684Z
+    project: 一名婢女一夜往返七百里-如何让一场藩镇兵祸消失
+    drafted_at: 2026-12-29T01:23:17.297Z
   - id: 2026-12-25-安徒生最黑暗的一篇-影子为什么能处死自己的主人
     topic: 安徒生最黑暗的一篇：影子为什么能处死自己的主人？
     status: drafted
@@ -10065,6 +10092,44 @@ ideas:
         visible: 1
         publishedAt: 2026-12-24T07:51:43Z
         videoId: export/UzFfBgAAxJWJKBQ5YTvMkszT4DCaWAeKI4_hlwEFR9ZU2dHezg
+  - id: 2026-12-25-只求把芋粥喝到够的武士-为什么愿望成真反成噩梦
+    topic: 只求把芋粥喝到够的武士，为什么愿望成真反成噩梦？
+    status: drafted
+    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
+    created: 2026-12-25
+    note: 这一集骑在一个干净的反直觉命题上——愿望实现的恐怖——从卑微渴望到被过量满足的恐惧，也让只认识《罗生门》的观众看到更冷的芥川。 —
+      改编芥川龙之介1916年的《芋粥》：山国武士唯一的心愿是「芋粥喝到够」，权门一场过量的施舍却让它变成噩梦。 (from
+      learnings/harvest/2026-12-25-story-harvest-candidates.md)
+    anchors:
+      - 芥川龙之介
+      - 《芋粥》
+      - "1916"
+    kind: novel
+    progress:
+      script-review: 2026-12-29T08:41:02.586Z
+      characters: 2026-12-29T09:10:24.343Z
+      storyboard-frames: 2026-12-29T09:26:20.697Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-29T09:26:36.584Z"}'
+      make-zh: 2026-12-29T09:29:02.840Z
+      publish-yt-zh: 2026-12-29T11:16:52.463Z
+    duration: 210
+    judge:
+      score: 74
+      absolute: 86
+      absolute_by:
+        minimax: 91
+        glm: 81
+      absolute_spread: 10
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-25T17:49:14.684Z
+    drafting_at: 2026-12-29T07:58:30.269Z
+    project: 只求把芋粥喝到够的武士-为什么愿望成真反成噩梦
+    drafted_at: 2026-12-29T08:25:09.332Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-29T09:29:02.880Z
   - id: 2026-12-25-一句耳语让少女一次次敢跳悬崖-少年到底说了什么
     topic: 一句耳语让少女一次次敢跳悬崖——少年到底说了什么？
     status: drafted

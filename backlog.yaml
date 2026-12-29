@@ -326,31 +326,6 @@ ideas:
       rank: 21
       eligible: true
       judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-25-一名婢女一夜往返七百里-如何让一场藩镇兵祸消失
-    topic: 一名婢女一夜往返七百里，如何让一场藩镇兵祸消失？
-    status: idea
-    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
-    created: 2026-12-25
-    note: 全片可以做成一场一夜行动的悬念戏，落点是一场从未发生的战争；这类战争消弭题材正对上频道的军制与战争史赛道，该赛道在YouTube均播39、微信均播92.7、B站均播50.1，观众稳定观看。
-      — 重述唐代《甘泽谣·红线》：女婢红线夜盗藩镇枕边金盒，一夜往返七百里，兵祸消于无形，事了功成后散发改装而去。 (from
-      learnings/harvest/2026-12-25-story-harvest-candidates.md)
-    anchors:
-      - 红线
-      - 袁郊
-      - 《甘泽谣》
-    kind: novel
-    progress: {}
-    duration: 210
-    judge:
-      score: 91
-      absolute: 92
-      absolute_by:
-        minimax: 96
-        glm: 87
-      absolute_spread: 9
-      rank: 3
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
   - id: 2026-12-25-日本名篇-山月记-的原型-为什么是一篇无人讲的唐传奇
     topic: 日本名篇《山月记》的原型，为什么是一篇无人讲的唐传奇？
     status: idea
@@ -375,31 +350,6 @@ ideas:
         glm: 84
       absolute_spread: 6
       rank: 6
-      eligible: true
-      judged_at: 2026-12-25T17:49:14.684Z
-  - id: 2026-12-25-只求把芋粥喝到够的武士-为什么愿望成真反成噩梦
-    topic: 只求把芋粥喝到够的武士，为什么愿望成真反成噩梦？
-    status: idea
-    source: harvest:learnings/harvest/2026-12-25-story-harvest-candidates.md
-    created: 2026-12-25
-    note: 这一集骑在一个干净的反直觉命题上——愿望实现的恐怖——从卑微渴望到被过量满足的恐惧，也让只认识《罗生门》的观众看到更冷的芥川。 —
-      改编芥川龙之介1916年的《芋粥》：山国武士唯一的心愿是「芋粥喝到够」，权门一场过量的施舍却让它变成噩梦。 (from
-      learnings/harvest/2026-12-25-story-harvest-candidates.md)
-    anchors:
-      - 芥川龙之介
-      - 《芋粥》
-      - "1916"
-    kind: novel
-    progress: {}
-    duration: 210
-    judge:
-      score: 74
-      absolute: 86
-      absolute_by:
-        minimax: 91
-        glm: 81
-      absolute_spread: 10
-      rank: 8
       eligible: true
       judged_at: 2026-12-25T17:49:14.684Z
   - id: 2026-12-25-义虎记-虞初新志-王猷定-清代

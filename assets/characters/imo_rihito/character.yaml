@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: imo_rihito
+name: 藤原利仁（《芋粥》）
+identity:
+  era_region: Heian Japan, 9th century, regent Fujiwara no Mototsune's household;
+    son of Minbu-kyō Tokinaga, son-in-law of Fujiwara no Arihito of Tsuruga
+  role: imperiously generous powerful warrior
+anchors:
+  face:
+    value: Mid-30s, very tall and broad-shouldered with a powerful build that towers
+      over everyone; full black beard, clear black sideburns, bold confident
+      eyes that crinkle with broad laughter
+    basis: sourced
+    source: 《芋粥》「肩幅の広い、身長の群を抜いた逞しい大男」「鬚黒く鬢ぐきよき男」
+    note: 年龄为美术推断（有成年女婿家，不宜过 young）。
+  costume:
+    value: Luxurious deep hanada-blue silk kariginu hunting robe with matching
+      sashinuki hakama — richly woven satin sheen, wide sleeves with subtle
+      gold-thread pattern trim at collar and cuffs, worn open-chested for
+      riding; ornate tachi with gold fittings and tasseled hilt slung at the
+      waist; glossy black eboshi; black riding boots
+    basis: sourced
+    source: 《芋粥》「濃い縹の狩衣に同じ色の袴をして、打出の太刀を佩いた」；华丽质地为美术推断——民部卿之子、摄政家恪勤武士，成片
+      scene_6「缀金饰的太刀」「锦缎金线」
+    note: 全片不换装。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-29T09:10:23.848Z

@@ -25,6 +25,13 @@ contracts, not prose.
    content hash decides cached image reuse, and `component:` names the
    component the scene renders as; any change re-spends image generation
    or re-routes the scene.
+3b. NEVER translate the frontmatter `cast:` block — copy it byte-identical,
+   including `description:`, `wardrobe:`, `anchors:`, `costume:`, and
+   `voice:` values. These strings feed image-model prompts bound to
+   approved character sheets (identity anchors), and they routinely
+   contain colons: translating them breaks YAML parsing and drifts
+   character identity. If a cast value must change for the target
+   audience, that is a source-article edit, not a translation step.
 4. Keep every scene `id:` identical. Keep scene count and order identical.
 5. Keep `duration:`, `hold_after_sec:`, `lead_in_sec:` numbers identical.
 6. Keep `characters:` lists (ids and variants) identical if present.

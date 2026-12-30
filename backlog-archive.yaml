@@ -14674,6 +14674,70 @@ ideas:
         url: https://youtu.be/fyD0DbvOfHc
         title: 太液池边的隐语把宫女藏进了哪里，古押衙又付出了什么代价
         publishedAt: 2026-12-29T20:33:35.636Z
+  - id: 2026-12-29-妻子被白猿掳走半年-将军搜山时找到了什么
+    topic: 妻子被白猿掳走半年，将军搜山时找到了什么？
+    status: drafted
+    source: manual
+    created: 2026-12-29
+    note: 《补江总白猿传》：白猿盗妇母题源头，搜山刀战奇观
+    anchors:
+      - 白猿传,欧阳询,补江总,唐传奇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 85
+      absolute: 87
+      absolute_by:
+        minimax: 90
+        glm: 84
+      absolute_spread: 6
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    drafting_at: 2026-12-30T01:00:02.098Z
+    project: 妻子被白猿掳走半年-将军搜山时找到了什么
+    drafted_at: 2026-12-30T01:08:34.990Z
+    progress:
+      script-review: 2026-12-30T08:22:22.163Z
+      characters: 2026-12-30T08:31:01.330Z
+      storyboard-frames: 2026-12-30T08:41:56.273Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-30T08:42:00.359Z"}'
+      make-zh: 2026-12-30T08:44:15.992Z
+      translate-en: 2026-12-30T08:55:58.139Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-30T08:56:17.083Z"}'
+      make-en: 2026-12-30T09:00:01.576Z
+      publish-bili-zh: 2026-12-30T09:04:43.769Z
+      publish-zh: 2026-12-30T09:04:43.769Z
+      publish-yt-en: 2026-12-30T09:06:33.053Z
+      publish-yt-zh: 2026-12-30T09:06:37.307Z
+      publish-wechat-zh: 2026-12-30T09:10:01.371Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-30T09:00:01.623Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1eq2yzUEKZ
+      yt-en: https://youtu.be/pkLDuzq37JQ
+      yt-zh: https://youtu.be/6nVFWCkPuno
+      wechat-zh: https://weixin.qq.com/sph/AfLEan6G1
+    publish:
+      wechat-zh:
+        title: 妻子被白猿掳走半年将军搜山时找到
+        source: 妻子被白猿掳走半年-将军搜山时找到了什么
+        description: 梁大同末年，南征将军欧阳纥的营帐里卫士层层，妻子却在夜里凭空消失。半年后他搜进深山，找到的东西，远不止妻子一个。
+        topics:
+          - 唐传奇
+          - 补江总白猿传
+          - 太平广记
+          - 志怪小说
+          - 白猿盗妇
+        width: 1920
+        height: 1080
+        durationSec: 176.366667
+        visible: 1
+        publishedAt: 2026-12-30T09:09:55Z
+        videoId: export/UzFfBgAAxPSJcAcMBRzUkszT4DCaGeZQtPAaWU3Cgx3Szonf7g
   - id: 2026-12-29-荥阳公子从沦落雪夜到金榜题名-李娃在他生命里换了几次角色
     topic: 荥阳公子从沦落雪夜到金榜题名，李娃在他生命里换了几次角色？
     status: drafted

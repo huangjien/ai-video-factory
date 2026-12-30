@@ -1,0 +1,31 @@
+schema: character-profile/1
+id: baiyuan_wife
+name: 欧阳纥妻
+identity:
+  era_region: 南朝梁，随军南征，被掳居深山半年余
+  role: 欧阳纥之妻，以美貌著称
+anchors:
+  face_shape:
+    value: 鹅蛋脸，眉目清秀，神色沉静含忧
+    basis: sourced
+    source: 《补江总白猿传》：其妻以美著称、地有神专掳美者（本片 article.md §1）
+  silhouette:
+    value: 身形纤秀，举止端凝
+    basis: inferred
+    note: 将军夫人身份的仪态设定
+  hair:
+    value: 挽南朝女子高髻，素钗无华饰
+    basis: inferred
+    note: 南朝妇人发式通例；深山中不得华饰
+  costume:
+    value: 素色襦裙，归家路上外披深色斗篷
+    basis: sourced
+    source: 本片 article.md scene_5/scene_13：素衣妇人、披斗篷的妻子
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T08:31:01.081Z

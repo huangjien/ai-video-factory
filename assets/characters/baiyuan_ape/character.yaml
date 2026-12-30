@@ -1,0 +1,45 @@
+schema: character-profile/1
+id: baiyuan_ape
+name: 白猿
+identity:
+  era_region: 南朝梁，长乐深山石门洞府，寿近千岁
+  role: 掳走欧阳纥之妻的山中神猿；野性猿形，通人性而不拟人
+  form: animal
+anchors:
+  face_shape:
+    value: 长臂猿兽脸，全然兽类结构：颅圆吻短、眉嵴深目、目光炯炯，颜面覆白色短毛，无人脸五官、无胡须
+    basis: sourced
+    source: 《补江总白猿传》：白猿毛色尽白、寿近千岁（本片 article.md §3 沿用）
+  silhouette:
+    value: 兽形长臂白猿：身瘦长高大，臂长过膝，指节修长，无尾，肩高而伛偻，兽类四肢
+    basis: sourced
+    source: 《补江总白猿传》白猿盗妇母题之长臂猿形（本片 article.md scene_6 沿用）
+  hair:
+    value: 通体雪白长毛（含手、足、面部），山风掀起时毛缘如银
+    basis: sourced
+    source: 《补江总白猿传》白猿毛色尽白
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Reliable_Executive
+    provider: minimax
+    note: 沉稳低沉中年男声——千岁神猿临终谶语，苍老而有分量
+  en-US:
+    voice_id: en-US-EricNeural
+    provider: edge
+    note: 深沉理性男声——英文版同一角色的同源声部
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: superseded
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: superseded
+    file: refs/gongbi/v2.jpg
+  - style: gongbi
+    version: v3
+    status: approved
+    file: refs/gongbi/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T08:31:00.861Z

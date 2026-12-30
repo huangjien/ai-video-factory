@@ -89,6 +89,14 @@
 | [bgm/war-endless-storm.mp3](../bgm/war-endless-storm.mp3) | `d9378f7f0e0ed3b7927fa945b80f841a93af687d08b9b895aa5cd7a37e42e90a` |
 | [brand/icon.png](../brand/icon.png) | `e334fdc999fbf1fd0b1c53ab820a093eaa4766944e96474a3fb2865bf1e12a11` |
 | [characters/README.md](../characters/README.md) | `d7172f1699852d28f7a153b6a44b55fdaedbdccfb7b01d72c80e40cae503793f` |
+| [characters/baiyuan_ape/character.yaml](../characters/baiyuan_ape/character.yaml) | `7bf2cf40b0186a02a97eba9e020956f6b2f737b860b94afb637098a528e2557d` |
+| [characters/baiyuan_ape/refs/gongbi/v1.jpg](../characters/baiyuan_ape/refs/gongbi/v1.jpg) | `eaba6767089ae42d9eed0d218bae6f68e2420770aacfacb23eca9b01f9903e52` |
+| [characters/baiyuan_ape/refs/gongbi/v2.jpg](../characters/baiyuan_ape/refs/gongbi/v2.jpg) | `3edfdf6ce4e48d5f0a6e0b84678f2fe6195703494be3a398bc618054561f0c3f` |
+| [characters/baiyuan_ape/refs/gongbi/v3.jpg](../characters/baiyuan_ape/refs/gongbi/v3.jpg) | `f98eb045c8626da2838fae0cca7731a6335ca10816e91a2564d044b6ecd086df` |
+| [characters/baiyuan_ouyanghe/character.yaml](../characters/baiyuan_ouyanghe/character.yaml) | `b792b8fb485905ff1e523b3ac2f7dd409dba62953d9873601aa75ea1ee146511` |
+| [characters/baiyuan_ouyanghe/refs/gongbi/v1.jpg](../characters/baiyuan_ouyanghe/refs/gongbi/v1.jpg) | `601860b5b70b47fafe67cd30c86e71fc12077d5023875a8767d3b82f407d9470` |
+| [characters/baiyuan_wife/character.yaml](../characters/baiyuan_wife/character.yaml) | `ee0e1202437c890723c3479fc24c23cfbd9cb80fb48a09546e31b6fcced41c72` |
+| [characters/baiyuan_wife/refs/gongbi/v1.jpg](../characters/baiyuan_wife/refs/gongbi/v1.jpg) | `20fbe9cae3126c84b0401e3779cf229c45c3215fed2a9dec447fd58c346af062` |
 | [characters/banqiao_sanniang/character.yaml](../characters/banqiao_sanniang/character.yaml) | `07473aa3360d7e8fa9ab7a4aff866a5783a5b4d6f5891af3085482a3fa17e2c5` |
 | [characters/banqiao_sanniang/refs/gongbi/v1.jpg](../characters/banqiao_sanniang/refs/gongbi/v1.jpg) | `e5667fc457a1c14f1f70ea75b5354d0b87f5d5505a096a4d7f7d0220115696e3` |
 | [characters/banqiao_sanniang/refs/gongbi/v2.jpg](../characters/banqiao_sanniang/refs/gongbi/v2.jpg) | `785f8fd6771aa0f93ab898e6ab2e3e6ffc7e8c04a5459a6a6478f4d07a70fabf` |

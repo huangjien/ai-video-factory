@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: baiyuan_ouyanghe
+name: 欧阳纥
+identity:
+  era_region: 南朝梁大同末年（约 546 年），长乐溪洞行营与深山
+  role: 南征别将，本片主角
+anchors:
+  face_shape:
+    value: 面方颌阔，眉骨略高，短须及颌，神情沉毅
+    basis: inferred
+    note: 原作不载其貌；按南朝武将通貌与陶俑例设定
+  silhouette:
+    value: 身量壮挺，肩宽腰束，久经行伍的稳定步态
+    basis: inferred
+    note: 别将独当一面，军旅出身
+  hair:
+    value: 束髻裹缯巾，军中不冠
+    basis: inferred
+    note: 南朝武人裹巾习俗；梁代幞头尚未定型
+  costume:
+    value: 褐色窄袖襦袍，外罩皮甲，革带悬环首刀，行军披灰褐氅
+    basis: inferred
+    note: 南朝军装束，取壁画陶俑通例，无画像传世
+  prop:
+    value: 环首刀、粗麻绳、火把
+    basis: sourced
+    source: 《补江总白猿传》伏杀情节：美酒、麻绳缚猿、刺其脐下（本片 article.md scene_9/11 沿用）
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T08:31:00.640Z

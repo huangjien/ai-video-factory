@@ -21,6 +21,57 @@ ideas:
       rank: 9
       eligible: true
       judged_at: 2026-12-29T11:51:56.289Z
+    project: 欧-亨利-哈里发-爱神和时钟-the-caliph-cupid-and-the
+    links:
+      yt-zh: https://youtu.be/Ba6eG6i-q18
+      yt-en: https://youtu.be/uxs6FQV7LOU
+      shorts-zh: https://youtu.be/v55gpp9dOqk
+      bili-zh: https://www.bilibili.com/video/BV1Bz2rzSEXS
+    publish:
+      yt-zh:
+        title: 《哈里发、爱神和时钟》｜欧·亨利｜有声短篇小说·黑色电影连环画
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+          - 经典文学
+          - 黑色电影
+        durationSec: 196
+        width: 1920
+        height: 1080
+      yt-en:
+        title: The Caliph, Cupid and the Clock | O. Henry | Audio Short Story, Film-Noir
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+          - 经典文学
+          - 黑色电影
+        durationSec: 196
+        width: 1920
+        height: 1080
+      shorts-zh:
+        title: 哈里发、爱神和时钟·竖屏完整版
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+          - 经典文学
+          - 黑色电影
+        durationSec: 179
+        width: 1080
+        height: 1920
+      bili-zh:
+        title: 哈里发、爱神和时钟｜欧·亨利短篇，译自《四百万》
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+          - 经典文学
+          - 黑色电影
+        durationSec: 196
+        width: 1920
+        height: 1080
   - id: 2026-12-16-夜星子-夜谭随录-和邦额-清代
     topic: 《夜星子》｜《夜谭随录》和邦额·清代
     status: idea
@@ -154,27 +205,6 @@ ideas:
       rank: 8
       eligible: true
       judged_at: 2026-12-29T14:13:22.043Z
-  - id: 2026-12-29-妻子被白猿掳走半年-将军搜山时找到了什么
-    topic: 妻子被白猿掳走半年，将军搜山时找到了什么？
-    status: idea
-    source: manual
-    created: 2026-12-29
-    note: 《补江总白猿传》：白猿盗妇母题源头，搜山刀战奇观
-    anchors:
-      - 白猿传,欧阳询,补江总,唐传奇
-    lang: zh-CN
-    duration: 180
-    kind: novel
-    judge:
-      score: 85
-      absolute: 87
-      absolute_by:
-        minimax: 90
-        glm: 84
-      absolute_spread: 6
-      rank: 3
-      eligible: true
-      judged_at: 2026-12-29T14:21:05.496Z
   - id: 2026-12-29-父亲冤死官府不管-她为什么选择去做戏子
     topic: 父亲冤死官府不管，她为什么选择去做戏子？
     status: idea

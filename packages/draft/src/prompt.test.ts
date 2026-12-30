@@ -258,10 +258,13 @@ describe("SYSTEM_PROMPT — the narration length contract", () => {
     expect(SYSTEM_PROMPT).toMatch(/re-timed to its\s+measured speech/);
   });
 
-  it("aims at the middle of the character range, not the top", () => {
+  it("aims at the lower third of the character range", () => {
     // Aiming high overshot: a 360 s target drafted at the top of the
-    // range measured 454 s of speech.
-    expect(SYSTEM_PROMPT).toContain("Aim for the MIDDLE of that range");
-    expect(SYSTEM_PROMPT).toMatch(/250-282 Chinese characters/);
+    // range measured 454 s of speech. Aiming at the middle overshot
+    // too: a 180 s target drafted at 796 characters measured 206 s at
+    // the real 232 chars/min rate (2026-12-29 庚娘), so the contract
+    // was lowered to the lower third of the range.
+    expect(SYSTEM_PROMPT).toContain("Aim for the LOWER THIRD of that range");
+    expect(SYSTEM_PROMPT).toMatch(/250-282\s+Chinese characters/);
   });
 });

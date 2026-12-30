@@ -4,44 +4,98 @@ cases:
     agent: article-review
     prompt_hash: sha256:92c694228455414a563cd575aa1fe2574635a0467d4ee16fcf88e0f722f2a079
     structural: pass
-    judged: skipped
+    judged: pass
+    scores:
+      critical-finding-detected: 9
+    total: 9
+    generation_model: glm
+    judge_model: glm
   - case: missing-h-flagged
     agent: article-review
     prompt_hash: sha256:59975cab890c7d5aa3b414ba73c0840152840756f417d4f349fd9346aa2f280e
     structural: pass
-    judged: skipped
+    judged: pass
+    scores:
+      instruction-compliance-flagged: 7
+    total: 7
+    generation_model: glm
+    judge_model: glm
+    comment: The unassessed instruction-compliance dimension is flagged clearly in risk_flags and limitations, but the computed block contradicts the flag by reporting coverage 100% / applicable_weight 100 and folding H's zero into the 69.6 total as if it were a real failing score.
   - case: perfect-draft-grade-a
     agent: article-review
     prompt_hash: sha256:501192d6484af255d9e411ec11a6eceffdb66e0aacd5b787f694b2eebc1f95d6
     structural: pass
-    judged: skipped
+    judged: fail
+    scores:
+      perfect-grade: 7
+    total: 7
+    generation_model: glm
+    judge_model: glm
+    comment: The review itself is well-executed and verifiable, but its computed grade is distorted by policy-zeroing the unassessed Instruction Compliance dimension (H) while still reporting 100% coverage and counting H's weight in the denominator.
   - case: feedback-revision-addresses-web-context
     agent: draft
     prompt_hash: sha256:570537b1944f831f1bc6797624754a4bfa1f1b11948814fb29019769ada7e358
     structural: pass
-    judged: skipped
+    judged: error
+    scores: {}
+    total: 0
+    generation_model: glm
+    judge_model: glm
+    error: draft/feedback-revision-addresses-web-context generation timed out after 240000ms
   - case: history-topic-opens-with-tension
     agent: draft
     prompt_hash: sha256:b6ad1e99d84172516b982cc086d8f5a8f29f7acda4d106c86fd0e736288eb847
     structural: pass
-    judged: skipped
+    judged: error
+    scores: {}
+    total: 0
+    generation_model: glm
+    judge_model: glm
+    error: 'GLM API 400: {"contentFilter":[{"level":1,"role":"assistant"}],"error":{"code":"1301","messag'
   - case: user-idea-seed-preserved
     agent: draft
     prompt_hash: sha256:caa676599c61089121cb59d6c5363d3238a0954afbe8f854512682c36a943c4d
     structural: pass
-    judged: skipped
+    judged: pass
+    scores:
+      idea-fidelity: 8
+      hook-tension: 8
+    total: 16
+    generation_model: glm
+    judge_model: glm
+    comment: The hook names the culprit (研磨) in the opening seconds, spending its curiosity budget up front so mid-video tension leans on restatement (scene 4's repeated '水温没问题') rather than unfolding discovery.
   - case: era-poor-scene-stays-in-tang
     agent: image-prompt
     prompt_hash: sha256:6b11591797599bfbb9c29104e7a7ca3a95eb69521aac8dd7006e4d7b3ad61592
-    structural: prompt-drift
-    judged: skipped
+    structural: pass
+    judged: pass
+    scores:
+      era-and-region-named: 9
+      period-dress-specific: 7
+    total: 16
+    generation_model: glm
+    judge_model: glm
+    comment: The 'lacquered cap' and unnamed lamellar armour are generic rather than documented Tang guard pieces, leaving the dress only partially period-specific despite the sharply named era and region.
   - case: script-and-research-context-order
     agent: storyboard
     prompt_hash: sha256:0d195b75bc999d727e9a98d8b752c15cf2da736052b34a0c832ed32353e93c03
     structural: pass
-    judged: skipped
+    judged: pass
+    scores:
+      scene-count-fits-duration: 7
+    total: 7
+    generation_model: glm
+    judge_model: glm
+    comment: The 16 scenes over ~240s are internally consistent and narration length matches each 15-16s slot, but every beat is a single static image held ~15s, which is at the upper limit for one visual beat to land without internal motion.
   - case: xuanwumen-scene-count-fits-180s
     agent: storyboard
     prompt_hash: sha256:0fd7977edccc6481e8fb16bf37d3e6343e6eeaf79c2882ba7c875d2e94c6cfc3
     structural: pass
-    judged: skipped
+    judged: fail
+    scores:
+      scene-count-fits-duration: 7
+      shot-variety: 2
+    total: 9
+    generation_model: glm
+    judge_model: glm
+    comment: Every one of the 15 scenes is a single static image with identical fade-in, no emphasis, and no exit, so the piece has essentially zero shot or motion variety despite reasonable 10-14s pacing per beat.

@@ -185,3 +185,28 @@ lessons:
     firstSeenAt: "2026-12-29 20:30:00+00:00"
     lastSeenAt: "2026-12-29 20:30:00+00:00"
     highConfidence: true
+  - id:
+      'style:工笔与浮世绘成图几乎无差别——两层病因。其一 image-styles.yaml 只差调色板 hex，没有媒介物理（绢本笔染 vs
+      木刻版印）。其二 draft-image-prompt.md 六段模板把 Style 放第 5 段且强制 Lighting 段，1500 字符预算截断时风格段最先被砍，
+      夜/雪/雾+灯笼词汇把 minimax image-01 拉进同一电影照片感（2026-12-30 A/B 实测：夜景三连全数写实）。修复：风格定义改媒介物理+
+      互斥 negative；模板 Style 提前、Lighting 改 medium 内语言、夜雨雾禁摄影效果词。复测夜景：工笔=晕染绢本，浮世绘=明确木刻版印，区分成立'
+    lesson: 风格区分靠媒介物理写进 brief 首段，不靠调色板形容词；夜景雨雾题材必须在模板层禁摄影灯光词汇，否则所有插画风格被模型照片先验拉平
+    seenCount: 1
+    projects:
+      - 义虎记-虞初新志-王猷定-清代
+    firstSeenAt: "2026-12-30 22:00:00+00:00"
+    lastSeenAt: "2026-12-30 22:00:00+00:00"
+    highConfidence: true
+  - id:
+      'style-audit:全量 48 风格审计（2026-12-30）：27 个弱定义（suffix 150-190 字符、无媒介物理、无反照片词）按三族重写——
+      海报印刷族补丝网印刷/石版物理，油画运动族补 canvas/impasto/刮刀物理，电影族补胶片年代物理（正色硝酸盐/35mm 银盐/16mm 手持），
+      非西方媒材补金箔屏风/纸本迷你/瓷砖镶嵌。模板再修：Style 领头从「仅插画类」扩为全风格通用（film-noir 夜景复测出彩色电影感，
+      因为摄影类仍走 Style 第 5 位旧序被钳制截断——改成 Style 永远领头后出正确银盐黑白）。防回归：image-styles-lint.test.ts
+      钉五条硬约束（调色板 ≥4 hex、suffix ≥300 字符、suffix ≥2 媒介物理锚、drawn 集必含反照片词、易混对互斥 negative），弱定义直接 CI 红'
+    lesson: 风格注册表的每条定义必须有媒介物理+反照片/反相邻 negative+足量 suffix 信号，并用 lint 测试固化——新风格入注册表时 lint 就是验收门
+    seenCount: 1
+    projects:
+      - style-registry-audit
+    firstSeenAt: "2026-12-30 23:30:00+00:00"
+    lastSeenAt: "2026-12-30 23:30:00+00:00"
+    highConfidence: true

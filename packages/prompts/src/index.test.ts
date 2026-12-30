@@ -7,6 +7,8 @@ import {
   loadImageStylePresets,
   loadBgmCatalogue,
   loadAndValidateBgmCatalogue,
+  bgmLicenseCredits,
+  checkBgmLicenseDrift,
   renderBgmCatalogue,
   BGM_DEFAULT_TAG,
   BGM_TRACK_EXTENSIONS,
@@ -78,12 +80,14 @@ describe("image brief expander", () => {
   });
 
   it("declares the six labelled lines in a fixed order", () => {
+    // 2026-12-30: Style leads for drawn media; photographic styles keep
+    // Subject→…→Style per the dual-order note at the top of the template.
     const labels = [
       "1. Subject:",
       "2. Scene:",
       "3. Composition:",
-      "4. Lighting:",
-      "5. Style:",
+      "4. Style:",
+      "5. Light-within-the-medium:",
       "6. Constraints:",
     ];
     const positions = labels.map((l) => flat.indexOf(l));
@@ -229,5 +233,98 @@ describe("BGM library integrity", () => {
     // @video/prompts. If you change one, change both — a mismatch
     // produces silent "tag not found" failures at mix time.
     expect([...BGM_TRACK_EXTENSIONS]).toEqual([".wav", ".mp3", ".m4a"]);
+  });
+});
+
+describe("BGM license attribution", () => {
+  it("formats one canonical credit line per licensed track", () => {
+    expect(bgmLicenseCredits(["classical-gymnopedie-no-3"])).toEqual([
+      "Wahneta Meixsell (Satie) - Gymnopedie No. 3 · " +
+        "YouTube Audio Library terms (free commercial use) · " +
+        "https://www.youtube.com/watch?v=eO2MmgE7IXk",
+    ]);
+  });
+
+  it("skips synth tracks (no license field) and unknown tags, dedups repeats", () => {
+    // chinese-fanju is in-house synthesized — publishing a credit for it
+    // would imply third-party rights where there are none.
+    expect(
+      bgmLicenseCredits([
+        "chinese-fanju",
+        "definitely-not-a-tag",
+        "classical-gymnopedie-no-3",
+        "classical-gymnopedie-no-3",
+      ]),
+    ).toHaveLength(1);
+  });
+
+  it("library gate: every catalogue license has matching evidence on disk", () => {
+    // The real library invariant. music.json's `license` fields are what
+    // ship in video descriptions; the license.txt files hold the verbatim
+    // evidence. This test fails when someone edits either side alone.
+    expect(checkBgmLicenseDrift()).toEqual({
+      missingLicenseFiles: [],
+      licenseFilesWithoutEntry: [],
+      urlMismatches: [],
+    });
+  });
+
+  it("flags a licensed catalogue entry whose evidence file went missing", () => {
+    const sandbox = mkdtempSync(path.join(tmpdir(), "bgm-drift-"));
+    const catalogueDir = path.join(sandbox, "catalogue");
+    mkdirSync(catalogueDir);
+    writeFileSync(
+      path.join(catalogueDir, "music.json"),
+      JSON.stringify({
+        foo: {
+          track: "Foo",
+          artist: "Bar",
+          file: "foo.mp3",
+          duration_sec: 1,
+          loudness_lufs_i: -14,
+          dynamic_range_lu: 1,
+          use_when: "u",
+          avoid_when: "a",
+          needs_loop_under_300s: false,
+          quiet_master: false,
+          wide_dynamics: false,
+          license: {
+            type: "test",
+            source_url: "https://example.com/foo",
+          },
+        },
+      }),
+    );
+    try {
+      expect(checkBgmLicenseDrift(sandbox, catalogueDir)).toEqual({
+        missingLicenseFiles: ["foo"],
+        licenseFilesWithoutEntry: [],
+        urlMismatches: [],
+      });
+    } finally {
+      rmSync(sandbox, { recursive: true, force: true });
+    }
+  });
+
+  it("flags an ATTRIBUTION-bearing evidence file with no catalogue entry", () => {
+    const sandbox = mkdtempSync(path.join(tmpdir(), "bgm-drift-"));
+    const catalogueDir = path.join(sandbox, "catalogue");
+    const libDir = path.join(sandbox, "assets", "bgm");
+    mkdirSync(catalogueDir);
+    mkdirSync(libDir, { recursive: true });
+    writeFileSync(path.join(catalogueDir, "music.json"), "{}");
+    writeFileSync(
+      path.join(libDir, "orphan.license.txt"),
+      "LICENSE: test\nATTRIBUTION: credit required\n",
+    );
+    try {
+      expect(checkBgmLicenseDrift(sandbox, catalogueDir)).toEqual({
+        missingLicenseFiles: [],
+        licenseFilesWithoutEntry: ["orphan"],
+        urlMismatches: [],
+      });
+    } finally {
+      rmSync(sandbox, { recursive: true, force: true });
+    }
   });
 });

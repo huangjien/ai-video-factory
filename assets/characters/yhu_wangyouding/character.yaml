@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yhu_wangyouding
+name: 王猷定
+identity:
+  era_region: 明末清初（1598/1599–1662），江西南昌人；入清后终身不仕的前朝遗民（《虞初新志》卷四《义虎记》作者）
+  role: 作者，单镜出现（scene_13 窗前侧影）；全片无台词
+anchors:
+  face_shape:
+    value: 五十岁上下，面容清癯，山羊须，眉目沉静
+    basis: inferred
+    note: 生卒两说 1598/1599–1662；晚年遗民形象
+  hair:
+    value: 束发网巾，不剃发不留辫（明遗民身份）
+    basis: sourced
+    source: 入清不仕的前朝遗民（article §6 与文献综述）；发式遵明制
+  silhouette:
+    value: 清瘦文人，端坐窗前伏案，肩背略弓
+    basis: inferred
+    note: scene_13 为侧逆光书写作
+  costume:
+    value: 深青色素面直裰，无官服无纹章；案头素笺、狼毫、青瓷笔山、烛台
+    basis: inferred
+    note: 遗民布衣；道具与 scene_13 visual 一致
+  props:
+    value: 狼毫笔、素笺、笔山、熄灭的烛台、私印
+    basis: sourced
+    source: scene_13 visual（俯拍书案，墨字未干，纸角压红印）
+variants: []
+references:
+  - style: ukiyo-e
+    version: v1
+    status: approved
+    file: refs/ukiyo-e/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T13:39:45.767Z

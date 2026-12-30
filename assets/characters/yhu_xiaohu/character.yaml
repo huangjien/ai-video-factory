@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yhu_xiaohu
+name: 小虎（两只）
+identity:
+  era_region: 明代嘉靖年间山西孝义深山（《义虎记》，虎穴中初生的一窝幼崽）
+  role: 道具性角色；樵夫与母虎建立信任的纽带；两只同窝同色，镜头中成对出现
+anchors:
+  face_shape:
+    value: 圆脸短吻，额宽眼圆，幼瞳蓝灰未转金黄；闭眼与初睁眼两态
+    basis: inferred
+    note: 初稿写「出生不久」；弥月后渐壮可睁眼活动
+  hair:
+    value: 胎绒毛黄褐，条纹浅淡如水印，随成长渐深
+    basis: inferred
+    note: 幼虎条纹淡于成虎，与母虎同色系但更模糊
+  silhouette:
+    value: 初生时家猫大小、蜷卧成团；弥月后及半母虎身长，能蹒跚跟随、可被母虎衔颈叼起
+    basis: sourced
+    source: 原文「兩小虎臥穴內」「小虎漸壯，虎負之出」
+  costume:
+    value: 无衣饰
+    basis: inferred
+    note: 幼兽
+  props:
+    value: 无
+    basis: inferred
+    note: —
+variants: []
+references:
+  - style: ukiyo-e
+    version: v1
+    status: approved
+    file: refs/ukiyo-e/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T13:39:45.144Z

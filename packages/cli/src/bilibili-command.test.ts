@@ -14,6 +14,7 @@ import path from "node:path";
 const callBilibili = vi.fn();
 const renderChecklist = vi.fn(() => "## manual upload\n1. open bilibili.com\n");
 vi.mock("@video/bilibili", () => ({
+  BILIBILI_DESCRIPTION_MAX: 2000,
   callBilibili: (...a: unknown[]) =>
     (callBilibili as (...x: unknown[]) => unknown)(...a),
   renderChecklist: (...a: unknown[]) =>

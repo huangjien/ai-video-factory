@@ -1,77 +1,5 @@
 schema: backlog/1
 ideas:
-  - id: 2026-12-16-欧-亨利-哈里发-爱神和时钟-the-caliph-cupid-and-the
-    topic: 欧·亨利《哈里发、爱神和时钟》The Caliph, Cupid and the Clock
-    status: idea
-    source: manual
-    created: 2026-12-16
-    note: 一个年轻人反复看钟，另一个陌生人偏要问个究竟。用钟声和街头对话控制节奏。 英文底本见 The Four
-      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
-    anchors:
-      - The Caliph, Cupid and the Clock
-    lang: zh-CN
-    kind: novel
-    judge:
-      score: 50
-      absolute: 81
-      absolute_by:
-        glm: 78
-        minimax: 84
-      absolute_spread: 6
-      rank: 9
-      eligible: true
-      judged_at: 2026-12-29T11:51:56.289Z
-    project: 欧-亨利-哈里发-爱神和时钟-the-caliph-cupid-and-the
-    links:
-      yt-zh: https://youtu.be/Ba6eG6i-q18
-      yt-en: https://youtu.be/uxs6FQV7LOU
-      shorts-zh: https://youtu.be/v55gpp9dOqk
-      bili-zh: https://www.bilibili.com/video/BV1Bz2rzSEXS
-    publish:
-      yt-zh:
-        title: 《哈里发、爱神和时钟》｜欧·亨利｜有声短篇小说·黑色电影连环画
-        topics:
-          - 欧亨利
-          - 短篇小说
-          - 有声书
-          - 经典文学
-          - 黑色电影
-        durationSec: 196
-        width: 1920
-        height: 1080
-      yt-en:
-        title: The Caliph, Cupid and the Clock | O. Henry | Audio Short Story, Film-Noir
-        topics:
-          - 欧亨利
-          - 短篇小说
-          - 有声书
-          - 经典文学
-          - 黑色电影
-        durationSec: 196
-        width: 1920
-        height: 1080
-      shorts-zh:
-        title: 哈里发、爱神和时钟·竖屏完整版
-        topics:
-          - 欧亨利
-          - 短篇小说
-          - 有声书
-          - 经典文学
-          - 黑色电影
-        durationSec: 179
-        width: 1080
-        height: 1920
-      bili-zh:
-        title: 哈里发、爱神和时钟｜欧·亨利短篇，译自《四百万》
-        topics:
-          - 欧亨利
-          - 短篇小说
-          - 有声书
-          - 经典文学
-          - 黑色电影
-        durationSec: 196
-        width: 1920
-        height: 1080
   - id: 2026-12-16-夜星子-夜谭随录-和邦额-清代
     topic: 《夜星子》｜《夜谭随录》和邦额·清代
     status: idea
@@ -158,32 +86,6 @@ ideas:
       rank: 8
       eligible: true
       judged_at: 2026-12-29T11:51:56.289Z
-  - id: 2026-12-25-义虎记-虞初新志-王猷定-清代
-    topic: 《义虎记》｜《虞初新志》王猷定·清代
-    status: idea
-    source: manual
-    created: 2026-12-25
-    note: 樵夫坠虎穴，母虎从猎手变成奶娘；他出穴后官府设伏猎虎，报恩与背义对撞。按原文顺序揭晓。底本
-      https://zh.wikisource.org/wiki/虞初新志/卷04
-    anchors:
-      - 义虎记
-      - 王猷定
-      - 虞初新志
-    content: |
-      《义虎记》分镜候选。樵夫清晨坠入虎穴，与小虎同处；日落母虎衔鹿归穴，张爪欲搏，忽而若有所思，反以残肉喂樵，如此弥月，人虎相狎。虎负小虎出穴那天，樵夫仰天大呼「大王救我」，母虎复入，背他跃出绝壁。樵夫归家后随官府入山设伏猎虎——报恩与背义在同一只虎身上对撞。按原文顺序揭晓，现代白话改编。底本 https://zh.wikisource.org/wiki/虞初新志/卷04
-    lang: zh-CN
-    duration: 200
-    kind: novel
-    judge:
-      score: 84
-      absolute: 88
-      absolute_by:
-        glm: 83
-        minimax: 93
-      absolute_spread: 10
-      rank: 4
-      eligible: true
-      judged_at: 2026-12-29T11:51:56.289Z
   - id: 2026-12-29-少女的身体留在家中-魂魄随情郎远走五年-回来时如何合一
     topic: 少女的身体留在家中，魂魄随情郎远走五年，回来时如何合一？
     status: idea
@@ -247,4 +149,106 @@ ideas:
       rank: 6
       eligible: true
       judged_at: 2026-12-29T14:21:05.496Z
+  - id: 2026-12-30-席方平-阴间告状-从城隍告到阎王
+    topic: 席方平：阴间告状，从城隍告到阎王
+    status: idea
+    source: manual
+    created: 2026-12-30
+    note: 少年为父伸冤，一级级告上阴间司法，每级都腐败——递进荒诞+死磕强钩
+    kind: novel
+    judge:
+      score: 100
+      absolute: 87
+      absolute_by:
+        glm: 88
+        minimax: 86
+      absolute_spread: 2
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+  - id: 2026-12-30-续黄粱-梦里做贪官-一觉醒来坟头草
+    topic: 续黄粱：梦里做贪官，一觉醒来坟头草
+    status: idea
+    source: manual
+    created: 2026-12-30
+    note: 书生梦中享尽荣华也受尽现世报，因果闭环的单线讽刺弧
+    kind: novel
+    judge:
+      score: 56
+      absolute: 79
+      absolute_by:
+        glm: 83
+        minimax: 74
+      absolute_spread: 9
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+  - id: 2026-12-30-侠女-冷艳邻居一夜留后-随后消失
+    topic: 侠女：冷艳邻居一夜留后，随后消失
+    status: idea
+    source: manual
+    created: 2026-12-30
+    note: 隐姓埋名的复仇者，以子报恩——身份悬念强钩
+    kind: novel
+    judge:
+      score: 69
+      absolute: 82
+      absolute_by:
+        glm: 82
+        minimax: 82
+      absolute_spread: 0
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+  - id: 2026-12-30-西湖主-救一只猪婆龙-娶了龙王之女
+    topic: 西湖主：救一只猪婆龙，娶了龙王之女
+    status: idea
+    source: manual
+    created: 2026-12-30
+    note: 一箭之恩层层兑现——奇观+报恩姻缘弧
+    kind: novel
+    judge:
+      score: 56
+      absolute: 79
+      absolute_by:
+        glm: 78
+        minimax: 80
+      absolute_spread: 2
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+  - id: 2026-12-30-绳子-一根绳子如何把老实人逼死
+    topic: 绳子：一根绳子如何把老实人逼死
+    status: idea
+    source: manual
+    created: 2026-12-30
+    note: 莫泊桑——被集体怀疑绞杀的社会悲剧，反转在结尾
+    kind: novel
+    judge:
+      score: 44
+      absolute: 78
+      absolute_by:
+        glm: 77
+        minimax: 78
+      absolute_spread: 1
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+  - id: 2026-12-30-竹林中-一起命案-七个口供-没有真相
+    topic: 竹林中：一起命案，七个口供，没有真相
+    status: idea
+    source: manual
+    created: 2026-12-30
+    note: 芥川——罗生门原典，多视角不可靠叙事的文学史起点
+    kind: novel
+    judge:
+      score: 88
+      absolute: 86
+      absolute_by:
+        glm: 87
+        minimax: 84
+      absolute_spread: 3
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
 

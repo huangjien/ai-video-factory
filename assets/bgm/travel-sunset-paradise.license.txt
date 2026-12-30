@@ -1,8 +1,15 @@
-Source:    https://www.youtube.com/watch?v=AZQONwyI5IE
 Track:     Sunset Paradise
 Artist:    Wonki
-Mood/type: travel
-Playlist:  https://www.youtube.com/playlist?list=PL_k9bFPONrNfrmOXvxU3FijljSFUCc-Rm
+Source:    https://www.youtube.com/watch?v=AZQONwyI5IE
 Extracted: 2026-10-18, yt-dlp bestaudio -> mp3 (192 kbps)
 
-STATUS: No-copyright / royalty-free BGM from a curated "No Copyright Music" playlist. The playlist title declares the tracks free for use; verify the source page before any commercial distribution and credit the artist as the comment block on the track's YouTube page requires.
+LICENSE:   Artist free-use release (monetized video use explicitly permitted)
+
+EVIDENCE (verified 2026-12-30 from the live source page):
+  The artist's own release text travels with the track: "You're free to use this song and monetize your video" plus the official free-download link. Evidence is relayed by the curator channel (weaker than a first-party license page; re-verify if the artist publishes formal terms).
+ATTRIBUTION: Credit the artist: "Wonki - Sunset Paradise".
+
+Rights chain: artist -> curator channel -> yt-dlp capture. The curator is NOT
+the licensor; the license statement above is the evidence. A prior claim on a
+sibling track (2026-11-14) proved Content ID stays with the artist, so keep
+the attribution in the video description.

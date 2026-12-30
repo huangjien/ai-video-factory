@@ -255,7 +255,7 @@ metadata:
    `<首音毫秒>` = 断崖时刻（实测，毫秒）+ 500，即首音落在断崖后 0.5 秒。绝对安静靠两件事：
    上一镜的 stem 在断崖处结束；
    释放镜的 `lead_in_sec` ≥ 0.5 秒，让旁白晚于首音开口。释放段不足 8 秒时给末镜加 `hold_after_sec`。
-   库里没有低音大提琴：单乐器现有 `classical-gymnopedie-no-3`、`sad-undertow`（钢琴）、
+   库里没有低音大提琴：单乐器现有 `classical-gymnopedie-no-3`（钢琴）、
    `chinese-guixiang`（古琴），以 `packages/prompts/prompts/music.json` 的 `use_when` / `avoid_when`
    为准；缺音色按 `assets/bgm/README.md` 的 *Adding a track* 入库并带 license。
 5. `video make <id>`，先核对 `storyboard.yaml` 里释放镜带 `lead_in_sec`，再核对日志里每条 cue 的来源：`(mock://silence/…)` 是静音占位，

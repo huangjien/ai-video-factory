@@ -80,6 +80,17 @@ export interface BgmCatalogueEntry {
   quiet_master: boolean;
   wide_dynamics: boolean;
   note?: string;
+  /** Third-party rights data. Present exactly for tracks captured from
+   *  outside sources (the 28 entries with a `Source:` URL in
+   *  `assets/bgm/<tag>.license.txt`); absent for in-house synthesized
+   *  tracks, which need no credit. `checkBgmLicenseDrift` keeps the two
+   *  sources from drifting. */
+  license?: {
+    /** Verbatim `LICENSE:` line from the license file. */
+    type: string;
+    /** Canonical source page. */
+    source_url: string;
+  };
 }
 
 export type BgmCatalogue = Record<string, BgmCatalogueEntry>;
@@ -183,6 +194,93 @@ export function loadAndValidateBgmCatalogue(
       catalogueOrphans: catalogueOrphans.sort(),
       filesystemOrphans: filesystemOrphans.sort(),
     },
+  };
+}
+
+/** Format one attribution line for a video description. CC attribution
+ *  wants author + title + link + license name; the YouTube Free and
+ *  artist-release blocks the library relies on demand the same shape, so
+ *  one canonical line serves every license family:
+ *  `Artist - Track · license type · source url`. */
+export function formatBgmCredit(entry: BgmCatalogueEntry): string {
+  return `${entry.artist} - ${entry.track} · ${entry.license?.type ?? ""} · ${entry.license?.source_url ?? ""}`;
+}
+
+/** Attribution lines for the BGM tracks a project actually uses. Unknown
+ *  tags, in-house synth tracks (no `license` field), and file-path
+ *  tracks are skipped — the caller passes the union of `bgm` and
+ *  `bgm_tracks[].track` from audio-config.yaml and gets back only the
+ *  lines the licenses require, deduplicated in first-seen order. */
+export function bgmLicenseCredits(
+  tags: Iterable<string>,
+  catalogue?: BgmCatalogue,
+): string[] {
+  const cat = catalogue ?? loadBgmCatalogue();
+  const seen = new Set<string>();
+  const lines: string[] = [];
+  for (const tag of tags) {
+    const entry = cat[tag];
+    if (entry?.license === undefined) continue;
+    const line = formatBgmCredit(entry);
+    if (!seen.has(line)) {
+      seen.add(line);
+      lines.push(line);
+    }
+  }
+  return lines;
+}
+
+/** Cross-check the catalogue's `license` fields against the evidence
+ *  files in `assets/bgm/<tag>.license.txt`. The catalogue drives what
+ *  gets published in descriptions; the license files hold the verbatim
+ *  evidence. The two must agree: every catalogue license needs its file
+ *  (with the same source URL), and every file that states an ATTRIBUTION
+ *  obligation needs a catalogue entry — otherwise a description ships
+ *  without the credit its license demands. Pure — returns drift buckets,
+ *  no logging. */
+export function checkBgmLicenseDrift(
+  repoRoot?: string,
+  catalogueDirOverride?: string,
+): {
+  missingLicenseFiles: string[];
+  licenseFilesWithoutEntry: string[];
+  urlMismatches: string[];
+} {
+  const catalogue = loadBgmCatalogue(catalogueDirOverride);
+  const libDir = resolveBgmDirectory(repoRoot);
+  const filesWithAttribution = new Set<string>();
+  if (existsSync(libDir)) {
+    for (const name of readdirSync(libDir)) {
+      if (!name.endsWith(".license.txt")) continue;
+      const text = readFileSync(path.join(libDir, name), "utf8");
+      if (/^ATTRIBUTION:/m.test(text)) {
+        filesWithAttribution.add(name.slice(0, -".license.txt".length));
+      }
+    }
+  }
+  const catalogueLicensed = new Set(
+    Object.entries(catalogue)
+      .filter(([, entry]) => entry.license !== undefined)
+      .map(([tag]) => tag),
+  );
+  const missingLicenseFiles = [...catalogueLicensed].filter(
+    (tag) => !existsSync(path.join(libDir, `${tag}.license.txt`)),
+  );
+  const licenseFilesWithoutEntry = [...filesWithAttribution].filter(
+    (tag) => !catalogueLicensed.has(tag),
+  );
+  const urlMismatches: string[] = [];
+  for (const tag of catalogueLicensed) {
+    const file = path.join(libDir, `${tag}.license.txt`);
+    if (!existsSync(file)) continue;
+    const text = readFileSync(file, "utf8");
+    const url = catalogue[tag]?.license?.source_url ?? "";
+    if (url !== "" && !text.includes(url)) urlMismatches.push(tag);
+  }
+  return {
+    missingLicenseFiles,
+    licenseFilesWithoutEntry,
+    urlMismatches,
   };
 }
 

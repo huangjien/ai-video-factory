@@ -409,12 +409,15 @@ describe("the expander prompt demands the six labelled lines", () => {
   const system = buildScenePromptMessages(TANG_SCENE)[0]?.content ?? "";
 
   it("names every label, in order", () => {
+    // 2026-12-30: Style moved ahead of Lighting for drawn media (style
+    // discrimination — see image-styles.yaml and the drawn-media order
+    // note at the top of the template).
     const labels = [
       "1. Subject:",
       "2. Scene:",
       "3. Composition:",
-      "4. Lighting:",
-      "5. Style:",
+      "4. Style:",
+      "5. Light-within-the-medium:",
       "6. Constraints:",
     ];
     for (const label of labels) {

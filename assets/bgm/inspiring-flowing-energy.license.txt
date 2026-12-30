@@ -1,9 +1,15 @@
-Source:    https://www.youtube.com/watch?v=pBT01U9zgfQ
 Track:     Flowing Energy
 Artist:    Keys of Moon
-Mood/type: inspiring
-Channel:   BreakingCopyright — Royalty Free Music (repost)
-Playlist:  https://www.youtube.com/playlist?list=PLfP6i5T0-DkJPT4dkMAr0PwRq1m25UtoO
+Source:    https://www.youtube.com/watch?v=pBT01U9zgfQ
 Extracted: 2026-11-11, yt-dlp bestaudio -> mp3 (192 kbps)
 
-STATUS: No-copyright / royalty-free BGM from a curated "No Copyright Music" playlist. The playlist title declares the tracks free for use; verify the source page before any commercial distribution and credit the artist as the comment block on the track's YouTube page requires.
+LICENSE:   Creative Commons BY 3.0 (attribution required; commercial use permitted)
+
+EVIDENCE (verified 2026-12-30 from the live source page):
+  The source description states: "Keys of Moon - Flowing Energy is under a Creative Commons BY 3.0 license" with the license deed link (https://creativecommons.org/licenses/...).
+ATTRIBUTION: Mandatory credit line (copy into video description): "Keys of Moon - Flowing Energy (Music promoted by BreakingCopyright: https://youtu.be/pBT01U9zgfQ)". BY permits commercial use with attribution.
+
+Rights chain: artist -> curator channel -> yt-dlp capture. The curator is NOT
+the licensor; the CC deed named above is the evidence. A prior claim on a
+sibling track (2026-11-14) proved Content ID stays with the artist, so keep
+the attribution in the video description.

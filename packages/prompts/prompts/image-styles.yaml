@@ -16,6 +16,7 @@ editorial:
     - Locked palette: two main colors plus one accent. Muted, low saturation — think desaturated ink blue #3C4A5E, warm paper cream #EDE6D8, and a single rust accent #B5533C. Reuse them in every scene so the whole video shares one identity.
     - Stylized human figures with simplified faces and consistent proportions. When people recur across scenes, keep the same figure design language: same height range, same silhouette, same level of detail.
     - Subtle paper texture and visible brushwork are allowed; hard geometric vector shapes are not.
+    - Exclusions: painterly illustration only — no photorealism, no 3D render, no pure flat-vector geometry.
     - Lighting is motivated and directional — one warm source against a cool shadow side. Mood carries the argument: serious topics read contemplative, never cartoonish.
     - Build depth in three layers: a soft out-of-focus foreground, the subject in the middle ground, a simplified background that recedes.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
@@ -30,6 +31,8 @@ whiteboard:
       outward. Hierarchy through scale and position: the key shape is
       the largest and nearest the centre; supporting shapes sit smaller
       and further out. Never a collage of unrelated doodles.
+    - Medium contract: marker sketch only — no photorealism, no 3D depth,
+      no color washes.
     - Marker physics: a thick chisel-tip dry-erase marker. Confident
       single-pass strokes, even weight along the line, slightly rounded
       end-caps. The hand stays visible: lines waver a degree off true,
@@ -95,8 +98,9 @@ watercolor:
     - When a person is central to the narration, make that person the primary foreground subject, large enough to read clearly, with a visible face, pose, and gesture. Landscape and atmosphere support the figure instead of shrinking it.
     - When the landscape itself is the subject, let broad washes carry the scene and keep any people secondary.
     - Use one soft, named light direction and three clear depth layers. Avoid tiny distant figures, vague silhouettes, hard vector geometry, and photorealism.
+    - Exclusions: transparent watercolor only — no opaque gouache coverage, no photorealism, no 3D render, no cinematic lens blur.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
-  promptSuffix: watercolor illustration, transparent pigment washes, subtle paper grain, preserved readable foreground subject, cobalt blue warm ochre and muted green palette, soft directional light, atmospheric landscape kept secondary when a person is central, quiet lower third, no text, no letters, no labels, no handwriting
+  promptSuffix: watercolor illustration, transparent pigment washes with soft pigment blooms, subtle paper grain, preserved readable foreground subject, cobalt blue warm ochre and muted green palette, soft directional light, atmospheric landscape kept secondary when a person is central, no opaque gouache coverage, no photorealism, no 3D render, no cinematic lens blur, quiet lower third, no text, no letters, no labels, no handwriting
 ink-wash:
   systemBlock: |-
     Style: INK-WASH PAINTING (poetic brushwork mode).
@@ -107,7 +111,7 @@ ink-wash:
     - Use one quiet light direction and simple layered depth. Avoid calligraphy, seals, writing, decorative marks, or photorealistic detail.
     - The result must read as a painting on paper at first glance. If it could pass for a photograph or a 3D render, the style has failed — push the brushwork and flat washes harder.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
-  promptSuffix: "traditional Chinese ink-wash painting on rice paper — this is a PAINTING, not a photograph — visible brush strokes, ink gradations and paper grain everywhere, no photographic realism, no photorealistic textures, no 3D rendering, no cinematic depth of field, no lens blur, black brush contours and controlled gray washes, readable foreground subject with clear silhouette and gesture, misty landscape kept subordinate, restrained cinnabar accent, generous negative space, quiet lower third, no text, no letters, no calligraphy, no seals"
+  promptSuffix: "traditional Chinese ink-wash painting on rice paper — this is a PAINTING, not a photograph and not a woodblock print — visible brush strokes, ink gradations and paper grain everywhere, no photographic realism, no photorealistic textures, no 3D rendering, no cinematic depth of field, no lens blur, no stamped flat ink fields or carved line edges, black brush contours and controlled gray washes, readable foreground subject with clear silhouette and gesture, misty landscape kept subordinate, restrained cinnabar accent, generous negative space, quiet lower third, no text, no letters, no calligraphy, no seals"
 clay-3d:
   systemBlock: |-
     Style: CLAY 3D STOP-MOTION (soft handcrafted mode).
@@ -126,8 +130,9 @@ manga:
     - Make the main character or object large and immediately readable, with a clear face, pose, and silhouette. Use screentone to support form, not obscure it.
     - Keep the composition cinematic and uncluttered, with no speed-line clutter behind the caption area.
     - The image is an opaque full-bleed illustration: never show transparency, a checkerboard, panels, speech balloons, captions, sound effects, page borders, or lettering.
+    - Exclusions: printed screentone is the only tone — no photorealism, no painterly brush texture, no 3D render, no full-colour fills.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
-  promptSuffix: manga ink illustration with controlled screentone, expressive black linework, one opaque full-frame scene, readable prominent character and clear pose, limited black white gray and muted crimson palette, no panel layout, no speech balloons, no captions, no sound effects, no page border, no checkerboard, no transparency, quiet lower third, no text, no letters
+  promptSuffix: manga ink illustration with controlled screentone, expressive black linework, one opaque full-frame scene, readable prominent character and clear pose, limited black white gray and muted crimson palette, no panel layout, no speech balloons, no captions, no sound effects, no page border, no checkerboard, no transparency, no photorealism, no painterly brush texture, no 3D render, quiet lower third, no text, no letters
 genki-anime:
   systemBlock: |-
     Style: GENKI ANIME (bright character-led mode).
@@ -145,20 +150,24 @@ medieval:
     - Locked palette: parchment cream #E8D9B5, ultramarine #294C8A, burgundy #8E3542, and antique gold #C49A45. Reuse these colors in every scene.
     - Keep the people and central action large enough to read clearly. Use period clothing, tools, buildings, and materials appropriate to the supplied setting; do not substitute generic fantasy armor.
     - Use fine ornamental detail only around the scene edges and keep it sparse near captions. Avoid page layouts, borders, columns, and blank scrolls.
+    - Exclusions: flat opaque miniature colour only — no photorealism, no photographic lighting, no impasto texture.
     - Do not render Latin, pseudo-Latin, runes, letters, numbers, seals, or inscriptions. No writing-like marks anywhere in the image.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
   promptSuffix: medieval illuminated miniature illustration, flattened perspective, jewel-like ultramarine burgundy parchment cream and antique gold palette, historically grounded clothing and materials, prominent readable figures and action, sparse ornamental detail, no manuscript page, no border, no Latin, no pseudo-writing, no letters, no numbers, quiet lower third, no text
 gongbi:
   systemBlock: |-
-    Style: GONGBI LIGHT-COLOUR WASH (Chinese narrative illustration mode).
-    - Draw one full-frame scene with restrained fine ink linework and low-saturation layered colour washes. Say what the moment IS, not a mood: one clear focus, a readable figure or subject, simplified distance.
-    - Locked palette: aged paper #E8E0CF, ink black #242521, smoke grey #77786F, with slate blue-green #657B78 OR ochre yellow #B38A56 chosen per scene, plus a small amount of cinnabar red #A54A3D as the only accent. Reuse this palette in every scene.
+    Style: GONGBI LIGHT-COLOUR WASH ON SILK (Chinese narrative illustration mode — a brush painting, NOT a print).
+    - The surface is a continuous silk handscroll: hairline ink outlines of even, gossamer weight (baimiao tieline stroke), interiors filled by many translucent layered washes that accumulate into soft tonal gradation. Colour floats IN the silk; edges of colour blocks are soft and feathered, never hard-edged or ink-flat.
+    - Faces are realistically modelled with fine brush detail — pale, refined, with individually drawn features and blush shading, not stylised masks.
+    - Exclusions: a brush painting only — no photorealism, no photographic lighting, no hard flat colour fields, no woodblock print texture.
+    - Draw one full-frame scene. Say what the moment IS, not a mood: one clear focus, a readable figure or subject, simplified distance.
+    - Locked palette: aged silk #E8E0CF, ink black #242521, smoke grey #77786F, with slate blue-green #657B78 OR ochre yellow #B38A56 chosen per scene, plus a small amount of cinnabar red #A54A3D as the only accent. Reuse this palette in every scene.
     - Keep period dress, buildings, weapons and materials credible for the supplied setting. Simplified distant forms are fine; modern dress and generic fantasy substitutes are not.
     - Every scene obeys the same surface, palette and line weight. Never vary the art style between scenes of one film.
     - Never lay out multiple panels, a comic page, a grid, a collage or a diptych. One continuous frame only, with no panel borders, gutters or frames.
     - Do not render writing. No written characters, calligraphy, inscriptions, seals, signatures or labels anywhere in the image.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
-  promptSuffix: gongbi light-colour wash illustration, restrained fine ink linework, low-saturation layered washes, one full-frame scene, aged paper and ink palette with slate blue-green or ochre and a little cinnabar red, credible period dress, simplified distance, quiet lower third, no panel layout, no collage, no calligraphy, no seals, no signature, no text, no letters
+  promptSuffix: gongbi silk brush painting, hairline even-weight ink outlines, translucent layered colour washes with soft gradation, realistic finely modelled faces, one full-frame scene, aged silk palette with slate blue-green or ochre and a little cinnabar red, credible period dress, simplified distance, quiet lower third, no woodblock print texture, no hard flat colour fields, no panel layout, no collage, no calligraphy, no seals, no signature, no text, no letters
 ghibli:
   systemBlock: |-
     Style: HAND-PAINTED ANIMATION (warm painterly mode).
@@ -177,6 +186,7 @@ woodcut:
     - Locked palette: ink black #1C1A17, paper cream #EFE6D2, block red #B23A2E, and indigo #2E4A63. Reuse these colors in every scene; block red marks the one thing that matters.
     - Separate forms with the carved outline, never with a gradient or a soft blend. Shade only with visible carved hatching — parallel cuts for light shadow, cross-hatched cuts for the deepest darks.
     - Reduce the scene to a few strong silhouettes. Depth comes from layered overlap and scale in a deliberately flat composition, not from realistic perspective.
+    - Exclusions: carved print ink only — no pencil or charcoal smudge, no soft tonal gradation, no photorealism.
     - Figures are stylized with simplified anatomy and carved contours, in period or generic dress appropriate to the supplied setting.
     - Paper is slightly uneven with a warm tone and a faint fiber; ink is flat, never photographic. No gray gradients, no airbrush, no 3D shading, no gloss.
     - Leave breathing room — the lower third and the outer edges stay quiet because caption and title overlays land there.
@@ -220,203 +230,267 @@ terminal:
 bauhaus:
   systemBlock: |-
     Style: BAUHAUS.
+    - The surface is a 1920s poster print: opaque gouache and silkscreen colour fields with crisp registration on matte board, no canvas weave, no photographic texture.
     - Construct the scene from circles, triangles and straight bars on an asymmetric grid. Give each shape a clear structural purpose and let overlap suggest depth.
     - Locked palette: paper cream #F2E9D7, charcoal #252323, vermilion #C94536, and cobalt #2D58A1. Reuse this palette across scenes.
+    - Exclusions: no gradients, no brush strokes, no photorealism, no serif ornament, no De Stijl all-orthogonal tiling (Bauhaus keeps circles and diagonals).
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Bauhaus, geometric primary forms and asymmetric grid, palette of paper cream, charcoal, vermilion, and cobalt, quiet lower third, no text, no letters, no logos
+  promptSuffix: Bauhaus poster print, opaque gouache and silkscreen colour fields with crisp registration on matte board, geometric primary forms and asymmetric grid, circles triangles and straight bars, palette of paper cream charcoal vermilion and cobalt, no gradients, no brush strokes, no photorealism, quiet lower third, no text, no letters, no logos
 de-stijl:
   systemBlock: |-
     Style: DE STIJL.
+    - The surface is an oil-on-canvas panel laid flat: butt-joined rectangular planes with visible straight paint edges, matte pigment, no gradients anywhere.
     - Reduce the subject to vertical and horizontal black divisions and a few unequal rectangular color fields. Use off-center balance and generous white planes. Keep edges strictly orthogonal.
     - Locked palette: white #F6F4ED, black #242423, red #CE3937, blue #234A98, and yellow #F0CC44. Reuse this palette across scenes.
+    - Exclusions: no diagonals, no curves, no circles, no outlines, no shading, no photorealism, no Bauhaus dynamic grid — only the orthogonal grid survives.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: De Stijl, orthogonal black divisions and asymmetric primary-color planes, palette of white, black, red, blue, and yellow, quiet lower third, no text, no letters, no logos
+  promptSuffix: De Stijl oil painting on canvas panel, butt-joined orthogonal planes with visible straight paint edges, vertical and horizontal black divisions, unequal primary-colour rectangles and generous white, palette of white black red blue and yellow, no diagonals, no curves, no outlines, no shading, no photorealism, quiet lower third, no text, no letters, no logos
 swiss-style:
   systemBlock: |-
     Style: SWISS INTERNATIONAL STYLE.
+    - The surface is a matte lithographic poster: flat ink fields and one duotone photograph with hard rectangular crop, printed on uncoated paper, no texture overlays.
     - Align clean photographic silhouettes and flat graphic fields on a modular grid. Use an asymmetric crop and generous negative space. Convey hierarchy through scale and alignment.
     - Locked palette: paper white #F1F1E9, charcoal #262626, cool gray #8F969D, and signal red #D63238. Reuse this palette across scenes.
+    - Exclusions: no illustration linework, no painterly texture, no gradients, no ornamental details — grid, type-scale contrast and one photograph carry everything.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Swiss International Style, asymmetric modular grid and cropped monochrome photography, palette of paper white, charcoal, cool gray, and signal red, quiet lower third, no text, no letters, no logos
+  promptSuffix: Swiss International Style matte lithographic poster, flat ink fields and one hard-cropped duotone photograph on uncoated paper, asymmetric modular grid, generous negative space, hierarchy by scale, palette of paper white charcoal cool gray and signal red, no illustration linework, no painterly texture, no gradients, quiet lower third, no text, no letters, no logos
 minimalism:
   systemBlock: |-
     Style: MINIMALISM.
+    - The surface is a matte museum-wall photograph or a smooth painted panel: seamless flat fields, one soft contact shadow under the subject, no texture, no brushwork.
     - Isolate one simple object or a few repeated modules in a generous field. Let scale, interval and precise edges carry the composition. Use subtle shadows to reveal volume.
     - Locked palette: chalk #F3F0E7, warm gray #ACA9A2, charcoal #323534, and muted ochre #AE8654. Reuse this palette across scenes.
+    - Exclusions: no clutter, no pattern, no gradients beyond one soft shadow, no photorealism, no decorative borders.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Minimalism, sparse geometry, repeated modules and generous negative space, palette of chalk, warm gray, charcoal, and muted ochre, quiet lower third, no text, no letters, no logos
+  promptSuffix: Minimalist matte composition, one simple object or repeated modules in a generous seamless field, precise edges and one soft contact shadow, palette of chalk warm gray charcoal and muted ochre, no clutter, no pattern, no gradients, no decorative borders, quiet lower third, no text, no letters, no logos
 mid-century-modern:
   systemBlock: |-
     Style: MID-CENTURY MODERN.
+    - The surface is a 1950s screen-printed illustration on board: flat warm inks with slightly soft edges, visible fibrous board grain, no photographic depth.
     - Use low horizontal silhouettes, tapered forms, warm wood and softly irregular shapes. Build a clear foreground, daylight plane and restrained background around the subject.
     - Locked palette: walnut #6B4C3D, olive #777D4C, ochre #CD993F, and warm ivory #F2E6CF. Reuse this palette across scenes.
+    - Exclusions: no glossy 3D render, no photorealism, no gradients, no hard outlines — shapes meet as flat colour against flat colour.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Mid-Century Modern, warm wood, low profiles and organic geometric shapes, palette of walnut, olive, ochre, and warm ivory, quiet lower third, no text, no letters, no logos
+  promptSuffix: Mid-Century Modern screen-printed illustration, flat warm inks with soft edges on fibrous board, low horizontal silhouettes, tapered legs and organic shapes, daylight plane, palette of walnut olive ochre and warm ivory, no glossy 3D render, no photorealism, no gradients, no hard outlines, quiet lower third, no text, no letters, no logos
 functional-industrial:
   systemBlock: |-
     Style: FUNCTIONAL INDUSTRIAL DESIGN.
+    - The surface is a studio product photograph on seamless backdrop: matte anodised and powder-coated finishes, controlled softbox reflections, no lifestyle clutter.
     - Make the object's use legible through visible controls, precise seams and a clear hierarchy of modular parts. Use matte materials, a plain backdrop and one restrained functional accent.
     - Locked palette: warm white #EDEDE6, graphite #303437, aluminum gray #9DA4A6, and amber #D68D37. Reuse this palette across scenes.
+    - Exclusions: no dramatic cinematic mood, no texture overlays, no ornamental detailing — the seams, part lines and controls are the design language.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Functional Industrial Design, modular product forms, precise seams and matte surfaces, palette of warm white, graphite, aluminum gray, and amber, quiet lower third, no text, no letters, no logos
+  promptSuffix: Functional industrial design studio product photograph on seamless backdrop, matte anodised and powder-coated finishes, visible controls precise seams and modular part hierarchy, one amber functional accent, palette of warm white graphite aluminum gray and amber, no cinematic mood, no texture overlays, no ornament, quiet lower third, no text, no letters, no logos
 art-nouveau:
   systemBlock: |-
     Style: ART NOUVEAU.
+    - The surface is a lithographic poster with fine contour linework and flat muted colour panels between the lines: matte ink on stone-toned paper, no photographic texture.
     - Draw elegant, tapering contours and plant-like curves that follow the subject's gesture. Use shallow decorative depth and place botanical accents away from the face and subtitle area.
     - Locked palette: parchment #EEE2C5, sage #73886A, muted mauve #9D6680, and dark umber #4D3D36. Reuse this palette across scenes.
+    - Exclusions: no hard geometry, no photorealism, no photographic lighting, no gradients, no grid layout — every form grows along a whiplash curve.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Art Nouveau, flowing botanical contours and shallow ornamental planes, palette of parchment, sage, muted mauve, and dark umber, quiet lower third, no text, no letters, no logos
+  promptSuffix: Art Nouveau lithographic poster, fine contour linework with flat muted colour panels on stone-toned paper, flowing whiplash botanical curves, shallow ornamental depth, palette of parchment sage muted mauve and dark umber, no hard geometry, no photorealism, no gradients, quiet lower third, no text, no letters, no logos
 art-deco:
   systemBlock: |-
     Style: ART DECO.
+    - The surface is a 1920s luxury poster print: flat matte colour panels with inlaid metallic-look accents, crisp stencil-crisp edges, no brush texture, no photographic grain.
     - Set a strong central axis with stepped silhouettes, sunburst accents and precisely fitted geometric planes. Use matte stone and restrained metallic details to clarify depth.
     - Locked palette: midnight #26333C, brass #B49656, jade #447773, and ivory #E8DECA. Reuse this palette across scenes.
+    - Exclusions: no organic curves, no painterly strokes, no photorealism, no Bauhaus asymmetry — Deco is axial, symmetrical and stepped.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Art Deco, stepped geometry, axial composition and restrained metallic detail, palette of midnight, brass, jade, and ivory, quiet lower third, no text, no letters, no logos
+  promptSuffix: Art Deco luxury poster print, flat matte colour panels with inlaid metallic accents and stencil-crisp edges, stepped silhouettes sunburst motifs and strong central axis, palette of midnight brass jade and ivory, no organic curves, no painterly strokes, no photorealism, no asymmetry, quiet lower third, no text, no letters, no logos
 pop-art:
   systemBlock: |-
     Style: POP ART.
+    - The surface is a silkscreen print on smooth panel: flat opaque inks, visible halftone dot screens inside shadows, slight ink bleed at the key line, no canvas texture.
     - Enlarge a familiar object or gesture into a simple graphic silhouette. Use bold key lines, flat color blocks and coarse halftone accents that survive resizing.
     - Locked palette: navy black #222844, tomato #E84845, cyan #399BB4, and yellow #F0CB55. Reuse this palette across scenes.
+    - Exclusions: no soft gradients, no painterly blending, no photorealism, no muted palette — colour stays commercial-loud.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Pop Art, bold outlines, bright color blocks and coarse halftones, palette of navy black, tomato, cyan, and yellow, quiet lower third, no text, no letters, no logos
+  promptSuffix: Pop Art silkscreen print on smooth panel, flat opaque inks with halftone dot shadows and slight ink bleed, bold key lines, enlarged graphic silhouette, loud palette of navy black tomato cyan and yellow, no soft gradients, no painterly blending, no photorealism, quiet lower third, no text, no letters, no logos
 op-art:
   systemBlock: |-
     Style: OP ART.
+    - The surface is a hard-edge screen print: perfectly flat ink, knife-crisp stripe edges, zero texture — the illusion comes only from geometry.
     - Use static alternating stripes or expanding modules with controlled spacing to create an optical illusion behind a stable focal shape. Keep the high-frequency pattern out of the lower third.
     - Locked palette: ink black #212228, ivory #F0EFE5, and muted steel #66808C. Reuse this palette across scenes.
+    - Exclusions: no brush marks, no gradients, no photographic elements, no hand-drawn wobble — every line is machine-straight.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Op Art, static optical geometry and controlled stripe spacing, palette of ink black, ivory, and muted steel, quiet lower third, no text, no letters, no logos
+  promptSuffix: Op Art hard-edge screen print, perfectly flat ink with knife-crisp stripe edges, alternating stripe and expanding-module geometry forming an optical illusion around one stable focal shape, palette of ink black ivory and muted steel, no brush marks, no gradients, no photographic elements, quiet lower third, no text, no letters, no logos
 memphis:
   systemBlock: |-
     Style: MEMPHIS.
+    - The surface is a 1980s laminate-print poster: flat vinyl-bright inks, laminate speckle in the terrazzo patches, no texture painting, no photographic grain.
     - Stack playful zigzags, squiggles and angled geometric solids with deliberately mismatched scales. Use small terrazzo patches and keep the main silhouette simple.
     - Locked palette: lemon #E5C64E, lilac #9980BD, coral #E37877, and midnight #272840. Reuse this palette across scenes.
+    - Exclusions: no realism, no gradients, no elegant symmetry, no muted tones — Memphis is deliberately loud, skewed and playful.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Memphis, playful zigzags, terrazzo accents and skewed geometric solids, palette of lemon, lilac, coral, and midnight, quiet lower third, no text, no letters, no logos
+  promptSuffix: Memphis design poster, flat vinyl-bright inks with laminate speckle terrazzo patches, playful zigzags squiggles and skewed geometric solids at mismatched scales, palette of lemon lilac coral and midnight, no realism, no gradients, no symmetry, no muted tones, quiet lower third, no text, no letters, no logos
 psychedelic:
   systemBlock: |-
     Style: PSYCHEDELIC ART.
+    - The surface is a 1960s silkscreen concert poster: liquid warped inks that pool and blend inside narrow bands, matte finish, no photographic texture.
     - Curve color bands around a clear subject. Use smoothly warped outlines and concentric shapes with a controlled focal center. Preserve the subject's silhouette against the densest patterns.
     - Locked palette: plum #492A68, hot coral #E56A78, acid lime #C7D352, and aqua #4AA6A3. Reuse this palette across scenes.
+    - Exclusions: no photorealism, no straight lines, no muted palette, no empty minimalist space — density is the point, but the silhouette survives.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Psychedelic Art, sinuous contour bands and concentric color fields, palette of plum, hot coral, acid lime, and aqua, quiet lower third, no text, no letters, no logos
+  promptSuffix: 1960s psychedelic silkscreen concert poster, liquid warped inks pooling inside sinuous bands, concentric colour fields around one clear silhouette, saturated palette of plum hot coral acid lime and aqua, matte finish, no photorealism, no straight lines, no muted palette, quiet lower third, no text, no letters, no logos
 impressionism:
   systemBlock: |-
     Style: IMPRESSIONISM.
+    - The surface is oil on coarse canvas: short broken dabs of thick paint, visible weave through thin passages, impasto highlights standing off the surface — never smooth airbrush blending.
     - Lay down small, distinct strokes of broken color where light meets surfaces. Tie the palette to a fleeting daylight condition and give the focal subject firmer edges.
     - Locked palette: soft violet #8F86AD, straw #E1C774, blue green #649892, and warm white #F2E9CF. Reuse this palette across scenes.
+    - Exclusions: no photorealism, no hard outlines, no flat poster fields, no night-studio chiaroscuro — light is outdoor and fleeting.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Impressionism, broken-color brushwork and fleeting outdoor light, palette of soft violet, straw, blue green, and warm white, quiet lower third, no text, no letters, no logos
+  promptSuffix: Impressionist oil painting on coarse canvas, short broken impasto dabs and visible canvas weave, fleeting outdoor light in broken colour, firmer edges on the focal subject, palette of soft violet straw blue green and warm white, no photorealism, no hard outlines, no flat poster fields, quiet lower third, no text, no letters, no logos
 expressionism:
   systemBlock: |-
     Style: EXPRESSIONISM.
+    - The surface is raw oil paint applied fast and thick: ridged directional strokes, palette-knife drag marks, pigment mixed straight on the canvas, no smoothing.
     - Distort proportions and use directional strokes to externalize the scene's emotional pressure. Concentrate the strongest color clash around a readable figure or gesture.
     - Locked palette: charcoal #2C2B31, rust #B4493F, sickly yellow #CCB55A, and blue violet #57558D. Reuse this palette across scenes.
+    - Exclusions: no photorealism, no delicate blending, no flat graphic fields, no polite naturalistic colour — distortion and clash are the point.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Expressionism, distorted proportions, angular brushwork and emotional color contrast, palette of charcoal, rust, sickly yellow, and blue violet, quiet lower third, no text, no letters, no logos
+  promptSuffix: Expressionist oil painting, raw thick ridged directional strokes and palette-knife drag marks, distorted proportions, emotional colour clash around one readable figure, palette of charcoal rust sickly yellow and blue violet, no photorealism, no delicate blending, no flat graphic fields, quiet lower third, no text, no letters, no logos
 cubism:
   systemBlock: |-
     Style: CUBISM.
+    - The surface is oil on canvas with both flat filled planes and passages of visible brush drag inside the facets: matte mineral tones, dry earthy pigment, no photoreal shading.
     - Build one continuous image from intersecting angular planes that show selected aspects of the subject from different viewpoints. Keep a few recognizable contours and anchor the planes around one focal cluster.
     - Locked palette: ochre #B49461, olive gray #777D62, slate #536475, and bone #E6D9BB. Reuse this palette across scenes.
+    - Exclusions: no single-point perspective, no photorealism, no smooth gradients, no decorative symmetry — facets fracture space instead of describing it.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Cubism, intersecting facets and simultaneous viewpoints, palette of ochre, olive gray, slate, and bone, quiet lower third, no text, no letters, no logos
+  promptSuffix: Cubist oil painting on canvas, intersecting angular facets with simultaneous viewpoints, flat filled planes and dry brush-drag passages, earthy mineral tones, palette of ochre olive gray slate and bone, no single-point perspective, no photorealism, no smooth gradients, quiet lower third, no text, no letters, no logos
 futurism:
   systemBlock: |-
     Style: FUTURISM.
+    - The surface is oil paint with hard-edged facets and streaked force lines scored into semi-dry pigment: mechanical, sharp-edged, never soft or photographic.
     - Repeat portions of a moving outline along one directional axis. Use diagonals, interleaved facets and rhythmic intervals to suggest speed in a still image.
     - Locked palette: steel #597185, soot #2C3138, orange #CC733E, and pale stone #E1D9CA. Reuse this palette across scenes.
+    - Exclusions: no photorealism, no static central symmetry, no soft gradients, no landscape calm — every line points along the motion axis.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Futurism, repeated movement contours, diagonals and interleaved facets, palette of steel, soot, orange, and pale stone, quiet lower third, no text, no letters, no logos
+  promptSuffix: Futurist oil painting, hard-edged facets and streaked force lines scored into semi-dry pigment, repeated movement contours along one diagonal axis, rhythmic intervals, palette of steel soot orange and pale stone, no photorealism, no symmetry, no soft gradients, quiet lower third, no text, no letters, no logos
 dada:
   systemBlock: |-
     Style: DADA COLLAGE.
+    - The surface is real pasted paper on board: torn edges, visible paste wrinkles, cutout scraps from matte period photographs and newsprint halftone, seams left proud — not a seamless digital collage.
     - Assemble unexpected cutouts from matte photographic scraps and torn colored paper. Use changes of scale and off-axis seams to create one legible absurd juxtaposition. Keep scraps blank where writing would appear.
     - Locked palette: newsprint beige #E1D4B7, charcoal #383236, faded red #AE524D, and gray blue #798C94. Reuse this palette across scenes.
+    - Exclusions: no photorealistic compositing, no soft drop shadows between layers, no smooth gradients — the craft seams are the style.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Dada Collage, torn photomontage, off-axis seams and abrupt scale shifts, palette of newsprint beige, charcoal, faded red, and gray blue, quiet lower third, no text, no letters, no logos
+  promptSuffix: Dada photomontage collage of real pasted paper on board, torn edges, visible paste wrinkles, cutout scraps from matte period photographs and newsprint halftone, off-axis seams and abrupt scale shifts, palette of newsprint beige charcoal faded red and gray blue, no photorealistic compositing, no soft drop shadows, no smooth gradients, quiet lower third, no text, no letters, no logos
 surrealism:
   systemBlock: |-
     Style: SURREALISM.
+    - The surface is smooth old-master oil glaze on canvas: invisible brushwork, enamel-smooth value transitions, crisp realistic edges on the impossible object — the better the rendering, the louder the absurdity.
     - Put one impossible object relationship inside a coherent space with tangible materials, a consistent perspective and believable shadows. Use empty space to make the contradiction unmistakable.
     - Locked palette: sand #DDB985, dusk blue #586A84, umber #5A3F3A, and pale turquoise #9DBDB2. Reuse this palette across scenes.
+    - Exclusions: no abstract distortion of the object itself, no expressionist brushwork, no collage seams — the impossibility must read as physically real.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Surrealism, dreamlike juxtaposition rendered with convincing light and materials, palette of sand, dusk blue, umber, and pale turquoise, quiet lower third, no text, no letters, no logos
+  promptSuffix: Surrealist oil painting with smooth old-master glaze rendering, invisible brushwork, one impossible object juxtaposition in a coherent believable space with consistent perspective and shadows, dreamlike palette of sand dusk blue umber and pale turquoise, no abstract distortion, no expressionist brushwork, no collage seams, quiet lower third, no text, no letters, no logos
 ukiyo-e:
   systemBlock: |-
-    Style: UKIYO-E.
-    - Use clean carved outlines and flat registered color fields. Crop the foreground boldly and make shallow spatial layers with contour, overlap and patterned garments. Represent the setting and dress specific to the scene.
+    Style: UKIYO-E WOODBLOCK PRINT (Edo print mode — a carved and stamped print, NOT a brush painting).
+    - The surface is a woodblock print: every colour field is one flat stamped ink with crisp cut edges and no interior modelling. Outlines are carved lines whose weight varies block to block — chunky and confident on figures, thinner on distance. Colour blocks may sit slightly off-register, and hand-made paper grain shows through the ink.
+    - Gradient exists only as broad bokashi bands (one or two hard-ramped washes at the top of the sky or a haze band), never as smooth painted shading.
+    - Faces are stylised Edo masks: a few curved lines for eyes, brow and mouth, no shading, no individual modelling.
+    - Compose like a print designer: bold foreground crop, shallow stacked depth layers, diagonal dynamics, decorative pattern work on garments, waves and clouds drawn as carved repeat motifs.
+    - Represent the setting and dress specific to the scene.
     - Locked palette: indigo #304D70, vermilion #BC5043, reed #92966E, and warm paper #EDE0C6. Reuse this palette across scenes.
+    - Every scene obeys the same print surface, palette and carved line weight. Never vary the art style between scenes of one film.
+    - Never lay out multiple panels, a comic page, a grid, a collage or a diptych. One continuous frame only, with no panel borders, gutters or frames.
+    - Do not render writing. No written characters, calligraphy, inscriptions, seals, signatures or labels anywhere in the image.
+    - Exclusions: this is a stamped print — no brush painting, no soft painted shading, no photorealism, no photographic lighting, no lens blur.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Ukiyo-e, registered woodblock colors, clean outlines and bold cropping, palette of indigo, vermilion, reed, and warm paper, quiet lower third, no text, no letters, no logos
+  promptSuffix: ukiyo-e woodblock print, flat stamped colour fields with crisp cut edges, carved outlines of varying weight, off-register blocks, paper grain, bold bokashi gradient bands only, stylised minimal-line Edo faces, bold foreground crop, decorative carved pattern motifs, indigo vermilion reed and warm paper palette, quiet lower third, no brush painting, no soft tonal gradation, no realistic shading, no photorealism, no photographic lighting, no text, no letters, no logos
 rinpa:
   systemBlock: |-
     Style: RINPA.
+    - The surface is mineral pigment on applied gold-leaf ground (a folding-screen painting): flat pooled colour sitting ON the metal leaf, leaf square seams faintly visible, crisp ink outlines at selected edges — a painted screen, not a print and not a photograph.
     - Arrange simplified plants, waves or birds in a rhythmic asymmetric grouping against broad areas of muted gold leaf. Pool color within selected shapes and let the gold ground provide breathing room.
     - Locked palette: antique gold #B49A58, malachite #456D59, ink #302E30, and shell white #E8E2CD. Reuse this palette across scenes.
+    - Exclusions: no perspective depth, no photorealism, no woodblock carving, no soft Western shading — forms are flat pools with ink edges.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Rinpa, muted gold leaf, rhythmic nature motifs and pooled washes, palette of antique gold, malachite, ink, and shell white, quiet lower third, no text, no letters, no logos
+  promptSuffix: Rinpa folding-screen painting, mineral pigment pooled on gold-leaf ground with faint leaf square seams, crisp ink outlines, rhythmic asymmetric nature motifs, flat decorative depth, palette of antique gold malachite ink and shell white, no perspective depth, no photorealism, no woodblock carving, no soft Western shading, quiet lower third, no text, no letters, no logos
 mughal-miniature:
   systemBlock: |-
     Style: MUGHAL MINIATURE.
+    - The surface is opaque gouache on hand-made paper (a court album miniature): hairline squirrel-hair brush outlines, flat opaque colour fills with fine internal detail lines, burnished paper sheen, a painted border band framing the scene.
     - Build a compact scene in layered terraces with finely controlled outlines, opaque color and small floral ornaments. Keep recurring faces readable and use architecture and dress appropriate to the depicted court or setting.
     - Locked palette: lapis #365982, madder #A85049, leaf green #5C7A58, and ivory #EEE0BA. Reuse this palette across scenes.
+    - Exclusions: no photorealism, no Western perspective shadows, no impasto texture — everything is fine, flat and precise at miniature scale.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Mughal Miniature, fine opaque brushwork, layered terraces and restrained floral details, palette of lapis, madder, leaf green, and ivory, quiet lower third, no text, no letters, no logos
+  promptSuffix: Mughal miniature painting, opaque gouache on hand-made paper, hairline brush outlines with flat opaque colour fills and fine detail lines, burnished paper sheen, painted border band, layered terraces and floral ornaments, palette of lapis madder leaf green and ivory, no photorealism, no Western shadows, no impasto, quiet lower third, no text, no letters, no logos
 islamic-geometric:
   systemBlock: |-
     Style: ISLAMIC GEOMETRIC ORNAMENT.
+    - The surface is glazed ceramic tilework and stone marquetry: visible grout lines between tesserae, soft glaze sheen, pigment pooling inside each cut shape.
     - Construct a consistent pattern from a compass grid of interlaced polygons and repeating stars. Keep joins coherent and give the central subject a quieter field. Use architectural materials appropriate to the setting.
     - Locked palette: lapis #244D76, turquoise #468F87, terracotta #B06E4F, and chalk #F0E6CC. Reuse this palette across scenes.
+    - Exclusions: no freehand curves, no photorealistic people, no perspective depth — the compass geometry stays two-dimensional and exact.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Islamic Geometric Ornament, interlaced stars and polygons on a coherent compass grid, palette of lapis, turquoise, terracotta, and chalk, quiet lower third, no text, no letters, no logos
+  promptSuffix: Islamic geometric tilework, glazed ceramic tesserae with visible grout lines and soft glaze sheen, compass-grid interlaced polygons and repeating stars, stone marquetry, palette of lapis turquoise terracotta and chalk, no freehand curves, no perspective depth, quiet lower third, no text, no letters, no logos
 german-expressionist-film:
   systemBlock: |-
     Style: GERMAN EXPRESSIONIST FILM.
+    - The surface is a 1920s orthochromatic nitrate film frame: no true grayscale — reds drop to black, blues glow pale silver; heavy nitrate flicker, soft focus fall-off at frame edges, vignetting.
     - Stage the subject inside skewed architectural forms and exaggerated forced perspective. Make hard, angular shadows part of the set's geometry and show the person's pose in silhouette.
     - Locked palette: near black #23232A, soot gray #484852, silver #93939B, and chalk #E7E4DE. Reuse this palette across scenes.
+    - Exclusions: no naturalistic perspective, no modern lens realism, no midtone richness — the frame is chalk-white, soot-gray and near-black only.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: German Expressionist Film, skewed sets, forced perspective and angular hard shadows, palette of near black, soot gray, silver, and chalk, quiet lower third, no text, no letters, no logos
+  promptSuffix: 1920s German expressionist film frame, orthochromatic nitrate stock with no true grayscale, heavy flicker, soft edge fall-off and vignetting, skewed painted sets, forced perspective, hard angular shadows in the set geometry, silhouetted poses, palette of near black soot gray silver and chalk, no naturalistic perspective, no modern lens realism, quiet lower third, no text, no letters, no logos
 film-noir:
   systemBlock: |-
     Style: FILM NOIR.
+    - The surface is a 1940s 35mm silver-halide B&W frame: rich true grayscale, fine film grain, deep blacks with rolled-off shadow detail, venetian-blind shadow edges knife-sharp.
     - Frame a grounded urban moment under a single low-key practical light. Shape the scene with deep occlusion, narrow highlights and selective wet reflections; keep the main face or gesture readable.
     - Locked palette: ink #222426, charcoal #44484C, silver #9A9DA0, and pale gray #DEDBD3. Reuse this palette across scenes.
+    - Exclusions: no color, no flat graphic shapes, no skewed expressionist sets — this is documentary photography pushed to high contrast, not a painted set.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Film Noir, low-key monochrome, urban occlusion and selective reflections, palette of ink, charcoal, silver, and pale gray, quiet lower third, no text, no letters, no logos
+  promptSuffix: 1940s film noir frame on 35mm silver-halide black-and-white stock, fine film grain, rich true grayscale, deep blacks, knife-sharp venetian-blind shadow edges, one low-key practical light, wet asphalt selective reflections, grounded urban moment, palette of ink charcoal silver and pale gray, no color, no flat graphic shapes, no skewed sets, quiet lower third, no text, no letters, no logos
 italian-neorealism:
   systemBlock: |-
     Style: ITALIAN NEOREALISM.
+    - The surface is grainy 16mm documentary film washed out by real daylight: flat contrast, no black polish, imperfect exposure, dust and wear in the location, no art direction gloss.
     - Observe an ordinary gesture in a lived-in location with worn materials, available light and understated eye-level framing. Let background activity support the subject.
     - Locked palette: charcoal #30302E, warm gray #66635E, pewter #A6A39C, and off-white #E9E5DA. Reuse this palette across scenes.
+    - Exclusions: no dramatic lighting, no stylized geometry, no cinematic colour grade, no staged composition — anti-spectacle is the style.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Italian Neorealism, lived-in locations, available light and naturalistic framing, palette of charcoal, warm gray, pewter, and off-white, quiet lower third, no text, no letters, no logos
+  promptSuffix: Italian neorealist 16mm documentary frame, grainy washed-out daylight, flat contrast with no black polish, lived-in worn location, ordinary gesture at eye level, background life continuing, muted palette of charcoal warm gray pewter and off-white, no dramatic lighting, no stylized geometry, no cinematic grade, quiet lower third, no text, no letters, no logos
 french-new-wave:
   systemBlock: |-
     Style: FRENCH NEW WAVE.
+    - The surface is 1960s handheld 16mm colour film: slight motion blur at the frame edges, coarse grain in the shadows, imperfect focus breathing, jump-cut energy frozen in one frame.
     - Capture a candid street moment with off-center framing and a close, mobile-camera feel. Use available light and fine film grain. Let the crop suggest action just beyond the frame.
     - Locked palette: ink #282A2E, gray blue #727D86, cream #E5E0D3, and dusty red #A65349. Reuse this palette across scenes.
+    - Exclusions: no tripod-stable composition, no studio polish, no heavy contrast, no pictorialist beauty — the spontaneity is the aesthetic.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: French New Wave, candid handheld-style framing, street daylight and fine film grain, palette of ink, gray blue, cream, and dusty red, quiet lower third, no text, no letters, no logos
+  promptSuffix: French New Wave handheld 16mm colour film frame, slight motion blur, coarse shadow grain, imperfect focus breathing, candid off-centre street framing, available daylight, action implied beyond the crop, palette of ink gray blue cream and dusty red, no tripod stability, no studio polish, no heavy contrast, quiet lower third, no text, no letters, no logos
 afrofuturism:
   systemBlock: |-
     Style: AFROFUTURISM.
+    - The surface is a painterly digital concept illustration: visible brush construction, matte finish, soft edge control — not a glossy 3D render and not a photograph.
     - Choose grounded cultural details for the specific people and place, then connect them to a clear speculative technology or built environment. Give the characters agency in the scene. Repeat a material motif across costumes or architecture with a clear contextual reason.
     - Locked palette: midnight indigo #27274F, copper #B16E48, violet #8266A8, and cream #ECDDBD. Reuse this palette across scenes.
+    - Exclusions: no glossy CGI sheen, no photoreal skin, no generic sci-fi corridors — the cultural specificity carries the futurism.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Afrofuturism, culturally grounded speculative design and coherent material motifs, palette of midnight indigo, copper, violet, and cream, quiet lower third, no text, no letters, no logos
+  promptSuffix: Afrofuturist painterly digital concept illustration, visible brush construction with matte finish, culturally grounded speculative technology and material motifs, characters with agency, palette of midnight indigo copper violet and cream, no glossy CGI sheen, no photoreal skin, no generic sci-fi, quiet lower third, no text, no letters, no logos
 cyberpunk:
   systemBlock: |-
     Style: CYBERPUNK.
+    - The surface is a photographic-style frame with cinematic anamorphic feel: shallow depth on the subject, neon reflections in wet surfaces, practical light haze kept to one source, no fantasy glow everywhere.
     - Place advanced interfaces and infrastructure beside repaired everyday objects in a dense lived-in environment. Pick one light source or bright reflection to separate the subject from the street.
     - Locked palette: blue black #1D2635, steel #62788D, cyan #4FABB5, and magenta #AC4B80. Reuse this palette across scenes.
+    - Exclusions: no clean showroom futurism, no symmetrical hero shots, no rainbow neon soup — wear, repair and density tell the story.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Cyberpunk, weathered high technology, dense urban layers and restrained neon, palette of blue black, steel, cyan, and magenta, quiet lower third, no text, no letters, no logos
+  promptSuffix: Cyberpunk cinematic anamorphic frame, shallow depth on subject, one practical light source with neon reflections in wet surfaces, weathered repaired technology beside advanced infrastructure, dense lived-in street layers, palette of blue black steel cyan and magenta, no showroom futurism, no rainbow neon soup, quiet lower third, no text, no letters, no logos
 solarpunk:
   systemBlock: |-
     Style: SOLARPUNK.
+    - The surface is a bright gouache-style digital illustration: warm diffuse daylight, soft matte edges, visible hand-painted texture in foliage and surfaces — no hard cinematic contrast.
     - Show usable low-carbon infrastructure integrated into a lived-in place. Include visible signs of maintenance or collective use, with vegetation and daylight arranged around the subject.
     - Locked palette: leaf #648459, sunlit cream #EFE1B7, terracotta #BD7555, and sky blue #719EAF. Reuse this palette across scenes.
+    - Exclusions: no dystopian grime, no neon, no photoreal hardness, no lonely emptiness — solarpunk is maintained, collective and warm.
     - Keep the lower third and outer edges quiet for overlays.
-  promptSuffix: Solarpunk, daylit civic spaces, integrated greenery and repairable technology, palette of leaf, sunlit cream, terracotta, and sky blue, quiet lower third, no text, no letters, no logos
+  promptSuffix: Solarpunk gouache-style digital illustration, warm diffuse daylight, soft matte edges, visible hand-painted texture, usable low-carbon infrastructure with signs of maintenance and collective use, vegetation around the subject, palette of leaf sunlit cream terracotta and sky blue, no dystopian grime, no neon, no photoreal hardness, quiet lower third, no text, no letters, no logos

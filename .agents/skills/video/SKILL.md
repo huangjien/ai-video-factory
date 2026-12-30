@@ -4,7 +4,7 @@ description: Operate AI Video Factory production workflows for drafting, creatin
 metadata:
   author: local
   source: internal://~/workspace/ai-video-factory
-  last_reviewed: 2026-12-19
+  last_reviewed: 2026-12-30
   local_only: true
 ---
 
@@ -45,6 +45,7 @@ metadata:
 - Ask before a paid generation only when an important choice is genuinely unspecified and the ask protocol is available; otherwise honor explicit flags and project frontmatter.
 - 视频发布时，中文和英文横屏完整版都上传 YouTube，默认设为私有，由用户在 Studio 改为公开。中文完整版投 B 站时也照常上传 YouTube，无需再确认（2026-11-30 用户明确要求）。
 - 新生成的中文成片进入发布阶段时，同步发布微信视频号，默认所有人可见，不显示位置。欧·亨利中文作品发布后加入「欧亨利短篇」。按[视频号发布规则](workflows/project-lifecycle.md#微信视频号发布规则)核对回执和合集。发布通路（2026-12-23）：python 直连已被平台反爬拦截（auth_data 一律 300334，UA/指纹对齐无效），改用 playwright 已登录 profile + **页面内 fetch** 跑完整 8 步协议（`~/.config/ai-video-factory/wechat/publish_browser.py`，协议移植自 channels_publisher.py）；上传页 UI 在 playwright Chromium 里不渲染，不能走 setInputFiles。已知坑：① post_create 返回 300002 = 内容过滤或限频（同标题+简介 40 分钟内多次重试必拒），换温和文案 + 冷却 ≥20 分钟后重试即过；② 新片进合集要等审核，`mod_collection_feed` 需带重试轮询；③ md5sum 必须用视频上传任务的 taskId（不是文件内容 md5，也不是新 UUID）。平台域操作（合集管理等 cgi-bin 域）用 `~/.config/ai-video-factory/wechat/wechat-batch.py`：单可见窗口「探测→必要时扫码一次→批量执行→关闭」，登录判定用 URL + fetch 探测，不要按页面文案判定、不要反复开窗重扫（2026-12-23 教训）。platform 与 micro 是两把独立会话，platform 约 12h 过期：发布（micro）成功不代表合集（platform）可用，先 `wechat-batch.py doctor` 体检再操作；`mod_collection_feed` 300002 = 视频审核中，只能等审核通过后重试。
+发布时处理 AI 标注与原创声明（2026-12-30）：web 发布 API 无 AI 标注字段（取证见发布规则第 9 条），在移动端发表页「添加标注→含 AI 生成内容」补标或等平台识别自动补充；原创声明由 `publish_browser.py` 的 `WECHAT_ORIGINAL=probe`（默认）发布前探原创权益后自动决定，权益未开通自动降级不声明。
 - B 站默认只投稿中文成片，且**自动投稿已实现**：`python3 scripts/bilibili-upload.py <项目名> [--dry-run]`（biliup 非官方接口；项目名不带 projects/ 前缀；Cookie 在 ~/.config/secrets/biliup-cookies.json，约 30 天过期，过期后 `--login` 重扫；分区表内置，人文历史=228）。英文版按需手动投稿，先用 `video bilibili projects/<id>/l10n/en-US` 准备文案，再到 B 站创作中心上传。
 - 中文视频投稿 bilibili 时，同步出一份 zhihu 手动上传包（知乎无公开 API）：复用 `bilibili/package.yaml` 的标题/简介/标签/封面与 `output/final-mixed.mp4`，投稿完成后提醒人工传 zhihu.com 创作中心；英文视频不做这一步（用户未要求）。⚠️ 脚本自动化已于 2026-11-15 尝试并搁置：Playwright 能过登录/选文件/拿到 oauth token 与上传权限（rights is_pass=true），但知乎上传器始终静默不发上传请求 — 真实 Chrome、隐藏 webdriver、headed 均无效，无报错可修（取证在 projects/<id>/bilibili/zhihu-debug/）。`scripts/zhihu-upload.py` 保留作参考但不可用。
 - Shorts 是发布的缺省一环，**不要问，直接出**（2026-11-26 用户明确要求：shorts 是缺省应该出的，以后不要问）。每次发布都出 zh + en 两条竖版 Short 并上传 YouTube（私有，人工改公开）：`video vertical <project>` → `video shorts <vertical project> --upload`。`--upload` 需要 YouTube 凭据；无凭据时 clip 仍留在磁盘上，返回非零。
@@ -61,6 +62,7 @@ metadata:
 - 发布完成即收尾清理（2026-12-13 用户明确要求，已加入发布流程）：全部渠道上传完、backlog 回执与链接齐备并 sync 到 Cloudflare 后，删除 `projects/<id>/` 本地目录，不保留 master。步骤与老项目补记录规则见[发布收尾](workflows/project-lifecycle.md#发布收尾回执入账--清理项目目录2026-12-13)。
 
 - 动镜纪律：一场最多一个动镜镜头，4–7s，剩余时长用静帧+push 的相邻分镜补足（2026-12-29 用户确认，《无双传》实测：整场动镜 21s 花 21s× 单价只为一个运动意象）。实现=在文章层把动镜拍拆成独立短场景（scene_9a 动镜 6s + scene_9b 静帧 14s），不做整场动镜；生成前先问「这段运动是否承载叙事意义」，默认答案是否——兵变烛光、卷轴假死这类静物场永远静帧+push。
+- 风格注册表纪律（2026-12-30 全量审计后确立）：`packages/prompts/prompts/image-styles.yaml` 每条定义必须含媒介物理（绢本/木刻/胶片年代等表面语言）+ 反照片 negative + 反易混邻居 negative + ≥300 字符 suffix；`packages/prompts/src/image-styles-lint.test.ts` 把这些钉成 CI 门，新风格入表先过 lint。扩写 brief 模板（draft-image-prompt.md）Style 段永远领头——1500 字符钳制从尾部截断，风格合同放后面必被砍。
 
 ## Render and QA verification prompt
 

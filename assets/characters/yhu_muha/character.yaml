@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yhu_muha
+name: 母虎
+identity:
+  era_region: 明代嘉靖年间山西孝义深山（《义虎记》，穴居哺乳的母虎）
+  role: 义虎主角；衔猎物哺幼、救樵夫出穴、因守约入关；全片无台词，动作叙事
+anchors:
+  face_shape:
+    value: 圆额宽面，额部隐见「王」字纹，金色圆瞳；眼神有两态：捕猎时的锐利与面对樵夫时的低垂温和
+    basis: inferred
+    note: 原文称「大王」，樵夫以王相称；两态切换是全片表演核心
+  hair:
+    value: 橙黄底浓黑条纹，条纹细密（华北虎型），腹部与口鼻乳白
+    basis: inferred
+    note: 山西历史上为华北虎分布区；条纹密、体色偏深
+  silhouette:
+    value: 健硕母虎，身长腿粗，肩高约三尺；衔猎物时头颈平举，跃壁时后腿蹬直全身拉长；哺乳时侧卧环抱幼崽
+    basis: sourced
+    source: 原文「口銜生麋」「逾壁入」「虎負之出」「入抱小虎臥」
+  costume:
+    value: 无衣饰
+    basis: inferred
+    note: 野兽，不另加饰物
+  props:
+    value: 无随身道具；口中可衔猎物（生麋/麂）
+    basis: sourced
+    source: 原文「口銜生麋」「復銜一麂」
+variants: []
+references:
+  - style: ukiyo-e
+    version: v1
+    status: approved
+    file: refs/ukiyo-e/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T13:39:44.835Z

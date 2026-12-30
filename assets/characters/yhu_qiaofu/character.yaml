@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yhu_qiaofu
+name: 樵夫
+identity:
+  era_region: 明代嘉靖年间山西孝义（《义虎记》，县郭外高唐孤岐诸山）
+  role: 主角；坠穴得救的穷樵夫，西关穷民；全片无独立台词，喊声由旁白转述
+anchors:
+  face_shape:
+    value: 三十岁上下，颧骨高，面皮风霜黝黑，短须渣，眉骨深，常带惊惶
+    basis: inferred
+    note: 原文仅称「樵者」「西關窮民」；穷苦山地樵夫的年纪与风霜相
+  hair:
+    value: 髻挽于头顶，缠青灰粗布头巾，鬓发杂乱外露
+    basis: inferred
+    note: 明代北方农夫裹巾制；不戴帽，入穴后头巾沾泥
+  silhouette:
+    value: 瘦削精干，肩背因常年挑柴微驼，手脚粗大；坠穴后衣衫挂破、满身泥土
+    basis: sourced
+    source: 原文「朝行叢箐中」「失足墮虎穴」，劳作身形与坠穴状态
+  costume:
+    value: 深褐粗布窄袖短打，腰束草绳，裤脚扎紧；麻编旧布鞋（非皮靴、非现代鞋），无袜
+    basis: inferred
+    note: 明代北方穷苦樵夫服制；鞋在低角度镜头反复入画，必须锁布鞋
+  props:
+    value: 柴斧（短木柄、铁刃口有缺），进山背柴绳
+    basis: sourced
+    source: 原文「樵者」，采薪者身份推定斧绳随身
+variants: []
+references:
+  - style: ukiyo-e
+    version: v1
+    status: approved
+    file: refs/ukiyo-e/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T13:39:44.517Z

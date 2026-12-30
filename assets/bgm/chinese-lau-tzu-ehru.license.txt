@@ -1,9 +1,15 @@
-Source:    https://www.youtube.com/watch?v=QRF2zzEFu8c
 Track:     Lau Tzu Ehru
 Artist:    Doug Maxwell
-Mood/type: chinese
-Channel:   BreakingCopyright — Royalty Free Music (repost)
-Playlist:  https://www.youtube.com/playlist?list=PLfP6i5T0-DkJPT4dkMAr0PwRq1m25UtoO
+Source:    https://www.youtube.com/watch?v=QRF2zzEFu8c
 Extracted: 2026-11-11, yt-dlp bestaudio -> mp3 (192 kbps)
 
-STATUS: No-copyright / royalty-free BGM from a curated "No Copyright Music" playlist. The playlist title declares the tracks free for use; verify the source page before any commercial distribution and credit the artist as the comment block on the track's YouTube page requires.
+LICENSE:   YouTube Audio Library terms (free commercial use)
+
+EVIDENCE (verified 2026-12-30 from the live source page):
+  YouTube Audio Library provenance: the curator description links the official library download (audiolibrary_download?vid=2ec969e00a92b225), and the audio carries the standard YTA release text "You're free to use this song and monetize your video". YTA tracks are offered for free use, including in monetized videos.
+ATTRIBUTION: Credit the artist wherever practical: "Doug Maxwell - Lau Tzu Ehru".
+
+Rights chain: artist -> curator channel -> yt-dlp capture. The curator is NOT
+the licensor; the license statement above is the evidence. A prior claim on a
+sibling track (2026-11-14) proved Content ID stays with the artist, so keep
+the attribution in the video description.

@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yhu_guancha
+name: 官差与猎户（群像）
+identity:
+  era_region: 明代嘉靖年间山西孝义（《义虎记》，张榜募猎户进山设伏的县衙人等）
+  role: 群像反派；张榜、随樵夫进山、架弩掘坑；三镜出现（scene_8/9/11），无个体台词
+anchors:
+  face_shape:
+    value: 三至四名成年男性，面相粗粝多样；为首衙役蓄短髭，为首猎户络腮胡
+    basis: inferred
+    note: 群像无需个体辨识，靠服色与队形区分
+  hair:
+    value: 衙役戴黑漆帽巾；猎户裹布巾或笠
+    basis: inferred
+    note: 明代皂隶与民间猎户装束
+  silhouette:
+    value: 衙役皂衣束带持水火棍；猎户短打绑腿背弓、携弩机与麻绳；掘坑持锹
+    basis: sourced
+    source: 原文改编 scene_8-11（榜文、架弩机、挖陷坑、拆木栅）
+  costume:
+    value: 衙役青皂色短衣束带；猎户土黄褐短打，绑腿草鞋
+    basis: inferred
+    note: 明代县衙皂役服色以青皂为主
+  props:
+    value: 盖朱印榜文、弩机、铁锹、火把、麻绳、木栅
+    basis: sourced
+    source: 改编分镜 scene_8-11 的道具清单
+variants: []
+references:
+  - style: ukiyo-e
+    version: v1
+    status: approved
+    file: refs/ukiyo-e/v1.png
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T13:39:45.456Z

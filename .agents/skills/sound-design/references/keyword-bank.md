@@ -133,7 +133,6 @@ lavfi `sine` 的峰值是 −18.06 dBFS，`volume` 按“目标 dBFS + 18.06”�
 | 中文 | 英文 | 本项目库内 tag |
 | --- | --- | --- |
 | 单音钢琴，慢，长衰减 | single felt piano note, slow, long decay, sparse | `classical-gymnopedie-no-3` |
-| 稀疏钢琴，无节拍 | sparse solo piano, one note every few seconds, no rhythm | `sad-undertow` |
 | 古琴单音 | solo guqin, single plucked note, long decay, meditative | `chinese-guixiang` |
 | 低音大提琴单音长弓 | solo cello, single sustained low note, long bow, intimate | 库内没有，需入库 |
 | 大提琴两个音 | solo cello, two slow notes, C2 to G2, close | 库内没有，需入库 |

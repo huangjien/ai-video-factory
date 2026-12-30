@@ -33,6 +33,7 @@ import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import type { Provider } from "@video/llm";
 import { safeGitHead, formatRunId } from "@video/workflow";
 import { sha256Hex } from "@video/shared";
+import { appendBgmAttribution } from "./bgm-attribution.js";
 import {
   MARK_FAIL,
   MARK_OK,
@@ -477,6 +478,13 @@ export async function runYouTube(opts: YouTubeOptions): Promise<number> {
     syncedDurations !== undefined
       ? syncedDurations.reduce((a, b) => a + b, 0)
       : undefined;
+  // third-party BGM credits ride in the description (license obligation,
+  // see bgm-attribution.ts); YouTube caps descriptions at 5000 — headroom
+  result.youtube.description = appendBgmAttribution(
+    result.youtube.description,
+    projectRoot,
+  );
+
   const packaged = { ...result.youtube, chapters };
 
   await mkdir(path.join(projectRoot, "youtube"), { recursive: true });

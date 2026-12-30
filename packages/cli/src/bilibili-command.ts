@@ -4,8 +4,13 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { resolveProjectDir } from "./project-path.js";
 import { chatProviderFor, loadProviderConfig } from "@video/llm";
-import { callBilibili, renderChecklist } from "@video/bilibili";
+import {
+  BILIBILI_DESCRIPTION_MAX,
+  callBilibili,
+  renderChecklist,
+} from "@video/bilibili";
 import { parseArticleWithRecovery } from "@video/draft";
+import { appendBgmAttribution } from "./bgm-attribution.js";
 import { parse as parseYaml, stringify as yamlStringify } from "yaml";
 import type { ChatMessage, Provider } from "@video/llm";
 import { safeGitHead, formatRunId } from "@video/workflow";
@@ -146,6 +151,14 @@ export async function runBilibili(opts: BilibiliOptions): Promise<number> {
     providerInstance(chosenName),
     fallbackName ? providerInstance(fallbackName) : null,
     youtubeCoverPrompt !== undefined ? { youtubeCoverPrompt } : undefined,
+  );
+
+  // third-party BGM credits ride in the description (license obligation,
+  // see bgm-attribution.ts) — clamp to the form's cap, credits intact
+  result.bilibili.description = appendBgmAttribution(
+    result.bilibili.description,
+    projectRoot,
+    BILIBILI_DESCRIPTION_MAX,
   );
 
   const bilibiliDir = path.join(projectRoot, "bilibili");

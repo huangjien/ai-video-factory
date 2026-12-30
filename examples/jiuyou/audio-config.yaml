@@ -1,5 +1,5 @@
 voice: Chinese (Mandarin)_Radio_Host
-bgm: jiuyou-duizhan
+bgm: chinese-fanju
 bgm_attenuation_db: -14
 bgm_fade_in_sec: 3
 bgm_fade_out_sec: 2.8

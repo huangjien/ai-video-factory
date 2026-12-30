@@ -6693,6 +6693,112 @@ ideas:
       eligible: true
       judged_at: 2026-12-29T11:51:56.289Z
     drop_reason: 结构不匹配：百字小品无叙事弧，判分低于叙事类下限（2026-12-29 评审，频道格式=叙事传奇）
+  - id: 2026-12-16-欧-亨利-哈里发-爱神和时钟-the-caliph-cupid-and-the
+    topic: 欧·亨利《哈里发、爱神和时钟》The Caliph, Cupid and the Clock
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 一个年轻人反复看钟，另一个陌生人偏要问个究竟。用钟声和街头对话控制节奏。 英文底本见 The Four
+      Million（https://www.gutenberg.org/files/2776/2776-h/2776-h.htm）。
+    anchors:
+      - The Caliph, Cupid and the Clock
+    lang: zh-CN
+    kind: novel
+    judge:
+      score: 50
+      absolute: 81
+      absolute_by:
+        glm: 78
+        minimax: 84
+      absolute_spread: 6
+      rank: 9
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    project: 欧-亨利-哈里发-爱神和时钟-the-caliph-cupid-and-the
+    links:
+      yt-zh: https://youtu.be/Ba6eG6i-q18
+      yt-en: https://youtu.be/uxs6FQV7LOU
+      shorts-zh: https://youtu.be/v55gpp9dOqk
+      bili-zh: https://www.bilibili.com/video/BV1Bz2rzSEXS
+      shorts-en: https://youtu.be/OVjxEA97lKc
+      wechat-zh: https://weixin.qq.com/sph/AhR5bWfWo
+    publish:
+      yt-zh:
+        title: 《哈里发、爱神和时钟》｜欧·亨利｜有声短篇小说·黑色电影连环画
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+          - 经典文学
+          - 黑色电影
+        durationSec: 196
+        width: 1920
+        height: 1080
+      yt-en:
+        title: The Caliph, Cupid and the Clock | O. Henry | Audio Short Story, Film-Noir
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+          - 经典文学
+          - 黑色电影
+        durationSec: 196
+        width: 1920
+        height: 1080
+      shorts-zh:
+        title: 哈里发、爱神和时钟·竖屏完整版
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+          - 经典文学
+          - 黑色电影
+        durationSec: 179
+        width: 1080
+        height: 1920
+      bili-zh:
+        title: 哈里发、爱神和时钟｜欧·亨利短篇，译自《四百万》
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+          - 经典文学
+          - 黑色电影
+        durationSec: 196
+        width: 1920
+        height: 1080
+      shorts-en:
+        title: The Caliph, Cupid and the Clock — Vertical Short | O. Henry
+        topics:
+          - O. Henry
+          - short story
+          - audiobook
+        durationSec: 179
+        width: 1080
+        height: 1920
+      wechat-zh:
+        title: 哈里发、爱神和时钟｜欧·亨利短篇，译自《四百万》
+        topics:
+          - 欧亨利
+          - 短篇小说
+          - 有声书
+        durationSec: 196
+        width: 1920
+        height: 1080
+        collection: 欧亨利短篇
+    progress:
+      script-review: 2026-12-30T09:25:39.575Z
+      characters: 2026-12-30T09:25:39.575Z
+      storyboard-frames: 2026-12-30T09:25:39.575Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-30T09:25:41.013Z"}'
+      make-zh: 2026-12-30T09:27:42.767Z
+      vertical-en: 2026-12-30T10:04:44.329Z
+      shorts-en: 2026-12-30T10:05:03.335Z
+      closed: true
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-30T09:27:42.808Z
   - id: 2026-12-16-欧-亨利-带天窗的房间-the-skylight-room
     topic: 欧·亨利《带天窗的房间》The Skylight Room
     status: drafted
@@ -10431,6 +10537,79 @@ ideas:
     links:
       yt-zh: https://youtu.be/RmbrOqTvM-c
       bili-zh: https://www.bilibili.com/video/BV1CH2AzmEfQ
+  - id: 2026-12-25-义虎记-虞初新志-王猷定-清代
+    topic: 《义虎记》｜《虞初新志》王猷定·清代
+    status: drafted
+    source: manual
+    created: 2026-12-25
+    note: 樵夫坠虎穴，母虎从猎手变成奶娘；他出穴后官府设伏猎虎，报恩与背义对撞。按原文顺序揭晓。底本
+      https://zh.wikisource.org/wiki/虞初新志/卷04
+    anchors:
+      - 义虎记
+      - 王猷定
+      - 虞初新志
+    content: |
+      《义虎记》分镜候选。樵夫清晨坠入虎穴，与小虎同处；日落母虎衔鹿归穴，张爪欲搏，忽而若有所思，反以残肉喂樵，如此弥月，人虎相狎。虎负小虎出穴那天，樵夫仰天大呼「大王救我」，母虎复入，背他跃出绝壁。樵夫归家后随官府入山设伏猎虎——报恩与背义在同一只虎身上对撞。按原文顺序揭晓，现代白话改编。底本 https://zh.wikisource.org/wiki/虞初新志/卷04
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 84
+      absolute: 88
+      absolute_by:
+        glm: 83
+        minimax: 93
+      absolute_spread: 10
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drafting_at: 2026-12-30T11:00:05.782Z
+    project: 义虎记-虞初新志-王猷定-清代
+    drafted_at: 2026-12-30T11:57:11.819Z
+    progress:
+      script-review: 2026-12-30T13:29:00.776Z
+      characters: 2026-12-30T13:39:46.132Z
+      storyboard-frames: 2026-12-30T13:51:15.461Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-30T13:51:42.724Z"}'
+      make-zh: 2026-12-30T13:54:05.345Z
+      translate-en: 2026-12-30T14:17:24.471Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-30T14:22:17.051Z"}'
+      publish-yt-zh: 2026-12-30T14:22:41.568Z
+      make-en: 2026-12-30T14:22:49.583Z
+      publish-yt-en: 2026-12-30T14:27:10.099Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-30T14:22:49.625Z
+    publish:
+      bili-zh:
+        title: 《义虎记》王猷定｜清代《虞初新志》卷四
+        durationSec: 193
+        width: 1920
+        height: 1080
+        visible: 1
+        publishedAt: 2026-12-30T14:24:13.718Z
+        source: BV1kk21zPEsu
+      yt-zh:
+        title: 《义虎记》王猷定｜清代《虞初新志》卷四
+        durationSec: 193
+        width: 1920
+        height: 1080
+        visible: 0
+        publishedAt: 2026-12-30T14:24:13.718Z
+        source: rzXxHBCSLQs
+      yt-en:
+        title: The Righteous Tiger — Wang Youding, Qing dynasty
+        durationSec: 235
+        width: 1920
+        height: 1080
+        visible: 0
+        source: lD5r3vYOfkQ
+        publishedAt: 2026-12-30T14:27:15.223Z
+    links:
+      bili: https://www.bilibili.com/video/BV1kk21zPEsu
+      youtube_zh: https://youtu.be/rzXxHBCSLQs
+      youtube_en: https://youtu.be/lD5r3vYOfkQ
   - id: 2026-12-27-ai-时代的意义感
     topic: ai-时代的意义感
     status: drafted
@@ -14712,6 +14891,7 @@ ideas:
       publish-yt-en: 2026-12-30T09:06:33.053Z
       publish-yt-zh: 2026-12-30T09:06:37.307Z
       publish-wechat-zh: 2026-12-30T09:10:01.371Z
+      closed: 2026-12-30T10:49:55.925Z
     quality:
       sfx: real
       voice: split
@@ -14904,6 +15084,42 @@ ideas:
       eligible: true
       judged_at: 2026-12-29T14:21:05.496Z
     drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
+  - id: 2026-12-30-太原意娘-井底找到的绝笔-牵出一场魂魄复仇
+    topic: 太原意娘：井底找到的绝笔，牵出一场魂魄复仇
+    status: dropped
+    source: manual
+    created: 2026-12-30
+    note: 乱世殉情未遂、魂魄寻夫、手刃仇人——鬼复仇冷门弧
+    kind: novel
+    judge:
+      score: 13
+      absolute: 57
+      absolute_by:
+        glm: 56
+        minimax: 57
+      absolute_spread: 1
+      rank: 8
+      eligible: false
+      judged_at: 2026-12-30T14:47:59.303Z
+    drop_reason: 面板 57 分：乱世魂复仇弧未过频道叙事基准线（2026-12-30 用户要求清 <70）
+  - id: 2026-12-30-爱卿传-从名妓到节妇-战火烧断她的归宿
+    topic: 爱卿传：从名妓到节妇，战火烧断她的归宿
+    status: dropped
+    source: manual
+    created: 2026-12-30
+    note: 沦落、从良、死节、魂归——悲剧弧完整，剪灯新话冷篇
+    kind: novel
+    judge:
+      score: 25
+      absolute: 70
+      absolute_by:
+        glm: 71
+        minimax: 68
+      absolute_spread: 3
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+    drop_reason: 面板 70 分：未严格高于 70 线，悲剧弧偏言情（2026-12-30 用户要求 >70）
   - id: 2026-12-22-不拿武器的军官-谁守住军队的命脉
     topic: 不拿武器的军官：谁守住军队的命脉？
     status: drafted

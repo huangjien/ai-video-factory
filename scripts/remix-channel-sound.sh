@@ -5,7 +5,7 @@
 set -u
 cd /Users/huangjien/workspace/ai-video-factory
 
-BRAND="epic-the-epic-hero"
+BRAND="trailer-silhouette-of-war"
 
 # project | body track (topic family per docs/channel-sound-system.md)
 PLAN=(

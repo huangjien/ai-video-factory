@@ -1,9 +1,15 @@
-Source:    https://www.youtube.com/watch?v=uYjUI_zeeJk
 Track:     White Petals
 Artist:    Keys of Moon
-Mood/type: romantic
-Channel:   BreakingCopyright — Royalty Free Music (repost)
-Playlist:  https://www.youtube.com/playlist?list=PLfP6i5T0-DkJPT4dkMAr0PwRq1m25UtoO
+Source:    https://www.youtube.com/watch?v=uYjUI_zeeJk
 Extracted: 2026-11-11, yt-dlp bestaudio -> mp3 (192 kbps)
 
-STATUS: No-copyright / royalty-free BGM from a curated "No Copyright Music" playlist. The playlist title declares the tracks free for use; verify the source page before any commercial distribution and credit the artist as the comment block on the track's YouTube page requires.
+LICENSE:   YouTube Free license (free for YouTube and social media with credits)
+
+EVIDENCE (verified 2026-12-30 from the live source page):
+  The source description states: "This song is free to use on YouTube and social media but you must include the following credits" and names a "YouTube Free license" for this track.
+ATTRIBUTION: Mandatory credit: artist + track + source video https://youtu.be/uYjUI_zeeJk (exact block in the description).
+
+Rights chain: artist -> curator channel -> yt-dlp capture. The curator is NOT
+the licensor; the license statement above is the evidence. A prior claim on a
+sibling track (2026-11-14) proved Content ID stays with the artist, so keep
+the attribution in the video description.

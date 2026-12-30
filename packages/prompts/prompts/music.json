@@ -3,6 +3,10 @@
     "track": "Take Your Pick",
     "artist": "Aaron Lieberman",
     "file": "ambient-take-your-pick.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=amdXZYd9JzU"
+    },
     "duration_sec": 218,
     "loudness_lufs_i": -12.5,
     "dynamic_range_lu": 1.7,
@@ -17,6 +21,10 @@
     "track": "Moments",
     "artist": "Nekzlo",
     "file": "cheerful-moments-nekzlo.mp3",
+    "license": {
+      "type": "Artist free-use release (monetized video use explicitly permitted)",
+      "source_url": "https://www.youtube.com/watch?v=CFTjunNQXZw"
+    },
     "duration_sec": 169,
     "loudness_lufs_i": -14.0,
     "dynamic_range_lu": 6.9,
@@ -31,6 +39,10 @@
     "track": "Smile",
     "artist": "Ikson",
     "file": "cheerful-smile-ikson.mp3",
+    "license": {
+      "type": "Artist free-use release (monetized video use explicitly permitted)",
+      "source_url": "https://www.youtube.com/watch?v=BoJOdjZQEFM"
+    },
     "duration_sec": 161,
     "loudness_lufs_i": -10.6,
     "dynamic_range_lu": 8.6,
@@ -44,6 +56,10 @@
     "track": "Slow Times Over Here",
     "artist": "Midnight North",
     "file": "chill-slow-times-over-here.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=Dak6FQssVKw"
+    },
     "duration_sec": 289,
     "loudness_lufs_i": -13.7,
     "dynamic_range_lu": 4.5,
@@ -57,6 +73,10 @@
     "track": "Gymnopedie No. 3",
     "artist": "Wahneta Meixsell (Satie)",
     "file": "classical-gymnopedie-no-3.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=eO2MmgE7IXk"
+    },
     "duration_sec": 283,
     "loudness_lufs_i": -15.0,
     "dynamic_range_lu": 8.7,
@@ -71,6 +91,10 @@
     "track": "Wild Pogo",
     "artist": "Francis Preve",
     "file": "dance-wild-pogo.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=RWNXtzZbn1I"
+    },
     "duration_sec": 260,
     "loudness_lufs_i": -13.7,
     "dynamic_range_lu": 2.0,
@@ -85,6 +109,10 @@
     "track": "Nekozilla",
     "artist": "Different Heaven",
     "file": "electronic-nekozilla.mp3",
+    "license": {
+      "type": "Artist free-use release (monetized video use explicitly permitted)",
+      "source_url": "https://www.youtube.com/watch?v=hiGfUpAytDo"
+    },
     "duration_sec": 164,
     "loudness_lufs_i": -8.5,
     "dynamic_range_lu": 10.7,
@@ -99,6 +127,10 @@
     "track": "Past Life",
     "artist": "JVNA",
     "file": "emotional-past-life.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=YYpwHYPF4HY"
+    },
     "duration_sec": 118,
     "loudness_lufs_i": -10.2,
     "dynamic_range_lu": 5.8,
@@ -112,6 +144,10 @@
     "track": "Rainbow",
     "artist": "JayJen",
     "file": "happy-rainbow.mp3",
+    "license": {
+      "type": "Artist free-use release (monetized video use explicitly permitted)",
+      "source_url": "https://www.youtube.com/watch?v=1I8RRwzw3aA"
+    },
     "duration_sec": 190,
     "loudness_lufs_i": -8.0,
     "dynamic_range_lu": 5.6,
@@ -125,6 +161,10 @@
     "track": "Groomin",
     "artist": "Text Me Records / Social Work",
     "file": "hiphop-groomin.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=u4IJ2knh_oY"
+    },
     "duration_sec": 171,
     "loudness_lufs_i": -11.7,
     "dynamic_range_lu": 3.1,
@@ -138,6 +178,10 @@
     "track": "The Messenger",
     "artist": "Silent Partner",
     "file": "jazz-the-messenger.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=LcqBd58MXVw"
+    },
     "duration_sec": 262,
     "loudness_lufs_i": -10.3,
     "dynamic_range_lu": 2.0,
@@ -151,6 +195,10 @@
     "track": "Twinkle Twinkle Little Star",
     "artist": "The Green Orbs",
     "file": "kids-twinkle-twinkle.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=6dljI1XwggY"
+    },
     "duration_sec": 273,
     "loudness_lufs_i": -15.4,
     "dynamic_range_lu": 5.3,
@@ -165,6 +213,10 @@
     "track": "Gravity",
     "artist": "Extenz",
     "file": "light-gravity.mp3",
+    "license": {
+      "type": "Artist free-use release (monetized video use explicitly permitted)",
+      "source_url": "https://www.youtube.com/watch?v=_-Ws0B_9QXk"
+    },
     "duration_sec": 216,
     "loudness_lufs_i": -7.5,
     "dynamic_range_lu": 7.7,
@@ -179,6 +231,10 @@
     "track": "Sleeping Sheep",
     "artist": "The Green Orbs",
     "file": "peaceful-sleeping-sheep.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=WQxCICpsaqY"
+    },
     "duration_sec": 295,
     "loudness_lufs_i": -12.8,
     "dynamic_range_lu": 8.4,
@@ -192,6 +248,10 @@
     "track": "Not the Only One",
     "artist": "Rondo Brothers",
     "file": "rock-not-the-only-one.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=YXJfaJemHMo"
+    },
     "duration_sec": 186,
     "loudness_lufs_i": -8.2,
     "dynamic_range_lu": 1.1,
@@ -206,6 +266,10 @@
     "track": "Sunset Paradise",
     "artist": "Wonki",
     "file": "travel-sunset-paradise.mp3",
+    "license": {
+      "type": "Artist free-use release (monetized video use explicitly permitted)",
+      "source_url": "https://www.youtube.com/watch?v=AZQONwyI5IE"
+    },
     "duration_sec": 128,
     "loudness_lufs_i": -12.7,
     "dynamic_range_lu": 6.7,
@@ -219,6 +283,10 @@
     "track": "Your Love",
     "artist": "Niwel (NCS)",
     "file": "upbeat-your-love.mp3",
+    "license": {
+      "type": "Artist free-use release (monetized video use explicitly permitted)",
+      "source_url": "https://www.youtube.com/watch?v=PuCWn_OVga8"
+    },
     "duration_sec": 205,
     "loudness_lufs_i": -9.0,
     "dynamic_range_lu": 8.7,
@@ -229,23 +297,14 @@
     "wide_dynamics": true,
     "note": "Does not resolve at the end; when it loops the seam is audible, so prefer it when the runtime divides cleanly or accept the loop point under narration."
   },
-  "epic-the-epic-hero": {
-    "track": "The Epic Hero",
-    "artist": "Keys of Moon",
-    "file": "epic-the-epic-hero.mp3",
-    "duration_sec": 149,
-    "loudness_lufs_i": -13.3,
-    "dynamic_range_lu": 4.6,
-    "use_when": "Opening beats and high-stakes reveals - an orchestral piano build that announces a turn.",
-    "avoid_when": "Sombre or quiet material; this is a confident, forward-moving trailer cue.",
-    "needs_loop_under_300s": true,
-    "quiet_master": false,
-    "wide_dynamics": false
-  },
   "trailer-silhouette-of-war": {
     "track": "Silhouette of War",
     "artist": "Keys of Moon",
     "file": "trailer-silhouette-of-war.mp3",
+    "license": {
+      "type": "YouTube Free license (free for YouTube and social media with credits)",
+      "source_url": "https://www.youtube.com/watch?v=Lzofxb1vATw"
+    },
     "duration_sec": 247,
     "loudness_lufs_i": -12.4,
     "dynamic_range_lu": 10.1,
@@ -259,6 +318,10 @@
     "track": "Lonesome Journey",
     "artist": "Keys of Moon",
     "file": "sad-lonesome-journey.mp3",
+    "license": {
+      "type": "Creative Commons BY 3.0 (attribution required; commercial use permitted)",
+      "source_url": "https://www.youtube.com/watch?v=p5cWMxzzMdA"
+    },
     "duration_sec": 179,
     "loudness_lufs_i": -21.0,
     "dynamic_range_lu": 2.9,
@@ -269,37 +332,14 @@
     "quiet_master": true,
     "wide_dynamics": false
   },
-  "sad-undertow": {
-    "track": "Undertow",
-    "artist": "Scott Buckley",
-    "file": "sad-undertow.mp3",
-    "duration_sec": 250,
-    "loudness_lufs_i": -14.7,
-    "dynamic_range_lu": 11.2,
-    "use_when": "Quiet sad-piano beds - regret, consequence, slow reflection.",
-    "avoid_when": "Dense information-heavy narration; 11 LU of range swells under the voice.",
-    "note": "Quiet master with wide dynamics - raise the bed level before judging it.",
-    "needs_loop_under_300s": true,
-    "quiet_master": true,
-    "wide_dynamics": true
-  },
-  "dramatic-this-too-shall-pass": {
-    "track": "This Too Shall Pass",
-    "artist": "Scott Buckley",
-    "file": "dramatic-this-too-shall-pass.mp3",
-    "duration_sec": 448,
-    "loudness_lufs_i": -14.8,
-    "dynamic_range_lu": 14.4,
-    "use_when": "Long dramatic builds - the peak of an argument, or the weight of a decision landing.",
-    "avoid_when": "Plain explainers; too much movement under a calm voice.",
-    "needs_loop_under_300s": false,
-    "quiet_master": true,
-    "wide_dynamics": true
-  },
   "dark-shattered-glass": {
     "track": "Shattered Glass",
     "artist": "Cjbeards",
     "file": "dark-shattered-glass.mp3",
+    "license": {
+      "type": "YouTube Free license (free for YouTube and social media with credits)",
+      "source_url": "https://www.youtube.com/watch?v=lRwq7pfA4Gg"
+    },
     "duration_sec": 184,
     "loudness_lufs_i": -12.7,
     "dynamic_range_lu": 13.0,
@@ -313,6 +353,10 @@
     "track": "FAITH",
     "artist": "yenss",
     "file": "suspense-faith.mp3",
+    "license": {
+      "type": "Creative Commons BY 3.0 (attribution required; commercial use permitted)",
+      "source_url": "https://www.youtube.com/watch?v=VZzyKHoBKtQ"
+    },
     "duration_sec": 157,
     "loudness_lufs_i": -11.7,
     "dynamic_range_lu": 13.1,
@@ -397,6 +441,10 @@
     "track": "Lau Tzu Ehru",
     "artist": "Doug Maxwell",
     "file": "chinese-lau-tzu-ehru.mp3",
+    "license": {
+      "type": "YouTube Audio Library terms (free commercial use)",
+      "source_url": "https://www.youtube.com/watch?v=QRF2zzEFu8c"
+    },
     "duration_sec": 102,
     "loudness_lufs_i": -17.0,
     "dynamic_range_lu": 8.7,
@@ -411,6 +459,10 @@
     "track": "Yugen",
     "artist": "Keys of Moon",
     "file": "japanese-yugen.mp3",
+    "license": {
+      "type": "Creative Commons BY 3.0 (attribution required; commercial use permitted)",
+      "source_url": "https://www.youtube.com/watch?v=MM2-z8inpY8"
+    },
     "duration_sec": 184,
     "loudness_lufs_i": -22.0,
     "dynamic_range_lu": 4.9,
@@ -421,23 +473,14 @@
     "quiet_master": true,
     "wide_dynamics": false
   },
-  "hopeful-resolutions": {
-    "track": "RESOLUTIONS",
-    "artist": "Scott Buckley",
-    "file": "hopeful-resolutions.mp3",
-    "duration_sec": 328,
-    "loudness_lufs_i": -15.1,
-    "dynamic_range_lu": 15.1,
-    "use_when": "Turnarounds and resolutions - the part of the story where things improve.",
-    "avoid_when": "Tense or tragic passages; the major-key lift undercuts them.",
-    "needs_loop_under_300s": false,
-    "quiet_master": true,
-    "wide_dynamics": true
-  },
   "romantic-white-petals": {
     "track": "White Petals",
     "artist": "Keys of Moon",
     "file": "romantic-white-petals.mp3",
+    "license": {
+      "type": "YouTube Free license (free for YouTube and social media with credits)",
+      "source_url": "https://www.youtube.com/watch?v=uYjUI_zeeJk"
+    },
     "duration_sec": 160,
     "loudness_lufs_i": -19.9,
     "dynamic_range_lu": 3.6,
@@ -447,24 +490,14 @@
     "quiet_master": true,
     "wide_dynamics": false
   },
-  "war-endless-storm": {
-    "track": "Endless Storm",
-    "artist": "Makai Symphony",
-    "file": "war-endless-storm.mp3",
-    "duration_sec": 141,
-    "loudness_lufs_i": -7.3,
-    "dynamic_range_lu": 2.2,
-    "use_when": "Open conflict - an army, a siege, a standoff that has already started.",
-    "avoid_when": "Anything quiet; at -7.3 LUFS this is the loudest master in the library and will dominate.",
-    "note": "Loudest master in the library - attenuate hard or it swamps the narration.",
-    "needs_loop_under_300s": true,
-    "quiet_master": false,
-    "wide_dynamics": false
-  },
   "samurai-a-just-ronin": {
     "track": "A Just Ronin",
     "artist": "SolasComposer",
     "file": "samurai-a-just-ronin.mp3",
+    "license": {
+      "type": "Creative Commons BY-SA 3.0 (attribution required; commercial use permitted)",
+      "source_url": "https://www.youtube.com/watch?v=EmkO1W6asvM"
+    },
     "duration_sec": 381,
     "loudness_lufs_i": -14.0,
     "dynamic_range_lu": 21.6,
@@ -479,6 +512,10 @@
     "track": "Adventure Beyond",
     "artist": "Alexander Nakarada",
     "file": "medieval-adventure-beyond.mp3",
+    "license": {
+      "type": "Creative Commons BY 3.0 (attribution required; commercial use permitted)",
+      "source_url": "https://www.youtube.com/watch?v=LYf2gOIt_OQ"
+    },
     "duration_sec": 309,
     "loudness_lufs_i": -12.5,
     "dynamic_range_lu": 16.2,
@@ -492,6 +529,10 @@
     "track": "Herbal Tea",
     "artist": "SmartToaster",
     "file": "lofi-herbal-tea.mp3",
+    "license": {
+      "type": "Creative Commons BY 3.0 (attribution required; commercial use permitted)",
+      "source_url": "https://www.youtube.com/watch?v=6ukEy6FOxZE"
+    },
     "duration_sec": 185,
     "loudness_lufs_i": -10.5,
     "dynamic_range_lu": 17.5,
@@ -506,6 +547,10 @@
     "track": "Flowing Energy",
     "artist": "Keys of Moon",
     "file": "inspiring-flowing-energy.mp3",
+    "license": {
+      "type": "Creative Commons BY 3.0 (attribution required; commercial use permitted)",
+      "source_url": "https://www.youtube.com/watch?v=pBT01U9zgfQ"
+    },
     "duration_sec": 200,
     "loudness_lufs_i": -8.5,
     "dynamic_range_lu": 8.2,

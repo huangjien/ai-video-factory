@@ -149,23 +149,6 @@ ideas:
       rank: 6
       eligible: true
       judged_at: 2026-12-29T14:21:05.496Z
-  - id: 2026-12-30-席方平-阴间告状-从城隍告到阎王
-    topic: 席方平：阴间告状，从城隍告到阎王
-    status: idea
-    source: manual
-    created: 2026-12-30
-    note: 少年为父伸冤，一级级告上阴间司法，每级都腐败——递进荒诞+死磕强钩
-    kind: novel
-    judge:
-      score: 100
-      absolute: 87
-      absolute_by:
-        glm: 88
-        minimax: 86
-      absolute_spread: 2
-      rank: 1
-      eligible: true
-      judged_at: 2026-12-30T14:47:59.303Z
   - id: 2026-12-30-续黄粱-梦里做贪官-一觉醒来坟头草
     topic: 续黄粱：梦里做贪官，一觉醒来坟头草
     status: idea

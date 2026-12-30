@@ -31,6 +31,13 @@ export interface BuildInput {
    *  (`title_style`): "kai" for a horizontal brush 楷 face, "brush" for a
    *  vertical running-brush column. Unknown values fall back to "kai". */
   titleStyle?: string | undefined;
+  /** What the caption overlay burns. `narration` (the derivation default)
+   *  mirrors the spoken paragraph — which makes narration-derived title
+   *  bullets a verbatim echo of the caption track (measured 2026-12-30:
+   *  review F005, scene-01 printed the same three clauses twice). The
+   *  bullets treatment stays available for `caption`-sourced tracks,
+   *  where the small line is the only place those words appear. */
+  captionsSource?: "narration" | "caption" | undefined;
 }
 
 /** Localize a fallback label. The builders were otherwise language-blind: an
@@ -192,10 +199,16 @@ const buildTitle: VisualPropsBuilder = (scene, input) => {
   // The small line under the big caption is BULLETS or NOTHING. The
   // film's title used to sit there and read as a redundant echo of the
   // caption; an art-direction line must never be viewer-facing copy.
-  // (`visual:` is written for the image model.)
-  const bullets = extractEnumeration(scene.narration ?? "");
-  if (bullets.length >= 3) {
-    props.bullets = bullets;
+  // (`visual:` is written for the image model.) With narration-sourced
+  // captions the enumeration fragments ARE the caption, so the card
+  // would print the same clauses twice — bullets only survive when the
+  // track burns the short caption label instead.
+  const captionsBurnNarration = (input.captionsSource ?? "narration") !== "caption";
+  if (!captionsBurnNarration) {
+    const bullets = extractEnumeration(scene.narration ?? "");
+    if (bullets.length >= 3) {
+      props.bullets = bullets;
+    }
   }
   return props;
 };

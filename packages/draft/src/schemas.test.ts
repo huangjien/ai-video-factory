@@ -375,9 +375,10 @@ describe("articleToStoryboardYaml (VDSL sync)", () => {
     expect(parsed.scenes[0]?.visual.props.bullets).toBeUndefined();
   });
 
-  it("emits bullets on the title card when the narration enumerates", () => {
+  it("emits bullets on the title card when the track burns caption labels", () => {
     const enumerated: ParsedArticle = {
       ...fixture,
+      frontmatter: { ...fixture.frontmatter, captions_source: "caption" },
       scenes: [
         {
           ...fixture.scenes[0]!,
@@ -397,6 +398,27 @@ describe("articleToStoryboardYaml (VDSL sync)", () => {
       "睡也睡不安稳",
       "偏偏胃口还特别好",
     ]);
+  });
+
+  it("keeps the title card bullet-free when captions mirror narration", () => {
+    const enumerated: ParsedArticle = {
+      ...fixture,
+      scenes: [
+        {
+          ...fixture.scenes[0]!,
+          narration:
+            "学也学不进去，玩也玩不尽兴，睡也睡不安稳，偏偏胃口还特别好。这样的日子，你可能也正在经历。",
+        },
+        fixture.scenes[1]!,
+      ],
+    };
+    const yaml = articleToStoryboardYaml(enumerated);
+    const parsed = parseYaml(yaml) as {
+      scenes: { visual: { props: { bullets?: string[] } } }[];
+    };
+    // Default captions burn the narration paragraph itself; the card
+    // must not echo it (review F005, 2026-12-30).
+    expect(parsed.scenes[0]?.visual.props.bullets).toBeUndefined();
   });
 
   it("never writes the art direction onto the title card", () => {

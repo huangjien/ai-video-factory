@@ -430,6 +430,9 @@ export function articleToStoryboardYaml(article: ParsedArticle): string {
       language: f.language,
       ...(article.title !== undefined ? { title: article.title } : {}),
       ...(f.title_style !== undefined ? { titleStyle: f.title_style } : {}),
+      ...(f.captions_source !== undefined
+        ? { captionsSource: f.captions_source }
+        : {}),
     });
     // no_captions: true means NO burned caption text anywhere. The track
     // is already omitted (captionsOn); without this, image components

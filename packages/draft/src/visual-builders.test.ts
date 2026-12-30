@@ -12,7 +12,7 @@ const scene = (
 });
 
 describe("buildTitle", () => {
-  it("emits bullets when the first scene's narration enumerates", () => {
+  it("emits bullets when the track burns the caption label, not narration", () => {
     const props = VISUAL_BUILDERS.Title!(
       scene({
         id: "scene_1",
@@ -22,7 +22,11 @@ describe("buildTitle", () => {
         narration:
           "学也学不进去，玩也玩不尽兴，睡也睡不安稳，偏偏胃口还特别好。这样的日子，你可能也正在经历。",
       }),
-      { section: null, title: "你不是在努力，只是在吃苦" },
+      {
+        section: null,
+        title: "你不是在努力，只是在吃苦",
+        captionsSource: "caption",
+      },
     );
     expect(props.text).toBe("学不进，玩不尽兴");
     // The small line is the enumeration — the film's title is gone.
@@ -34,6 +38,23 @@ describe("buildTitle", () => {
     ]);
     expect(props.subtext).toBeUndefined();
     expect(JSON.stringify(props)).not.toContain("你不是在努力");
+  });
+
+  it("drops narration-derived bullets when the track mirrors narration", () => {
+    // F005 (2026-12-30, 席方平): the caption track renders the same
+    // narration paragraph, so narration fragments on the title card
+    // printed the identical clauses twice on one frame.
+    const props = VISUAL_BUILDERS.Title!(
+      scene({
+        id: "scene_1",
+        duration: 5,
+        caption: "打死他的人，早就死了",
+        visual: "A direction",
+        narration: "话音落下，他浑身红肿，嚎叫着断了气。",
+      }),
+      { section: null, title: "打死他的人，早就死了" },
+    );
+    expect(props.bullets).toBeUndefined();
   });
 
   it("carries the article's artistic treatment into the props", () => {

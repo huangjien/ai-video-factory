@@ -95,6 +95,14 @@ def logged_in(page, context) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--timeout", type=int, default=300, help="seconds to wait for a scan")
+    ap.add_argument(
+        "--force-reset",
+        action="store_true",
+        help="clear the profile's cookies first. For a stale session that still "
+        "renders the SPA shell (post/create page loads, avatar shows) while "
+        "auth_data already answers 300334 — the login QR never appears on its "
+        "own, and the auth probe can never pass. Measured 2026-12-30.",
+    )
     args = ap.parse_args()
 
     COOKIE_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +116,8 @@ def main() -> int:
             args=["--start-maximized"],
         )
         page = context.pages[0] if context.pages else context.new_page()
+        if args.force_reset:
+            context.clear_cookies()
         page.goto(TARGET, wait_until="domcontentloaded")
 
         deadline = time.time() + args.timeout

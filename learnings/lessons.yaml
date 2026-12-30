@@ -210,3 +210,26 @@ lessons:
     firstSeenAt: "2026-12-30 23:30:00+00:00"
     lastSeenAt: "2026-12-30 23:30:00+00:00"
     highConfidence: true
+  - id:
+      "wechat channels console login uses memory-only session cookies: the profile's cookie sqlite
+      stays empty and a stale session still renders the full SPA (post/create page, avatar, home feed)
+      while auth_data already answers 300334. context.clear_cookies() does not surface the login QR
+      because the session lives in localStorage; the only recovery is renaming the profile dir away
+      (fresh profile -> login.html QR -> scan) and the refresh script captures cookies into
+      secrets/wechat-cookie.txt while the browser is still open. second trap: stamping a backlog link
+      in a draft turn and asserting success without reading the command result — the link had never
+      landed and the publish-day receipts silently attached to nothing. lesson: verify the store after
+      any claimed link write, and on 300334 go straight to profile reset + QR, not cookie surgery."
+    scope: wechat-publish
+    statement:
+      "wechat channels sessions are memory-only: on errCode 300334 reset the browser profile (mv
+      aside), rescan, and capture cookies in-browser; never trust an unverified backlog-link claim
+      from an earlier turn."
+    seenCount: 1
+    projects:
+      - 席方平-阴间告状-从城隍告到阎王
+    fixes:
+      - wechat-cookie-refresh-force-reset
+    firstSeenAt: "2026-12-30 12:00:00+00:00"
+    lastSeenAt: "2026-12-30 12:00:00+00:00"
+    highConfidence: true

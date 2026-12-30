@@ -211,11 +211,16 @@ export function extractOverrides(
         (into["visual"] as { props?: Record<string, unknown> } | undefined)
           ?.props ?? {};
       // GENERATED visual props — never extracted. `text` is the title
-      // text (from the caption), `props` guards against nesting churn.
+      // text (from the caption), `bullets` is the title-card small line
+      // mined from the narration by the derivation (2026-12-30: without
+      // this entry, an upstream change to the bullets rule could never
+      // reach an existing project — the stale value kept re-extracting
+      // itself as a hand edit), `props` guards against nesting churn.
       const generatedProps = new Set([
         "src",
         "textOverlaySrc",
         "text",
+        "bullets",
         "props",
       ]);
       for (const [field, prevV] of Object.entries(prevProps)) {

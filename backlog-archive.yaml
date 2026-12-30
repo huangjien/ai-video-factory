@@ -15084,6 +15084,47 @@ ideas:
       eligible: true
       judged_at: 2026-12-29T14:21:05.496Z
     drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
+  - id: 2026-12-30-席方平-阴间告状-从城隍告到阎王
+    topic: 席方平：阴间告状，从城隍告到阎王
+    status: drafted
+    source: manual
+    created: 2026-12-30
+    note: 少年为父伸冤，一级级告上阴间司法，每级都腐败——递进荒诞+死磕强钩
+    kind: novel
+    judge:
+      score: 100
+      absolute: 87
+      absolute_by:
+        glm: 88
+        minimax: 86
+      absolute_spread: 2
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+    project: 席方平-阴间告状-从城隍告到阎王
+    progress:
+      drafted: 2026-12-30T17:42:34.050Z
+      closed: 2026-12-30T17:42:34.050Z
+    links:
+      bili: https://www.bilibili.com/video/BV1fK21zZEL4
+      youtube: https://youtu.be/7yv0NXJwxeI
+      wechat: https://weixin.qq.com/sph/AqsvTwhNT
+    publish:
+      bili-zh:
+        title: 席方平：阴间告状，从城隍告到阎王
+        durationSec: 214
+        width: 1920
+        height: 1080
+      yt-zh:
+        title: 席方平：阴间告状，从城隍告到阎王
+        durationSec: 214
+        width: 1920
+        height: 1080
+      wechat-zh:
+        title: 席方平：阴间告状，从城隍告到阎王
+        durationSec: 214
+        width: 1920
+        height: 1080
   - id: 2026-12-30-太原意娘-井底找到的绝笔-牵出一场魂魄复仇
     topic: 太原意娘：井底找到的绝笔，牵出一场魂魄复仇
     status: dropped

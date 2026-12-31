@@ -1,0 +1,46 @@
+schema: character-profile/1
+id: xia_gusheng
+name: 顾生
+identity:
+  era_region: 清初金陵（改编设定）
+  role: 贫而多才的金陵书生，奉母至孝
+anchors:
+  face_shape:
+    value: 年方二十五的年轻男子，面部光洁白净，一根胡须也没有，两颊下巴都是干净的少年面相，稚气未尽，眉目温文
+    basis: sourced
+    source: 〈俠女〉「博于材艺，而家綦贫」「行年二十有五，伉俪犹虚」（二十五岁未婚青年，白净无须）
+  silhouette:
+    value: 清瘦，微含肩，常抱画轴或携笔墨，行止拘谨守礼
+    basis: inferred
+    note: 卖字画养母的生计外化。
+  hair:
+    value: 束发网巾，深色
+    basis: inferred
+    note: 清初寒士常服发式。
+  costume:
+    value: 灰褐色粗布长衫，洗旧泛白，袖口沾墨渍；不佩饰
+    basis: inferred
+    note: 贫而不陋。
+  props:
+    value: 画轴、字纸、端砚；侍母时端药碗
+    basis: sourced
+    source: 〈俠女〉「惟日为人书画，受贽以自给」
+variants:
+  - id: ink-wash/v3
+    label: 定稿造型（ink-wash v3，审批通过）
+    anchors: {}
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: superseded
+    file: refs/ink-wash/v2.jpg
+  - style: ink-wash
+    version: v3
+    status: approved
+    file: refs/ink-wash/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T20:47:12.999Z

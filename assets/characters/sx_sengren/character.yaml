@@ -1,0 +1,25 @@
+schema: character-profile/1
+id: sx_sengren
+name: 寺中老僧
+identity:
+  era_region: 清初，南山柳沟寺
+  role: 《山魈》配角——清晨山门相送的僧人（scene_14）
+anchors:
+  face:
+    value: 六旬老僧，白眉，面容清癯安详
+    basis: inferred
+  costume:
+    value: 缁衣僧袍、深褐袈裟、腕挂佛珠
+    basis: inferred
+variants: []
+references:
+  - style: german-expressionist-film
+    version: v1
+    status: superseded
+    file: refs/german-expressionist-film/v1.jpg
+  - style: german-expressionist-film
+    version: v2
+    status: approved
+    file: refs/german-expressionist-film/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T10:39:11.962Z

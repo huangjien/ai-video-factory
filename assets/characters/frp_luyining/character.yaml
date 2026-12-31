@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: frp_luyining
+name: 陆以宁
+identity:
+  era_region: 清代，赴京公车途中
+  role: 万彦斋同乡同伴，病殁于旅邸的落魄书生
+anchors:
+  face_shape:
+    value: 三十多岁书生，眉目清俊，病容憔悴颧红
+    basis: inferred
+    note: 底本不载其貌；病重远行 + 转世婴孩「眉眼酷似」需要五官易识别
+  silhouette:
+    value: 瘦长，病中蜷缩；转世后白衣挥扇的清爽身影
+    basis: sourced
+    source: article scene_16（蜷薄被）、scene_19（摇折扇白衣背影）
+  hair:
+    value: 瓜皮帽（旅途中），转世白衣造型不戴帽
+    basis: inferred
+    note: 与万彦斋青袍区分用白衣
+  costume:
+    value: 白色/月白棉袍
+    basis: sourced
+    source: article scene_19-20（白衣背影、摇折扇）
+  prop:
+    value: 折扇（scene_19-20 标志物）
+    basis: sourced
+    source: article scene_19（摇扇）
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T13:26:07.616Z

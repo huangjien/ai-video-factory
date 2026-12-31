@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: frp_cuiying
+name: 崔英（字俊臣）
+identity:
+  era_region: 元至正年间（1351 前后），真州—永嘉运河沿线、姑苏城
+  role: 永嘉县尉，本片男主角，芙蓉屏画者
+anchors:
+  face_shape:
+    value: 眉目清朗无须，约三十岁，神情温雅带忧色
+    basis: inferred
+    note: 原作不载其貌；按元末江南文官通貌设定，落难后有憔悴感
+  silhouette:
+    value: 身量颀长清瘦，文士体态
+    basis: inferred
+    note: 卖字度日的落魄与县尉身份并存，同一身量
+  hair:
+    value: 束髻裹软脚幞头，鬓角整齐
+    basis: inferred
+    note: 元制公服幞头；落难后不换式样，只添旧感
+  costume:
+    value: 青色交领襕衫，乌角束带
+    basis: inferred
+    note: 沿用 article scene_2/scene_10「青衫」设定；元末文士襕衫通例
+  prop:
+    value: 狼毫笔、字画卷、旧木箱
+    basis: sourced
+    source: article scene_2（随行木箱、画屏）、scene_5（街头卖字画）
+variants: []
+references:
+  - style: gongbi
+    version: v2
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T22:33:33.268Z

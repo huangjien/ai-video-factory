@@ -1,0 +1,40 @@
+schema: character-profile/1
+id: lh_zhangyi
+name: 张镒
+identity:
+  era_region: 唐武则天天授三年（692），官家衡州
+  role: 清河张镒，倩娘之父，年约五十
+anchors:
+  face:
+    value: 鬓发花白的年长官员，面方圆，蓄花白短须（及颌即止，不垂胸），眉宇端正，神情简静，年约五十
+    basis: sourced
+    source: 原文「性简静」；鬓发花白与年龄为美术推断（五年别离期间女儿病卧）
+  hair:
+    value: 花白头发束髻，裹黑色幞头（软脚幞头，脑后垂双脚），花白短须及颌
+    basis: inferred
+  silhouette:
+    value: 体面敦厚，肩背稳重，起身时袍袖带风
+    basis: inferred
+  costume:
+    value: 深绯圆领官袍及踝，玉带，白袜皂靴（无系带、无金属扣），袍内衬白中单；居家可免冠，幞头不离身
+    basis: inferred
+    note: 绯袍为唐代四五品官服色，衡州地方官定为美术推断
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentleman
+    provider: minimax
+    rate: -3%
+    note: 候选，待人物审批及试听。官宦长辈的稳重声，配「何其诡说也」的惊愕。
+  en-US:
+    voice_id: en-US-RogerNeural
+    provider: edge
+    rate: -3%
+    note: 候选；英文版若立项再定稿。
+variants: []
+references:
+  - style: watercolor
+    version: v1
+    status: approved
+    file: refs/watercolor/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T09:30:43.618Z

@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: frp_elder_nun
+name: 老尼（院主）
+identity:
+  era_region: 元至正年间，运河荒滨尼院
+  role: 尼院院主，收留王氏剃度
+anchors:
+  face_shape:
+    value: 老年女尼相，面容清瘦慈悲，皱纹深
+    basis: inferred
+    note: 原作不载其貌；劝出家一段语气恳切，取慈悲长者相
+  silhouette:
+    value: 佝偻清瘦，站姿稳
+    basis: inferred
+    note: 老年出家人体态
+  hair:
+    value: 剃度光头，深褐僧帽
+    basis: inferred
+    note: 戴帽以与慧圆的露顶相区分
+  costume:
+    value: 深灰褐交领僧袍，布僧鞋
+    basis: inferred
+    note: 袍色深浅区分两代尼，避免同框混淆
+  prop:
+    value: 竹椅、香炉
+    basis: sourced
+    source: article scene_9 客堂竹椅答话、scene_6 殿门槛内合十
+variants: []
+references:
+  - style: gongbi
+    version: v3
+    status: approved
+    file: refs/gongbi/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T22:33:41Z

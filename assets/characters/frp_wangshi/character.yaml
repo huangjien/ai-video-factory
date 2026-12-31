@@ -1,0 +1,69 @@
+schema: character-profile/1
+id: frp_wangshi
+name: 王氏（法名慧圆）
+identity:
+  era_region: 元至正年间（1351 前后），运河官船—尼庵—姑苏高府
+  role: 崔英之妻，题词人，本片女主角
+anchors:
+  face_shape:
+    value: 眉目温婉清秀，眉间常蹙，目静而坚
+    basis: inferred
+    note: 原作不载其貌；「佯應」「密訴心曲」定其沉静机敏的底色
+  silhouette:
+    value: 身量纤瘦，双弯纤细
+    basis: sourced
+    source: 原文「雙彎纖細，不任跋涉之苦」
+  hair:
+    value: 椎髻斜插素银簪
+    basis: inferred
+    note: 元末妇人常髻；银簪为唯一点色
+  costume:
+    value: 素色交领襦裙，淡青比甲
+    basis: inferred
+    note: 元末江南平民妇装通例；素色便于在灰袍尼装间保持肤色一致
+  prop:
+    value: 素银簪、褪下的银镯、青布包袱
+    basis: sourced
+    source: article scene_7 屏脚搁着褪下的银镯、scene_4 抱包袱逃入尼庵
+variants:
+  - id: junfu
+    label: 妇装（舟行、出逃、还俗）
+    anchors:
+      hair:
+        value: 椎髻斜插素银簪
+        basis: inferred
+        note: 逃亡时外加青布头巾
+      costume:
+        value: 素色交领襦裙，淡青比甲
+        basis: inferred
+        note: 用于 scene_2-4 与还俗后的 scene_15
+  - id: huiyuan
+    label: 灰袍尼装（剃度出家后）
+    anchors:
+      face_shape:
+        value: 年轻女尼，眉样细长，唇有淡色，颈项纤细，眉目温婉
+        basis: inferred
+        note: 剃度像易被读作男僧，补女性特征线索定相
+      hair:
+        value: 剃度光头露顶，额圆目静
+        basis: sourced
+        source: 原文「被緇削髮，就此出家」，法名慧圆
+      costume:
+        value: 浅灰僧袍，无帽，腕上无镯
+        basis: inferred
+        note: 用于 scene_6-7、scene_12-14；袍色浅于老尼以便区分两代尼
+references:
+  - style: gongbi
+    version: v1
+    variant: junfu
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T22:33:40.614Z
+  - style: gongbi
+    version: v2
+    variant: huiyuan
+    status: approved
+    file: refs/gongbi/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T22:33:40.838Z

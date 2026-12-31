@@ -1,0 +1,28 @@
+schema: character-profile/1
+id: yxz_cat
+name: 狸花猫（老姨的猫）
+identity:
+  era_region: 清乾隆，京师官宦宅后房
+  role: 老姨形影不离的猫；全篇悬念的真正支点
+  form: animal
+anchors:
+  face_shape:
+    value: 狸花猫兽脸，全然猫类结构：颅圆吻短、圆目琥珀色、瞳孔竖线，颜面覆灰棕短毛虎斑纹，耳小而立；无人脸五官、无表情拟人
+    basis: inferred
+    note: 原文「尝畜一猫，与相守不离，寝食共之」；品种取常见狸花猫。
+  silhouette:
+    value: 兽形家猫：四足站立或蜷卧，完全兽类四肢与足爪，身量与普通家猫相当，长尾自然下垂或环身，通体灰棕虎斑短毛；绝对非人形，无衣物、无直立体态、无袍服
+    basis: inferred
+    note: v1/v2 曾被人形模板画成猫头人身——锚点显式反人形（form＝animal，白猿传先例）。
+  hair:
+    value: 灰棕色底、黑色虎斑条纹的短毛，腹部与爪尖色浅，毛贴身有光泽
+    basis: inferred
+    note: 与老姨同框时卧于炕上或腿边，逐镜同一只。
+variants: []
+references:
+  - style: sketch-dark
+    version: v1
+    status: approved
+    file: refs/sketch-dark/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T17:51:02.214Z

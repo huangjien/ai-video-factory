@@ -7302,6 +7302,137 @@ ideas:
         durationSec: 208.266667
         videoId: BV16XSwzEE2s
         publishedAt: 2026-12-21T18:15:57.852Z
+  - id: 2026-12-16-夜星子-夜谭随录-和邦额-清代
+    topic: 《夜星子》｜《夜谭随录》和邦额·清代
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 每夜有个发光的东西贴着墙飞，小儿夜夜惊哭，法师也拦不住。恐怖气氛型。底本 https://zh.wikisource.org/wiki/夜譚隨錄。
+    anchors:
+      - 夜星子
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 61
+      absolute: 84
+      absolute_by:
+        glm: 80
+        minimax: 87
+      absolute_spread: 7
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drafting_at: 2026-12-31T11:00:03.999Z
+    project: 夜星子-夜谭随录-和邦额-清代
+    drafted_at: 2026-12-31T11:14:04.675Z
+    gates:
+      script-review:
+        status: approved
+        at: 2026-12-31T17:46:41.526Z
+        note: 对照《夜谭随录·夜星子其一》，重写后重评94.3A
+    progress:
+      script-review: 2026-12-31T17:46:48.756Z
+      characters: 2026-12-31T17:52:15.916Z
+      storyboard-frames: 2026-12-31T18:01:18.073Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T18:01:49.999Z"}'
+      make-zh: 2026-12-31T18:04:19.891Z
+      translate-en: 2026-12-31T18:06:51.613Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T18:06:57.116Z"}'
+      make-en: 2026-12-31T18:09:55.310Z
+      vertical-zh: 2026-12-31T18:16:55.796Z
+      shorts-zh: 2026-12-31T18:17:11.217Z
+      publish-yt-zh: 2026-12-31T18:19:31.807Z
+      vertical-en: 2026-12-31T18:25:12.910Z
+      shorts-en: 2026-12-31T18:25:25.104Z
+      publish-yt-en: 2026-12-31T18:26:53.708Z
+      publish-shorts-zh: 2026-12-31T18:27:12.291Z
+      publish-shorts-en: 2026-12-31T18:27:12.291Z
+      publish-bili-zh: 2026-12-31T18:27:12.291Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-31T18:09:55.354Z
+    links:
+      yt-zh: https://youtu.be/2owJimOd_NQ
+      yt-en: https://youtu.be/ZaQoPv7LOPw
+      shorts-zh: https://youtu.be/Hgi6SklemOs
+      shorts-en: https://youtu.be/Ht5B9a7vSbk
+      bili-zh: https://www.bilibili.com/video/BV1is2bzrEtA
+    publish:
+      yt-zh:
+        title: 夜星子 · 和邦额《夜谭随录》｜清代志怪
+        description: 襁褓里的孩子夜夜啼哭，整整一个月不见好。老辈人说，这是撞上了「夜星子」。请来捉它的人，只带一张五寸小弓、几支系着长丝的小箭。后半夜，窗纸上真的出现了影子——一个六七寸高、操戈骑马的小妇人。一箭射去，顺丝追到后房，推门一看，全家都愣住了。清代志怪《夜星子》，出自和邦额《夜谭随录》。
+        topics:
+          - 夜星子
+          - 清代志怪
+          - 夜谭随录
+        durationSec: 186.03
+        width: 1920
+        height: 1080
+        visible: 0
+        source: 2owJimOd_NQ
+        publishedAt: 2026-12-31T18:27:12.291Z
+      yt-en:
+        title: The Night Star Demon
+        description: "A Qing-dynasty tale from He Bang'e's Yitan Suilu: an infant cries
+          night after night for a month. Folk wisdom names the culprit a 'night
+          star.' The catcher who arrives brings only a five-inch bow and arrows
+          tied with long silk threads. At midnight, a shadow rides across the
+          window paper — a six-inch woman-at-arms. One arrow, a trail of silk,
+          and a door opens onto what no family expects."
+        topics:
+          - Chinese literature
+          - Qing dynasty tale
+          - strange stories
+        durationSec: 215.9
+        width: 1920
+        height: 1080
+        visible: 0
+        source: ZaQoPv7LOPw
+        publishedAt: 2026-12-31T18:27:12.291Z
+      shorts-zh:
+        title: 《夜星子》Shorts
+        description: 襁褓里的孩子夜夜啼哭，整整一个月不见好。老辈人说，这是撞上了「夜星子」。请来捉它的人，只带一张五寸小弓、几支系着长丝的小箭。后半夜，窗纸上真的出现了影子——一个六七寸高、操戈骑马的小妇人。一箭射去，顺丝追到后房，推门一看，全家都愣住了。清代志怪《夜星子》，出自和邦额《夜谭随录》。
+        topics:
+          - 夜星子
+          - 志怪
+        durationSec: 158.77
+        width: 1080
+        height: 1920
+        visible: 0
+        source: Hgi6SklemOs
+        publishedAt: 2026-12-31T18:27:12.291Z
+      shorts-en:
+        title: The Night Star Demon — Short
+        description: "A Qing-dynasty tale from He Bang'e's Yitan Suilu: an infant cries
+          night after night for a month. Folk wisdom names the culprit a 'night
+          star.' The catcher who arrives brings only a five-inch bow and arrows
+          tied with long silk threads. At midnight, a shadow rides across the
+          window paper — a six-inch woman-at-arms. One arrow, a trail of silk,
+          and a door opens onto what no family expects."
+        topics:
+          - Chinese literature
+          - shorts
+        durationSec: 151.83
+        width: 1080
+        height: 1920
+        visible: 0
+        source: Ht5B9a7vSbk
+        publishedAt: 2026-12-31T18:27:12.291Z
+      bili-zh:
+        title: 夜星子 · 和邦额《夜谭随录》｜清代志怪
+        description: 襁褓里的孩子夜夜啼哭，整整一个月不见好。老辈人说，这是撞上了「夜星子」。请来捉它的人，只带一张五寸小弓、几支系着长丝的小箭。后半夜，窗纸上真的出现了影子——一个六七寸高、操戈骑马的小妇人。一箭射去，顺丝追到后房，推门一看，全家都愣住了。清代志怪《夜星子》，出自和邦额《夜谭随录》。
+        topics:
+          - 夜星子
+          - 清代志怪
+          - 夜谭随录
+        durationSec: 186.03
+        width: 1920
+        height: 1080
+        visible: 1
+        source: BV1is2bzrEtA
+        publishedAt: 2026-12-31T18:27:12.291Z
   - id: 2026-12-16-酆都知县-子不语-袁枚-清代
     topic: 《酆都知县》｜《子不语》袁枚·清代
     status: drafted
@@ -7588,6 +7719,93 @@ ideas:
         visible: 1
         publishedAt: 2026-12-25T19:43:20Z
         videoId: export/UzFfBgAAxMGJNAwYRw3OkszT4DCaoqi_xAaEy1qvvX1_41oLLg
+  - id: 2026-12-16-芙蓉屏记-剪灯余话-李昌祺-明代
+    topic: 《芙蓉屏记》｜《剪灯余话》李昌祺·明代
+    status: drafted
+    source: manual
+    created: 2026-12-16
+    note: 县令买来旧屏风，画上题诗越读越不对劲——一幅画替亡妻递了冤状。底本 https://zh.wikisource.org/wiki/剪燈餘話。
+    anchors:
+      - 芙蓉屏记
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 79
+      absolute: 88
+      absolute_by:
+        glm: 85
+        minimax: 90
+      absolute_spread: 5
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drafting_at: 2026-12-30T21:21:45.074Z
+    project: 芙蓉屏记-剪灯余话-李昌祺-明代
+    drafted_at: 2026-12-30T21:56:17.267Z
+    progress:
+      script-review: 2026-12-30T22:17:48.834Z
+      characters: 2026-12-30T22:33:31.645Z
+      storyboard-frames: 2026-12-31T00:03:56.162Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T00:04:15.029Z"}'
+      make-zh: 2026-12-31T00:06:55.106Z
+      translate-en: 2026-12-31T00:13:23.453Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T00:13:54.777Z"}'
+      publish-yt-zh: 2026-12-31T00:17:50.291Z
+      make-en: 2026-12-31T00:18:11.625Z
+      publish-yt-en: 2026-12-31T00:21:36.216Z
+      vertical-zh: 2026-12-31T00:32:00.172Z
+      shorts-zh: 2026-12-31T00:32:34.421Z
+      vertical-en: 2026-12-31T00:43:10.154Z
+      shorts-en: 2026-12-31T00:43:40.195Z
+      closed: 2026-12-31T00:52:00.331Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-31T00:18:11.689Z
+    links:
+      yt-zh: https://youtu.be/8BcqinR6OcU
+      yt-en: https://youtu.be/7OhfocFAMmw
+      bili-zh: https://www.bilibili.com/video/BV1PP2Sz2EiP
+      shorts-zh: https://youtu.be/WGZt5KsTCxM
+      shorts-en: https://youtu.be/-Gr5f_yFYDQ
+    publish:
+      yt-zh:
+        title: 《芙蓉屏记》｜明·李昌祺《剪灯余话》卷四（有声连环画）
+        durationSec: 209
+        width: 1920
+        height: 1080
+        source: 芙蓉屏记-剪灯余话-李昌祺-明代
+        publishedAt: 2026-12-31T00:51:54.620Z
+      yt-en:
+        title: The Furong Screen (The Hibiscus Screen) — Li Changqi | A Story from
+          Jiandeng Yuhua
+        durationSec: 276
+        width: 1920
+        height: 1080
+        source: 芙蓉屏记-剪灯余话-李昌祺-明代
+        publishedAt: 2026-12-31T00:51:54.620Z
+      bili-zh:
+        title: 《芙蓉屏记》明·李昌祺《剪灯余话》卷四｜工笔绘卷
+        durationSec: 209
+        width: 1920
+        height: 1080
+        source: 芙蓉屏记-剪灯余话-李昌祺-明代
+        publishedAt: 2026-12-31T00:51:54.620Z
+      shorts-zh:
+        title: 《芙蓉屏记》竖屏 Short（50s）
+        durationSec: 50
+        width: 1080
+        height: 1920
+        source: 芙蓉屏记-剪灯余话-李昌祺-明代
+        publishedAt: 2026-12-31T00:51:54.620Z
+      shorts-en:
+        title: The Furong Screen — vertical Short (55s)
+        durationSec: 55
+        width: 1080
+        height: 1920
+        source: 芙蓉屏记-剪灯余话-李昌祺-明代
+        publishedAt: 2026-12-31T00:51:54.620Z
   - id: 2026-12-16-太原意娘-夷坚志-洪迈-南宋
     topic: 《太原意娘》｜《夷坚志》洪迈·南宋
     status: drafted
@@ -9941,6 +10159,94 @@ ideas:
         visibleType: 1
         publishedAt: 2026-12-24
         title: 《棋鬼》｜蒲松龄·聊斋志异
+  - id: 2026-12-21-山魈-蒲松龄
+    topic: 《山魈》｜蒲松龄
+    status: drafted
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 165
+    anchors:
+      - 山魈
+    note: 书生回到久无人住的寺院书房，亲手闩上门。让山门声、房门声和靴声由远及近，镜头留在床边。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第01卷#山魈
+    judge:
+      score: 74
+      absolute: 86
+      absolute_by:
+        glm: 81
+        minimax: 91
+      absolute_spread: 10
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drafting_at: 2026-12-31T01:00:04.462Z
+    project: 山魈-蒲松龄
+    drafted_at: 2026-12-31T01:06:28.450Z
+    progress:
+      script-review: 2026-12-31T10:18:17.177Z
+      characters: 2026-12-31T10:39:12.217Z
+      storyboard-frames: 2026-12-31T10:56:35.391Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T11:09:26.695Z"}'
+      make-zh: 2026-12-31T11:02:27.723Z
+      translate-en: 2026-12-31T11:21:09.781Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T11:22:16.681Z"}'
+      make-en: 2026-12-31T11:24:14.602Z
+      vertical-zh: 2026-12-31T11:31:45.146Z
+      vertical-en: 2026-12-31T11:34:28.173Z
+      shorts-zh: 2026-12-31T11:34:44.652Z
+      shorts-en: 2026-12-31T11:34:50.262Z
+      publish-yt-zh: 2026-12-31T11:43:18.233Z
+      publish-yt-en: 2026-12-31T11:48:31.045Z
+      publish-wechat-zh: 2026-12-31T14:48:09.974Z
+      closed: true
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-31T11:24:14.645Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1LP2tzTErn
+      yt-zh: https://youtu.be/1s7RRhTDQ7Y
+      yt-en: https://youtu.be/ZTaSVnokhwU
+      shorts-zh: https://youtu.be/mqSJOfJzF-s
+      shorts-en: https://youtu.be/GFzaicgRTjw
+    publish:
+      bili-zh:
+        title: 山魈 · 蒲松龄《聊斋志异》卷一
+        url: https://www.bilibili.com/video/BV1LP2tzTErn
+        publishedAt: 2026-12-31T11:51:56.562Z
+        visibility: public
+      yt-zh:
+        title: 山魈 · 蒲松龄《聊斋志异》卷一
+        url: https://youtu.be/1s7RRhTDQ7Y
+        publishedAt: 2026-12-31T11:51:56.615Z
+        visibility: private
+      yt-en:
+        title: 山魈 · 蒲松龄《聊斋志异》卷一
+        url: https://youtu.be/ZTaSVnokhwU
+        publishedAt: 2026-12-31T11:51:56.669Z
+        visibility: private
+      shorts-zh:
+        title: 山魈 · 蒲松龄《聊斋志异》卷一
+        url: https://youtu.be/mqSJOfJzF-s
+        publishedAt: 2026-12-31T11:51:56.709Z
+        visibility: private
+      shorts-en:
+        title: 山魈 · 蒲松龄《聊斋志异》卷一
+        url: https://youtu.be/GFzaicgRTjw
+        publishedAt: 2026-12-31T11:51:56.749Z
+        visibility: private
+      wechat-zh:
+        title: 《山魈》｜蒲松龄 · 《聊斋志异》卷一
+        topics:
+          - 聊斋志异
+          - 蒲松龄
+          - 志怪
+          - 民间故事
+        visible: 1
+        source: manual-phone
+        publishedAt: 2026-12-31T14:48:09.974Z
   - id: 2026-12-21-义鼠-蒲松龄
     topic: 《义鼠》｜蒲松龄
     status: dropped
@@ -14703,6 +15009,158 @@ ideas:
       eligible: true
       judged_at: 2026-12-29T14:13:22.043Z
     drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
+  - id: 2026-12-29-少女的身体留在家中-魂魄随情郎远走五年-回来时如何合一
+    topic: 《离魂记》｜陈玄祐·唐代
+    status: drafted
+    source: manual
+    created: 2026-12-29
+    note: 《离魂记》：形神分离奇观，倩女离魂母题源头
+    anchors:
+      - 王宙,张倩娘,陈玄祐,倩女离魂
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 50
+      absolute: 82
+      absolute_by:
+        minimax: 95
+        glm: 69
+      absolute_spread: 26
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-29T14:13:22.043Z
+    content: |-
+      底本：陈玄祐《离魂记》，唐传奇单篇。据维基文库《離魂記》（oldid 2608847），异文按《太平广记》卷三五八「王宙」条核正（常恩父母→常思父母、山廓→山郭、悲痛→悲恸、本未→本末）。
+      人物：张镒（清河人，官家于衡州）；倩娘（镒幼女，端妍绝伦）；王宙（镒外甥，太原人）。作者陈玄祐，代宗大历末年在世。
+      标题用原著标题《离魂记》。揭晓顺序纪律：原文直到张镒说「倩娘病在闺中数年」才揭开船上是离魂、闺中是病体——标题、hook、开头、字幕、首帧都不得提前说破「魂魄随行」「两个倩娘」「合体」；夜半奔船一节只写「徒行跣足」「亡命来奔」。
+      原文照录（保留原句语义与对白口吻，篇幅不足先删节）：
+      天授三年，清河张镒，因官家于衡州。性简静，寡知友。无子，有女二人。其长早亡，幼女倩娘，端妍绝伦。镒外甥太原王宙，幼聪悟，美容范。镒常器重，每曰：「他时当以倩娘妻之。」
+      后各长成。宙与倩娘常私感想于寤寐，家人莫知其状。后有宾寮之选者求之，镒许焉。女闻而郁抑，宙亦深恚恨。托以当调请赴京，止之不可，遂厚遣之。宙阴恨悲恸，决别上船。
+      日暮，至山郭数里。夜方半，宙不寐，忽闻岸上有一人行声甚速，须臾至船。问之，乃倩娘徒行跣足而至。宙惊喜发狂，执手问其从来。泣曰：「君厚意如此，寝梦相感。今将夺我此志，又知君深情不易，思将杀身奉报，是以亡命来奔。」宙非意所望，欣跃特甚。遂匿倩娘于船，连夜遁去。倍道兼行，数月至蜀。凡五年，生两子，与镒绝信。
+      其妻常思父母，涕泣言曰：「吾曩日不能相负，弃大义而来奔君。向今五年，恩慈间阻。覆载之下，胡颜独存也？」宙哀之，曰：「将归，无苦。」遂俱归衡州。既至，宙独身先至镒家，首谢其事。镒曰：「倩娘病在闺中数年，何其诡说也！」宙曰：「见在舟中！」镒大惊，促使人验之。果见倩娘在船中，颜色怡畅，讯使者曰：「大人安否？」家人异之，疾走报镒。室中女闻喜而起，饰妆更衣，笑而不语，出与相迎，翕然而合为一体，其衣裳皆重。
+      其家以事不正，秘之。惟亲戚间有潜知之者。后四十年间，夫妻皆丧。二男并孝廉擢第，至丞尉。玄祐少常闻此说，而多异同，或谓其虚。大历末，遇莱芜县令张公，因备述其本末。镒则公堂叔，而说极备悉，故记之。
+      关键对白保留原句：「他时当以倩娘妻之」「今将夺我此志……是以亡命来奔」「倩娘病在闺中数年，何其诡说也」「见在舟中」「大人安否」「翕然而合为一体，其衣裳皆重」。
+      结尾纪律：合体即高潮即结尾；「其家秘之……故记之」压缩为 ≤1 场 ≤40 字，出处与书目信息进 caption 不进旁白。
+    drafting_at: 2026-12-31T09:04:29.799Z
+    project: 离魂记-陈玄祐-唐代
+    drafted_at: 2026-12-31T09:13:23.293Z
+    progress:
+      script-review: 2026-12-31T09:20:02.705Z
+      characters: 2026-12-31T09:30:41.084Z
+      storyboard-frames: 2026-12-31T09:51:57.876Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T09:52:47.325Z"}'
+      make-zh: 2026-12-31T09:55:10.500Z
+      translate-en: 2026-12-31T10:03:55.783Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T10:04:14.610Z"}'
+      make-en: 2026-12-31T10:09:25.812Z
+      vertical-zh: 2026-12-31T10:10:06.167Z
+      publish-yt-zh: 2026-12-31T10:13:43.876Z
+      vertical-en: 2026-12-31T10:13:46.469Z
+      shorts-zh: 2026-12-31T10:13:57.580Z
+      shorts-en: 2026-12-31T10:14:08.386Z
+      publish-yt-en: 2026-12-31T10:16:16.343Z
+      publish-shorts-zh: 2026-12-31T11:12:58.086Z
+      publish-shorts-en: 2026-12-31T11:12:58.086Z
+      publish-bili-zh: 2026-12-31T11:12:58.086Z
+      publish-wechat-zh: 2026-12-31T11:12:58.086Z
+      closed: 2026-12-31T11:12:58.086Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-31T10:09:25.880Z
+    links:
+      yt-zh: https://youtu.be/QSz3V-fvFHM
+      yt-en: https://youtu.be/umNsdWd3vUE
+      shorts-zh: https://youtu.be/0srzSbkJpRE
+      shorts-en: https://youtu.be/HsBWm2HK9cs
+      bili-zh: https://www.bilibili.com/video/BV1q92szKEyc
+      wechat-zh: https://weixin.qq.com/sph/AQBj5R7wg
+    publish:
+      yt-zh:
+        title: 《离魂记》· 陈玄祐｜唐代传奇，见《太平广记》
+        description: 武则天天授三年，清河人张镒在衡州做官，幼女倩娘端妍绝伦，许给外甥王宙。谁知有僚属求亲，张镒竟一口应允改许他人。夜半船上，赤脚追来的倩娘说：我就是拼了命，也要逃出来跟着你。私奔五年，回到衡州才见分晓。唐代传奇，倩女离魂母题的源头。
+        topics:
+          - 离魂记
+          - 唐代传奇
+          - 倩女离魂
+        durationSec: 164.07
+        width: 1920
+        height: 1080
+        visible: 0
+        source: QSz3V-fvFHM
+        publishedAt: 2026-12-31T11:12:58.086Z
+      yt-en:
+        title: The Story of the Departed Soul
+        description: "A Tang-dynasty tale by Chen Xuanyou: a bride promised twice, a
+          midnight pursuit, and a question no one in the household can answer —
+          the daughter has been ill in her chamber for years, yet she stands on
+          the boat. The fountainhead of the 'departed soul' motif in Chinese
+          fiction."
+        topics:
+          - Tang legend
+          - Chinese literature
+          - classical tale
+        durationSec: 228.07
+        width: 1920
+        height: 1080
+        visible: 0
+        source: umNsdWd3vUE
+        publishedAt: 2026-12-31T11:12:58.086Z
+      shorts-zh:
+        title: 《离魂记》Shorts
+        description: 武则天天授三年，清河人张镒在衡州做官，幼女倩娘端妍绝伦，许给外甥王宙。谁知有僚属求亲，张镒竟一口应允改许他人。夜半船上，赤脚追来的倩娘说：我就是拼了命，也要逃出来跟着你。私奔五年，回到衡州才见分晓。唐代传奇，倩女离魂母题的源头。
+        topics:
+          - 离魂记
+          - 唐代传奇
+        durationSec: 172
+        width: 1080
+        height: 1920
+        visible: 0
+        source: 0srzSbkJpRE
+        publishedAt: 2026-12-31T11:12:58.086Z
+      shorts-en:
+        title: The Story of the Departed Soul — Short
+        description: "A Tang-dynasty tale by Chen Xuanyou: a bride promised twice, a
+          midnight pursuit, and a question no one in the household can answer —
+          the daughter has been ill in her chamber for years, yet she stands on
+          the boat. The fountainhead of the 'departed soul' motif in Chinese
+          fiction."
+        topics:
+          - Tang legend
+          - shorts
+        durationSec: 179
+        width: 1080
+        height: 1920
+        visible: 0
+        source: HsBWm2HK9cs
+        publishedAt: 2026-12-31T11:12:58.086Z
+      bili-zh:
+        title: 《离魂记》· 陈玄祐｜唐代传奇，见《太平广记》
+        description: 武则天天授三年，清河人张镒在衡州做官，幼女倩娘端妍绝伦，许给外甥王宙。谁知有僚属求亲，张镒竟一口应允改许他人。夜半船上，赤脚追来的倩娘说：我就是拼了命，也要逃出来跟着你。私奔五年，回到衡州才见分晓。唐代传奇，倩女离魂母题的源头。
+        topics:
+          - 离魂记
+          - 唐代传奇
+          - 倩女离魂
+        durationSec: 164.07
+        width: 1920
+        height: 1080
+        visible: 1
+        source: BV1q92szKEyc
+        publishedAt: 2026-12-31T11:12:58.086Z
+      wechat-zh:
+        title: 《离魂记》·陈玄祐｜唐代传奇
+        description: 武则天天授三年，清河人张镒在衡州做官，幼女倩娘端妍绝伦，许给外甥王宙。谁知有僚属求亲，张镒竟一口应允改许他人。夜半船上，赤脚追来的倩娘说：我就是拼了命，也要逃出来跟着你。私奔五年，回到衡州才见分晓。唐代传奇，倩女离魂母题的源头。
+        topics:
+          - 唐传奇
+          - 志怪
+          - 民间故事
+        durationSec: 164.067
+        width: 1920
+        height: 1080
+        visible: 1
+        source: AQBj5R7wg
+        publishedAt: 2026-12-31T11:12:58.086Z
   - id: 2026-12-29-兰若寺的女鬼奉命害人-为什么反而救了书生
     topic: 兰若寺的女鬼奉命害人，为什么反而救了书生？
     status: dropped
@@ -15125,6 +15583,79 @@ ideas:
         durationSec: 214
         width: 1920
         height: 1080
+  - id: 2026-12-30-侠女-冷艳邻居一夜留后-随后消失
+    topic: 侠女：冷艳邻居一夜留后，随后消失
+    status: drafted
+    source: manual
+    created: 2026-12-30
+    note: 隐姓埋名的复仇者，以子报恩——身份悬念强钩
+    kind: novel
+    judge:
+      score: 69
+      absolute: 82
+      absolute_by:
+        glm: 82
+        minimax: 82
+      absolute_spread: 0
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+    project: 侠女-聊斋志异-蒲松龄-清代
+    progress:
+      script-review: 2026-12-30T20:38:56.337Z
+      characters: 2026-12-30T20:47:13.934Z
+      storyboard-frames: 2026-12-30T21:08:28.563Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-30T21:08:34.374Z"}'
+      make-zh: 2026-12-30T21:10:44.633Z
+      translate-en: 2026-12-30T21:15:59.560Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-30T21:16:24.158Z"}'
+      make-en: 2026-12-30T21:19:07.610Z
+      publish-yt-zh: 2026-12-30T21:21:54.331Z
+      vertical-zh: 2026-12-30T21:22:18.550Z
+      shorts-zh: 2026-12-30T21:23:22.527Z
+      publish-yt-en: 2026-12-30T21:25:17.019Z
+      vertical-en: 2026-12-30T21:36:06.704Z
+      shorts-en: 2026-12-30T21:36:22.730Z
+      closed: 2026-12-30T21:38:22.402Z
+    drafted_at: 2026-12-30T20:12:58.358Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-30T21:19:07.652Z
+    links:
+      yt-zh: https://youtu.be/gMrqdT09iBU
+      yt-en: https://youtu.be/ergQeLJdTj4
+      shorts-zh: https://youtu.be/KozFQ6Q9TqA
+      shorts-en: https://youtu.be/RJmSqs6Cprk
+      bili-zh: https://www.bilibili.com/video/BV1J422zPEv2
+      wechat-zh: https://weixin.qq.com/sph/AJ9ZiUUFG
+    publish:
+      yt-zh:
+        title: 《侠女》｜蒲松龄 · 出自《聊斋志异》· 志怪短篇白话讲述
+        publishedAt: 2026-12-30T21:38:22.402Z
+        source: https://youtu.be/gMrqdT09iBU
+      yt-en:
+        title: Woman Knight | Pu Songling — A Liaozhai Zhiyi Story
+        publishedAt: 2026-12-30T21:38:22.402Z
+        source: https://youtu.be/ergQeLJdTj4
+      shorts-zh:
+        title: 《侠女》Short·冷艳邻居一夜留后
+        publishedAt: 2026-12-30T21:38:22.402Z
+        source: https://youtu.be/KozFQ6Q9TqA
+      shorts-en:
+        title: "Woman Knight #Shorts"
+        publishedAt: 2026-12-30T21:38:22.402Z
+        source: https://youtu.be/RJmSqs6Cprk
+      bili-zh:
+        title: 《侠女》蒲松龄｜《聊斋志异》卷二 文言志怪白话讲
+        publishedAt: 2026-12-30T21:38:22.402Z
+        source: https://www.bilibili.com/video/BV1J422zPEv2
+      wechat-zh:
+        title: 《侠女》蒲松龄聊斋志异白话讲述
+        publishedAt: 2026-12-30T21:38:22.402Z
+        source: https://weixin.qq.com/sph/AJ9ZiUUFG
+        videoId: export/UzFfBgAAxPmSTA1HWkbXkszT4DCaLey8-9lDDS3pC9ykk5D_qg
+        visible: 1
   - id: 2026-12-30-太原意娘-井底找到的绝笔-牵出一场魂魄复仇
     topic: 太原意娘：井底找到的绝笔，牵出一场魂魄复仇
     status: dropped
@@ -15143,6 +15674,97 @@ ideas:
       eligible: false
       judged_at: 2026-12-30T14:47:59.303Z
     drop_reason: 面板 57 分：乱世魂复仇弧未过频道叙事基准线（2026-12-30 用户要求清 <70）
+  - id: 2026-12-30-西湖主-救一只猪婆龙-娶了龙王之女
+    topic: 西湖主：救一只猪婆龙，娶了龙王之女
+    status: drafted
+    source: manual
+    created: 2026-12-30
+    note: 一箭之恩层层兑现——奇观+报恩姻缘弧 | 2026-12-31 用户下令起草；末场须一句带出《柳毅传》渊源
+    kind: novel
+    judge:
+      score: 56
+      absolute: 79
+      absolute_by:
+        glm: 78
+        minimax: 80
+      absolute_spread: 2
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+    content: |-
+      【底本】清·蒲松龄《聊斋志异》卷五《西湖主》全文（维基文库，照录）：
+      西湖主[编辑]陳生弼教，字明允，燕人也。家貧，從副將軍賈綰作記室。泊舟洞庭。適豬婆龍浮水面，賈射之中背。有魚啣龍尾不去，並獲之。鎖置桅間，奄存氣息；而龍吻張翕，似求援拯。生惻然心動，請於賈而釋之。攜有金創藥，戲敷患處，縱之水中，浮沉踰刻而沒。後年餘，生北歸，復經洞庭，大風覆舟。幸扳一竹簏，漂泊終夜，絓木而止。援岸方升，有浮尸繼至，則其僮僕。力引出之，已就斃矣。慘怛無聊，坐對憩息。但見小山聳翠，細柳搖青，行人絕少，無可問途。自遲明以及辰後，悵悵靡之。忽僮僕肢體微動，喜而捫之。無何，嘔水數斗，醒然頓蘇。相與曝衣石上，近午始燥可著。而枵腸轆轆，飢不可堪。於是越山疾行，冀有村落。纔至半山，聞鳴鏑聲。方疑聽所，有二女郎乘駿馬來，騁如撒菽。各以紅綃抹額，髻插雉尾；著小袖紫衣，腰束綠錦；一挾彈，一臂青鞲。度過嶺頭，則數十騎獵於榛莽，並皆姝麗，裝束若一。生不敢前。有男子步馳，似是馭卒，因就問之。答曰：「此西湖主獵首山也。」生述所來，且告之餒。馭卒解裹糧授之。囑云：「宜即遠避，犯駕當死！」生懼，疾趨下山。茂林中隱有殿閣，謂是蘭若。近臨之，粉垣圍沓，溪水橫流；朱門半啟，石橋通焉。攀扉一望，則臺榭環雲，擬於上苑，又疑是貴家園亭。逡巡而入，橫藤礙路，香花撲人。過數折曲欄，又是別一院宇，垂楊數十株，高拂朱簷。山鳥一鳴，則花片齊飛；深苑微風，則榆錢自落。怡目快心，殆非人世。穿過小亭，有鞦韆一架，上與雲齊；而罥索沉沉，杳無人蹟。因疑地近閨閣，恇怯未敢深入。俄聞馬騰於門，似有女子笑語。生與僮潛伏叢花中。未幾，笑聲漸近。聞一女子曰：「今日獵興不佳，獲禽絕少。」又一女曰：「非是公主射得雁落，幾空勞僕馬也。」無何，紅裝數輩，擁一女郎至亭上坐。禿袖戎裝，年可十四五。鬟多斂霧，腰細驚風，玉蕊瓊英未足方喻。諸女子獻茗熏香，燦如堆錦。移時，女起，歷階而下。一女曰：「公主鞍馬勞頓，尚能鞦韆否？」公主笑諾。遂有駕肩者，捉臂者，褰裙者，持履者，挽扶而上。公主舒皓腕，躡利屣，輕如飛燕，蹴入雲霄。已而扶下。群曰：「公主真仙人也！」嘻笑而去。生睨良久，神志飛揚。迨人聲既寂，出詣鞦韆下，徘徊凝想。見籬下有紅巾，知為群美所遺，喜內袖中。登其亭，見案上設有文具，遂題巾曰：「雅戲何人擬半仙？分明瓊女散金蓮。廣寒隊裏應相妒，莫信凌波上九天。」題已，吟誦而出。復尋故徑，則重門扃錮矣。踟躕罔計，返而樓閣亭臺，涉歷幾盡。一女掩入，驚問：「何得來此？」生揖之曰：「失路之人，幸能垂救。」女問：「拾得紅巾否？」生曰：「有之。然已玷染，如何？」因出之。女大驚曰：「汝死無所矣！此公主所常御，塗鴉若此，何能為地？」生失色，哀求脫免。女曰：「竊窺宮儀，罪已不赦。念汝儒冠蘊藉，欲以私意相全；今孽乃自作，將何為計！」遂皇皇持巾去。生心悸肌慄，恨無翅翎，惟延頸俟死。迂久，女復來，潛賀曰：「子有生望矣！公主看巾三四遍，囅然無怒容，或當放君去。宜姑耐守，勿得攀樹鑽垣，發覺不宥矣。」日已投暮，凶祥不能自必；而餓燄中燒，憂煎欲死。無何，女子挑燈至。一婢提壺榼，出酒食餉生。生急問消息。女云：「適我乘間言：『園中秀才，可恕則放之；不然，餓且死。』公主沉思云：『深夜教渠何之？』遂命餽君食。此非惡耗也。」生徊徨終夜，危不自安。辰刻向盡，女子又餉之。生哀求緩頰。女曰：「公主不言殺，亦不言放。我輩下人，何敢屑屑瀆告？」既而斜日西轉，眺望方殷，女子坌息急奔而入，曰：「殆矣！多言者洩其事於王妃；妃展巾抵地，大罵狂傖，禍不遠矣！」生大驚，面如灰土，長跽請教。忽聞人語紛挐，女搖手避去。數人持索，洶洶入戶。內一婢熟視曰：「將謂何人，陳郎耶？」遂止持索者，曰：「且勿且勿，待白王妃來。」返身急去。少間來，曰：「王妃請陳郎入。」生戰惕從之。經數十門戶，至一宮殿，碧箔銀鉤。即有美姬揭簾，唱：「陳郎至。」上一麗者，袍服炫冶。生伏地稽首，曰：「萬里孤臣，幸恕生命。」妃急起，自曳之曰：「我非君子，無以有今日。婢輩無知，致迕佳客，罪何可贖！」即設華筵，酌以鏤杯。生茫然不解其故。妃曰：「再造之恩，恨無所報。息女蒙題巾之愛，當是天緣，今夕即遣奉侍。」生意出非望，神惝恍而無著。日方暮，一婢前曰：「公主已嚴妝訖。」遂引生就帳。忽而笙管敖曹；階上悉踐花罽；門堂藩溷，處處皆籠燭。數十妖姬，扶公主交拜。麝蘭之氣，充溢殿庭。既而相將入幃，兩相傾愛。生曰：「羈旅之臣，生平不省拜侍。點污芳巾，得免斧鑕，幸矣；反賜姻好，實非所望。」公主曰：「妾母，湖君妃子，乃揚江王女。舊歲歸寧，偶游湖上，為流矢所中。蒙君脫免，又賜刀圭之藥，一門戴佩，常不去心。郎勿以非類見疑。妾從龍君得長生訣，願與郎共之。」生乃悟為神人。因問：「婢子何以相識？」曰：「爾日洞庭舟上，曾有小魚啣尾，即此婢也。」又問：「既不見誅，何遲遲不賜縱脫？」笑曰：「實憐君才，但不自主。顛倒終夜，他人不及知也。」生歎曰：「卿，我鮑叔也。餽食者誰？」曰：「阿念，亦妾腹心。」生曰：「何以報德？」笑曰：「侍君有日，徐圖塞責未晚耳。」問：「大王何在？」曰：「從關聖征蚩尤未歸。」居數日，生慮家中無耗，懸念綦切，乃先以平安書遣僕歸。家中聞洞庭舟覆，妻子縗絰已年餘矣。僕歸，始知不死；而音問梗塞，終恐漂泊難返。又半載，生忽至，裘馬甚都，囊中寶玉充盈。由此富有巨萬，聲色豪奢，世家所不能及。七八年間，生子五人。日日宴集賓客，宮室飲饌之奉，窮極豐盛。或問所遇，言之無少諱。有童稚之交梁子俊者，宦游南服十餘年。歸過洞庭，見一畫舫，雕檻朱窗，笙歌幽細，緩蕩煙波。時有美人推窗凭跳。梁目注舫中，見一少年丈夫，科頭疊股其上；傍有二八姝麗，挼莎交摩。念必楚襄貴官，而騶從殊少。凝眸審諦，則陳明允也。不覺憑欄酣叫。生聞呼罷棹，出臨鷁首，邀梁過舟。見殘肴滿案，酒霧猶濃。生立命撤去。頃之，美婢三五，進酒烹茗，山海珍錯，目所未睹。梁驚曰：「十年不見，何富貴一至於此！」笑曰：「君小覷窮措大不能發跡耶？」問：「適共飲何人？」曰：「山荊耳。」梁又異之。問：「攜家何往？」答：「將西渡。」梁欲再詰，生遽命歌以侑酒。一言甫畢，旱雷聒耳，肉竹嘈雜，不復可聞言笑。梁見佳麗滿前，乘醉大言曰：「明允公，能令我真箇銷魂否？」生笑云：「足下醉矣！然有一美妾之貲，可贈故人。」遂命侍兒進明珠一顆，曰：「綠珠不難購，明我非吝惜。」乃趣別曰：「小事忙迫，不及與故人久聚。」送梁歸舟，開纜逕去。梁歸，探諸其家，則生方與客飲，益疑。因問：「昨在洞庭，何歸之速？」答曰：「無之。」梁乃追述所見，一座盡駭。生笑曰：「君誤矣，僕豈有分身術耶？」眾異之，而究莫解其故。後八十一歲而終。迨殯，訝其棺輕；開之，則空棺耳。異史氏曰：「竹簏不沉，紅巾題句，此其中具有鬼神；而要皆惻隱之一念所通也。迨宮室妻妾，一身而兩享其奉，即又不可解矣。昔有願嬌妻美妾，貴子賢孫，而兼長生不死者，僅得其半耳。豈仙人中亦有汾陽、季倫耶？」孝子
+
+      【改编纪律】
+      1. 目标片长 180s，旁白总量取区间下三分之一（TTS 实测 ≈232字/分 → 约690字，宁短勿长）。
+      2. 中段递进升级（蒋济亡儿式）：覆舟→误入禁苑一险；拾巾题诗身份败露二险；死罪临头三险——层层加码，禁单反转平铺。
+      3. 高潮即结尾：死罪→旧恩揭盅（王妃即所救猪婆龙）即收束；解决后议论至多1场、不超过40字。
+      4. 出处、书名、卷号一律进 caption，不进旁白；不得念「据《聊斋志异》」。
+      5. 末场旁白最后一句不超过40字，点出唐传奇《柳毅传》渊源：救龙、报恩、结亲的骨架源自柳毅，蒲松龄换主角换劫难重写——一句即止。
+      6. 标题与简介开头不得提前揭晓「王妃=猪婆龙」；悬念实体（禁苑死罪）可说。
+      7. 称谓稳定：陈生、公主、王妃、贾将军、梁子俊。
+
+      【人物】陈弼教（字明允，燕人，贾绾记室）、贾绾（副将军）、公主（十四五岁，秃袖戎装）、王妃（龙妃与猪婆龙）、梁子俊（尾声画舫旧友）、僮仆。
+    duration: 180
+    drafting_at: 2026-12-31T16:22:11.187Z
+    project: 西湖主-救一只猪婆龙-娶了龙王之女
+    drafted_at: 2026-12-31T16:49:35.508Z
+    progress:
+      script-review: 2026-12-31T16:54:46.506Z
+      storyboard-frames: 2026-12-31T17:08:34.656Z
+      characters: 2026-12-31T17:08:49.968Z
+      translate-en: 2026-12-31T17:09:07.641Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T17:08:51.427Z"}'
+      make-zh: 2026-12-31T17:11:31.016Z
+      publish-yt-zh: 2026-12-31T17:14:31.665Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T17:11:40.757Z"}'
+      make-en: 2026-12-31T17:15:24.302Z
+      vertical-zh: 2026-12-31T17:18:30.689Z
+      publish-yt-en: 2026-12-31T17:18:36.943Z
+      shorts-zh: 2026-12-31T17:18:50.128Z
+      vertical-en: 2026-12-31T17:28:08.463Z
+      shorts-en: 2026-12-31T17:28:23.567Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-31T17:15:24.346Z
+    links:
+      yt-zh: https://youtu.be/jaKW9DOfDcY
+      yt-en: https://youtu.be/-rEHZpyAOyg
+      bili-zh: https://www.bilibili.com/video/BV1sm2bzdE1Q
+      shorts-zh: https://youtu.be/t0GL8wtTt80
+      shorts-en: https://youtu.be/ObKz5hYZSQE
+    publish:
+      yt-zh:
+        url: https://youtu.be/jaKW9DOfDcY
+        title: 《西湖主》｜蒲松龄·《聊斋志异》志怪短篇（有声连环画）
+        privacy: private
+        source: cli-manual
+        publishedAt: 2026-12-31T17:24:12.304Z
+      yt-en:
+        url: https://youtu.be/-rEHZpyAOyg
+        title: The Lord of West Lake | Pu Songling | Strange Tales from a Chinese Studio
+        privacy: private
+        source: cli-manual
+        publishedAt: 2026-12-31T17:24:12.304Z
+      bili-zh:
+        url: https://www.bilibili.com/video/BV1sm2bzdE1Q
+        title: 《西湖主》蒲松龄《聊斋志异》卷五 · 白话聊斋
+        privacy: public
+        source: bilibili-auto
+        publishedAt: 2026-12-31T17:24:12.304Z
+      shorts-zh:
+        url: https://youtu.be/t0GL8wtTt80
+        title: 西湖主 · 竖版 Short（zh）
+        privacy: private
+        source: cli-manual
+        publishedAt: 2026-12-31T17:24:12.304Z
+      shorts-en:
+        url: https://youtu.be/ObKz5hYZSQE
+        title: The Lord of West Lake · vertical Short (en)
+        privacy: private
+        source: cli-manual
+        publishedAt: 2026-12-31T17:28:33.112Z
   - id: 2026-12-30-爱卿传-从名妓到节妇-战火烧断她的归宿
     topic: 爱卿传：从名妓到节妇，战火烧断她的归宿
     status: dropped
@@ -15161,6 +15783,386 @@ ideas:
       eligible: true
       judged_at: 2026-12-30T14:47:59.303Z
     drop_reason: 面板 70 分：未严格高于 70 线，悲剧弧偏言情（2026-12-30 用户要求 >70）
+  - id: 2026-12-30-竹林中-一起命案-七个口供-没有真相
+    topic: 竹林中：一起命案，七个口供，没有真相
+    status: drafted
+    source: manual
+    created: 2026-12-30
+    note: 芥川——罗生门原典，多视角不可靠叙事的文学史起点
+    kind: novel
+    judge:
+      score: 88
+      absolute: 86
+      absolute_by:
+        glm: 87
+        minimax: 84
+      absolute_spread: 3
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+    project: 竹林中-芥川龙之介-大正
+    links:
+      yt-zh: https://youtu.be/6Q-keuJTc04
+      yt-en: https://youtu.be/TETWD5-ly3o
+      shorts-zh: https://youtu.be/ziqgYj8Jyy4
+      shorts-en: https://youtu.be/Lc_4woNN_Gg
+      bili-zh: https://www.bilibili.com/video/BV12e2mz7EfW
+    publish:
+      yt-zh:
+        title: 《竹林中》｜芥川龙之介｜短篇小说·有声连环画
+        durationSec: 253
+        width: 1920
+        height: 1080
+        source: 竹林中-芥川龙之介-大正
+        publishedAt: 2026-12-30T18:55:25Z
+      yt-en:
+        title: '"In a Grove" | Ryunosuke Akutagawa — Short Story'
+        durationSec: 288
+        width: 1920
+        height: 1080
+        source: 竹林中-芥川龙之介-大正
+        publishedAt: 2026-12-30T19:03:14Z
+      shorts-zh:
+        title: 《竹林中》竖屏 Short（59s）
+        durationSec: 59
+        width: 1080
+        height: 1920
+        source: 竹林中-芥川龙之介-大正
+        publishedAt: 2026-12-30T19:26:56Z
+      shorts-en:
+        title: In a Grove — vertical Short (46s)
+        durationSec: 46
+        width: 1080
+        height: 1920
+        source: 竹林中-芥川龙之介-大正
+        publishedAt: 2026-12-30T19:27:13Z
+      bili-zh:
+        title: 《竹林中》芥川龙之介 · 短篇小说
+        durationSec: 253
+        width: 1920
+        height: 1080
+        source: 竹林中-芥川龙之介-大正
+        publishedAt: 2026-12-30T19:25:52Z
+    progress:
+      closed: 2026-12-30T19:30:00Z
+  - id: 2026-12-31-卖火柴的小女孩-除夜-安徒生笔下最冷的一夜
+    topic: 卖火柴的小女孩·除夜：安徒生笔下最冷的一夜
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 安徒生童话改编：除夜火柴五次点燃五重幻象，冻毙于元旦晨钟——低体温幻觉的真实生理学
+    anchors:
+      - 安徒生
+      - 纽波瑞
+      - 低体温症
+    lang: zh-CN
+    duration: 200
+    kind: novel
+    judge:
+      score: 83
+      absolute: 84
+      absolute_by:
+        glm: 84
+      absolute_spread: 0
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-31T12:44:26.994Z
+  - id: 2026-12-31-全世界跨年都唱同一首-1788-年的歌-auld-lang-syne
+    topic: 全世界跨年都唱同一首 1788 年的歌：Auld Lang Syne
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 彭斯辑录苏格兰民歌→广播时代全球跨年仪式化；日本萤之日/中国毕业礼的变体传播
+    anchors:
+      - Robert Burns
+      - Auld Lang Syne
+      - Guy Lombardo
+    lang: zh-CN
+    duration: 180
+    judge:
+      score: 67
+      absolute: 80
+      absolute_by:
+        glm: 80
+      absolute_spread: 0
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-31T12:44:26.994Z
+  - id: 2026-12-31-除夕抱镜出门偷听命运-聊斋镜听
+    topic: 除夕抱镜出门偷听命运：聊斋镜听
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 聊斋改编：不被待见的二儿媳除夕夜抱镜占卜，一句偷听的话在秋闱后原样奉还婆母——对称复仇结构
+    anchors:
+      - 蒲松龄
+      - 镜听
+      - 科举
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 20
+      absolute: 58
+      absolute_by:
+        glm: 58
+      absolute_spread: 0
+      rank: 5
+      eligible: false
+      judged_at: 2026-12-31T12:49:07.273Z
+  - id: 2026-12-31-除夕夜他把祖宗祠堂搬空了-坐花志果万彦斋
+    topic: 除夕夜他把祖宗祠堂搬空了：坐花志果万彦斋
+    status: drafted
+    source: manual
+    created: 2026-12-31
+    note: 笔记小说改编：老秀才除夕典当十二两救卖身妇人，自认盗祠被开除族籍，当年秋闱高中复位——善报弧带真实代价
+    anchors:
+      - 坐花志果
+      - 汪道鼎
+      - 宜兴
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 100
+      absolute: 86
+      absolute_by:
+        glm: 86
+      absolute_spread: 0
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-31T12:49:07.273Z
+    content: |-
+      【改编任务】《坐花志果》卷上「万彦斋封翁二事」其一为主干（除夕救人典当祠堂），其二作尾声（陆以宁转世报，点到即止）。虚构作品标题纪律：用原著篇名《万彦斋封翁》，不剧透「祠堂被搬空」的解法，hook 不得承诺结局。
+
+      【底本原文】（清·汪道鼎《坐花志果——果报录》卷上之二，据 daizhige 电子文本）
+      阳羡，万荔门方伯之封翁，彦斋先生，为诸生时，家甚贫，方正不妄取，而勇于为义，遇人有急难，必委曲周恤之，虽自污勿顾也。
+      尝馆乡间，岁除步归，半途遇一中年妇，且行且泣，公异而询之，妇不答，固要之。怫然曰："行道之人，各有心事，何暇逢人絮述。"公见其词厉而色哀，慰之曰："我非漫然相问者，果有急难，试告我，我或能为子谋。"妇乃曰："吾夫里正也，亏官银三十余两，禁狱追比，日受棰扑。前往探视，夫言被棰困狈，若复违限，必以刑死，家有幼女，嘱我速卖之，以银缴官。我从夫言，以……"（卖身续银，文段节略）
+      公归之家，晨餐未具，夫人索修金易米，公嗫嚅曰："白费却一年辛苦，山路崎岖，倾跌数四，人几堕深谷中，遑暇觅手中银包乎？"夫人知其好周人急，哂曰："若果倾跌失之，尚易觅取，恐又从井救人耳！"公曰："然。尚不足，奈何？"俱以实告，夫人固贤淑，无怨言，且怂恿之。
+      公素主宗祠钥匙，竟举祠中桌椅门窗，向其人质十金，乘暮夜舁致之；族人咸不及知，次日持金往，妇已先至其地。出金畀之遽归，妇潜尾之，遇公与一人言。妇询其人，知公姓名居址，未几即与其夫携女至公家，向公夫妇叩谢，请留其女为婢，公视女未十龄，然颇姣好，因谓之曰："此好女子，可为择佳偶，速携之归，毋陷人于不义。"坚却之，罗拜而去。
+      及元旦，族众入祠祀祖，见祠中洞然，咸大惊，疑被盗。翁亟对众自白曰："岁暮无资，暂借质钱。乞俟到馆取赎。"族众咸忿，群起诮让。公默然不辩，既无怍色，亦无怒容。时有族长某翁，素知公长者，好周人急，疑必有他故，劝众暂归，俟三日后再议，众始散。族长独至公家，密询诸夫人，得其故喜曰："此亦大善事，今秋必捷。然擅盗祠中物，不小惩……"（议罚略）
+      公后官通州学正；生二子，次即荔门方伯，人以为好周人急之报。
+      其二（略要）：彦斋乡贡后偕同伴赴公车，同行陆以宁病重，众欲先行，公毅然留视；陆死，尽典衣裘以殓，寄榇旅店，身自步行丐食入都；试期已过，衣敝履穿，乞同乡助归榇，携榇返，余金与陆妻。越数载夏日与友登城，见陆挥扇入公家——夫人坐蓐，子堕地貌酷似陆，盖践约投生；少长成进士，即荔门方伯。
+      坐花主人曰："天下惟真豪杰能为度外事。若彦斋先生所为，岂区区小廉曲谨者所能哉？夫盗名至辱也，而不以为羞；进士至荣也，而不以为急，惟孳孳焉救灾恤难之是务，非真仁者之勇乎？而造物者亦即如其量以报之。"
+
+      【结构指令】
+      - hook：悬念实体「大年初一，全族进祠祭祖，发现祠堂一夜被搬空——桌椅门窗俱无」+ 声画错位（主人自认"是我干的"却不辩不怒）。
+      - 中段递进：倾修金→妻识破「从井救人」仍怂恿→深夜抬空祠堂→元旦事发群忿→开除族籍→当科中举复位。单场议论不超 40 字。
+      - 出处进 caption 不进旁白；节略段（卖身细节）按原作节略处理，保留妇人不肯辱节的关键台词。
+      - 完整讲述含结局，字幕/标题/简介开头不剧透祠堂之解与中举反转。
+      【出处】清·汪道鼎《坐花志果——果报录》卷上「万彦斋封翁二事」（光绪年间刊本；daizhige 电子文本）；澎湃新闻·翻书党 2018-02-10 呼延云《叙诡笔记｜大年三十做善事，好报可翻番哦！》转述对照。
+    drafting_at: 2026-12-31T12:58:58.658Z
+    project: 除夕夜他把祖宗祠堂搬空了-坐花志果万彦斋
+    drafted_at: 2026-12-31T13:09:40.452Z
+    progress:
+      script-review: 2026-12-31T13:13:59.160Z
+      characters: 2026-12-31T13:37:56.286Z
+      storyboard-frames: 2026-12-31T13:55:05.298Z
+      translate-en: 2026-12-31T14:03:28.829Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T14:09:56.404Z"}'
+      make-zh: 2026-12-31T14:13:47.779Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T14:22:36.321Z"}'
+      publish-yt-zh: 2026-12-31T14:20:02.459Z
+      vertical-zh: 2026-12-31T14:28:30.568Z
+      make-en: 2026-12-31T14:28:31.396Z
+      shorts-zh: 2026-12-31T14:30:03.909Z
+      publish-yt-en: 2026-12-31T14:31:01.019Z
+      vertical-en: 2026-12-31T14:40:02.133Z
+      shorts-en: 2026-12-31T14:40:21.744Z
+      publish-wechat-zh: 2026-12-31T14:48:09.974Z
+      closed: true
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-31T14:28:31.440Z
+    links:
+      yt-zh: https://youtu.be/VOHKgGQsQCk
+      yt-en: https://youtu.be/KKG3sksDXNI
+      bili-zh: https://www.bilibili.com/video/BV1JV24zGEgL
+      shorts-zh: https://youtu.be/d1sf_Qy-zeQ
+      shorts-en: https://youtu.be/tuhoppzyEdA
+    publish:
+      yt-zh:
+        title: 《万彦斋封翁》｜汪道鼎《坐花志果》· 有声志怪故事
+        topics:
+          - 志怪
+          - 聊斋
+          - 民俗故事
+          - 国学
+          - 春节
+        width: 1920
+        height: 1080
+        durationSec: 226.3
+        visible: 0
+        source: VOHKgGQsQCk
+        videoId: VOHKgGQsQCk
+        publishedAt: 2026-12-31T14:42:03.421Z
+      yt-en:
+        title: The Ancestral Hall Mystery | A Strange Tale from the Qing Dynasty (Situo
+          Zhiguo)
+        topics:
+          - chinese folklore
+          - classic literature
+          - audiobook
+        width: 1920
+        height: 1080
+        durationSec: 293.8
+        visible: 0
+        source: KKG3sksDXNI
+        videoId: KKG3sksDXNI
+        publishedAt: 2026-12-31T14:42:03.421Z
+      bili-zh:
+        title: 《万彦斋封翁》｜汪道鼎《坐花志果》· 有声志怪故事
+        topics:
+          - 人文历史
+        width: 1920
+        height: 1080
+        durationSec: 226.3
+        visible: 1
+        source: BV1JV24zGEgL
+        publishedAt: 2026-12-31T14:42:03.421Z
+      shorts-zh:
+        title: 除夕夜，他把祖宗祠堂搬空了（竖屏完整版）
+        topics:
+          - 志怪
+          - 民间故事
+        width: 1080
+        height: 1920
+        durationSec: 179
+        visible: 0
+        source: d1sf_Qy-zeQ
+        videoId: d1sf_Qy-zeQ
+        publishedAt: 2026-12-31T14:42:03.421Z
+      shorts-en:
+        title: He Emptied His Own Ancestral Hall on New Year's Eve (vertical)
+        topics:
+          - chinese folklore
+        width: 1080
+        height: 1920
+        durationSec: 165.4
+        visible: 0
+        source: tuhoppzyEdA
+        videoId: tuhoppzyEdA
+        publishedAt: 2026-12-31T14:42:03.421Z
+      wechat-zh:
+        title: 《万彦斋封翁》｜汪道鼎《坐花志果》· 有声志怪故事
+        topics:
+          - 志怪
+          - 民间故事
+          - 国学
+          - 春节习俗
+        visible: 1
+        source: manual-phone
+        publishedAt: 2026-12-31T14:48:09.974Z
+  - id: 2026-12-31-除夜的钟为什么敲-108-下
+    topic: 除夜的钟为什么敲 108 下
+    status: drafted
+    source: manual
+    created: 2026-12-31
+    note: 12 月+24 节气+72 候=108 的历法解 vs 百八烦恼的佛理解——两个数字起源的竞争与传播
+    anchors:
+      - 除夜钟
+      - 百八烦恼
+      - 二十四节气
+    lang: zh-CN
+    duration: 160
+    judge:
+      score: 80
+      absolute: 79
+      absolute_by:
+        glm: 79
+      absolute_spread: 0
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-31T12:49:07.273Z
+    content: >
+      【知识短片研究框架】除夜的钟为什么敲 108 下
+
+      待验证的核心事实（起草时逐条核查，不确定就标注不确定，不编造）：
+
+      1. 历法解：12（月）+24（节气）+72（候）=108。「候」=
+      五日一候，七十二候见于《逸周书·时训解》；此解常见于现代科普，是否为古人本义存疑——作为"后人归纳"呈现。
+
+      2. 佛理解：百八烦恼（眼耳鼻舌身意六根 × 好恶平各三 =
+      108，见《大智度论》等）；宋以来禅寺撞钟一百八下的仪轨；杭州等地岁除撞钟习俗，《梦粱录》/《武林旧事》是否载除夕撞钟待查。
+
+      3. 中国源头：寺院晨钟暮鼓制度；除夕撞钟由寺院仪轨→日本年越しの鐘（除夜の鐘 108 下，江户定型）→现代中国寺庙跨年敲钟祈福活动的回流。
+
+      4. 数字 108 的其他文化出现（印度串珠 108、金刚界曼荼罗数目等）一句带过即可，不展开。
+
+      【结构】hook：零点钟声为什么不多不少敲 108
+      下？——两派解释竞争，历法解好听但可能是后人算出来的。中段递进：佛教仪轨→日本定型→现代回流中国。结尾：钟声数出来的不是烦恼，是一年。
+
+      【出处要求】所有数字主张 caption 注源；旁白不堆书名。
+    drafting_at: 2026-12-31T12:53:45.007Z
+    project: 除夜的钟为什么敲-108-下
+    drafted_at: 2026-12-31T12:58:30.239Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T13:04:35.288Z"}'
+      make-zh: 2026-12-31T13:06:27.587Z
+      publish-yt-zh: 2026-12-31T13:09:13.791Z
+      vertical-zh: 2026-12-31T13:12:35.084Z
+      shorts-zh: 2026-12-31T13:14:06.442Z
+      publish-wechat-zh: 2026-12-31T14:48:09.974Z
+      closed: true
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-31T13:06:27.630Z
+    links:
+      yt-zh: https://youtu.be/LprpJPu7PYU
+      shorts-zh: https://youtu.be/WxzuRSK1Po
+      bili-zh: https://www.bilibili.com/video/BV1UY24ztEqv
+    publish:
+      yt-zh:
+        title: 除夕钟声为何恰好108下？好听的解释与更老的答案｜寒山寺跨年钟声的来历
+        topics:
+          - 寒山寺
+          - 跨年
+          - 新年快乐
+          - 传统文化
+          - 春节习俗
+        width: 1920
+        height: 1080
+        durationSec: 176.3
+        visible: 0
+        source: LprpJPu7PYU
+        videoId: LprpJPu7PYU
+        publishedAt: 2026-12-31T13:37:56.286Z
+      shorts-zh:
+        title: 除夕钟声为何恰好108下？（竖屏完整版）
+        topics:
+          - 寒山寺
+          - 跨年
+          - 新年快乐
+          - 民俗
+        width: 608
+        height: 1080
+        durationSec: 176.3
+        visible: 0
+        source: WxzuRSK1Po
+        videoId: WxzuRSK1Po
+        publishedAt: 2026-12-31T13:37:56.286Z
+      bili-zh:
+        title: 除夕钟声为何恰好108下？两种解释，一种好听，一种更老
+        topics:
+          - 人文历史
+        width: 1920
+        height: 1080
+        durationSec: 176.3
+        visible: 1
+        source: BV1UY24ztEqv
+        publishedAt: 2026-12-31T13:37:56.286Z
+      wechat-zh:
+        title: 除夕钟声为何恰好108下？好听的解释与更老的答案｜寒山寺跨年钟声
+        topics:
+          - 寒山寺
+          - 跨年
+          - 传统文化
+          - 新年快乐
+        visible: 1
+        source: manual-phone
+        publishedAt: 2026-12-31T14:48:09.974Z
   - id: 2026-12-22-不拿武器的军官-谁守住军队的命脉
     topic: 不拿武器的军官：谁守住军队的命脉？
     status: drafted

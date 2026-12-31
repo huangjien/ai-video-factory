@@ -1,0 +1,43 @@
+schema: character-profile/1
+id: yxz_mother
+name: 幼子的母亲
+identity:
+  era_region: Qing China (Qianlong era), Beijing official's mansion
+  role: the swaddled infant's mother, mistress of the household
+anchors:
+  face:
+    value: A GROWN ADULT WOMAN of about 28, clearly mature and matronly, NOT a girl,
+      NOT a teenager — full rounded cheeks with faint sleepless shadows under
+      dark worried eyes, soft double chin, gentle tired brows, black hair oiled
+      into ONE large smooth low Manchu bun (一字大盘髻) fixed with a single plain
+      silver flat hairpin (扁方簪), no bangs, forehead fully exposed
+    basis: inferred
+    note: 官宦主妇；夜戏倦容，晨戏释然带泪。v1 曾出成少女双髻——锚点强调成年与单一盘髻。
+  costume:
+    value: A grown woman's muted pale-teal daily long robe (changyi) with plain dark
+      trim and wide cuffs, matronly fit, understated; no bright colors
+    basis: inferred
+    note: 夜里守孩子，衣着家常素净。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Crisp_Girl
+    provider: minimax
+    rate: -3%
+    note: 候选。母亲无独立台词（低声吩咐由旁白转述），备用。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: -3%
+    note: 候选，英文版备用。
+variants: []
+references:
+  - style: sketch-dark
+    version: v1
+    status: superseded
+    file: refs/sketch-dark/v1.jpg
+  - style: sketch-dark
+    version: v2
+    status: approved
+    file: refs/sketch-dark/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T17:51:02.654Z

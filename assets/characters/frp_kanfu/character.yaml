@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: frp_kanfu
+name: 哭妇（里正之妻）
+identity:
+  era_region: 清代，阳羡乡间
+  role: 除夕途中求助的村妇
+anchors:
+  face_shape:
+    value: 三十多岁村妇，眉眼愁苦带泪痕，面色蜡黄
+    basis: inferred
+    note: 底本不载其貌；「词厉而色哀」定其外硬内碎
+  silhouette:
+    value: 健壮但疲惫，步履不停，掩面抽泣姿态
+    basis: sourced
+    source: article scene_3（掩面抽泣、脚步不停）
+  hair:
+    value: 青布头巾包发，鬓发散乱
+    basis: sourced
+    source: article scene_3/10（包头巾）
+  costume:
+    value: 灰蓝粗布棉袄，深色裙裤，袖口磨旧
+    basis: inferred
+    note: 清代贫妇装通例
+  prop:
+    value: 蓝布钱袋（scene_6 接银）
+    basis: sourced
+    source: article scene_6
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T13:26:07.028Z

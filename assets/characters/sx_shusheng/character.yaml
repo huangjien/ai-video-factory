@@ -1,0 +1,51 @@
+schema: character-profile/1
+id: sx_shusheng
+name: 书生（孙太白曾祖）
+identity:
+  era_region: 清初，南山柳沟寺
+  role: 《山魈》主角——寄宿寺中读书的年轻书生
+anchors:
+  face:
+    value: 约二十五六岁（about 25 years old, a young man），清瘦长脸，无须——no mustache, no beard,
+      absolutely clean-shaven，眉目沉静微带倦意
+    basis: inferred
+    note: 原文只称「其曾祖」，无名无貌；按青年书生美术推断。
+  hair:
+    value: 黑发网巾束顶，戴玄色方巾（儒巾）
+    basis: inferred
+    note: 频道聊斋片沿用明式巾冠惯例。
+  costume:
+    value: 月白直裰长衫、领缘深青、玄色布腰带，深色长裤布鞋，全片不换装
+    basis: inferred
+  props:
+    value: 枕下一柄木柄短刀（鞘随枕），案头一盏铜油灯
+    basis: sourced
+    source: 《聊斋志异·卷一·山魈》「乃阴抽枕下佩刀，遽拔而斫之」
+variants: []
+references:
+  - style: german-expressionist-film
+    version: v1
+    status: superseded
+    file: refs/german-expressionist-film/v1.jpg
+  - style: ink-wash
+    version: v1
+    status: candidate
+    file: refs/ink-wash/v1.jpg
+  - style: gongbi
+    version: v1
+    status: candidate
+    file: refs/gongbi/v1.jpg
+  - style: gongbi
+    version: v2
+    status: candidate
+    file: refs/gongbi/v2.jpg
+  - style: ink-wash
+    version: v2
+    status: candidate
+    file: refs/ink-wash/v2.jpg
+  - style: german-expressionist-film
+    version: v2
+    status: approved
+    file: refs/german-expressionist-film/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T10:39:11.302Z

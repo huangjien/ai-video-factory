@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: sx_dagui
+name: 大鬼（山魈）
+identity:
+  era_region: 清初志怪，南山柳沟寺
+  role: 《山魈》反派——夜半闯入书斋的巨鬼
+anchors:
+  face:
+    value: 面色如老瓜皮（暗黄绿、浮肿皴皱），眼珠幽光闪烁、绕室四顾
+    basis: sourced
+    source: 《聊斋志异·卷一·山魈》「面似老瓜皮色；目光睒闪，绕室四顾」
+  mouth:
+    value: 血盆巨口，稀疏长齿约三寸，舌动喉鸣作响
+    basis: sourced
+    source: 同上「张巨口如盆，齿疏然长三寸许；舌动喉鸣，呵喇之声，响连四壁」
+  stature:
+    value: 身高几与房梁齐，入户须弓背鞠躬
+    basis: sourced
+    source: 同上「一大鬼鞠躬塞入，突立榻前，殆与梁齐」
+  hands:
+    value: 巨爪五指粗长（门板留下如箕爪痕）
+    basis: sourced
+    source: 同上「伸巨爪攫公」「见有爪痕如箕，五指著处皆穿」
+  body:
+    value: 精瘦嶙峋、长臂，披乱发，深色皮肤，腰缠破布——夜叉形志怪美术惯例
+    basis: inferred
+    note: 原文未写衣着体貌细节，按志怪夜叉形美术推断。
+variants: []
+references:
+  - style: german-expressionist-film
+    version: v1
+    status: superseded
+    file: refs/german-expressionist-film/v1.jpg
+  - style: german-expressionist-film
+    version: v2
+    status: approved
+    file: refs/german-expressionist-film/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T10:39:11.522Z

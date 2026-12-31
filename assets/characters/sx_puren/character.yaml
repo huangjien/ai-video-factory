@@ -1,0 +1,29 @@
+schema: character-profile/1
+id: sx_puren
+name: 寺中仆人
+identity:
+  era_region: 清初，南山柳沟寺
+  role: 《山魈》配角——打扫与夜半提火救援的寺仆（scene_12 两名同装束）
+anchors:
+  face:
+    value: 三四十岁中年，面皮黝黑，短须
+    basis: inferred
+  costume:
+    value: 深灰布短打、束腰、绑腿布鞋，全片同一身
+    basis: inferred
+  props:
+    value: 手提纸灯笼（scene_12 火把）
+    basis: sourced
+    source: 《聊斋志异·卷一·山魈》「家人持火奔集」
+variants: []
+references:
+  - style: german-expressionist-film
+    version: v1
+    status: superseded
+    file: refs/german-expressionist-film/v1.jpg
+  - style: german-expressionist-film
+    version: v2
+    status: approved
+    file: refs/german-expressionist-film/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T10:39:11.742Z

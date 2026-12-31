@@ -1,0 +1,50 @@
+schema: character-profile/1
+id: xia_nv
+name: 侠女
+identity:
+  era_region: 清初金陵（改编设定）
+  role: 对户隐姓埋名的复仇者，冷艳少女
+anchors:
+  face_shape:
+    value: 十八九岁少女，秀曼都雅，眉眼疏淡，眼神清冷锐利如霜，唇线紧抿，面无笑意
+    basis: sourced
+    source: 维基文库《聊齋志異/第02卷》〈俠女〉「秀曼都雅，世罕其匹」「艳如桃李，而冷如霜雪」
+  silhouette:
+    value: 清瘦挺拔，肩背笔直，步履轻而快，站坐皆不倚靠
+    basis: inferred
+    note: 「意凜如也」「举止生硬，毫不可干」的气质外化。
+  hair:
+    value: 乌发绾单髻，插一支素银簪，深青色发绳束发；无红绳，无彩绳，无珠翠
+    basis: inferred
+    note: 贫家女子，通身无首饰，发饰只有银簪与青色发绳。
+  costume:
+    value: 一色月白的旧布衫裙，浆洗得干干净净，平整素洁，通身无补丁无杂色；腰间只束一条深青布带，打成平整的结，垂下两条带尾——腰带上别无任何挂件、囊袋、兵器
+    basis: inferred
+    note: 贫而洁，与「此女不似贫家产」的气度并存。腰带上只有布带结与两条带尾，再无他物。
+  props:
+    value: 匕首与革囊全部藏在衣裙内层，任何角度都看不见；为母洗疮时双手提粗陶药碗
+    basis: sourced
+    source: 〈俠女〉「急翻上衣，露一革囊，应手而出，而尺许晶莹匕首也」（原文即「翻上衣」才露出，日常不可见）
+variants:
+  - id: ink-wash/v4
+    label: 定稿造型（ink-wash v4，审批通过）
+    anchors: {}
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: superseded
+    file: refs/ink-wash/v2.jpg
+  - style: ink-wash
+    version: v3
+    status: superseded
+    file: refs/ink-wash/v3.jpg
+  - style: ink-wash
+    version: v4
+    status: approved
+    file: refs/ink-wash/v4.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T20:47:12.772Z

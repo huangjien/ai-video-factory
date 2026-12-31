@@ -1,0 +1,39 @@
+schema: character-profile/1
+id: yxz_zhuozhe
+name: 捉夜星子的妇人
+identity:
+  era_region: Qing China (Qianlong era), Beijing
+  role: folk practitioner hired to catch the night star; a plumpish middle-aged
+    commoner woman
+anchors:
+  face:
+    value: About 50, round weathered face, sharp focused eyes, calm confident
+      expression, tanned skin, hair in a neat low bun wrapped with a plain dark
+      cloth headwrap
+    basis: inferred
+    note: 原文「捉者一半老妇人耳」；礼待甚厚说明是职业捉手而非法师。
+  costume:
+    value: Deep blue-green commoner's cloth jacket (深青布衣), dark apron skirt,
+      practical flat cloth shoes; thin white silk thread wound around her right
+      little finger (prop, appears from the night scene onward)
+    basis: inferred
+    note: 白丝为道具，入镜晚于定妆；日常服饰干净利落。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Sincere_Adult
+    provider: minimax
+    rate: -4%
+    note: 候选。台词「来了，来了！」低声短促；沉稳成年女声。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: -4%
+    note: 候选，英文版备用。
+variants: []
+references:
+  - style: sketch-dark
+    version: v1
+    status: approved
+    file: refs/sketch-dark/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T17:51:02.433Z

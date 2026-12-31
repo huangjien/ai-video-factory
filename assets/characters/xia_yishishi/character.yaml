@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: xia_yishishi
+name: 异史氏（蒲松龄）
+identity:
+  era_region: 清初淄川（异史氏自况）
+  role: 篇末评者，书斋伏案的老文人，全片唯一以作者身份露脸者
+anchors:
+  face_shape:
+    value: 清瘦老者，长髯灰白，目光温和带戏谑
+    basis: sourced
+    source: 《聊齋志異》卷末「异史氏曰」体例；通行蒲松龄画像为长髯清瘦文人
+  silhouette:
+    value: 伏案执笔，笔尖常悬停，背微弓
+    basis: inferred
+    note: scene_13 侧后方中景的固定姿态。
+  hair:
+    value: 灰白发束髻，网巾
+    basis: inferred
+    note: 清初文人常服发式。
+  costume:
+    value: 深青布袍，领缘磨损；案头油灯一方端砚
+    basis: inferred
+    note: 坐馆教书的老童生装束。
+  props:
+    value: 毛笔、稿纸、油灯、端砚
+    basis: sourced
+    source: 〈俠女〉篇末「异史氏曰」；书斋陈设为改编设定
+variants:
+  - id: ink-wash/v1
+    label: 定稿造型（ink-wash v1，审批通过）
+    anchors: {}
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T20:47:13.659Z

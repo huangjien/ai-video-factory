@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: xhz_chensheng
+name: 陈弼教（字明允）
+identity:
+  era_region: 清初中国，洞庭湖区
+  role: 落魄书生，副将军帐下记室
+anchors:
+  face_shape:
+    value: 清瘦文相，眉目温润，下颌略尖
+    basis: inferred
+    note: 原作不载其貌；穷书生设定
+  silhouette:
+    value: 瘦长身形，微含胸，行走带书卷气
+    basis: inferred
+  hair:
+    value: 网巾束发，青巾包首
+    basis: inferred
+    note: 明末清初士人常服发式
+  age:
+    value: 约二十七八岁
+    basis: inferred
+  costume:
+    value: 洗旧青布直裰，腰束布带，背一只竹编书箱
+    basis: inferred
+  props:
+    value: 金创药小瓶、毛笔
+    basis: sourced
+    source: 原作「攜有金創藥」「題一詩」
+variants: []
+references:
+  - style: rinpa
+    version: v1
+    status: approved
+    file: refs/rinpa/v1.png
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T17:03:23.766Z

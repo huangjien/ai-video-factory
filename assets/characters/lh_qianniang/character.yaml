@@ -1,0 +1,57 @@
+schema: character-profile/1
+id: lh_qianniang
+name: 张倩娘
+identity:
+  era_region: 唐武则天天授三年（692），衡州
+  role: 张镒幼女，端妍绝伦，年约十七八
+anchors:
+  face:
+    value: 鹅蛋脸，眉细长入鬓，杏眼温和，樱唇小而润，肤白；端妍绝伦之相，年约十七八
+    basis: sourced
+    source: 原文「幼女倩娘，端妍绝伦」；年龄为美术推断
+    note: 合体场景要求两个形态同脸——变体只换衣裙，面部锚点逐字一致
+  hair:
+    value: 乌发在脑后盘成单髻（低髻），鬓边一支素银小簪，无金饰，其余乌发分披
+    basis: inferred
+    note: 两个形态（月白/红裙）发式逐字一致；素簪以别于新娘妆
+  silhouette:
+    value: 纤细身形，身量中等，肩窄腰细，站姿安静
+    basis: inferred
+  costume:
+    value: 月白襦裙（裙为近纸白的月白色），袖口青绿缘边，藕荷色披帛，裙裾及踝，白袜皂鞋
+    basis: inferred
+    note: 白衣为魂形态标记，与红裙形态在合体镜头形成红白叠色；夜奔镜头赤足由镜头描述单独指定，不在身份档案内
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Crisp_Girl
+    provider: minimax
+    rate: -3%
+    note: 候选，待人物审批及试听。清亮少女声，配「端妍绝伦」与泣诉「亡命来奔」。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: -3%
+    note: 候选；英文版若立项再定稿。
+variants:
+  - id: lh_qianniang__hongqun
+    label: 病愈更衣（红裙）
+    period: 五年后归衡州
+    anchors:
+      costume:
+        value: 石榴红襦裙，全裙以石榴红为主色（无大块蓝布），银簪与低髻发式和月白形态逐字一致；面色初愈微白
+        basis: inferred
+        note: 仅换衣裙与气色；面部与发式锚点和基础形态逐字一致，合体镜头要求两个形态同脸同发式
+references:
+  - style: watercolor
+    version: v1
+    status: approved
+    file: refs/watercolor/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T09:30:42.688Z
+  - style: watercolor
+    version: v2
+    variant: lh_qianniang__hongqun
+    status: approved
+    file: refs/watercolor/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T09:30:43.000Z

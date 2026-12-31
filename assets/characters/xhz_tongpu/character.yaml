@@ -1,0 +1,33 @@
+schema: character-profile/1
+id: xhz_tongpu
+name: 僮仆
+identity:
+  era_region: 清初，洞庭湖区
+  role: 陈生随身小厮
+anchors:
+  face_shape:
+    value: 圆脸稚气，胆小，遇险先哭
+    basis: inferred
+  silhouette:
+    value: 瘦小，缩肩快步
+    basis: inferred
+  hair:
+    value: 短发留顶髻，布巾扎头
+    basis: inferred
+  age:
+    value: 十五六岁
+    basis: inferred
+  costume:
+    value: 灰蓝短打，挽袖，腰掖汗巾
+    basis: inferred
+  props:
+    value: 无固定道具
+    basis: inferred
+variants: []
+references:
+  - style: rinpa
+    version: v1
+    status: approved
+    file: refs/rinpa/v1.png
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T17:03:24.879Z

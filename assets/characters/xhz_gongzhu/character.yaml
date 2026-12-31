@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: xhz_gongzhu
+name: 公主
+identity:
+  era_region: 清初，洞庭龙宫禁苑
+  role: 龙王之女，禁苑中习猎的少女
+anchors:
+  face_shape:
+    value: 少女圆脸，眼亮有骄气，唇色鲜润
+    basis: inferred
+    note: 原作不载其貌；骄矜少女设定
+  silhouette:
+    value: 娇小轻盈，身姿如燕，动作快而利落
+    basis: sourced
+    source: 原作「輕如飛燕，蹴入雲霄」
+  hair:
+    value: 双鬟髻，缀小红缨
+    basis: inferred
+  age:
+    value: 十四五岁
+    basis: sourced
+    source: 原作「年可十四五」
+  costume:
+    value: 秃袖戎装，紫衣绿腰带，窄袖束腰便于骑射
+    basis: sourced
+    source: 原作「禿袖戎裝」；紫衣绿腰带为画面设定
+  props:
+    value: 弓（猎队场景）、猩红绫巾（题诗信物）
+    basis: sourced
+    source: 原作「拾得紅巾」
+variants: []
+references:
+  - style: rinpa
+    version: v1
+    status: approved
+    file: refs/rinpa/v1.png
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T17:03:23.992Z

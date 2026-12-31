@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: frp_wyz
+name: 万彦斋
+identity:
+  era_region: 清代（乾隆前后），阳羡（宜兴）城乡
+  role: 穷秀才/塾师，本片主角
+anchors:
+  face_shape:
+    value: 四十上下，面瘦颧清，眉目温和坚忍，无须
+    basis: inferred
+    note: 底本不载其貌；塾师文人气 + 能担事的沉静
+  silhouette:
+    value: 清瘦挺直，立姿安稳，拱手礼习惯
+    basis: inferred
+    note: 全片核心姿态——被责问时垂手静立
+  hair:
+    value: 六合一统帽（小帽），束发
+    basis: inferred
+    note: 清代便服通例
+  costume:
+    value: 青布棉袍，布鞋，肩头可沾雪粒
+    basis: sourced
+    source: article scene_2/3（青布棉袍、踏雪）
+  prop:
+    value: 旧书箱、宗祠钥匙
+    basis: sourced
+    source: article scene_3 书箱、scene_9 钥匙
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T13:26:06.440Z

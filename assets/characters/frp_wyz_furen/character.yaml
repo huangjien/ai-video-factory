@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: frp_wyz_furen
+name: 万夫人
+identity:
+  era_region: 清代，阳羡万宅
+  role: 万彦斋之妻，贤淑识大体的主妇
+anchors:
+  face_shape:
+    value: 四十上下主妇，眉目温婉，笑意里带着了然的坚忍
+    basis: inferred
+    note: 底本不载其貌；「固贤淑，无怨言」+ 哂「从井救人」的通透
+  silhouette:
+    value: 端正，系围裙灶间劳作姿态
+    basis: sourced
+    source: article scene_7（围裙、土灶前）
+  hair:
+    value: 圆髻，素银簪
+    basis: inferred
+    note: 清代主妇常髻
+  costume:
+    value: 素褐布袄裙，深色围裙
+    basis: sourced
+    source: article scene_7（系围裙）
+  prop:
+    value: 米缸、手帕（scene_12 绞着手帕）
+    basis: sourced
+    source: article scene_7/12
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T13:26:06.734Z

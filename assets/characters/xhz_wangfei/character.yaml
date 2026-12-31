@@ -1,0 +1,36 @@
+schema: character-profile/1
+id: xhz_wangfei
+name: 王妃（龙妃／猪婆龙）
+identity:
+  era_region: 清初，洞庭龙宫
+  role: 湖君之妃，被救猪婆龙所化
+anchors:
+  face_shape:
+    value: 华贵端丽，凤眼含威，转怒为慈只在一瞬
+    basis: inferred
+    note: 原作不载其貌；王妃气度设定
+  silhouette:
+    value: 高挑丰仪，肩背挺直，步态沉稳如水波不兴
+    basis: inferred
+  hair:
+    value: 高髻金凤钗，鬓角垂珠
+    basis: inferred
+  age:
+    value: 三十余岁
+    basis: inferred
+  costume:
+    value: 碧色宫装，银钩碧箔饰边，纱袖广垂
+    basis: sourced
+    source: 原作「銀鉤碧箔」
+  props:
+    value: 背心一道淡金色旧箭疤（揭盅核心标记，右肩胛下缘）
+    basis: sourced
+    source: 原作「霜痕隱隱，即舊時箭瘡」
+variants: []
+references:
+  - style: rinpa
+    version: v1
+    status: approved
+    file: refs/rinpa/v1.png
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T17:03:24.213Z

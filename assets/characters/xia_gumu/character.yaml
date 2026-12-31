@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: xia_gumu
+name: 顾母
+identity:
+  era_region: 清初金陵（改编设定）
+  role: 顾生之母，年老腿疾（疽生隐处），盼媳心切
+anchors:
+  face_shape:
+    value: 六旬老妇，面容慈祥而疲惫，眉间常带痛色
+    basis: sourced
+    source: 〈俠女〉「母适疽生隐处，宵旦号啕」
+  silhouette:
+    value: 佝偻，多倚坐床头或炕沿，腿部常盖薄被
+    basis: sourced
+    source: 〈俠女〉「女时就榻省视，为之洗创敷药，日三四作」
+  hair:
+    value: 灰白发绾髻，深色布帕包裹
+    basis: inferred
+    note: 清初老妇常服发式。
+  costume:
+    value: 深青灰布袄，补丁干净；床头常置粗陶药碗与布巾
+    basis: inferred
+    note: 贫家老妇，药碗是日常道具。
+  props:
+    value: 粗陶药碗、洗疮布巾、针线笸箩
+    basis: sourced
+    source: 〈俠女〉「见母作衣履，便代缝纫」（针线为家事道具）
+variants:
+  - id: ink-wash/v1
+    label: 定稿造型（ink-wash v1，审批通过）
+    anchors: {}
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T20:47:13.220Z

@@ -1,0 +1,42 @@
+schema: character-profile/1
+id: xia_shaonian
+name: 少年（白狐所化）
+identity:
+  era_region: 清初金陵（改编设定）
+  role: 姿容甚美而意颇儇佻的邻村少年，实为白狐；终被侠女掷刃诛杀，现出狐身
+anchors:
+  face_shape:
+    value: 二十上下，容貌极美，眉梢眼角带轻佻笑意，唇薄
+    basis: sourced
+    source: 〈俠女〉「姿容甚美，意颇儇佻」
+  silhouette:
+    value: 身形修长，倚墙拦路之姿，动作轻浮
+    basis: sourced
+    source: 〈俠女〉「渐以嘲谑」「我来观贞洁人耳」
+  hair:
+    value: 束发，一缕散落额前
+    basis: inferred
+    note: 轻佻气质外化。
+  costume:
+    value: 月白长衫，料子比顾生的细，领缘袖缘一道细提花暗纹——他比穷书生阔绰，来历却说不清；耳上无任何饰物，两耳光洁
+    basis: inferred
+    note: 「诘所自，以『邻村』对」的可疑阔绰。清代男子不戴耳环，绝不画耳饰。
+  props:
+    value: 空手；现原形后为白狐（白狐不做定妆，画面直接出狐身）
+    basis: sourced
+    source: 〈俠女〉「则一白狐身首异处矣」
+variants:
+  - id: ink-wash/v2
+    label: 定稿造型（ink-wash v2，审批通过）
+    anchors: {}
+references:
+  - style: ink-wash
+    version: v1
+    status: superseded
+    file: refs/ink-wash/v1.jpg
+  - style: ink-wash
+    version: v2
+    status: approved
+    file: refs/ink-wash/v2.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T20:47:13.440Z

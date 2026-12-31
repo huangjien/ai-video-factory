@@ -1,0 +1,33 @@
+schema: character-profile/1
+id: xhz_liangzijun
+name: 梁子俊
+identity:
+  era_region: 清初，宦游南服十余年归来
+  role: 陈生童稚之交，宦游归来的老友
+anchors:
+  face_shape:
+    value: 清癯长脸，蓄短须，眼带好奇与惊疑
+    basis: inferred
+  silhouette:
+    value: 偏瘦高，举止是官场历练后的从容
+    basis: inferred
+  hair:
+    value: 网巾束发，鬓角见白
+    basis: inferred
+  age:
+    value: 四十余岁
+    basis: inferred
+  costume:
+    value: 文士常服，深酱色直裰，腰系绦带
+    basis: inferred
+  props:
+    value: 无固定道具
+    basis: inferred
+variants: []
+references:
+  - style: rinpa
+    version: v1
+    status: approved
+    file: refs/rinpa/v1.png
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T17:03:24.659Z

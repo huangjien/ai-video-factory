@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: yxz_yafeng
+name: 小丫鬟
+identity:
+  era_region: Qing China (Qianlong era), Beijing official's mansion
+  role: young maidservant; the one who spots the arrow in the old lady's shoulder
+anchors:
+  face:
+    value: About 13, thin oval face with wide startled eyes, slightly chapped lips,
+      black hair in two small top-knot buns (双丫髻), nervous energy
+    basis: inferred
+    note: 原文「忽一小婢惊指曰」；惊叫是她的关键戏。
+  costume:
+    value: Coarse gray-blue cloth jacket and plain trousers, cloth shoes, simple sash
+    basis: inferred
+    note: 丫鬟粗布衣，无饰。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Crisp_Girl
+    provider: minimax
+    rate: +4%
+    note: 候选。台词「老姨中箭了！」惊叫上扬；清亮少女声，rate 提高显年幼急切。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: +4%
+    note: 候选，英文版备用。
+variants: []
+references:
+  - style: sketch-dark
+    version: v1
+    status: approved
+    file: refs/sketch-dark/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T17:51:02.876Z

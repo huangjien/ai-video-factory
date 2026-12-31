@@ -1,0 +1,41 @@
+schema: character-profile/1
+id: lh_wangzhou
+name: 王宙
+identity:
+  era_region: 唐武则天天授三年（692），衡州；后居蜀五年
+  role: 张镒外甥，太原人，幼聪悟美容范，年约二十
+anchors:
+  face:
+    value: 眉目清朗的青年文士，脸形偏窄，鼻梁直，唇薄，肤白净无须，年约二十
+    basis: sourced
+    source: 原文「幼聪悟，美容范」；年龄为美术推断
+  hair:
+    value: 黑发在头顶束成发髻，整顶罩一只黑色软脚幞头，幞头完全包住发髻与发根，不见发绳发辫，脑后垂两只软脚
+    basis: inferred
+    note: 不留垂背长辫；发式为唐代男子幞头制式
+  silhouette:
+    value: 身量挺拔偏瘦，文士气度，负手而立，肩线舒而不僵
+    basis: inferred
+  costume:
+    value: 青灰蓝色圆领长袍，袍身长及踝、宽袖、下摆如筒裙围合全身（袍内白中单露领口，不穿束脚裤），腰束深色革带，脚穿白袜与黑色无带平底便鞋
+    basis: inferred
+    note: 圆领（盘领）右衽长袍是唐代士人常服；整体是文士装束，非短衫裤的平民劳作装
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Unrestrained_Young_Man
+    provider: minimax
+    rate: -3%
+    note: 候选，待人物审批及试听。任性深情的青年声，配「深恚恨」与「见在舟中」。
+  en-US:
+    voice_id: en-US-AndrewNeural
+    provider: edge
+    rate: -3%
+    note: 候选；英文版若立项再定稿。
+variants: []
+references:
+  - style: watercolor
+    version: v1
+    status: approved
+    file: refs/watercolor/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T09:30:43.310Z

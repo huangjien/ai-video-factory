@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: yxz_laoyi
+name: 老姨（九十余岁祖姨太）
+identity:
+  era_region: Qing China (Qianlong era), Beijing official's mansion
+  role: the master's grandfather's concubine, lives in the back room
+anchors:
+  face:
+    value: About 90+, gaunt hawk-like face ("形似饥鹰"), deep furrows, thin pressed
+      lips, never smiles or speaks, small cloudy eyes, sparse white hair in a
+      low Manchu bun (纂), front figure faces viewer, frail but upright posture
+      seated
+    basis: inferred
+    note: 原文「形似饥鹰，不言不笑」「日坐炕头」。
+  costume:
+    value: Plain dark indigo padded jacket (布袄), dull gray-blue trousers hidden by
+      kang quilt, no jewelry, cloth shoes
+    basis: inferred
+    note: 官宦家祖辈妾室，衣着素旧而非华服。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Humorous_Elder
+    provider: minimax
+    rate: -5%
+    note: 候选。老姨全文无台词（呻吟由旁白转述），仅备用；低哑苍老声线。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: -5%
+    note: 候选，英文版备用。
+variants: []
+references:
+  - style: sketch-dark
+    version: v1
+    status: approved
+    file: refs/sketch-dark/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T17:51:01.994Z

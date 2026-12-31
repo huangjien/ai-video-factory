@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: frp_guaxiu
+name: 顾阿秀
+identity:
+  era_region: 元至正年间，圌山—运河船埠
+  role: 船户，劫盗主谋，本片反派
+anchors:
+  face_shape:
+    value: 面黑颧高，浓眉凶目，短髭无须，五十上下
+    basis: inferred
+    note: 原作不载其貌；按江湖船户反派通貌设定
+  silhouette:
+    value: 矮壮敦实，水手罗圈步
+    basis: inferred
+    note: 「兄弟以操舟為業」的体力劳动者体格
+  hair:
+    value: 青布裹巾，鬓发粗硬
+    basis: inferred
+    note: 劳作者裹巾；不加冠
+  costume:
+    value: 褐色短打布衫，布带绑腿草鞋
+    basis: inferred
+    note: 与崔英的文士襕衫形成阶层对照
+  prop:
+    value: 船篙缆绳；不佩刀剑
+    basis: sourced
+    source: 原文「飲器皆金銀」起念、article scene_13/14 赃物清点
+variants: []
+references:
+  - style: gongbi
+    version: v3
+    status: approved
+    file: refs/gongbi/v3.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-30T22:33:41Z

@@ -1,0 +1,35 @@
+schema: character-profile/1
+id: frp_wyz_zuzhang
+name: 族长
+identity:
+  era_region: 清代，阳羡万氏宗族
+  role: 族中长老，识大体的裁决者
+anchors:
+  face_shape:
+    value: 六七十岁，白须垂胸，面阔目长，神情沉厚
+    basis: inferred
+    note: 底本不载其貌；「素知公长者」的明理长者相
+  silhouette:
+    value: 略佝偻而气度沉稳，拄杖缓步
+    basis: inferred
+    note: 长老体态
+  hair:
+    value: 白须，瓜皮帽
+    basis: inferred
+    note: 清代老年男性通例
+  costume:
+    value: 深酱色缎面棉袍，黑马褂
+    basis: inferred
+    note: 与青布棉袍的贫士形成衣料对照
+  prop:
+    value: 花杖（拐杖）、油灯下密谈
+    basis: sourced
+    source: article scene_12（堂屋夜谈）
+variants: []
+references:
+  - style: ink-wash
+    version: v1
+    status: approved
+    file: refs/ink-wash/v1.jpg
+    reviewedBy: 用户
+    reviewedAt: 2026-12-31T13:26:07.324Z

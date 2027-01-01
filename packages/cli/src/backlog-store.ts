@@ -164,6 +164,15 @@ export interface BacklogEntry {
     absolute_by?: Record<string, number>;
     absolute_spread?: number;
   };
+  /** Scheduling hold: the entry is not pickable and not judgeable before
+   *  this date (`video backlog record <id> --deferred-until 2027-01-21`).
+   *  The pick paths skip it and the judge never ranks it, so an
+   *  operator's "推迟、auto 不选" note becomes machine-checked instead
+   *  of prose. Date-only strings parse as UTC midnight, so `2027-01-21`
+   *  clears at 08:00 Beijing time that morning. A past date (or any
+   *  unparseable one — fail-open, same as a missing field) un-holds the
+   *  entry. */
+  deferred_until?: string;
 }
 
 export interface BacklogStore {
@@ -671,7 +680,8 @@ export function topJudgeScored(store: BacklogStore): BacklogEntry | undefined {
     .filter(
       (entry) =>
         (entry.status === "idea" || entry.status === "proposed") &&
-        entry.judge !== undefined,
+        entry.judge !== undefined &&
+        !isDeferred(entry),
     )
     .sort(
       (a, b) => b.judge!.score - a.judge!.score || a.id.localeCompare(b.id),
@@ -690,20 +700,47 @@ export function topEligibleScored(
       (entry) =>
         (entry.status === "idea" || entry.status === "proposed") &&
         entry.judge !== undefined &&
-        entry.judge.eligible !== false,
+        entry.judge.eligible !== false &&
+        !isDeferred(entry),
     )
     .sort(
       (a, b) => b.judge!.score - a.judge!.score || a.id.localeCompare(b.id),
     )[0];
 }
 
+/** Whether the entry is under a scheduling hold (`deferred_until` in the
+ *  future). Unparseable dates fail open: a broken hold must not swallow
+ *  an idea forever — the prose note next to it still says what was meant. */
+export function isDeferred(entry: BacklogEntry, now: number = Date.now()): boolean {
+  if (entry.deferred_until === undefined) return false;
+  const until = Date.parse(entry.deferred_until);
+  return Number.isFinite(until) && until > now;
+}
+
+/** Open entries under a scheduling hold, oldest hold first — what the
+ *  pick refused and why. */
+export function deferredOpenEntries(
+  store: BacklogStore,
+  now: number = Date.now(),
+): BacklogEntry[] {
+  return store.ideas
+    .filter(
+      (entry) =>
+        (entry.status === "idea" || entry.status === "proposed") &&
+        isDeferred(entry, now),
+    )
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
 /** True when open, scored entries exist but every one of them was judged
- *  a retell or duplicate — the backlog is empty of producible ideas. */
+ *  a retell or duplicate — the backlog is empty of producible ideas.
+ *  Deferred entries are held, not retold, so they never count here. */
 export function hasScoredEntries(store: BacklogStore): boolean {
   return store.ideas.some(
     (entry) =>
       (entry.status === "idea" || entry.status === "proposed") &&
-      entry.judge !== undefined,
+      entry.judge !== undefined &&
+      !isDeferred(entry),
   );
 }
 
@@ -716,7 +753,8 @@ export function judgeableEntries(store: BacklogStore): BacklogEntry[] {
   return store.ideas.filter(
     (entry) =>
       (entry.status === "idea" || entry.status === "proposed") &&
-      entry.judge === undefined,
+      entry.judge === undefined &&
+      !isDeferred(entry),
   );
 }
 

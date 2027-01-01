@@ -365,11 +365,17 @@ async function renderWithBrowser(
     const browser = await pool.get();
     const started = Date.now();
     try {
+      // VF_RENDER_LOG=verbose surfaces Chrome's own stderr — the only way
+      // to see WHY a page dies when a render crashes with "Target closed".
+      const logLevel = process.env.VF_RENDER_LOG === "verbose"
+        ? ("verbose" as const)
+        : ("info" as const);
       const composition = await selectComposition({
         serveUrl,
         id: "video-factory",
         inputProps: { renderPlan: plan },
         puppeteerInstance: browser,
+        logLevel,
       });
       await renderMedia({
         composition,
@@ -379,6 +385,7 @@ async function renderWithBrowser(
         inputProps: { renderPlan: plan },
         overwrite: true,
         puppeteerInstance: browser,
+        logLevel,
       });
       return;
     } catch (err) {
@@ -809,11 +816,61 @@ function findFontFile(
   return null;
 }
 
+/** The whole renderPlan reaches the headless page through ONE CDP
+ *  injection (`Page.addScriptToEvaluateOnNewDocument`). A ~110 MB payload
+ *  — 21 overnight-run stills × 4 MB, observed on 续黄粱 2026-12-31 —
+ *  kills the page's renderer process before the first frame, and the
+ *  render dies with "Target closed". Scenes draw at 1080p, so any still
+ *  above this cap is recompressed to a 1920px q82 JPEG first: visually
+ *  identical at render resolution, ~1/8 the bytes. */
+const INLINE_IMAGE_BYTE_CAP = 1_500_000;
+
 /** File path → `data:<mime>;base64,…` for the headless browser. */
 async function toDataUrl(file: string): Promise<string> {
-  const bytes = await readFile(file);
-  const mime = imageMime(path.extname(file).toLowerCase());
-  return `data:${mime};base64,${Buffer.from(bytes).toString("base64")}`;
+  let bytes = await readFile(file);
+  let mime = imageMime(path.extname(file).toLowerCase());
+  if (bytes.length > INLINE_IMAGE_BYTE_CAP && mime !== "image/svg+xml") {
+    bytes = await recompressForInline(file);
+    mime = "image/jpeg";
+  }
+  return `data:${mime};base64,${bytes.toString("base64")}`;
+}
+
+const runSips = promisify(execFile);
+
+/** Shrink an oversized still to a 1920px q82 JPEG via macOS `sips`.
+ *  The source is copied to a private temp dir (sips needs --out, and the
+ *  asset on disk must stay untouched). Non-darwin hosts have no
+ *  recompressor here — fail loudly with the fix, instead of crashing the
+ *  browser with an opaque "Target closed". */
+async function recompressForInline(file: string) {
+  if (process.platform !== "darwin") {
+    throw new Error(
+      `${file} exceeds the inline image cap (${INLINE_IMAGE_BYTE_CAP} bytes) and recompression needs macOS sips — regenerate the still at ≤1080p or trim the renderPlan`,
+    );
+  }
+  const dir = await mkdtemp(path.join(tmpdir(), "video-inline-"));
+  try {
+    const src = path.join(dir, path.basename(file));
+    const out = path.join(dir, "inline.jpg");
+    await writeFile(src, await readFile(file));
+    await runSips("sips", [
+      "-s",
+      "format",
+      "jpeg",
+      "-s",
+      "formatOptions",
+      "82",
+      "--resampleHeightWidthMax",
+      "1920",
+      src,
+      "--out",
+      out,
+    ]);
+    return await readFile(out);
+  } finally {
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
+  }
 }
 
 /** A font file → a data URL the browser can register as a FontFace. */

@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: xh_nv
+name: 甘州女（曾孝廉转世）
+identity:
+  era_region: 清代甘州，乞家至顾秀才家
+  role: 曾孝廉转世之身；受鞭、拒恶少、蒙冤凌迟
+anchors:
+  face:
+    value: About 15-16, thin pale oval face, frightened large dark eyes, chapped
+      lips, sparse thin hair combed into a single plain bun, a faint bruise
+      shadow at the cheekbone
+    basis: inferred
+    note: 原文「十九岁? 」为「十四岁卖与顾秀才作妾」；转世与前生为同一魂魄、不同身份。
+  costume:
+    value: Washed-out pale lotus-pink coarse cloth jacket (藕色布衫), dark skirt with
+      patches, no jewelry, cotton shoes worn through at the toe
+    basis: inferred
+    note: s16-19 四场连续同一人。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Crisp_Girl
+    provider: minimax
+    rate: -3%
+    note: 候选。台词「九幽十八狱，也没有人间这般黑暗」喊冤；清亮悲切少女声。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: -3%
+    note: 候选，英文版备用。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T20:07:00.778Z

@@ -77,6 +77,7 @@ vi.mock("@video/workflow", () => ({
 }));
 
 import {
+  oldestOpenId,
   pickTopOpenId,
   runBacklogAuto,
   stageTook,
@@ -251,6 +252,41 @@ function seedStoryboard(slug: string, durations: number[]): void {
     `scenes:\n${durations.map((d) => `  - duration: ${d}`).join("\n")}\n`,
   );
 }
+
+describe("oldestOpenId — the unranked fallback", () => {
+  const base = {
+    topic: "t",
+    source: "manual",
+    created: "2026-12-31",
+  };
+  const scored = (id: string, score: number) => ({
+    id,
+    ...base,
+    status: "idea" as const,
+    judge: { score, rank: 1, eligible: true, judged_at: "2026-12-31" },
+  });
+
+  it("skips a deferred entry even when it is the oldest open one", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push(
+      {
+        ...scored("2026-12-01-a-held", 100),
+        deferred_until: "2099-01-01",
+      },
+      scored("2026-12-02-b-open", 50),
+    );
+    expect(oldestOpenId(store)).toBe("2026-12-02-b-open");
+  });
+
+  it("an expired hold un-holds the entry", () => {
+    const store = initBacklogStore(repoRoot);
+    store.ideas.push({
+      ...scored("2026-12-01-a-expired", 100),
+      deferred_until: "2020-01-01",
+    });
+    expect(oldestOpenId(store)).toBe("2026-12-01-a-expired");
+  });
+});
 
 describe("fetchMiniMaxQuota", () => {
   it("returns the general-bucket window percentages", async () => {
@@ -1057,8 +1093,6 @@ describe("runBacklogAuto — the pipeline", () => {
       "bili-zh",
       "yt-zh",
       "yt-en",
-      "douyin-zh",
-      "douyin-en",
     ]);
 
     // One lane failing must not fail the run — the MP4s exist, uploads
@@ -1072,8 +1106,6 @@ describe("runBacklogAuto — the pipeline", () => {
       "bili-zh",
       "yt-zh",
       "yt-en",
-      "douyin-zh",
-      "douyin-en",
     ]);
     expect(consoleErrors.join("\n")).toMatch(
       /publish-yt-zh failed .* non-fatal/,
@@ -1140,7 +1172,7 @@ describe("runBacklogAuto — the pipeline", () => {
     expect(entry?.links).toMatchObject({
       "bili-zh": "https://www.bilibili.com/video/BV1ZhLink",
       "yt-zh": "https://youtu.be/ZhVid123",
-      "douyin-zh": "https://v.douyin.com/zh1",
+      // douyin-zh suspended 2027-01-01 — the lane no longer publishes or records.
       "wechat-zh": "https://weixin.qq.com/sph/WechatZhLink",
     });
     // The public lanes also stamp the publish receipts.

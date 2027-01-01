@@ -50,6 +50,7 @@ vi.mock("@video/qa", () => ({
 import {
   publishWechat,
   registerWechat,
+  wechatAuthExpired,
   wechatPreflight,
   wechatUploadTitle,
 } from "./wechat-command.js";
@@ -515,5 +516,131 @@ describe("publishWechat", () => {
     await expect(publishWechat("demo", { cwd: root })).rejects.toThrow(
       /发布进程未完成/,
     );
+  });
+
+  it("refreshes the session and retries when the uploader reports a dead session", async () => {
+    const { root, proj } = mkFixture();
+    writeYouTubeCover(proj);
+    const cookie = stubCookie(true);
+    vi.stubEnv("WECHAT_PYTHON", "python3");
+    vi.stubEnv("WECHAT_REFRESH_PYTHON", "python3");
+    let uploadFailed = false;
+    execFileMock.mockImplementation(
+      (file: string, args: string[], _opts: unknown, cb: unknown) => {
+        const callback = cb as (
+          err: Error | null,
+          out: { stdout: string | Buffer; stderr: string },
+        ) => void;
+        const isUpload = args[0]!.endsWith("wechat-upload.py");
+        if (file === "python3" && isUpload && !uploadFailed) {
+          uploadFailed = true;
+          callback(
+            Object.assign(new Error("exit 1"), {
+              stderr:
+                "微信视频号阶段 /auth/auth_data 未完成（RuntimeError，errCode=300334）。",
+            }),
+            { stdout: "", stderr: "" },
+          );
+          return;
+        }
+        callback(null, { stdout: "上传完成 item_id=9", stderr: "" });
+      },
+    );
+    captureConsole();
+    await publishWechat("demo", { cwd: root });
+
+    // python call #1 = failed upload, #2 = cookie refresh, #3 = retried upload.
+    expect(execFileMock.mock.calls).toHaveLength(3);
+    const refreshArgs = execFileMock.mock.calls[1] as [string, string[]];
+    expect(refreshArgs[1][0]).toMatch(/scripts[\\/]wechat-cookie-refresh\.py$/);
+    expect(refreshArgs[1]).toContain("300");
+    const retryArgs = execFileMock.mock.calls[2] as [string, string[]];
+    expect(retryArgs[1][1]).toBe(path.join(proj, "wechat"));
+    expect(retryArgs[1][2]).toBe(cookie);
+    expect(consoleOutput.join("\n")).toMatch(/自动刷新后重试/);
+    expect(consoleOutput.join("\n")).toContain("上传完成 item_id=9");
+  });
+
+  it("gives up after 3 auth retries and surfaces the auth error", async () => {
+    const { root, proj } = mkFixture();
+    writeYouTubeCover(proj);
+    stubCookie(true);
+    vi.stubEnv("WECHAT_PYTHON", "python3");
+    vi.stubEnv("WECHAT_REFRESH_PYTHON", "python3");
+    execFileMock.mockImplementation(
+      (file: string, args: string[], _opts: unknown, cb: unknown) => {
+        const callback = cb as (
+          err: Error | null,
+          out: { stdout: string | Buffer; stderr: string },
+        ) => void;
+        if (file === "python3" && args[0]!.endsWith("wechat-upload.py")) {
+          callback(
+            Object.assign(new Error("exit 1"), {
+              stderr:
+                "微信视频号阶段 /auth/auth_data 未完成（RuntimeError，errCode=300334）。",
+            }),
+            { stdout: "", stderr: "" },
+          );
+          return;
+        }
+        // Refresh "succeeds" but the session keeps dying upstream.
+        callback(null, { stdout: "", stderr: "" });
+      },
+    );
+    await expect(publishWechat("demo", { cwd: root })).rejects.toThrow(
+      /errCode=300334/,
+    );
+    const uploads = execFileMock.mock.calls.filter((c) => {
+      const [file, args] = c as [string, string[]];
+      return file === "python3" && args[0]!.endsWith("wechat-upload.py");
+    });
+    expect(uploads).toHaveLength(4); // 1 initial + 3 refresh-retries
+  });
+
+  it("fails with a clear message when the refresh cannot restore the session", async () => {
+    const { root, proj } = mkFixture();
+    writeYouTubeCover(proj);
+    stubCookie(true);
+    vi.stubEnv("WECHAT_PYTHON", "python3");
+    vi.stubEnv("WECHAT_REFRESH_PYTHON", "python3");
+    execFileMock.mockImplementation(
+      (file: string, args: string[], _opts: unknown, cb: unknown) => {
+        const callback = cb as (
+          err: Error | null,
+          out: { stdout: string | Buffer; stderr: string },
+        ) => void;
+        if (file === "python3" && args[0]!.endsWith("wechat-upload.py")) {
+          callback(
+            Object.assign(new Error("exit 1"), {
+              stderr:
+                "微信视频号阶段 /auth/auth_data 未完成（RuntimeError，errCode=300334）。",
+            }),
+            { stdout: "", stderr: "" },
+          );
+          return;
+        }
+        callback(
+          Object.assign(new Error("exit 3"), { stderr: "扫码未完成" }),
+          { stdout: "", stderr: "" },
+        );
+      },
+    );
+    await expect(publishWechat("demo", { cwd: root })).rejects.toThrow(
+      /自动刷新失败[\s\S]*扫码未完成/,
+    );
+    expect(execFileMock.mock.calls).toHaveLength(2); // upload + one refresh
+  });
+});
+
+describe("wechatAuthExpired", () => {
+  it("matches only the refreshable auth codes", () => {
+    expect(
+      wechatAuthExpired(
+        "微信视频号阶段 /auth/auth_data 未完成（RuntimeError，errCode=300334）。",
+      ),
+    ).toBe(true);
+    expect(wechatAuthExpired("接口失败 errCode=300333")).toBe(true);
+    expect(wechatAuthExpired("接口失败 errCode=300002")).toBe(false);
+    expect(wechatAuthExpired(undefined)).toBe(false);
   });
 });

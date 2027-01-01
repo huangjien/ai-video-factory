@@ -10280,6 +10280,47 @@ ideas:
     drafted_at: 2026-12-24T16:28:14.413Z
     progress:
       closed: 2026-12-24T16:36:07.956Z
+  - id: 2026-12-21-造畜-蒲松龄
+    topic: 《造畜》｜蒲松龄
+    status: drafted
+    source: harvest:聊斋志异/维基文库
+    created: 2026-12-21
+    lang: zh-CN
+    kind: novel
+    duration: 125
+    anchors:
+      - 造畜
+    note: 扬州客店来了五头驴，客人临走特意叮嘱别给吃喝。保留开篇对骗术的交代，随后跟着店主从日头下走到水槽边。 按原文顺序揭晓，采用现代白话。底本
+      https://zh.wikisource.org/wiki/聊齋志異/第02卷#造畜
+    judge:
+      score: 58
+      absolute: 83
+      absolute_by:
+        glm: 78
+        minimax: 88
+      absolute_spread: 10
+      rank: 8
+      eligible: true
+      judged_at: 2026-12-29T11:51:56.289Z
+    drafting_at: 2026-12-31T21:16:03.738Z
+    project: 造畜-蒲松龄
+    drafted_at: 2026-12-31T21:21:59.049Z
+    progress:
+      script-review: 2026-12-31T21:53:42.141Z
+      characters: 2026-12-31T21:53:42.141Z
+      storyboard-frames: 2026-12-31T22:03:09.938Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T22:23:40.712Z"}'
+      make-zh: 2026-12-31T22:07:55.980Z
+      publish-bili-zh: 2027-01-01T05:48:11.128Z
+      publish-zh: 2027-01-01T05:48:11.128Z
+      publish-yt-zh: 2027-01-01T05:48:54.529Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-31T22:23:51.775Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1kR2hzfEUa
+      yt-zh: https://youtu.be/nuUxrqLfssc
   - id: 2026-12-21-蛰龙-蒲松龄
     topic: 《蛰龙》｜蒲松龄
     status: dropped
@@ -10560,7 +10601,8 @@ ideas:
       - 袁郊
       - 《甘泽谣》
     kind: novel
-    progress: {}
+    progress:
+      closed: true
     duration: 210
     judge:
       score: 91
@@ -10574,6 +10616,16 @@ ideas:
       judged_at: 2026-12-25T17:49:14.684Z
     project: 一名婢女一夜往返七百里-如何让一场藩镇兵祸消失
     drafted_at: 2026-12-29T01:23:17.297Z
+    links:
+      yt-zh: https://youtu.be/SoeGB4UThZU
+      bili-zh: https://www.bilibili.com/video/BV1Xw2AzhEf7
+    publish:
+      - lane: yt-zh
+        url: https://youtu.be/SoeGB4UThZU
+        at: 2026-12-29T00:00:00.000Z
+      - lane: bili-zh
+        url: https://www.bilibili.com/video/BV1Xw2AzhEf7
+        at: 2026-12-29T00:00:00.000Z
   - id: 2026-12-25-日本名篇-山月记-的原型-为什么是一篇无人讲的唐传奇
     topic: 日本名篇《山月记》的原型，为什么是一篇无人讲的唐传奇？
     status: drafted
@@ -10588,7 +10640,8 @@ ideas:
       - 中岛敦
       - 《山月记》
     kind: novel
-    progress: {}
+    progress:
+      closed: true
     duration: 210
     judge:
       score: 89
@@ -10602,6 +10655,16 @@ ideas:
       judged_at: 2026-12-29T11:51:56.289Z
     project: 日本名篇-山月记-的原型-为什么是一篇无人讲的唐传奇
     drafted_at: 2026-12-29T13:59:43.574Z
+    links:
+      yt-zh: https://youtu.be/98V9R-WAAlI
+      bili-zh: https://www.bilibili.com/video/BV13G2Tz3EmZ
+    publish:
+      - lane: yt-zh
+        url: https://youtu.be/98V9R-WAAlI
+        at: 2026-12-29T00:00:00.000Z
+      - lane: bili-zh
+        url: https://www.bilibili.com/video/BV13G2Tz3EmZ
+        at: 2026-12-29T00:00:00.000Z
   - id: 2026-12-25-安徒生最黑暗的一篇-影子为什么能处死自己的主人
     topic: 安徒生最黑暗的一篇：影子为什么能处死自己的主人？
     status: drafted
@@ -10781,6 +10844,7 @@ ideas:
       make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-29T09:26:36.584Z"}'
       make-zh: 2026-12-29T09:29:02.840Z
       publish-yt-zh: 2026-12-29T11:16:52.463Z
+      closed: true
     duration: 210
     judge:
       score: 74
@@ -10799,6 +10863,16 @@ ideas:
       sfx: real
       voice: single
       at: 2026-12-29T09:29:02.880Z
+    links:
+      yt-zh: https://youtu.be/3nmqEilikKk
+      bili-zh: https://www.bilibili.com/video/BV1eY2Mz1EKW
+    publish:
+      - lane: yt-zh
+        url: https://youtu.be/3nmqEilikKk
+        at: 2026-12-29T00:00:00.000Z
+      - lane: bili-zh
+        url: https://www.bilibili.com/video/BV1eY2Mz1EKW
+        at: 2026-12-29T00:00:00.000Z
   - id: 2026-12-25-一句耳语让少女一次次敢跳悬崖-少年到底说了什么
     topic: 一句耳语让少女一次次敢跳悬崖——少年到底说了什么？
     status: drafted
@@ -15520,6 +15594,28 @@ ideas:
         publishedAt: 2026-12-29T17:39:00.103Z
     progress:
       closed: 2026-12-29T17:44:13.985Z
+  - id: 2026-12-29-父亲冤死官府不管-她为什么选择去做戏子
+    topic: 父亲冤死官府不管，她为什么选择去做戏子？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《商三官》：女扮优伶近仇人身侧的复仇叙事
+    anchors:
+      - 商三官,蒲松龄,聊斋志异,复仇
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 50
+      absolute: 82
+      absolute_by:
+        minimax: 84
+        glm: 79
+      absolute_spread: 5
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    drop_reason: judge score <60 — 2026-12-31 用户指令批量清除
   - id: 2026-12-29-猎户明知赴死-为什么还替恩人出手
     topic: 猎户明知赴死，为什么还替恩人出手？
     status: dropped
@@ -15542,6 +15638,28 @@ ideas:
       eligible: true
       judged_at: 2026-12-29T14:21:05.496Z
     drop_reason: 评审低分（<45）清理：叙事弧或钩子强度不足（2026-12-29 批次）
+  - id: 2026-12-29-逃婚的秀秀为什么在夫妻重逢时露出真身
+    topic: 逃婚的秀秀为什么在夫妻重逢时露出真身？
+    status: dropped
+    source: manual
+    created: 2026-12-29
+    note: 《碾玉观音》：话本人鬼恋叙事，宋民间文学冷门名篇
+    anchors:
+      - 碾玉观音,璩秀秀,崔宁,京华话本
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 50
+      absolute: 82
+      absolute_by:
+        minimax: 86
+        glm: 78
+      absolute_spread: 8
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-29T14:21:05.496Z
+    drop_reason: judge score <60 — 2026-12-31 用户指令批量清除
   - id: 2026-12-30-席方平-阴间告状-从城隍告到阎王
     topic: 席方平：阴间告状，从城隍告到阎王
     status: drafted
@@ -15656,6 +15774,150 @@ ideas:
         source: https://weixin.qq.com/sph/AJ9ZiUUFG
         videoId: export/UzFfBgAAxPmSTA1HWkbXkszT4DCaLey8-9lDDS3pC9ykk5D_qg
         visible: 1
+  - id: 2026-12-30-续黄粱-梦里做贪官-一觉醒来坟头草
+    topic: 续黄粱｜蒲松龄·清代
+    status: drafted
+    source: manual
+    created: 2026-12-30
+    note: 书生梦中享尽荣华也受尽现世报，因果闭环的单线讽刺弧
+    kind: novel
+    judge:
+      score: 56
+      absolute: 79
+      absolute_by:
+        glm: 83
+        minimax: 74
+      absolute_spread: 9
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+    content: |-
+      《续黄粱》蒲松龄《聊斋志异》卷四，底本：维基文库《聊齋志異/第04卷》（青柯亭系统简体页），2026-12-31 抓取。
+
+      福建曾孝廉，捷南宫时，与二三同年，遨游郭外。闻毗卢禅院寓一星者，往诣问卜。入揖而坐。星者见其意气扬扬，稍佞谀之。曾摇箑微笑，便问：“有蟒玉分否？”星者曰：“二十年太平宰相。”曾大悦，气益高。 
+      值小雨，乃与游侣避雨僧舍。舍中一老僧，深目高鼻，坐蒲团上，淹蹇不为礼。众一举手，登榻自话，群以宰相相贺。曾心气殊高，便指同游曰：“某为宰相时，推张年丈作南抚，家中表为参、游，我家老苍头亦得小千把，余愿足矣。”一座大笑。 
+      俄闻门外雨益倾注，曾倦伏榻间。忽见有二中使，赍天子手诏，召曾太师决国计。曾得意荣宠，亦乌知其非有也，疾趋入朝。天子前席，温语良久，命三品以下，听其黜陟，不必奏闻。即赐蟒服一袭，玉带一围，名马二匹。曾被服稽拜以出。入家，则非旧所居第，绘栋雕榱，穷极壮丽，自亦不解何以遽至于此。然拈须微呼，则应诺雷动。俄而公卿赠海物，伛偻足恭者叠出其门。六卿来，倒屣而迎；侍郎辈，揖与语；下此者，颔之而已。晋抚馈女乐十人，皆是好女子，其尤者为袅袅，为仙仙，二人尤蒙宠顾。科头休沐，日事声歌。一日，念微时尝得邑绅王子良周济，我今置身青云，渠尚磋跎仕路，何不一引手？早旦一疏，荐为谏议，即奉谕旨，立行擢用。又念郭太仆曾睚眦我，即传吕给谏及侍御陈昌等，授以意旨；越日，弹章交至，奉旨削职以去。恩怨了了，颇快心意。偶出郊衢，醉人适触卤簿，即遣人缚付京尹，立毙杖下。接第连阡者，皆畏势献沃产，自此富可埒国。无何而袅袅、仙仙，以次殂谢，朝夕遐想，忽忆曩年见东家女绝美，每思购充媵御，辄以绵薄违宿愿，今日幸可适志。乃使干仆数辈，强纳资于其家。俄顷藤舆舁至，则较之昔望见时尤艳绝也。自顾生平，于愿斯足。 
+      又逾年，朝士窃窃，似有腹非之者，然揣其意，各为立仗马，曾亦高情盛气，不以置怀。有龙图学士包拯上疏，其略曰：“窃以曾某，原一饮赌无赖，市井小人。一言之合，荣膺圣眷，父紫儿朱，恩宠为极。不思捐躯摩顶，以报万一，反恣胸臆，擅作威福。可死之罪，擢发难数！朝廷名器，居为奇货，量缺肥瘠，为价重轻。因而公卿将士，尽奔走于门下，估计夤缘，俨如负贩，仰息望尘，不可算数。或有杰士贤臣，不肯阿附，轻则置之闲散。重则褫以编氓。甚且一臂不袒，辄许鹿马之奸；片语方干，远窜豺狼之地。朝士为之寒心，朝廷因而孤立。又且平民膏腴，任肆蚕食；良家女子，强委禽妆。沴气冤氛，暗无天日！奴仆一到，则守、令承颜；书函一投，则司、院枉法。或有厮养之儿，瓜葛之亲，出则乘传，风行雷动。地方之供给稍迟，马上之鞭挞立至。荼毒人民，奴隶官府，扈从所临，野无青草。而某方炎炎赫赫，怙宠无悔。召对方承于阙下，萋菲辄进于君前；委蛇才退于自公，声歌已起于后苑。声色狗马，昼夜荒淫；国计民生，罔存念虑。世上宁有此宰相乎！内外骇讹，人情汹汹。若不急加斧锧之诛，势必酿成操、莽之祸。臣拯夙夜抵惧，不敢宁处，冒死列款，仰达宸听。伏祈断奸佞之头，籍贪冒之产，上回天怒，下快舆情。如果臣言虚谬，刀锯鼎镬，即加臣身。”云云。疏上，曾闻之气魄悚骇，如饮冰水。幸而皇上优容，留中不发。又继而科、道、九卿，文章劾奏，即昔之拜门墙、称假父者，亦反颜相向。奉旨籍家，充云南军。子任平阳太守，已差员前往提问。 
+      曾方闻旨惊怛，旋有武士数十人，带剑操戈，直抵内寝，褫其衣冠，与妻并系。俄见数夫运资于庭，金银钱钞以数百万，珠翠瑙玉数百斛，幄幕帘榻之属，又数千事，以至儿襁女舄，遗坠庭阶。曾一一视之。酸心刺目。又俄而一人掠美妾出，披发娇啼，玉容无主。悲火烧心，含愤不敢言。俄楼阁仓库，并已封志，立叱曾出。监者牵罗曳而出，夫妻吞声就道，求一下驷劣车，少作代步，亦不可得。十里外，妻足弱，欲倾跌，曾时以一手相攀引。又十余里，己亦困惫。欻见高山，直插云汉，自忧不能登越，时挽妻相对泣。而监者狞目来窥，不容稍停驻。又顾斜日已坠，尤可投止，不得已，参差蹩躠而行。比至山腰，妻力已尽。泣坐路隅。曾亦憩止，任监者叱骂。 
+      忽闻百声齐噪，有群盗各操利刃，跳梁而前。监者大骇，逸去。曾长跪告曰：“孤身远谪，囊中无长物。”哀求宥免。群盗裂眦宣言：“我辈皆被害冤民，只乞得佞贼头，他无索取。”曾怒叱曰：“我虽待罪，乃朝廷命官，贼子何敢尔！”贼亦怒，以巨斧挥曾项，觉头堕地作声。 
+      魂方骇疑，即有二鬼来反接其手，驱之行。行逾数刻，入一都会。顷之，睹宫殿，殿上一丑形王者，凭几决罪福。曾前匍伏请命，王者阅卷，才数行，即震怒曰：“此欺君误国之罪，宜置油鼎！”万鬼群和，声如雷霆。即有巨鬼捽至墀下，见鼎高七尺已来，四围炽炭，鼎足皆赤。曾觳觫哀啼，窜迹无路。鬼以左手抓发，右手握踝，抛置鼎中。觉块然一身，随油波而上下，皮肉焦灼，痛彻于心，沸油入口，煎烹肺腑。念欲速死，而万计不能得死。约食时，鬼方以巨叉取曾，复伏堂下。王又检册籍，怒曰：“倚势凌人，合受刀山狱！”鬼复捽去。见一山，不甚广阔，而峻削壁立，利刃纵横，乱如密笋。先有数人罥肠刺腹于其上，呼号之声，惨绝心目。鬼促曾上，曾大哭退缩。鬼以毒锥刺脑，曾负痛乞怜。鬼怒，捉曾起，望空力掷。觉身在云霄之上，晕然一落，刃交于胸，痛苦不可言状，又移时，身驱重赘，刀孔渐阔，忽焉脱落，四支蠖屈。鬼又逐以见王。王命会计生平卖爵鬻名，枉法霸产，所得金钱几何。即有盨须人持筹握算，曰：“二百二十一万。”王曰：“彼既积来，还令饮去！”少间，取金钱堆阶上如丘陵，渐入铁釜，熔以烈火。鬼使数辈，更相以杓灌其口，流颐则皮肤臭裂，入喉则脏腑腾沸。生时患此物之少，是时患此物之多也。半日方尽。 
+      王者令押去甘州为女。行数步，见架上铁梁，围可数尺，绾一火轮，其大不知几百由旬，焰生五采，光耿云霄。鬼挞使登轮。方合眼跃登，则轮随足转，似觉倾坠，遍体生凉。开目自顾，身已婴儿，而又女也。视其父母，则悬鹑败絮；土室之中，瓢杖犹存。心知为乞人子，日随乞儿托钵，腹辘辘不得一饱。著败衣，风常刺骨。十四岁，鬻与顾秀才备媵妾，衣食粗足自给。而冢室悍甚，日以鞭棰从事，辄用赤铁烙胸乳。幸良人颇怜爱，稍自宽慰。东邻恶少年，忽逾墙来逼与私，乃自念前身恶孽，已被鬼责，今那得复尔。于是大声疾呼，良人与嫡妇尽起，少年始窜去。一日，秀才宿诸其室，枕上喋喋，方自诉冤苦；忽震厉一声，室门大辟，有两贼持刀入，竟决秀才首，囊括衣物。团伏被底，不敢作声。既而贼去，乃喊奔嫡室。嫡大惊，相与泣验。遂疑妾以奸夫杀良人，状白刺史。刺史严鞫，竟以酷刑诬服，律拟凌迟处死，絷赴刑所。胸中冤气扼塞，距踊声屈，觉九幽十八狱无此黑黯也。正悲号间，闻游者呼曰：“梦魇耶？”豁然而寤，见老僧犹跏趺座上。同侣竞相谓曰：“日暮腹枵，何久酣睡？”曾乃惨淡而起。僧微笑曰：“宰相之占验否？”曾益惊异，拜而请教。僧曰：“修德行仁，火坑中有青连也。山僧何知焉。”曾胜气而来，不觉丧气而返。台阁之想由此淡焉。后入山，不知所终。 
+      异史氏曰：“梦固为妄，想亦非真。彼以虚作，神以幻报。黄粱将熟，此梦在所必有，当以附之邯郸之后。”
+    duration: 180
+    drafting_at: 2026-12-31T19:59:01.666Z
+    project: 续黄粱-蒲松龄-清代
+    drafted_at: 2026-12-31T20:03:30.822Z
+    progress:
+      script-review: 2026-12-31T20:05:34.350Z
+      characters: 2026-12-31T20:11:22.088Z
+      storyboard-frames: 2026-12-31T21:08:19.476Z
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T21:08:21.747Z"}'
+      make-zh: 2026-12-31T21:11:39.085Z
+      translate-en: 2026-12-31T21:13:37.767Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","voice-cast-dub","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T21:41:51.855Z"}'
+      make-en: 2026-12-31T21:18:18.441Z
+      vertical-zh: 2026-12-31T21:26:06.357Z
+      shorts-zh: 2026-12-31T21:26:17.761Z
+      publish-yt-zh: 2026-12-31T21:29:32.616Z
+      vertical-en: 2026-12-31T21:32:34.254Z
+      shorts-en: 2026-12-31T21:32:49.234Z
+      publish-yt-en: 2026-12-31T21:36:13.448Z
+      publish-shorts-zh: 2026-12-31T21:36:34.199Z
+      publish-shorts-en: 2026-12-31T21:36:34.199Z
+      publish-bili-zh: 2026-12-31T21:36:34.199Z
+      publish-wechat-zh: 2027-01-01T11:45:08.508Z
+    quality:
+      sfx: real
+      voice: split
+      at: 2026-12-31T21:45:09.996Z
+    links:
+      yt-zh: https://youtu.be/XrM-e3KusOQ
+      yt-en: https://youtu.be/9ELKjd9_WwE
+      shorts-zh: https://youtu.be/ER1V-e9xHyw
+      shorts-en: https://youtu.be/z3FAWn330YY
+      bili-zh: https://www.bilibili.com/video/BV1ae2hzVEfA
+      wechat-zh: https://weixin.qq.com/sph/AO4DNXVGA
+    publish:
+      yt-zh:
+        title: 续黄粱 · 蒲松龄《聊斋志异》｜梦里做贪官，一觉醒来坟头草
+        description: 新科进士问卜，得了一句「二十年太平宰相」。午睡入梦：皇帝赐蟒袍玉带，一言决百官升降；恩要报，仇要雪，强占民田，强抬民女。包拯上疏，抄家发配；半山一柄大斧；冥殿油鼎刀山，二百二十一万铜钱熔成汁灌进口里；再睁眼转世甘州，做了乞家的女儿……清代志怪《续黄粱》，蒲松龄《聊斋志异》卷四。
+        topics:
+          - 续黄粱
+          - 聊斋志异
+          - 蒲松龄
+        durationSec: 200.1
+        width: 1920
+        height: 1080
+        visible: 0
+        source: XrM-e3KusOQ
+        publishedAt: 2026-12-31T21:36:34.199Z
+      yt-en:
+        title: The Continued Yellow Millet Dream
+        description: "A newly passed scholar asks a fortune-teller about his future and
+          hears: twenty years as Grand Chancellor. Then he dozes off. In the
+          dream: imperial favor, absolute power, profits and vengeance — until
+          Bao Zheng's memorial, a confiscation order, an axe on a mountain pass,
+          an oil cauldron in the nether court, and 2.21 million coins melted and
+          poured down his throat. Reborn as a beggar's daughter in Ganzhou...
+          From Pu Songling's Liaozhai Zhiyi, volume 4."
+        topics:
+          - Pu Songling
+          - Chinese literature
+          - strange tale
+        durationSec: 298.37
+        width: 1920
+        height: 1080
+        visible: 0
+        source: 9ELKjd9_WwE
+        publishedAt: 2026-12-31T21:36:34.199Z
+      shorts-zh:
+        title: 《续黄粱》Shorts
+        description: 新科进士问卜，得了一句「二十年太平宰相」。午睡入梦：皇帝赐蟒袍玉带，一言决百官升降；恩要报，仇要雪，强占民田，强抬民女。包拯上疏，抄家发配；半山一柄大斧；冥殿油鼎刀山，二百二十一万铜钱熔成汁灌进口里；再睁眼转世甘州，做了乞家的女儿……清代志怪《续黄粱》，蒲松龄《聊斋志异》卷四。
+        topics:
+          - 续黄粱
+          - 聊斋
+        durationSec: 179
+        width: 1080
+        height: 1920
+        visible: 0
+        source: ER1V-e9xHyw
+        publishedAt: 2026-12-31T21:36:34.199Z
+      shorts-en:
+        title: The Continued Yellow Millet Dream — Short
+        description: "A newly passed scholar asks a fortune-teller about his future and
+          hears: twenty years as Grand Chancellor. Then he dozes off. In the
+          dream: imperial favor, absolute power, profits and vengeance — until
+          Bao Zheng's memorial, a confiscation order, an axe on a mountain pass,
+          an oil cauldron in the nether court, and 2.21 million coins melted and
+          poured down his throat. Reborn as a beggar's daughter in Ganzhou...
+          From Pu Songling's Liaozhai Zhiyi, volume 4."
+        topics:
+          - Pu Songling
+          - shorts
+        durationSec: 156.53
+        width: 1080
+        height: 1920
+        visible: 0
+        source: z3FAWn330YY
+        publishedAt: 2026-12-31T21:36:34.199Z
+      bili-zh:
+        title: 续黄粱 · 蒲松龄《聊斋志异》｜梦里做贪官，一觉醒来坟头草
+        description: 新科进士问卜，得了一句「二十年太平宰相」。午睡入梦：皇帝赐蟒袍玉带，一言决百官升降；恩要报，仇要雪，强占民田，强抬民女。包拯上疏，抄家发配；半山一柄大斧；冥殿油鼎刀山，二百二十一万铜钱熔成汁灌进口里；再睁眼转世甘州，做了乞家的女儿……清代志怪《续黄粱》，蒲松龄《聊斋志异》卷四。
+        topics:
+          - 续黄粱
+          - 聊斋志异
+          - 蒲松龄
+        durationSec: 200.1
+        width: 1920
+        height: 1080
+        visible: 1
+        source: BV1ae2hzVEfA
+        publishedAt: 2026-12-31T21:36:34.199Z
+      wechat-zh:
+        title: 续黄粱｜蒲松龄·清代
+        width: 1920
+        height: 1080
+        publishedAt: 2027-01-01T06:13:59Z
   - id: 2026-12-30-太原意娘-井底找到的绝笔-牵出一场魂魄复仇
     topic: 太原意娘：井底找到的绝笔，牵出一场魂魄复仇
     status: dropped
@@ -15724,6 +15986,8 @@ ideas:
       shorts-zh: 2026-12-31T17:18:50.128Z
       vertical-en: 2026-12-31T17:28:08.463Z
       shorts-en: 2026-12-31T17:28:23.567Z
+      closed: true
+      closedAt: 2026-12-31T21:12:55.753Z
     quality:
       sfx: real
       voice: split
@@ -15734,6 +15998,7 @@ ideas:
       bili-zh: https://www.bilibili.com/video/BV1sm2bzdE1Q
       shorts-zh: https://youtu.be/t0GL8wtTt80
       shorts-en: https://youtu.be/ObKz5hYZSQE
+      wechat-zh: manual-mobile
     publish:
       yt-zh:
         url: https://youtu.be/jaKW9DOfDcY
@@ -15765,6 +16030,12 @@ ideas:
         privacy: private
         source: cli-manual
         publishedAt: 2026-12-31T17:28:33.112Z
+      wechat-zh:
+        url: manual-mobile
+        title: 《西湖主》蒲松龄《聊斋志异》卷五 · 白话聊斋
+        privacy: public
+        source: mobile-manual
+        publishedAt: 2026-12-31T21:12:55.753Z
   - id: 2026-12-30-爱卿传-从名妓到节妇-战火烧断她的归宿
     topic: 爱卿传：从名妓到节妇，战火烧断她的归宿
     status: dropped
@@ -15845,6 +16116,24 @@ ideas:
         publishedAt: 2026-12-30T19:25:52Z
     progress:
       closed: 2026-12-30T19:30:00Z
+  - id: 2026-12-30-绳子-一根绳子如何把老实人逼死
+    topic: 绳子：一根绳子如何把老实人逼死
+    status: dropped
+    source: manual
+    created: 2026-12-30
+    note: 莫泊桑——被集体怀疑绞杀的社会悲剧，反转在结尾
+    kind: novel
+    judge:
+      score: 44
+      absolute: 78
+      absolute_by:
+        glm: 77
+        minimax: 78
+      absolute_spread: 1
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-30T14:47:59.303Z
+    drop_reason: judge score <60 — 2026-12-31 用户指令批量清除
   - id: 2026-12-31-卖火柴的小女孩-除夜-安徒生笔下最冷的一夜
     topic: 卖火柴的小女孩·除夜：安徒生笔下最冷的一夜
     status: dropped
@@ -15888,6 +16177,72 @@ ideas:
       rank: 3
       eligible: true
       judged_at: 2026-12-31T12:44:26.994Z
+  - id: 2026-12-31-古人不过今天这个年-元旦-词义搬家史
+    topic: 古人不过今天这个年：『元旦』词义搬家史
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 夏历正月初一称元旦两千余年→1912 改历→1949 定名春节/元旦，一词两拆
+    anchors:
+      - 元旦
+      - 春节
+      - 辛亥改历
+    lang: zh-CN
+    duration: 160
+    judge:
+      score: 17
+      absolute: 70
+      absolute_by:
+        glm: 70
+      absolute_spread: 0
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-31T12:44:26.994Z
+    drop_reason: judge score <60 — 2026-12-31 用户指令批量清除
+  - id: 2026-12-31-压岁钱压的不是岁-是-祟-守岁钱两千年考
+    topic: 压岁钱压的不是岁，是『祟』：守岁钱两千年考
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 汉代厌胜钱→唐代洗儿钱→《武林旧事》随例金银→压祟谐音讹变，方孔红绳的巫术逻辑
+    anchors:
+      - 压岁钱
+      - 厌胜钱
+      - 武林旧事
+    lang: zh-CN
+    duration: 160
+    judge:
+      score: 50
+      absolute: 77
+      absolute_by:
+        glm: 77
+      absolute_spread: 0
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-31T12:44:26.994Z
+    drop_reason: judge score <60 — 2026-12-31 用户指令批量清除
+  - id: 2026-12-31-那颗从-1907-年落下来的球-时代广场跨年简史
+    topic: 那颗从 1907 年落下来的球：时代广场跨年简史
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 烟花禁令→报社球落仪式→无线电广播到全球直播，一个仪式的百年技术堆叠
+    anchors:
+      - Times Square
+      - Waterford Crystal
+      - 跨年
+    lang: zh-CN
+    duration: 160
+    judge:
+      score: 33
+      absolute: 74
+      absolute_by:
+        glm: 74
+      absolute_spread: 0
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-31T12:44:26.994Z
+    drop_reason: judge score <60 — 2026-12-31 用户指令批量清除
   - id: 2026-12-31-除夕抱镜出门偷听命运-聊斋镜听
     topic: 除夕抱镜出门偷听命运：聊斋镜听
     status: dropped
@@ -16054,6 +16409,29 @@ ideas:
         visible: 1
         source: manual-phone
         publishedAt: 2026-12-31T14:48:09.974Z
+  - id: 2026-12-31-除夕无米下锅-他梦见一幅对联应验了-小豆棚辛得仁
+    topic: 除夕无米下锅，他梦见一幅对联应验了：小豆棚辛得仁
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 笔记小说改编：八金救人后红裙沽酒对诗，梦中金锁玉钩联在风水地应验，鹿卧处正是受助者的地
+    anchors:
+      - 小豆棚
+      - 曾衍东
+      - 风水
+    lang: zh-CN
+    duration: 180
+    kind: novel
+    judge:
+      score: 40
+      absolute: 66
+      absolute_by:
+        glm: 66
+      absolute_spread: 0
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-31T12:49:07.273Z
+    drop_reason: judge score <60 — 2026-12-31 用户指令批量清除
   - id: 2026-12-31-除夜的钟为什么敲-108-下
     topic: 除夜的钟为什么敲 108 下
     status: drafted
@@ -16163,6 +16541,372 @@ ideas:
         visible: 1
         source: manual-phone
         publishedAt: 2026-12-31T14:48:09.974Z
+  - id: 2026-12-31-龙-那伽与巨蟒-同一个生灵-为什么在中国是神-在希腊是怪物
+    topic: 龙、那伽与巨蟒：同一个生灵，为什么在中国是神，在希腊是怪物？
+    status: dropped
+    source: demand:神话比较
+    created: 2026-12-31
+    note: 同一个形象在三个文明里分别被供上神坛、请进神庙又写成英雄的战利品，这种正邪翻转一集讲得透——与已发的「战败的神去哪儿了」不同，这里问的是这种生灵本身的地位而非叛神的下场；该领域播放/天0.6为频道中位数两倍。
+      —
+      从留在南方行云布雨、旱时被塑成模型求雨的应龙，到既被降服又受供奉的那伽蛇族，再到被阿波罗射杀在德尔斐的皮同，这一集解释同一种蛇形生灵为什么在三种神话里得到相反的道德地位。
+      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.6（频道中位 0.3）
+    anchors:
+      - 应龙（《山海经》）
+      - 那伽蛇族
+      - 德尔斐的巨蟒皮同
+    judge:
+      score: 67
+      absolute: 85
+      absolute_by:
+        minimax: 88
+        glm: 82
+      absolute_spread: 6
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-31T22:47:42.528Z
+    drop_reason: judge score ≤70 — 2026-12-31 用户指令准入门槛
+  - id: 2026-12-31-一张ai图片-是怎么从噪声变出来的
+    topic: 一张AI图片，是怎么从噪声变出来的？
+    status: dropped
+    source: demand:AI与软件工程
+    created: 2026-12-31
+    note: 它从生成入口而非已讲过的变脸或局部变形切入，噪声逐层成图的过程可以直接展示；该题材的YouTube互动率为1.8%，高于频道整体的1.2%。 —
+      以扩散模型为例，逐步展示同一份随机噪声如何在多轮去噪中变成人像和场景，并解释模型每一步究竟在去除什么。 [按需采集·AI与软件工程；锚点待核实]
+      YouTube 互动率 1.8%（频道 1.2%）
+    anchors:
+      - Stable Diffusion
+      - Denoising Diffusion Probabilistic Models
+      - High-Resolution Image Synthesis with Latent Diffusion
+    judge:
+      score: 67
+      absolute: 85
+      absolute_by:
+        minimax: 90
+        glm: 80
+      absolute_spread: 10
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-31T22:47:42.528Z
+    drop_reason: judge score ≤70 — 2026-12-31 用户指令准入门槛
+  - id: 2026-12-31-神为什么都住在山上-昆仑-须弥山与奥林匹斯
+    topic: 神为什么都住在山上：昆仑、须弥山与奥林匹斯
+    status: drafted
+    source: demand:神话比较
+    created: 2026-12-31
+    note: 三座今天仍在地图上的真山让节目能实拍加地图重建，一座被登顶、一座被禁足、一座连地址两千年来都在挪，对照自带戏剧性；该领域播放/天0.6为频道中位数两倍。
+      —
+      从《穆天子传》里周穆王赴昆仑瑶池与西王母宴饮，到冈仁波齐至今无人登顶、奥林匹斯最高峰直到1913年才被人类踩上，这一集跟着三座真实的山看人与神之间的距离是怎么划出来的。
+      [按需采集·神话比较；锚点待核实] YouTube 播放/天 0.6（频道中位 0.3）
+    anchors:
+      - 《穆天子传》瑶池之会
+      - 须弥山与冈仁波齐
+      - 奥林匹斯山迈蒂卡斯峰1913年首登
+    judge:
+      score: 83
+      absolute: 88
+      absolute_by:
+        minimax: 89
+        glm: 87
+      absolute_spread: 2
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-31T22:47:42.528Z
+    drafting_at: 2027-01-01T05:15:52.747Z
+    project: 神为什么都住在山上-昆仑-须弥山与奥林匹斯
+    drafted_at: 2027-01-01T05:24:52.857Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2027-01-01T05:32:22.339Z"}'
+      make-zh: 2027-01-01T05:34:22.993Z
+      publish-bili-zh: 2027-01-01T05:51:40.121Z
+      publish-zh: 2027-01-01T05:51:40.121Z
+      publish-yt-zh: 2027-01-01T05:54:18.478Z
+      publish-wechat-zh: 2027-01-01T11:45:08.376Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2027-01-01T05:34:23.041Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1CR2hzfEiv
+      yt-zh: https://youtu.be/xwBonDFdp1c
+      wechat-zh: https://weixin.qq.com/sph/AA834oL9y
+    publish:
+      wechat-zh:
+        title: 神为什么都住在山上：昆仑、须弥山与奥林匹斯
+        width: 1920
+        height: 1080
+        publishedAt: 2027-01-01T06:12:24Z
+  - id: 2026-12-31-一个日志组件-为什么让全球软件紧急修补
+    topic: 一个日志组件，为什么让全球软件紧急修补？
+    status: dropped
+    source: demand:AI与软件工程
+    created: 2026-12-31
+    note: 全球修补的连锁反应能把看不见的软件依赖变成一条清晰的事件线；该题材的YouTube互动率为1.8%，高于频道整体的1.2%。 —
+      以2021年的Log4Shell事件为线索，追踪一个被大量程序间接带入的日志组件如何造成远程代码执行，又如何引发各家公司紧急更新。
+      [按需采集·AI与软件工程；锚点待核实] YouTube 互动率 1.8%（频道 1.2%）
+    anchors:
+      - CVE-2021-44228
+      - Apache Log4j 2
+    judge:
+      score: 42
+      absolute: 83
+      absolute_by:
+        minimax: 85
+        glm: 81
+      absolute_spread: 4
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-31T22:47:42.528Z
+    drop_reason: judge score ≤70 — 2026-12-31 用户指令准入门槛
+  - id: 2026-12-31-同一个ai模型-为什么下载体积能相差十倍
+    topic: 同一个AI模型，为什么下载体积能相差十倍？
+    status: dropped
+    source: demand:AI与软件工程
+    created: 2026-12-31
+    note: 同一道题并排运行两种版本，文件大小、响应速度和回答差异都能直接比较；该题材的YouTube互动率为1.8%，高于频道整体的1.2%。 —
+      拿同一个模型的高精度版和压缩版做对照，解释它怎样把内部更精细的数字改成更简单的表示，以及体积、速度和回答质量如何取舍。
+      [按需采集·AI与软件工程；锚点待核实] YouTube 互动率 1.8%（频道 1.2%）
+    anchors:
+      - GPTQ
+      - llama.cpp
+      - "Hugging Face Transformers: Quantization"
+    judge:
+      score: 17
+      absolute: 74
+      absolute_by:
+        minimax: 78
+        glm: 70
+      absolute_spread: 8
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-31T22:47:42.528Z
+    drop_reason: judge score ≤70 — 2026-12-31 用户指令准入门槛
+  - id: 2026-12-31-一支弩箭换来的百年和平-澶渊之盟划算吗
+    topic: 一支弩箭换来的百年和平：澶渊之盟划算吗？
+    status: drafted
+    source: manual
+    created: 2026-12-31
+    note: 辽军统帅萧挞凛阵前中床子弩而死，辽军和意始决，次年定澶渊之盟——用一支弩箭的账，算三十万岁币相对战争开支的性价比
+    anchors:
+      - 萧挞凛
+      - 澶渊之盟
+      - 床子弩
+    duration: 160
+    judge:
+      score: 86
+      absolute: 89
+      absolute_by:
+        glm: 86
+        minimax: 91
+      absolute_spread: 5
+      rank: 2
+      eligible: true
+      judged_at: 2026-12-31T22:59:13.767Z
+    drafting_at: 2026-12-31T23:04:16.171Z
+    project: 一支弩箭换来的百年和平-澶渊之盟划算吗
+    drafted_at: 2026-12-31T23:10:18.992Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2026-12-31T23:37:15.549Z"}'
+      make-zh: 2026-12-31T23:38:49.358Z
+      publish-bili-zh: 2027-01-01T05:49:29.029Z
+      publish-zh: 2027-01-01T05:49:29.029Z
+      publish-yt-zh: 2027-01-01T05:50:41.432Z
+      publish-wechat-zh: 2027-01-01T11:45:08.129Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2026-12-31T23:38:49.403Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1HR2hzfEo7
+      yt-zh: https://youtu.be/35db2tLjxpc
+      wechat-zh: https://weixin.qq.com/sph/AKNm0YKBi
+    publish:
+      wechat-zh:
+        title: 一支弩箭换来的百年和平：澶渊之盟划算吗？
+        topics:
+          - 澶渊之盟
+          - 宋辽战争
+          - 澶州之战
+          - 萧挞凛
+          - 寇准
+        width: 1920
+        height: 1080
+        publishedAt: 2027-01-01T06:04:26Z
+  - id: 2026-12-31-骗来的神兵-郭京的六甲神兵如何打开汴京城门
+    topic: 骗来的神兵：郭京的六甲神兵如何打开汴京城门？
+    status: drafted
+    source: manual
+    created: 2026-12-31
+    note: 靖康之围，郭京号称六甲神兵可生擒金将，开宣化门出战即溃，金兵趁势登城——帝都陷落的直接机制是一场群体心理骗局，底本
+      https://zh.wikisource.org/wiki/三朝北盟會編_(四庫全書本)/卷069
+    anchors:
+      - 郭京
+      - 靖康
+      - 汴京
+    duration: 170
+    judge:
+      score: 71
+      absolute: 87
+      absolute_by:
+        glm: 85
+        minimax: 89
+      absolute_spread: 4
+      rank: 3
+      eligible: true
+      judged_at: 2026-12-31T22:59:13.767Z
+    drafting_at: 2027-01-01T11:56:41.083Z
+    project: 骗来的神兵-郭京的六甲神兵如何打开汴京城门
+    drafted_at: 2027-01-01T12:03:47.833Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2027-01-01T12:29:02.403Z"}'
+      make-zh: 2027-01-01T12:32:01.001Z
+      translate-en: 2027-01-01T12:43:26.739Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2027-01-01T12:59:08.548Z"}'
+      make-en: 2027-01-01T12:48:49.268Z
+      vertical-zh: 2027-01-01T13:11:45.443Z
+      shorts-zh: 2027-01-01T13:12:02.000Z
+      vertical-en: 2027-01-01T13:15:03.480Z
+      shorts-en: 2027-01-01T13:19:50.469Z
+      publish-yt-zh: 2027-01-01T13:32:50.760Z
+      publish-yt-en: 2027-01-01T13:37:26.356Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2027-01-01T13:00:04.664Z
+    links:
+      yt-zh: https://youtu.be/drY7tXzUwE0
+      yt-en: https://youtu.be/HX_HMhzJxVg
+      shorts-zh: https://youtu.be/d64AhSKX1uM
+      shorts-en: https://youtu.be/E1mNLBXqSvk
+      bili-zh: https://www.bilibili.com/video/BV1ZY2vz8EXh
+    publish:
+      yt-zh:
+        title: 六甲神兵：七千七百七十七个"神兵"出城，一场骗局打开汴京城门｜靖康之耻
+        videoId: drY7tXzUwE0
+        visible: 2
+        publishedAt: 2027-01-01T13:39:19.021Z
+      yt-en:
+        title: "7,777 'Invincible' Soldiers: The Fraud That Opened the Song Capital's
+          Gates (1126)"
+        videoId: HX_HMhzJxVg
+        visible: 2
+        publishedAt: 2027-01-01T13:39:19.021Z
+      shorts-zh:
+        title: Shorts zh（竖屏 179.3s 全片）
+        videoId: d64AhSKX1uM
+        visible: 2
+        publishedAt: 2027-01-01T13:39:19.021Z
+      shorts-en:
+        title: Shorts en（竖屏 172.7s 改编版）
+        videoId: E1mNLBXqSvk
+        visible: 2
+        publishedAt: 2027-01-01T13:39:19.021Z
+      bili-zh:
+        title: 七千七百七十七个「刀枪不入」的神兵出城，替金军打开了汴京城门
+        videoId: BV1ZY2vz8EXh
+        visible: 1
+        publishedAt: 2027-01-01T13:39:19.021Z
+  - id: 2026-12-31-上帝折鞭处-钓鱼城凭什么挡住蒙古三十六年
+    topic: 上帝折鞭处：钓鱼城凭什么挡住蒙古三十六年？
+    status: drafted
+    source: manual
+    created: 2026-12-31
+    note: 蒙哥汗崩于钓鱼山下（元史·宪宗本纪），蒙古西征军东返、欧亚战局改写；山城防御体系坚守三十六年，降时唯一条件是不屠一城之人
+    anchors:
+      - 钓鱼城
+      - 蒙哥
+      - 合州
+    duration: 180
+    judge:
+      score: 100
+      absolute: 92
+      absolute_by:
+        glm: 91
+        minimax: 92
+      absolute_spread: 1
+      rank: 1
+      eligible: true
+      judged_at: 2026-12-31T22:59:13.767Z
+    drafting_at: 2027-01-01T01:00:05.529Z
+    project: 上帝折鞭处-钓鱼城凭什么挡住蒙古三十六年
+    drafted_at: 2027-01-01T01:46:04.264Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2027-01-01T01:46:04.591Z"}'
+      make-zh: 2027-01-01T01:50:12.547Z
+      translate-en: 2027-01-01T01:51:20.306Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2027-01-01T01:51:20.638Z"}'
+      make-en: 2027-01-01T01:56:44.453Z
+      publish-zh: 2027-01-01T01:57:17.211Z
+      publish-yt-zh: 2027-01-01T01:58:34.047Z
+      publish-yt-en: 2027-01-01T02:01:06.739Z
+      vertical-zh: 2027-01-01T02:10:10.958Z
+      vertical-en: 2027-01-01T02:19:16.205Z
+      shorts-zh: 2027-01-01T05:51:04.287Z
+      shorts-en: 2027-01-01T05:51:05.712Z
+      publish-bili-zh: 2027-01-01T11:45:08.259Z
+      publish-wechat-zh: 2027-01-01T11:45:08.259Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2027-01-01T01:56:44.498Z
+    links:
+      bili-zh: https://www.bilibili.com/video/BV1XR2azmEGi
+      yt-zh: https://youtu.be/jpAywYrLEYU
+      yt-en: https://youtu.be/YjlaZMdhhnQ
+      shorts-zh: https://youtu.be/xg--VAPsW4g
+      shorts-en: https://youtu.be/h9HyKuvQ5vk
+      wechat-zh: https://weixin.qq.com/sph/AV5y6WsOM
+    publish:
+      wechat-zh:
+        title: 上帝折鞭处：钓鱼城凭什么挡住蒙古三十六年？
+        width: 1920
+        height: 1080
+        publishedAt: 2027-01-01T06:11:15Z
+  - id: 2026-12-31-凭尔几路来-我只一路去-萨尔浒五天败局怎么酿成的
+    topic: 凭尔几路来，我只一路去：萨尔浒五天败局怎么酿成的？
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 明军四路分进合击后金，努尔哈赤集中兵力各个击破，五天之内三路覆没——分进合击战略的前提条件是什么
+    anchors:
+      - 萨尔浒
+      - 努尔哈赤
+      - 杨镐
+    duration: 180
+    judge:
+      score: 57
+      absolute: 84
+      absolute_by:
+        glm: 80
+        minimax: 88
+      absolute_spread: 8
+      rank: 4
+      eligible: true
+      judged_at: 2026-12-31T22:59:13.767Z
+    drop_reason: judge score ≤70 — 2026-12-31 用户指令准入门槛
+  - id: 2026-12-31-赵大将军刺皮脸怪-子不语-袁枚-清代
+    topic: 《赵大将军刺皮脸怪》｜《子不语》袁枚·清代
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 名将赵良栋自称杀人无算妖鬼亦当畏我，夜宿封闲百余年的成都察院衙门，白衣大腹怪现形方相神脸——拔戟三刺，怪走梁上；豪语与反讽的名将遇怪记，底本
+      https://zh.wikisource.org/wiki/子不語/卷1
+    anchors:
+      - 子不语
+      - 赵良栋
+      - 成都
+    duration: 180
+    kind: novel
+    judge:
+      score: 14
+      absolute: 71
+      absolute_by:
+        glm: 63
+        minimax: 79
+      absolute_spread: 16
+      rank: 7
+      eligible: true
+      judged_at: 2026-12-31T22:59:13.767Z
+    drop_reason: judge score ≤70 — 2026-12-31 用户指令准入门槛
   - id: 2026-12-22-不拿武器的军官-谁守住军队的命脉
     topic: 不拿武器的军官：谁守住军队的命脉？
     status: drafted
@@ -16239,4 +16983,185 @@ ideas:
         visible: 1
         publishedAt: 2026-12-22T08:30:12Z
         videoId: export/UzFfBgAAxMyJMB9dGUHCkszT4DCaMngsu3hXX5lyY6dE0ddPSg
+  - id: 2026-12-31-狐仙冒充观音三年-子不语-袁枚-清代
+    topic: 《狐仙冒充观音三年》｜《子不语》袁枚·清代
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 狐求人间香火，张天师只批三年限期——恐其恣威福为人间祟；三年后苏州上方山极灵异的观音正是它过期不退。香火即权力，审批防的是失控，底本
+      https://zh.wikisource.org/wiki/子不語/卷7
+    anchors:
+      - 子不语
+      - 张天师
+      - 上方山
+    duration: 180
+    kind: novel
+    judge:
+      score: 36
+      absolute: 80
+      absolute_by:
+        glm: 77
+        minimax: 82
+      absolute_spread: 5
+      rank: 6
+      eligible: true
+      judged_at: 2026-12-31T22:59:13.767Z
+    drop_reason: judge score ≤70 — 2026-12-31 用户指令准入门槛
+  - id: 2026-12-31-侠妇人-夷坚志-洪迈-南宋
+    topic: 《侠妇人》｜《夷坚志》洪迈·南宋
+    status: dropped
+    source: manual
+    created: 2026-12-31
+    note: 靖康后陷金官员董国庆的妾白手起家、暗中筹资送主南归，护送的侠士武艺骇人——妾与侠士俱非常人；乱世叙事的女性暗线，底本
+      https://zh.wikisource.org/wiki/夷堅志/乙卷01
+    anchors:
+      - 夷坚志
+      - 董国庆
+      - 靖康
+    duration: 200
+    kind: novel
+    judge:
+      score: 36
+      absolute: 78
+      absolute_by:
+        glm: 70
+        minimax: 85
+      absolute_spread: 15
+      rank: 5
+      eligible: true
+      judged_at: 2026-12-31T22:59:13.767Z
+    drop_reason: judge score ≤70 — 2026-12-31 用户指令准入门槛
+  - id: 2027-01-01-证据越罕见-嫌疑就越大吗
+    topic: 证据越罕见，嫌疑就越大吗？
+    status: drafted
+    source: demand:叙事思维与数学
+    created: 2027-01-01
+    note: 法庭上的同一句概率可以被拆成可检验的两步，真实案件、具体数字和推理反转会让贝叶斯思维既直观又不安；该区 YouTube 播放/天为
+      0.7、高于频道中位 0.3，也显示观众对这类数学推理已有需求信号。 — 沿 People v. Kelly
+      案的血样证据重算一遍，解释“这种匹配有多罕见”为什么不等于“这个人有罪”。 [按需采集·叙事思维与数学；锚点待核实] YouTube 播放/天
+      0.7（频道中位 0.3）
+    anchors:
+      - Thomas Bayes
+      - prosecutor's fallacy
+      - People v. Kelly
+    judge:
+      score: 92
+      absolute: 85
+      absolute_by:
+        minimax: 88
+        glm: 82
+      absolute_spread: 6
+      rank: 2
+      eligible: true
+      judged_at: 2027-01-01T05:41:44.958Z
+    drafting_at: 2027-01-01T11:45:37.838Z
+    project: 证据越罕见-嫌疑就越大吗
+    drafted_at: 2027-01-01T11:50:29.079Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2027-01-01T13:50:04.755Z"}'
+      make-zh: 2027-01-01T13:52:17.049Z
+      vertical-zh: 2027-01-01T14:22:23.208Z
+      shorts-zh: 2027-01-01T14:22:28.612Z
+      publish-bili-zh: 2027-01-01T14:22:51.977Z
+      publish-zh: 2027-01-01T14:22:51.977Z
+      publish-wechat-zh: 2027-01-01T14:23:47.719Z
+      publish-yt-zh: 2027-01-01T14:24:30.110Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2027-01-01T13:52:17.095Z
+    links:
+      shorts-zh: https://youtu.be/gbeqbnV2X34
+      bili-zh: https://www.bilibili.com/video/BV1Yf2ez9Ecp
+      wechat-zh: https://weixin.qq.com/sph/AwLdEKCK6
+      yt-zh: https://youtu.be/Ow88kJZpjjA
+    publish:
+      wechat-zh:
+        title: 证据越罕见嫌疑就越大吗
+        source: 证据越罕见-嫌疑就越大吗
+        description: 检察官举起一份血样报告：现场血迹和被告的匹配，人群里只占百分之一，所以他有百分之九十九的嫌疑。这句话，错了将近一万倍。
+        topics: []
+        width: 1920
+        height: 1080
+        durationSec: 206.066667
+        visible: 1
+        publishedAt: 2027-01-01T14:23:41Z
+        videoId: export/UzFfBgAAxJGJPA8QRW7RkszT4DCa2tIXMSK4TPCJAWgJV7Y_hw
+  - id: 2027-01-01-反复相遇时-为什么-以牙还牙-常常赢
+    topic: 反复相遇时，为什么“以牙还牙”常常赢？
+    status: dropped
+    source: demand:叙事思维与数学
+    created: 2027-01-01
+    note: "每轮选择、积分和背叛后果都能动画呈现，抽象博弈会变成一段可跟随的人物关系变化；该区 YouTube 播放/天为 0.7、高于频道中位
+      0.3，说明这类叙事与数学交叉题材已有观众需求。 —
+      让几种策略在多轮相遇中选择合作或背叛，解释为什么首轮合作、之后照抄对方上一轮动作的“以牙还牙”常常胜过其他策略。 — ⚠ possible
+      overlap: 造畜-蒲松龄 (反复、常常) [按需采集·叙事思维与数学；锚点待核实] YouTube 播放/天 0.7（频道中位 0.3）"
+    anchors:
+      - Robert Axelrod
+      - Anatol Rapoport
+      - Evolution of Trust
+    judge:
+      score: 17
+      absolute: 56
+      absolute_by:
+        minimax: 57
+        glm: 55
+      absolute_spread: 2
+      rank: 6
+      eligible: false
+      judged_at: 2027-01-01T05:41:44.958Z
+    drop_reason: 重讲 P239《善良的算法》(12-14 已发布, HI4eVFbfJfM)，judge eligible:false
+  - id: 2027-01-01-六个人里-必有一组三人互识或互不相识吗
+    topic: 六个人里，必有一组三人互识或互不相识吗？
+    status: drafted
+    source: demand:叙事思维与数学
+    created: 2027-01-01
+    note: "从一个六人饭局逐步添线，抽象的拉姆齐定理每一步都能被观众亲眼验证，并意外照出人物关系的必然性；该区 YouTube 播放/天为
+      0.7、高于频道中位 0.3，为这一方向提供了积极的需求信号。 —
+      把六位角色的相识关系逐条画出并现场证明，任意六人中总能找到三人两两相识，或三人两两不相识。 — ⚠ possible overlap:
+      上帝折鞭处-钓鱼城凭什么挡住蒙古三十六年 (互不、不相、互不相); 神为什么都住在山上-昆仑-须弥山与奥林匹斯 (互不、不相、相识)
+      [按需采集·叙事思维与数学；锚点待核实] YouTube 播放/天 0.7（频道中位 0.3）"
+    anchors:
+      - Frank Ramsey
+      - Ramsey's theorem
+      - R(3,3) = 6
+    judge:
+      score: 92
+      absolute: 85
+      absolute_by:
+        minimax: 85
+        glm: 84
+      absolute_spread: 1
+      rank: 1
+      eligible: true
+      judged_at: 2027-01-01T05:41:44.958Z
+    drafting_at: 2027-01-01T06:18:29.272Z
+    project: 六个人里-必有一组三人互识或互不相识吗
+    drafted_at: 2027-01-01T06:20:08.532Z
+    progress:
+      make-zh.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2027-01-01T10:38:40.165Z"}'
+      make-zh: 2027-01-01T10:39:18.417Z
+      translate-en: 2027-01-01T11:02:25.392Z
+      make-en.partial: '{"done":["voice-cast","sync-storyboard","generate-visuals","text-overlay","tts","sync-durations","captions","audio-assets","render-preview","mix"],"at":"2027-01-01T11:02:33.476Z"}'
+      make-en: 2027-01-01T11:05:49.519Z
+      publish-yt-zh: 2027-01-01T11:07:39.567Z
+      publish-yt-en: 2027-01-01T11:08:08.070Z
+    quality:
+      sfx: real
+      voice: single
+      at: 2027-01-01T11:05:49.565Z
+    publish:
+      - lane: yt-zh
+        url: https://youtu.be/m-jovmdz9l0
+        at: 2027-01-01T11:12:56.771Z
+      - lane: yt-en
+        url: https://youtu.be/Rn9HyMylHTc
+        at: 2027-01-01T11:12:56.771Z
+      - lane: bili-zh
+        url: https://www.bilibili.com/video/BV1342izWE7q
+        at: 2027-01-01T11:12:56.771Z
+    links:
+      yt-zh: https://youtu.be/m-jovmdz9l0
+      yt-en: https://youtu.be/Rn9HyMylHTc
+      bili-zh: https://www.bilibili.com/video/BV1342izWE7q
 

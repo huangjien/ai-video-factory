@@ -1,4 +1,4 @@
-import { execFile } from "node:child_process";
+import { execFile, type ExecFileException } from "node:child_process";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -9,7 +9,11 @@ import type { Command } from "commander";
 import { parse, stringify } from "yaml";
 import { findRepoRoot } from "./repo-root.js";
 import { resolveProjectDir, slugForProjectRoot } from "./project-path.js";
-import { wechatCookieFile, wechatPython } from "./wechat-local.js";
+import {
+  wechatCookieFile,
+  wechatPython,
+  wechatRefreshPython,
+} from "./wechat-local.js";
 
 const execFileAsync = promisify(execFile);
 const assistantUrl = "https://channels.weixin.qq.com/";
@@ -92,6 +96,13 @@ interface WechatOptions {
   cover?: string;
   upload?: boolean;
   force?: boolean;
+}
+
+/** Auth-side failures a cookie refresh fixes: 300333 (auth_data incomplete)
+ *  and 300334 (dead session). 300002 is a content-filter reject — refreshing
+ *  cannot clear it and retrying is proven useless there. */
+export function wechatAuthExpired(output: string | undefined): boolean {
+  return /errCode=30033[34]/.test(output ?? "");
 }
 
 async function packageWechat(
@@ -314,16 +325,57 @@ export async function publishWechat(
       ? "欧亨利短篇"
       : undefined,
   };
-  try {
-    const { stdout } = await execFileAsync(
-      wechatPython(),
-      [script, out, cookie, JSON.stringify(request)],
-      { timeout: 15 * 60 * 1000 },
-    );
-    if (stdout.trim()) console.log(stdout.trim());
-  } catch (error) {
-    const stderr = (error as { stderr?: string }).stderr?.trim();
-    throw new Error(stderr || "微信视频号发布进程未完成，请先核对内容列表。");
+  // 300333/300334 mean the stored web session died. Refresh the cookie via
+  // the persistent-profile relogin (usually silent) and retry, at most 3
+  // times. 300002 is a content-filter reject — a refresh cannot clear it.
+  const maxAuthRetries = 3;
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      const { stdout } = await execFileAsync(
+        wechatPython(),
+        [script, out, cookie, JSON.stringify(request)],
+        { timeout: 15 * 60 * 1000 },
+      );
+      if (stdout.trim()) console.log(stdout.trim());
+      return;
+    } catch (error) {
+      // promisify(execFile) rejects with ExecFileException, which carries
+      // the child's stderr alongside the message.
+      const execError = error as ExecFileException;
+      const stderr =
+        typeof execError.stderr === "string"
+          ? execError.stderr.trim()
+          : execError.stderr?.toString().trim();
+      if (attempt >= maxAuthRetries || !wechatAuthExpired(stderr)) {
+        throw new Error(
+          stderr || "微信视频号发布进程未完成，请先核对内容列表。",
+        );
+      }
+      console.log(
+        `微信登录态失效，自动刷新后重试（${attempt + 1}/${maxAuthRetries}）…`,
+      );
+      const refresh = path.join(
+        findRepoRoot(opts.cwd ?? process.cwd()),
+        "scripts",
+        "wechat-cookie-refresh.py",
+      );
+      try {
+        await execFileAsync(
+          wechatRefreshPython(),
+          [refresh, "--timeout", "300"],
+          { timeout: 6 * 60 * 1000 },
+        );
+      } catch (refreshError) {
+        // Same ExecFileException shape as the upload call above.
+        const refreshExecError = refreshError as ExecFileException;
+        const detail =
+          (typeof refreshExecError.stderr === "string"
+            ? refreshExecError.stderr
+            : refreshExecError.stderr?.toString()
+          )?.trim() || "扫码超时或会话未恢复";
+        throw new Error(`微信登录态自动刷新失败：${detail}`);
+      }
+    }
   }
 }
 

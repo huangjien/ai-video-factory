@@ -548,6 +548,14 @@
 | [characters/ws_liu_wushuang/refs/ink-wash/v3.jpg](../characters/ws_liu_wushuang/refs/ink-wash/v3.jpg) | `f53fd3ae155b746494dc8680ad8501894a57fcb2369eaa1ff668134e0f299eac` |
 | [characters/ws_wang_xianke/character.yaml](../characters/ws_wang_xianke/character.yaml) | `6b3c5a035d5a5a7d997693959721f6a577ac26c469455bc3e1abb638ebc23467` |
 | [characters/ws_wang_xianke/refs/ink-wash/v1.jpg](../characters/ws_wang_xianke/refs/ink-wash/v1.jpg) | `9427364f3cdd49291aa0fc410a613c56e4d2387197b9805acd1174ced33101a8` |
+| [characters/xh_laosen/character.yaml](../characters/xh_laosen/character.yaml) | `b85069fb845ec0f1a4cdcef8989942f9a9dd177b0f38f24c7313778ba3243c48` |
+| [characters/xh_laosen/refs/gongbi/v1.jpg](../characters/xh_laosen/refs/gongbi/v1.jpg) | `c8309ac9f4481af00108c5573eb6ff4dea2dbf5587d17fa5ccaa585d3a5d7812` |
+| [characters/xh_mingwang/character.yaml](../characters/xh_mingwang/character.yaml) | `ed1f77fe62172741622ec2a83a8d32318ce2d4a32e05aa59daa8080fca2fe2c4` |
+| [characters/xh_mingwang/refs/gongbi/v1.jpg](../characters/xh_mingwang/refs/gongbi/v1.jpg) | `d5f3c4db2f27a47be4e6fcaf4ecdd4226ee122f3391cd4170d63f051f6a8fd88` |
+| [characters/xh_nv/character.yaml](../characters/xh_nv/character.yaml) | `6ab6ba22c57f2d94eda3a42ee28be1ad9bcfa1e0fa1632e6ce1d80f5256ca681` |
+| [characters/xh_nv/refs/gongbi/v1.jpg](../characters/xh_nv/refs/gongbi/v1.jpg) | `ca633168053924563ffbcbaadc37ad93a0d247bdce987871259061e2499f2d55` |
+| [characters/xh_zeng/character.yaml](../characters/xh_zeng/character.yaml) | `6f6f0aa178c09e4a6069b9767858a5e4db2d2d2f29ab42c54ec4fda6c909a0f5` |
+| [characters/xh_zeng/refs/gongbi/v1.jpg](../characters/xh_zeng/refs/gongbi/v1.jpg) | `55b6b6218ec6512505ca117c4fd7848a3037e47eab83f9f37bc9c4689407ca1e` |
 | [characters/xhz_chensheng/character.yaml](../characters/xhz_chensheng/character.yaml) | `0a4e460b5f4bf2c7524fa12f451664e3ae60e0faeec17f5e13040ea920fb2da3` |
 | [characters/xhz_chensheng/refs/rinpa/v1.png](../characters/xhz_chensheng/refs/rinpa/v1.png) | `edc58f1cb0a4f9ea4ba41ed5b50d6360b3aed34472e05f42c76006e21547c864` |
 | [characters/xhz_gongzhu/character.yaml](../characters/xhz_gongzhu/character.yaml) | `721542fe6923cf47e844cfd5a7f5f0f858a17e5fc04065782a630143ab76188a` |

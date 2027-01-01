@@ -1,0 +1,37 @@
+schema: character-profile/1
+id: xh_mingwang
+name: 冥王
+identity:
+  era_region: 冥府大殿（梦中）
+  role: 阎罗殿之王，审曾孝廉之罪，判油鼎刀山与熔钱灌口
+anchors:
+  face:
+    value: Majestic wrathful face, broad brow, staring bronze-dark eyes, thick black
+      beard curled at the chin, vermilion complexion hints, towering and
+      immovable behind a massive court desk of dark stone
+    basis: inferred
+    note: 传统阎罗冕服造像系统；威严而不狰狞过度。
+  costume:
+    value: Dark ceremonial crown and robes (冕服) with cloud patterns, jade tablets,
+      sleeves wide as partitions of the hall
+    basis: inferred
+    note: 仅梦中冥殿两场（s14-15）。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Sincere_Adult
+    provider: minimax
+    rate: -8%
+    note: 候选。无直接台词（冥王令为旁白转述），备用。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: -8%
+    note: 候选，英文版备用。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T20:07:00.550Z

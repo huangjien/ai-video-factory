@@ -305,6 +305,10 @@ export interface BacklogRecordOptions {
   defect?: string;
   /** Resolve an open defect by its 1-based position in `backlog status`. */
   defectResolve?: number;
+  /** Scheduling hold: the pick paths and the judge skip the entry before
+   *  this date (`--deferred-until 2027-01-21`). Any Date.parse-able value;
+   *  a past date clears an existing hold. */
+  deferredUntil?: string;
   cwd?: string;
 }
 
@@ -337,6 +341,15 @@ export async function runBacklogRecord(
       );
       return 1;
     }
+  }
+  if (
+    opts.deferredUntil !== undefined &&
+    !Number.isFinite(Date.parse(opts.deferredUntil))
+  ) {
+    console.error(
+      `✗ --deferred-until: "${opts.deferredUntil}" 不是可解析日期 — 例：2027-01-21`,
+    );
+    return 1;
   }
   let store: BacklogStore;
   try {
@@ -414,6 +427,18 @@ export async function runBacklogRecord(
   if (opts.kind !== undefined && entry.kind !== opts.kind) {
     entry.kind = opts.kind;
     changed = true;
+  }
+  if (opts.deferredUntil !== undefined) {
+    if (entry.status !== "idea" && entry.status !== "proposed") {
+      console.error(
+        `✗ --deferred-until: ${entry.id} is ${entry.status} — only an open entry can be held`,
+      );
+      return 1;
+    }
+    if (entry.deferred_until !== opts.deferredUntil) {
+      entry.deferred_until = opts.deferredUntil;
+      changed = true;
+    }
   }
   // Novel gate receipts are only meaningful on a novel adaptation — a
   // stray `characters` stamp on an essay would flip its status view.
@@ -605,6 +630,10 @@ export function registerBacklog(program: Command): void {
       "--status <status>",
       'set the status — only "drafted" (reconcile a film produced outside the backlog)',
     )
+    .option(
+      "--deferred-until <date>",
+      "scheduling hold: the pick and the judge skip the entry before this date",
+    )
     .option("--cwd <dir>")
     .action(async (target: string, stages: string[], opts) => {
       process.exitCode = await runBacklogRecord({
@@ -617,6 +646,9 @@ export function registerBacklog(program: Command): void {
           : {}),
         ...(opts.project !== undefined ? { project: opts.project } : {}),
         ...(opts.status !== undefined ? { status: opts.status } : {}),
+        ...(opts.deferredUntil !== undefined
+          ? { deferredUntil: opts.deferredUntil }
+          : {}),
         ...(opts.cwd !== undefined ? { cwd: opts.cwd } : {}),
       });
     });

@@ -1,0 +1,54 @@
+schema: character-profile/1
+id: xh_zeng
+name: 曾孝廉（梦中升沉的主角）
+identity:
+  era_region: 清代福建，京城与冥府（梦）
+  role: 新科进士，梦中为二十年太平宰相，历抄家、刀斧、地狱、转世
+anchors:
+  face:
+    value: About 28, pale handsome scholar face, short neat beard on chin, thin
+      pressed smile that turns greedy in office scenes, black hair in a scholar
+      topknot with dark gauze cap (方巾), slender build
+    basis: inferred
+    note: 原文「摇箑微笑」「意气扬扬」；转世为甘州女是另一身份（xh_nv）。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Gentle_Youth
+    provider: minimax
+    rate: -2%
+    note: 候选。台词有问卜、跪求、呵斥「我乃朝廷命官」；得意转惊惶的年轻男声。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: -2%
+    note: 候选，英文版备用。
+variants:
+  - id: xh_zeng__zaixiang
+    label: 梦中宰相
+    period: the dream's rise
+    anchors:
+      face:
+        value: Same face, prouder expression, chin lifted, eyes narrowed with
+          satisfaction; black official hat (乌纱) instead of scholar cap
+        basis: inferred
+      costume:
+        value: Crimson python-embroidered robe (绯色蟒袍), white jade belt, black official
+          boots
+        basis: inferred
+  - id: xh_zeng__liufang
+    label: 抄家流放
+    period: the fall
+    anchors:
+      face:
+        value: Same face, gaunt and terrified, sweat on brow, hair disheveled
+        basis: inferred
+      costume:
+        value: Plain white inner garment (素布中衣), iron chains on wrists, rope sandals
+        basis: inferred
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T20:07:00.088Z

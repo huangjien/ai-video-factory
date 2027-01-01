@@ -18,3 +18,10 @@ export function wechatPython(): string {
   const python = path.join(providerDirectory, ".venv", "bin", "python");
   return existsSync(python) ? python : "python3";
 }
+
+export function wechatRefreshPython(): string {
+  const configured = process.env["WECHAT_REFRESH_PYTHON"];
+  if (configured) return configured;
+  const zhihu = path.join(homedir(), ".venvs", "zhihu", "bin", "python");
+  return existsSync(zhihu) ? zhihu : "python3";
+}

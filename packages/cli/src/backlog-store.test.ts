@@ -544,6 +544,61 @@ describe("topEligibleScored / hasScoredEntries", () => {
   });
 });
 
+describe("deferred_until — the scheduling hold", () => {
+  const scored = (id: string, score: number): Partial<BacklogEntry> => ({
+    id,
+    judge: { score, rank: 1, eligible: true, judged_at: "2026-12-06T00:00:00Z" },
+  });
+
+  it("topEligibleScored skips a deferred entry and picks the lower-scoring open one", () => {
+    const store: BacklogStore = {
+      schema: "backlog/1",
+      ideas: [
+        entry({ ...scored("held", 100), deferred_until: "2099-01-01" }),
+        entry({ ...scored("open", 60) }),
+      ],
+    };
+    expect(topEligibleScored(store)?.id).toBe("open");
+    expect(topJudgeScored(store)?.id).toBe("open");
+    // A held entry is not a retell — the "everything is a duplicate"
+    // message must not fire while the hold stands.
+    expect(hasScoredEntries(store)).toBe(true);
+  });
+
+  it("a past (or unparseable) deferred_until fails open — the entry is pickable", () => {
+    const store: BacklogStore = {
+      schema: "backlog/1",
+      ideas: [
+        entry({ ...scored("expired", 50), deferred_until: "2020-01-01" }),
+        entry({ ...scored("broken", 40), deferred_until: "not-a-date" }),
+      ],
+    };
+    expect(topEligibleScored(store)?.id).toBe("expired");
+  });
+
+  it("hasScoredEntries ignores deferred entries — the pick can say why it refused", () => {
+    const store: BacklogStore = {
+      schema: "backlog/1",
+      ideas: [entry({ ...scored("held", 100), deferred_until: "2099-01-01" })],
+    };
+    expect(hasScoredEntries(store)).toBe(false);
+    expect(topEligibleScored(store)).toBeUndefined();
+  });
+
+  it("judgeableEntries leaves out held entries — the panel never ranks them", () => {
+    const store: BacklogStore = {
+      schema: "backlog/1",
+      ideas: [
+        entry({ id: "2026-11-18-held", deferred_until: "2099-01-01" }),
+        entry({ id: "2026-11-18-fresh" }),
+      ],
+    };
+    expect(judgeableEntries(store).map((e) => e.id)).toEqual([
+      "2026-11-18-fresh",
+    ]);
+  });
+});
+
 describe.skipIf(!sqliteAvailable())(
   "saveBacklogStore — the remote follows every write",
   () => {

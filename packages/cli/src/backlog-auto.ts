@@ -44,6 +44,8 @@ import {
   loadBacklogStore,
   novelGatesPending,
   recordLinks,
+  deferredOpenEntries,
+  isDeferred,
   recordProgress,
   recordPublish,
   saveBacklogStore,
@@ -319,10 +321,15 @@ function topEligible(ranking: JudgeRank[] | null) {
 
 /** The idea an UNRANKED backlog yields: the oldest open one, in the
  *  judge's own candidate order (ids are `<yyyy-mm-dd>-<slug>`, so id
- *  order is arrival order). */
+ *  order is arrival order). Deferred entries are held even here — the
+ *  outage fallback must not smuggle past a scheduling hold. */
 export function oldestOpenId(store: BacklogStore): string | undefined {
   return store.ideas
-    .filter((entry) => entry.status === "idea" || entry.status === "proposed")
+    .filter(
+      (entry) =>
+        (entry.status === "idea" || entry.status === "proposed") &&
+        !isDeferred(entry),
+    )
     .sort((a, b) => a.id.localeCompare(b.id))[0]?.id;
 }
 
@@ -345,6 +352,18 @@ function pickScored(
     return {
       message:
         "every scored idea was judged a retell or duplicate — the backlog needs new ideas (harvest or add)",
+    };
+  }
+  const deferred = deferredOpenEntries(store);
+  if (deferred.length > 0) {
+    const until = deferred
+      .map((entry) => entry.deferred_until ?? "")
+      .sort()
+      .at(-1);
+    return {
+      message: `every open idea is deferred until ${until} (${deferred
+        .map((entry) => entry.id)
+        .join(", ")}) — the pick waits for the defer dates`,
     };
   }
   return null;
@@ -1483,19 +1502,19 @@ export async function runBacklogAuto(
   // first, en lanes right after their language's render.
   const lanes: PublishStepKind[] = ["bili-zh", "yt-zh"];
   if (enRan) lanes.push("yt-en");
-  lanes.push("douyin-zh");
-  if (enRan) lanes.push("douyin-en");
+  // douyin lanes suspended 2027-01-01 by owner order (restore on notice):
+  // lanes.push("douyin-zh");
+  // if (enRan) lanes.push("douyin-en");
   for (const kind of lanes) {
     await publishOne(kind);
   }
   if (publishFailures.length === 0) {
     console.log(
-      "✓ published: bilibili zh (public), YouTube zh+en (private), Douyin zh+en, 微信视频号 zh (public)",
+      "✓ published: bilibili zh (public), YouTube zh+en (private), 微信视频号 zh (public)",
     );
   }
-  console.log(
-    `  ! zhihu has no upload API — create the manual post at zhihu.com 创作中心 with bilibili/package.yaml title/desc/tags + the zh MP4`,
-  );
+  // zhihu companion reminder removed 2027-01-01 — the zhihu publishing plan
+  // was canceled outright by the owner.
 
   const missingShorts: string[] = [];
   if (!opts.noShorts) {

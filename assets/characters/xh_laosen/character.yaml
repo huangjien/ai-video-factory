@@ -1,0 +1,38 @@
+schema: character-profile/1
+id: xh_laosen
+name: 老僧（毗卢禅院星者? 非——蒲团老僧）
+identity:
+  era_region: 清代，毗卢禅院僧舍
+  role: 深目高鼻的老和尚；梦中升沉的静观者，醒后点破「修德行仁」
+anchors:
+  face:
+    value: About 70, deeply sunken eyes under heavy brow ridges, HIGH prominent nose
+      bridge ("深目高鼻" — Central Asian cast), weathered wrinkles, white stubble,
+      calm half-lidded gaze that sees through people; shaved head with
+      ordination scars
+    basis: sourced
+    source: 原文「深目高鼻，坐蒲团上，偃蹇不为礼」
+  costume:
+    value: Patched gray-brown monk robe (僧衲), bare feet on a woven rush pu-ja
+      cushion (蒲团), prayer beads on wrist
+    basis: inferred
+    note: 全程同一蒲团坐姿；首尾两场同位（梦醒呼应）。
+voice:
+  zh-CN:
+    voice_id: Chinese (Mandarin)_Reliable_Executive
+    provider: minimax
+    rate: -6%
+    note: 候选。台词「修德行仁，火坑中有青莲也。山僧何知焉。」低缓沉稳。
+  en-US:
+    voice_id: en-US-AriaNeural
+    provider: edge
+    rate: -6%
+    note: 候选，英文版备用。
+variants: []
+references:
+  - style: gongbi
+    version: v1
+    status: approved
+    file: refs/gongbi/v1.jpg
+    reviewedBy: huangjien
+    reviewedAt: 2026-12-31T20:07:00.311Z

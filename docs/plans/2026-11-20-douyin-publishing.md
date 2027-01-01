@@ -1,5 +1,9 @@
 # Douyin (抖音) publishing lane — 2026-11-20
 
+> **⚠️ 2027-01-01 临时停用（用户指令，恢复等待通知）**：`backlog auto` 已摘除
+> douyin-zh / douyin-en lane；`video douyin` 命令与本文档保留，恢复时撤销
+> packages/cli/src/backlog-auto.ts 里的注释（搜 "douyin lanes suspended"）即可。
+
 **Package:** `@video/douyin` (new) · **Command:** `video douyin <project>`
 
 ## The problem

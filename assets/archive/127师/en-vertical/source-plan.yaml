@@ -1,0 +1,184 @@
+schema: source-plan/1
+key: cc7c7491039b040e6cdb450fb3917a8ea497c7fc62ea5f1d96f39d3f56800f0e
+created_at: 2027-01-01T18:07:54.099Z
+plan:
+  - scene: 1
+    historical: true
+    subject: 张万年
+    query: 张万年
+    mode: reference
+    reason: the named division commander fixes the likeness and 1979 command-post
+      period details
+  - scene: 2
+    historical: true
+    subject: 叶挺独立团
+    query: 叶挺独立团
+    mode: reference
+    reason: the regiment’s formation is recorded, though the massed formation needs
+      a composed shot
+  - scene: 3
+    historical: true
+    subject: 叶挺独立团
+    query: 叶挺独立团
+    mode: reference
+    reason: the historical unit fixes the uniforms and assembly atmosphere
+  - scene: 4
+    historical: true
+    subject: 叶挺独立团
+    query: 叶挺独立团
+    mode: reference
+    reason: the Northern Expedition assault needs a composed battle moment
+  - scene: 5
+    historical: true
+    subject: 叶挺独立团
+    query: 叶挺独立团
+    mode: reference
+    reason: the Wuhan welcome ceremony is historical but requires a staged crowd scene
+  - scene: 6
+    historical: true
+    subject: 南昌起义
+    query: 南昌起义
+    mode: reference
+    reason: the recorded uprising needs an atmospheric street-battle composition
+  - scene: 7
+    historical: true
+    subject: 朱德 陈毅 天心圩
+    query: 天心圩
+    mode: reference
+    reason: the named historical gathering fixes the people, uniforms and setting
+  - scene: 8
+    historical: true
+    subject: 井冈山会师
+    query: 井冈山会师
+    mode: reference
+    reason: the historic meeting needs a composed converging-column scene
+  - scene: 9
+    historical: true
+    subject: 红一方面军 红四团
+    query: 红四团
+    mode: reference
+    reason: the regiment’s formation fixes the uniforms while the parade needs
+      composition
+  - scene: 10
+    historical: true
+    subject: 红军长征
+    query: 红军长征
+    mode: reference
+    reason: the archival march imagery informs a composed Long March column
+  - scene: 11
+    historical: true
+    subject: 乌江渡江
+    query: 乌江渡江
+    mode: reference
+    reason: the crossing is documented but the river action needs a composed image
+  - scene: 12
+    historical: true
+    subject: 飞夺泸定桥
+    query: 飞夺泸定桥
+    mode: reference
+    reason: the famous bridge assault is documented but needs a dynamic composed shot
+  - scene: 13
+    historical: true
+    subject: 腊子口战役
+    query: 腊子口战役
+    mode: reference
+    reason: the battle site and terrain are documented while the assault needs
+      composition
+  - scene: 14
+    historical: true
+    subject: 八路军第685团
+    query: 八路军685团
+    mode: reference
+    reason: the reorganization is recorded, while the barracks changeover needs a
+      staged scene
+  - scene: 15
+    historical: true
+    subject: 平型关大捷
+    query: 平型关大捷
+    mode: reference
+    reason: the battle is documented but the ambush moment requires composition
+  - scene: 16
+    historical: true
+    subject: 平型关大捷
+    query: 平型关
+    mode: reference
+    reason: the command post and terrain models gain period accuracy from battle
+      photographs
+  - scene: 17
+    historical: true
+    subject: 新四军第三师
+    query: 新四军第三师
+    mode: reference
+    reason: the rear-area column needs archival uniform and landscape references
+  - scene: 18
+    historical: true
+    subject: 新四军第三师
+    query: 新四军第三师
+    mode: reference
+    reason: the move to Northeast China is documented but the disembarkation needs
+      composition
+  - scene: 19
+    historical: true
+    subject: 辽沈战役
+    query: 辽沈战役
+    mode: reference
+    reason: the battle is documented while the railway ambush needs a composed frame
+  - scene: 20
+    historical: true
+    subject: 中国人民解放军第43军
+    query: 43军 127师
+    mode: reference
+    reason: the unit reorganization is historical, while the flag ceremony needs
+      staging
+  - scene: 21
+    historical: true
+    subject: 渡江战役
+    query: 渡江战役
+    mode: reference
+    reason: the Yangtze crossing is documented but the marching column needs
+      composition
+  - scene: 22
+    historical: true
+    subject: 琼州海峡战役
+    query: 琼州海峡
+    mode: reference
+    reason: the sea crossing is documented while the sailing-boat action needs
+      composition
+  - scene: 23
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic modern military-history corridor with unreadable photographs
+  - scene: 24
+    historical: true
+    subject: 对越自卫反击战
+    query: 对越自卫反击战
+    mode: reference
+    reason: the border campaign is documented but the advance needs a composed
+      action shot
+  - scene: 25
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic postwar inventory scene without a named or identifiable subject
+  - scene: 26
+    historical: true
+    subject: 六三式装甲输送车
+    query: 63式装甲输送车
+    mode: direct
+    reason: the single Type 63 tracked vehicle is a preserved artifact suitable as
+      the frame
+  - scene: 27
+    historical: true
+    subject: 八十二集团军 127旅
+    query: 127旅
+    mode: reference
+    reason: the modern brigade’s parade needs archival uniform and vehicle references
+  - scene: 28
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an unnamed modern veteran holding an unidentifiable blank armband

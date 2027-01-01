@@ -1,0 +1,7 @@
+Style: Flat vector illustration with clean geometric shapes, solid fills, hard-edged overlap shadows, and no gradients or textures. Locked palette: deep navy #16213E, slate blue #4A6FA5, warm amber #E8A33D, off-white #F4F1EA; snow is off-white, masonry slate blue, and flags deep navy with amber accents.
+Subject: a fortified city wall under attack, split visually between an intact blue-grey brick section facing incoming stone projectiles and its Xuanhua gate standing wide open with Jin banners raised above.
+Scene: snowy battlements of Bianjing in 1127 Jin-conquered Northern Song China; defenders have fallen, the battered wall remains unbroken, and a snapped artillery rope lies in the snow.
+Composition: wide establishing shot, wall centered and filling most of the frame; foreground: snowbank and broken rope; middle ground: breached battlements, open gate, and stone impacts; background: rising banners and empty ramparts.
+Light: Flat directional illumination from upper left, with one hard-edged slate-blue shadow; no cast-shadow realism, atmospheric glow, or volumetric snow effects.
+Constraints: Keep the lower third and outer edges quiet for caption overla
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

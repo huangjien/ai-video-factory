@@ -1,0 +1,178 @@
+schema: source-plan/1
+key: cc7c7491039b040e6cdb450fb3917a8ea497c7fc62ea5f1d96f39d3f56800f0e
+created_at: 2027-01-01T17:21:38.394Z
+plan:
+  - scene: 1
+    historical: true
+    subject: 张万年
+    query: 张万年
+    mode: reference
+    reason: a named division commander whose likeness can anchor the 1979
+      command-post scene
+  - scene: 2
+    historical: true
+    subject: 叶挺
+    query: 叶挺
+    mode: reference
+    reason: a named commander leading the newly formed Zhaoqing unit
+  - scene: 3
+    historical: true
+    subject: 叶挺独立团
+    query: 叶挺独立团
+    mode: reference
+    reason: a documented regiment whose period appearance informs the oath gathering
+  - scene: 4
+    historical: true
+    subject: 叶挺独立团
+    query: 北伐
+    mode: reference
+    reason: a documented Northern Expedition battle moment best composed from
+      archival references
+  - scene: 5
+    historical: true
+    subject: 叶挺独立团
+    query: 叶挺独立团
+    mode: reference
+    reason: a historical Wuhan welcome ceremony whose crowd moment needs composition
+  - scene: 6
+    historical: true
+    subject: 南昌起义
+    query: 南昌起义
+    mode: reference
+    reason: a documented uprising scene that an archival event image cannot convey
+      in motion
+  - scene: 7
+    historical: true
+    subject: 天心圩
+    query: 天心圩
+    mode: reference
+    reason: a real uprising gathering place and event whose remnants are being depicted
+  - scene: 8
+    historical: true
+    subject: 井冈山会师
+    query: 井冈山会师
+    mode: reference
+    reason: a documented meeting of two historical forces in a landscape
+  - scene: 9
+    historical: true
+    subject: 红一军团第二师第四团
+    query: 红四团
+    mode: reference
+    reason: a recorded Red Army unit formation whose appearance informs the ranks
+  - scene: 10
+    historical: true
+    subject: 红四团
+    query: 红四团
+    mode: reference
+    reason: a documented Long March unit marching in a landscape
+  - scene: 11
+    historical: true
+    subject: 乌江渡
+    query: 强渡乌江
+    mode: reference
+    reason: a recorded river-crossing action better composed than shown as a still
+  - scene: 12
+    historical: true
+    subject: 泸定桥
+    query: 飞夺泸定桥
+    mode: reference
+    reason: a famous documented action whose perilous movement needs a composed frame
+  - scene: 13
+    historical: true
+    subject: 腊子口
+    query: 腊子口战役
+    mode: reference
+    reason: a documented battle scene whose combat moment is best composed
+  - scene: 14
+    historical: true
+    subject: 八路军第115师第343旅第685团
+    query: 八路军
+    mode: reference
+    reason: a documented reorganization scene with period troops rather than a
+      single portrait
+  - scene: 15
+    historical: true
+    subject: 平型关大捷
+    query: 平型关大捷
+    mode: reference
+    reason: a documented battlefield moment that requires composed action
+  - scene: 16
+    historical: true
+    subject: 平型关战役指挥所
+    query: 平型关
+    mode: reference
+    reason: an operational command-post scene with no identifiable individual subject
+  - scene: 17
+    historical: true
+    subject: 新四军第三师
+    query: 新四军
+    mode: reference
+    reason: a documented behind-the-lines column in the landscape
+  - scene: 18
+    historical: true
+    subject: 新四军第三师
+    query: 新四军
+    mode: reference
+    reason: a recorded wartime movement scene whose arrival moment is better composed
+  - scene: 19
+    historical: true
+    subject: 辽沈战役
+    query: 辽沈战役
+    mode: reference
+    reason: a documented battle action along the railway best rendered as a composed
+      scene
+  - scene: 20
+    historical: true
+    subject: 中国人民解放军第43军第127师
+    query: 127师
+    mode: reference
+    reason: a documented unit-formation ceremony whose flag presentation is a
+      composed moment
+  - scene: 21
+    historical: true
+    subject: 渡江战役
+    query: 渡江战役
+    mode: reference
+    reason: a documented mass river crossing better composed than sourced as a still
+  - scene: 22
+    historical: true
+    subject: 琼崖纵队
+    query: 琼州海峡
+    mode: reference
+    reason: a documented amphibious landing action involving named historical units
+  - scene: 23
+    historical: true
+    subject: 中国人民解放军第43军第127师军史室
+    query: 127师
+    mode: reference
+    reason: a military-history display whose archival photographs can inform the scene
+  - scene: 24
+    historical: true
+    subject: 张万年
+    query: 张万年
+    mode: reference
+    reason: a named commander whose likeness can anchor the 1979 combat scene
+  - scene: 25
+    historical: true
+    subject: 张万年
+    query: 张万年
+    mode: reference
+    reason: a named commander in a postwar staff scene with no single archival frame
+  - scene: 26
+    historical: true
+    subject: 六三式装甲输送车
+    query: 63式装甲输送车
+    mode: direct
+    reason: a single identified real vehicle that a museum photograph can show directly
+  - scene: 27
+    historical: true
+    subject: 中国人民解放军第127合成旅
+    query: 127旅
+    mode: reference
+    reason: a modern recorded unit whose parade appearance can inform the scene
+  - scene: 28
+    historical: true
+    subject: 中国人民解放军第127旅
+    query: 127旅
+    mode: reference
+    reason: a modern unit lineage scene with no legible patch or identifiable face

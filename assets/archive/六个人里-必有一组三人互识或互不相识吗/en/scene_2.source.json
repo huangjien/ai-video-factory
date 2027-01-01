@@ -1,0 +1,15 @@
+{
+  "schema": "scene-source/1",
+  "mode": "direct",
+  "source": "commons",
+  "title": "Frank Ramsey.jpg",
+  "author": "Unknown author Unknown author",
+  "license": "PD",
+  "licenseUrl": "",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Frank_Ramsey.jpg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Frank_Ramsey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "localPath": null,
+  "digest": "direct:a4229894f5e1528d63bd7ba6fb009f0e0eddc875eae1d15c1e71f31e88365c75",
+  "sha256": "ed757bfcb893651d705db90fca413ed6ba481620e90061f9b5225f96bd5ef738",
+  "retrievedAt": "2027-01-01T11:03:13.719Z"
+}

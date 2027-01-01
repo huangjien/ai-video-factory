@@ -1,0 +1,116 @@
+schema: source-plan/1
+key: 8332290e0abe7ca5a7fade9c8819cc75b4336f2d8743a21c444052419f966c80
+created_at: 2027-01-01T10:35:39.426Z
+plan:
+  - scene: 1
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract tabletop visualization of Ramsey’s theorem
+  - scene: 2
+    historical: true
+    subject: Frank Ramsey
+    query: Frank Ramsey
+    mode: reference
+    reason: the named mathematician is depicted by archival portraits, while the
+      staged note supplies the equation
+  - scene: 3
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a staged demonstration of an abstract graph-coloring process
+  - scene: 4
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a physical model illustrating an abstract mathematical claim
+  - scene: 5
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic visual metaphor for the pigeonhole principle
+  - scene: 6
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract comparison card explaining a proof step
+  - scene: 7
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a staged visual model of a graph proof
+  - scene: 8
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a staged visual model of a graph proof
+  - scene: 9
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract comparison of two color-swapped proof cases
+  - scene: 10
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a hand-drawn mathematical construction
+  - scene: 11
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a symbolic tabletop comparison of two group sizes
+  - scene: 12
+    historical: true
+    subject: Stanley Milgram
+    query: Stanley Milgram
+    mode: reference
+    reason: the named experimenter is documented in archival photographs, while the
+      staged chain record conveys the 1967 experiment
+  - scene: 13
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract visual comparison between chains and social circles
+  - scene: 14
+    historical: true
+    subject: Frank Ramsey
+    query: Frank Ramsey
+    mode: reference
+    reason: the theorem is attributed to the historical mathematician, whose
+      archival portrait can inform the scene
+  - scene: 15
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a staged tabletop calculation of unknown Ramsey numbers
+  - scene: 16
+    historical: true
+    subject: Paul Erdős
+    query: Paul Erdős
+    mode: reference
+    reason: the named mathematician is documented in archival photographs, while the
+      invented meeting supplies the quoted moment
+  - scene: 17
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a staged tabletop summary of an abstract theorem
+  - scene: 18
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract symbolic representation of a monochromatic triangle

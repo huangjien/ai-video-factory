@@ -1,0 +1,7 @@
+Style: Flat vector illustration with clean geometric shapes, solid fills, and minimal interior detail. Cool glass and brushed-steel surfaces use hard-edged highlights and restrained reflections; the locked palette is deep navy, slate blue, warm amber, and off-white, with amber reserved for the blood sample.
+Subject: A single upright vacuum blood-collection tube with a blank white label, containing a dark red blood sample illuminated from behind.
+Scene: A clinical laboratory inspection table, where the tube stands alone as the blurred background rack repeats hundreds of nearly identical collection tubes.
+Composition: Medium shot with shallow-depth cues, the tube centered and occupying about one third of the frame; foreground: wet wipe stain at the lower-right table corner; middle ground: the upright tube; background: a dense, defocused tube rack.
+Light: Flat tonal wash contrast with one clean white backlight directly behind the tube, no cast shadows; glass and steel separation comes from solid highlights rather than photographic glow.
+Constraints: Keep the lower third and outer edges quiet for overlays; no object intrudes into the text-safe area. Keep 
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

@@ -1,0 +1,15 @@
+{
+  "schema": "scene-source/1",
+  "mode": "direct",
+  "source": "commons",
+  "title": "Stanley Milgram 1954.jpg",
+  "author": "Unknown author Unknown author",
+  "license": "PD",
+  "licenseUrl": "",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Stanley_Milgram_1954.jpg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Stanley_Milgram_1954.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "localPath": null,
+  "digest": "direct:d304a36d94a826c2137231a53d67a989d571af3fb15bf697d57af9698e8f04bd",
+  "sha256": "700c8cdde139e6515e86573daf3edcae9acfbe4f645117b3fc659e110f2e8b43",
+  "retrievedAt": "2027-01-01T11:03:16.640Z"
+}

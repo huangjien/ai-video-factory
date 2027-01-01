@@ -1,0 +1,7 @@
+Style: Flat vector illustration with clean geometric shapes, solid fills, subtle hard-edged shadows, and simplified urban geometry; locked palette of deep navy #16213E, slate blue #4A6FA5, warm amber #E8A33D, and off-white #F4F1EA only.
+Subject: A city light network narrowed to a street-block grid, with a small central cluster of amber nodes enclosed by a thin off-white circle and a loose line ending beside a low-rise building.
+Scene: A stylized nighttime city map becomes a micro close-up as cold-blue nodes align along streets, while the central matching cluster shifts to amber above the building edge.
+Composition: Extreme close-up, three-quarter overhead view; the amber cluster sits just right of center and occupies about one fifth of the frame; foreground: a pale circular line and its trailing end; middle ground: one low-rise building; background: slate-blue street-grid nodes fading toward the upper edge.
+Light: Flat tonal washes with no cast shadows; the amber cluster is the only focal accent, while the upper-left orange glow and bridge-lamp reflections are suggested through simplified off-white and amber bands.
+Constraints: Keep the lower third an
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

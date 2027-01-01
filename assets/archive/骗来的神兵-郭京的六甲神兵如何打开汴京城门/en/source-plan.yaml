@@ -1,0 +1,94 @@
+schema: source-plan/1
+key: afc98e3fff91fc9bb2096e0289dabda3ac855eda6b52c178f290005199d50b25
+created_at: 2027-01-01T12:43:58.999Z
+plan:
+  - scene: 1
+    historical: true
+    subject: 宣化门
+    query: 宣化门 开封
+    mode: reference
+    reason: a named gate at Bianjing; the archive can fix its architecture for the
+      staged sortie
+  - scene: 2
+    historical: true
+    subject: 宣化门
+    query: 宣化门 开封
+    mode: reference
+    reason: a named gate at Bianjing; an archival image can supply the architectural
+      setting
+  - scene: 3
+    historical: true
+    subject: 郭京
+    query: 郭京
+    mode: direct
+    reason: the named fraudulent Daoist leader; a period portrait can be the frame
+  - scene: 4
+    historical: true
+    subject: 郭京
+    query: 郭京
+    mode: reference
+    reason: the named leader and court patronage are represented through documents
+      rather than one clear subject
+  - scene: 5
+    historical: true
+    subject: 六甲神兵
+    query: 六甲神兵
+    mode: none
+    reason: the recruited force is not reliably depicted in a picture archive
+  - scene: 6
+    historical: true
+    subject: 李纲
+    query: 李纲
+    mode: reference
+    reason: the named commander and his dismissal can be grounded in an archival
+      portrait or scroll
+  - scene: 7
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract court crisis with no single depicted historical subject
+  - scene: 8
+    historical: true
+    subject: 宣化门
+    query: 宣化门 开封
+    mode: reference
+    reason: a named gate and battlements; archival views can establish the setting
+  - scene: 9
+    historical: true
+    subject: 六甲神兵
+    query: 六甲神兵
+    mode: none
+    reason: no dependable archive picture depicts this fraudulent force in combat
+  - scene: 10
+    historical: true
+    subject: 郭京
+    query: 郭京
+    mode: reference
+    reason: the named leader's flight is a staged moment best informed by his portrait
+  - scene: 11
+    historical: true
+    subject: 宣化门
+    query: 宣化门 开封
+    mode: reference
+    reason: a named gate and rampart; archival views can ground the siege architecture
+  - scene: 12
+    historical: true
+    subject: 宣化门
+    query: 宣化门 开封
+    mode: reference
+    reason: a named gate at Bianjing; the archival structure can inform the wide shot
+  - scene: 13
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an anonymous abstract court mechanism rather than a depicted historical
+      subject
+  - scene: 14
+    historical: true
+    subject: 靖康之变
+    query: 靖康之变
+    mode: reference
+    reason: a recorded historical event whose paintings can supply the Song emperors
+      and captive procession

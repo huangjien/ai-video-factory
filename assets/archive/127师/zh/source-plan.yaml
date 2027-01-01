@@ -1,0 +1,173 @@
+schema: source-plan/1
+key: 34b501b0a35527e886479d757389c7717697c127fba26b415debee6ae9a89045
+created_at: 2027-01-01T15:47:57.639Z
+plan:
+  - scene: 1
+    historical: true
+    subject: 张万年 奇穷河 1979
+    query: 张万年
+    mode: reference
+    reason: a named commander in a documented command-post moment
+  - scene: 2
+    historical: true
+    subject: 叶挺独立团 肇庆 1925
+    query: 叶挺
+    mode: reference
+    reason: a historical founding muster whose likeness and uniforms need archival
+      reference
+  - scene: 3
+    historical: true
+    subject: 叶挺独立团 名册
+    query: 叶挺独立团
+    mode: reference
+    reason: a documented unit roster rather than a generically invented page
+  - scene: 4
+    historical: true
+    subject: 叶挺独立团 北伐
+    query: 叶挺独立团
+    mode: reference
+    reason: a battle moment best composed from unit and period references
+  - scene: 5
+    historical: true
+    subject: 第四军 铁军 盾牌
+    query: 铁军 盾牌
+    mode: direct
+    reason: a specific surviving award whose photographed artifact is the frame
+  - scene: 6
+    historical: true
+    subject: 南昌起义 1927
+    query: 南昌起义
+    mode: reference
+    reason: a specific battle night that a still cannot fully supply
+  - scene: 7
+    historical: true
+    subject: 朱德 陈毅 天心圩
+    query: 天心圩
+    mode: reference
+    reason: a documented gathering of named leaders and remnants
+  - scene: 8
+    historical: true
+    subject: 井冈山会师 1928
+    query: 井冈山会师
+    mode: direct
+    reason: a famous photographed meeting that can carry the frame
+  - scene: 9
+    historical: true
+    subject: 红四团 红一军团
+    query: 红四团
+    mode: reference
+    reason: a unit tableau whose ranks and period detail need archival reference
+  - scene: 10
+    historical: true
+    subject: 中国工农红军长征 路线图
+    query: 长征 地图
+    mode: direct
+    reason: a historical campaign map is the subject itself
+  - scene: 11
+    historical: true
+    subject: 红四团 强渡乌江
+    query: 强渡乌江
+    mode: reference
+    reason: a documented river crossing best recreated with period reference
+  - scene: 12
+    historical: true
+    subject: 飞夺泸定桥
+    query: 飞夺泸定桥
+    mode: direct
+    reason: an iconic event well represented by historic prints and photographs
+  - scene: 13
+    historical: true
+    subject: 红四团 腊子口
+    query: 腊子口
+    mode: reference
+    reason: a specific battle in a named mountain pass
+  - scene: 14
+    historical: true
+    subject: 八路军 第685团 杨得志
+    query: 杨得志
+    mode: reference
+    reason: a named commander and dated unit-reorganization scene
+  - scene: 15
+    historical: true
+    subject: 平型关战斗 八路军第115师
+    query: 平型关战斗
+    mode: direct
+    reason: a famous battle with well-known archival battlefield images
+  - scene: 16
+    historical: true
+    subject: 平型关战斗 战果统计
+    query: 平型关战斗
+    mode: reference
+    reason: a specific wartime statistical document tied to a documented battle
+  - scene: 17
+    historical: true
+    subject: 八路军第685团 苏北
+    query: 苏北 抗日
+    mode: reference
+    reason: a documented wartime column in a named region
+  - scene: 18
+    historical: true
+    subject: 新四军第三师 闯关东
+    query: 新四军 第三师
+    mode: reference
+    reason: a documented mobilization of a named formation
+  - scene: 19
+    historical: true
+    subject: 厉家窝棚阻击战
+    query: 厉家窝棚
+    mode: reference
+    reason: a specific battlefield moment better composed than substituted
+  - scene: 20
+    historical: true
+    subject: 中国人民解放军第43军第127师
+    query: 第127师
+    mode: reference
+    reason: a documented formation ceremony involving a named unit
+  - scene: 21
+    historical: true
+    subject: 解放军第127师 南下
+    query: 第127师
+    mode: reference
+    reason: a campaign column best composed using unit references
+  - scene: 22
+    historical: true
+    subject: 解放海南岛 琼州海峡
+    query: 解放海南岛
+    mode: reference
+    reason: a specific amphibious moment needing period photographic reference
+  - scene: 23
+    historical: true
+    subject: 朱德 陈毅 林彪 粟裕
+    query: 朱德
+    mode: reference
+    reason: a museum-like display centered on documented military figures
+  - scene: 24
+    historical: true
+    subject: 张万年 对越自卫还击战
+    query: 张万年
+    mode: reference
+    reason: a named commander leading troops in a documented battle
+  - scene: 25
+    historical: true
+    subject: 一二七师 战报 张万年
+    query: 第127师
+    mode: reference
+    reason: unit battle reports tied to a documented formation
+  - scene: 26
+    historical: true
+    subject: 第54集团军 第127师
+    query: 第54集团军
+    mode: reference
+    reason: a documented post-reorganization unit and its vehicles
+  - scene: 27
+    historical: true
+    subject: 合成第127旅 第82集团军
+    query: 第127旅
+    mode: reference
+    reason: a modern documented formation ceremony
+  - scene: 28
+    historical: true
+    subject: 铁军 臂章
+    query: 铁军 臂章
+    mode: direct
+    reason: a specific insignia whose photographed close-up is the frame

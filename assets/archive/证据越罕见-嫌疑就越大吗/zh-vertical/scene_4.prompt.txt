@@ -1,0 +1,7 @@
+Style: Flat vector illustration with clean geometric shapes, solid fills, hard-edged separation, no gradients, textures, or photorealism; locked palette of deep navy #16213E, slate blue #4A6FA5, warm amber #E8A33D, off-white #F4F1EA.
+Subject: a hand holding a pen above a dark red arrow drawn across a white calculation sheet, the arrow leading toward a huge circular dial with one tiny chip.
+Scene: a courtroom-like wooden desk viewed from above, the hand paused at the arrow’s starting point while the dial’s single chip suggests a misleading match rate.
+Composition: overhead close-up, the sheet and dial centered, the hand entering from the upper right, and the subject occupying most of the frame; foreground: pen, sheet, and faint red ink; middle ground: arrow and large dial; background: dark wood and a long right-side shadow.
+Light: single cool white directional light from the upper left, with flat ambient fill and no cast photographic shadows.
+Constraints: keep the lower third and outer edges quiet for caption overlays; no text, letters, labels, logos, or watermark; no extra people, cropped hands, or readable document markings; no modern electronic equi
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

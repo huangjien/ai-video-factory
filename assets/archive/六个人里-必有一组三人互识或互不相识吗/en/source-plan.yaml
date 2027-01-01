@@ -1,0 +1,116 @@
+schema: source-plan/1
+key: 6ecc9ff1f391e9cd727076a098303b8742e32d3b3c53e6941ebe3a375bf6e39b
+created_at: 2027-01-01T11:02:41.240Z
+plan:
+  - scene: 1
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a stylized tabletop setup illustrating an abstract Ramsey-equation premise
+  - scene: 2
+    historical: true
+    subject: Frank Ramsey
+    query: Frank Ramsey
+    mode: direct
+    reason: the named British mathematician behind the 1930 theorem; a period
+      portrait can frame the attribution
+  - scene: 3
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic instructional diagram of the two-coloring argument
+  - scene: 4
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a stylized physical model of a combinatorial property
+  - scene: 5
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic demonstration of the pigeonhole principle
+  - scene: 6
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a stylized explanatory card rather than a recorded historical artifact
+  - scene: 7
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a staged proof diagram with invented cards and props
+  - scene: 8
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a staged proof diagram with invented cards and props
+  - scene: 9
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a modern instructional comparison card
+  - scene: 10
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a modern hand-drawn counterexample diagram
+  - scene: 11
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a symbolic tabletop metaphor for the threshold number
+  - scene: 12
+    historical: true
+    subject: Stanley Milgram
+    query: Stanley Milgram
+    mode: direct
+    reason: the named author of the 1967 small-world experiment; a portrait or
+      archival photograph can frame the attribution
+  - scene: 13
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an invented balance-scale metaphor linking two concepts
+  - scene: 14
+    historical: true
+    subject: Frank Ramsey
+    query: Frank Ramsey
+    mode: direct
+    reason: the theorem is named for Ramsey; a portrait can introduce his general
+      result
+  - scene: 15
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic tabletop grid illustrating Ramsey numbers
+  - scene: 16
+    historical: true
+    subject: Paul Erdős
+    query: Paul Erdős
+    mode: reference
+    reason: the named mathematician and reported joke teller; his likeness can
+      anchor the composed meeting scene
+  - scene: 17
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a return to the stylized six-cup demonstration
+  - scene: 18
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract symbolic rendering of the guaranteed monochromatic triangle

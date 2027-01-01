@@ -1,0 +1,7 @@
+Style: Flat vector illustration with clean geometric shapes, solid fills, hard-edged separation, and minimal texture; locked palette of deep navy #16213E, slate blue #4A6FA5, warm amber #E8A33D, off-white #F4F1EA on a dark ground, with dark red used only as the single accent.
+Subject: thousands of matte ceramic square tiles densely covering deep navy velvet; one tile left of centre is stained dark red while all others remain neutral.
+Scene: a forensic sample array under examination, with the lone stained tile isolated among tightly packed square particles.
+Composition: extreme close-up, top-down macro view; the red tile sits just left of centre, occupying a small area amid the grid; foreground: a few cropped navy velvet gaps; middle ground: the dark red tile and surrounding tiles; background: outer tiles fading into navy.
+Light: flat tonal illumination inside the medium, with one vertical cool-white pool represented as off-white geometric highlights; no cast shadows, and the surrounding tiles drop into solid deep navy.
+Constraints: keep the lower third and outer edges quiet for caption overlays; no object intrudes into the text-safe area; no readable 
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

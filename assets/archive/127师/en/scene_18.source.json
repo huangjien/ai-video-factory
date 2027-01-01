@@ -1,0 +1,15 @@
+{
+  "schema": "scene-source/1",
+  "mode": "direct",
+  "source": "commons",
+  "title": "Funing Battlefield.jpg",
+  "author": "Unknown author Unknown author",
+  "license": "PD",
+  "licenseUrl": "",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Funing_Battlefield.jpg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Funing_Battlefield.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "localPath": null,
+  "digest": "direct:142e9fb8fcd17d05b9062268d9e07bdf104326f5534ed025f531d754625cd32d",
+  "sha256": "ccacc2328f93b2445e4666e38a3c380c87ed5803717025198c0482eeeff81f68",
+  "retrievedAt": "2027-01-01T17:23:21.753Z"
+}

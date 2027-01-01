@@ -1,0 +1,7 @@
+Style: Flat vector illustration, clean geometric shapes, solid fills, minimal interior detail, and hard-edged separation without gradients or texture; locked palette of deep navy #16213E, slate blue #4A6FA5, warm amber #E8A33D, off-white #F4F1EA on a dark ground.
+Subject: a human hand holding white chalk beside a broken thick white arrow linking two blank white cards on a deep green-black board.
+Scene: a frontal classroom-like board where two questions are represented by separate white cards arranged vertically, and the chalk hand has just snapped the connecting arrow at its middle.
+Composition: frontal close-up, the cards centered and occupying about half the frame; foreground: the chalk hand at the right side of the break; middle ground: the separated arrow and two cards; background: the matte board with a chalk tray at lower right.
+Light: a single cool-white overhead source represented by flat tonal contrast, with no cast shadows, dramatic modelling, glow, or atmospheric haze.
+Constraints: keep the lower third and outer edges quiet; no object intrudes into the text-safe area; no readable writing, letters, labels, captions, logos, or watermark; no e
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

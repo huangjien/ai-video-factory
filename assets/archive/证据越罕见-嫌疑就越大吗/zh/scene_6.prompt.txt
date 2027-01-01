@@ -1,0 +1,7 @@
+Style: Flat vector illustration with clean geometric shapes, solid fills, fine connecting strokes, and restrained data-network detail in deep navy #16213E, slate blue #4A6FA5, warm amber #E8A33D, and off-white #F4F1EA; illumination is a flat directional wash with no cast shadows.
+Subject: A magnified urban block represented as a mesh of matching nodes, with hundreds of cold-blue points progressively turning amber along thin white connections.
+Scene: An abstract city grid at night, where one dense cluster of linked lights ignites in sequence while several grey-blue nodes remain unlit near the lower right.
+Composition: Extreme close-up of the grid, centered slightly right and occupying most of the frame; foreground: enlarged glowing nodes and crossing lines; middle ground: the main amber-linked cluster; background: simplified blue street-grid bands fading into navy.
+Light: Flat medium illumination with cool overhead direction expressed as hard-edged tonal blocks and restrained contrast; amber nodes use solid fills with soft geometric halos, without photographic glow or haze.
+Constraints: Keep the lower third and outer edges quiet for caption overlays; n
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

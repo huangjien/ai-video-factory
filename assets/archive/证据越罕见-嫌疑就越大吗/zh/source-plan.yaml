@@ -1,0 +1,106 @@
+schema: source-plan/1
+key: 1abd8c5b126558abf28303a967560b1625f057e0a5b21bc69394276520e7bf0e
+created_at: 2027-01-01T13:50:11.164Z
+plan:
+  - scene: 1
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an invented courtroom reenactment with no identifiable historical subject
+  - scene: 2
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract explanation of the prosecutor's fallacy
+  - scene: 3
+    historical: true
+    subject: People v. Kelly
+    query: People v. Kelly
+    mode: direct
+    reason: a recorded California Supreme Court decision and its 1976 opinion
+  - scene: 4
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a symbolic courtroom composition about evidence admissibility and weight
+  - scene: 5
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an illustrative hypothetical city used for a probability calculation
+  - scene: 6
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract visualization of hypothetical matching people
+  - scene: 7
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a symbolic visualization of a one-in-ten-thousand probability
+  - scene: 8
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a conceptual comparison of two calculated probabilities
+  - scene: 9
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract comparison of two conditional-probability questions
+  - scene: 10
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a diagram-like explanation of conditional probability
+  - scene: 11
+    historical: true
+    subject: Thomas Bayes
+    query: Thomas Bayes
+    mode: direct
+    reason: a named eighteenth-century clergyman whose portrait is catalogued
+  - scene: 12
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a symbolic illustration of prior probability and likelihood
+  - scene: 13
+    historical: true
+    subject: People v. Collins
+    query: People v. Collins
+    mode: direct
+    reason: a recorded California Supreme Court decision and its 1968 opinion
+  - scene: 14
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract explanation of the independence assumption
+  - scene: 15
+    historical: true
+    subject: 中华人民共和国刑事诉讼法
+    query: 中华人民共和国刑事诉讼法
+    mode: direct
+    reason: a catalogued legal code whose 2012 amendment stated the standard
+  - scene: 16
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic laboratory blood-sample setup
+  - scene: 17
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a designed closing card with an abstract question

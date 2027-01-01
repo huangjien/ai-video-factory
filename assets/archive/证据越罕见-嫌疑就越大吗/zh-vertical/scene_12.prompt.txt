@@ -1,0 +1,7 @@
+Style: Flat vector illustration with clean geometric shapes, solid fills, subtle hard-edged shadows, no gradients or textures; locked palette of deep navy #16213E, slate blue #4A6FA5, warm amber #E8A33D, off-white #F4F1EA on a dark ground. Illumination uses flat tonal washes and one warm directional light, with no cast-shadow realism.
+Subject: a midnight-blue linen card and a glass magnifying glass pressing its corner on a dark wooden desk.
+Scene: a quiet forensic desk at night; the magnifying lens magnifies a small cold-white reflection while the card bears an indistinct, unreadable printed question.
+Composition: extreme close-up, three-quarter overhead view; the card fills the central half of the frame, with the magnifying glass entering from the right. Foreground: the glass rim and curved shallow shadow; middle ground: the linen card; background: dark wood reflecting navy and warm gold.
+Light: warm light from the upper left reveals simplified paper fibres as pale flat marks, with cool-white lens reflection and unmodulated dark surrounding fields.
+Constraints: keep the lower third and outer edges quiet for overlays; no readable text, labels, logos, 
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

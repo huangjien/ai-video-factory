@@ -1,0 +1,179 @@
+schema: source-plan/1
+key: 7eb4e155987ea7693cc9b2553a19723328929e87b1e49750a587616fd017d069
+created_at: 2027-01-01T18:00:00.432Z
+plan:
+  - scene: 1
+    historical: true
+    subject: 张万年
+    query: 张万年
+    mode: reference
+    reason: a named commander at a 1979 command post; a portrait fixes his likeness
+  - scene: 2
+    historical: true
+    subject: 叶挺独立团
+    query: 叶挺独立团
+    mode: reference
+    reason: the founding unit of 1925; period photos fix the grey-blue uniform and
+      drill formation
+  - scene: 3
+    historical: true
+    subject: 叶挺独立团
+    query: 叶挺独立团
+    mode: reference
+    reason: the same real unit; an oath-circle moment needs a composed frame
+  - scene: 4
+    historical: true
+    subject: 北伐 汀泗桥 贺胜桥
+    query: 汀泗桥 北伐
+    mode: reference
+    reason: a real battle moment; photos of the northern expedition give costume and
+      bridge detail
+  - scene: 5
+    historical: true
+    subject: 第四军 铁军 称号
+    query: 北伐军 第四军 武汉
+    mode: reference
+    reason: a documented Wuhan welcome scene; archive photos fix the troops and crowd
+  - scene: 6
+    historical: true
+    subject: 南昌起义
+    query: 南昌起义
+    mode: reference
+    reason: a real historical event; photographs fix the street-fighting moment
+  - scene: 7
+    historical: true
+    subject: 天心圩
+    query: 天心圩
+    mode: reference
+    reason: a real place of the 1927 reunion; archive images fix terrain and dress
+  - scene: 8
+    historical: true
+    subject: 井冈山会师
+    query: 井冈山会师
+    mode: reference
+    reason: a documented joining of armies; photos fix the meeting on the mountain path
+  - scene: 9
+    historical: true
+    subject: 红四团
+    query: 红四团
+    mode: reference
+    reason: a real unit of the Central Soviet Army; period photos fix the drill
+      formation
+  - scene: 10
+    historical: true
+    subject: 长征 红四团
+    query: 红军 长征
+    mode: reference
+    reason: the Long March column; photos of the Red Army fix the grey-cloth look
+  - scene: 11
+    historical: true
+    subject: 强渡乌江
+    query: 强渡乌江
+    mode: reference
+    reason: a documented crossing; photos fix the bamboo raft and gorge
+  - scene: 12
+    historical: true
+    subject: 飞夺泸定桥
+    query: 飞夺泸定桥
+    mode: reference
+    reason: an iconic real action; the famous painting or photo can inform the frame
+  - scene: 13
+    historical: true
+    subject: 腊子口
+    query: 腊子口
+    mode: reference
+    reason: a real battle site; archive photos fix the cliff gorge
+  - scene: 14
+    historical: true
+    subject: 八路军 685团
+    query: 八路军 115师
+    mode: reference
+    reason: the 1937 reorganization to the 115th Division; photos fix the new uniform
+  - scene: 15
+    historical: true
+    subject: 平型关
+    query: 平型关
+    mode: reference
+    reason: a real battle; archive photos fix the ambush on the ridge
+  - scene: 16
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an invented night staff sand-table scene with no identifiable subject
+  - scene: 17
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic behind-the-lines column in the sorghum fields, no named subject
+  - scene: 18
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic 1945 troop-train arrival, no identifiable unit or person
+  - scene: 19
+    historical: true
+    subject: 辽沈战役 厉家窝棚
+    query: 厉家窝棚
+    mode: reference
+    reason: a real battle site of the Liaoshen campaign; archive photos fix the rail
+      embankment
+  - scene: 20
+    historical: true
+    subject: 第四十三军 第127师
+    query: 43军 127师
+    mode: reference
+    reason: the re-designation of the unit; archive photos fix the flag-raising
+      formation
+  - scene: 21
+    historical: true
+    subject: 渡江战役
+    query: 渡江战役
+    mode: reference
+    reason: a real campaign; archive photos fix the crossing by pontoon and boat
+  - scene: 22
+    historical: true
+    subject: 解放海南岛
+    query: 解放海南岛
+    mode: reference
+    reason: a real landing operation; photos fix the wooden junks and coastal landing
+  - scene: 23
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract museum corridor of blurred portraits with no identifiable
+      subject
+  - scene: 24
+    historical: true
+    subject: 张万年 127师 对越自卫还击战
+    query: 张万年
+    mode: reference
+    reason: a named commander in a 1979 advance; a portrait fixes the officer's
+      likeness
+  - scene: 25
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic post-war counting room, no identifiable subject
+  - scene: 26
+    historical: true
+    subject: 63式履带装甲输送车
+    query: 63式装甲输送车
+    mode: direct
+    reason: a real museum vehicle; the photograph of the vehicle is the frame itself
+  - scene: 27
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a modern 2017 parade formation, no historical subject
+  - scene: 28
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an invented modern veteran with a blank armband, no identifiable subject

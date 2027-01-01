@@ -1,0 +1,7 @@
+Style: PHOTOREALISTIC CINEMATIC STILL (subject-fidelity mode). Realistic camera-rendered paper fibres, fibrous kraft texture, matte pigments and soft contact shadows; natural greys, kraft brown, muted red, muted blue and restrained teal accents.
+Subject: A square kraft-paper index card bearing six small grey circles, one outlined in red, with five fine radial lines, two red and three blue.
+Scene: The index card is fixed at the centre of a pale grey plaster wall; its lower-right corner curls slightly, while faint nail-hole shadows sit nearby.
+Composition: Straight-on close-up, the card centred and filling roughly two-thirds of the frame; foreground: curled card corner; middle ground: the diagram; background: textured grey wall.
+Light: Soft warm afternoon light entering diagonally from a window on camera left, producing natural shallow shadows and gentle paper relief.
+Constraints: Keep the lower third and outer edges quiet; no object intrudes into the text-safe area. No readable writing, captions, labels, logos, watermarks, extra hands, cropped fingers, modern fixtures, or additional diagrams.
+photorealistic cinematic still, recognizable realistic subject with fine material detail, prominent sharply readable focal subject, natural skin and material colors, controlled deep neutral shadows warm highlights and restrained teal accent, realistic lens depth of field, physically plausible directional light, quiet lower third, no text, no letters, no logos, no watermark

@@ -1,0 +1,7 @@
+Style: PHOTOREALISTIC CINEMATIC STILL with restrained film grain, natural material texture, shallow lens depth of field, and a controlled palette of Oxford blue, warm oak brown, parchment cream, brass gold, and muted amber.
+Subject: an open antique Oxford-blue clothbound notebook on an oak desk, its cream pages bearing one fountain-pen formula, with a scratched brass paperweight and an old tea stain.
+Scene: a quiet 1930s British study, where the notebook rests open as if freshly consulted during a mathematical proof.
+Composition: oblique overhead close-up, the notebook centered and filling two-thirds of the frame; foreground: brass paperweight at the left edge; middle ground: open formula page; background: bare oak desk fading softly out of focus.
+Light: warm desk-lamp light from the upper right as the single source, casting the left page edge into soft natural shadow.
+Constraints: keep the lower third and outer edges quiet for overlays; no object intrudes into the text-safe area. The formula must remain unreadable, with no captions, labels, logos, watermarks, extra hands, or modern objects.
+photorealistic cinematic still, recognizable realistic subject with fine material detail, prominent sharply readable focal subject, natural skin and material colors, controlled deep neutral shadows warm highlights and restrained teal accent, realistic lens depth of field, physically plausible directional light, quiet lower third, no text, no letters, no logos, no watermark

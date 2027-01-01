@@ -1,0 +1,15 @@
+{
+  "schema": "scene-source/1",
+  "mode": "direct",
+  "source": "commons",
+  "title": "Erdos inequality.png",
+  "author": "No machine-readable author provided. Ymar assumed (based on copyright claims).",
+  "license": "PD",
+  "licenseUrl": "",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:Erdos_inequality.png",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Erdos_inequality.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "localPath": null,
+  "digest": "direct:a5b74fd685e86b4715cacf21c72abf497d3c69f88f103816892db212c66ba20c",
+  "sha256": "2f97ac158bd3deeb574c944c5b57b0337ebd1958836f0fe9b813f04393fcf876",
+  "retrievedAt": "2027-01-01T10:35:45.180Z"
+}

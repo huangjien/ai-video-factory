@@ -1,0 +1,7 @@
+Style: FLAT VECTOR ILLUSTRATION, clean geometric shapes and solid fills, rough matte chalkboard texture rendered as restrained tonal patches, locked palette of deep navy #16213E, slate blue #4A6FA5, warm amber #E8A33D, off-white #F4F1EA, with no gradients or photorealism.
+Subject: a hand holding white chalk beside a half-erased probability formula on a dark green board, with a pale chalk smear across the back of the hand.
+Scene: a stark classroom chalkboard during a lesson on the prosecutor’s fallacy; the eraser has removed half of the formula while the hand pauses at its end.
+Composition: straight-on medium shot, the hand and formula centered, occupying about half the frame; foreground: chalk dust along the lower-left tray and a wooden-handled eraser leaning at lower right; middle ground: the chalk and partially erased marks; background: the uninterrupted board surface.
+Light: flat, even illumination across the board, with one soft directional source from the right and no dramatic modeling or cast shadows.
+Constraints: keep the lower third and outer edges quiet for overlays; no readable text, formulas, letters, labels, logos, or watermarks; no extra 
+flat vector illustration, clean geometric shapes, solid fills, simple silhouettes, limited 4-color palette of deep navy slate blue warm amber and off-white, dark ground, no gradients, no texture, no 3D rendering, no glossy surfaces, minimalist composition, generous negative space, quiet lower third, no text, no letters, no words

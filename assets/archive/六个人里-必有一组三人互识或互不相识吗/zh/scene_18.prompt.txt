@@ -1,0 +1,7 @@
+Style: PHOTOREALISTIC CINEMATIC STILL (subject-fidelity mode), with natural material detail, controlled focus, and a restrained palette of amber, deep navy, cool gray, white, and black.
+Subject: A small amber triangular tile glowing faintly on deep navy velvet, flanked by three white porcelain discs near the corners; a short extinguished lamp wire enters at lower right.
+Scene: A controlled tabletop still-life study; the tile rests on exposed velvet fibers beside three ceramic dishes, with the dead wire ending just beyond the arrangement.
+Composition: Centered macro close-up, the amber triangle filling roughly one third of the frame and positioned centrally; foreground: sharply resolved velvet fibers and the cropped lamp wire; middle ground: the glowing tile and porcelain discs; background: a smooth, uniform cool-gray field.
+Light: A single hard overhead source presses straight down, creating narrow edge highlights on the amber tile and natural contact shadows beneath the tile and porcelain.
+Constraints: Keep the lower third and outer edges quiet and uncluttered for overlays; no objects intrude into the text
+photorealistic cinematic still, recognizable realistic subject with fine material detail, prominent sharply readable focal subject, natural skin and material colors, controlled deep neutral shadows warm highlights and restrained teal accent, realistic lens depth of field, physically plausible directional light, quiet lower third, no text, no letters, no logos, no watermark

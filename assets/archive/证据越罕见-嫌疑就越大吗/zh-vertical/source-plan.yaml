@@ -1,0 +1,79 @@
+schema: source-plan/1
+key: a17b073ce73e2882f0820a47ca4afa2225785cc1cff8d58bab6d29e0ec399268
+created_at: 2027-01-01T14:16:02.360Z
+plan:
+  - scene: 1
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: generic courtroom with an invented blood report; no real person, object
+      or event depicted
+  - scene: 2
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract logical fallacy written on a chalkboard
+  - scene: 3
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an invented city model illustrating a thought experiment
+  - scene: 4
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: generic probability diagram on a desk
+  - scene: 5
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract city light-grid visualization
+  - scene: 6
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract metaphor of ceramic beads, no real object
+  - scene: 7
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a conceptual comparison diagram
+  - scene: 8
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: chalkboard diagram of two conditional questions
+  - scene: 9
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a generic brass balance illustrating Bayes' rule
+  - scene: 10
+    historical: true
+    subject: People v. Collins
+    query: People v. Collins
+    mode: reference
+    reason: the named 1968 California Supreme Court case; a document photo could
+      anchor the era and case title while the cards are drawn
+  - scene: 11
+    historical: true
+    subject: 中华人民共和国刑事诉讼法
+    query: 刑事诉讼法
+    mode: direct
+    reason: the 2012 amended criminal procedure law text; a printed page is the
+      frame itself
+  - scene: 12
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract closing question on a card

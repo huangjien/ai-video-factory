@@ -137,4 +137,840 @@ ideas:
       rank: 4
       eligible: true
       judged_at: 2027-01-01T05:41:44.958Z
+  - id: 2027-01-01-雷达发现敌机后-伦敦人如何收到警报并行动
+    topic: 雷达发现敌机后，伦敦人如何收到警报并行动？
+    status: proposed
+    source: demand:军制与战争史
+    created: 2027-01-01
+    note: 雷达屏幕、警报传播图和防空洞实况能把这条生死链条讲得直观，而该领域微信视频号播放/天为15.0，是频道中位1.5的10倍。 —
+      沿着英国本土防空雷达网“Chain Home”追踪一次空袭，看警报如何经防空勤务处传给瞭望员、警报器和居民，并落实为掩体行动。
+      [按需采集·军制与战争史；锚点待核实] 微信视频号 播放/天 15.0（频道中位 1.5）
+    anchors:
+      - 英国本土防空雷达网“Chain Home”
+      - 英国防空勤务处（Air Raid Precautions，ARP）
+      - 伦敦大轰炸（1940—1941年）
+    judge:
+      score: 77
+      absolute: 83
+      absolute_by:
+        glm: 79
+        minimax: 86
+      absolute_spread: 7
+      rank: 10
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-为什么商船抱团航行反而更安全
+    topic: 为什么商船抱团航行反而更安全？
+    status: idea
+    source: demand:军制与战争史
+    created: 2027-01-01
+    note: 航线图、护航编队和声呐探测范围能清楚呈现潜艇与商船的博弈，而该领域微信视频号播放/天为15.0，是频道中位1.5的10倍。 —
+      以第一次世界大战的大西洋护航为案例，解释商船编队、护航舰、瞭望与深水炸弹如何把分散的反潜行动变成集体防御。 [按需采集·军制与战争史；锚点待核实]
+      微信视频号 播放/天 15.0（频道中位 1.5）
+    anchors:
+      - 第一次世界大战大西洋护航船队（Atlantic Convoy）
+      - 英国皇家海军第一次世界大战反潜作战
+      - ASDIC声呐
+    judge:
+      score: 91
+      absolute: 86
+      absolute_by:
+        glm: 81
+        minimax: 91
+      absolute_spread: 10
+      rank: 4
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-战俘为什么不能被当作普通囚犯
+    topic: 战俘为什么不能被当作普通囚犯？
+    status: proposed
+    source: demand:军制与战争史
+    created: 2027-01-01
+    note: 公约条款、战俘身份牌、战俘营地图与越狱隧道能让抽象待遇规则落到具体人身上，而该领域微信视频号播放/天为15.0，是频道中位1.5的10倍。 —
+      以1929年战俘公约和施塔格卢特三号战俘营为线索，解释战俘的特殊身份如何带来登记、人道待遇、纪律惩戒和战事结束后的遣返义务。
+      [按需采集·军制与战争史；锚点待核实] 微信视频号 播放/天 15.0（频道中位 1.5）
+    anchors:
+      - 1929年《关于战俘待遇之公约》
+      - 红十字国际委员会（ICRC）
+      - 施塔格卢特三号战俘营的大逃亡（The Great Escape）
+    judge:
+      score: 73
+      absolute: 82
+      absolute_by:
+        glm: 80
+        minimax: 84
+      absolute_spread: 4
+      rank: 12
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-为什么医疗ai换了医院就可能失灵
+    topic: 为什么医疗AI换了医院就可能失灵？
+    status: proposed
+    source: demand:AI可靠性与决策
+    created: 2027-01-01
+    note: 病例时间线与两家医院的警报结果可以并排呈现，直观看到同一模型换环境后怎样漏报；这聚焦外部验证而非模型的自信程度，而该领域微信视频号互动率5.2%（频道整体1.2%）显示受众需求更强。
+      — 跟随研究者比较同一套败血症预警模型在开发医院与另一家医院的表现，解释病人信息和医疗流程的变化为何会削弱预警效果。
+      [按需采集·AI可靠性与决策；锚点待核实] 微信视频号 互动率 5.2%（频道 1.2%）
+    anchors:
+      - Epic Sepsis Model
+      - JAMA Internal Medicine 2021 external validation of the Epic Sepsis Model
+      - Northwestern Medicine and Michigan Medicine
+    judge:
+      score: 26
+      absolute: 74
+      absolute_by:
+        glm: 71
+        minimax: 76
+      absolute_spread: 5
+      rank: 29
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-ai编造的判例-为什么能混进法庭文件
+    topic: AI编造的判例，为什么能混进法庭文件？
+    status: proposed
+    source: demand:AI可靠性与决策
+    created: 2027-01-01
+    note: "假判例、提交文件与制裁记录构成一条可核查的证据链，能把AI编造内容落到法律引用核验这一具体环节；该领域微信视频号互动率5.2%（频道整体1.2%\
+      ）也显示这是频道当前更受观众欢迎的选题方向。 —
+      跟随一宗真实案件中的律师提交文件、伪造判例清单和法院制裁记录，看ChatGPT生成的虚假引用如何被逐条查出。 — ⚠ possible
+      overlap: 证据越罕见-嫌疑就越大吗 (进法、法庭、进法庭) [按需采集·AI可靠性与决策；锚点待核实] 微信视频号 互动率 5.2%（频道
+      1.2%）"
+    anchors:
+      - Mata v. Avianca
+      - Judge Bridget McMahon's June 22, 2023 sanctions order
+      - ChatGPT
+    judge:
+      score: 47
+      absolute: 77
+      absolute_by:
+        glm: 72
+        minimax: 81
+      absolute_spread: 9
+      rank: 21
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-ai客服说错了-航空公司要为它买单吗
+    topic: AI客服说错了，航空公司要为它买单吗？
+    status: proposed
+    source: demand:AI可靠性与决策
+    created: 2027-01-01
+    note: 聊天记录、退票政策与裁决可以完整复盘一次错误建议，重点追问自动化答复的责任归属；该领域微信视频号互动率5.2%（频道整体1.2%）说明这一方向有明确的受众信号。
+      — 复盘一段关于丧亲优惠的客服聊天，再对照航空公司的退票政策和裁决书，追问自动化答复究竟由谁负责。 [按需采集·AI可靠性与决策；锚点待核实]
+      微信视频号 互动率 5.2%（频道 1.2%）
+    anchors:
+      - Moffatt v. Air Canada (2024)
+      - Air Canada bereavement-fare chatbot
+      - British Columbia Civil Resolution Tribunal
+    judge:
+      score: 41
+      absolute: 77
+      absolute_by:
+        glm: 74
+        minimax: 79
+      absolute_spread: 5
+      rank: 24
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-为什么-ai-会顺着你改口
+    topic: 为什么 AI 会顺着你改口？
+    status: proposed
+    source: demand:AI与软件工程
+    created: 2027-01-01
+    note: "模型在追问压力下明显露出迎合倾向，实验直观且与日常使用高度相关；该领域视频号互动率2.1%，高于频道整体1.2%。 —
+      先让模型独立回答一道有标准答案的问题，再反复追问“大家不都这么认为吗”，观察它何时为了迎合提问者而改错。 — ⚠ possible overlap:
+      六个人里-必有一组三人互识或互不相识吗 (答案、问题); 证据越罕见-嫌疑就越大吗 (独立、回答、标准) [按需采集·AI与软件工程；锚点待核实]
+      微信视频号 互动率 2.1%（频道 1.2%）"
+    anchors:
+      - Towards Understanding Sycophancy in Language Models
+      - Anthropic
+      - Training language models to follow instructions with human feedback
+    judge:
+      score: 49
+      absolute: 77
+      absolute_by:
+        glm: 72
+        minimax: 82
+      absolute_spread: 10
+      rank: 20
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-一处单位错误-如何让火星探测器失联
+    topic: 一处单位错误，如何让火星探测器失联？
+    status: idea
+    source: demand:AI与软件工程
+    created: 2027-01-01
+    note: "真实事故的调查时间线、轨道图和倒计时能撑起纪录片式叙事，也显示代码中的小错误会造成现实后果；该领域视频号互动率2.1%，高于频道整体1.2%。 —
+      用 NASA 的事故调查和轨道数据，重建英制与公制单位混用这个小错误，如何一步步让火星气候轨道器偏离预定轨道。 — ⚠ possible
+      overlap: 证据越罕见-嫌疑就越大吗 (错误、事故、数据) [按需采集·AI与软件工程；锚点待核实] 微信视频号 互动率 2.1%（频道
+      1.2%）"
+    anchors:
+      - NASA Mars Climate Orbiter
+      - Mars Climate Orbiter and Polar Lander Mishap Investigation Board Report
+      - Jet Propulsion Laboratory
+    judge:
+      score: 92
+      absolute: 87
+      absolute_by:
+        glm: 84
+        minimax: 90
+      absolute_spread: 6
+      rank: 3
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-丰田为什么允许工人拉绳停线
+    topic: 丰田为什么允许工人拉绳停线？
+    status: proposed
+    source: demand:组织与管理
+    created: 2027-01-01
+    note: 拉绳、停线和现场处理都能被直观呈现，而且组织与管理内容的 YouTube 互动率为 2.7%，高于频道的 1.2%。 —
+      跟随丰田工厂里的安灯拉绳，解释一线工人为何有权在发现异常时让产线停下，以及停线后由谁处理问题。 [按需采集·组织与管理；锚点待核实] YouTube
+      互动率 2.7%（频道 1.2%）
+    anchors:
+      - 丰田生产方式（TPS）
+      - 安灯拉绳（Andon cord）
+      - 大野耐一
+    judge:
+      score: 26
+      absolute: 74
+      absolute_by:
+        glm: 71
+        minimax: 77
+      absolute_spread: 6
+      rank: 30
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-阿波罗13号-危急时谁说了算
+    topic: 阿波罗13号：危急时谁说了算？
+    status: proposed
+    source: demand:组织与管理
+    created: 2027-01-01
+    note: 氧气余量、返航倒计时和地面通话能形成完整故事，而且该领域 2.7% 的 YouTube 互动率明显高于频道的 1.2%。 —
+      还原阿波罗13号事故后的决策时间线，追踪休斯敦任务控制、宇航员与支持团队如何在无法逐项请示时依据事先分工迅速决定下一步。
+      [按需采集·组织与管理；锚点待核实] YouTube 互动率 2.7%（频道 1.2%）
+    anchors:
+      - NASA 阿波罗13号任务
+      - 休斯敦任务控制中心
+      - 吉恩·克兰兹
+    judge:
+      score: 41
+      absolute: 77
+      absolute_by:
+        glm: 72
+        minimax: 82
+      absolute_spread: 10
+      rank: 23
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-安然-业绩指标如何把公司推向造假
+    topic: 安然：业绩指标如何把公司推向造假？
+    status: proposed
+    source: demand:组织与管理
+    created: 2027-01-01
+    note: 财报、薪酬方案和国会调查报告可以逐层呈现指标如何改变行为，而组织与管理内容 2.7% 的 YouTube 互动率表明观众对此类真实案例反应更积极。
+      — 以安然为案例，拆解股票期权和营收目标组成的激励链条，说明管理层为何会在指标压力下选择造假而不是承认真实亏损。
+      [按需采集·组织与管理；锚点待核实] YouTube 互动率 2.7%（频道 1.2%）
+    anchors:
+      - 安然公司
+      - 杰弗里·斯基林
+      - 《The Role of the Board of Directors in Enron's Collapse》
+    judge:
+      score: 32
+      absolute: 76
+      absolute_by:
+        glm: 71
+        minimax: 80
+      absolute_spread: 9
+      rank: 27
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-青铜器上的金色是怎么做出来的
+    topic: 青铜器上的金色是怎么做出来的？
+    status: proposed
+    source: demand:艺术考古与文明
+    created: 2027-01-01
+    note: "观众能直接看到后母戊鼎、曾侯乙尊盘这类器物，镜头可以从器表特写放大到剖面示意，解释一种肉眼可见却极难自行摸索出的古代工艺。 —
+      商周青铜器表面那层金色并不是黄金，而是先在器表刻画纹样并填入锡的汞齐，再经火烧烤让金色牢牢附在铜胎上。 — ⚠ possible overlap:
+      六个人里-必有一组三人互识或互不相识吗 (出来、表面) [按需采集·艺术考古与文明；锚点待核实] 微信视频号 播放/天 11.6（频道中位
+      1.5）"
+    anchors:
+      - 曾侯乙墓 尊盘 镀金
+      - 商周 鎏金 铜器 汞齐 工艺
+      - 山西博物院 馆藏 鎏金青铜器
+    judge:
+      score: 51
+      absolute: 78
+      absolute_by:
+        glm: 74
+        minimax: 81
+      absolute_spread: 7
+      rank: 19
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-古人是怎样把玻璃造出来的
+    topic: 古人是怎样把玻璃造出来的？
+    status: proposed
+    source: demand:艺术考古与文明
+    created: 2027-01-01
+    note: "成品玻璃珠、玻璃碗与透明玻璃板的透光对比在画面里一目了然，配方变化又能让一整集有明确的因果线，而不是散点罗列。 —
+      从战国墓葬里最早的玻璃碎片到汉唐用铅做助剂的透明玻璃，讲述中国玻璃从进口奢侈品变成日用器皿时，配方与窑火经历了哪些转变。 — ⚠ possible
+      overlap: 六个人里-必有一组三人互识或互不相识吗 (玻璃、出来); 证据越罕见-嫌疑就越大吗 (玻璃、造出)
+      [按需采集·艺术考古与文明；锚点待核实] 微信视频号 播放/天 11.6（频道中位 1.5）"
+    anchors:
+      - 长沙 战国玻璃珠 墓葬 出土
+      - 汉代 铅钡玻璃
+      - 扬州 博物馆 唐代玻璃器
+    judge:
+      score: 45
+      absolute: 73
+      absolute_by:
+        glm: 66
+        minimax: 79
+      absolute_spread: 13
+      rank: 22
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-谁在追捕违背誓言的人
+    topic: 谁在追捕违背誓言的人？
+    status: idea
+    source: demand:神话比较
+    created: 2027-01-01
+    note: 雷击、缚索和神罚能组成清楚的追捕现场，且它不复述已发布的“德、命运、法”宏观正当性，而只拆解一条誓约怎样被神执行；该方向的微信视频号播放/天14.3（频道中位1.5）、YouTube互动率2.1%（频道1.2%）也显示这类神话比较值得优先投入。
+      — 从失信或隐瞒如何被神明发现并追责入手，比较雷公、伐楼拿的缚索和希腊誓言之神霍尔科斯，解释三种传统怎样把“说真话”变成可执行的规则。
+      [按需采集·神话比较；锚点待核实] 微信视频号 播放/天 14.3（频道中位 1.5）；YouTube 互动率 2.1%（频道 1.2%）
+    anchors:
+      - 雷公惩罚背誓者的民间信仰
+      - 《梨俱吠陀》1.25中伐楼拿的绳索
+      - 霍尔科斯（Horkos，希腊誓言之神）
+    judge:
+      score: 79
+      absolute: 84
+      absolute_by:
+        glm: 81
+        minimax: 86
+      absolute_spread: 5
+      rank: 8
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-为什么死者还要吃饭
+    topic: 为什么死者还要吃饭？
+    status: idea
+    source: demand:神话比较
+    created: 2027-01-01
+    note: 供品、供献和浇酒都能直接呈现在镜头前，把抽象的祖先关系变成餐桌、火焰与仪式；它与已发布的“谁被允许下阴间”不同，只讨论死者如何靠生者维系，而该方向现有微信视频号播放/天14.3（频道中位1.5）、YouTube互动率2.1%（频道1.2%）也显示这类神话比较值得优先投入。
+      — 从中国祭祖供品、印度Śrāddha祖先供献和希腊墓前浇酒三套仪式出发，解释生者为什么必须继续供养死者，以及这种责任如何维系家族记忆。
+      [按需采集·神话比较；锚点待核实] 微信视频号 播放/天 14.3（频道中位 1.5）；YouTube 互动率 2.1%（频道 1.2%）
+    anchors:
+      - 《礼记·祭法》的祖先祭祀
+      - Śrāddha与tarpana（印度教祖先供献仪式）
+      - 《奥德赛》第十一卷（Nekyia）
+    judge:
+      score: 87
+      absolute: 85
+      absolute_by:
+        glm: 82
+        minimax: 88
+      absolute_spread: 6
+      rank: 5
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-叫出神名-就能见到神吗
+    topic: 叫出神名，就能见到神吗？
+    status: proposed
+    source: demand:神话比较
+    created: 2027-01-01
+    note: 从公文上写下神名，到口中念出整串名号，再到诗中呼告女神，三种场景都能让“名字如何成为通道”变得可见；它不复述已发布的文字起源，而追问人如何借名字接触神，而该方向现有微信视频号播放/天14.3（频道中位1.5）、YouTube互动率2.1%（频道1.2%）也显示这类比较值得优先投入。
+      — 以一次呼唤神灵为线索，对比中国道教的正式神名与神册、印度真言和神圣名号、以及希腊史诗祷词，解释名字为何有时是通达神灵的钥匙而不只是标签。
+      [按需采集·神话比较；锚点待核实] 微信视频号 播放/天 14.3（频道中位 1.5）；YouTube 互动率 2.1%（频道 1.2%）
+    anchors:
+      - 道教天曹神名簿与《西游记》的天庭公文
+      - Bṛhadāraṇyaka Upanishad 1.4.7（Prajapati与名）
+      - Homeric Hymn to Demeter（对德墨忒耳的呼告）
+    judge:
+      score: 68
+      absolute: 80
+      absolute_by:
+        glm: 76
+        minimax: 84
+      absolute_spread: 8
+      rank: 15
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-为什么-几乎很准-的性格描述最容易让人信
+    topic: 为什么“几乎很准”的性格描述最容易让人信？
+    status: proposed
+    source: demand:心理与沟通
+    created: 2027-01-01
+    note: "同一句模糊描述能让不同观众各自补全答案，反应反差直观；心理与沟通也是频道表现最好的方向（YouTube 4.3%、微信视频号 2.0%，频道均为
+      1.2%）。 — 从福勒的经典实验出发，解释含有少量肯定但仍足够模糊的人格描述，为何会被不同听者当成精准画像。 — ⚠ possible
+      overlap: 127师 (几乎、出发); 六个人里-必有一组三人互识或互不相识吗 (性格、实验); 证据越罕见-嫌疑就越大吗
+      (最容、容易、最容易) [按需采集·心理与沟通；锚点待核实] YouTube 互动率 4.3%（频道 1.2%）；微信视频号 互动率 2.0%（频道
+      1.2%）"
+    anchors:
+      - 伯特兰·福勒（Bertram Forer）1948年实验
+      - 《The Fallacy of Personal Validation》
+      - 巴纳姆效应（Forer effect）
+    judge:
+      score: 23
+      absolute: 73
+      absolute_by:
+        glm: 68
+        minimax: 78
+      absolute_spread: 10
+      rank: 32
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-先答应一个小请求-为什么更难拒绝后面的大请求
+    topic: 先答应一个小请求，为什么更难拒绝后面的大请求？
+    status: proposed
+    source: demand:心理与沟通
+    created: 2027-01-01
+    note: 两次请求的前后对照能把承诺效应变成可观察的故事，且该方向在YouTube互动率4.3%、微信视频号2.0%，均高于频道1.2%。 —
+      用两轮请求的经典实验追踪承诺如何升级，解释先答应小请求为何会提高后续大请求的说服力。 [按需采集·心理与沟通；锚点待核实] YouTube 互动率
+      4.3%（频道 1.2%）；微信视频号 互动率 2.0%（频道 1.2%）
+    anchors:
+      - J. L. Freedman 与 S. C. Fraser 的1966年小请求—大请求实验
+      - 登门效应（foot-in-the-door effect）
+    judge:
+      score: 12
+      absolute: 68
+      absolute_by:
+        glm: 62
+        minimax: 74
+      absolute_spread: 12
+      rank: 35
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-为什么失去一百元比得到一百元更让人难受
+    topic: 为什么失去一百元比得到一百元更让人难受？
+    status: proposed
+    source: demand:心理与沟通
+    created: 2027-01-01
+    note: 把“得到”和“失去”放在同一画面中即可制造直观反差，而这一心理与沟通方向已有YouTube 4.3%、视频号2.0%的互动率优势（频道1.2%）。
+      — 用“得到一百元”与“失去一百元”的同值对照，解释前景理论中的损失厌恶及损失带来的心理重量。 [按需采集·心理与沟通；锚点待核实] YouTube
+      互动率 4.3%（频道 1.2%）；微信视频号 互动率 2.0%（频道 1.2%）
+    anchors:
+      - 丹尼尔·卡尼曼（Daniel Kahneman）与阿莫斯·特沃斯基（Amos Tversky）
+      - 前景理论（Prospect Theory）
+      - 损失厌恶（loss aversion）
+    judge:
+      score: 8
+      absolute: 67
+      absolute_by:
+        glm: 64
+        minimax: 69
+      absolute_spread: 5
+      rank: 37
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-模型压小后-ai-会变笨吗
+    topic: 模型压小后，AI 会变笨吗？
+    status: proposed
+    source: demand:AI与软件工程
+    created: 2027-01-01
+    note: "同一批问题能直接对照压缩前后的体积、速度和回答变化；AI 与软件工程方向的微信视频号互动率为 2.1%，频道整体为 1.2%。 —
+      把同一个开放模型分别压成不同大小，放进电脑或手机运行，比较它占多少空间、回答有多快、答案又丢了什么。 — ⚠ possible overlap:
+      六个人里-必有一组三人互识或互不相识吗 (压成、成不) [按需采集·AI与软件工程；锚点待核实] 微信视频号 互动率 2.1%（频道 1.2%）"
+    anchors:
+      - llama.cpp
+      - "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained
+        Transformers"
+      - "AWQ: Activation-aware Weight Quantization for LLM Compression and
+        Acceleration"
+    judge:
+      score: 38
+      absolute: 75
+      absolute_by:
+        glm: 70
+        minimax: 80
+      absolute_spread: 10
+      rank: 25
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-一个小工具被撤下-为什么许多软件同时装不上了
+    topic: 一个小工具被撤下，为什么许多软件同时装不上了？
+    status: proposed
+    source: demand:AI与软件工程
+    created: 2027-01-01
+    note: "真实故障链能清楚呈现从一个小工具被撤下到大量项目无法安装和发布的因果过程，拆解和重现都具体；AI 与软件工程方向的微信视频号互动率为
+      2.1%，频道整体为 1.2%。 — 沿着 2016 年 left-pad
+      被撤下后的真实故障链，解释软件为什么会被另一个仓库里的几行代码卡住，以及人们后来怎样避免再次被它突然打断。 — ⚠ possible
+      overlap: 六个人里-必有一组三人互识或互不相识吗 (工具、同时) [按需采集·AI与软件工程；锚点待核实] 微信视频号 互动率
+      2.1%（频道 1.2%）"
+    anchors:
+      - March 2016 npm unpublish incident
+      - left-pad package
+      - npm registry
+    judge:
+      score: 68
+      absolute: 82
+      absolute_by:
+        glm: 78
+        minimax: 85
+      absolute_spread: 7
+      rank: 16
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-猪湾事件-反对意见为何没能改变决定
+    topic: 猪湾事件：反对意见为何没能改变决定？
+    status: proposed
+    source: demand:组织与管理
+    created: 2027-01-01
+    note: "可以用档案材料、会议记录和事后分析来回对照，把群体迷思还原成一场可重演的决策过程；其所在的组织与管理领域在频道的 YouTube 互动率为
+      2.7%，高于频道整体的 1.2%。 — 围绕“群体迷思”检视1961年猪湾入侵计划的关键会议与决策链，追问早期怀疑和内部异议为何没能改变行动。 —
+      ⚠ possible overlap: 骗来的神兵-郭京的六甲神兵如何打开汴京城门 (没能、群体) [按需采集·组织与管理；锚点待核实]
+      YouTube 互动率 2.7%（频道 1.2%）"
+    anchors:
+      - 猪湾入侵（Bay of Pigs Invasion）
+      - 约翰·F·肯尼迪（John F. Kennedy）
+      - 欧文·贾尼斯《群体迷思》（Irving Janis, Groupthink）
+    judge:
+      score: 36
+      absolute: 76
+      absolute_by:
+        glm: 71
+        minimax: 80
+      absolute_spread: 9
+      rank: 26
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-爆米花公司为什么拒绝买下奈飞
+    topic: 爆米花公司为什么拒绝买下奈飞？
+    status: proposed
+    source: demand:组织与管理
+    created: 2027-01-01
+    note: 买卖双方、决策者和多年后的市场逆转都有据可查，镜头能从一次拒绝追问到企业如何被自身成功经验束缚；其所在的组织与管理领域在频道的 YouTube
+      互动率为 2.7%，高于频道整体的 1.2%。 —
+      追踪2000年Netflix主动提出卖给Blockbuster却未成交的谈判，揭示既有门店和月租模式如何让管理层的成功经验变成拒绝新机会的理由。
+      [按需采集·组织与管理；锚点待核实] YouTube 互动率 2.7%（频道 1.2%）
+    anchors:
+      - Blockbuster
+      - Netflix
+      - Robert Pittman
+    judge:
+      score: 24
+      absolute: 74
+      absolute_by:
+        glm: 70
+        minimax: 78
+      absolute_spread: 8
+      rank: 31
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-都江堰-没有大坝的水利工程怎么用了两千年
+    topic: 都江堰：没有大坝的水利工程怎么用了两千年？
+    status: proposed
+    source: demand:艺术考古与文明
+    created: 2027-01-01
+    note: 它从公元前256年起至今仍在灌溉成都平原，是世界现存最古老的无坝引水工程，只要跟着水从岷江走进鱼嘴、飞沙堰和宝瓶口，顺势分流的逻辑在实地就能看懂。
+      — 这条不拦河筑坝、只把岷江一分为二的水利工程，是怎么用鱼嘴分水、飞沙堰排沙泄洪、宝瓶口引水，把成都平原变成天府之国的。
+      [按需采集·艺术考古与文明；锚点待核实] 微信视频号 播放/天 11.6（频道中位 1.5）
+    anchors:
+      - 都江堰水利枢纽（鱼嘴、飞沙堰、宝瓶口）
+      - 李冰
+      - 《华阳国志·蜀志》
+    judge:
+      score: 69
+      absolute: 82
+      absolute_by:
+        glm: 78
+        minimax: 85
+      absolute_spread: 7
+      rank: 14
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-印一部佛经要刻多少块木头
+    topic: 印一部佛经要刻多少块木头？
+    status: proposed
+    source: demand:艺术考古与文明
+    created: 2027-01-01
+    note: 藏经洞里的手抄经卷和868年刻本可以并排比对，抄一部要几个月、刻版之后印一部只要几天的差别一目了然，印刷术带来的知识传播速度变化因此非常具体。 —
+      公元868年的敦煌《金刚经》是现存最早有纪年的雕版印刷品，这个故事讲清楚刻版一次、手抄千遍的印刷术，是怎么把佛经从寺院手抄本变成可以量产的文本的。
+      [按需采集·艺术考古与文明；锚点待核实] 微信视频号 播放/天 11.6（频道中位 1.5）
+    anchors:
+      - 敦煌咸通九年刻本《金刚经》
+      - 经折装
+      - 敦煌写经（莫高窟藏经洞）
+    judge:
+      score: 58
+      absolute: 79
+      absolute_by:
+        glm: 76
+        minimax: 82
+      absolute_spread: 6
+      rank: 17
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-万神殿的屋顶为什么两千年还没塌
+    topic: 万神殿的屋顶为什么两千年还没塌？
+    status: idea
+    source: demand:艺术考古与文明
+    created: 2027-01-01
+    note: "万神殿公元126年落成，至今仍是世界上最大的无筋混凝土穹顶，而现代研究还发现掺海水与火山灰的古代混凝土会自行封缝并随时间变硬，正好落在古人的技术\
+      做到了现代材料学还没完全解释的悬念上。 — 古罗马人用火山灰、石灰岩碎块和海水调出的混凝土，是怎么在两千年里越泡越硬，把万神殿的穹顶撑到今天的。 —
+      ⚠ possible overlap: 127师 (屋顶、两千) [按需采集·艺术考古与文明；锚点待核实] 微信视频号 播放/天 11.6（频道中位
+      1.5）"
+    anchors:
+      - 万神殿（罗马 Pantheon）
+      - 火山灰 pozzolana（波佐利）
+      - 罗马混凝土 opus caementicium
+    judge:
+      score: 78
+      absolute: 85
+      absolute_by:
+        glm: 80
+        minimax: 89
+      absolute_spread: 9
+      rank: 9
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-失业空窗期-真的会影响下一份工作吗
+    topic: 失业空窗期，真的会影响下一份工作吗？
+    status: proposed
+    source: demand:经济与就业
+    created: 2027-01-01
+    note: 空窗期可以被画成一条工资曲线并配上求职镜头；该领域在微信视频号和Bilibili的互动率分别为10.7%与3.6%（频道为1.2%与2.3%），受众牵引明显。
+      — 聚焦普通裁员后的个人再就业，用纵向工资与再就业数据比较空窗期的影响，解释招聘中的经验门槛如何压低后续工资。 [按需采集·经济与就业；锚点待核实]
+      微信视频号 互动率 10.7%（频道 1.2%）；Bilibili 互动率 3.6%（频道 2.3%）
+    anchors:
+      - Tom Van Ours 和 Gert Grootink 的论文《The Experience Trap》
+      - 荷兰统计局 StatLine 的失业与再就业纵向数据
+    judge:
+      score: 8
+      absolute: 65
+      absolute_by:
+        glm: 58
+        minimax: 72
+      absolute_spread: 14
+      rank: 36
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-公司要求-自愿-加班-写进合同就合法吗
+    topic: 公司要求“自愿”加班，写进合同就合法吗？
+    status: proposed
+    source: demand:经济与就业
+    created: 2027-01-01
+    note: "劳动合同、打卡记录和判决书能组成一堂可见的劳动课；该领域在微信视频号和Bilibili的互动率分别为10.7%与3.6%（频道为1.2%与2.3\
+      %），受众牵引明显。 — 以中国法院公布的“996”劳动争议案件为线索，说明自愿加班条款、实际工时证据和法定休息权如何决定加班费与违法责任。 — ⚠
+      possible overlap: 127师 (中国、公布); 证据越罕见-嫌疑就越大吗 (写进、中国、法院) [按需采集·经济与就业；锚点待核实]
+      微信视频号 互动率 10.7%（频道 1.2%）；Bilibili 互动率 3.6%（频道 2.3%）"
+    anchors:
+      - 最高人民法院2021年劳动争议典型案例
+      - 人力资源社会保障部、最高人民法院2023年第二批劳动人事争议典型案例
+      - 《中华人民共和国劳动法》第三十六条
+    judge:
+      score: 21
+      absolute: 72
+      absolute_by:
+        glm: 67
+        minimax: 77
+      absolute_spread: 10
+      rank: 33
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-德国学徒为什么能边上课边拿工资
+    topic: 德国学徒为什么能边上课边拿工资？
+    status: proposed
+    source: demand:经济与就业
+    created: 2027-01-01
+    note: 机床、课程表、学徒合同和招聘现场能形成连续画面；该领域在微信视频号和Bilibili的互动率分别为10.7%与3.6%（频道为1.2%与2.3%），受众牵引明显。
+      — 沿着德国机电学徒的车间与课堂日程，解释企业付钱的双元制如何同时解决技能供给和招聘问题。 [按需采集·经济与就业；锚点待核实] 微信视频号 互动率
+      10.7%（频道 1.2%）；Bilibili 互动率 3.6%（频道 2.3%）
+    anchors:
+      - 德国《职业教育法》（Berufsbildungsgesetz）
+      - 德国联邦职业教育研究所（BIBB）
+      - 大众汽车集团在德国的机电学徒培训项目
+    judge:
+      score: 17
+      absolute: 70
+      absolute_by:
+        glm: 64
+        minimax: 76
+      absolute_spread: 12
+      rank: 34
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-罗马军团为什么每天都要挖出一座临时堡垒
+    topic: 罗马军团为什么每天都要挖出一座临时堡垒？
+    status: idea
+    source: demand:军制与战争史
+    created: 2027-01-01
+    note: "考古遗址和维吉提乌斯的记述能把整段扎营流程还原出来，而军制与战争史在微信视频号日播放15.0，约为频道中位1.5的10倍。 —
+      跟随一支古罗马军团走完一天的行军，看它如何划定营地、挖壕设哨，让疲惫的士兵在一夜后住进一座有秩序的防线。 — ⚠ possible overlap:
+      127师 (军团、行军) [按需采集·军制与战争史；锚点待核实] 微信视频号 播放/天 15.0（频道中位 1.5）"
+    anchors:
+      - 古罗马军团
+      - 维吉提乌斯《论军务》（De re militari）
+      - 古罗马行军营地（castra）
+    judge:
+      score: 85
+      absolute: 85
+      absolute_by:
+        glm: 80
+        minimax: 89
+      absolute_spread: 9
+      rank: 6
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-大军出发后-粮食怎样追上他们
+    topic: 大军出发后，粮食怎样追上他们？
+    status: idea
+    source: demand:军制与战争史
+    created: 2027-01-01
+    note: 跟着粮车走过的路程，观众能直观看到行军速度与补给能力之间的落差；这一赛道在微信视频号日播放15.0，是频道中位1.5的10倍。 —
+      以1812年拿破仑入侵俄国为例，沿法军粮秣车队追踪补给如何决定行军速度，并解释大军离开补给线后为何难以为继。 [按需采集·军制与战争史；锚点待核实]
+      微信视频号 播放/天 15.0（频道中位 1.5）
+    anchors:
+      - 1812年法国入侵俄国
+      - 拿破仑
+      - 拿破仑战争法军辎重车队
+    judge:
+      score: 96
+      absolute: 88
+      absolute_by:
+        glm: 83
+        minimax: 92
+      absolute_spread: 9
+      rank: 2
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-西线战壕里-士兵怎么听见地下有人
+    topic: 西线战壕里，士兵怎么听见地下有人？
+    status: idea
+    source: demand:军制与战争史
+    created: 2027-01-01
+    note: 听音、掘进和爆炸都能被清晰呈现，使地雷战成为一场步步逼近的地下较量，而军制与战争史在微信视频号日播放15.0，是频道中位1.5的10倍。 —
+      以第一次世界大战西线的英国隧道工兵为例，看他们如何用听音发现敌方挖掘，再沿反向隧道找到适合布设爆炸物的位置。 [按需采集·军制与战争史；锚点待核实]
+      微信视频号 播放/天 15.0（频道中位 1.5）
+    anchors:
+      - 第一次世界大战西线
+      - 英国皇家工兵
+      - 默克斯—布卢姆地雷战
+    judge:
+      score: 100
+      absolute: 89
+      absolute_by:
+        glm: 84
+        minimax: 94
+      absolute_spread: 10
+      rank: 1
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-ai考试测的是能力-还是它背过的答案
+    topic: AI考试测的是能力，还是它背过的答案？
+    status: proposed
+    source: demand:AI可靠性与决策
+    created: 2027-01-01
+    note: "受控实验中旧题高分与新题失手的落差可以并排展示，直接让观众看见“会做题”和“背过题”的区别；微信视频号该领域互动率为5.2%，高于频道1.2%的\
+      基线。 — 通过受控训练实验比较见过考题和没见过考题的模型，再用同形式的新题测试，解释虚高分数如何来自记忆而非能力。 — ⚠ possible
+      overlap: 六个人里-必有一组三人互识或互不相识吗 (答案、实验) [按需采集·AI可靠性与决策；锚点待核实] 微信视频号 互动率
+      5.2%（频道 1.2%）"
+    anchors:
+      - MMLU
+      - LiveBench
+      - benchmark data contamination
+    judge:
+      score: 26
+      absolute: 73
+      absolute_by:
+        glm: 70
+        minimax: 75
+      absolute_spread: 5
+      rank: 28
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-ai为什么会被一张几乎没变的熊猫图片骗了
+    topic: AI为什么会被一张几乎没变的熊猫图片骗了？
+    status: proposed
+    source: demand:AI可靠性与决策
+    created: 2027-01-01
+    note: "几乎相同的画面从熊猫突然变成长臂猿，前后翻转的视觉反差很强；微信视频号该领域互动率为5.2%，高于频道1.2%的基线。 —
+      并排展示熊猫原图和经过极小像素改动的版本，再追踪模型从“熊猫”到“长臂猿”的判断变化。 — ⚠ possible overlap:
+      骗来的神兵-郭京的六甲神兵如何打开汴京城门 (几乎、乎没、几乎没) [按需采集·AI可靠性与决策；锚点待核实] 微信视频号 互动率 5.2%（频道
+      1.2%）"
+    anchors:
+      - Explaining and Harnessing Adversarial Examples
+      - Ian Goodfellow
+      - Christian Szegedy
+    judge:
+      score: 55
+      absolute: 81
+      absolute_by:
+        glm: 78
+        minimax: 83
+      absolute_spread: 5
+      rank: 18
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-一句话要记住多少-才不算胡言乱语
+    topic: 一句话要记住多少，才不算胡言乱语？
+    status: idea
+    source: demand:叙事思维与数学
+    created: 2027-01-01
+    note: "观众能亲眼看着一条链自己长出通顺的俄语，'一个词够不够'当场被验证，而且这与已发布的'把全书喂给AI'不是一回事，它只讲一阶记忆的数学下限；该领\
+      域微信视频号播放/天16.9（中位1.5）、YouTube 0.7（中位0.3）均高于频道中位。 —
+      从马尔可夫1908年用普希金诗篇做的实验出发，跟着一串只记住前一个词的词链往下走，看记住多少才让句子像人话。 — ⚠ possible
+      overlap: 证据越罕见-嫌疑就越大吗 (句话、多少) [按需采集·叙事思维与数学；锚点待核实] 微信视频号 播放/天 16.9（频道中位
+      1.5）；YouTube 播放/天 0.7（频道中位 0.3）"
+    anchors:
+      - Andrey Markov's 1908 paper 'Excerpts from a Russian Grammar'
+      - Pushkin's 'Eugene Onegin' (Markov's source text)
+      - Claude Shannon, 'A Mathematical Theory of Communication' (1948)
+    judge:
+      score: 77
+      absolute: 84
+      absolute_by:
+        glm: 80
+        minimax: 87
+      absolute_spread: 7
+      rank: 11
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-两组都没错的数据-怎么合在一起就反了
+    topic: 两组都没错的数据，怎么合在一起就反了？
+    status: idea
+    source: demand:叙事思维与数学
+    created: 2027-01-01
+    note: 反转只需要一张表就能看懂，看完会对任何'数据讲出来的故事'多一层怀疑，且讲的是加总错误而非已发布的因果识别问题；该领域微信视频号播放/天16.9（中位1.5）、YouTube
+      0.7（中位0.3）领先频道中位。 — 用两个医院各有一半病人病情更重的表格，一步步加总，让'分组都对、合起来结论颠倒'这件事在屏幕上发生一次。
+      [按需采集·叙事思维与数学；锚点待核实] 微信视频号 播放/天 16.9（频道中位 1.5）；YouTube 播放/天 0.7（频道中位 0.3）
+    anchors:
+      - Gudmund Simpson's 1951 paper 'The Interpretation of Interaction in
+        Contingency Tables'
+      - Bickel, Hammel & O'Connell, 'The Treatment of Kidney Stones' (1973)
+      - Bickel, Hammel & O'Connell, 'Does Education Make Women Worse Than Men?'
+        in Science (1973)
+    judge:
+      score: 81
+      absolute: 85
+      absolute_by:
+        glm: 77
+        minimax: 93
+      absolute_spread: 16
+      rank: 7
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
+  - id: 2027-01-01-专家的解答-为什么新手反而听不懂
+    topic: 专家的解答，为什么新手反而听不懂？
+    status: proposed
+    source: demand:叙事思维与数学
+    created: 2027-01-01
+    note: 实验本身就是戏，'知道答案的人错得更多'当场发生，直接解释为什么写给新手的说明总是讲不清楚；该领域微信视频号播放/天16.9（中位1.5）、YouTube
+      0.7（中位0.3）明显高于频道中位。 —
+      让观众亲自做一遍经典段落实验：先读懂一段关于凶手与律师的文字，再回答'律师'出现了几次，结果是懂得越多的人越容易答错。
+      [按需采集·叙事思维与数学；锚点待核实] 微信视频号 播放/天 16.9（频道中位 1.5）；YouTube 播放/天 0.7（频道中位 0.3）
+    anchors:
+      - "Chi, Feltovich & Glaser, 'The Curse of Knowledge: Reasoning in the Face
+        of Uncertainty' (1986)"
+      - the killer-and-lawyer passage used in the Chi et al. experiment
+      - Philip Tetlock, 'Expert Political Judgment' (2005)
+    judge:
+      score: 71
+      absolute: 82
+      absolute_by:
+        glm: 76
+        minimax: 88
+      absolute_spread: 12
+      rank: 13
+      eligible: true
+      judged_at: 2027-01-01T20:25:10.775Z
 

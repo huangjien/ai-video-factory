@@ -1,0 +1,88 @@
+schema: source-plan/1
+key: e506559378166a75fd0c00255338d079ee6681c00781213de84f49e424364eb8
+created_at: 2027-01-01T12:22:15.490Z
+plan:
+  - scene: 1
+    historical: true
+    subject: 汴京宣化门
+    query: 汴京 宣化门
+    mode: reference
+    reason: a named historical gate opening in the recorded Jingkang siege
+  - scene: 2
+    historical: true
+    subject: 金军围城汴京
+    query: 金军 汴京
+    mode: reference
+    reason: the recorded siege and capture of Kaifeng
+  - scene: 3
+    historical: true
+    subject: 郭京
+    query: 郭京
+    mode: reference
+    reason: the named organizer of the recorded Six-Armored Troops
+  - scene: 4
+    historical: true
+    subject: 郭京
+    query: 郭京
+    mode: direct
+    reason: a named historical figure; a period portrait can serve as the frame
+  - scene: 5
+    historical: true
+    subject: 六甲神兵
+    query: 六甲神兵
+    mode: reference
+    reason: the recorded recruitment of the Six-Armored Troops
+  - scene: 6
+    historical: true
+    subject: 李纲
+    query: 李纲
+    mode: reference
+    reason: the named defender of Kaifeng whose dismissal is depicted
+  - scene: 7
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: an abstract dramatization of desperation and belief in miracles
+  - scene: 8
+    historical: true
+    subject: 汴京城防
+    query: 汴京 城防
+    mode: reference
+    reason: the recorded evacuation of the Song defenders before the sortie
+  - scene: 9
+    historical: true
+    subject: 六甲神兵
+    query: 六甲神兵
+    mode: reference
+    reason: the recorded failed charge against the Jin army
+  - scene: 10
+    historical: true
+    subject: 郭京
+    query: 郭京
+    mode: reference
+    reason: the recorded flight from the wall during the failed sortie
+  - scene: 11
+    historical: true
+    subject: 金军攻占汴京
+    query: 金军 汴京
+    mode: reference
+    reason: the recorded Jin assault through the opened gate
+  - scene: 12
+    historical: true
+    subject: 汴京宣化门
+    query: 汴京 宣化门
+    mode: reference
+    reason: the intact wall and opened gate in the recorded siege
+  - scene: 13
+    historical: false
+    subject: ""
+    query: ""
+    mode: none
+    reason: a symbolic council scene rather than a documented assembly
+  - scene: 14
+    historical: true
+    subject: 靖康之变
+    query: 靖康之变
+    mode: reference
+    reason: the recorded deportation of the Song emperors northward

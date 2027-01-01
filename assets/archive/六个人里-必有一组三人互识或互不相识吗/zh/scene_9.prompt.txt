@@ -1,0 +1,7 @@
+Style: Photorealistic cinematic still with believable paper grain, fine wood texture, realistic contact shadows, controlled natural tones, deep neutral shadows, warm highlights, and a restrained teal accent.
+Subject: A double-sided comparison card standing on a slender wooden easel, with a red-line triangle on the left half and a blue-line triangle on the right.
+Scene: A quiet tabletop study arrangement; a fingernail has just opened the card’s central crease while the card stands on the deep blue surface.
+Composition: Medium close-up at a 45-degree side angle, the card dominating the center-right and occupying roughly half the frame; foreground: a small yellowed tape tab at the card edge; middle ground: the wooden easel; background: the deep blue tabletop and its blurred reflection.
+Light: Soft warm light from a single source at the upper right, with the left red-triangle half slightly darker than the blue side.
+Constraints: Keep the lower third and outer edges quiet for overlays; no object intrudes into the text-safe area. No readable writing, labels, logos, or watermark; no extra hands, people, modern dev
+photorealistic cinematic still, recognizable realistic subject with fine material detail, prominent sharply readable focal subject, natural skin and material colors, controlled deep neutral shadows warm highlights and restrained teal accent, realistic lens depth of field, physically plausible directional light, quiet lower third, no text, no letters, no logos, no watermark

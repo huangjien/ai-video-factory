@@ -1,0 +1,15 @@
+{
+  "schema": "scene-source/1",
+  "mode": "direct",
+  "source": "commons",
+  "title": "The Fall of Shenyang.jpg",
+  "author": "Unknown author Unknown author",
+  "license": "PD",
+  "licenseUrl": "",
+  "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Fall_of_Shenyang.jpg",
+  "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/The_Fall_of_Shenyang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "localPath": null,
+  "digest": "direct:e8e93c18d87b88dbb9acd4607fd454deefcf74067231329ab380dd85fd48b609",
+  "sha256": "30961885200dc20e25bd04e7b7304b58ebc097debc7a11fa98778c7981b638e4",
+  "retrievedAt": "2027-01-01T18:10:00.414Z"
+}
